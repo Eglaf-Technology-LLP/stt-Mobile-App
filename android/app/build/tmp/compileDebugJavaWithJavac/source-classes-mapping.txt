@@ -1,0 +1,14 @@
+com/stt/MainActivity.java
+ com.stt.MainActivity
+com/stt/MainApplication.java
+ com.stt.MainApplication
+ com.stt.MainApplication$1
+com/stt/ReactNativeFlipper.java
+ com.stt.ReactNativeFlipper
+ com.stt.ReactNativeFlipper$1
+ com.stt.ReactNativeFlipper$2
+ com.stt.ReactNativeFlipper$2$1
+com/stt/BuildConfig.java
+ com.stt.BuildConfig
+com/facebook/react/PackageList.java
+ com.facebook.react.PackageList

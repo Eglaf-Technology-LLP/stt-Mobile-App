@@ -1,0 +1,523 @@
+//import liraries
+import React, { Component, useState } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  Pressable,
+  Image,
+  ScrollView,
+  TouchableOpacity,
+} from 'react-native';
+import { Divider, Badge } from 'react-native-paper';
+import { Color, SIZES } from '../constants/Constants';
+import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import Entypo from 'react-native-vector-icons/Entypo';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import { Popover, usePopover } from 'react-native-modal-popover';
+import Ripple from 'react-native-material-ripple';
+import { useNavigation } from '@react-navigation/native';
+// components
+import {
+  LeftIconButton,
+  TextButton,
+  RoundIconButton,
+} from '../components/Button';
+
+// create a component
+export const OnlineProductItem = props => {
+  const navigation = useNavigation();
+  const { item, onPressProduct } = props;
+
+  //   const backButtonClick = () => {
+  //         navigation.goBack()
+  //     }
+
+  return (
+    <View style={styles.container}>
+      <Pressable onPress={onPressProduct}>
+        <View style={styles.dataripple}>
+          <View style={styles.similarSubBox}>
+            <View style={styles.imageView}>
+              <Image
+                source={item.image}
+                resizeMode="cover"
+                style={styles.similarmainimg}
+              />
+            </View>
+            <Text style={styles.similarItemText}>{item.Title}</Text>
+            <View style={styles.OldPriceTag}>
+              <Text style={styles.OldPrice}>{item.OldPrice}</Text>
+              <Text style={styles.similarItemPrice}>{item.Price}</Text>
+            </View>
+            <Text style={styles.similarItemDiscount}>{item.Discount} Off</Text>
+          </View>
+        </View>
+      </Pressable>
+    </View>
+  );
+};
+export const ProductItem = props => {
+  const navigation = useNavigation();
+  const { item, onPressProduct } = props;
+
+  //   const backButtonClick = () => {
+  //         navigation.goBack()
+  //     }
+
+  return (
+    <View style={styles.container2}>
+      <Pressable onPress={onPressProduct}>
+        <View style={styles.dataripple2}>
+          <View style={styles.similarSubBox2}>
+            <View style={styles.imageView}>
+              <Image
+                source={item.image}
+                resizeMode="cover"
+                style={styles.similarmainimg}
+              />
+            </View>
+            <Text style={styles.similarItemText}>{item.Title}</Text>
+            <View style={styles.OldPriceTag}>
+              <Text style={styles.OldPrice}>{item.OldPrice}</Text>
+              <Text style={styles.similarItemPrice}>{item.Price}</Text>
+            </View>
+            <Text style={styles.similarItemDiscount}>{item.Discount} Off</Text>
+          </View>
+        </View>
+      </Pressable>
+    </View>
+  );
+};
+export const Qrcodeitem = props => {
+  const navigation = useNavigation();
+  const { item, onPressQRcode } = props;
+
+  return (
+    <View style={styles.qrcodemaincontainer}>
+      <View style={styles.qrcodecontainer}>
+        <View style={styles.qrcodecodesrnumber}>
+          <Text style={styles.qrtext}>{item.SrNo}</Text>
+        </View>
+        <View style={styles.qrcodecodetext}>
+          <Text style={styles.qrtext}>{item.Name}</Text>
+        </View>
+        <View style={styles.qrcodecodetype}>
+          <Text style={styles.qrtext}>{item.Type}</Text>
+        </View>
+        <View style={styles.qrcodecodetext}>
+          <Text style={styles.qrtext}>{item.Date}</Text>
+        </View>
+        <Pressable onPress={onPressQRcode} style={styles.qrcodeimgcontainer}>
+          <Image
+            source={item.Qrcode}
+            resizeMode="cover"
+            style={styles.qrcodeimg}
+          />
+        </Pressable>
+      </View>
+    </View>
+  );
+};
+export const MyWalletitem = props => {
+  const navigation = useNavigation();
+  const { item, onarrowiconPress, onpressdelete, onPresswalletitem } = props;
+  const {
+    openPopover,
+    closePopover,
+    popoverVisible,
+    touchableRef,
+    popoverAnchorRect,
+  } = usePopover();
+  return (
+    <Pressable
+      style={({ pressed }) => [
+        {
+          backgroundColor: pressed
+            ? 'rgba(0, 0, 0,0.2)'
+            : 'white'
+        },
+        styles.qrcodemaincontainer
+      ]} onPress={onPresswalletitem}>
+      <View style={styles.row}>
+        <View style={styles.row1}>
+          <View style={[styles.Wbg2, { backgroundColor: item.backgroundColor }]}>
+            <Text style={styles.Wtext}>{item.title}</Text>
+          </View>
+          <View style={styles.Width5}>
+            <Text style={styles.title}>{item.category}</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <Text style={styles.subtitle}>{item.subcategory}</Text>
+              <Badge size={18} style={{ backgroundColor: Color.gray }}>
+                {item.badge}
+              </Badge>
+            </View>
+          </View>
+          <View style={styles.view}>
+            <ScrollView
+              horizontal={true}
+              contentContainerStyle={{ alignItems: 'center' }}
+              showsHorizontalScrollIndicator={false}>
+              <View style={styles.whiteborder1}>
+                <Image style={styles.image1} source={item.img1} />
+              </View>
+              <View style={styles.whiteborder}>
+                <Image style={styles.image} source={item.img2} />
+              </View>
+              <View style={styles.whiteborder}>
+                <Image style={styles.image} source={item.img3} />
+              </View>
+              <View style={styles.whiteborder}>
+                <Image style={styles.image} source={item.img4} />
+              </View>
+              <View style={styles.whiteborder}>
+                <Image style={styles.image} source={item.img5} />
+              </View>
+            </ScrollView>
+          </View>
+          {/* <View style={styles.Width1}>
+            <Ripple
+              style={styles.backarrow}
+              onPress={onarrowiconPress}>
+              <AntDesign name="arrowright" size={18} color="black" />
+            </Ripple>
+          </View> */}
+          <Ripple
+            style={styles.Width2}
+            ref={touchableRef}
+            onPress={openPopover}>
+            <Entypo name="dots-three-vertical" size={20} color="black" />
+          </Ripple>
+          <View>
+            <Popover
+              contentStyle={styles.content}
+              arrowStyle={styles.arrow}
+              placement="bottom"
+              backgroundStyle={styles.background}
+              visible={popoverVisible}
+              onClose={closePopover}
+              fromRect={popoverAnchorRect}
+              supportedOrientations={['portrait', 'landscape']}>
+              <View style={styles.flex5}>
+
+                <TouchableOpacity style={styles.iconcontainer}
+                  onPress={() => {
+                    closePopover();
+                    onarrowiconPress();
+                  }}>
+                  <Entypo name="forward" size={18} color={Color.themeblue} />
+
+                  <Text style={styles.text}>Explore</Text>
+
+                </TouchableOpacity>
+                <Divider />
+                <TouchableOpacity style={styles.iconcontainer}
+                  onPress={() => {
+                    closePopover();
+                    onpressdelete();
+                  }}
+                >
+                  <FontAwesome name="trash" size={18} color={Color.red} />
+
+                  <Text style={styles.text}>Delete</Text>
+                </TouchableOpacity>
+              </View>
+            </Popover>
+          </View>
+        </View>
+      </View>
+    </Pressable>
+  );
+};
+
+
+export const Subcategory = props => {
+  const [hidePass, setHidePass] = useState(true);
+  const { item, } = props;
+  return (
+    <Ripple
+      style={[styles.complainbtn1, { backgroundColor: item.backgroundColor }, { opacity: hidePass ? item.activeopacity : item.opacity }]}
+      onPress={() => setHidePass(!hidePass)}>
+      <Text style={[styles.complaintext, { color: hidePass ? item.textstyle : item.activetext }]}>{item.text}</Text>
+      <Badge style={styles.bgwhite}>{item.numberofcategory}</Badge>
+    </Ripple>
+  );
+};
+
+// define your styles
+const styles = StyleSheet.create({
+  bgwhite: {
+    backgroundColor: 'white',
+    marginLeft: 5,
+  },
+  complaintext: {
+    color: '#fff',
+    fontSize: SIZES.font14,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 18,
+  },
+  complainbtn1: {
+    paddingVertical: 9,
+    paddingHorizontal: 5,
+    marginRight: 5,
+    marginLeft: 2,
+    borderRadius: 8,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    shadowColor: 'black',
+    shadowOffset: {
+      width: 0,
+      height: 0,
+    },
+    shadowOpacity: 0.23,
+    shadowRadius: 1.1,
+    elevation: 2,
+    marginBottom: 5,
+  },
+  qrtext: {
+    fontSize: 14,
+    color: Color.themeblack,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 20,
+  },
+  text: {
+    fontSize: 13,
+    fontFamily: 'Poppins-Regular',
+    color: Color.themeblack,
+    lineHeight: 15,
+    marginLeft: 5,
+  },
+
+  iconcontainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-around',
+    paddingVertical: 10,
+  },
+  content: {
+    paddingHorizontal: 5,
+    paddingVertical: 8,
+    backgroundColor: 'white',
+    borderRadius: 8,
+    width: 100,
+  },
+
+  backarrow: {
+    backgroundColor: 'white',
+    alignItems: 'center',
+    justifyContent: 'center',
+    elevation: 2,
+    marginLeft: 10,
+    borderRadius: 8,
+    marginRight: 5,
+    height: 38,
+    width: 38,
+  },
+  margin: {
+    margin: 3,
+  },
+  whiteborder: {
+    height: 50,
+    width: 50,
+    borderRadius: 50,
+    marginLeft: -16,
+    backgroundColor: Color.gray,
+    borderWidth: 3,
+    borderColor: 'white',
+  },
+  image: {
+    height: 44,
+    width: 44,
+    borderRadius: 50,
+  },
+  image1: {
+    height: 44,
+    width: 44,
+    borderRadius: 50,
+  },
+  dealImage: {
+    height: 50,
+    width: 50,
+    borderRadius: 100,
+  },
+  title: {
+    fontSize: SIZES.font,
+    fontFamily: 'Poppins-SemiBold',
+    color: 'black',
+  },
+  subtitle: {
+    fontSize: SIZES.font12,
+    color: 'black',
+    marginRight: 5,
+    lineHeight: 12,
+  },
+  Wtext: {
+    fontSize: 18,
+    color: 'white',
+  },
+  Wbg2: {
+    height: 37,
+    width: 37,
+    // backgroundColor: '#89CA00',
+    borderRadius: 100,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 10,
+  },
+  menu1: {
+    width: 190,
+  },
+  Width2: {
+    width: '12%',
+    height: 30,
+    justifyContent: 'center',
+    alignItems: 'center',
+    // paddingLeft: 9,
+    borderRadius: 50,
+  },
+
+  Width5: {
+    width: '37%',
+  },
+  view: {
+    width: '40%',
+    borderTopRightRadius: 15,
+    borderBottomRightRadius: 15,
+    borderTopLeftRadius: 15,
+    borderBottomLeftRadius: 15,
+    overflow: 'hidden',
+  },
+  row2: {
+    flexDirection: 'row',
+
+    justifyContent: 'space-between',
+  },
+  row1: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  row: {
+    padding: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderBottomColor: Color.gray,
+    borderBottomWidth: 0.5,
+    justifyContent: 'space-between',
+  },
+  qrcodecodetype: {
+    width: '20%',
+  },
+  qrcodecodesrnumber: {
+    width: '5%',
+  },
+  qrcodeimg: {
+    height: 50,
+    width: 50,
+  },
+  qrcodeimgcontainer: {
+    width: '15%',
+  },
+  qrcodemaincontainer: {
+    marginHorizontal: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius:100,
+  },
+  qrcodecodetext: {
+    color: Color.black,
+    width: '25%',
+  },
+  qrcodecontainer: {
+    backgroundColor: Color.white,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    height: 60,
+    borderRadius: 4,
+    shadowColor: Color.blackO,
+    shadowOffset: { height: 4, width: 0 },
+    shadowOpacity: Platform.OS === 'android' ? 1 : 0.5,
+    shadowRadius: Platform.OS === 'android' ? 10 : 4,
+    elevation: Platform.OS === 'android' ? 5 : 0,
+    marginHorizontal: 20,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    width: '100%',
+    marginVertical: 4,
+  },
+  dataripple2: {
+    backgroundColor: 'white',
+    marginVertical: 10,
+    marginRight: 8,
+    borderRadius: 10,
+    paddingTop: 10,
+    paddingBottom: 5,
+    width: 140,
+
+    alignItems: 'flex-start',
+    flexDirection: 'column',
+    justifyContent: 'flex-start',
+  },
+
+  container: {
+    marginBottom: 15,
+    width: '45.5%',
+    marginRight: 10,
+    marginLeft: 5,
+  },
+  dataripple: {
+    backgroundColor: 'white',
+    borderRadius: 10,
+    paddingTop: 10,
+    paddingBottom: 5,
+    elevation: 4,
+  },
+  similarSubBox2: {
+    marginHorizontal: 0,
+    marginVertical: 10,
+  },
+  similarSubBox: {
+    marginHorizontal: 0,
+    borderRadius: 10,
+  },
+  similarmainimg: {
+    width: 100,
+    marginHorizontal: 13,
+    borderRadius: 5,
+    height: 120,
+    marginBottom: 5,
+  },
+  similarItemText: {
+    marginHorizontal: 10,
+    marginBottom: 0,
+    justifyContent: 'center',
+    fontWeight: '600',
+    color: Color.black,
+    fontSize: 15,
+  },
+  OldPrice: {
+    marginLeft: 10,
+    fontFamily: 'Poppins-SemiBold',
+    marginRight: 0,
+    color: Color.lightGray,
+    textDecorationLine: 'line-through',
+    fontSize: 15,
+  },
+  OldPriceTag: {
+    flexDirection: 'row',
+  },
+  similarItemPrice: {
+    marginHorizontal: 10,
+    color: Color.lightGray,
+    fontSize: 15,
+  },
+  similarItemDiscount: {
+    marginHorizontal: 12,
+    paddingVertical: 0,
+  },
+});

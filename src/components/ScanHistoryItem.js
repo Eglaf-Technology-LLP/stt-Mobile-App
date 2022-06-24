@@ -1,0 +1,215 @@
+//import liraries
+import React, { Component, useState } from 'react';
+import {
+    View,
+    Text,
+    StyleSheet,
+    Pressable,
+    Image,
+    ScrollView,
+    TouchableOpacity,
+} from 'react-native';
+import { Divider, Badge, Modal, Button } from 'react-native-paper';
+import { Color, SIZES } from '../constants/Constants';
+import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import Entypo from 'react-native-vector-icons/Entypo';
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import { Popover, usePopover } from 'react-native-modal-popover';
+import Ripple from 'react-native-material-ripple';
+import { useNavigation } from '@react-navigation/native';
+// components
+import {
+    LeftIconButton,
+    TextButton,
+    RoundIconButton,
+} from '../components/Button';
+
+// create a component
+export const ScanHistoryItem = props => {
+    const [HeartActive, setHeartActive] = useState(true);
+
+    const OnHeartClick = () => {
+        if (HeartActive === true) {
+            setHeartActive(false);
+        } else {
+            setHeartActive(true);
+        }
+    };
+
+    const navigation = useNavigation();
+    const { item, onPressdelete, onscanClick, onPressedit, onPressShare, onPressSave, onClose } = props;
+    const {
+        openPopover,
+        closePopover,
+        popoverVisible,
+        touchableRef,
+        popoverAnchorRect,
+    } = usePopover();
+
+
+    return (
+        <Pressable 
+        android_ripple={{ color: Color.gray }} 
+        onPress={onscanClick} 
+        
+        style={styles.qrcodemaincontainer}>
+
+            <View style={[styles.qricon]}>
+                <MaterialCommunityIcons name={item.qricon} size={20} color="black" />
+            </View>
+
+            <View style={styles.name}>
+                <Text style={styles.title}>{item.name}</Text>
+                <Text style={styles.subtext}>{item.date}{item.time}{item.qrlink}</Text>
+            </View>
+            <View style={styles.heartcontainer}>
+                <View style={styles.hearticon}>
+                    {HeartActive === true ? (
+                        <TouchableOpacity onPress={OnHeartClick}>
+                            <AntDesign name="hearto" size={20} color={Color.pink} />
+                        </TouchableOpacity>
+                    ) : (
+                        <TouchableOpacity onPress={OnHeartClick}>
+                            <AntDesign name="heart" size={20} color={Color.pink} />
+                        </TouchableOpacity>
+                    )}
+                </View>
+            </View>
+            <TouchableOpacity
+                style={styles.Width2}
+                ref={touchableRef}
+                onPress={openPopover}>
+                <Entypo name="dots-three-vertical" size={24} color="black" />
+            </TouchableOpacity>
+            <View>
+                <Popover
+                    contentStyle={styles.content}
+                    arrowStyle={styles.arrow}
+                    placement="bottom"
+                    backgroundStyle={styles.background}
+                    visible={popoverVisible}
+                    onClose={closePopover}
+                    fromRect={popoverAnchorRect}
+                    supportedOrientations={['portrait', 'landscape']}>
+                    <View style={styles.flex5}>
+                        <TouchableOpacity style={styles.iconcontainer}
+                            onPress={() => {
+                                onPressedit();
+                                closePopover();
+                            }}>
+                            <MaterialIcons name="mode-edit" size={18} color={Color.themeblue} />
+                            <Text style={styles.text}>Edit</Text>
+                        </TouchableOpacity>
+                        <Divider />
+                        <TouchableOpacity style={styles.iconcontainer}
+                            onPress={() => {
+                                onPressdelete();
+                                closePopover();
+                            }}>
+                            <FontAwesome name="trash" size={18} color={Color.red} />
+                            <Text style={styles.text}>Delete</Text>
+                        </TouchableOpacity>
+                        <Divider />
+                        <TouchableOpacity style={styles.iconcontainer}
+                            onPress={() => {
+                                onPressShare();
+                                closePopover();
+                            }}
+                        >
+                            <FontAwesome name="share-alt" size={18} color={Color.greybtn} />
+                            <Text style={styles.text}>Share</Text>
+                        </TouchableOpacity>
+                        <Divider />
+                        <TouchableOpacity style={styles.iconcontainer}
+                            onPress={() => {
+                                onPressSave();
+                                closePopover();
+                            }}
+                        >
+                            <FontAwesome name="save" size={18} color={Color.themeColor} />
+                            <Text style={styles.text}>Save</Text>
+                        </TouchableOpacity>
+                        <Divider />
+                    </View>
+                </Popover>
+            </View>
+
+        </Pressable>
+    );
+};
+const styles = StyleSheet.create({
+    subtext: {
+        fontSize: 13,
+        fontFamily: 'Poppins-Regular',
+        color: Color.themeblack,
+        lineHeight: 20,
+    },
+    title: {
+        fontSize: 15,
+        fontFamily: 'Poppins-SemiBold',
+        color: Color.themeblack,
+        lineHeight: 20,
+    },
+    text: {
+        fontSize: 15,
+        fontFamily: 'Poppins-Regular',
+        color: Color.themeblack,
+        lineHeight: 20,
+        marginLeft: 15,
+    },
+    iconcontainer: {
+        flexDirection: 'row',
+        alignItems: "center",
+
+        paddingVertical: 8,
+    },
+    content: {
+        width: 120,
+        paddingHorizontal: 5,
+        paddingVertical: 8,
+        backgroundColor: 'white',
+        justifyContent: "center",
+        alignItems: "center",
+        borderRadius: 8,
+    },
+    heartcontainer: {
+        width: '10%',
+        alignItems: "center",
+    },
+    Width2: {
+        width: '10%',
+        alignItems: "center",
+    },
+    name: {
+        width: '70%',
+    },
+    qricon: {
+        width: '10%',
+        alignItems: "center",
+    },
+    hearticon: {
+
+        backgroundColor: 'white',
+        shadowColor: Color.black,
+        shadowOffset: { height: 0, width: 0 },
+        shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+        shadowRadius: Platform.OS === 'android' ? 4 : 4,
+        elevation: Platform.OS === 'android' ? 4 : 3,
+        borderRadius: 50,
+        height: 35,
+        width: 35,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+
+    qrcodemaincontainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        paddingVertical: 10,
+        borderRadius:20,
+    },
+
+
+})

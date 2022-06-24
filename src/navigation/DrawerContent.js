@@ -1,0 +1,413 @@
+import React from 'react';
+import { View, StyleSheet, Text } from 'react-native';
+import {
+  Avatar, Drawer,
+  Title,
+} from 'react-native-paper';
+import { List, Badge, Card, Divider, Caption, } from 'react-native-paper';
+// Navigator
+import { DrawerContentScrollView, DrawerItem } from '@react-navigation/drawer';
+// icons
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import Icon from 'react-native-vector-icons/MaterialIcons';
+import FontAwesome from 'react-native-vector-icons/FontAwesome';
+// Constants
+import { Color } from '../constants/Constants';
+
+const DrawerContent = props => {
+  const navigation = props.navigation;
+  const {CItem , Subitem} = props;
+  // Pageslink
+
+  return (
+    <View style={{ flex: 1 }}>
+      <DrawerContentScrollView {...props}>
+        <View style={styles.drawerContent}>
+          <View style={styles.userInfoSection}>
+            <Avatar.Image
+              size={50}
+              source={require('../assets/Images/profile-1.jpg')}
+            />
+            <View style={styles.rightSectionProfile}>
+              <Title>Hello, Jon Doe</Title>
+              <Caption>jondoe123@gmail.com</Caption>
+            </View>
+          </View>
+
+
+          <List.Section style={styles.ml10}>
+            <List.Item
+              title="My Home"
+              titleStyle={styles.NewTitle}
+              left={props => (
+                <List.Icon {...props} icon="home-circle" color={Color.themeblue} />
+              )}
+              style={styles.sidebarItem}
+              onPress={() => {
+                props.navigation.navigate('MyStuff');
+              }}
+            />
+          </List.Section>
+          <Divider />
+          <List.Section style={styles.ml10}>
+            <List.Item
+              title="Add New"
+              titleStyle={styles.NewTitle}
+              left={props => (
+                <List.Icon {...props} icon="plus-circle" color={Color.greenbtn} />
+              )}
+              style={styles.sidebarItem}
+              onPress={() => {
+                // props.navigation.navigate('AddNew' ,{CItem , Subitem});
+                props.navigation.navigate('AddNew');
+              }}
+            />
+          </List.Section>
+          <Divider />
+          <List.Section style={styles.ml10}>
+            <List.Item
+              title="My Wallet"
+              titleStyle={styles.NewTitle}
+              left={props => (
+                <List.Icon {...props} icon="wallet" color={Color.themeColor} />
+              )}
+              style={styles.sidebarItem}
+              onPress={() => {
+                props.navigation.navigate('MyWalletallScreens');
+              }}
+            />
+          </List.Section>
+          <Divider />
+          <List.Section style={styles.ml10}>
+            <List.Item
+              title="My Categories"
+              titleStyle={styles.NewTitle}
+              left={props => (
+                <List.Icon {...props} icon={() => <AntDesign name={'copy1'} size={20} color={Color.themeblack} />} />
+              )}
+              style={styles.sidebarItem}
+              onPress={() => {
+                props.navigation.navigate('MyCategory');
+              }}
+            />
+          </List.Section>
+          <Divider />
+          <List.Section style={styles.ml10}>
+            <List.Item
+              title="My Wishlist"
+              titleStyle={styles.NewTitle}
+              left={props => (
+                <List.Icon {...props} icon="heart" color={Color.pink} />
+              )}
+              style={styles.sidebarItem}
+              onPress={() => {
+                props.navigation.navigate('MyWishList');
+              }}
+            />
+          </List.Section>
+          <Divider />
+          <List.Section style={styles.ml10}>
+            <List.Item
+              title="History"
+              titleStyle={styles.NewTitle}
+              left={props => (
+                <List.Icon {...props} icon="history" color="gray" />
+              )}
+              style={styles.sidebarItem}
+              onPress={() => {
+                props.navigation.navigate('ScanHistory');
+              }}
+            />
+          </List.Section>
+          <Divider />
+
+          <List.Section style={styles.ml10}>
+            <List.Item
+              title="My Reminders"
+              titleStyle={styles.NewTitle}
+              left={props => (
+                <List.Icon {...props} icon="alarm" color="red" />
+              )}
+              onPress={() => {
+                props.navigation.navigate('MyReminders');
+              }}
+              style={styles.sidebarItem}
+            />
+          </List.Section>
+          <Divider />
+          <List.Section style={styles.ml10}>
+            <List.Item
+              title="My Notifications"
+              titleStyle={styles.NewTitle}
+              left={props => (
+                <View>
+                  <List.Icon {...props} icon="email" color="#0085F8" />
+                  <Badge style={styles.badge} size={16}>3</Badge>
+                </View>
+              )}
+              onPress={() => {
+                props.navigation.navigate('Notification');
+              }}
+              style={styles.sidebarItem}
+            />
+          </List.Section>
+          <Divider />
+          <List.Section>
+            <List.Accordion
+              title="QR Code"
+              titleStyle={styles.MainTitle}
+              left={props => <List.Icon {...props} icon="qrcode-scan" color={Color.purple} />}
+              style={styles.codeItem}
+
+            >
+              <Divider />
+              <List.Item
+                title="My QR Code"
+                titleStyle={styles.SubTitle1}
+                // left={props => <List.Icon {...props} icon="qrcode-edit" size={10}/>}
+                left={props => (
+                  <MaterialCommunityIcons
+                    {...props}
+                    size={22}
+                    color={Color.black}
+                    name="qrcode-edit"
+                    style={styles.icon}
+                  />
+                )}
+                style={styles.sidebarItemicon}
+                onPress={() => {
+                  props.navigation.navigate('MyQRCode');
+                }}
+              />
+              <Divider />
+              <Divider />
+              <List.Item
+                onPress={() => {
+                  props.navigation.navigate('CreateQrCode');
+                }}
+                title="Create QR code"
+                titleStyle={styles.SubTitle1}
+                // left={props => <List.Icon {...props} icon="qrcode-plus" />}
+                left={props => (
+                  <MaterialCommunityIcons
+                    {...props}
+                    color={Color.black}
+                    size={22}
+                    name="qrcode-plus"
+                    style={styles.icon}
+                  />
+                )}
+                // style={styles.sidebarItem1}
+                style={styles.sidebarItemicon}
+              />
+
+            </List.Accordion>
+          </List.Section>
+          <Divider />
+          <List.Section>
+            <List.Accordion
+              title="Setting"
+              titleStyle={styles.MainTitle}
+              left={props => (
+                <List.Icon {...props} icon="cog-outline" color="#05A473" />
+              )}
+              // style={styles.sidebarItem}
+              style={styles.wallet}
+
+
+            >
+              <List.Item
+                title="My Setting"
+                titleStyle={styles.SubTitle1}
+                left={props => <List.Icon {...props} icon="cog-outline" color={Color.themeblack} />}
+                style={styles.sidebarItem1}
+                onPress={() => {
+                  props.navigation.navigate('Settings');
+                }}
+
+              />
+              <Divider />
+              <List.Item
+                title="Data Security"
+                titleStyle={styles.SubTitle1}
+                left={props => <List.Icon {...props}
+                  icon="shield-lock-outline"
+                  color="#FABC11" />}
+                style={styles.sidebarItem1}
+                onPress={() => {
+                  props.navigation.navigate('DataSecurity');
+                }}
+
+              />
+              <Divider />
+              <List.Item
+                title="My Profile"
+                titleStyle={styles.SubTitle1}
+                left={props => <List.Icon {...props}
+                  icon="account-circle" />}
+                style={styles.sidebarItem1}
+                onPress={() => {
+                  props.navigation.navigate('Profile');
+                }}
+
+              />
+
+            </List.Accordion>
+          </List.Section>
+          <Divider />
+          <List.Section>
+            <List.Item
+              title="Register"
+              left={props => <List.Icon {...props} icon="file-document-edit-outline" />}
+
+              onPress={() => {
+                props.navigation.navigate('Registration');
+              }}
+              style={[styles.sidebarItem, styles.ml10]}
+            />
+          </List.Section>
+          <Divider />
+        </View>
+      </DrawerContentScrollView >
+    </View >
+  );
+};
+
+const styles = StyleSheet.create({
+  badge: {
+    position: 'absolute',
+    right: 17,
+    top:4,
+    backgroundColor:'red'
+  },
+  icon: {
+    marginTop: 4,
+    marginRight: 28,
+  },
+  wallet: {
+    height: 40,
+    // paddingVertical:0,
+    marginLeft: 2,
+    alignContent: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'white',
+  },
+  codeItem: {
+    height: 40,
+    // paddingVertical:0,
+    marginLeft: 2,
+    alignContent: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'white',
+  },
+  mainSubTitle: {
+    padding: 0,
+    paddingVertical: 3,
+  },
+  ml10: {
+    marginLeft: 10,
+  },
+
+  // MainTitle: {
+  //   color: '#1A1A1A',
+  //   fontFamily: 'Poppins-SemiBold',
+  // },
+  SubTitle: {
+    color: '#1A1A1A',
+    fontSize: 15,
+    fontFamily: 'Poppins-Regular',
+  },
+  SubTitle3: {
+    color: '#1A1A1A',
+    fontSize: 14,
+    fontFamily: 'Poppins-Regular',
+    height: 20,
+    padding: 0,
+  },
+  SubTitle1: {
+    color: '#1A1A1A',
+    fontSize: 15,
+    marginLeft: -8,
+    fontFamily: 'Poppins-Regular',
+  },
+  sidebarItem: {
+    height: 40,
+
+    alignContent: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'white',
+  },
+  NewTitle: {
+    marginLeft: 3,
+  },
+  //   },
+  sidebarItem2: {
+    backgroundColor: 'white',
+    marginTop: -5,
+    // paddingLeft: 20,
+    height: 40,
+    alignContent: 'center',
+    justifyContent: 'center',
+  },
+  sidebarItem3: {
+    backgroundColor: 'white',
+    marginTop: -5,
+    paddingLeft: 20,
+    height: 45,
+    alignContent: 'center',
+    justifyContent: 'center',
+    borderTopWidth: 0.7,
+    borderTopColor: '#F2F2F2',
+  },
+  sidebarItemicon: {
+    backgroundColor: 'white',
+    // marginTop: -5,
+    marginLeft: 32,
+    height: 50,
+    alignContent: 'center',
+    justifyContent: 'center',
+  },
+  sidebarItem1: {
+    backgroundColor: 'white',
+    // marginTop: -5,
+    marginLeft: 20,
+    height: 50,
+    alignContent: 'center',
+    justifyContent: 'center',
+  },
+  sidebarItem4: {
+    backgroundColor: 'white',
+    paddingTop: 10,
+    marginLeft: 20,
+    height: 35,
+    alignContent: 'center',
+    justifyContent: 'center',
+  },
+
+
+  rightSectionProfile: {
+    textAlign: 'center',
+    marginHorizontal: 15,
+    marginTop: 0,
+  },
+  userInfoSection: {
+    marginHorizontal: 15,
+    marginTop: 20,
+    marginBottom: 5,
+    flexDirection: 'row',
+    // backgroundColor: 'white',
+    padding: 10,
+    borderRadius: 10,
+    alignContent: 'center',
+    justifyContent: 'center',
+  },
+  MainTitle: {
+    color: '#1A1A1A',
+    marginLeft: 13,
+  },
+  bgwhite: {
+    backgroundColor: 'white',
+  },
+});
+export default DrawerContent;

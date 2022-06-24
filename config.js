@@ -1,0 +1,8 @@
+export default {
+    // apiUrl: "https://d731-103-238-104-202.ngrok.io/api/",
+    // contentUrl: "https://d731-103-238-104-202.ngrok.io/",
+    apiUrl: "https://stt-api-dev.eagletechsolutions.uk/api/",
+    contentUrl: "https://stt-api-dev.eagletechsolutions.uk/",
+
+
+}

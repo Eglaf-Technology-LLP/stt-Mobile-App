@@ -170,7 +170,7 @@ const EditReminders = ({ navigation }) => {
                 </View>
                 <Text style={styles.prodname}>T-shirt</Text>
               </View>
-              
+
             </View>
             <View styles={styles.ColInput}>
               <Text style={styles.labelInput}>Add Name</Text>

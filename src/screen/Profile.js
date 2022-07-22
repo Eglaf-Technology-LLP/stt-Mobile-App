@@ -53,9 +53,9 @@ const Profile = ({route, navigation}) => {
             <Text style={styles.icontext}>Profile </Text>
           </View>
           <View>
-            <RoundIconButton 
-            icon={'account-edit'} 
-            color={Color.themeColor} 
+            <RoundIconButton
+            icon={'account-edit'}
+            color={Color.themeColor}
             onPress={() => {
                 navigation.navigate('EditProfile', {});
               }}

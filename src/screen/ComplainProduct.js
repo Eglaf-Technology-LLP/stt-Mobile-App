@@ -25,7 +25,7 @@ const ComplainProduct = ({ route, navigation }) => {
     <View style={styles.mainWrapper}>
       <ScrollView>
         <View style={styles.dealsListWrapper}>
-         
+
           <View style={styles.header}>
             <Ripple
               onPress={backButtonClick}

@@ -14,6 +14,7 @@ import {
   Button,
   RefreshControl,
   Platform,
+  Alert,
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
@@ -48,20 +49,22 @@ import {
 } from '../../components/Button';
 
 import config from '../../../config';
-import { set } from 'lodash';
+// import { set } from 'lodash';
+import { useSelector } from 'react-redux';
+import { deletemystuff, getallmystuff, updatemyMyWishList } from '../../app/Api/MyStuffApi/api';
+import { getallCategory } from '../../app/Api/CategoryApi/api';
 
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
-const MyStuff = ({ }) => {
+const MyStuff = ({ route }) => {
   const navigation = useNavigation();
+  const { user } = useSelector(state => state.userReducer);
   const [Issnackbar, setIssnackbar] = React.useState(false);
   const onToggleSnackBar = () => setIssnackbar(!Issnackbar);
   const onDismissSnackBar = () => setIssnackbar(false);
   // BottomSheet
   const [visible, setVisible] = useState(false);
-
-
-
+  const [isRefresh, SetIsRefresh] = useState(false)
   // Popover
   const [visible5, setVisible5] = React.useState(false);
   const openMenu5 = () => setVisible5(true);
@@ -74,82 +77,10 @@ const MyStuff = ({ }) => {
     touchableRef,
     popoverAnchorRect,
   } = usePopover();
-
-
-  const backButtonClick = () => {
-    navigation.goBack()
-  }
   // CheckBox
   const [toggleCheckBox, setToggleCheckBox] = useState(false);
   // end CheckBox
   const searchHeaderRef = React.useRef(null);
-  // const [ProductData, setProductData] = useState([
-  //   {
-  //     id: '1',
-  //     image: require('../../assets/Images/Product/prod-4.png'),
-  //     name: 'Fabricon',
-  //     category: 'Wife',
-  //     subcategory: 'T-Shirt',
-  //     prodcolor: 'white',
-  //     remark: 'best quality products....',
-  //   },
-  //   {
-  //     id: '2',
-  //     image1: require('../../assets/Images/qr.png'),
-  //     name: 'Fabricon',
-  //     category: 'Wife',
-  //     subcategory: 'T-Shirt',
-  //     prodcolor: 'white',
-  //     remark: 'best quality products....',
-  //   },
-  //   {
-  //     id: '3',
-  //     image: require('../../assets/Images/Product/prod-1.png'),
-  //     name: 'Fabricon',
-  //     category: 'Wife',
-  //     subcategory: 'T-Shirt',
-  //     prodcolor: 'white',
-  //     remark: 'best quality products....',
-  //   },
-  //   {
-  //     id: '4',
-  //     image: require('../../assets/Images/Product/prod-2.png'),
-  //     name: 'Fabricon',
-  //     category: 'Wife',
-  //     subcategory: 'T-Shirt',
-  //     prodcolor: 'white',
-  //     remark: 'best quality products....',
-  //   },
-  //   {
-  //     id: '5',
-  //     image: require('../../assets/Images/Product/prod-3.png'),
-  //     name: 'Fabricon',
-  //     category: 'Wife',
-  //     subcategory: 'T-Shirt',
-  //     prodcolor: 'white',
-  //     remark: 'best quality products....',
-  //   },
-  //   {
-  //     id: '6',
-  //     image: require('../../assets/Images/Product/prod-4.png'),
-  //     name: 'Fabricon',
-  //     category: 'Wife',
-  //     subcategory: 'T-Shirt',
-  //     prodcolor: 'white',
-  //     remark: 'best quality products....',
-  //   },
-  // ]);
-
-  useEffect(() => {
-    const unsubscribe = navigation.addListener('focus', () => {
-      GetProductList();
-      GetCategoryList();
-    });
-    //GetProductList();
-  }, []);
-
-
-
   const [ProductList, setProductList] = useState([]);
   const [CategoryList, setCategoryList] = useState([]);
   const [viewLoading, setViewLoading] = useState(false);
@@ -158,141 +89,150 @@ const MyStuff = ({ }) => {
   const [SelectedAllCategory, setSelectedAllCategory] = useState(false);
   const [SnackbarMessage, setSnackbarMessage] = useState('');
 
-  const toggle = () => {
-    setVisible(visible => !visible);
-  }
+
+
+  useEffect(() => {
+    GetProductList();
+    GetCategoryList();
+    const unsubscribe = navigation.addListener('focus', () => {
+      GetProductList();
+      GetCategoryList();
+    });
+
+    return unsubscribe;
+    //GetProductList();
+  }, []);
 
   useEffect(() => {
     GetProductList();
   }, [searchStringProduct]);
 
+  const toggle = () => {
+    setVisible(visible => !visible);
+  }
+  const backButtonClick = () => {
+    navigation.goBack()
+  }
+
   const GetProductList = () => {
-    debugger;
     setProductList([]);
     setViewLoading(true);
-    AsyncStorage.getItem("UserId")
-      .then((value) => {
-        value = "620202488a12a21da0b536fe";
-        if (value !== "" && value != undefined && value != null) {
-          fetch(config.apiUrl + "ArticleProduct/AppArticleProductSearch?&searchString=" + searchStringProduct,
-            {
-              method: "POST",
-              headers: {
-                'Content-Type': 'application/json',
-                "userCompanyID": value,
-              },
-              body: JSON.stringify(selectedCategoryList)
-            })
-            .then((resp) => {
-              resp.json().then((result) => {
-                setViewLoading(false);
-                if (result !== null) {
-                  setProductList(result);
-                }
-                else {
-                  setProductList([]);
-                }
-              });
-            }).catch((error) => {
-              setViewLoading(false);
-              setProductList([]);
-            });
-
-        }
-        else {
+    if (user !== null && user !== "" && user !== undefined) {
+      console.log("user=>", user?.id)
+      getallmystuff(searchStringProduct, user?.id, "", selectedCategoryList)
+        .then((res) => {
+          SetIsRefresh(false)
           setViewLoading(false);
+          setProductList(res.data);
+        })
+        .catch((err) => {
+          SetIsRefresh(false)
           setProductList([]);
-        }
+          console.log(err)
+        })
+    }
+    else {
+      SetIsRefresh(false)
+    }
 
-      })
-
-
-
+  }
+  const GetCategoryList = () => {
+    setCategoryList([]);
+    setselectedCategoryList([]);
+    setSelectedAllCategory(false);
+    setViewLoading(true);
+    if (user !== null && user !== "" && user !== undefined) {
+      console.log("user=>", user?.id)
+      getallCategory(user?.id, "")
+        .then((res) => {
+          setViewLoading(false);
+          setCategoryList(res.data);
+          SetIsRefresh(false)
+        })
+        .catch((err) => {
+          setCategoryList([]);
+          console.log(err)
+          SetIsRefresh(false)
+        })
+    }
+    else {
+      SetIsRefresh(false)
+    }
   }
 
   const OnHeartClickMyStuffItem = (ItemObj) => {
     try {
+      console.log("ItemObj =", ItemObj)
       let defaultValue = false;
       if (ItemObj != null) {
         setViewLoading(true);
-        if (ItemObj.isMyWishList === false) {
-          defaultValue = true
+        if (user !== null && user !== "" && user !== undefined) {
+          console.log("user=>", user?.id)
+          let wishlistmodel = {
+            "_id": ItemObj._id,
+            "UserCompanyID": user?.id,
+            "IsMyWishList": ItemObj?.isMyWishList === false ? true : false
+          }
+          console.log("wishlistmodel =" , wishlistmodel)
+          updatemyMyWishList(user?.id, wishlistmodel, ItemObj._id, "")
+            .then((res) => {
+              console.log("updatemy res.data", res.data)
+              if (res.data?.responseType === "Success") {
+                GetProductList();
+                setSnackbarMessage("update wishlist");
+                setIssnackbar(true);
+                setViewLoading(false);
+              }
+              else {
+                setSnackbarMessage(" not update wishlist");
+                setIssnackbar(true);
+                setViewLoading(false);
+              }
+
+            })
+            .catch((err) => {
+              console.log(err)
+            })
         }
-        AsyncStorage.getItem("UserId")
-          .then((value) => {
-            value = "620202488a12a21da0b536fe";
-            var data = {
-              _id: ItemObj._id,
-              UserCompanyID: value,
-              IsMyWishList: defaultValue
-            }
-            fetch(config.apiUrl + "ArticleProduct/AppUpdateIsWishList?id=" + ItemObj._id,
-              {
-                method: "PUT",
-                headers: {
-                  'Content-Type': 'application/json',
-                  "userCompanyID": value,
-                },
-                body: JSON.stringify(data)
-              }).then((result) => {
-                result.json().then((resp) => {
-                  if (resp != null) {
-                    setSnackbarMessage("update wishlist");
-                    GetProductList();
-                  }
-                  else {
-                    setSnackbarMessage("not update wishlist");
-                    setViewLoading(false);
-                  }
-                  setIssnackbar(true);
-                })
-              })
-          });
+        // if (ItemObj.isMyWishList === false) {
+        //   defaultValue = true
+        // }
+        // AsyncStorage.getItem("UserId")
+        //   .then((value) => {
+        //     value = "620202488a12a21da0b536fe";
+        //     var data = {
+        //       _id: ItemObj._id,
+        //       UserCompanyID: value,
+        //       IsMyWishList: defaultValue
+        //     }
+        //     fetch(config.apiUrl + "ArticleProduct/AppUpdateIsWishList?id=" + ItemObj._id,
+        //       {
+        //         method: "PUT",
+        //         headers: {
+        //           'Content-Type': 'application/json',
+        //           "userCompanyID": value,
+        //         },
+        //         body: JSON.stringify(data)
+        //       }).then((result) => {
+        //         result.json().then((resp) => {
+        //           if (resp != null) {
+        //             setSnackbarMessage("update wishlist");
+        //             GetProductList();
+        //           }
+        //           else {
+        //             setSnackbarMessage("not update wishlist");
+        //             setViewLoading(false);
+        //           }
+        //           setIssnackbar(true);
+        //         })
+        //       })
+        //   });
       }
     } catch (error) {
       setViewLoading(false);
     }
 
   };
-
-  const GetCategoryList = () => {
-    setCategoryList([]);
-    setViewLoading(true);
-    AsyncStorage.getItem("UserId")
-      .then((value) => {
-        value = "620202488a12a21da0b536fe";
-        if (value !== "" && value != undefined && value != null) {
-          fetch(config.apiUrl + "Category/AppCategoryList?searchString=" + "",
-            {
-              method: "GET",
-              headers: {
-                'Content-Type': 'application/json',
-                "userCompanyID": value,
-              },
-            })
-            .then((resp) => {
-              resp.json().then((result) => {
-                setViewLoading(false);
-                if (result !== null) {
-                  setCategoryList(result);
-                }
-                else {
-                  setCategoryList([]);
-                }
-              });
-            }).catch((error) => {
-              setViewLoading(false);
-              setCategoryList([]);
-            });
-
-        }
-        else {
-          setViewLoading(false);
-          setCategoryList([]);
-        }
-
-      })
-  }
 
   const CategorycheckBoxupdate = (item) => {
     let CategoryIds = [...selectedCategoryList];
@@ -342,16 +282,7 @@ const MyStuff = ({ }) => {
   }
 
   const ApplyCategory = () => {
-    //GetCategoryList();
     GetProductList();
-    // let EmptyArray = [];
-    // setselectedCategoryList(EmptyArray);
-    // setSelectedAllCategory(false);
-    // let AllCategorylist = [...CategoryList]
-    // AllCategorylist.map((items) => {
-    //   items.isDeleted = false;
-    // });
-    // setCategoryList(AllCategorylist);
     setVisible(false);
   }
   const DiscardCategory = () => {
@@ -365,48 +296,45 @@ const MyStuff = ({ }) => {
     setCategoryList(AllCategorylist);
     setVisible(false);
   }
-
   const DeleteMyStuff = (ProductID) => {
+    setViewLoading(true);
     if (ProductID != null && ProductID != "") {
       setViewLoading(true);
-      AsyncStorage.getItem("UserId")
-        .then((value) => {
-          value = "620202488a12a21da0b536fe";
-          if (value !== "" && value != undefined && value != null) {
-            fetch(config.apiUrl + "ArticleProduct/AppDelete?id=" + ProductID,
-              {
-                method: "Delete",
-                headers: {
-                  'Content-Type': 'application/json',
-                  "userCompanyID": value,
-                },
-              })
-              .then((resp) => {
-                resp.json().then((result) => {
-                  debugger;
-                  setViewLoading(false);
-                  if (result === true) {
-                    GetProductList();
-                    setSnackbarMessage(" Your Product is Delete ");
-                    setIssnackbar(true);
-                  }
-                });
-              }).catch((error) => {
-                setViewLoading(false);
-              });
-
-          }
-          else {
+      if (user !== null && user !== "" && user !== undefined) {
+        console.log("user=>", user?.id)
+        deletemystuff(user?.id, ProductID, "")
+          .then((res) => {
+            console.log("res.data=>", res.data)
             setViewLoading(false);
-          }
+            if (res?.data?.responseType === "Success") {
+              GetProductList();
+              setSnackbarMessage("Your Product is Delete ");
+              setIssnackbar(true);
+            }
 
-        })
+          })
+          .catch((err) => {
+            setViewLoading(false);
+            Alert.alert(err.data.status)
+            console.log(err)
+          })
+      }
+
     }
   }
 
+
   const OnClickMystuff_Detail = (ProductID) => {
-    navigation.navigate('Mystuff_Detail', {ProductID});
+    navigation.navigate('Mystuff_Detail', { ProductID });
   }
+  const onRefresh = React.useCallback(() => {
+    // SetIsRefresh(true)
+    GetCategoryList();
+    setselectedCategoryList([]);
+    setSelectedAllCategory(false);
+
+    GetProductList();
+  }, []);
 
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
@@ -459,7 +387,14 @@ const MyStuff = ({ }) => {
           }
         }}
       />
-      <ScrollView>
+      <ScrollView
+        refreshControl={
+          <RefreshControl
+            // enabled={true}
+            refreshing={isRefresh}
+            onRefresh={onRefresh}
+          />
+        }>
         <View>
           <View style={styles.header}>
             <Ripple
@@ -599,7 +534,7 @@ const MyStuff = ({ }) => {
                   //   //navigation.navigate('Mystuff_Detail', {});
                   // }}
                   onimagePress={
-                    OnClickMystuff_Detail }
+                    OnClickMystuff_Detail}
                   onimage1Press={() => {
                     navigation.navigate('QrCode_Detail', {});
                   }}
@@ -627,6 +562,7 @@ const MyStuff = ({ }) => {
       </ScrollView >
       <Fabbutton />
       <Snackbar
+        duration={300}
         visible={Issnackbar}
         onDismiss={onDismissSnackBar}
         action={{

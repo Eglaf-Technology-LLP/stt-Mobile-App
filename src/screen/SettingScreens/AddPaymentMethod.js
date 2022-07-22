@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
     width: '90%',
   },
   ColInput: {
-   
+
   },
 
   header: {
@@ -199,7 +199,7 @@ const styles = StyleSheet.create({
     shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
     shadowRadius: Platform.OS === 'android' ? 4 : 4,
     elevation: Platform.OS === 'android' ? 3 : 3,
-    
+
     fontSize: 14,
     fontFamily: 'Poppins-Medium',
     paddingTop: 10,

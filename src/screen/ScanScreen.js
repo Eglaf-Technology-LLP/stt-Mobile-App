@@ -11,7 +11,6 @@ import { ScrollView } from 'react-native-gesture-handler';
 
 // styles
 import MainStyle from '../Style/Styles';
-// components
 import { LeftIconButton, TextButton } from '../components/Button';
 // Constants
 import { Color } from '../constants/Constants';

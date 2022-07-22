@@ -122,7 +122,7 @@ const InAppRegistration = ({ route, navigation }) => {
                 </View>
                 <View styles={styles.FormView}>
 
-                  
+
                     <View styles={styles.ColInput}>
                         <Text style={styles.labelInput}>First Name </Text>
                         <TextInput

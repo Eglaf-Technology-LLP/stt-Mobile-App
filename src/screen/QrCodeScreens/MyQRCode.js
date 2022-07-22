@@ -108,7 +108,7 @@ const MyQRCode = ({ navigation }) => {
               <AntDesign name="filter" size={18} color="red" />
               <Text style={styles.filter}>Filter</Text>
             </TouchableOpacity>
-            {/* 
+            {/*
             <View style={styles.buttonContainer3}>
               <LeftIconButtons
                 title={'filter'}
@@ -275,7 +275,7 @@ const MyQRCode = ({ navigation }) => {
                 <Text style={styles.icontext}>
                   <Entypo name="link" size={20} /> URL
                 </Text>
-               
+
               </View> */}
             </View>
           </Modal>
@@ -405,7 +405,7 @@ const styles = StyleSheet.create({
   },
   containerStyle: {
     backgroundColor: 'white',
-    
+
     borderRadius: 10,
   },
   modaltext: {

@@ -41,7 +41,7 @@ const TextPage = ({ navigation }) => {
             onPress={backButtonClick}>
             <AntDesign name="arrowleft" size={21} color={Color.black} />
           </Ripple>
-          
+
           <View>
             <View style={styles.icontextcontainer}>
               <Feather name="file-text" size={21} color={Color.black} />

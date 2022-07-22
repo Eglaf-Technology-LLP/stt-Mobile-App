@@ -202,7 +202,7 @@ const Mystuff_Detail = ({ route }) => {
                                     })
                                     : <>
                                         <Image
-                                            //source={require('../../assets/Images/Product/prod-1.png')}
+                                            //source={require('../assets/Images/Product/prod-1.png')}
                                             source={require("../../assets/Images/noproduct.jpg")}
                                             //source={{ uri: config.contentUrl.concat("",itemsObj1.filePath) }}
 
@@ -328,7 +328,7 @@ const Mystuff_Detail = ({ route }) => {
                                             ProductImageList.map((itemsObj1) => {
                                                 return <View style={styles.slide1}>
                                                     <Image
-                                                        //source={require('../../assets/Images/Product/prod-1.png')}
+                                                        //source={require('../assets/Images/Product/prod-1.png')}
                                                         source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
                                                         style={styles.docimage}
                                                     />
@@ -336,7 +336,7 @@ const Mystuff_Detail = ({ route }) => {
                                             })
                                             : <>
                                                 <Image
-                                                    //source={require('../../assets/Images/Product/prod-1.png')}
+                                                    //source={require('../assets/Images/Product/prod-1.png')}
                                                     source={require("../../assets/Images/noproduct.jpg")}
                                                     //source={{ uri: config.contentUrl.concat("",itemsObj1.filePath) }}
 
@@ -346,7 +346,7 @@ const Mystuff_Detail = ({ route }) => {
 
                                     {/* <View style={styles.slide1}>
                                         <Image
-                                            source={require('../../assets/Images/Product/prod-1.png')}
+                                            source={require('../assets/Images/Product/prod-1.png')}
                                             style={styles.docimage}
                                         />
 
@@ -359,7 +359,7 @@ const Mystuff_Detail = ({ route }) => {
                                     </View>
                                     <View style={styles.slide3}>
                                         <Image
-                                            source={require('../../assets/Images/Product/prod-3.png')}
+                                            source={require('../assets/Images/Product/prod-3.png')}
                                             style={styles.docimage}
                                         />
                                     </View> */}

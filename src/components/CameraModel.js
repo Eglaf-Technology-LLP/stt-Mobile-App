@@ -30,7 +30,7 @@ const CameraModel = prors => {
           </Pressable>
           <Image
             style={styles.LogoImage}
-            source={require('../assets/Images/Sttlogo.png')}
+           source={require('../assets/Images/Sttlogo.png')}
           />
         </View>
 

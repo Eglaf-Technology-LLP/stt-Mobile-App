@@ -1,0 +1,1 @@
+export const GetallCategory = 'api/Category/AppCategoryList?searchString='

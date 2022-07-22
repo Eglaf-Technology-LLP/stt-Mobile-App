@@ -1304,7 +1304,7 @@ const Product_Detail = ({ navigation }) => {
                         </View>
                       </List.Accordion>
                     </View>
-                    
+
                   </View>
                 </List.Section>
               </Surface>

@@ -192,7 +192,7 @@ const ScanHistory = ({ navigation }) => {
                 renderItem={({ item }) => (
                   <ScanHistoryItem
                     item={item}
-                    
+
                     onPressdelete={() => {
                       showModal();
                     }}
@@ -272,7 +272,7 @@ const ScanHistory = ({ navigation }) => {
   );
 };
 const styles = StyleSheet.create({
-  
+
   textcolor:{
     color: Color.black,
     fontSize: SIZES.font15,

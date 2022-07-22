@@ -125,18 +125,18 @@ const QrCode_Detail = ({ }) => {
                                     style={styles.dealImage}
                                 />
                             </View>
-                            <View style={styles.slide2}>
+                            {/* <View style={styles.slide2}>
                                 <Image
-                                    source={require('../../assets/Images/Product/prod-2.png')}
+                                    source={require('../assets/Images/Product/prod-1.png')}
                                     style={styles.dealImage}
                                 />
-                            </View>
-                            <View style={styles.slide3}>
+                            </View> */}
+                            {/* <View style={styles.slide3}>
                                 <Image
-                                    source={require('../../assets/Images/Product/prod-3.png')}
+                                    source={require('../assets/Images/Product/prod-1.png')}
                                     style={styles.dealImage}
                                 />
-                            </View>
+                            </View> */}
                         </Swiper>
                         <View style={styles.pos4}>
                             <TouchableOpacity
@@ -258,10 +258,10 @@ const QrCode_Detail = ({ }) => {
                                         />
                                     </View>
                                     <View style={styles.slide3}>
-                                        <Image
-                                            source={require('../../assets/Images/Product/prod-3.png')}
+                                        {/* <Image
+                                            source={require('../assets/Images/Product/prod-2.png')}
                                             style={styles.docimage}
-                                        />
+                                        /> */}
                                     </View>
                                 </Swiper>
                             </View>

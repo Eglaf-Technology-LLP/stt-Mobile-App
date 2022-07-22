@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
         fontSize: 18,
         color: 'black',
       },
-    
+
       modalheadertext: {
         fontSize: 15,
         color: Color.white,

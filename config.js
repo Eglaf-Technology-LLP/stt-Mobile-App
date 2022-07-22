@@ -6,3 +6,4 @@ export default {
 
 
 }
+export const baseURL = 'https://stt-api-dev.eagletechsolutions.uk/'

@@ -244,7 +244,7 @@ const MainCategory = ({ }) => {
               renderItem={({ item }) => (
                 <Subcategory
                   item={item}
-              
+
                 />)}
             />
           </View>

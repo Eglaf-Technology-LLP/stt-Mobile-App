@@ -236,7 +236,7 @@ const AddMyReminders = ({ navigation }) => {
               <View style={styles.flex2}>
                 <View style={styles.dealImagecontainer}>
                   <Image
-                    source={require('../../assets/Images/Product/prod-3.png')}
+                    source={require('../assets/Images/Product/prod-3.png')}
                     style={styles.dealImage}
                   />
                 </View>

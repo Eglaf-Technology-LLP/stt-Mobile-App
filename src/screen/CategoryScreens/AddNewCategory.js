@@ -4,37 +4,35 @@ import {
   StyleSheet,
   View,
   Text,
-  Image,
   TextInput,
-  FlatList,
   TouchableOpacity,
   SafeAreaView,
+  RefreshControl,
+  Platform,
+  Alert,
 } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 import { ScrollView } from 'react-native-gesture-handler';
 // styles
 import MainStyle from '../../Style/Styles';
 // iconsList
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
-import Entypo from 'react-native-vector-icons/Entypo';
-import Feather from 'react-native-vector-icons/Feather';
+
 import AntDesign from 'react-native-vector-icons/AntDesign';
 // components
 import { LeftIconButton } from '../../components/Button';
-import {
-  Button,
-  Menu,
-  Divider,
-  Provider,
-  Modal,
-  List,
-} from 'react-native-paper';
+
 import Ripple from 'react-native-material-ripple';
-import { Popover, usePopover } from 'react-native-modal-popover';
+
 // Constants
 import { Color, SIZES } from '../../constants/Constants';
 import config from '../../../config';
 import Loader from '../../components/Loader';
-const AddNewCategory = ({ navigation }) => {
+import { useSelector } from 'react-redux';
+import { checktegory, createCategory } from '../../app/Api/CategoryApi/api';
+const AddNewCategory = ({ route }) => {
+  const navigation = useNavigation();
+  const { user } = useSelector(state => state.userReducer);
   const backButtonClick = () => {
     navigation.goBack()
   }
@@ -45,6 +43,7 @@ const AddNewCategory = ({ navigation }) => {
   const [SubCategoryAddtimeError, setSubCategoryAddtimeError] = useState('');
   const [subcategorylistnew, setsubcategorylistnew] = useState(['']);
   const [viewLoading, setViewLoading] = useState(false);
+  const [isRefresh, SetIsRefresh] = useState(false)
 
   const onChangeMaincategory = (event) => {
     setMainCategoryError('');
@@ -97,7 +96,7 @@ const AddNewCategory = ({ navigation }) => {
   const SubCategoryaddClick = (e) => {
     setsubcategorylistnew(n => [...n, ""]);
   }
-  const createCategory = () => {
+  const createCategoryvalid = () => {
     setViewLoading(true);
     let retval = true;
     if (MainCategory === null || MainCategory === '' || MainCategory === undefined) {
@@ -120,71 +119,136 @@ const AddNewCategory = ({ navigation }) => {
       }
     }
     if (retval === true) {
-      AsyncStorage.getItem("UserId")
-        .then((value) => {
-          value = "620202488a12a21da0b536fe";
-          if (value !== "" && value != undefined && value != null) {
-            fetch(config.apiUrl + "Category/CheckCategory?id=" + '' + '&categoryName=' + MainCategory, {
-              method: "GET",
-              headers: {
-                "Content-Type": "application/json",
-                "userCompanyID": value,
-              },
-            }).then((resp1) => {
-              resp1.json().then((result) => {
-                if (result === false) {
-                  var data = {
-                    Name: MainCategory,
-                    SubCategoryList: subcategorylistnew,
-                    UserCompanyID: value,
-                    ParentID: '0',
-                  }
-                  fetch(config.apiUrl + "Category/CreateCategory",
-                    {
-                      method: "POST",
-                      headers: {
-                        'Content-Type': 'application/json',
-                        "userCompanyID": value,
-                      },
-                      body: JSON.stringify(data)
-                    }).then((result1) => {
-                      result1.json().then((resp) => {
-                        setViewLoading(false);
-                        if (resp != null) {
-                          CategoryClere();
-                          navigation.navigate('MyCategory');
-                        }
-                      })
-                    })
-                    .catch((error) => {
-                      console.error('There was an error!', error);
-                      setViewLoading(false);
-                    })
-                }
-                else {
-                  setViewLoading(false);
-                  console.error('There was an error!');
-                }
+      checkCategoryName()
+      // AsyncStorage.getItem("UserId")
+      //   .then((value) => {
+      //     value = "620202488a12a21da0b536fe";
+      //     if (value !== "" && value != undefined && value != null) {
+      //       fetch(config.apiUrl + "Category/CheckCategory?id=" + '' + '&categoryName=' + MainCategory, {
+      //         method: "GET",
+      //         headers: {
+      //           "Content-Type": "application/json",
+      //           "userCompanyID": value,
+      //         },
+      //       }).then((resp1) => {
+      //         resp1.json().then((result) => {
+      //           if (result === false) {
+      //             var data = {
+      //               Name: MainCategory,
+      //               SubCategoryList: subcategorylistnew,
+      //               UserCompanyID: value,
+      //               ParentID: '0',
+      //             }
+      //             fetch(config.apiUrl + "Category/CreateCategory",
+      //               {
+      //                 method: "POST",
+      //                 headers: {
+      //                   'Content-Type': 'application/json',
+      //                   "userCompanyID": value,
+      //                 },
+      //                 body: JSON.stringify(data)
+      //               }).then((result1) => {
+      //                 result1.json().then((resp) => {
+      //                   setViewLoading(false);
+      //                   if (resp != null) {
+      //                     CategoryClere();
+      //                     navigation.navigate('MyCategory');
+      //                   }
+      //                 })
+      //               })
+      //               .catch((error) => {
+      //                 console.error('There was an error!', error);
+      //                 setViewLoading(false);
+      //               })
+      //           }
+      //           else {
+      //             setViewLoading(false);
+      //             console.error('There was an error!');
+      //           }
 
-              });
-            });
+      //         });
+      //       });
 
-          }
-          else {
-            setViewLoading(false);
-          }
-        })
-      setViewLoading(false);
+      //     }
+      //     else {
+      //       setViewLoading(false);
+      //     }
+      //   })
+      // setViewLoading(false);
     }
     else {
       setViewLoading(false);
     }
   }
-  const GoToCategory = ()=>{
+  const CreateCategory = () => {
+    if (user !== null && user !== "" && user !== undefined) {
+
+      let CategoryModel = {
+        "Name": MainCategory,
+        "SubCategoryList": subcategorylistnew,
+        "UserCompanyID": user?.id,
+        "ParentID": '0',
+      }
+      setViewLoading(true);
+      console.log("user=>", user?.id)
+      createCategory(CategoryModel, user?.id, "")
+        .then((res) => {
+          SetIsRefresh(false)
+          setViewLoading(false);
+          console.log("create Category Res =>", res.data)
+          if (res?.data?._id !== null && res?.data?._id !== "" && res?.data?._id !== undefined) {
+            // backButtonClick();
+            GoToCategory()
+          }
+        })
+        .catch((err) => {
+          setViewLoading(false);
+          SetIsRefresh(false)
+          console.log("=====>", err)
+        })
+    }
+    else {
+      setViewLoading(false);
+      SetIsRefresh(false)
+    }
+  }
+  const checkCategoryName = () => {
+    if (user !== null && user !== "" && user !== undefined) {
+      setViewLoading(true);
+      console.log("user=>", user?.id)
+      checktegory(user?.id, MainCategory, "")
+        .then((res) => {
+          console.log("checkCategoryName Rea= ", res.data)
+          if (res.data === false) {
+            CreateCategory()
+          }
+          else if (res.data === true) {
+            Alert.alert("Category  already exists ")
+          }
+          else {
+            console.log("Error", res.data)
+            Alert.alert("Error", res.data)
+          }
+          SetIsRefresh(false)
+          setViewLoading(false);
+        })
+        .catch((err) => {
+          setViewLoading(false);
+          SetIsRefresh(false)
+          console.log("My Stuff=>", err)
+        })
+    }
+    else {
+      setViewLoading(false);
+      SetIsRefresh(false)
+    }
+  }
+
+  const GoToCategory = () => {
     CategoryClere();
     navigation.navigate('MyCategory');
   }
-  const CategoryClere =() =>{
+  const CategoryClere = () => {
     setMainCategory("")
     setMainCategoryError("");
     setSubCategory("");
@@ -251,7 +315,7 @@ const AddNewCategory = ({ navigation }) => {
               title={'Save'}
               color={Color.white}
               backgroundColor={Color.themeColor}
-              onPress={(e) => {createCategory()}}
+              onPress={(e) => { createCategoryvalid() }}
             />
           </View>
           <View style={styles.buttonContainer}>
@@ -259,7 +323,7 @@ const AddNewCategory = ({ navigation }) => {
               title={'Cancel'}
               color={Color.themeColor}
               backgroundColor={Color.white}
-              onPress={(e) => {GoToCategory()}}
+              onPress={(e) => { GoToCategory() }}
             />
           </View>
         </View>

@@ -1,4 +1,5 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   StyleSheet,
   RefreshControl,
@@ -10,6 +11,7 @@ import {
   Pressable,
   Linking,
   Share,
+  Clipboard
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -31,6 +33,8 @@ import YoutubePlayer from 'react-native-youtube-iframe';
 import MainStyle from '../Style/Styles';
 // Constants
 import { SIZES, Color } from '../constants/Constants';
+import config from '../../config';
+// import Loader from '../../components/Loader';
 // components
 import {
   LeftIconButton,
@@ -41,76 +45,25 @@ import {
 } from '../components/Button';
 import { ProductItem } from '../components/Items';
 import { VideoPlayerModal } from '../components/VideoPlayerModal';
+import { Accordion } from 'react-native-paper/lib/typescript/components/List/List';
 
 
-const colordata = [
-  { label: 'Red', value: '1' },
-  { label: 'Orange', value: '2' },
-  { label: 'Yellow', value: '3' },
-  { label: 'Green', value: '4' },
-  { label: 'Blue', value: '5' },
-  { label: 'Indigo ', value: '6' },
-  { label: 'Violet ', value: '7' },
-];
-const sizedata = [
-  { label: 'S', value: '1' },
-  { label: 'M', value: '2' },
-  { label: 'L', value: '3' },
-  { label: 'XL', value: '4' },
-  { label: 'XXL', value: '5' },
-
-];
-
-
-
-const Product_Detail = ({ navigation }) => {
+const Product_Detail = ({ navigation, route }) => {
+  const [ProductID, setProductID] = useState(route.params.ProductID);
   const [iscertificate, setcertificate] = useState(false);
   const opencertificate = () => {
     setcertificate(!iscertificate);
   };
+  useEffect(() => {
+    GetProductDetlis(ProductID);
+    const unsubscribe = navigation.addListener('focus', () => {
+      GetProductDetlis(ProductID);
+    });
+    return unsubscribe;
+  }, []);
+
   const onChangeSearch = query => setSearchQuery(query);
-  const [ProductData, setProductData] = useState([
-    {
-      id: '1',
-      image: require('../assets/Images/Product/prod-1.png'),
-      Title: 'Full Sleeve Printed T-Shirt',
-      OldPrice: '$ 99',
-      Price: '$ 299',
-      Discount: '20%',
-    },
-    {
-      id: '2',
-      image: require('../assets/Images/Product/prod-2.png'),
-      Title: 'Half sleeve Rib T-shirt(TJL)',
-      Price: '259',
-      OldPrice: '$ 99',
-      Discount: '13%',
-    },
-    {
-      id: '3',
-      image: require('../assets/Images/Product/prod-3.png'),
-      Title: 'Half sleeve Rib T-shirt(TJL)',
-      OldPrice: '$ 99',
-      Price: '259',
-      Discount: '13%',
-    },
-    {
-      id: '3',
-      image: require('../assets/Images/Product/prod-4.png'),
-      Title: 'Half sleeve Rib T-shirt(TJL)',
-      OldPrice: '$ 99',
-      Price: '259',
-      Discount: '13%',
-    },
-    {
-      id: '4',
-      image: require('../assets/Images/Product/prod-1.png'),
-      Title: 'Full sleeve New Febric T-shirt',
-      OldPrice: '$ 150',
-      Price: '200',
-      Discount: '15%',
-    },
-  ]);
+
   const onCardClick = () => {
     navigation.navigate('Product_Detail');
   };
@@ -195,17 +148,124 @@ const Product_Detail = ({ navigation }) => {
   const renderItem = (item) => {
     return (
       <View style={styles.item}>
-        <Text style={styles.textItem}>{item.label}</Text>
+        <Text style={styles.textItem}>{item.value}</Text>
       </View>
     );
   };
+
+  const [ProductName, setProductName] = useState('');
+  const [ProductCategory, setProductCategory] = useState('');
+  const [ProductSubcategory, setProductSubcategory] = useState('');
+  const [ProductRemark, setProductRemark] = useState('');
+  const [ProductPrice, setProductPrice] = useState('0');
+  const [currencySymbol, setcurrencySymbol] = useState('');
+
+  const [ProductPurchaseDate, setProductPurchaseDate] = useState('');
+  const [ProductExpiryDate, setProductExpiryDate] = useState('');
+  const [ProductImageList, setProductImageList] = useState([]);
+  const [ProductDocumentList, setProductDocumentList] = useState([]);
+  const [ProductReminderList, setProductReminderList] = useState([]);
+  const [viewLoading, setViewLoading] = useState(false);
+  const [RelatedProductList, setRelatedProductList] = useState([]);
+  const [AccordinoList, setAccordinoList] = useState([]);
+  const [colordataList, setColorDataList] = useState([]);
+  // const [sizedata, setSizeData] = useState([]);
+  const [CertificateList, setCertificateList] = useState([]);
+  const [AttributeList, setAttributeList] = useState([]);
+  const [Wishlist, setWishlist] = useState('');
+
+
+  const handelurl = (item) => {
+    if (item.slice(0, 4) === 'http') {
+      Linking.openURL(item);
+    }
+    else {
+      Linking.openURL("https://" + item)
+    }
+  }
+  const GetProductDetlis = (ProductIDObj) => {
+    console.log('ProductobgID', ProductIDObj)
+    if (ProductIDObj != null && ProductIDObj != "" && ProductIDObj != "undefined") {
+      setViewLoading(true);
+      AsyncStorage.getItem("UserId")
+        .then((value) => {
+          value = "620202488a12a21da0b536fe";
+          if (value !== "" && value != undefined && value != null) {
+            fetch(config.apiUrl + "ArticleProduct/AppById?id=" + ProductIDObj,
+              {
+                method: "GET",
+                headers: {
+                  'Content-Type': 'application/json',
+                  "userCompanyID": value,
+                },
+              })
+              .then((resp) => {
+                resp.json().then((result) => {
+                  setViewLoading(false);
+                  console.log('parkashPraveen', result)
+                  if (result !== null) {
+                    setProductName(result.articleName);
+                    if (result.categorydetail != null && result.categorydetail != "") {
+                      setProductCategory(result.categorydetail.name);
+                      if (result.subCategoryDetail != null && result.subCategoryDetail != "") {
+                        setProductSubcategory(result.subCategoryDetail.name);
+                      }
+                    }
+                    setProductRemark(result.remarks);
+                    setProductPrice(result.regularPrice);
+                    setcurrencySymbol(result.currencyDetail);
+                    setProductPurchaseDate(result.purchaseDate);
+                    setProductExpiryDate(result.warrantyExpiryDate);
+                    setProductImageList(result.articleImage);
+                    setProductDocumentList(result.aarticleProductSegment);
+                    setProductReminderList(result.alarmReminderList);
+                    setRelatedProductList(result.relatedproduct);
+                    setColorDataList(result.attributeValueMappingList);
+                    setAccordinoList(result.aarticleProductSegment);
+                    setCertificateList(result.certificateDetail);
+                    setAttributeList(result.articleAttribute);
+                    setWishlist(result.ismyWishList)
+                  }
+                  else {
+                  }
+                });
+              }).catch((error) => {
+                setViewLoading(false);
+              });
+
+          }
+          else {
+            setViewLoading(false);
+          }
+        })
+    }
+  }
+
+  // const colordata = [];
+  // {
+  //   colordataList != null ?
+  //     colordataList.map((itemsObj1) => {
+  //       console.log('relateProductList', itemsObj1)
+  //       var tep = {
+  //         label: itemsObj1.attributeValue2,
+  //         value: itemsObj1._id
+  //       }
+  //       colordata.push(tep)
+  //     })
+  //     : <></>
+  // }
+  // const drodownvaluelist =()=>{
+  //   setattributevalue=(drodownvaluelist)
+  // }
+  // const [attributevalue,setattributevalue ]= useState([])
+
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
       <ScrollView>
         <View style={styles.container}>
           <View style={styles.header}>
             <Ripple
-            onPress={backButtonClick}
+              onPress={backButtonClick}
               style={styles.backarrow}>
               <AntDesign name="arrowleft" size={21} color={Color.black} />
             </Ripple>
@@ -233,7 +293,19 @@ const Product_Detail = ({ navigation }) => {
                   padding: 0,
                   margin: 0,
                 }}>
-                <View style={styles.slide1}>
+                {
+                  ProductImageList != null ?
+                    ProductImageList.map((itemsObj1) => (
+                      <View style={styles.slide1}>
+                        <Image
+                          source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
+                          style={styles.dealImage}
+                        />
+                      </View>
+                    ))
+                    : <></>
+                }
+                {/* <View style={styles.slide1}>
                   <Image
                     source={require('../assets/Images/Product/prod-1.png')}
                     style={styles.dealImage}
@@ -250,7 +322,7 @@ const Product_Detail = ({ navigation }) => {
                     source={require('../assets/Images/Product/prod-3.png')}
                     style={styles.dealImage}
                   />
-                </View>
+                </View> */}
               </Swiper>
               <View style={styles.pos4}>
                 <TouchableOpacity
@@ -277,9 +349,9 @@ const Product_Detail = ({ navigation }) => {
                 </View>
                 <View style={styles.editiconbtn}>
                   <TouchableOpacity
-                    onPress={() => setHidePass2(!hidePass2)}>
+                    onPress={() => setWishlist(!Wishlist)}>
                     <MaterialCommunityIcons
-                      name={hidePass2 ? 'heart' : 'heart-outline'}
+                      name={Wishlist ? 'heart-outline' : 'heart'}
                       size={20}
                       color={Color.pink} />
                   </TouchableOpacity>
@@ -317,9 +389,9 @@ const Product_Detail = ({ navigation }) => {
               <View style={styles.row}>
                 <View style={styles.maintitlecontainer}>
                   <Text style={styles.maintitle}>
-                    Plus Yellow Printed Below Knee Dress
+                    {ProductName}
                   </Text>
-                  <Text style={styles.pricevalue}>₹ 299</Text>
+                  <Text style={styles.pricevalue}>{ProductPrice} {currencySymbol.otherName}</Text>
                 </View>
 
                 <View style={styles.logoWrapper}>
@@ -331,64 +403,71 @@ const Product_Detail = ({ navigation }) => {
               </View>
 
               <View style={styles.textboxvontainer}>
-                <View style={{ width: '48%' }}>
-                  <Text style={styles.sizeText}>Select Color</Text>
-                  <Dropdown
-                    style={styles.Textbox}
-                    containerStyle={styles.containerStyle}
-                    // style={[styles.dropdown, isFocus && {borderColor: 'blue'}]}
-                    placeholderStyle={styles.placeholderStyle}
-                    selectedTextStyle={styles.selectedTextStyle}
-                    inputSearchStyle={styles.inputSearchStyle}
-                    iconStyle={styles.iconStyle}
-                    data={colordata}
-                    search={false}
-                    maxHeight={200}
-                    labelField="label"
-                    valueField="value"
-                    placeholder={!isColor ? 'Select item' : '...'}
-                    searchPlaceholder="Search..."
-                    value={color}
-                    onFocus={() => setIsColor(true)}
-                    onBlur={() => setIsColor(false)}
-                    renderItem={renderItem}
-                    onChange={item => {
-                      setColor(item.value);
-                      setIsColor(false);
-                    }}
-                  />
-                </View>
-                <View style={{ width: '48%' }}>
-                  <View style={styles.alignSpace}>
-                    <Text style={styles.sizeText}>Select Size</Text>
+                {AttributeList !== null ? AttributeList.map((Attribute) => (
+                  <View style={{ width: '48%' }}>
+                    <Text style={styles.sizeText}>{Attribute.attributeName}</Text>
+                    <Dropdown
+                      style={styles.Textbox}
+                      containerStyle={styles.containerStyle}
+                      // style={[styles.dropdown, isFocus && {borderColor: 'blue'}]}
+                      placeholderStyle={styles.placeholderStyle}
+                      selectedTextStyle={styles.selectedTextStyle}
+                      inputSearchStyle={styles.inputSearchStyle}
+                      iconStyle={styles.iconStyle}
+                      selectedTextProps={false}
+                      data={Attribute.articleAttributeValue}
+                      search={false}
+                      maxHeight={200}
+                      labelField="value"
+                      valueField="label"
+                      placeholder={!isColor ? 'Select item' : '...'
+                      }
+                      searchPlaceholder="Search..."
+                      value={color}
+                      onFocus={() => setIsColor(true)}
+                      onBlur={() => setIsColor(false)}
+                      renderItem={renderItem}
+                      onChange={item => {
+                        console.log('Praveenhhfdfghb', item)
+                        setColor(item.value);
+                        setIsColor(false);
+                      }}
+                    // onChange={renderItem}
+                    />
+
                   </View>
-                  <Dropdown
-                    style={styles.Textbox}
-                    containerStyle={styles.containerStyle}
-                    renderItem={renderItem}
-                    placeholderStyle={styles.placeholderStyle}
-                    selectedTextStyle={styles.selectedTextStyle}
-                    inputSearchStyle={styles.inputSearchStyle}
-                    iconStyle={styles.iconStyle}
-                    data={sizedata}
-                    search={false}
-                    maxHeight={200}
-                    labelField="label"
-                    valueField="value"
-                    placeholder={!isSize ? 'Select item' : '...'}
-                    searchPlaceholder="Search..."
-                    value={Size}
-                    onFocus={() => setIsSize(true)}
-                    onBlur={() => setIsSize(false)}
-                    onChange={item => {
-                      setSize(item.value);
-                      setIsSize(false);
-                    }}
-                  />
-                </View>
+                )) : <></>}
+
               </View>
 
-
+              {/* <View style={{ width: '48%' }}>
+                <View style={styles.alignSpace}>
+                  <Text style={styles.sizeText}>Select Size</Text>
+                </View>
+                <Dropdown
+                  style={styles.Textbox}
+                  containerStyle={styles.containerStyle}
+                  renderItem={renderItem}
+                  placeholderStyle={styles.placeholderStyle}
+                  selectedTextStyle={styles.selectedTextStyle}
+                  inputSearchStyle={styles.inputSearchStyle}
+                  iconStyle={styles.iconStyle}
+                  data={sizedata}
+                  search={false}
+                  maxHeight={200}
+                  labelField="label"
+                  valueField="value"
+                  placeholder={!isSize ? 'Select item' : '...'}
+                  searchPlaceholder="Search..."
+                  value={Size}
+                  onFocus={() => setIsSize(true)}
+                  onBlur={() => setIsSize(false)}
+                  onChange={item => {
+                    setSize(item.value);
+                    setIsSize(false);
+                  }}
+                />
+              </View> */}
 
               <View style={styles.flex1}>
                 <Modal isVisible={sizeModalVisible}>
@@ -455,10 +534,10 @@ const Product_Detail = ({ navigation }) => {
                 <HorizontalButton
                   title={'Wishlist'}
                   height={85}
-                  icon={hearthidePass ? 'heart-outline' : 'heart'}
-                  backgroundColor={hearthidePass ? Color.white : Color.pink}
-                  color={hearthidePass ? Color.pink : Color.white}
-                  onPress={() => setheartHidePass(!hearthidePass)}
+                  icon={Wishlist ? 'heart-outline' : 'heart'}
+                  backgroundColor={Wishlist ? Color.white : Color.pink}
+                  color={Wishlist ? Color.pink : Color.white}
+                  onPress={() => setWishlist(!Wishlist)}
                 />
               </View>
               <View style={styles.btncontainer}>
@@ -494,695 +573,301 @@ const Product_Detail = ({ navigation }) => {
             </View>
 
             <View>
+
               <Surface style={styles.surface}>
                 <List.Section style={styles.bgExpandBox}>
                   <View>
-                    <List.Accordion
-                      title="Details"
-                      style={[styles.ExpandBox, styles.mb10]}
-                      titleStyle={styles.ExpandTitle}>
-                      <View style={styles.center1}>
-                        <Swiper
-                          style={styles.wrapper1}
-                          index={0}
-                          showsPagination={true}
-                          activeDotColor="yellow"
-                          automaticallyAdjustContentInsets={true}
-                          scrollsToTop={true}
-                          dotStyle={{
-                            width: 10,
-                            height: 10,
-                            borderRadius: 15,
-                            marginHorizontal: 10,
-                            padding: 0,
-                            margin: 0,
-                          }}>
-                          <View style={styles.slide1}>
-                            <Image
-                              source={require('../assets/Images/Product/prod-1.png')}
-                              style={styles.dealImage1}
-                            />
-                          </View>
-                          <View style={styles.slide2}>
-                            <Image
-                              source={require('../assets/Images/Product/prod-2.png')}
-                              style={styles.dealImage1}
-                            />
-                          </View>
-                          <View style={styles.slide3}>
-                            <Image
-                              source={require('../assets/Images/Product/prod-3.png')}
-                              style={styles.dealImage1}
-                            />
-                          </View>
-                        </Swiper>
-                      </View>
-                      <View style={styles.DescWrapper}>
-                        <Text style={styles.DetailParagraph}>
-                          The Nike Air Max 270 React ENG combines a full-length
-                          React foam midsole with a 270 Max Air unit for
-                          unrivaled comfort and a striking visual experience.The
-                          Nike Air Max 270 React ENG combines a full-length
-                          React foam midsole with a 270 Max Air unit for
-                          unrivaled comfort and a striking visual experience.
-                        </Text>
-                      </View>
-                      <View style={{ paddingBottom: 10 }}>
-                        <View style={styles.mb10}>
+                    {
+                      AccordinoList !== null ?
+                        AccordinoList.map((ListDetails) => (
+                          console.log('listdescriptionPraveen', ListDetails),
                           <List.Accordion
-                            title="Know more"
-                            style={styles.ExpandSubBox}
-                            titleStyle={styles.ExpandSubTitle}>
-                            <View style={styles.KnowMoreWraper}>
-                              <View style={styles.KnowMoreRow}>
-                                <View style={styles.width50}>
+                            title={ListDetails.title}
+                            style={[styles.ExpandBox, styles.mb10]}
+                            titleStyle={styles.ExpandTitle}>
+                            <View style={styles.center1}>
+                              <Swiper
+                                style={styles.wrapper1}
+                                index={0}
+                                showsPagination={true}
+                                activeDotColor="yellow"
+                                automaticallyAdjustContentInsets={true}
+                                scrollsToTop={true}
+                                dotStyle={{
+                                  width: 10,
+                                  height: 10,
+                                  borderRadius: 15,
+                                  marginHorizontal: 10,
+                                  padding: 0,
+                                  margin: 0,
+                                }}>
+                                {
+                                  ListDetails.articleSegmentImageList !== null ?
+                                    ListDetails.articleSegmentImageList.map((accordionimagelist) => (
+                                      <View style={styles.slide1}>
+                                        <Image
+                                          source={{ uri: config.contentUrl.concat("", accordionimagelist.filePath) }}
+                                          style={styles.dealImage1}
+                                        />
+                                      </View>
+                                    ))
+                                    : <><Image source={require('../assets/Images/Product/prod-1.png')} style={styles.dealImage1}
+                                    /></>}
+                                {/* <View style={styles.slide2}>
                                   <Image
-                                    source={require('../assets/Images/Know3.png')}
-                                    style={styles.KnowMoreImg}
+                                    source={require('../assets/Images/Product/prod-2.png')}
+                                    style={styles.dealImage1}
                                   />
-                                  <Text style={styles.KnowMoreTitle}>
-                                    Bio Cottonnn
-                                  </Text>
-                                  <TouchableOpacity
-                                    style={styles.YoutubeModal}
-                                    onPress={GreenWashesModal}>
-                                    <Ionicons
-                                      name="ios-logo-youtube"
-                                      size={35}
-                                      color="#FF0000"
-                                    />
-                                  </TouchableOpacity>
                                 </View>
-                                <VideoPlayerModal
-                                  visible={isGreenWashesModal}
-                                  onPressclose={GreenWashesModal}
-                                  videoId={'iee2TATGMyI'}
-                                  play={playing}
-                                  onChangeState={onStateChange}
-                                />
-                                <View style={styles.width50}>
+                                <View style={styles.slide3}>
                                   <Image
-                                    source={require('../assets/Images/Know2.png')}
-                                    style={styles.KnowMoreImg}
+                                    source={require('../assets/Images/Product/prod-3.png')}
+                                    style={styles.dealImage1}
                                   />
-                                  <Text style={styles.KnowMoreTitle}>
-                                    Sustainable Textiles
-                                  </Text>
-                                  <TouchableOpacity
-                                    style={styles.YoutubeModal}
-                                    onPress={GreenWashesModal}>
-                                    <Ionicons
-                                      name="ios-logo-youtube"
-                                      size={35}
-                                      color="#FF0000"
-                                    />
-                                  </TouchableOpacity>
-                                </View>
-                                <VideoPlayerModal
-                                  visible={isGreenWashesModal}
-                                  onPressclose={GreenWashesModal}
-                                  videoId={'iee2TATGMyI'}
-                                  play={playing}
-                                  onChangeState={onStateChange}
-                                />
-                                <View style={styles.width50}>
-                                  <Image
-                                    source={require('../assets/Images/Know1.png')}
-                                    style={styles.KnowMoreImg}
-                                  />
-                                  <Text style={styles.KnowMoreTitle}>
-                                    Green Washes
-                                  </Text>
-                                  <TouchableOpacity
-                                    style={styles.YoutubeModal}
-                                    onPress={GreenWashesModal}>
-                                    <Ionicons
-                                      name="ios-logo-youtube"
-                                      size={35}
-                                      color="#FF0000"
-                                    />
-                                  </TouchableOpacity>
-                                </View>
-                                <VideoPlayerModal
-                                  visible={isGreenWashesModal}
-                                  onPressclose={GreenWashesModal}
-                                  videoId={'iee2TATGMyI'}
-                                  play={playing}
-                                  onChangeState={onStateChange}
-                                />
-                              </View>
+                                </View> */}
+                              </Swiper>
                             </View>
-                          </List.Accordion>
-                        </View>
-                        <View style={styles.mb10}>
-                          <List.Accordion
-                            title="Read further"
-                            style={styles.ExpandSubBox}
-                            titleStyle={styles.ExpandSubTitle}>
-                            <View style={styles.ExploreWraper}>
-                              <View style={styles.KnowMoreRow}>
-                                <View style={styles.width50}>
-                                  <Image
-                                    source={require('../assets/Images/pdf.png')}
-                                    style={styles.ReadMoreimg}
-                                  />
-                                  <Text style={styles.KnowMoreTitle}>
-                                    Organic CottonBlog
-                                  </Text>
-                                </View>
-                                <View style={styles.width50}>
-                                  <Image
-                                    source={require('../assets/Images/pdf.png')}
-                                    style={styles.ReadMoreimg}
-                                  />
-                                  <Text style={styles.KnowMoreTitle}>
-                                    Sustainability report
-                                  </Text>
-                                </View>
-                              </View>
+                            <View style={styles.DescWrapper}>
+                              <Text style={styles.DetailParagraph}>
+                                {ListDetails.description}
+                              </Text>
+                              {/* <Text style={styles.DetailParagraph}>
+                                The Nike Air Max 270 React ENG combines a full-length
+                                React foam midsole with a 270 Max Air unit for
+                                unrivaled comfort and a striking visual experience.The
+                                Nike Air Max 270 React ENG combines a full-length
+                                React foam midsole with a 270 Max Air unit for
+                                unrivaled comfort and a striking visual experience.
+                              </Text> */}
                             </View>
-                          </List.Accordion>
-                        </View>
-                        <View style={styles.mb10}>
-                          <List.Accordion
-                            title="Explore further"
-                            style={styles.ExpandSubBox}
-                            titleStyle={styles.ExpandSubTitle}>
-                            <View style={styles.AllLinksWrapper}>
-                              <View style={styles.Link}>
-                                <Pressable
-                                  onPress={() =>
-                                    Linking.openURL('https://www.biocotton.com')
-                                  }>
-                                  <Text style={styles.LinkCopy}>
-                                    www.biocotton.com
-                                  </Text>
-                                </Pressable>
-                                <TouchableOpacity
-                                  onPress={onToggleSnackBar}
-                                  style={styles.CopiedIcon}>
-                                  <MaterialIcons
-                                    name="content-copy"
-                                    size={22}
-                                    color={Color.white}
-                                  />
-                                </TouchableOpacity>
-                              </View>
-                              <View style={styles.Link}>
-                                <Pressable
-                                  onPress={() =>
-                                    Linking.openURL(
-                                      'https://www.oeko-tex.com/en/',
-                                    )
-                                  }>
-                                  <Text style={styles.LinkCopy}>
-                                    www.okotex.com
-                                  </Text>
-                                </Pressable>
-                                <Card
-                                  onPress={onToggleSnackBar}
-                                  style={styles.CopiedIcon}>
-                                  <MaterialIcons
-                                    name="content-copy"
-                                    size={22}
-                                    color={Color.white}
-                                  />
-                                </Card>
-                              </View>
-                            </View>
-                          </List.Accordion>
-                        </View>
+                            <View style={{ paddingBottom: 10 }}>
+                              <View style={styles.mb10}>
+                                <List.Accordion
+                                  title="Know more"
+                                  style={styles.ExpandSubBox}
+                                  titleStyle={styles.ExpandSubTitle}>
+                                  <View style={styles.KnowMoreWraper}>
+                                    <View style={styles.KnowMoreRow}>
+                                      {/* <View style={styles.width50}>
+                                        <Image
+                                          source={require('../assets/Images/Know3.png')}
+                                          style={styles.KnowMoreImg}
+                                        />
+                                        <Text style={styles.KnowMoreTitle}>
+                                          Bio Cottonnn
+                                        </Text>
+                                        <TouchableOpacity
+                                          style={styles.YoutubeModal}
+                                          onPress={GreenWashesModal}>
+                                          <Ionicons
+                                            name="ios-logo-youtube"
+                                            size={35}
+                                            color="#FF0000"
+                                          />
+                                        </TouchableOpacity>
+                                      </View>
+                                      <VideoPlayerModal
+                                        visible={isGreenWashesModal}
+                                        onPressclose={GreenWashesModal}
+                                        videoId={'iee2TATGMyI'}
+                                        play={playing}
+                                        onChangeState={onStateChange}
+                                      />
+                                      <View style={styles.width50}>
+                                        <Image
+                                          source={require('../assets/Images/Know2.png')}
+                                          style={styles.KnowMoreImg}
+                                        />
+                                        <Text style={styles.KnowMoreTitle}>
+                                          Sustainable Textiles
+                                        </Text>
+                                        <TouchableOpacity
+                                          style={styles.YoutubeModal}
+                                          onPress={GreenWashesModal}>
+                                          <Ionicons
+                                            name="ios-logo-youtube"
+                                            size={35}
+                                            color="#FF0000"
+                                          />
+                                        </TouchableOpacity>
+                                      </View>
+                                      <VideoPlayerModal
+                                        visible={isGreenWashesModal}
+                                        onPressclose={GreenWashesModal}
+                                        videoId={'iee2TATGMyI'}
+                                        play={playing}
+                                        onChangeState={onStateChange}
+                                      /> */}
+                                      {
+                                        ListDetails.articleVideoList !== null ?
+                                          ListDetails.articleVideoList.map((accordionVideotlist) => (
+                                            // console.log('accordionlistimage', accordionVideotlist),
+                                            <View style={styles.width50}>
+                                              <Image
+                                                source={{ uri: config.contentUrl.concat("", accordionVideotlist.filePath) }}
+                                                // source={require('../assets/Images/Know1.png')}
+                                                style={styles.KnowMoreImg}
+                                              />
+                                              <Text style={styles.KnowMoreTitle}>
+                                                {accordionVideotlist.originalFileName}
+                                              </Text>
+                                              <TouchableOpacity
+                                                style={styles.YoutubeModal}
+                                                onPress={GreenWashesModal}>
+                                                <Ionicons
+                                                  name="ios-logo-youtube"
+                                                  size={35}
+                                                  color="#FF0000"
+                                                />
+                                              </TouchableOpacity>
 
-                      </View>
-                    </List.Accordion>
-                    <List.Accordion
-                      title="Material"
-                      style={[styles.ExpandBox, styles.mb10]}
-                      titleStyle={styles.ExpandTitle}>
-                      <View style={styles.center1}>
-                        <Swiper
-                          style={styles.wrapper1}
-                          index={0}
-                          showsPagination={true}
-                          activeDotColor="yellow"
-                          automaticallyAdjustContentInsets={true}
-                          scrollsToTop={true}
-                          dotStyle={{
-                            width: 10,
-                            height: 10,
-                            borderRadius: 15,
-                            marginHorizontal: 10,
-                            padding: 0,
-                            margin: 0,
-                          }}>
-                          <View style={styles.slide1}>
-                            <Image
-                              source={require('../assets/Images/Product/prod-1.png')}
-                              style={styles.dealImage1}
-                            />
-                          </View>
-                          <View style={styles.slide2}>
-                            <Image
-                              source={require('../assets/Images/Product/prod-2.png')}
-                              style={styles.dealImage1}
-                            />
-                          </View>
-                          <View style={styles.slide3}>
-                            <Image
-                              source={require('../assets/Images/Product/prod-3.png')}
-                              style={styles.dealImage1}
-                            />
-                          </View>
-                        </Swiper>
-                      </View>
-                      <View style={styles.DescWrapper}>
-                        <Text style={styles.DetailParagraph}>
-                          The Nike Air Max 270 React ENG combines a full-length
-                          React foam midsole with a 270 Max Air unit for
-                          unrivaled comfort and a striking visual experience.The
-                          Nike Air Max 270 React ENG combines a full-length
-                          React foam midsole with a 270 Max Air unit for
-                          unrivaled comfort and a striking visual experience.
-                        </Text>
-                      </View>
-                      <View style={{ paddingBottom: 10 }}>
-                        <View style={styles.mb10}>
-                          <List.Accordion
-                            title="Know more"
-                            style={styles.ExpandSubBox}
-                            titleStyle={styles.ExpandSubTitle}>
-                            <View style={styles.KnowMoreWraper}>
-                              <View style={styles.KnowMoreRow}>
-                                <View style={styles.width50}>
-                                  <Image
-                                    source={require('../assets/Images/Know3.png')}
-                                    style={styles.KnowMoreImg}
-                                  />
-                                  <Text style={styles.KnowMoreTitle}>
-                                    Bio Cottonnn
-                                  </Text>
-                                  <TouchableOpacity
-                                    style={styles.YoutubeModal}
-                                    onPress={GreenWashesModal}>
-                                    <Ionicons
-                                      name="ios-logo-youtube"
-                                      size={35}
-                                      color="#FF0000"
-                                    />
-                                  </TouchableOpacity>
-                                </View>
-                                <VideoPlayerModal
-                                  visible={isGreenWashesModal}
-                                  onPressclose={GreenWashesModal}
-                                  videoId={'iee2TATGMyI'}
-                                  play={playing}
-                                  onChangeState={onStateChange}
-                                />
-                                <View style={styles.width50}>
-                                  <Image
-                                    source={require('../assets/Images/Know2.png')}
-                                    style={styles.KnowMoreImg}
-                                  />
-                                  <Text style={styles.KnowMoreTitle}>
-                                    Sustainable Textiles
-                                  </Text>
-                                  <TouchableOpacity
-                                    style={styles.YoutubeModal}
-                                    onPress={GreenWashesModal}>
-                                    <Ionicons
-                                      name="ios-logo-youtube"
-                                      size={35}
-                                      color="#FF0000"
-                                    />
-                                  </TouchableOpacity>
-                                </View>
-                                <VideoPlayerModal
-                                  visible={isGreenWashesModal}
-                                  onPressclose={GreenWashesModal}
-                                  videoId={'iee2TATGMyI'}
-                                  play={playing}
-                                  onChangeState={onStateChange}
-                                />
-                                <View style={styles.width50}>
-                                  <Image
-                                    source={require('../assets/Images/Know1.png')}
-                                    style={styles.KnowMoreImg}
-                                  />
-                                  <Text style={styles.KnowMoreTitle}>
-                                    Green Washes
-                                  </Text>
-                                  <TouchableOpacity
-                                    style={styles.YoutubeModal}
-                                    onPress={GreenWashesModal}>
-                                    <Ionicons
-                                      name="ios-logo-youtube"
-                                      size={35}
-                                      color="#FF0000"
-                                    />
-                                  </TouchableOpacity>
-                                </View>
-                                <VideoPlayerModal
-                                  visible={isGreenWashesModal}
-                                  onPressclose={GreenWashesModal}
-                                  videoId={'iee2TATGMyI'}
-                                  play={playing}
-                                  onChangeState={onStateChange}
-                                />
+                                              <VideoPlayerModal
+                                                visible={isGreenWashesModal}
+                                                onPressclose={GreenWashesModal}
+                                                videoId={'iee2TATGMyI'}
+                                                play={playing}
+                                                onChangeState={onStateChange}
+                                              />
+                                            </View>
+                                          )) : <></>}
+                                    </View>
+                                  </View>
+                                </List.Accordion>
                               </View>
-                            </View>
-                          </List.Accordion>
-                        </View>
-                        <View style={styles.mb10}>
-                          <List.Accordion
-                            title="Read further"
-                            style={styles.ExpandSubBox}
-                            titleStyle={styles.ExpandSubTitle}>
-                            <View style={styles.ExploreWraper}>
-                              <View style={styles.KnowMoreRow}>
-                                <View style={styles.width50}>
-                                  <Image
-                                    source={require('../assets/Images/pdf.png')}
-                                    style={styles.ReadMoreimg}
-                                  />
-                                  <Text style={styles.KnowMoreTitle}>
-                                    Organic CottonBlog
-                                  </Text>
-                                </View>
-                                <View style={styles.width50}>
-                                  <Image
-                                    source={require('../assets/Images/pdf.png')}
-                                    style={styles.ReadMoreimg}
-                                  />
-                                  <Text style={styles.KnowMoreTitle}>
-                                    Sustainability report
-                                  </Text>
-                                </View>
+                              <View style={styles.mb10}>
+                                <List.Accordion
+                                  title="Read further"
+                                  style={styles.ExpandSubBox}
+                                  titleStyle={styles.ExpandSubTitle}>
+                                  <View style={styles.ExploreWraper}>
+                                    <View style={styles.KnowMoreRow}>
+                                      {
+                                        ListDetails.articleDocumentList !== null ?
+                                          ListDetails.articleDocumentList.map((accordionDocumentlist) => (
+                                            // console.log('accordionlistimage', accordionDocumentlist),
+                                            <View style={styles.width50}>
+                                              {accordionDocumentlist.fileExtension === '.pdf' ? <Image
+                                                source={require('../assets/Images/pdf.png')}
+                                                style={styles.ReadMoreimg}
+                                              /> : <> <Image
+                                                source={{ uri: config.contentUrl.concat("", accordionDocumentlist.filePath) }}
+                                                style={styles.ReadMoreimg}
+                                              /></>}
+                                              <Text style={styles.KnowMoreTitle}>
+                                                {accordionDocumentlist.originalFileName}
+                                              </Text>
+                                            </View>
+                                          ))
+                                          : <></>}
+                                    </View>
+                                  </View>
+                                </List.Accordion>
                               </View>
-                            </View>
-                          </List.Accordion>
-                        </View>
-                        <View style={styles.mb10}>
-                          <List.Accordion
-                            title="Explore further"
-                            style={styles.ExpandSubBox}
-                            titleStyle={styles.ExpandSubTitle}>
-                            <View style={styles.AllLinksWrapper}>
-                              <View style={styles.Link}>
-                                <Pressable
-                                  onPress={() =>
-                                    Linking.openURL('https://www.biocotton.com')
-                                  }>
-                                  <Text style={styles.LinkCopy}>
-                                    www.biocotton.com
-                                  </Text>
-                                </Pressable>
-                                <TouchableOpacity
-                                  onPress={onToggleSnackBar}
-                                  style={styles.CopiedIcon}>
-                                  <MaterialIcons
-                                    name="content-copy"
-                                    size={22}
-                                    color={Color.white}
-                                  />
-                                </TouchableOpacity>
+                              <View style={styles.mb10}>
+                                <List.Accordion
+                                  title="Explore further"
+                                  style={styles.ExpandSubBox}
+                                  titleStyle={styles.ExpandSubTitle}>
+                                  <View style={styles.AllLinksWrapper}>
+                                    {
+                                      ListDetails.articleExternalLinkList !== null ?
+                                        ListDetails.articleExternalLinkList.map((accordionLinklist) => (
+                                          console.log('accordionlistimage', accordionLinklist),
+                                          <View style={styles.Link}>
+                                            {/* {accordionLinklist.linkURL.lowercaseString.hasPrefix("http://","https://")==false?
+                                            // accordionLinklist.linkURL.lowercaseString.hasPrefix("http://")==false{
+                                              accordionLinklist.linkURL = "http://".stringByAppendingString(strUrl)
+                                            :<></>} */}
+                                            <Pressable
+                                              // onPress={() =>
+                                              //   Linking.openURL(accordionLinklist.linkURL)
+                                              // }
+                                              onPress={() => { handelurl(accordionLinklist.linkURL) }}
+                                            >
+                                              <Text style={styles.LinkCopy}>
+                                                {accordionLinklist.linkURL}
+                                              </Text>
+                                            </Pressable>
+                                            <TouchableOpacity
+                                              onPress={Clipboard.setString(accordionLinklist.linkURL)}
+                                              style={styles.CopiedIcon}>
+                                              <MaterialIcons
+                                                name="content-copy"
+                                                size={22}
+                                                color={Color.white}
+                                              />
+                                            </TouchableOpacity>
+                                          </View>
+                                        )) : <></>}
+                                    {/* <View style={styles.Link}>
+                                      <Pressable
+                                        onPress={() =>
+                                          Linking.openURL(
+                                            'https://www.oeko-tex.com/en/',
+                                          )
+                                        }>
+                                        <Text style={styles.LinkCopy}>
+                                          www.okotex.com
+                                        </Text>
+                                      </Pressable>
+                                      <Card
+                                        onPress={onToggleSnackBar}
+                                        style={styles.CopiedIcon}>
+                                        <MaterialIcons
+                                          name="content-copy"
+                                          size={22}
+                                          color={Color.white}
+                                        />
+                                      </Card>
+                                    </View> */}
+                                  </View>
+                                </List.Accordion>
                               </View>
-                              <View style={styles.Link}>
-                                <Pressable
-                                  onPress={() =>
-                                    Linking.openURL(
-                                      'https://www.oeko-tex.com/en/',
-                                    )
-                                  }>
-                                  <Text style={styles.LinkCopy}>
-                                    www.okotex.com
-                                  </Text>
-                                </Pressable>
-                                <Card
-                                  onPress={onToggleSnackBar}
-                                  style={styles.CopiedIcon}>
-                                  <MaterialIcons
-                                    name="content-copy"
-                                    size={22}
-                                    color={Color.white}
-                                  />
-                                </Card>
-                              </View>
-                            </View>
-                          </List.Accordion>
-                        </View>
 
-
-                      </View>
-                    </List.Accordion>
-                    <List.Accordion
-                      title="Sustainability"
-                      style={[styles.ExpandBox, styles.mb10]}
-                      titleStyle={styles.ExpandTitle}>
-                      <View style={styles.center1}>
-                        <Swiper
-                          style={styles.wrapper1}
-                          index={0}
-                          showsPagination={true}
-                          activeDotColor="yellow"
-                          automaticallyAdjustContentInsets={true}
-                          scrollsToTop={true}
-                          dotStyle={{
-                            width: 10,
-                            height: 10,
-                            borderRadius: 15,
-                            marginHorizontal: 10,
-                            padding: 0,
-                            margin: 0,
-                          }}>
-                          <View style={styles.slide1}>
-                            <Image
-                              source={require('../assets/Images/Product/prod-1.png')}
-                              style={styles.dealImage1}
-                            />
-                          </View>
-                          <View style={styles.slide2}>
-                            <Image
-                              source={require('../assets/Images/Product/prod-2.png')}
-                              style={styles.dealImage1}
-                            />
-                          </View>
-                          <View style={styles.slide3}>
-                            <Image
-                              source={require('../assets/Images/Product/prod-3.png')}
-                              style={styles.dealImage1}
-                            />
-                          </View>
-                        </Swiper>
-                      </View>
-                      <View style={styles.DescWrapper}>
-                        <Text style={styles.DetailParagraph}>
-                          The Nike Air Max 270 React ENG combines a full-length
-                          React foam midsole with a 270 Max Air unit for
-                          unrivaled comfort and a striking visual experience.The
-                          Nike Air Max 270 React ENG combines a full-length
-                          React foam midsole with a 270 Max Air unit for
-                          unrivaled comfort and a striking visual experience.
-                        </Text>
-                      </View>
-                      <View style={{ paddingBottom: 10 }}>
-                        <View style={styles.mb10}>
-                          <List.Accordion
-                            title="Know more"
-                            style={styles.ExpandSubBox}
-                            titleStyle={styles.ExpandSubTitle}>
-                            <View style={styles.KnowMoreWraper}>
-                              <View style={styles.KnowMoreRow}>
-                                <View style={styles.width50}>
-                                  <Image
-                                    source={require('../assets/Images/Know3.png')}
-                                    style={styles.KnowMoreImg}
-                                  />
-                                  <Text style={styles.KnowMoreTitle}>
-                                    Bio Cottonnn
-                                  </Text>
-                                  <TouchableOpacity
-                                    style={styles.YoutubeModal}
-                                    onPress={GreenWashesModal}>
-                                    <Ionicons
-                                      name="ios-logo-youtube"
-                                      size={35}
-                                      color="#FF0000"
-                                    />
-                                  </TouchableOpacity>
-                                </View>
-                                <VideoPlayerModal
-                                  visible={isGreenWashesModal}
-                                  onPressclose={GreenWashesModal}
-                                  videoId={'iee2TATGMyI'}
-                                  play={playing}
-                                  onChangeState={onStateChange}
-                                />
-                                <View style={styles.width50}>
-                                  <Image
-                                    source={require('../assets/Images/Know2.png')}
-                                    style={styles.KnowMoreImg}
-                                  />
-                                  <Text style={styles.KnowMoreTitle}>
-                                    Sustainable Textiles
-                                  </Text>
-                                  <TouchableOpacity
-                                    style={styles.YoutubeModal}
-                                    onPress={GreenWashesModal}>
-                                    <Ionicons
-                                      name="ios-logo-youtube"
-                                      size={35}
-                                      color="#FF0000"
-                                    />
-                                  </TouchableOpacity>
-                                </View>
-                                <VideoPlayerModal
-                                  visible={isGreenWashesModal}
-                                  onPressclose={GreenWashesModal}
-                                  videoId={'iee2TATGMyI'}
-                                  play={playing}
-                                  onChangeState={onStateChange}
-                                />
-                                <View style={styles.width50}>
-                                  <Image
-                                    source={require('../assets/Images/Know1.png')}
-                                    style={styles.KnowMoreImg}
-                                  />
-                                  <Text style={styles.KnowMoreTitle}>
-                                    Green Washes
-                                  </Text>
-                                  <TouchableOpacity
-                                    style={styles.YoutubeModal}
-                                    onPress={GreenWashesModal}>
-                                    <Ionicons
-                                      name="ios-logo-youtube"
-                                      size={35}
-                                      color="#FF0000"
-                                    />
-                                  </TouchableOpacity>
-                                </View>
-                                <VideoPlayerModal
-                                  visible={isGreenWashesModal}
-                                  onPressclose={GreenWashesModal}
-                                  videoId={'iee2TATGMyI'}
-                                  play={playing}
-                                  onChangeState={onStateChange}
-                                />
-                              </View>
                             </View>
                           </List.Accordion>
-                        </View>
-                        <View style={styles.mb10}>
-                          <List.Accordion
-                            title="Read further"
-                            style={styles.ExpandSubBox}
-                            titleStyle={styles.ExpandSubTitle}>
-                            <View style={styles.ExploreWraper}>
-                              <View style={styles.KnowMoreRow}>
-                                <View style={styles.width50}>
-                                  <Image
-                                    source={require('../assets/Images/pdf.png')}
-                                    style={styles.ReadMoreimg}
-                                  />
-                                  <Text style={styles.KnowMoreTitle}>
-                                    Organic CottonBlog
-                                  </Text>
-                                </View>
-                                <View style={styles.width50}>
-                                  <Image
-                                    source={require('../assets/Images/pdf.png')}
-                                    style={styles.ReadMoreimg}
-                                  />
-                                  <Text style={styles.KnowMoreTitle}>
-                                    Sustainability report
-                                  </Text>
-                                </View>
-                              </View>
-                            </View>
-                          </List.Accordion>
-                        </View>
-                        <View style={styles.mb10}>
-                          <List.Accordion
-                            title="Explore further"
-                            style={styles.ExpandSubBox}
-                            titleStyle={styles.ExpandSubTitle}>
-                            <View style={styles.AllLinksWrapper}>
-                              <View style={styles.Link}>
-                                <Pressable
-                                  onPress={() =>
-                                    Linking.openURL('https://www.biocotton.com')
-                                  }>
-                                  <Text style={styles.LinkCopy}>
-                                    www.biocotton.com
-                                  </Text>
-                                </Pressable>
-                                <TouchableOpacity
-                                  onPress={onToggleSnackBar}
-                                  style={styles.CopiedIcon}>
-                                  <MaterialIcons
-                                    name="content-copy"
-                                    size={22}
-                                    color={Color.white}
-                                  />
-                                </TouchableOpacity>
-                              </View>
-                              <View style={styles.Link}>
-                                <Pressable
-                                  onPress={() =>
-                                    Linking.openURL(
-                                      'https://www.oeko-tex.com/en/',
-                                    )
-                                  }>
-                                  <Text style={styles.LinkCopy}>
-                                    www.okotex.com
-                                  </Text>
-                                </Pressable>
-                                <Card
-                                  onPress={onToggleSnackBar}
-                                  style={styles.CopiedIcon}>
-                                  <MaterialIcons
-                                    name="content-copy"
-                                    size={22}
-                                    color={Color.white}
-                                  />
-                                </Card>
-                              </View>
-                            </View>
-                          </List.Accordion>
-                        </View>
-
-
-                      </View>
-                    </List.Accordion>
+                        ))
+                        : <></>
+                    }
                   </View>
                   <View>
                     <View style={styles.mb10}>
+
                       <List.Accordion
                         title="Certificates"
                         style={styles.ExpandBox}
                         titleStyle={styles.ExpandTitle}>
+
                         <View style={styles.CertyWraper}>
+
                           <View style={styles.CertyRow}>
-                            <Ripple
-                              rippleContainerBorderRadius={15}
-                              style={styles.CertyImgBox}
-                              onPress={() => { opencertificate(); }}
-                            >
-                              <Image
-                                source={require('../assets/Images/C1.png')}
-                                style={styles.CertyImg}
-                              />
-                            </Ripple>
-                            <Ripple
-                              onPress={() => { opencertificate(); }}
-                              rippleContainerBorderRadius={15}
-                              style={styles.CertyImgBox}>
-                              <Image
-                                source={require('../assets/Images/C2.png')}
-                                style={styles.CertyImg}
-                              />
-                            </Ripple>
+                            {
+                              CertificateList !== null ?
+                                CertificateList.map((certificat) => (
+                                  <Ripple
+                                    rippleContainerBorderRadius={15}
+                                    style={styles.CertyImgBox}
+                                    onPress={() => { opencertificate(); }}
+                                  >
+                                    <Image
+                                      source={{ uri: config.contentUrl.concat("", certificat._LogoPath) }}
+                                      // source={require('../assets/Images/C1.png')}
+                                      style={styles.CertyImg}
+                                    />
+                                  </Ripple>
+                                )) : <></>}
+                            {/* <Ripple
+                                    onPress={() => { opencertificate(); }}
+                                    rippleContainerBorderRadius={15}
+                                    style={styles.CertyImgBox}>
+                                    <Image
+                                      source={require('../assets/Images/C2.png')}
+                                      style={styles.CertyImg}
+                                    />
+                                  </Ripple> */}
                           </View>
-                          <View style={styles.CertyRow}>
+
+                          {/* <View style={styles.CertyRow}>
                             <Ripple
                               onPress={() => { opencertificate(); }}
                               rippleContainerBorderRadius={15}
@@ -1192,7 +877,8 @@ const Product_Detail = ({ navigation }) => {
                                 style={styles.CertyImg}
                               />
                             </Ripple>
-                          </View>
+                          </View> */}
+
                         </View>
                         <Modal isVisible={iscertificate}>
                           <View style={styles.certificatemodal}>
@@ -1233,8 +919,9 @@ const Product_Detail = ({ navigation }) => {
                           </View>
                         </Modal>
                       </List.Accordion>
+
                     </View>
-                    <View style={styles.mb10}>
+                    {/* <View style={styles.mb10}>
                       <List.Accordion
                         title="Made in"
                         style={styles.ExpandBox}
@@ -1303,11 +990,12 @@ const Product_Detail = ({ navigation }) => {
                           </View>
                         </View>
                       </List.Accordion>
-                    </View>
+                    </View> */}
 
                   </View>
                 </List.Section>
               </Surface>
+
             </View>
             <View style={styles.similarItemWrapper}>
               <View style={styles.alignSpace}>
@@ -1322,7 +1010,7 @@ const Product_Detail = ({ navigation }) => {
                   showsVerticalScrollIndicator={true}
                   showsHorizontalScrollIndicator={true}
                   keyboardDismissMode={'on-drag'}
-                  data={ProductData}
+                  data={RelatedProductList}
                   renderItem={({ item }) => (
                     <ProductItem item={item} onPressProduct={onCardClick} />
                   )}
@@ -1369,7 +1057,7 @@ const styles = StyleSheet.create({
   icontext: {
     justifyContent: 'center',
     flexDirection: 'row',
-    alignItems:'center',
+    alignItems: 'center',
   },
   text: {
     fontSize: 20,
@@ -1769,7 +1457,7 @@ const styles = StyleSheet.create({
     marginVertical: 15,
   },
   dealImage1: {
-    width: '100%',
+    width: '95%',
     height: 230,
     marginTop: 0,
     alignSelf: 'center',
@@ -2171,13 +1859,14 @@ const styles = StyleSheet.create({
     marginVertical: 12,
   },
   dealImage: {
-    width: '100%',
+    width: '95%',
     height: 350,
     marginTop: 0,
     alignSelf: 'center',
     justifyContent: 'center',
     resizeMode: 'contain',
     borderRadius: 5,
+    // marginHorizontal:10
   },
   wrapper: {
     marginTop: 4,

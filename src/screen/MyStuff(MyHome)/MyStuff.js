@@ -22,9 +22,7 @@ import { useNavigation } from '@react-navigation/native';
 // styles
 import MainStyle from '../../Style/Styles';
 // iconsList
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
-import Entypo from 'react-native-vector-icons/Entypo';
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
@@ -92,7 +90,7 @@ const MyStuff = ({ route }) => {
 
 
   useEffect(() => {
-    GetProductList();
+    //GetProductList();
     GetCategoryList();
     const unsubscribe = navigation.addListener('focus', () => {
       GetProductList();
@@ -116,22 +114,25 @@ const MyStuff = ({ route }) => {
 
   const GetProductList = () => {
     setProductList([]);
-    setViewLoading(true);
     if (user !== null && user !== "" && user !== undefined) {
+      setViewLoading(true);
       console.log("user=>", user?.id)
       getallmystuff(searchStringProduct, user?.id, "", selectedCategoryList)
         .then((res) => {
           SetIsRefresh(false)
           setViewLoading(false);
+          // console.log("My Stuff res.data-" , res.data)
           setProductList(res.data);
         })
         .catch((err) => {
+          setViewLoading(false);
           SetIsRefresh(false)
           setProductList([]);
-          console.log(err)
+          console.log("My Stuff=>",err)
         })
     }
     else {
+      setViewLoading(false);
       SetIsRefresh(false)
     }
 
@@ -140,8 +141,9 @@ const MyStuff = ({ route }) => {
     setCategoryList([]);
     setselectedCategoryList([]);
     setSelectedAllCategory(false);
-    setViewLoading(true);
+  
     if (user !== null && user !== "" && user !== undefined) {
+      setViewLoading(true);
       console.log("user=>", user?.id)
       getallCategory(user?.id, "")
         .then((res) => {
@@ -153,17 +155,18 @@ const MyStuff = ({ route }) => {
           setCategoryList([]);
           console.log(err)
           SetIsRefresh(false)
+          setViewLoading(false);
         })
     }
     else {
       SetIsRefresh(false)
+      setViewLoading(false);
     }
   }
 
   const OnHeartClickMyStuffItem = (ItemObj) => {
     try {
       console.log("ItemObj =", ItemObj)
-      let defaultValue = false;
       if (ItemObj != null) {
         setViewLoading(true);
         if (user !== null && user !== "" && user !== undefined) {
@@ -194,39 +197,7 @@ const MyStuff = ({ route }) => {
               console.log(err)
             })
         }
-        // if (ItemObj.isMyWishList === false) {
-        //   defaultValue = true
-        // }
-        // AsyncStorage.getItem("UserId")
-        //   .then((value) => {
-        //     value = "620202488a12a21da0b536fe";
-        //     var data = {
-        //       _id: ItemObj._id,
-        //       UserCompanyID: value,
-        //       IsMyWishList: defaultValue
-        //     }
-        //     fetch(config.apiUrl + "ArticleProduct/AppUpdateIsWishList?id=" + ItemObj._id,
-        //       {
-        //         method: "PUT",
-        //         headers: {
-        //           'Content-Type': 'application/json',
-        //           "userCompanyID": value,
-        //         },
-        //         body: JSON.stringify(data)
-        //       }).then((result) => {
-        //         result.json().then((resp) => {
-        //           if (resp != null) {
-        //             setSnackbarMessage("update wishlist");
-        //             GetProductList();
-        //           }
-        //           else {
-        //             setSnackbarMessage("not update wishlist");
-        //             setViewLoading(false);
-        //           }
-        //           setIssnackbar(true);
-        //         })
-        //       })
-        //   });
+        
       }
     } catch (error) {
       setViewLoading(false);
@@ -325,6 +296,7 @@ const MyStuff = ({ route }) => {
 
 
   const OnClickMystuff_Detail = (ProductID) => {
+    console.log("StuffDetails=>", ProductID)
     navigation.navigate('Mystuff_Detail', { ProductID });
   }
   const onRefresh = React.useCallback(() => {
@@ -436,7 +408,7 @@ const MyStuff = ({ route }) => {
                     <Text style={styles.filter1}>By Date</Text>
                   </TouchableOpacity>
                   <TouchableOpacity style={styles.alignItems} onPress={() => { toggle(); closePopover(); }}>
-                    <AntDesign name="copy1" size={18} color={Color.themepink} color={Color.themeblue} />
+                    <AntDesign name="copy1" size={18} color={Color.themepink}  />
                     <Text style={styles.filter1}>Category</Text>
                   </TouchableOpacity>
                 </Popover>

@@ -1,0 +1,9 @@
+//My Wishlist screen
+export const Getallwishlist = 'api/ArticleProduct/AppGetAllWishList'
+export const DeleteMywishlist = 'api/ArticleProduct/AppDelete?id='
+export const UpdatemyMyWishList = 'api/ArticleProduct/AppUpdateIsWishList?id='
+export const GetByID = 'api/ArticleProduct/AppById?id='
+
+//Save my wallet
+export const GetGenericListing = 'api/GenericListing/DropdownList?categoryName='
+export const ArticleProductCreate = 'api/ArticleProduct/AppCreate'

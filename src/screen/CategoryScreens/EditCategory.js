@@ -9,6 +9,7 @@ import {
   TouchableOpacity,
   SafeAreaView,
   TextInput,
+  Alert,
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 // styles
@@ -28,8 +29,13 @@ import { Color, SIZES } from '../../constants/Constants';
 import _ from 'lodash';
 import config from '../../../config';
 import Loader from '../../components/Loader';
-const EditCategory = ({ navigation, route }) => {
+import { deleteCategory, updateCategory } from '../../app/Api/CategoryApi/api';
+import { useNavigation } from '@react-navigation/native';
+import { useSelector } from 'react-redux';
+const EditCategory = ({ route }) => {
+  const navigation = useNavigation();
 
+  const { user } = useSelector(state => state.userReducer);
   const [CategoryItem, setCategoryItem] = useState(route.params.CategoryItem);
   const [isSubcategoryMaltiple, setisSubcategoryMaltiple] = useState(false);
   const [subcategorylistnew, setsubcategorylistnew] = useState([]);
@@ -40,7 +46,7 @@ const EditCategory = ({ navigation, route }) => {
   const onToggleSnackBar = () => setIssnackbar(!Issnackbar);
   const onDismissSnackBar = () => setIssnackbar(false);
   const [SnackbarMessage, setSnackbarMessage] = useState('');
-
+  const [isRefresh, SetIsRefresh] = useState(false)
   const createSubCategoryUI = () => {
     return subcategorylistnew.map((el, i) =>
       <View style={styles.row1} key={i}>
@@ -108,7 +114,6 @@ const EditCategory = ({ navigation, route }) => {
   }
 
   const UpdateCategory = () => {
-    debugger;
     setViewLoading(true);
     let retval = true;
     let CategoryItemObj = CategoryItem;
@@ -147,22 +152,6 @@ const EditCategory = ({ navigation, route }) => {
         if (isSubcategoryMaltiple === true) {
           retval = false;
         }
-        // const unique = [...new Set(subcategorylistnewTemp)];
-        // if (subcategorylistnewTemp.length === unique.length) {
-        //   setisSubcategoryMaltiple(false);
-
-        //   if (CategoryItemObj != null) {
-        //     if (CategoryItemObj.subCategoryModelList.length > 0) {
-        //       debugger;
-        //         let tem=  CategoryItemObj.subCategoryModelList.find(data => data.name === subcategorylistnewTemp);
-        //     }
-        //   }
-        // }
-        // else {
-        //   setisSubcategoryMaltiple(true);
-        //   retval = false;
-        // }
-
       }
 
     }
@@ -185,48 +174,78 @@ const EditCategory = ({ navigation, route }) => {
         SubCategoryListtemp.push(SubcategoryDetlis);
       }
     }
-
-
     if (retval === true) {
-      AsyncStorage.getItem("UserId")
-        .then((value) => {
-          value = "620202488a12a21da0b536fe";
-          if (value !== "" && value != undefined && value != null) {
-            var data = {
-              _id: CategoryItem._id,
-              Name: CategoryItem.name,
-              subCategoryModelList: SubCategoryListtemp,
-              UserCompanyID: value,
-              ParentID: '0',
-            }
-            debugger;
-            fetch(config.apiUrl + "Category/UpdateCategory?id=" + CategoryItem._id,
-              {
-                method: "PUT",
-                headers: {
-                  'Content-Type': 'application/json',
-                  "userCompanyID": value,
-                },
-                body: JSON.stringify(data)
-              }).then((result1) => {
-                debugger;
-                result1.json().then((resp) => {
-                  setViewLoading(false);
-                  if (resp != null) {
-                    onCancelCategory();
-                  }
-                })
-              })
-              .catch((error) => {
-                console.error('There was an error!', error);
-                setViewLoading(false);
-              })
-          }
-          else {
+      if (user !== null && user !== "" && user !== undefined) {
+
+        let CategoryModel = {
+          "_id": CategoryItem._id,
+          "Name": CategoryItem.name,
+          "subCategoryModelList": SubCategoryListtemp,
+          "UserCompanyID": user?.id,
+          "ParentID": '0',
+        }
+        setViewLoading(false);
+        console.log("CategoryModel=>", CategoryModel)
+        updateCategory(CategoryModel, user?.id, CategoryItem?._id, "")
+          .then((res) => {
+            SetIsRefresh(false)
             setViewLoading(false);
-          }
-        })
-      setViewLoading(false);
+            console.log("create Category Res =>", res.data)
+            if (res?.data?._id !== null && res?.data?._id !== "" && res?.data?._id !== undefined) {
+              // backButtonClick();
+              onCancelCategory()
+            }
+          })
+          .catch((err) => {
+            setViewLoading(false);
+            SetIsRefresh(false)
+            Alert.alert(err)
+            console.log("=====>", err)
+          })
+      }
+      else {
+        setViewLoading(false);
+        SetIsRefresh(false)
+      }
+      // AsyncStorage.getItem("UserId")
+      //   .then((value) => {
+      //     value = "620202488a12a21da0b536fe";
+      //     if (value !== "" && value != undefined && value != null) {
+      //       var data = {
+      //         _id: CategoryItem._id,
+      //         Name: CategoryItem.name,
+      //         subCategoryModelList: SubCategoryListtemp,
+      //         UserCompanyID: value,
+      //         ParentID: '0',
+      //       }
+      //       debugger;
+      //       fetch(config.apiUrl + "Category/UpdateCategory?id=" + CategoryItem._id,
+      //         {
+      //           method: "PUT",
+      //           headers: {
+      //             'Content-Type': 'application/json',
+      //             "userCompanyID": value,
+      //           },
+      //           body: JSON.stringify(data)
+      //         }).then((result1) => {
+      //           debugger;
+      //           result1.json().then((resp) => {
+      //             setViewLoading(false);
+      //             if (resp != null) {
+      //               onCancelCategory();
+      //             }
+      //           })
+      //         })
+      //         .catch((error) => {
+      //           console.error('There was an error!', error);
+      //           setViewLoading(false);
+      //         })
+      //     }
+      //     else {
+      //       setViewLoading(false);
+      //     }
+      //   })
+      // setViewLoading(false);
     }
     else {
       setViewLoading(false);
@@ -248,51 +267,76 @@ const EditCategory = ({ navigation, route }) => {
 
   }
   const onDeleteCategory = () => {
-    let CategoryID = CategoryItem._id;
-    if (CategoryID != null && CategoryID != "") {
+    let CategoryID = CategoryItem?._id;
+    if (CategoryID !== null && CategoryID !== "", CategoryID !== undefined) {
       setViewLoading(true);
-      AsyncStorage.getItem("UserId")
-        .then((value) => {
-          value = "620202488a12a21da0b536fe";
-          if (value !== "" && value != undefined && value != null) {
-            fetch(config.apiUrl + "Category/Delete?id=" + CategoryID,
-              {
-                method: "Delete",
-                headers: {
-                  'Content-Type': 'application/json',
-                  "userCompanyID": value,
-                },
-              })
-              .then((resp) => {
-                resp.json().then((result) => {
-                  setViewLoading(false);
-                  if (result === true) {
-                    setSnackbarMessage("Your Caregory is Delete ");
-                    setIssnackbar(true);
-                    onCancelCategory();
-                  }
-                  else {
-                    setViewLoading(false);
-                    setSnackbarMessage(" Your Caregory is Safe ");
-                  }
-                });
-              }).catch((error) => {
-                setViewLoading(false);
-                setSnackbarMessage(" Your Caregory is Safe ");
-              });
-
-          }
-          else {
+      if (user !== null && user !== "" && user !== undefined) {
+        setViewLoading(true);
+        console.log("user=>", user?.id)
+        deleteCategory(user?.id, CategoryID, "")
+          .then((res) => {
             setViewLoading(false);
-          }
+            console.log("res.data Delete Category =", res.data)
+            if (res.data) {
+              onCancelCategory()
+            }
 
-        })
+          })
+          .catch((err) => {
+            console.log(err)
+            setViewLoading(false);
+          })
+      }
+      else {
+        setViewLoading(false);
+      }
+      // AsyncStorage.getItem("UserId")
+      //   .then((value) => {
+      //     value = "620202488a12a21da0b536fe";
+      //     if (value !== "" && value != undefined && value != null) {
+      //       fetch(config.apiUrl + "Category/Delete?id=" + CategoryID,
+      //         {
+      //           method: "Delete",
+      //           headers: {
+      //             'Content-Type': 'application/json',
+      //             "userCompanyID": value,
+      //           },
+      //         })
+      //         .then((resp) => {
+      //           resp.json().then((result) => {
+      //             setViewLoading(false);
+      //             if (result === true) {
+      //               setSnackbarMessage("Your Caregory is Delete ");
+      //               setIssnackbar(true);
+      //               onCancelCategory();
+      //             }
+      //             else {
+      //               setViewLoading(false);
+      //               setSnackbarMessage(" Your Caregory is Safe ");
+      //             }
+      //           });
+      //         }).catch((error) => {
+      //           setViewLoading(false);
+      //           setSnackbarMessage(" Your Caregory is Safe ");
+      //         });
+
+      //     }
+      //     else {
+      //       setViewLoading(false);
+      //     }
+
+      //   })
     }
-    navigation.navigate('MyCategory');
+    else {
+
+      navigation.navigate('MyCategory');
+    }
+
   }
 
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
+      <Loader visible={viewLoading} />
       <ScrollView>
         <View style={styles.header}>
           <Ripple

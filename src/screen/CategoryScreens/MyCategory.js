@@ -24,12 +24,27 @@ import { Button, Menu, Divider, Provider, Modal, List, Snackbar } from 'react-na
 import Ripple from 'react-native-material-ripple';
 import { Popover, usePopover } from 'react-native-modal-popover';
 import SearchHeader from 'react-native-search-header';
+import { useNavigation } from '@react-navigation/native';
+import { useSelector } from 'react-redux';
 // Constants
 import { Color, SIZES } from '../../constants/Constants';
 import Loader from '../../components/Loader';
 import config from '../../../config';
+import { deleteallCategory, getallCategory, getallCategorywithsubCategory } from '../../app/Api/CategoryApi/api';
 
-const MyCategory = ({ navigation }) => {
+const MyCategory = ({ route }) => {
+  const navigation = useNavigation();
+  const { user } = useSelector(state => state.userReducer);
+  const [isRefresh, SetIsRefresh] = useState(false)
+  const [visible1, setVisible1] = React.useState(false);
+  const [CategoryList, setCategoryList] = useState([]);
+  const [viewLoading, setViewLoading] = useState(false);
+  const [Issnackbar, setIssnackbar] = React.useState(false);
+  const onToggleSnackBar = () => setIssnackbar(!Issnackbar);
+  const onDismissSnackBar = () => setIssnackbar(false);
+  const [SnackbarMessage, setSnackbarMessage] = useState('');
+  const showModal = () => setVisible1(true);
+  const hideModal = () => setVisible1(false);
   const searchHeaderRef = React.useRef(null);
   const backButtonClick = () => {
     navigation.goBack()
@@ -42,33 +57,10 @@ const MyCategory = ({ navigation }) => {
     popoverAnchorRect,
   } = usePopover();
 
-  const [expanded5, setExpanded5] = React.useState(true);
-
-  const handlePress5 = () => setExpanded5(!expanded5);
   const handlePressEditCategory = (CategoryItem) => {
     navigation.navigate('EditCategory', { CategoryItem });
   };
-
-
-  const [expanded, setExpanded] = React.useState(true);
-  const handlePress = () => setExpanded(!expanded);
-
-  const [visible, setVisible] = React.useState(false);
-  const openMenu = () => setVisible(true);
-  const closeMenu = () => setVisible(false);
-
-  const [visible1, setVisible1] = React.useState(false);
-  const [CategoryList, setCategoryList] = useState([]);
-  const [viewLoading, setViewLoading] = useState(false);
-  const showModal = () => setVisible1(true);
-  const hideModal = () => setVisible1(false);
-
-
-  const [Issnackbar, setIssnackbar] = React.useState(false);
-  const onToggleSnackBar = () => setIssnackbar(!Issnackbar);
-  const onDismissSnackBar = () => setIssnackbar(false);
-  const [SnackbarMessage, setSnackbarMessage] = useState('');
-
+  
   const containerStyle = {
     backgroundColor: 'white',
     // padding: 20,
@@ -77,121 +69,76 @@ const MyCategory = ({ navigation }) => {
   };
 
   useEffect(() => {
+    GetCategoryList();
     const unsubscribe = navigation.addListener('focus', () => {
       GetCategoryList();
       //TempCall();
     });
+    return unsubscribe;
   }, []);
 
 
-  const TempCall =()=>{
-    debugger;
+  const TempCall = () => {
     fetch("https://api.getaddress.io/find/EC2A2EW/1?api-key=33Q1_bbrK02fE3ib0Z5cgg34408",
-            {
-              method: "GET",
-              headers: {
-                'Content-Type': 'application/json',
-              },
-            })
-            .then((resp) => {
-              resp.json().then((result) => {
-                debugger;
+      {
+        method: "GET",
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      })
+      .then((resp) => {
+        resp.json().then((result) => {
+          debugger;
 
-              });
+        });
 
-            }).catch((error) => {
-              debugger;
-            });
-            debugger;
+      }).catch((error) => {
+        debugger;
+      });
+    debugger;
 
   }
   const GetCategoryList = () => {
-    debugger;
     setCategoryList([]);
-    setViewLoading(true);
-    AsyncStorage.getItem("UserId")
-      .then((value) => {
-        value = "620202488a12a21da0b536fe";
-        if (value !== "" && value != undefined && value != null) {
-          fetch(config.apiUrl + "Category/AppCategoryListwithsubcategory?&searchString=" + "",
-            {
-              method: "GET",
-              headers: {
-                'Content-Type': 'application/json',
-                "userCompanyID": value,
-              },
-            })
-            .then((resp) => {
-              resp.json().then((result) => {
-                debugger;
-                setViewLoading(false);
-                if (result !== null) {
-                  setCategoryList(result);
-                }
-                else {
-                  setCategoryList([]);
-                }
-              });
-            }).catch((error) => {
-              setViewLoading(false);
-              setCategoryList([]);
-            });
-
-        }
-        else {
+    if (user !== null && user !== "" && user !== undefined) {
+      setViewLoading(true);
+      console.log("user=>", user?.id)
+      getallCategorywithsubCategory(user?.id, "", "")
+        .then((res) => {
           setViewLoading(false);
+          setCategoryList(res.data);
+          SetIsRefresh(false)
+        })
+        .catch((err) => {
           setCategoryList([]);
-        }
-
-      })
-
+          console.log(err)
+          SetIsRefresh(false)
+          setViewLoading(false);
+        })
+    }
+    else {
+      SetIsRefresh(false)
+      setViewLoading(false);
+    }
   }
 
   const onDeleteCategory = () => {
-    setViewLoading(true);
-    AsyncStorage.getItem("UserId")
-      .then((value) => {
-        value = "620202488a12a21da0b536fe";
-        if (value !== "" && value != undefined && value != null) {
-          fetch(config.apiUrl + "Category/AppDeleteByUserCompanyId?userCompanyID=" + value,
-            {
-              method: "Delete",
-              headers: {
-                'Content-Type': 'application/json',
-                "userCompanyID": value,
-              },
-            })
-            .then((resp) => {
-              resp.json().then((result) => {
-                debugger;
-                hideModal();
-                setViewLoading(false);
-                if (result === true) {
-                  setSnackbarMessage("Your All Caregory is Delete ");
-                  setIssnackbar(true);
-                  GetCategoryList();
-                }
-                else {
-                  setViewLoading(false);
-                  setSnackbarMessage(" Your Caregory is Safe ");
-                }
-              });
-
-            }).catch((error) => {
-              hideModal();
-              setViewLoading(false);
-              setIssnackbar(true);
-              setSnackbarMessage(" Your Caregory is Safe ");
-            });
-
-        }
-        else {
+    if (user !== null && user !== "" && user !== undefined) {
+      setViewLoading(true);
+      console.log("user=>", user?.id)
+      deleteallCategory(user?.id, "")
+        .then((res) => {
           setViewLoading(false);
-          hideModal();
-        }
-
-      })
-
+          GetCategoryList();
+        })
+        .catch((err) => {
+          console.log(err)
+          setViewLoading(false);
+        })
+    }
+    else {
+      setViewLoading(false);
+    }
   }
 
   return (
@@ -291,8 +238,9 @@ const MyCategory = ({ navigation }) => {
                         style={styles.sidebarItem}>
                         {
                           CategoryList.length > 0 ?
-                            CategoryList.map((item) => (
+                            CategoryList.map((item ,i) => (
                               <List.Item
+                              key={i}
                                 title={item.name}
                                 onPress={() => {
                                   closePopover();
@@ -342,7 +290,7 @@ const MyCategory = ({ navigation }) => {
                           }}
                         /> */}
                         {item.subCategoryModelList.map((subCategory) => (
-                          <List.Item style={styles.liststyle} style={{}} title={subCategory.name} />
+                          <List.Item style={styles.liststyle} title={subCategory.name} />
                         ))}
                       </List.Accordion>
                     ))

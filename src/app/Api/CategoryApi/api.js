@@ -1,6 +1,6 @@
 import Axios from "axios";
 import { baseURL } from "../../../../config";
-import { GetallCategory } from "./constants";
+import { CheckCategoryname, CreateCategory, DeleteallCategory, DeleteCategory, GetallCategory, GetallCategorywithsubCategory, UpdateCategory } from "./constants";
 
 
 export const getallCategory = async (userID, Token) => {
@@ -18,25 +18,100 @@ export const getallCategory = async (userID, Token) => {
         throw e.response
     }
 }
+export const getallCategorywithsubCategory = async (userID, searchString, Token) => {
+    var url = baseURL + GetallCategorywithsubCategory + searchString;
+    console.log("Url =>", url)
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+            'userCompanyID': userID,
+        }
+    }
+    try {
+        const res = await Axios.get(url, config);
+        return res;
+    } catch (e) {
+        throw e.response
+    }
+}
 
-// export const Create = async (body) => {
-//     var url = baseURL + eventaddandupdate;
+export const deleteallCategory = async (userID, Token) => {
+    var url = baseURL + DeleteallCategory + userID;
+    console.log("Url =>", url)
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+            'userCompanyID': userID,
+        }
+    }
+    try {
+        const res = await Axios.delete(url, config);
+        return res;
+    } catch (e) {
+        throw e.response
+    }
+}
+export const createCategory = async (body , userID, Token) => {
+    var url = baseURL + CreateCategory;
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+            'userCompanyID': userID,
+        }
+    }
+    try {
+        const res = await Axios.post(url, body, config);
+        return res;
 
-//     const config = {
-//         headers: {
-//             'Content-Type': 'application/json'
+    } catch (e) {
+        throw e.response
+    }
+}
+export const updateCategory = async (body , userID, CID,Token) => {
+    var url = baseURL + UpdateCategory + CID ;
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+            'userCompanyID': userID,
+        }
+    }
+    try {
+        const res = await Axios.put(url, body, config);
+        return res;
 
-//         }
+    } catch (e) {
+        throw e.response
+    }
+}
+export const checktegory = async (userID, categoryName ,Token) => {
+    var url = baseURL + CheckCategoryname + "" +"&categoryName=" + categoryName;
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+            'userCompanyID': userID,
+        }
+    }
+    try {
+        const res = await Axios.get(url, config);
+        return res;
+    } catch (e) {
+        throw e.response
+    }
+}
 
-
-//     }
-//     try {
-//         const res = await Axios.post(url, body, config);
-//         debugger
-//         return res;
-
-//     } catch (e) {
-//         debugger;
-//         throw e.response
-//     }
-// }
+export const deleteCategory = async (userID, CID ,Token) => {
+    var url = baseURL + DeleteCategory + CID;
+    console.log("Url =>", url)
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+            'userCompanyID': userID,
+        }
+    }
+    try {
+        const res = await Axios.delete(url, config);
+        return res;
+    } catch (e) {
+        throw e.response
+    }
+}

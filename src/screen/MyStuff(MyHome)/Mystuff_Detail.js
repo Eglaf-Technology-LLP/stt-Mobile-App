@@ -13,6 +13,9 @@ import {
     Share,
     Button,
     Pressable,
+    RefreshControl,
+    Platform,
+    Alert,
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
@@ -38,14 +41,16 @@ import {
     RoundIconButton,
 } from '../../components/Button';
 import config from '../../../config';
+import { useSelector } from 'react-redux'
 import Loader from '../../components/Loader';
 
 import moment from "moment";
+import { deletemystuff, getMystuffByID } from '../../app/Api/MyStuffApi/api';
 
 const Mystuff_Detail = ({ route }) => {
-    debugger;
     const [ProductID, setProductID] = useState(route.params.ProductID);
-
+    const { user } = useSelector(state => state.userReducer);
+    const [isRefresh, SetIsRefresh] = useState(false)
     const {
         openPopover,
         closePopover,
@@ -54,23 +59,18 @@ const Mystuff_Detail = ({ route }) => {
         popoverAnchorRect,
     } = usePopover();
     const [isModalVisible, setModalVisible] = useState(false);
-    const [ProductName, setProductName] = useState('');
-    const [ProductCategory, setProductCategory] = useState('');
-    const [ProductSubcategory, setProductSubcategory] = useState('');
-    const [ProductRemark, setProductRemark] = useState('');
-    const [ProductPrice, setProductPrice] = useState('0');
-    const [ProductPurchaseDate, setProductPurchaseDate] = useState('');
-    const [ProductExpiryDate, setProductExpiryDate] = useState('');
-    const [ProductImageList, setProductImageList] = useState([]);
-    const [ProductDocumentList, setProductDocumentList] = useState([]);
-    const [ProductReminderList, setProductReminderList] = useState([]);
+
+
+    const [ProductDetails, setProductDetails] = useState(null)
     const [viewLoading, setViewLoading] = useState(false);
 
     useEffect(() => {
+        GetProductDetlis(ProductID);
         const unsubscribe = navigation.addListener('focus', () => {
             GetProductDetlis(ProductID);
         });
-        //GetProductDetlis(ProductID);
+        //
+        return unsubscribe;
     }, []);
     const toggleModal = () => {
         setModalVisible(!isModalVisible);
@@ -84,57 +84,28 @@ const Mystuff_Detail = ({ route }) => {
 
 
     const GetProductDetlis = (ProductIDObj) => {
-        debugger;
         if (ProductIDObj != null && ProductIDObj != "" && ProductIDObj != "undefined") {
-            debugger;
             setViewLoading(true);
-            AsyncStorage.getItem("UserId")
-                .then((value) => {
-                    value = "620202488a12a21da0b536fe";
-                    if (value !== "" && value != undefined && value != null) {
-                        fetch(config.apiUrl + "ArticleProduct/AppById?id=" + ProductIDObj,
-                            {
-                                method: "GET",
-                                headers: {
-                                    'Content-Type': 'application/json',
-                                    "userCompanyID": value,
-                                },
-                            })
-                            .then((resp) => {
-                                resp.json().then((result) => {
-                                    debugger;
-                                    setViewLoading(false);
-                                    if (result !== null) {
-                                        setProductName(result.articleName);
-                                        if (result.categorydetail != null && result.categorydetail != "") {
-                                            setProductCategory(result.categorydetail.name);
-                                            if (result.subCategoryDetail != null && result.subCategoryDetail != "") {
-                                                setProductSubcategory(result.subCategoryDetail.name);
-                                            }
-                                        }
-                                        setProductRemark(result.remarks);
-                                        setProductPrice(result.regularPrice);
-                                        setProductPurchaseDate(result.purchaseDate);
-                                        setProductExpiryDate(result.warrantyExpiryDate);
-                                        setProductImageList(result.articleImage);
-                                        setProductDocumentList(result.aarticleProductSegment);
-                                        setProductReminderList(result.alarmReminderList);
-                                    }
-                                    else {
-                                    }
-                                });
-                            }).catch((error) => {
-                                debugger;
-                                setViewLoading(false);
-                            });
-
-                    }
-                    else {
-                        debugger;
+            if (user !== null && user !== "" && user !== undefined) {
+                console.log("user=>", user?.id)
+                getMystuffByID(user?.id, ProductIDObj, "")
+                    .then((res) => {
+                        console.log("resStuffDetalis=>", res.data)
                         setViewLoading(false);
-                    }
-                })
+                        setProductDetails(res.data)
+                        SetIsRefresh(false)
+                    })
+                    .catch((err) => {
+                        console.log(err)
+                        SetIsRefresh(false)
+                    })
+            }
+            else {
+                setViewLoading(false);
+                SetIsRefresh(false)
+            }
         }
+
     }
     const onShare = async () => {
         try {
@@ -154,9 +125,46 @@ const Mystuff_Detail = ({ route }) => {
             alert(error.message);
         }
     };
+
+    const DeleteMyStuff = () => {
+        setViewLoading(true);
+        if (ProductID != null && ProductID != "") {
+            setViewLoading(true);
+            if (user !== null && user !== "" && user !== undefined) {
+                console.log("user=>", user?.id)
+                deletemystuff(user?.id, ProductID, "")
+                    .then((res) => {
+                        console.log("res.data=>", res.data)
+                        setViewLoading(false);
+                        if (res?.data?.responseType === "Success") {
+                            backButtonClick()
+                        }
+
+                    })
+                    .catch((err) => {
+                        setViewLoading(false);
+                        Alert.alert(err)
+                        console.log(err)
+                    })
+            }
+
+        }
+    }
+    const onRefresh = React.useCallback(() => {
+        SetIsRefresh(true)
+        GetProductDetlis(ProductID)
+    }, []);
     return (
         <SafeAreaView style={MainStyle.safeAreaView}>
-            <ScrollView>
+            <Loader visible={viewLoading} />
+            <ScrollView
+                refreshControl={
+                    <RefreshControl
+                        // enabled={true}
+                        refreshing={isRefresh}
+                        onRefresh={onRefresh}
+                    />
+                }>
                 <View>
                     <View style={styles.header}>
                         <Ripple
@@ -191,8 +199,8 @@ const Mystuff_Detail = ({ route }) => {
                                 margin: 0,
                             }}>
                             {
-                                ProductImageList != null ?
-                                    ProductImageList.map((itemsObj1) => {
+                                ProductDetails != null ?
+                                    ProductDetails?.articleImage.map((itemsObj1) => {
                                         return <View style={styles.slide1}>
                                             <Image
                                                 source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
@@ -243,7 +251,9 @@ const Mystuff_Detail = ({ route }) => {
                                 </TouchableOpacity>
                             </View>
                             <View style={styles.editiconbtn}>
-                                <TouchableOpacity>
+                                <TouchableOpacity onPress={() => {
+                                    DeleteMyStuff();
+                                }}>
                                     <FontAwesome name="trash" size={20} color={Color.red} />
                                 </TouchableOpacity>
                             </View>
@@ -257,11 +267,11 @@ const Mystuff_Detail = ({ route }) => {
                             <View style={styles.maintitlecontainer}>
                                 <View style={styles.Textbox}>
                                     <Text style={styles.namelabelInput}>Name :</Text>
-                                    <Text style={styles.namelabeltext}>{ProductName}</Text>
+                                    <Text style={styles.namelabeltext}>{ProductDetails?.articleName ? ProductDetails?.articleName : "N/A"}</Text>
                                 </View>
                                 <View style={styles.Textbox}>
                                     <Text style={styles.categorylabelInput}>Category :</Text>
-                                    <Text style={styles.categorylabeltext}>{ProductCategory} / {ProductSubcategory}</Text>
+                                    <Text style={styles.categorylabeltext}>{ProductDetails?.categoryID ? ProductDetails?.categorydetail?.name + "/" + ProductDetails?.subCategoryDetail?.name : "N/A"}</Text>
                                 </View>
                             </View>
 
@@ -276,22 +286,30 @@ const Mystuff_Detail = ({ route }) => {
                             <View style={styles.Textbox2}>
                                 <Text style={styles.labelInput}>Remark :</Text>
                                 <Text style={styles.remarktext}>
-                                    {ProductRemark}
+                                    {ProductDetails?.remarks ? ProductDetails?.remarks : "N/A"}
                                 </Text>
                             </View>
                         </View>
                         <View style={styles.textboxcontainer}>
                             <View style={styles.Textbox2}>
-                                <Text style={styles.labelInput}>Price :</Text>
-                                <Text style={styles.remarktext}>{ProductPrice} €</Text>
+                                <Text style={styles.labelInput}>Regular Price :</Text>
+                                <Text style={styles.remarktext}>{ProductDetails?.regularPrice ? ProductDetails?.regularPrice : "N/A"}
+                                    {ProductDetails?.currencyID ? ProductDetails?.currencyDetail?.otherName : "N/A"}</Text>
+                            </View>
+                        </View>
+                        <View style={styles.textboxcontainer}>
+                            <View style={styles.Textbox2}>
+                                <Text style={styles.labelInput}>Sell Price :</Text>
+                                <Text style={styles.remarktext}>{ProductDetails?.sellPrice ? ProductDetails?.sellPrice : "N/A"}
+                                    {ProductDetails?.currencyID ? ProductDetails?.currencyDetail?.otherName : "N/A"} </Text>
                             </View>
                         </View>
                         <View style={styles.row}>
                             <View style={styles.datetextbox}>
                                 <Text style={styles.labelInput}>Purchase Date</Text>
                                 {
-                                    (ProductPurchaseDate != null && ProductPurchaseDate != "") ?
-                                        <Text style={styles.remarktext}>{moment(ProductPurchaseDate).format("DD-MM-YYYY")}</Text>
+                                    (ProductDetails?.purchaseDate != null && ProductDetails?.purchaseDate != "") ?
+                                        <Text style={styles.remarktext}>{moment(ProductDetails?.purchaseDate).format("DD-MM-YYYY")}</Text>
                                         : <><Text style={styles.remarktext}></Text></>
                                 }
 
@@ -299,8 +317,8 @@ const Mystuff_Detail = ({ route }) => {
                             <View style={styles.datetextbox}>
                                 <Text style={styles.labelInput}>Warranty Expiry Date</Text>
                                 {
-                                    (ProductExpiryDate != null && ProductExpiryDate != "") ?
-                                        <Text style={styles.remarktext}>{moment(ProductExpiryDate).format("DD-MM-YYYY")}</Text>
+                                    (ProductDetails?.warrantyExpiryDate != null && ProductDetails?.warrantyExpiryDate != "") ?
+                                        <Text style={styles.remarktext}>{moment(ProductDetails?.warrantyExpiryDate).format("DD-MM-YYYY")}</Text>
                                         : <><Text style={styles.remarktext}></Text></>
                                 }
                             </View>
@@ -321,11 +339,11 @@ const Mystuff_Detail = ({ route }) => {
                                         padding: 0,
                                         margin: 0,
                                     }}>
+
                                     {
-                                        //ProductDocumentList != null ?
-                                        //ProductDocumentList.map((itemsObj1) => {
-                                        ProductImageList != null ?
-                                            ProductImageList.map((itemsObj1) => {
+
+                                        ProductDetails?.articleImage != null ?
+                                            ProductDetails?.articleImage.map((itemsObj1) => {
                                                 return <View style={styles.slide1}>
                                                     <Image
                                                         //source={require('../assets/Images/Product/prod-1.png')}
@@ -373,9 +391,9 @@ const Mystuff_Detail = ({ route }) => {
                                 <Text style={styles.labelInput}>Reminder :</Text>
                                 <View style={styles.alarmbox}>
                                     {
-                                        ProductReminderList != null ?
-                                            ProductDocumentList.map((itemsObj1) => {
-                                                <View style={styles.flex}>
+                                        ProductDetails?.articleImage != null ?
+                                            ProductDetails?.articleImage.map((itemsObj1) => {
+                                                return <View style={styles.flex}>
                                                     <Text style={styles.remarktext}>Birthday Gift - 20-12-2025</Text>
                                                     <Ripple
                                                         onPress={() => {

@@ -14,6 +14,7 @@ import ScanScreen from '../screen/ScanScreen';
 import QRCodeScannerScreen from '../screen/QRCodeScannerScreen';
 import Message from '../screen/Message';
 import Login from '../screen/Login/login'
+import Logout from '../screen/Login/Logout'
 const Stack = createStackNavigator();
 const Drawer = createDrawerNavigator();
 
@@ -44,6 +45,7 @@ const Navigation = () => {
             component={QRCodeScannerScreen}
           />
            <Stack.Screen name="Login" component={Login} />
+           <Stack.Screen name="LogOut" component={Logout} />
           <Stack.Screen name="SideDrower" component={SideDrower} />
         </Stack.Navigator>
 

@@ -1,1 +1,7 @@
 export const GetallCategory = 'api/Category/AppCategoryList?searchString='
+export const GetallCategorywithsubCategory = 'api/Category/AppCategoryListwithsubcategory?&searchString='
+export const DeleteallCategory = 'api/Category/AppDeleteByUserCompanyId?userCompanyID='
+export const CreateCategory = 'api/Category/CreateCategory'
+export const UpdateCategory = 'api/Category/UpdateCategory?id='
+export const CheckCategoryname = 'api/Category/CheckCategory?id='
+export const DeleteCategory = 'api/Category/Delete?id='

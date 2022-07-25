@@ -29,8 +29,12 @@ import SearchHeader from 'react-native-search-header';
 import { Color, SIZES } from '../../constants/Constants';
 import Loader from '../../components/Loader';
 import config from '../../../config';
-
-const MyStuffcategory = ({ navigation }) => {
+import { useNavigation } from '@react-navigation/native';
+import { useSelector } from 'react-redux';
+import { deleteallCategory, getallCategory, getallCategorywithsubCategory } from '../../app/Api/CategoryApi/api';
+const MyStuffcategory = ({ route }) => {
+    const navigation = useNavigation();
+    const { user } = useSelector(state => state.userReducer);
     const searchHeaderRef = React.useRef(null);
     const backButtonClick = () => {
         navigation.goBack()
@@ -49,7 +53,7 @@ const MyStuffcategory = ({ navigation }) => {
     //   const handlePressTShirt = () => {
     //     navigation.navigate('EditCategory');
     //   };
-
+    const [isRefresh, SetIsRefresh] = useState(false)
     const [expanded, setExpanded] = React.useState(true);
     const handlePress = () => setExpanded(!expanded);
 
@@ -70,49 +74,75 @@ const MyStuffcategory = ({ navigation }) => {
     };
 
     useEffect(() => {
+        GetCategoryList();
         const unsubscribe = navigation.addListener('focus', () => {
             GetCategoryList();
+            //TempCall();
         });
+        return unsubscribe;
     }, []);
 
+    // const GetCategoryList = () => {
+    //     setCategoryList([]);
+    //     setViewLoading(true);
+    //     AsyncStorage.getItem("UserId")
+    //         .then((value) => {
+    //             value = "620202488a12a21da0b536fe";
+    //             if (value !== "" && value != undefined && value != null) {
+    //                 fetch(config.apiUrl + "Category/AppCategoryListwithsubcategory",
+    //                     {
+    //                         method: "GET",
+    //                         headers: {
+    //                             'Content-Type': 'application/json',
+    //                             "userCompanyID": value,
+    //                         },
+    //                     })
+    //                     .then((resp) => {
+    //                         resp.json().then((result) => {
+    //                             setViewLoading(false);
+    //                             if (result !== null) {
+    //                                 setCategoryList(result);
+    //                             }
+    //                             else {
+    //                                 setCategoryList([]);
+    //                             }
+    //                         });
+    //                     }).catch((error) => {
+    //                         setViewLoading(false);
+    //                         setCategoryList([]);
+    //                     });
+
+    //             }
+    //             else {
+    //                 setViewLoading(false);
+    //                 setCategoryList([]);
+    //             }
+
+    //         })
+
+    // }
     const GetCategoryList = () => {
         setCategoryList([]);
-        setViewLoading(true);
-        AsyncStorage.getItem("UserId")
-            .then((value) => {
-                value = "620202488a12a21da0b536fe";
-                if (value !== "" && value != undefined && value != null) {
-                    fetch(config.apiUrl + "Category/AppCategoryListwithsubcategory",
-                        {
-                            method: "GET",
-                            headers: {
-                                'Content-Type': 'application/json',
-                                "userCompanyID": value,
-                            },
-                        })
-                        .then((resp) => {
-                            resp.json().then((result) => {
-                                setViewLoading(false);
-                                if (result !== null) {
-                                    setCategoryList(result);
-                                }
-                                else {
-                                    setCategoryList([]);
-                                }
-                            });
-                        }).catch((error) => {
-                            setViewLoading(false);
-                            setCategoryList([]);
-                        });
-
-                }
-                else {
+        if (user !== null && user !== "" && user !== undefined) {
+            setViewLoading(true);
+            console.log("user=>", user?.id)
+            getallCategorywithsubCategory(user?.id, "", "")
+                .then((res) => {
                     setViewLoading(false);
+                    setCategoryList(res.data);
+                    SetIsRefresh(false)
+                })
+                .catch((err) => {
                     setCategoryList([]);
-                }
-
-            })
-
+                    console.log(err)
+                    SetIsRefresh(false)
+                    setViewLoading(false);
+                })
+        }
+        else {
+            SetIsRefresh(false)
+            setViewLoading(false);
+        }
     }
 
     const CategorycheckBoxupdate = (CItem, Subitem) => {
@@ -155,8 +185,9 @@ const MyStuffcategory = ({ navigation }) => {
                             <List.Section style={styles.color1}>
                                 {
                                     CategoryList.length > 0 ?
-                                        CategoryList.map((item) => (
+                                        CategoryList.map((item, i) => (
                                             <List.Accordion
+                                                key={i}
                                                 style={styles.color}
                                                 title={item.name}
                                                 titleStyle={styles.maintitle}
@@ -165,8 +196,8 @@ const MyStuffcategory = ({ navigation }) => {
                                                         <Text style={styles.Wtext}>{item.name.charAt(0).toUpperCase()}</Text>
                                                     </View>
                                                 )}>
-                                                {item.subCategoryModelList.map((subCategory) => (
-                                                    <View style={styles.checkboxcontainer}>
+                                                {item.subCategoryModelList.map((subCategory ,subindex) => (
+                                                    <View style={styles.checkboxcontainer} key={"subindex"+ subindex }>
                                                         {/* <View>
                                                             <CheckBox
                                                                 disabled={false}
@@ -176,7 +207,7 @@ const MyStuffcategory = ({ navigation }) => {
                                                         </View> */}
                                                         {/* <Text style={styles.liststyle}>{subCategory.name}</Text> */}
                                                         <View>
-                                                            <TouchableOpacity onPress={(e) => {CategorycheckBoxupdate(item, subCategory) }}>
+                                                            <TouchableOpacity onPress={(e) => { CategorycheckBoxupdate(item, subCategory) }}>
                                                                 <Text style={styles.liststyle}>{subCategory.name}</Text>
 
                                                             </TouchableOpacity>
@@ -217,7 +248,7 @@ const styles = StyleSheet.create({
     liststyle: {
         paddingVertical: 0,
         color: Color.black,
-        fontSize:15,
+        fontSize: 15,
         ///width: '70%'
     },
     backarrow: {

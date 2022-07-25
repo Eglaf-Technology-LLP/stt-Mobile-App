@@ -32,7 +32,7 @@ import { Item } from 'react-native-paper/lib/typescript/components/List/List';
 // create a component
 
 export const MyWishListItem = props => {
-    const { item, onDeleteClick, onimagePress, onimage1Press, } = props;
+    const { item, MyWishlistRemoved, onimagePress, onimage1Press, } = props;
 
     const [HeartActive, setHeartActive] = useState(true);
     const {
@@ -84,18 +84,18 @@ export const MyWishListItem = props => {
                 </Text>
 
                 <View style={styles.alarmicon}>
-                    <TouchableOpacity onPress={() => { onDeleteClick(item);}} style={styles.delete}>
+                    <TouchableOpacity onPress={() => { MyWishlistRemoved(item); }} style={styles.delete}>
                         <FontAwesome name="trash" size={19} color={Color.red} />
                     </TouchableOpacity>
 
                 </View>
                 <View style={styles.hearticon}>
                     {item.isMyWishList === false ? (
-                        <TouchableOpacity>
+                        <TouchableOpacity onPress={() => { MyWishlistRemoved(item); }}>
                             <AntDesign name="hearto" size={20} color={Color.pink} />
                         </TouchableOpacity>
                     ) : (
-                        <TouchableOpacity>
+                        <TouchableOpacity onPress={() => { MyWishlistRemoved(item); }}>
                             <AntDesign name="heart" size={20} color={Color.pink} />
                         </TouchableOpacity>
                     )}
@@ -322,7 +322,7 @@ const styles = StyleSheet.create({
         // elevation: 1,
         borderColor: '#CACACA',
         borderWidth: 0.5,
-        marginRight:5,
+        marginRight: 5,
     },
     similarSubBox: {
         marginHorizontal: 0,

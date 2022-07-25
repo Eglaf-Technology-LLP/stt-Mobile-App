@@ -48,45 +48,22 @@ import { BottomSheet } from 'react-native-btr';
 import CheckBox from '@react-native-community/checkbox';
 // Constants
 import { Color, SIZES } from '../constants/Constants';
-
+import { useSelector } from 'react-redux';
+import { useNavigation } from '@react-navigation/native';
+import { articleProductcreate, getGenericListing } from '../app/Api/OtherApi/api';
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 
-const data = [
-    { label: '$', value: '1' },
-    { label: '₹', value: '2' },
-    { label: '£', value: '3' },
-];
 
 
-const AddNew = ({ navigation, route }) => {
+
+const AddNew = ({ route }) => {
+    const navigation = useNavigation();
+    const { user } = useSelector(state => state.userReducer);
     const [CItem, setCItem] = useState(null);
     const [Subitem, setSubitem] = useState(null);
     const [isdone, setisdone] = useState(false);
-    useEffect(() => {
-        GetpropsRenderdata();
-    });
-
-    const GetpropsRenderdata = () => {
-        if (route.params != undefined && route.params != "") {
-            setCItem(route.params.CItem);
-            setSubitem(route.params.Subitem);
-        }
-        else {
-            setCItem(null);
-            setSubitem(null);
-        }
-    }
-    //const { CItem, Subitem } = route.params;
-    //const CItem = navigation.getParam('CItem');
-    //const Subitem = navigation.getParam('Subitem');
-    useEffect(() => {
-        GetCurrencyList();
-    }, []);
-    const backButtonClick = () => {
-        navigation.goBack()
-    }
-    //const [onChangeNumber] = React.useState(null);
+    const [isRefresh, SetIsRefresh] = useState(false)
     const [viewLoading, setViewLoading] = useState(false);
     const [StuffName, setStuffName] = useState('');
     const [StuffNameError, setStuffNameError] = useState('');
@@ -110,9 +87,34 @@ const AddNew = ({ navigation, route }) => {
     const [StuffImageError, setStuffImageError] = useState('');
     const [StuffFileUploadImageError, setStuffFileUploadImageError] = useState('');
     const [StuffFileUploadPdfError, setStuffFileUploadPdfError] = useState('');
+    const [isFocus, setIsFocus] = useState(false);
+    const [deletevisible, setdeletevisible] = React.useState(false);
+    const showModal = () => setdeletevisible(true);
+    const hideModal = () => setdeletevisible(false);
+    const [isModalVisible, setModalVisible] = useState(false);
+    const [showDatePicker, setShowDatePicker] = useState(false);
+    const [visible, setVisible] = useState(false);
+    useEffect(() => {
+        GetpropsRenderdata();
+    });
 
+    const GetpropsRenderdata = () => {
+        if (route.params != undefined && route.params != "") {
+            setCItem(route.params.CItem);
+            setSubitem(route.params.Subitem);
+        }
+        else {
+            setCItem(null);
+            setSubitem(null);
+        }
+    }
 
-
+    useEffect(() => {
+        GetCurrencyList();
+    }, []);
+    const backButtonClick = () => {
+        navigation.goBack()
+    }
 
     const onShare = async () => {
         try {
@@ -133,31 +135,16 @@ const AddNew = ({ navigation, route }) => {
         }
     };
 
-    // Dropdown
-
-    const [isFocus, setIsFocus] = useState(false);
-
-    // EndDropdown
-
-    // modal
-    const [deletevisible, setdeletevisible] = React.useState(false);
-    const showModal = () => setdeletevisible(true);
-    const hideModal = () => setdeletevisible(false);
     const containerStyle = {
         backgroundColor: 'white',
         marginHorizontal: 10,
         alignItems: "center",
         borderRadius: 10,
     };
-    //   endmodal
 
-    // DatePicker
-
-    const [isModalVisible, setModalVisible] = useState(false);
     const toggleModal = () => {
         setModalVisible(!isModalVisible);
     };
-    const [showDatePicker, setShowDatePicker] = useState(false);
 
     const openDatePicker = () => {
         setShowDatePicker(true);
@@ -178,42 +165,54 @@ const AddNew = ({ navigation, route }) => {
 
     const GetCurrencyList = () => {
         setViewLoading(true);
-        fetch(config.apiUrl + "GenericListing/DropdownList?categoryName=" + "Currency",
-            {
-                method: "GET",
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            })
-            .then((resp) => {
-                resp.json().then((result) => {
-                    if (result !== null) {
-                        debugger;
-                        setStuffCurrencyList(result);
-                    }
-                    else {
-                        setStuffCurrencyList([]);
-                    }
+        if (user !== null && user !== "" && user !== undefined) {
+            setViewLoading(true);
+            console.log("user=>", user?.id)
+            getGenericListing(user?.id, "Currency", "")
+                .then((res) => {
+                    SetIsRefresh(false)
                     setViewLoading(false);
-                });
-            }).catch((error) => {
-                setViewLoading(false);
-                setStuffCurrencyList([]);
-            });
+                    // console.log("My Stuff res.data-" , res.data)
+                    setStuffCurrencyList(res.data);
+                })
+                .catch((err) => {
+                    setViewLoading(false);
+                    SetIsRefresh(false)
+                    setStuffCurrencyList([]);
+                    console.log("My error=>", err)
+                })
+        }
+        else {
+            setViewLoading(false);
+            SetIsRefresh(false)
+        }
+        // fetch(config.apiUrl + "GenericListing/DropdownList?categoryName=" + "Currency",
+        //     {
+        //         method: "GET",
+        //         headers: {
+        //             'Content-Type': 'application/json',
+        //         },
+        //     })
+        //     .then((resp) => {
+        //         resp.json().then((result) => {
+        //             if (result !== null) {
+        //                 debugger;
+        //                 setStuffCurrencyList(result);
+        //             }
+        //             else {
+        //                 setStuffCurrencyList([]);
+        //             }
+        //             setViewLoading(false);
+        //         });
+        //     }).catch((error) => {
+        //         setViewLoading(false);
+        //         setStuffCurrencyList([]);
+        //     });
 
     }
-
-    // End DatePicker
-
-    // BottomSheet
-    const [visible, setVisible] = useState(false);
     function toggle() {
         setVisible(visible => !visible);
     }
-    // BottomSheet
-
-    // IMAGE
-
 
     const setDataPress = async (status, data) => {
         let tempdata = [];
@@ -304,7 +303,6 @@ const AddNew = ({ navigation, route }) => {
     }
     const choosePdfFileFromLibrary = async () => {
         try {
-            debugger;
             //let StuffFileUploadImageTemp = [...StuffFileUploadImage];
             let StuffFileTemp = [...StuffFileUploadPdf];
             const file = await DocumentPicker.pickMultiple({
@@ -348,7 +346,7 @@ const AddNew = ({ navigation, route }) => {
         formData.append('externalLink', '');
         formData.append('displayOrder', '0');
         if (LogoFile != null) {
-            fetch(Config.apiUrl + "FileUpload/Create",
+            fetch(config.apiUrl + "FileUpload/Create",
                 {
                     headers: {
                         "userCompanyID": loginid,
@@ -362,44 +360,72 @@ const AddNew = ({ navigation, route }) => {
                 })
         }
     }
-    const Submit = (e) => {
 
+    const cleremodel =()=>{
+        setStuffName("")
+        setStuffPrice("")
+        setCItem(null)
+        setSubitem(null)
+        setStuffCurrencyID("")
+        setStuffRemark('')
+    }
+    const Submit = () => {
+        console.log("364")
         let retval = true;
-        let loginid = localStorage.getItem("loginUserID");
         if (StuffCurrencyID === '' || StuffCurrencyID === undefined || StuffCurrencyID === undefined) {
             retval = false;
         }
         if (retval === true) {
-            var data = {
-                UserCompanyID: loginid,
-                ArticleName: StuffName,
-                CategoryID: CItem._id,
-                SubCategoryID: Subitem._id,
-                CurrencyID: StuffCurrencyID,
-                RegularPrice: StuffPrice,
-                SellPrice: StuffPrice,
-                IsProduct: true,
-                IsCustomerWallet: true,
-                Remarks: StuffRemark
-            }
-            fetch(Config.apiUrl + "ArticleProduct/AppCreate",
-                {
-                    method: "POST",
-                    headers: {
-                        'Content-Type': 'application/json',
-                        "userCompanyID": loginid,
-                    },
-                    body: JSON.stringify(data)
-                }).then((result1) => {
-                    result1.json().then((resp) => {
-                        if (resp != null) {
+            if (user !== null && user !== "" && user !== undefined) {
 
-                        }
-                    })
+                var Articlemodel = {
+                    "UserCompanyID": user?.id,
+                    "ArticleName": StuffName,
+                    "CategoryID": CItem?._id,
+                    "SubCategoryID": Subitem?._id,
+                    "CurrencyID": StuffCurrencyID,
+                    "RegularPrice": StuffPrice,
+                    "SellPrice": StuffPrice,
+                    "IsProduct": true,
+                    "IsCustomerWallet": true,
+                    "Remarks": StuffRemark
+                }
+                console.log("407=>", Articlemodel)
+            }
+            articleProductcreate(Articlemodel, user?.id, "")
+                .then((res) => {
+                    console.log("updatemy res.data", res.data)
+                    if (res.data?._id !== null && res.data?._id !==  "" && res.data?._id !==  undefined) {
+                        cleremodel()
+                        setViewLoading(false)
+                        navigation.navigate('MyStuff');
+                    }
+                    else {
+                        setViewLoading(false);
+                    }
+
                 })
-                .catch((error) => {
-                    console.error('There was an error!', error);
+                .catch((err) => {
+                    console.log(err)
                 })
+            // fetch(config.apiUrl + "ArticleProduct/AppCreate",
+            //     {
+            //         method: "POST",
+            //         headers: {
+            //             'Content-Type': 'application/json',
+            //             "userCompanyID": loginid,
+            //         },
+            //         body: JSON.stringify(data)
+            //     }).then((result1) => {
+            //         result1.json().then((resp) => {
+            //             if (resp != null) {
+
+            //             }
+            //         })
+            //     })
+            //     .catch((error) => {
+            //         console.error('There was an error!', error);
+            //     })
         }
 
     }
@@ -413,7 +439,6 @@ const AddNew = ({ navigation, route }) => {
         }
     }
     const DeleteFileUplodFile = (i) => {
-        debugger;
         let StuffFileUploadPdflist = [...StuffFileUploadPdf];
         if (StuffFileUploadPdflist.length > 0 && i > -1) {
             //delete StuffFileUploadPdflist[i];
@@ -525,7 +550,7 @@ const AddNew = ({ navigation, route }) => {
                                             (CItem != null && CItem != undefined && CItem != "") ?
                                                 <TextInput
                                                     editable={false}
-                                                    value={CItem.name.concat("/", Subitem.name)}
+                                                    value={CItem?.name.concat("/", Subitem?.name)}
                                                     placeholder="Select Category"
                                                     style={styles.categorytextbox}
                                                 />
@@ -754,7 +779,7 @@ const AddNew = ({ navigation, route }) => {
                                         title={'SAVE'}
                                         color={Color.white}
                                         backgroundColor={Color.themeColor}
-                                        onConfirm={(e) => { Submit(e) }}
+                                        onPress={Submit}
                                     />
                                 </View>
                                 <View style={styles.buttonContainer3}>

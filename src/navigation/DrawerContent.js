@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+
 import { View, StyleSheet, Text } from 'react-native';
 import {
   Avatar, Drawer,
@@ -6,6 +7,7 @@ import {
 } from 'react-native-paper';
 import { List, Badge, Card, Divider, Caption, } from 'react-native-paper';
 // Navigator
+import { useSelector } from 'react-redux';
 import { DrawerContentScrollView, DrawerItem } from '@react-navigation/drawer';
 // icons
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -14,10 +16,16 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 // Constants
 import { Color } from '../constants/Constants';
-
-const DrawerContent = props => {
-  const navigation = props.navigation;
-  const {CItem , Subitem} = props;
+import { useNavigation } from '@react-navigation/native';
+import { baseURL } from "../../config";
+const DrawerContent = ({props , route}) => {
+  
+  const navigation = useNavigation();
+  const { user } = useSelector(state => state.userReducer);
+  // const {CItem , Subitem} = props;
+  // const {CItem , Subitem} = null;
+  const [CItem ,setCItem] = useState(null)
+  const [Subitem ,setSubitem] = useState(null)
   // Pageslink
 
   return (
@@ -27,11 +35,12 @@ const DrawerContent = props => {
           <View style={styles.userInfoSection}>
             <Avatar.Image
               size={50}
-              source={require('../assets/Images/profile-1.jpg')}
+              // source={require('../assets/Images/profile-1.jpg')}
+              source={{ uri: baseURL + user?.userImage }}
             />
             <View style={styles.rightSectionProfile}>
-              <Title>Hello, Jon Doe</Title>
-              <Caption>jondoe123@gmail.com</Caption>
+              <Title>{user?.name}</Title>
+              <Caption>{user?.email}</Caption>
             </View>
           </View>
 
@@ -59,8 +68,8 @@ const DrawerContent = props => {
               )}
               style={styles.sidebarItem}
               onPress={() => {
-                // props.navigation.navigate('AddNew' ,{CItem , Subitem});
-                props.navigation.navigate('AddNew');
+                props.navigation.navigate('AddNew' ,{CItem , Subitem});
+                //props.navigation.navigate('AddNew');
               }}
             />
           </List.Section>
@@ -263,6 +272,20 @@ const DrawerContent = props => {
 
               onPress={() => {
                 props.navigation.navigate('Registration');
+              }}
+              style={[styles.sidebarItem, styles.ml10]}
+            />
+          </List.Section>
+          <Divider />
+
+          <List.Section>
+            <List.Item
+              title="LogOut"
+              left={props => <List.Icon {...props} icon="file-document-edit-outline" />}
+
+              onPress={() => {
+                props.navigation.closeDrawer();
+                props.navigation.navigate('LogOut');
               }}
               style={[styles.sidebarItem, styles.ml10]}
             />

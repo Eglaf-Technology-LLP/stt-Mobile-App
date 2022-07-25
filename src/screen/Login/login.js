@@ -18,7 +18,7 @@ import { useNavigation } from '@react-navigation/native';
 import { userLogin } from '../../app/Api/LoginApi/api';
 import { Color } from '../../constants/Constants';
 import Loader from '../../components/Loader';
-const login = () => {
+const login = ({ route }) => {
     const dispatch = useDispatch();
     let navigation = useNavigation()
     const { isSurvey, user } = useSelector(state => state.userReducer)
@@ -63,11 +63,10 @@ const login = () => {
     const mapDispatchToProps = (value) => {
         dispatch({ type: 'update_redux', payload: value });
     };
-    const onLogout = () => {
-        mapDispatchToProps({ user: null })
-        // navigation.navigate('Login')
-    }
+
     useEffect(() => {
+        console.log("ShowSlider " , showSlider)
+        console.log("user " , user)
         if (user) {
             navigation.navigate('SideDrower')
         }
@@ -161,9 +160,10 @@ const login = () => {
     }
     return (
         <View style={styles.container}>
-            {/* <ActivityIndicator color={Color.darkgray} size={60} /> */}
-            <Loader visible={true} />
+            <ActivityIndicator color={Color.darkgray} size={60} />
+
         </View>
+
     )
 };
 export default login;

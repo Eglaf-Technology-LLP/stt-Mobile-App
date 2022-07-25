@@ -1,5 +1,5 @@
 import React, { Component, useEffect, useState } from 'react';
-import { Image, SafeAreaView, StyleSheet, View, Dimensions , ActivityIndicator} from 'react-native';
+import { Image, SafeAreaView, StyleSheet, View, Dimensions, ActivityIndicator } from 'react-native';
 import { Color } from '../constants/Constants';
 import MainStyle from '../Style/Styles';
 import * as Animatable from 'react-native-animatable';
@@ -27,27 +27,30 @@ const SplashScreen = () => {
     },
   };
   useEffect(() => {
+
     const unsubscribe = navigation.addListener('focus', () => {
       setTimeout(() => {
+        console.log("user=", user)
         navigation.navigate('Login')
-      }, 3000);
+
+      }, 2000);
     });
-  });
+  }, []);
 
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
-        <View style={styles.container}>
-          <View style={styles.mainContainer}>
-            <Animatable.View animation={zoomOut} duration={3000}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </Animatable.View>
+      <View style={styles.container}>
+        <View style={styles.mainContainer}>
+          <Animatable.View animation={zoomOut} duration={3000}>
+            <Image
+              source={require('../assets/Images/Sttlogo.png')}
+              style={styles.logoimg}
+            />
+          </Animatable.View>
 
-          </View>
         </View>
-      </SafeAreaView>
+      </View>
+    </SafeAreaView>
   )
 }
 

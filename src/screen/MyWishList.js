@@ -13,10 +13,11 @@ import {
     Button,
     RefreshControl,
     Platform,
+    Alert,
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
-
+import { useSelector } from 'react-redux';
 // styles
 import MainStyle from '../Style/Styles';
 // iconsList
@@ -45,15 +46,18 @@ import {
     TextButton,
     RoundIconButton,
 } from '../components/Button';
+import { getallwishlist, myWishlistRemoved } from '../app/Api/OtherApi/api';
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 
 
 const MyWishList = ({ }) => {
+    const navigation = useNavigation();
+    const { user } = useSelector(state => state.userReducer);
     const [Issnackbar, setIssnackbar] = React.useState(false);
     const onToggleSnackBar = () => setIssnackbar(!Issnackbar);
     const onDismissSnackBar = () => setIssnackbar(false);
-
+    const [isRefresh, SetIsRefresh] = useState(false)
     const [ProductList, setProductList] = useState([]);
     const [viewLoading, setViewLoading] = useState(false);
     const [searchStringProduct, setsearchStringProduct] = useState("");
@@ -77,7 +81,6 @@ const MyWishList = ({ }) => {
         }
     };
 
-    const navigation = useNavigation();
     const backButtonClick = () => {
         navigation.goBack()
     }
@@ -96,130 +99,125 @@ const MyWishList = ({ }) => {
     const [toggleCheckBox, setToggleCheckBox] = useState(false);
     // end CheckBox
     const searchHeaderRef = React.useRef(null);
-    // const [ProductData, setProductData] = useState([
-    //     {
-    //         id: '1',
-    //         image: require('../assets/Images/Product/prod-4.png'),
-    //         name: 'Fabricon',
-
-    //     },
-    //     {
-    //         id: '2',
-    //         image1: require('../assets/Images/qr.png'),
-    //         name: 'Fabricon',
-
-    //     },
-    //     {
-    //         id: '3',
-    //         image1: require('../assets/Images/qr.png'),
-    //         name: 'Fabricon',
-
-    //     },
-    //     {
-    //         id: '4',
-    //         image: require('../assets/Images/Product/prod-4.png'),
-    //         name: 'Fabricon',
-
-    //     },
-
-
-    // ]);
-
 
     useEffect(() => {
+        GetProductList();
         const unsubscribe = navigation.addListener('focus', () => {
             GetProductList();
         });
+        return unsubscribe;
         //GetProductList();
     }, []);
     const GetProductList = () => {
-        setProductList([]);
-        setViewLoading(true);
-        AsyncStorage.getItem("UserId")
-            .then((value) => {
-                value = "620202488a12a21da0b536fe";
-                if (value !== "" && value != undefined && value != null) {
-                    fetch(config.apiUrl + "ArticleProduct/AppGetAllWishList",
-                        {
-                            method: "GET",
-                            headers: {
-                                'Content-Type': 'application/json',
-                                "userCompanyID": value,
-                            },
-                            //body: JSON.stringify(selectedCategoryList)
-                        })
-                        .then((resp) => {
-                            resp.json().then((result) => {
-                                setViewLoading(false);
-                                debugger;
-                                if (result !== null) {
-                                    setProductList(result);
-                                }
-                                else {
-                                    setProductList([]);
-                                }
-                            });
-                        }).catch((error) => {
-                            setViewLoading(false);
-                            setProductList([]);
-                        });
-
-                }
-                else {
-                    debugger;
+        if (user !== null && user !== "" && user !== undefined) {
+            setViewLoading(true);
+            let searchString = "";
+            console.log("user=>", user?.id)
+            getallwishlist(user?.id, searchString, "",)
+                .then((res) => {
+                    SetIsRefresh(false)
                     setViewLoading(false);
+                    setProductList(res.data);
+                })
+                .catch((err) => {
+                    console.log(err)
+                    setViewLoading(false);
+                    SetIsRefresh(false)
                     setProductList([]);
-                }
 
-            })
+                })
+        }
+        else {
+            setViewLoading(false);
+            SetIsRefresh(false)
+        }
+        // AsyncStorage.getItem("UserId")
+        //     .then((value) => {
+        //         value = "620202488a12a21da0b536fe";
+        //         if (value !== "" && value != undefined && value != null) {
+        //             fetch(config.apiUrl + "ArticleProduct/AppGetAllWishList",
+        //                 {
+        //                     method: "GET",
+        //                     headers: {
+        //                         'Content-Type': 'application/json',
+        //                         "userCompanyID": value,
+        //                     },
+        //                     //body: JSON.stringify(selectedCategoryList)
+        //                 })
+        //                 .then((resp) => {
+        //                     resp.json().then((result) => {
+        //                         setViewLoading(false);
+        //                         debugger;
+        //                         if (result !== null) {
+        //                             setProductList(result);
+        //                         }
+        //                         else {
+        //                             setProductList([]);
+        //                         }
+        //                     });
+        //                 }).catch((error) => {
+        //                     setViewLoading(false);
+        //                     setProductList([]);
+        //                 });
+
+        //         }
+        //         else {
+        //             debugger;
+        //             setViewLoading(false);
+        //             setProductList([]);
+        //         }
+
+        //     })
 
 
 
     }
 
     const MyWishlistRemoved = (ItemObj) => {
-        debugger;
-        try {
 
+        try {
+            console.log("ItemObj =", ItemObj)
             if (ItemObj != null) {
                 setViewLoading(true);
-                AsyncStorage.getItem("UserId")
-                    .then((value) => {
-                        value = "620202488a12a21da0b536fe";
-                        var data = {
-                            _id: ItemObj._id,
-                            UserCompanyID: value,
-                            IsMyWishList: false
-                        }
-                        fetch(config.apiUrl + "ArticleProduct/AppUpdateIsWishList?id=" + ItemObj._id,
-                            {
-                                method: "PUT",
-                                headers: {
-                                    'Content-Type': 'application/json',
-                                    "userCompanyID": value,
-                                },
-                                body: JSON.stringify(data)
-                            }).then((result) => {
-                                result.json().then((resp) => {
-                                    if (resp != null) {
-                                        setSnackbarMessage("update wishlist");
-                                        GetProductList();
-                                    }
-                                    else {
-                                        setSnackbarMessage("not update wishlist");
-                                        setViewLoading(false);
-                                    }
-                                    setIssnackbar(true);
-                                })
-                            })
-                    });
+                if (user !== null && user !== "" && user !== undefined) {
+                    console.log("user=>", user?.id)
+                    let wishlistmodel = {
+                        "_id": ItemObj._id,
+                        "UserCompanyID": user?.id,
+                        "IsMyWishList": ItemObj?.isMyWishList === false ? true : false
+                    }
+                    console.log("wishlistmodel =", wishlistmodel)
+                    myWishlistRemoved(user?.id, wishlistmodel, ItemObj._id, "")
+                        .then((res) => {
+                            console.log("updatemy res.data", res.data)
+                            if (res.data?.responseType === "Success") {
+                                GetProductList();
+                                setSnackbarMessage("update wishlist");
+                                setIssnackbar(true);
+                                setViewLoading(false);
+                            }
+                            else {
+                                setSnackbarMessage(" not update wishlist");
+                                setIssnackbar(true);
+                                setViewLoading(false);
+                            }
+
+                        })
+                        .catch((err) => {
+                            console.log(err)
+                        })
+                }
+
             }
         } catch (error) {
-            debugger;
             setViewLoading(false);
         }
 
     };
+    const onRefresh = React.useCallback(() => {
+        SetIsRefresh(true)
+        GetProductList();
+    }, []);
     return (
         <SafeAreaView style={MainStyle.safeAreaView}>
             <Loader visible={viewLoading} />
@@ -246,7 +244,13 @@ const MyWishList = ({ }) => {
                     }
                 }}
             />
-            <ScrollView>
+            <ScrollView refreshControl={
+                <RefreshControl
+                    // enabled={true}
+                    refreshing={isRefresh}
+                    onRefresh={onRefresh}
+                />
+            }>
                 <View>
                     <View style={styles.header}>
                         <Ripple
@@ -282,7 +286,7 @@ const MyWishList = ({ }) => {
                                         navigation.navigate('Product_Detail', {});
                                     }}
                                     onimage1Press={showModal}
-                                    onDeleteClick={MyWishlistRemoved}
+                                    MyWishlistRemoved={MyWishlistRemoved}
                                 />
                             )}
                             keyExtractor={({ item }, index) => index.toString()}
@@ -344,12 +348,13 @@ const MyWishList = ({ }) => {
             <Snackbar
                 visible={Issnackbar}
                 onDismiss={onDismissSnackBar}
-                action={{
-                    label: 'Undo',
-                    onPress: () => {
-                        // Do something
-                    },
-                }}>
+            // action={{
+            //     label: 'Undo',
+            //     onPress: () => {
+            //         // Do something
+            //     },
+            // }}
+            >
                 {SnackbarMessage}
             </Snackbar>
 

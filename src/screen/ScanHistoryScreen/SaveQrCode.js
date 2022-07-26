@@ -11,6 +11,7 @@ import {
     TextInput,
     Dimensions,
     Share,
+    RefreshControl,
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import moment from 'moment';
@@ -43,9 +44,23 @@ import { BottomSheet } from 'react-native-btr';
 import CheckBox from '@react-native-community/checkbox';
 // Constants
 import { Color, SIZES } from '../../constants/Constants';
+import config from '../../../config';
+import { useSelector } from 'react-redux'
+import Loader from '../../components/Loader';
+import { deletemystuff, getMystuffByID } from '../../app/Api/MyStuffApi/api';
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
-const SaveQrCode = ({ navigation }) => {
+const SaveQrCode = ({ navigation, route }) => {
+    const [ProductID, setProductID] = useState(route.params.ProductId);
+    const { user } = useSelector(state => state.userReducer);
+    useEffect(() => {
+        GetProductDetlis(ProductID);
+        const unsubscribe = navigation.addListener('focus', () => {
+            GetProductDetlis(ProductID);
+        });
+        return unsubscribe;
+    }, []);
+    console.log('Productid', ProductID)
     const backButtonClick = () => {
         navigation.goBack()
     }
@@ -104,10 +119,49 @@ const SaveQrCode = ({ navigation }) => {
             alert(error.message);
         }
     };
+    const [ProductDetails, setProductDetails] = useState(null)
+    const [viewLoading, setViewLoading] = useState(false);
+    const [isRefresh, SetIsRefresh] = useState(false)
+
+    const GetProductDetlis = (ProductIDObj) => {
+        if (ProductIDObj != null && ProductIDObj != "" && ProductIDObj != "undefined") {
+            setViewLoading(true);
+            if (user !== null && user !== "" && user !== undefined) {
+                console.log("user=>", user?.id)
+                getMystuffByID(user?.id, ProductIDObj, "")
+                    .then((res) => {
+                        console.log("resStuffDetalis=>", res.data)
+                        setViewLoading(false);
+                        setProductDetails(res.data)
+                        SetIsRefresh(false)
+                    })
+                    .catch((err) => {
+                        console.log(err)
+                        SetIsRefresh(false)
+                    })
+            }
+            else {
+                setViewLoading(false);
+                SetIsRefresh(false)
+            }
+        }
+
+    }
+    const onRefresh = React.useCallback(() => {
+        SetIsRefresh(true)
+        GetProductDetlis(ProductID)
+    }, []);
     return (
         <SafeAreaView style={MainStyle.safeAreaView}>
-
-            <ScrollView>
+            <Loader visible={viewLoading} />
+            <ScrollView
+                refreshControl={
+                    <RefreshControl
+                        // enabled={true}
+                        refreshing={isRefresh}
+                        onRefresh={onRefresh}
+                    />
+                }>
                 <View>
                     <View style={styles.header}>
                         <Ripple

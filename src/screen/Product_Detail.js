@@ -46,10 +46,13 @@ import {
 import { ProductItem } from '../components/Items';
 import { VideoPlayerModal } from '../components/VideoPlayerModal';
 import { Accordion } from 'react-native-paper/lib/typescript/components/List/List';
-
-
+import { useSelector } from 'react-redux'
+import { deletemystuff, getMystuffByID } from '../app/Api/MyStuffApi/api';
+import Loader from '../components/Loader';
 const Product_Detail = ({ navigation, route }) => {
   const [ProductID, setProductID] = useState(route.params.ProductID);
+  const { user } = useSelector(state => state.userReducer);
+  const [isRefresh, SetIsRefresh] = useState(false)
   const [iscertificate, setcertificate] = useState(false);
   const opencertificate = () => {
     setcertificate(!iscertificate);
@@ -61,11 +64,8 @@ const Product_Detail = ({ navigation, route }) => {
     });
     return unsubscribe;
   }, []);
-
-  const onChangeSearch = query => setSearchQuery(query);
-
-  const onCardClick = () => {
-    navigation.navigate('Product_Detail');
+ const onCardClick = (ProductID) => {
+    navigation.navigate('Product_Detail',{ProductID});
   };
   const [HeartActive, setHeartActive] = useState(true);
   const [searchQuery, setSearchQuery] = React.useState('');
@@ -142,9 +142,7 @@ const Product_Detail = ({ navigation, route }) => {
   }
 
   const [isColor, setIsColor] = useState(false);
-  const [isSize, setIsSize] = useState(false);
   const [color, setColor] = useState(null);
-  const [Size, setSize] = useState(null);
   const renderItem = (item) => {
     return (
       <View style={styles.item}>
@@ -152,29 +150,10 @@ const Product_Detail = ({ navigation, route }) => {
       </View>
     );
   };
-
-  const [ProductName, setProductName] = useState('');
-  const [ProductCategory, setProductCategory] = useState('');
-  const [ProductSubcategory, setProductSubcategory] = useState('');
-  const [ProductRemark, setProductRemark] = useState('');
-  const [ProductPrice, setProductPrice] = useState('0');
-  const [currencySymbol, setcurrencySymbol] = useState('');
-
-  const [ProductPurchaseDate, setProductPurchaseDate] = useState('');
-  const [ProductExpiryDate, setProductExpiryDate] = useState('');
-  const [ProductImageList, setProductImageList] = useState([]);
-  const [ProductDocumentList, setProductDocumentList] = useState([]);
-  const [ProductReminderList, setProductReminderList] = useState([]);
   const [viewLoading, setViewLoading] = useState(false);
-  const [RelatedProductList, setRelatedProductList] = useState([]);
-  const [AccordinoList, setAccordinoList] = useState([]);
-  const [colordataList, setColorDataList] = useState([]);
-  // const [sizedata, setSizeData] = useState([]);
-  const [CertificateList, setCertificateList] = useState([]);
-  const [AttributeList, setAttributeList] = useState([]);
   const [Wishlist, setWishlist] = useState('');
-
-
+  const [ProductDetails, setProductDetails] = useState(null);
+  console.log('Praghdfdskfdkjfn', ProductDetails?.relatedproduct)
   const handelurl = (item) => {
     if (item.slice(0, 4) === 'http') {
       Linking.openURL(item);
@@ -184,84 +163,47 @@ const Product_Detail = ({ navigation, route }) => {
     }
   }
   const GetProductDetlis = (ProductIDObj) => {
-    console.log('ProductobgID', ProductIDObj)
     if (ProductIDObj != null && ProductIDObj != "" && ProductIDObj != "undefined") {
       setViewLoading(true);
-      AsyncStorage.getItem("UserId")
-        .then((value) => {
-          value = "620202488a12a21da0b536fe";
-          if (value !== "" && value != undefined && value != null) {
-            fetch(config.apiUrl + "ArticleProduct/AppById?id=" + ProductIDObj,
-              {
-                method: "GET",
-                headers: {
-                  'Content-Type': 'application/json',
-                  "userCompanyID": value,
-                },
-              })
-              .then((resp) => {
-                resp.json().then((result) => {
-                  setViewLoading(false);
-                  console.log('parkashPraveen', result)
-                  if (result !== null) {
-                    setProductName(result.articleName);
-                    if (result.categorydetail != null && result.categorydetail != "") {
-                      setProductCategory(result.categorydetail.name);
-                      if (result.subCategoryDetail != null && result.subCategoryDetail != "") {
-                        setProductSubcategory(result.subCategoryDetail.name);
-                      }
-                    }
-                    setProductRemark(result.remarks);
-                    setProductPrice(result.regularPrice);
-                    setcurrencySymbol(result.currencyDetail);
-                    setProductPurchaseDate(result.purchaseDate);
-                    setProductExpiryDate(result.warrantyExpiryDate);
-                    setProductImageList(result.articleImage);
-                    setProductDocumentList(result.aarticleProductSegment);
-                    setProductReminderList(result.alarmReminderList);
-                    setRelatedProductList(result.relatedproduct);
-                    setColorDataList(result.attributeValueMappingList);
-                    setAccordinoList(result.aarticleProductSegment);
-                    setCertificateList(result.certificateDetail);
-                    setAttributeList(result.articleAttribute);
-                    setWishlist(result.ismyWishList)
-                  }
-                  else {
-                  }
-                });
-              }).catch((error) => {
-                setViewLoading(false);
-              });
-
-          }
-          else {
+      if (user !== null && user !== "" && user !== undefined) {
+        console.log("user=>", user?.id)
+        getMystuffByID(user?.id, ProductIDObj, "")
+          .then((res) => {
+            console.log("resStuffDetalis=>", res.data)
             setViewLoading(false);
-          }
-        })
+            setProductDetails(res.data)
+            SetIsRefresh(false)
+            console.log('ProductDetails', ProductDetails)
+          })
+          .catch((err) => {
+            console.log(err)
+            SetIsRefresh(false)
+          })
+      }
+      else {
+        setViewLoading(false);
+        SetIsRefresh(false)
+      }
     }
+
   }
-
-  // const colordata = [];
-  // {
-  //   colordataList != null ?
-  //     colordataList.map((itemsObj1) => {
-  //       console.log('relateProductList', itemsObj1)
-  //       var tep = {
-  //         label: itemsObj1.attributeValue2,
-  //         value: itemsObj1._id
-  //       }
-  //       colordata.push(tep)
-  //     })
-  //     : <></>
-  // }
-  // const drodownvaluelist =()=>{
-  //   setattributevalue=(drodownvaluelist)
-  // }
-  // const [attributevalue,setattributevalue ]= useState([])
-
+  const onRefresh = React.useCallback(() => {
+    SetIsRefresh(true)
+    GetProductDetlis(ProductID)
+  }, []);
+  // console.log('Attributehsdgfid',ProductDetails.articleAttribute)
   return (
+
     <SafeAreaView style={MainStyle.safeAreaView}>
-      <ScrollView>
+        <Loader visible={viewLoading} />
+      <ScrollView
+        refreshControl={
+          <RefreshControl
+            // enabled={true}
+            refreshing={isRefresh}
+            onRefresh={onRefresh}
+          />
+        }>
         <View style={styles.container}>
           <View style={styles.header}>
             <Ripple
@@ -294,8 +236,8 @@ const Product_Detail = ({ navigation, route }) => {
                   margin: 0,
                 }}>
                 {
-                  ProductImageList != null ?
-                    ProductImageList.map((itemsObj1) => (
+                  ProductDetails != null ?
+                    ProductDetails?.articleImage.map((itemsObj1) => (
                       <View style={styles.slide1}>
                         <Image
                           source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
@@ -389,9 +331,9 @@ const Product_Detail = ({ navigation, route }) => {
               <View style={styles.row}>
                 <View style={styles.maintitlecontainer}>
                   <Text style={styles.maintitle}>
-                    {ProductName}
+                    {ProductDetails?.articleName}
                   </Text>
-                  <Text style={styles.pricevalue}>{ProductPrice} {currencySymbol.otherName}</Text>
+                  <Text style={styles.pricevalue}>{ProductDetails?.regularPrice} {ProductDetails?.currencyDetail?.otherName}</Text>
                 </View>
 
                 <View style={styles.logoWrapper}>
@@ -403,7 +345,7 @@ const Product_Detail = ({ navigation, route }) => {
               </View>
 
               <View style={styles.textboxvontainer}>
-                {AttributeList !== null ? AttributeList.map((Attribute) => (
+                {ProductDetails?.articleAttribute !== null ? ProductDetails?.articleAttribute.map((Attribute) => (
                   <View style={{ width: '48%' }}>
                     <Text style={styles.sizeText}>{Attribute.attributeName}</Text>
                     <Dropdown
@@ -578,8 +520,8 @@ const Product_Detail = ({ navigation, route }) => {
                 <List.Section style={styles.bgExpandBox}>
                   <View>
                     {
-                      AccordinoList !== null ?
-                        AccordinoList.map((ListDetails) => (
+                      ProductDetails?.aarticleProductSegment !== null ?
+                        ProductDetails?.aarticleProductSegment.map((ListDetails) => (
                           console.log('listdescriptionPraveen', ListDetails),
                           <List.Accordion
                             title={ListDetails.title}
@@ -842,8 +784,8 @@ const Product_Detail = ({ navigation, route }) => {
 
                           <View style={styles.CertyRow}>
                             {
-                              CertificateList !== null ?
-                                CertificateList.map((certificat) => (
+                              ProductDetails?.certificateDetail !== null ?
+                                ProductDetails?.certificateDetail.map((certificat) => (
                                   <Ripple
                                     rippleContainerBorderRadius={15}
                                     style={styles.CertyImgBox}
@@ -856,29 +798,7 @@ const Product_Detail = ({ navigation, route }) => {
                                     />
                                   </Ripple>
                                 )) : <></>}
-                            {/* <Ripple
-                                    onPress={() => { opencertificate(); }}
-                                    rippleContainerBorderRadius={15}
-                                    style={styles.CertyImgBox}>
-                                    <Image
-                                      source={require('../assets/Images/C2.png')}
-                                      style={styles.CertyImg}
-                                    />
-                                  </Ripple> */}
                           </View>
-
-                          {/* <View style={styles.CertyRow}>
-                            <Ripple
-                              onPress={() => { opencertificate(); }}
-                              rippleContainerBorderRadius={15}
-                              style={styles.CertyImgBox}>
-                              <Image
-                                source={require('../assets/Images/C3.png')}
-                                style={styles.CertyImg}
-                              />
-                            </Ripple>
-                          </View> */}
-
                         </View>
                         <Modal isVisible={iscertificate}>
                           <View style={styles.certificatemodal}>
@@ -1010,7 +930,7 @@ const Product_Detail = ({ navigation, route }) => {
                   showsVerticalScrollIndicator={true}
                   showsHorizontalScrollIndicator={true}
                   keyboardDismissMode={'on-drag'}
-                  data={RelatedProductList}
+                  data={ProductDetails?.relatedproduct}
                   renderItem={({ item }) => (
                     <ProductItem item={item} onPressProduct={onCardClick} />
                   )}

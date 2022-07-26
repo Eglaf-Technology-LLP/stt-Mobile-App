@@ -1,5 +1,5 @@
 /* eslint-disable react-native/no-inline-styles */
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   StyleSheet,
   View,
@@ -8,14 +8,15 @@ import {
   TouchableOpacity,
   TextInput,
   Image,
+  RefreshControl
 } from 'react-native';
 import moment from 'moment';
 
-import {ScrollView} from 'react-native-gesture-handler';
+import { ScrollView } from 'react-native-gesture-handler';
 // Styles
 import MainStyle from '../Style/Styles';
 // Constants
-import {SIZES, Color} from '../constants/Constants';
+import { SIZES, Color } from '../constants/Constants';
 // icon
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
@@ -25,8 +26,11 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Ripple from 'react-native-material-ripple';
-import {Dropdown} from 'react-native-element-dropdown';
+import { Dropdown } from 'react-native-element-dropdown';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
+import { baseURL } from "../../config";
+import { useSelector } from 'react-redux';
+import Loader from '../components/Loader';
 // components
 import {
   LeftIconButton,
@@ -34,15 +38,70 @@ import {
   RoundIconButton,
 } from '../components/Button';
 
-import {Provider} from 'react-native-paper';
+import { Provider } from 'react-native-paper';
+import { getUserDetail } from '../app/Api/Setting/api'
 
-const Profile = ({route, navigation}) => {
+const Profile = ({ route, navigation }) => {
+  const { user } = useSelector(state => state.userReducer);
+  const [isRefresh, SetIsRefresh] = useState(false)
+  const [viewLoading, setViewLoading] = useState(false);
+  const [userDetails, setUserDetails] = useState('')
+  // console.log('ProfileData', user)
   const backButtonClick = () => {
     navigation.goBack()
   }
+  useEffect(() => {
+    GetUserDetails();
+    const unsubscribe = navigation.addListener('focus', () => {
+      GetUserDetails();
+    });
+
+    return unsubscribe;
+    //GetProductList();
+  }, []);
+const UpdateProfile = (UserId) =>{
+  navigation.navigate('EditProfile', {UserId})
+}
+  const GetUserDetails = () => {
+    setUserDetails('');
+    if (user !== null && user !== "" && user !== undefined) {
+      setViewLoading(true);
+      console.log("user=>", user?.id)
+      getUserDetail(user?.id, user?.id, "")
+        .then((res) => {
+          SetIsRefresh(false)
+          setViewLoading(false);
+          console.log("User-Details", res.data)
+          setUserDetails(res.data);
+          console.log('setUserDetails',userDetails)
+        })
+        .catch((err) => {
+          setViewLoading(false);
+          SetIsRefresh(false)
+          setUserDetails('');
+          console.log("My Stuff=>", err)
+        })
+    }
+    else {
+      GetUserDetails(false);
+      SetIsRefresh(false)
+    }
+  }
+  const onRefresh = React.useCallback(() => {
+    SetIsRefresh(true)
+    GetUserDetails()
+  }, []);
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
-      <ScrollView>
+      <Loader visible={viewLoading} />
+      <ScrollView
+        refreshControl={
+          <RefreshControl
+            // enabled={true}
+            refreshing={isRefresh}
+            onRefresh={onRefresh}
+          />
+        }>
         <View style={styles.header}>
           <Ripple
             style={styles.backarrow}
@@ -54,57 +113,70 @@ const Profile = ({route, navigation}) => {
           </View>
           <View>
             <RoundIconButton
-            icon={'account-edit'}
-            color={Color.themeColor}
-            onPress={() => {
-                navigation.navigate('EditProfile', {});
-              }}
+              icon={'account-edit'}
+              color={Color.themeColor}
+              onPress={(userDetails) => UpdateProfile(userDetails._id)
+              //   {
+              //   navigation.navigate((userId) =>{'EditProfile', {userId}});
+              // }
+            }
             />
           </View>
         </View>
         <View>
           <View style={styles.ColInput1}>
+            <View style={{width:'40%',}} >
             <View style={styles.Textbox1}>
               <Image
-                source={require('../assets/Images/profile-2.jpg')}
+                // source={require('../assets/Images/profile-2.jpg')}
+                source={{ uri: baseURL + user?.userImage }}
                 style={styles.mainimg}
               />
             </View>
-            <Text style={styles.labelInput1}>Martha Ebni</Text>
+            </View>
+            <View style={{width:'50%', justifyContent:'center'}}>
+            {/* <Text style={styles.labelInput1}>Martha Ebni</Text> */}
+            <Text style={styles.labelInput1}>{userDetails.name}</Text>
+          </View>
           </View>
           <View style={styles.ColInput}>
             <Text style={styles.labelInput}>Email</Text>
 
             <View style={styles.Textbox}>
-              <Text>martha@gmail.com</Text>
+              {/* <Text>martha@gmail.com</Text> */}
+              <Text>{userDetails.email}</Text>
             </View>
           </View>
           <View style={styles.ColInput}>
             <Text style={styles.labelInput}>Password</Text>
 
             <View style={styles.Textbox}>
-              <Text>ZhfpoH OIHJP</Text>
+              {/* <Text>ZhfpoH OIHJP</Text> */}
+              <Text>{userDetails.password}</Text>
             </View>
           </View>
           <View style={styles.ColInput}>
             <Text style={styles.labelInput}>Phone number</Text>
 
             <View style={styles.Textbox}>
-              <Text>+49 151 8619 954</Text>
+              {/* <Text>+49 151 8619 954</Text> */}
+              <Text>{userDetails.contactNo}</Text>
             </View>
           </View>
           <View style={styles.ColInput}>
             <Text style={styles.labelInput}>Gender</Text>
 
             <View style={styles.Textbox}>
-              <Text>Female</Text>
+              {/* <Text>Female</Text> */}
+              <Text>{userDetails.gender}</Text>
             </View>
           </View>
           <View style={styles.ColInput}>
             <Text style={styles.labelInput}>Birthday</Text>
 
             <View style={styles.Textbox}>
-              <Text>15.25.1985</Text>
+              {/* <Text>15.25.1985</Text> */}
+              <Text>{moment(userDetails.dob).format("DD-MM-YYYY")}</Text>
             </View>
           </View>
         </View>
@@ -118,17 +190,18 @@ const styles = StyleSheet.create({
     color: Color.black,
     fontSize: 18,
     fontFamily: 'Poppins-Medium',
-    marginLeft:20,
+    marginLeft: 20,
+    flexWrap:'wrap'
   },
   ColInput1: {
     alignItems: 'center',
-    marginBottom:8,
-    flexDirection:'row',
-    justifyContent:'center'
+    marginBottom: 8,
+    flexDirection: 'row',
+    justifyContent: 'center'
   },
   Textbox1: {
     backgroundColor: 'white',
-    alignItems: 'center',
+     alignItems: 'center',
     justifyContent: 'center',
     elevation: 2,
     marginBottom: 10,

@@ -55,7 +55,7 @@ export const MyWishListItem = props => {
         <Pressable style={styles.dataripple}>
             <View style={styles.similarSubBox}>
                 {(item.articlePics != null && item.articlePics != "") ? (
-                    <Ripple onPress={onimagePress}>
+                    <Ripple  onPress={()=> { onimagePress(item._id)}}>
                         <View>
                             <Image
                                 source={{ uri: FullPath }}
@@ -69,7 +69,7 @@ export const MyWishListItem = props => {
                         </View>
                     </Ripple>
                 ) : (
-                    <Ripple onPress={onimagePress}>
+                    <Ripple  onPress={()=> { onimagePress(item._id)}}>
                         <View>
                             <Image
                                 source={require("../assets/Images/noproduct.jpg")}

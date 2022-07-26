@@ -99,7 +99,10 @@ const MyWishList = ({ }) => {
     const [toggleCheckBox, setToggleCheckBox] = useState(false);
     // end CheckBox
     const searchHeaderRef = React.useRef(null);
-
+    const OnClickProduct_Detail = (ProductID) => {
+        console.log('PraveenUpadhyay', ProductID)
+        navigation.navigate('Product_Detail', { ProductID });
+    }
     useEffect(() => {
         GetProductList();
         const unsubscribe = navigation.addListener('focus', () => {
@@ -282,9 +285,7 @@ const MyWishList = ({ }) => {
                             renderItem={({ item }) => (
                                 <MyWishListItem
                                     item={item}
-                                    onimagePress={() => {
-                                        navigation.navigate('Product_Detail', {});
-                                    }}
+                                    onimagePress={OnClickProduct_Detail}
                                     onimage1Press={showModal}
                                     MyWishlistRemoved={MyWishlistRemoved}
                                 />

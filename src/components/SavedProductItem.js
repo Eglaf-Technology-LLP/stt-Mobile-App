@@ -211,22 +211,28 @@ export const MyStuffItem = props => {
           onClose={closePopover}
           fromRect={popoverAnchorRect}
           supportedOrientations={['portrait', 'landscape']}>
+              <View>
+              <TouchableOpacity onPress={() => { onproEditClick(item._id); closePopover(); }} style={styles.edit}>
+                <MaterialIcons name="edit" size={18} color={Color.themeblue} />
+                <Text style={styles.textfontsize}>Edit</Text>
+              </TouchableOpacity>
+            </View>
 
-          {item.image ? (
+          {/* {item.image ? (
             <View>
-              <TouchableOpacity onPress={() => { onproEditClick(); closePopover(); }} style={styles.edit}>
+              <TouchableOpacity onPress={() => { onproEditClick(item._id); closePopover(); }} style={styles.edit}>
                 <MaterialIcons name="edit" size={18} color={Color.themeblue} />
                 <Text style={styles.textfontsize}>Edit</Text>
               </TouchableOpacity>
             </View>
           ) : (
             <View>
-              <TouchableOpacity onPress={() => { onqrEditClick(); closePopover(); }} style={styles.edit}>
+              <TouchableOpacity onPress={() => { onqrEditClick(item._id); closePopover(); }} style={styles.edit}>
                 <MaterialIcons name="edit" size={18} color={Color.themeblue} />
                 <Text style={styles.textfontsize}>Edit</Text>
               </TouchableOpacity>
             </View>
-          )}
+          )} */}
           <View >
             <TouchableOpacity onPress={() => { onDeleteClick(item._id); closePopover(); }} style={styles.delete}>
               <FontAwesome name="trash" size={19} color={Color.red} />

@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "D:\\Vdabhi\\github\\stt-Mobile-App\\android\\app\\build\\intermediates\\incremental\\mergeDebugResources\\merged.dir\\values-lo\\values-lo.xml",
+            "outputFile": "D:\\github\\SttLatest\\stt-Mobile-App\\android\\app\\build\\intermediates\\incremental\\mergeDebugResources\\merged.dir\\values-lo\\values-lo.xml",
             "map": [
                 {
                     "source": "C:\\Users\\pande\\.gradle\\caches\\transforms-3\\69a29bf10bcc958f91385ad904e935b2\\transformed\\appcompat-1.3.0\\res\\values-lo\\values-lo.xml",
@@ -38,7 +38,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\pande\\.gradle\\caches\\transforms-3\\538a880aeb3f5e2d15fa78008e3aa2fa\\transformed\\jetified-play-services-base-16.0.1\\res\\values-lo\\values.xml",
+                    "source": "C:\\Users\\pande\\.gradle\\caches\\transforms-3\\4823338223a82e3c81f155beaf637ca8\\transformed\\jetified-play-services-base-16.0.1\\res\\values-lo\\values.xml",
                     "from": {
                         "startLines": "4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20",
                         "startColumns": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
@@ -55,7 +55,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\pande\\.gradle\\caches\\transforms-3\\e6823d86d520b5b9bd7659868e29e18d\\transformed\\jetified-play-services-basement-16.1.0\\res\\values-lo\\values.xml",
+                    "source": "C:\\Users\\pande\\.gradle\\caches\\transforms-3\\78d25717367f7afda2d3cc06a91f95cb\\transformed\\jetified-play-services-basement-16.1.0\\res\\values-lo\\values.xml",
                     "from": {
                         "startLines": "4",
                         "startColumns": "0",

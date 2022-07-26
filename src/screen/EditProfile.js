@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
   TextInput,
   Image,
+  RefreshControl
 } from 'react-native';
 import moment from 'moment';
 
@@ -33,13 +34,18 @@ import ImagePicker from 'react-native-image-crop-picker';
 import { LeftIconButton } from '../components/Button';
 import { Button } from 'react-native-paper';
 import { Provider } from 'react-native-paper';
+import { baseURL } from "../../config";
+import { useSelector } from 'react-redux';
+import Loader from '../components/Loader';
+import { updateUserDetails, getUserDetail } from '../app/Api/Setting/api'
 
 const data = [
-  { label: 'Male', value: '1' },
-  { label: 'Female', value: '2' },
+  { label: 'Male', value: 'Male' },
+  { label: 'Female', value: 'Female' },
 ];
 
 const EditProfile = ({ route, navigation }) => {
+  const [Userid, setUserid] = useState(route.params.Userid);
   const backButtonClick = () => {
     navigation.goBack()
   }
@@ -87,6 +93,15 @@ const EditProfile = ({ route, navigation }) => {
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
   const [value, setValue] = useState(null);
   const [isFocus, setIsFocus] = useState(false);
+  const { user } = useSelector(state => state.userReducer);
+  const [isRefresh, SetIsRefresh] = useState(false)
+  const [viewLoading, setViewLoading] = useState(false);
+  const [ProfilefName, setProfilefName] = useState('')
+  const [ProfilelName, setProfilelName] = useState('')
+  const [ProfileEmail, setProfileEmail] = useState('')
+  const [ContactNumber, setContactNumber] = useState('')
+  const [Datefinal, setDateFinal] = useState(new Date())
+  const [userDetails, setUserDetails] = useState('')
   // DatePicker
   const [DateObj, setDate] = React.useState(
     moment(new Date()).format('DD-MM-YYYY'),
@@ -94,21 +109,144 @@ const EditProfile = ({ route, navigation }) => {
   const showDatePicker = () => {
     setDatePickerVisibility(true);
   };
+  useEffect(() => {
+    GetUserDetails();
+    const unsubscribe = navigation.addListener('focus', () => {
+      GetUserDetails();
+    });
 
+    return unsubscribe;
+    //GetProductList();
+  }, []);
+  const cleremodel = () => {
+    setContactNumber('');
+    setProfileEmail('');
+    setProfilefName('');
+    setProfilelName('')
+  }
   const hideDatePicker = () => {
     setDatePickerVisibility(false);
   };
   const handleConfirm = date => {
-    console.log(date.getDate());
+    console.log(date);
     // console.warn('A date has been picked: ', date);
     setDate(moment(date).format('YYYY-MM-DD'));
     hideDatePicker();
+    setDateFinal(date)
+    console.log('final', Datefinal)
   };
+  const GetUserDetails = () => {
+    setUserDetails('');
+    if (user !== null && user !== "" && user !== undefined) {
+      setViewLoading(true);
+      console.log("user=>", user?.id)
+      getUserDetail(user?.id, user?.id, "")
+        .then((res) => {
+          SetIsRefresh(false)
+          setViewLoading(false);
+          // console.log("User-Details", res.data)
+          setUserDetails(res.data);
+          setProfilefName(res.data?.name)
+          setProfilelName(res.data?.lastName)
+          setProfileEmail(res.data?.email)
+          setContactNumber(res.data?.contactNo)
+          setDate(moment(res.data?.dob).format('DD-MM-YYYY'))
+          setValue(res.data?.gender)
+          console.log('setUserDetails', userDetails)
+        })
+        .catch((err) => {
+          setViewLoading(false);
+          SetIsRefresh(false)
+          setUserDetails('');
+          console.log("My Stuff=>", err)
+        })
+    }
+    else {
+      GetUserDetails(false);
+      SetIsRefresh(false)
+    }
+  }
+
+  const EditUserProfile = () => {
+    console.log("364")
+    setViewLoading(true)
+    if (user !== null && user !== "" && user !== undefined) {
+      var EditProfileModel = {
+        "_id": user?.id,
+        // "userCompanyID": user?.id,
+        "name": ProfilefName,
+        "lastName": ProfilelName,
+        "email": ProfileEmail,
+        "contactNo": ContactNumber,
+        "dob": Datefinal,
+        "gender": value,
+      }
+      console.log("407=>", EditProfileModel)
+    }
+    updateUserDetails(user?.id, EditProfileModel, user?.id, "")
+      .then((res) => {
+        console.log("updatemy res.data", res.data)
+        if (res.data?.responseType === "Success" ) {
+          cleremodel()
+          setViewLoading(false)
+          navigation.navigate('Profile');
+          // mapDispatchToProps({ users: res.data });
+          console.log('PraveenUpadhyay', user)
+        }
+        else {
+          setViewLoading(false);
+        }
+
+      })
+      .catch((err) => {
+        console.log(err)
+      })
+
+  }
+  // const mapDispatchToProps = (value) => {
+  //   dispatch({ type: 'update_redux', payload: value });
+  // };
+  //   useEffect(() => {
+  //     // console.log("ShowSlider " , showSlider)
+  //     console.log("user " , user)
+  //     if (user) {
+  //         navigation.navigate('Profile')
+  //     }
+  //     else {
+  //         // setShowSlider(true)
+  //     }
+  // }, [])
+  // console.log('Users=>', user)
+  const onchangeProfilefName = (e) => {
+    setProfilefName(e);
+  }
+  const onchangeProfilelName = (e) => {
+    setProfilelName(e);
+  }
+  const onchangeEmail = (e) => {
+    setProfileEmail(e);
+  }
+  const onchangeContactNumber = (e) => {
+    setContactNumber(e);
+  }
   // End DatePicker
+  const onRefresh = React.useCallback(() => {
+    SetIsRefresh(true)
+    // GetProductDetlis(ProductID)
+    GetUserDetails()
+  }, []);
 
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
-      <ScrollView>
+      <Loader visible={viewLoading} />
+      <ScrollView
+        refreshControl={
+          <RefreshControl
+            // enabled={true}
+            refreshing={isRefresh}
+            onRefresh={onRefresh}
+          />
+        }>
         <View style={styles.header}>
           <Ripple
             style={styles.backarrow}
@@ -178,6 +316,8 @@ const EditProfile = ({ route, navigation }) => {
             <TextInput
               placeholder="Enter your First Name"
               style={styles.Textbox}
+              value={ProfilefName}
+              onChangeText={(e) => { onchangeProfilefName(e) }}
             />
           </View>
           <View styles={styles.ColInput}>
@@ -185,6 +325,8 @@ const EditProfile = ({ route, navigation }) => {
             <TextInput
               placeholder="Enter your Last Name"
               style={styles.Textbox}
+              value={ProfilelName}
+              onChangeText={(e) => { onchangeProfilelName(e) }}
             />
           </View>
           <View styles={styles.ColInput}>
@@ -218,7 +360,11 @@ const EditProfile = ({ route, navigation }) => {
           </View>
           <View styles={styles.ColInput}>
             <Text style={styles.labelInput}>Email</Text>
-            <TextInput placeholder="Enter your Email" style={styles.Textbox} />
+            <TextInput placeholder="Enter your Email"
+              style={styles.Textbox}
+              value={ProfileEmail}
+              onChangeText={(e) => { onchangeEmail(e) }}
+            />
           </View>
           {/* <View styles={styles.ColInput}>
             <Text style={styles.labelInput}>Your BirthDate</Text>
@@ -269,12 +415,15 @@ const EditProfile = ({ route, navigation }) => {
             <TextInput
               placeholder="Enter your Phone Number"
               style={styles.Textbox}
+              value={ContactNumber}
+              onChangeText={(e) => { onchangeContactNumber(e) }}
             />
           </View>
           <View style={styles.btnrow}>
             <View style={styles.buttonContainer}>
               <LeftIconButton
                 title={'Save'}
+                onPress={EditUserProfile}
                 color={Color.white}
                 backgroundColor={Color.themeColor}
               />
@@ -282,6 +431,7 @@ const EditProfile = ({ route, navigation }) => {
             <View style={styles.buttonContainer}>
               <LeftIconButton
                 title={'Discard'}
+                onPress={() => navigation.navigate('Profile', {})}
                 color={Color.themeColor}
                 backgroundColor={Color.white}
               />
@@ -344,7 +494,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     marginTop: 10,
     justifyContent: 'center',
-    marginBottom:10,
+    marginBottom: 10,
   },
   buttonContainer: {
     width: '25%',

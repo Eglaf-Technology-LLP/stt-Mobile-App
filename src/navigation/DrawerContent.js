@@ -18,14 +18,14 @@ import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import { Color } from '../constants/Constants';
 import { useNavigation } from '@react-navigation/native';
 import { baseURL } from "../../config";
-const DrawerContent = ({props , route}) => {
-  
+const DrawerContent = ({ props, route }) => {
+
   const navigation = useNavigation();
   const { user } = useSelector(state => state.userReducer);
   // const {CItem , Subitem} = props;
   // const {CItem , Subitem} = null;
-  const [CItem ,setCItem] = useState(null)
-  const [Subitem ,setSubitem] = useState(null)
+  const [CItem, setCItem] = useState(null)
+  const [Subitem, setSubitem] = useState(null)
   // Pageslink
 
   return (
@@ -54,7 +54,7 @@ const DrawerContent = ({props , route}) => {
               )}
               style={styles.sidebarItem}
               onPress={() => {
-                props.navigation.navigate('MyStuff');
+                navigation.navigate('MyStuff');
               }}
             />
           </List.Section>
@@ -68,7 +68,7 @@ const DrawerContent = ({props , route}) => {
               )}
               style={styles.sidebarItem}
               onPress={() => {
-                props.navigation.navigate('AddNew' ,{CItem , Subitem});
+                navigation.navigate('AddNew', { CItem, Subitem });
                 //props.navigation.navigate('AddNew');
               }}
             />
@@ -83,7 +83,7 @@ const DrawerContent = ({props , route}) => {
               )}
               style={styles.sidebarItem}
               onPress={() => {
-                props.navigation.navigate('MyWalletallScreens');
+                navigation.navigate('MyWalletallScreens');
               }}
             />
           </List.Section>
@@ -97,7 +97,7 @@ const DrawerContent = ({props , route}) => {
               )}
               style={styles.sidebarItem}
               onPress={() => {
-                props.navigation.navigate('MyCategory');
+                navigation.navigate('MyCategory');
               }}
             />
           </List.Section>
@@ -111,7 +111,7 @@ const DrawerContent = ({props , route}) => {
               )}
               style={styles.sidebarItem}
               onPress={() => {
-                props.navigation.navigate('MyWishList');
+                navigation.navigate('MyWishList');
               }}
             />
           </List.Section>
@@ -125,7 +125,7 @@ const DrawerContent = ({props , route}) => {
               )}
               style={styles.sidebarItem}
               onPress={() => {
-                props.navigation.navigate('ScanHistory');
+                navigation.navigate('ScanHistory');
               }}
             />
           </List.Section>
@@ -139,7 +139,7 @@ const DrawerContent = ({props , route}) => {
                 <List.Icon {...props} icon="alarm" color="red" />
               )}
               onPress={() => {
-                props.navigation.navigate('MyReminders');
+                navigation.navigate('MyReminders');
               }}
               style={styles.sidebarItem}
             />
@@ -156,7 +156,7 @@ const DrawerContent = ({props , route}) => {
                 </View>
               )}
               onPress={() => {
-                props.navigation.navigate('Notification');
+                navigation.navigate('Notification');
               }}
               style={styles.sidebarItem}
             />
@@ -186,14 +186,14 @@ const DrawerContent = ({props , route}) => {
                 )}
                 style={styles.sidebarItemicon}
                 onPress={() => {
-                  props.navigation.navigate('MyQRCode');
+                  navigation.navigate('MyQRCode');
                 }}
               />
               <Divider />
               <Divider />
               <List.Item
                 onPress={() => {
-                  props.navigation.navigate('CreateQrCode');
+                  navigation.navigate('CreateQrCode');
                 }}
                 title="Create QR code"
                 titleStyle={styles.SubTitle1}
@@ -232,7 +232,7 @@ const DrawerContent = ({props , route}) => {
                 left={props => <List.Icon {...props} icon="cog-outline" color={Color.themeblack} />}
                 style={styles.sidebarItem1}
                 onPress={() => {
-                  props.navigation.navigate('Settings');
+                  navigation.navigate('Settings');
                 }}
 
               />
@@ -245,7 +245,7 @@ const DrawerContent = ({props , route}) => {
                   color="#FABC11" />}
                 style={styles.sidebarItem1}
                 onPress={() => {
-                  props.navigation.navigate('DataSecurity');
+                  navigation.navigate('DataSecurity');
                 }}
 
               />
@@ -257,7 +257,7 @@ const DrawerContent = ({props , route}) => {
                   icon="account-circle" />}
                 style={styles.sidebarItem1}
                 onPress={() => {
-                  props.navigation.navigate('Profile');
+                  navigation.navigate('Profile');
                 }}
 
               />
@@ -271,7 +271,7 @@ const DrawerContent = ({props , route}) => {
               left={props => <List.Icon {...props} icon="file-document-edit-outline" />}
 
               onPress={() => {
-                props.navigation.navigate('Registration');
+                navigation.navigate('Registration');
               }}
               style={[styles.sidebarItem, styles.ml10]}
             />
@@ -285,7 +285,7 @@ const DrawerContent = ({props , route}) => {
 
               onPress={() => {
                 props.navigation.closeDrawer();
-                props.navigation.navigate('LogOut');
+                navigation.navigate('LogOut');
               }}
               style={[styles.sidebarItem, styles.ml10]}
             />
@@ -301,8 +301,8 @@ const styles = StyleSheet.create({
   badge: {
     position: 'absolute',
     right: 17,
-    top:4,
-    backgroundColor:'red'
+    top: 4,
+    backgroundColor: 'red'
   },
   icon: {
     marginTop: 4,

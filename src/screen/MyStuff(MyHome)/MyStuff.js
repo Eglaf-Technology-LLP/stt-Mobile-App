@@ -51,6 +51,7 @@ import config from '../../../config';
 import { useSelector } from 'react-redux';
 import { deletemystuff, getallmystuff, updatemyMyWishList } from '../../app/Api/MyStuffApi/api';
 import { getallCategory } from '../../app/Api/CategoryApi/api';
+import SaveProduct from '../ScanHistoryScreen/SaveProduct';
 
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
@@ -121,14 +122,14 @@ const MyStuff = ({ route }) => {
         .then((res) => {
           SetIsRefresh(false)
           setViewLoading(false);
-          // console.log("My Stuff res.data-" , res.data)
+          console.log("My Stuff res.data-" , res.data)
           setProductList(res.data);
         })
         .catch((err) => {
           setViewLoading(false);
           SetIsRefresh(false)
           setProductList([]);
-          console.log("My Stuff=>",err)
+          console.log("My Stuff=>", err)
         })
     }
     else {
@@ -141,7 +142,7 @@ const MyStuff = ({ route }) => {
     setCategoryList([]);
     setselectedCategoryList([]);
     setSelectedAllCategory(false);
-  
+
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
       console.log("user=>", user?.id)
@@ -176,7 +177,7 @@ const MyStuff = ({ route }) => {
             "UserCompanyID": user?.id,
             "IsMyWishList": ItemObj?.isMyWishList === false ? true : false
           }
-          console.log("wishlistmodel =" , wishlistmodel)
+          console.log("wishlistmodel =", wishlistmodel)
           updatemyMyWishList(user?.id, wishlistmodel, ItemObj._id, "")
             .then((res) => {
               console.log("updatemy res.data", res.data)
@@ -197,7 +198,7 @@ const MyStuff = ({ route }) => {
               console.log(err)
             })
         }
-        
+
       }
     } catch (error) {
       setViewLoading(false);
@@ -298,6 +299,11 @@ const MyStuff = ({ route }) => {
   const OnClickMystuff_Detail = (ProductID) => {
     console.log("StuffDetails=>", ProductID)
     navigation.navigate('Mystuff_Detail', { ProductID });
+  }
+  const OnClickMyStuff_Edit = (ProductId) => {
+    console.log('OnClickMyStuff_Edit', ProductId)
+    // navigation.navigate('SaveProduct', { ProductId })
+    navigation.navigate('AddNew', { ProductId })
   }
   const onRefresh = React.useCallback(() => {
     // SetIsRefresh(true)
@@ -408,7 +414,7 @@ const MyStuff = ({ route }) => {
                     <Text style={styles.filter1}>By Date</Text>
                   </TouchableOpacity>
                   <TouchableOpacity style={styles.alignItems} onPress={() => { toggle(); closePopover(); }}>
-                    <AntDesign name="copy1" size={18} color={Color.themepink}  />
+                    <AntDesign name="copy1" size={18} color={Color.themepink} />
                     <Text style={styles.filter1}>Category</Text>
                   </TouchableOpacity>
                 </Popover>
@@ -505,20 +511,18 @@ const MyStuff = ({ route }) => {
                   // onimagePress={() => {
                   //   //navigation.navigate('Mystuff_Detail', {});
                   // }}
-                  onimagePress={
-                    OnClickMystuff_Detail}
+                  onimagePress={ OnClickMystuff_Detail}
                   onimage1Press={() => {
                     navigation.navigate('QrCode_Detail', {});
                   }}
                   onAlarmClick={() => {
                     navigation.navigate('AddMyReminders', {});
                   }}
-                  onproEditClick={() => {
-                    navigation.navigate('SaveProduct', {});
-                  }}
+                  onproEditClick={OnClickMyStuff_Edit}
 
-                  onqrEditClick={() => {
-                    navigation.navigate('SaveQrCode', {});
+                  onqrEditClick={(ProductId) => {
+                    console.log('OnClickMyStuff_Edit', ProductId)
+                    navigation.navigate('SaveQrCode', {ProductId});
                   }}
                   OnHeartClickMyStuffItem={
                     OnHeartClickMyStuffItem

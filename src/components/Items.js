@@ -19,6 +19,7 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import { Popover, usePopover } from 'react-native-modal-popover';
 import Ripple from 'react-native-material-ripple';
 import { useNavigation } from '@react-navigation/native';
+import config from '../../config';
 // components
 import {
   LeftIconButton,
@@ -69,22 +70,23 @@ export const ProductItem = props => {
 
   return (
     <View style={styles.container2}>
-      <Pressable onPress={onPressProduct}>
+      <Pressable onPress={()=> {onPressProduct(item.relatedproductID)}}>
         <View style={styles.dataripple2}>
           <View style={styles.similarSubBox2}>
             <View style={styles.imageView}>
               <Image
-                source={item.image}
+                // source={item.image}
+                source={{ uri: config.contentUrl.concat("", item.relatedproductImage) }}
                 resizeMode="cover"
                 style={styles.similarmainimg}
               />
             </View>
-            <Text style={styles.similarItemText}>{item.Title}</Text>
+            <Text style={styles.similarItemText}>{item.relatedproductName}</Text>
             <View style={styles.OldPriceTag}>
-              <Text style={styles.OldPrice}>{item.OldPrice}</Text>
-              <Text style={styles.similarItemPrice}>{item.Price}</Text>
+              <Text style={styles.OldPrice}>{item.relatedproductRegularPrice} {item.currencySymbol}</Text>
+              <Text style={styles.similarItemPrice}>{item.relatedproductSellPrice} {item.currencySymbol}</Text>
             </View>
-            <Text style={styles.similarItemDiscount}>{item.Discount} Off</Text>
+            {/* <Text style={styles.similarItemDiscount}>{item.Discount} Off</Text> */}
           </View>
         </View>
       </Pressable>

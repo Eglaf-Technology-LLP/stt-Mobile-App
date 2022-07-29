@@ -293,7 +293,7 @@ export const MyReminderItem = props => {
               <MaterialIcons name="edit" size={18} color={Color.white} />
               <Text style={styles.edittext}>Edit</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.removebtn} onPress={onPressRemove}>
+            <TouchableOpacity style={styles.removebtn} onPress={()=>{onPressRemove(item?._id)}}>
               <FontAwesome name="trash" size={19} color={Color.red} />
               <Text style={styles.removetext}>Remove</Text>
             </TouchableOpacity>

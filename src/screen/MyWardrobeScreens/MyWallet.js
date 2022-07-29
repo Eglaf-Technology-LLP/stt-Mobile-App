@@ -24,11 +24,30 @@ import { Button, Menu, Divider, Provider, Modal, RadioButton, List } from 'react
 import Ripple from 'react-native-material-ripple';
 import { Popover, usePopover } from 'react-native-modal-popover';
 import { Color, SIZES } from '../../constants/Constants';
+import {getWalletProductList} from '../../app/Api/MyWardrobApi/api'
+import config from '../../../config';
+// import { set } from 'lodash';
+import { useSelector } from 'react-redux';
 
 const MyWallet = ({ navigation }) => {
   const backButtonClick = () => {
     navigation.goBack()
   }
+  const { user } = useSelector(state => state.userReducer);
+  const [isRefresh, SetIsRefresh] = useState(false)
+  const [viewLoading, setViewLoading] = useState(false);
+  
+  useEffect(() => {
+    GetProductList();
+    // GetCategoryList();
+    const unsubscribe = navigation.addListener('focus', () => {
+      GetProductList();
+      // GetCategoryList();
+    });
+
+    return unsubscribe;
+    //GetProductList();
+  }, []);
   const [isModalVisible, setModalVisible] = useState(false);
   const toggleModal = () => {
     setModalVisible(!isModalVisible);
@@ -50,60 +69,85 @@ const MyWallet = ({ navigation }) => {
     marginHorizontal: 30,
     borderRadius: 10,
   };
-  const [ProductData, setProductData] = useState([
-    {
-      id: '1',
-      title: 'U',
-      category: 'Uncategorised',
-      subcategory: 'Stuff',
-      badge: '4',
-      backgroundColor: '#89CA00',
-      img1: require('../../assets/Images/Product/prod-4.png'),
-      img2: require('../../assets/Images/Product/prod-2.png'),
-      img3: require('../../assets/Images/Product/prod-1.png'),
-      img4: require('../../assets/Images/Product/prod-3.png'),
-      img5: require('../../assets/Images/Product/prod-4.png'),
-    },
-    {
-      id: '2',
-      title: 'W',
-      category: 'Wife',
-      subcategory: 'Stuff',
-      badge: '8',
-      backgroundColor: '#F2CF18',
-      img1: require('../../assets/Images/Product/prod-4.png'),
-      img2: require('../../assets/Images/Product/prod-3.png'),
-      img3: require('../../assets/Images/Product/prod-1.png'),
-      img4: require('../../assets/Images/Product/prod-3.png'),
-      img5: require('../../assets/Images/Product/prod-4.png'),
-    },
-    {
-      id: '3',
-      title: 'H',
-      category: 'Home',
-      subcategory: 'Stuff',
-      badge: '16',
-      backgroundColor: '#888888',
-      img1: require('../../assets/Images/Product/prod-4.png'),
-      img2: require('../../assets/Images/Product/prod-2.png'),
-      img3: require('../../assets/Images/Product/prod-1.png'),
-      img4: require('../../assets/Images/Product/prod-4.png'),
-      img5: require('../../assets/Images/Product/prod-4.png'),
-    },
-    {
-      id: '4',
-      title: 'U',
-      category: 'Uncategorised',
-      subcategory: 'Stuff',
-      badge: '4',
-      backgroundColor: '#89CA00',
-      img1: require('../../assets/Images/Product/prod-4.png'),
-      img2: require('../../assets/Images/Product/prod-2.png'),
-      img3: require('../../assets/Images/Product/prod-1.png'),
-      img4: require('../../assets/Images/Product/prod-3.png'),
-      img5: require('../../assets/Images/Product/prod-4.png'),
-    },
+  const [ProductList, setProductList] = useState([
+  //   {
+  //     id: '1',
+  //     title: 'U',
+  //     category: 'Uncategorised',
+  //     subcategory: 'Stuff',
+  //     badge: '4',
+  //     backgroundColor: '#89CA00',
+  //     img1: require('../../assets/Images/Product/prod-4.png'),
+  //     img2: require('../../assets/Images/Product/prod-2.png'),
+  //     img3: require('../../assets/Images/Product/prod-1.png'),
+  //     img4: require('../../assets/Images/Product/prod-3.png'),
+  //     img5: require('../../assets/Images/Product/prod-4.png'),
+  //   },
+  //   {
+  //     id: '2',
+  //     title: 'W',
+  //     category: 'Wife',
+  //     subcategory: 'Stuff',
+  //     badge: '8',
+  //     backgroundColor: '#F2CF18',
+  //     img1: require('../../assets/Images/Product/prod-4.png'),
+  //     img2: require('../../assets/Images/Product/prod-3.png'),
+  //     img3: require('../../assets/Images/Product/prod-1.png'),
+  //     img4: require('../../assets/Images/Product/prod-3.png'),
+  //     img5: require('../../assets/Images/Product/prod-4.png'),
+  //   },
+  //   {
+  //     id: '3',
+  //     title: 'H',
+  //     category: 'Home',
+  //     subcategory: 'Stuff',
+  //     badge: '16',
+  //     backgroundColor: '#888888',
+  //     img1: require('../../assets/Images/Product/prod-4.png'),
+  //     img2: require('../../assets/Images/Product/prod-2.png'),
+  //     img3: require('../../assets/Images/Product/prod-1.png'),
+  //     img4: require('../../assets/Images/Product/prod-4.png'),
+  //     img5: require('../../assets/Images/Product/prod-4.png'),
+  //   },
+  //   {
+  //     id: '4',
+  //     title: 'U',
+  //     category: 'Uncategorised',
+  //     subcategory: 'Stuff',
+  //     badge: '4',
+  //     backgroundColor: '#89CA00',
+  //     img1: require('../../assets/Images/Product/prod-4.png'),
+  //     img2: require('../../assets/Images/Product/prod-2.png'),
+  //     img3: require('../../assets/Images/Product/prod-1.png'),
+  //     img4: require('../../assets/Images/Product/prod-3.png'),
+  //     img5: require('../../assets/Images/Product/prod-4.png'),
+  //   },
   ]);
+  const GetProductList = () => {
+    setProductList([]);
+    if (user !== null && user !== "" && user !== undefined) {
+      setViewLoading(true);
+      console.log("user=>", user?.id)
+      getWalletProductList(user?.id, "",)
+        .then((res) => {
+          SetIsRefresh(false)
+          setViewLoading(false);
+          console.log("My Wallet res.data-" , res.data)
+          setProductList(res.data);
+        })
+        .catch((err) => {
+          setViewLoading(false);
+          SetIsRefresh(false)
+          setProductList([]);
+          console.log("My Wallet=>", err)
+        })
+    }
+    else {
+      setViewLoading(false);
+      SetIsRefresh(false)
+    }
+
+  }
 
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
@@ -197,7 +241,7 @@ const MyWallet = ({ navigation }) => {
           <View style={styles.SimilarData}>
             <FlatList
               keyboardDismissMode={'on-drag'}
-              data={ProductData}
+              data={ProductList}
 
               renderItem={({ item }) => <MyWalletitem item={item}
                 onarrowiconPress={() => {

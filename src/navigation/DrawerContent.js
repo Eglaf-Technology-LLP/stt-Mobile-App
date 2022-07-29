@@ -284,7 +284,7 @@ const DrawerContent = ({ props, route }) => {
               left={props => <List.Icon {...props} icon="file-document-edit-outline" />}
 
               onPress={() => {
-                props.navigation.closeDrawer();
+                // navigation.closeDrawer();
                 navigation.navigate('LogOut');
               }}
               style={[styles.sidebarItem, styles.ml10]}

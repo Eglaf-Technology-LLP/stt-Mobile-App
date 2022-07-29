@@ -60,6 +60,7 @@ const Profile = ({ route, navigation }) => {
     //GetProductList();
   }, []);
 const UpdateProfile = (UserId) =>{
+  console.log('UserId')
   navigation.navigate('EditProfile', {UserId})
 }
   const GetUserDetails = () => {

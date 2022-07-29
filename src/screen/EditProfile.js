@@ -35,7 +35,7 @@ import { LeftIconButton } from '../components/Button';
 import { Button } from 'react-native-paper';
 import { Provider } from 'react-native-paper';
 import { baseURL } from "../../config";
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
 import Loader from '../components/Loader';
 import { updateUserDetails, getUserDetail } from '../app/Api/Setting/api'
 
@@ -46,6 +46,7 @@ const data = [
 
 const EditProfile = ({ route, navigation }) => {
   const [Userid, setUserid] = useState(route.params.Userid);
+  const dispatch = useDispatch();
   const backButtonClick = () => {
     navigation.goBack()
   }
@@ -128,8 +129,6 @@ const EditProfile = ({ route, navigation }) => {
     setDatePickerVisibility(false);
   };
   const handleConfirm = date => {
-    console.log(date);
-    // console.warn('A date has been picked: ', date);
     setDate(moment(date).format('YYYY-MM-DD'));
     hideDatePicker();
     setDateFinal(date)
@@ -166,7 +165,6 @@ const EditProfile = ({ route, navigation }) => {
       SetIsRefresh(false)
     }
   }
-
   const EditUserProfile = () => {
     console.log("364")
     setViewLoading(true)
@@ -180,17 +178,18 @@ const EditProfile = ({ route, navigation }) => {
         "contactNo": ContactNumber,
         "dob": Datefinal,
         "gender": value,
+        'UUID': '123'
       }
       console.log("407=>", EditProfileModel)
     }
     updateUserDetails(user?.id, EditProfileModel, user?.id, "")
       .then((res) => {
         console.log("updatemy res.data", res.data)
-        if (res.data?.responseType === "Success" ) {
+        if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !=='') {
           cleremodel()
           setViewLoading(false)
           navigation.navigate('Profile');
-          // mapDispatchToProps({ users: res.data });
+          // mapDispatchToProps({ user: res.data });
           console.log('PraveenUpadhyay', user)
         }
         else {
@@ -203,9 +202,9 @@ const EditProfile = ({ route, navigation }) => {
       })
 
   }
-  // const mapDispatchToProps = (value) => {
-  //   dispatch({ type: 'update_redux', payload: value });
-  // };
+  const mapDispatchToProps = (value) => {
+    dispatch({ type: 'update_redux', payload: value });
+  };
   //   useEffect(() => {
   //     // console.log("ShowSlider " , showSlider)
   //     console.log("user " , user)

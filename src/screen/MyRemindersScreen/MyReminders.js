@@ -11,6 +11,8 @@ import {
   Pressable,
   Dimensions,
   Button,
+  RefreshControl,
+  Alert
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 
@@ -40,9 +42,14 @@ import { BottomSheet } from 'react-native-btr';
 import CheckBox from '@react-native-community/checkbox';
 // Constants
 import { Color, SIZES } from '../../constants/Constants';
+import { useSelector } from 'react-redux';
+import { getallCategory } from '../../app/Api/CategoryApi/api';
+import { getallmyReminder, deletereminder } from '../../app/Api/MyReminderApi/api'
+import Loader from '../../components/Loader';
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const MyReminders = ({ navigation }) => {
+  const { user } = useSelector(state => state.userReducer);
   const backButtonClick = () => {
     navigation.goBack()
   }
@@ -55,10 +62,25 @@ const MyReminders = ({ navigation }) => {
   function toggle() {
     setVisible(visible => !visible);
   }
+  useEffect(() => {
+    GetReminderList();
+    GetCategoryList();
+    const unsubscribe = navigation.addListener('focus', () => {
+      GetReminderList();
+      GetCategoryList();
+    });
 
+    return unsubscribe;
+  }, []);
+  useEffect(() => {
+    GetReminderList();
+  }, [searchStringProduct]);
   const [selectedCategoryList, setselectedCategoryList] = useState([]);
   const [SelectedAllCategory, setSelectedAllCategory] = useState(false);
   const [CategoryList, setCategoryList] = useState([]);
+  const [viewLoading, setViewLoading] = useState(false);
+  const [isRefresh, SetIsRefresh] = useState(false)
+  const [searchStringProduct, setsearchStringProduct] = useState("");
   const {
     openPopover,
     closePopover,
@@ -66,112 +88,48 @@ const MyReminders = ({ navigation }) => {
     touchableRef,
     popoverAnchorRect,
   } = usePopover();
-  const onSelectClick = (itemselected) => {
-
-    const filterListCopy = [...filterList]
-
-    filterListCopy.forEach((item, index) => {
-
-      if (item.id == itemselected.id) {
-
-        if (item.isSelect) {
-          item.isSelect = false
-        }
-        else {
-          item.isSelect = true
-        }
-
-      }
-
-    }
-
-    );
-    SetfilterList(filterListCopy)
-
-
-
-  }
-
-
   //   search
   const searchHeaderRef = React.useRef(null);
-
   //   List
-  const [ProductData, setProductData] = useState([
-    {
-      id: '1',
-      name: 'TV',
-      date: '25-Jan-2020',
-      maincategory: 'Wife',
-      subcategory: 'T-Shirt',
-    },
-    {
-      id: '2',
-      name: 'Scarf',
-      date: '25-Jan-2020',
-      maincategory: 'Wife',
-      subcategory: 'T-Shirt',
-    },
-    {
-      id: '3',
-      name: 'Cap',
-      maincategory: 'Wife',
-      subcategory: 'T-Shirt',
-    },
-    {
-      id: '4',
-      name: 'TV',
-      date: '25-Jan-2020',
-      maincategory: 'Wife',
-      subcategory: 'T-Shirt',
-    },
-    {
-      id: '5',
-      name: 'TV',
-      date: '25-Jan-2020',
-      maincategory: 'Wife',
-      subcategory: 'T-Shirt',
-    },
-  ]);
-  const [filterList, SetfilterList] = useState([
+  const [ReminderList, setReminderList] = useState([]);
+  const GetCategoryList = () => {
+    setCategoryList([]);
+    setselectedCategoryList([]);
+    setSelectedAllCategory(false);
 
-    {
-      id: 1,
-      name: 'Wife',
-      isSelect: false,
-
-    },
-    {
-      id: 2,
-      name: 'Mama',
-      isSelect: false,
-    },
-    {
-      id: 3,
-      name: 'My self',
-      isSelect: false,
-    },
-    {
-      id: 4,
-      name: 'House',
-      isSelect: false,
-    },
-  ])
-
-
+    if (user !== null && user !== "" && user !== undefined) {
+      setViewLoading(true);
+      console.log("user=>", user?.id)
+      getallCategory(user?.id, "res.data")
+        .then((res) => {
+          console.log('PanditJi',res.data)
+          setViewLoading(false);
+          setCategoryList(res.data);
+          SetIsRefresh(false)
+        })
+        .catch((err) => {
+          setCategoryList([]);
+          console.log(err)
+          SetIsRefresh(false)
+          setViewLoading(false);
+        })
+    }
+    else {
+      SetIsRefresh(false)
+      setViewLoading(false);
+    }
+  }
   const CategorycheckBoxupdate = (item) => {
-
-
     let CategoryIds = [...selectedCategoryList];
-    let AllCategorylist = [...filterList];
+    let AllCategorylist = [...CategoryList];
     AllCategorylist.map((items) => {
-      if (items.id === item.id) {
-        if (items.isSelect === true) {
+      if (items._id === item._id) {
+        if (items.isDeleted === true) {
           CategoryIds.pop(items._id);
-          items.isSelect = false;
+          items.isDeleted = false;
         } else {
-          CategoryIds.push(items.id);
-          items.isSelect = true;
+          CategoryIds.push(items._id);
+          items.isDeleted = true;
         }
       }
     });
@@ -183,9 +141,7 @@ const MyReminders = ({ navigation }) => {
       setSelectedAllCategory(false);
     }
   }
-
   const setAllcategory = () => {
-
     let EmptyArray = [];
     let CategoryIds = [...selectedCategoryList];
     if (SelectedAllCategory === false) {
@@ -193,7 +149,7 @@ const MyReminders = ({ navigation }) => {
       let AllCategorylist = [...CategoryList];
       AllCategorylist.map((items) => {
         CategoryIds.push(items.id);
-        items.isSelect = true;
+        items.isDeleted = true;
       });
       setselectedCategoryList(CategoryIds);
       setCategoryList(AllCategorylist);
@@ -202,42 +158,148 @@ const MyReminders = ({ navigation }) => {
       setSelectedAllCategory(false);
       let AllCategorylist = [...CategoryList]
       AllCategorylist.map((items) => {
-        items.isSelect = false;
+        items.isDeleted = false;
       });
       setCategoryList(AllCategorylist);
     }
 
   }
+  const ApplyCategory = () => {
+    GetReminderList();
+    setVisible(false);
+  }
+  const DiscardCategory = () => {
+    let EmptyArray = [];
+    setselectedCategoryList(EmptyArray);
+    setSelectedAllCategory(false);
+    let AllCategorylist = [...CategoryList]
+    AllCategorylist.map((items) => {
+      items.isDeleted = false;
+    });
+    setCategoryList(AllCategorylist);
+    setVisible(false);
+  }
+  const GetReminderList = () => {
+    setReminderList([]);
+    if (user !== null && user !== "" && user !== undefined) {
+      setViewLoading(true);
+      console.log("user=>", user?.id)
+      getallmyReminder(searchStringProduct, user?.id, "", selectedCategoryList)
+        .then((res) => {
+          SetIsRefresh(false)
+          setViewLoading(false);
+          console.log("My Stuff res.data-", res.data)
+          setReminderList(res.data);
+        })
+        .catch((err) => {
+          setViewLoading(false);
+          SetIsRefresh(false)
+          setReminderList([]);
+          console.log("My Stuff=>", err)
+        })
+    }
+    else {
+      setViewLoading(false);
+      SetIsRefresh(false)
+    }
+
+  }
+  const Deletereminder = (RememberID) => {
+    console.log('ReminderID', RememberID)
+    setViewLoading(false);
+    if (RememberID != null && RememberID != "") {
+      setViewLoading(false);
+      if (user !== null && user !== "" && user !== undefined) {
+        console.log("user=>", user?.id)
+        Alert.alert(
+          "Delete Reminder",
+          "Are You Sure Delete Reminder",
+          [
+            {
+              text: "Cancel",
+              onPress: () => console.log("Cancel Pressed"),
+              style: "cancel"
+            },
+            {
+              text: "OK", onPress: () =>
+                deletereminder(user?.id, RememberID, "")
+                  .then((res) => {
+                    console.log("res.data=>", res.data)
+                    setViewLoading(false);
+                    if (res?.data?.responseType === "Success") {
+                      GetReminderList();
+                      setSnackbarMessage("Your Product is Delete ");
+                    }
+                  })
+                  .catch((err) => {
+                    setViewLoading(false);
+                    // Alert.alert(err.data.status)
+                    console.log(err)
+                  })
+            }
+          ]
+        );
+
+      }
+    }
+  }
+
+  const onRefresh = React.useCallback(() => {
+    // SetIsRefresh(true)
+    GetCategoryList();
+    setselectedCategoryList([]);
+    setSelectedAllCategory(false);
+    GetReminderList();
+  }, []);
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
+      <Loader visible={viewLoading} />
       <SearchHeader
         ref={searchHeaderRef}
         placeholder="Search..."
         placeholderColor="gray"
-        pinnedSuggestions={[
-          `react-native-search-header`,
-          `react-native`,
-          `javascript`,
-        ]}
+        // iconImageComponents={}
+        // pinnedSuggestions={[
+        //   `react-native-search-header`,
+        //   `react-native`,
+        //   `javascript`,
+        // ]}
         onClear={() => {
           console.log(`Clearing input!`);
         }}
+        // onGetAutocompletions={async text => {
+        //   if (text) {
+        //     const response = await fetch(
+        //       `http://suggestqueries.google.com/complete/search?client=firefox&q=${text}`,
+        //       {
+        //         method: `get`,
+        //       },
+        //     );
+        //     const data = await response.json();
+        //     return data[1];
+        //   } else {
+        //     return [];
+        //   }
+        // }}
+
         onGetAutocompletions={async text => {
+          setReminderList([]);
           if (text) {
-            const response = await fetch(
-              `http://suggestqueries.google.com/complete/search?client=firefox&q=${text}`,
-              {
-                method: `get`,
-              },
-            );
-            const data = await response.json();
-            return data[1];
+            setsearchStringProduct(text);
+            //await GetProductList();
+            return setReminderList();
           } else {
             return [];
           }
         }}
       />
-      <ScrollView>
+      <ScrollView refreshControl={
+        <RefreshControl
+          // enabled={true}
+          refreshing={isRefresh}
+          onRefresh={onRefresh}
+        />
+      }>
         <View>
           <View style={styles.header}>
             <Ripple
@@ -298,57 +360,69 @@ const MyReminders = ({ navigation }) => {
             </View>
             <BottomSheet
               visible={visible}
-              onBackButtonPress={toggle}
-              onBackdropPress={toggle}>
+              onBackButtonPress={DiscardCategory}
+              onBackdropPress={DiscardCategory}>
               <View style={styles.maincard}>
-                <View style={styles.bottomsheet}>
-                  <Text style={styles.complaintitletext}>Select Category</Text>
-
-                  <Pressable style={styles.ButtonContainer}
-                    onPress={() => setAllcategory()}
-                  >
+                {CategoryList.length > 0 ?
+                  <View style={styles.bottomsheet}>
+                    <Text style={styles.complaintitletext}>Select Category</Text>
                     <View style={styles.checkboxcontainer}>
-                      {<MaterialCommunityIcons style={{ paddingRight: 10 }} name={SelectedAllCategory ? "checkbox-marked" : 'checkbox-blank-outline'} color={SelectedAllCategory ? Color.themeColor : Color.black} size={23} />}
-                      <Text style={[styles.buttonText, { color: Color.black }]}>Select All</Text>
+                      <CheckBox
+                        disabled={false}
+                        value={SelectedAllCategory}
+                        onValueChange={(e) => setAllcategory()}
+                      />
+                      <Text style={styles.labelInput}>Select All</Text>
                     </View>
-
-                  </Pressable>
-                </View>
-
+                  </View>
+                  : <></>
+                }
                 <View style={styles.card}>
                   <View style={styles.cardcontainer}>
                     <View style={styles.FlatListContainer}>
-
                       <FlatList
+                        keyboardDismissMode={'on-drag'}
                         horizontal={false}
                         showsVerticalScrollIndicator={false}
                         showsHorizontalScrollIndicator={false}
-                        numColumns={2}
-                        data={filterList}
-                        renderItem={({ item }, index) =>
-                          <Checkbox
-                            item={item}
-                            ismultiple
-                            onSelectClick={() => CategorycheckBoxupdate(item)} />}
-                        keyExtractor={({ item }, index) => index.toString()} />
+                        data={CategoryList}
+                        numColumns={2} // set number of columns
+                        columnWrapperStyle={styles.categoryrow} // space them out evenly
+                        renderItem={({ item }, index) => (
+                          <View style={styles.checkboxcontainer}>
+                            <CheckBox
+                              disabled={false}
+                              value={item.isDeleted}
+                              onValueChange={(e) => { CategorycheckBoxupdate(item) }}
+                            />
+                            <Text style={styles.labelInput}>{item.name}</Text>
+                          </View>
 
+                        )}
+                        keyExtractor={({ item }, index) => index.toString()}
+                      />
                     </View>
                   </View>
                 </View>
                 <View style={styles.btnrow}>
-                  <View style={styles.buttonContainer3}>
-                    <LeftIconButton
-                      title={'Apply'}
-                      color={Color.white}
-                      backgroundColor={Color.themeColor}
-                    />
-                  </View>
-                  <View style={styles.buttonContainer3}>
+                  {
+                    CategoryList.length > 0 ?
+                      <View style={styles.buttonContainer3}>
+                        <LeftIconButton
+                          title={'Apply'}
+                          color={Color.white}
+                          backgroundColor={Color.themeColor}
+                          onPress={ApplyCategory}
+                        />
+                      </View>
+                      : <></>
+                  }
+                  < View style={styles.buttonContainer3}>
                     <LeftIconButton
                       title={'Discard'}
                       color={Color.white}
                       backgroundColor={Color.red}
-                      onPress={toggle}
+                      onPress={DiscardCategory}
                     />
                   </View>
                 </View>
@@ -358,7 +432,7 @@ const MyReminders = ({ navigation }) => {
           <View style={styles.SimilarData}>
             <FlatList
               keyboardDismissMode={'on-drag'}
-              data={ProductData}
+              data={ReminderList}
               renderItem={({ item }) => (
                 <MyReminderItem
                   item={item}
@@ -368,6 +442,7 @@ const MyReminders = ({ navigation }) => {
                   onPressEdit={() => {
                     navigation.navigate('EditReminders', {});
                   }}
+                  onPressRemove={(RememberID) => { Deletereminder(RememberID) }}
                 />
               )}
               keyExtractor={({ item }, index) => index.toString()}
@@ -381,9 +456,10 @@ const MyReminders = ({ navigation }) => {
 const styles = StyleSheet.create({
   checkboxcontainer: {
     flexDirection: 'row',
-    width: '100%',
-    justifyContent: 'center',
-    marginVertical: 10,
+    alignItems: 'center',
+    marginHorizontal: 17,
+    marginVertical: 5,
+    width: '50%',
   },
 
 

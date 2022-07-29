@@ -52,15 +52,18 @@ import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { articleProductcreate, getGenericListing } from '../app/Api/OtherApi/api';
 import { getMystuffByID, updateMyStuff } from '../app/Api/MyStuffApi/api';
+import AddMyReminders from './MyRemindersScreen/AddMyReminders';
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const AddNew = ({ route }) => {
     const [ProductID, setProductID] = useState(route.params.ProductId);
-    // console.log('ProductIdddgfh', ProductID);
+    console.log('ProductIdddgfh', ProductID);
     const navigation = useNavigation();
     const { user } = useSelector(state => state.userReducer);
-    const [CItem, setCItem] = useState(null);
-    const [Subitem, setSubitem] = useState(null);
+    const [CItem, setCItem] = useState(route.params.CItem);
+    const [Subitem, setSubitem] = useState(route.params.Subitem);
+    const [CItem1, setCItem1] = useState(null);
+    const [Subitem1, setSubitem1] = useState(null);
     const [isdone, setisdone] = useState(false);
     const [isRefresh, SetIsRefresh] = useState(false)
     const [viewLoading, setViewLoading] = useState(false);
@@ -75,6 +78,9 @@ const AddNew = ({ route }) => {
     const [StuffPriceError, setStuffPriceError] = useState('');
     const [StuffPurchaseDate, setStuffPurchaseDate] = useState(moment(new Date()).format('DD-MM-YYYY'));
     const [StuffExpiryDate, setStuffExpiryDate] = useState(moment(new Date()).format('DD-MM-YYYY'));
+    const [finalStuffPurchaseDate, setFinalStuffPurchaseDate] = useState(moment(new Date()));
+    const [finalStuffExpiryDate, setFinalStuffExpiryDate] = useState(moment(new Date()));
+
     const [StuffPurchaseDateError, setStuffPurchaseDateError] = useState('');
     const [StuffExpiryDateError, setStuffExpiryDateError] = useState('');
     const [StuffCurrencyList, setStuffCurrencyList] = useState([]);
@@ -98,9 +104,13 @@ const AddNew = ({ route }) => {
     useEffect(() => {
         GetpropsRenderdata();
     });
+    const GoAddMyReminder = (Productid) => {
+        // console.log('ProductIDdjgkffn', Productid)
+        navigation.navigate('AddMyReminders', { Productid});
+    }
 
     const GetpropsRenderdata = () => {
-        if (route.params != undefined && route.params != "") {
+        if (route.params != null && route.params != undefined && route.params != "") {
             setCItem(route.params.CItem);
             setSubitem(route.params.Subitem);
         }
@@ -155,16 +165,18 @@ const AddNew = ({ route }) => {
     };
 
     const onCancel = () => {
-        setShowDatePicker(false);
+        setShowDatePicker1(false);
     };
 
     const onConfirmStuffPurchase = date => {
         setStuffPurchaseDate(moment(date).format('DD-MM-YYYY'));
         // console.log('setStuffPurchaseDate',StuffPurchaseDate)
+        setFinalStuffPurchaseDate(date)
         setShowDatePicker(false);
     };
     const onConfirmExpiryDate = date1 => {
         setStuffExpiryDate(moment(date1).format('DD-MM-YYYY'));
+        setFinalStuffExpiryDate(date1)
         // console.log('setStuffExpiryDate',StuffExpiryDate)
         setShowDatePicker1(false);
     };
@@ -380,6 +392,8 @@ const AddNew = ({ route }) => {
         setStuffPrice("")
         setCItem(null)
         setSubitem(null)
+        setCItem1(null)
+        setSubitem1(null)
         setStuffCurrencyID("")
         setStuffRemark('')
     }
@@ -407,8 +421,8 @@ const AddNew = ({ route }) => {
                     "IsProduct": true,
                     "IsCustomerWallet": true,
                     "Remarks": StuffRemark,
-                    "purchaseDate": StuffPurchaseDate,
-                    "warrantyExpiryDate": StuffExpiryDate,
+                    "purchaseDate": finalStuffPurchaseDate,
+                    "warrantyExpiryDate": finalStuffExpiryDate,
                     // "articleImage":[
 
                     //     "userCompanyID":user?.id,
@@ -520,32 +534,31 @@ const AddNew = ({ route }) => {
         console.log("364")
         if (ProductObj != null && ProductObj != "" && ProductObj != "undefined")
             setViewLoading(true)
-        let retval = true;
-        if (StuffCurrencyID === '' || StuffCurrencyID === undefined || StuffCurrencyID === undefined) {
-            retval = false;
-        }
-        if (retval === true) {
+        // let retval = true;
+        // if (StuffCurrencyID === '' || StuffCurrencyID === undefined || StuffCurrencyID === undefined) {
+        //     retval = false;
+        // }
+        // if (retval === true) {
 
-            if (user !== null && user !== "" && user !== undefined) {
+        if (user !== null && user !== "" && user !== undefined) {
 
-                var Articlemodel = {
-                    '_id': ProductObj,
-                    "userCompanyID": user?.id,
-                    "articleName": StuffName,
-                    "categoryID": CItem?._id,
-                    "subCategoryID": Subitem?._id,
-                    "currencyID": StuffCurrencyID,
-                    "regularPrice": StuffPrice,
-                    "sellPrice": StuffPrice,
-                    "isProduct": true,
-                    "isCustomerWallet": true,
-                    "remarks": StuffRemark,
-                    "purchaseDate": StuffPurchaseDate,
-                    "warrantyExpiryDate": StuffExpiryDate,
-
-                }
-                console.log("407=>", Articlemodel)
+            var Articlemodel = {
+                '_id': ProductObj,
+                "userCompanyID": user?.id,
+                "articleName": StuffName,
+                "categoryID": CItem?._id,
+                "subCategoryID": Subitem?._id,
+                "currencyID": StuffCurrencyID,
+                "regularPrice": StuffPrice,
+                "sellPrice": StuffPrice,
+                "isProduct": true,
+                "isCustomerWallet": true,
+                "remarks": StuffRemark,
+                "purchaseDate": finalStuffPurchaseDate,
+                "warrantyExpiryDate": finalStuffExpiryDate,
             }
+            console.log("407=>", Articlemodel)
+            // }
             updateMyStuff(user?.id, Articlemodel, ProductObj, "")
                 .then((res) => {
                     console.log("updatemy res.data", res.data)
@@ -584,8 +597,6 @@ const AddNew = ({ route }) => {
 
     }
     //   IAMGE
-    console.log('CItem',CItem)
-    console.log('subItem',Subitem)
     return (
         <SafeAreaView style={MainStyle.safeAreaView}>
 
@@ -637,7 +648,8 @@ const AddNew = ({ route }) => {
                                                             <AntDesign name="closecircle" size={23} color={Color.red} />
                                                         </Ripple>
                                                         <Image
-                                                            source={{ uri: Platform.OS === 'ios' ? item.sourceURL : item.path }}
+                                                            // source={{ uri: Platform.OS === 'ios' ? item.sourceURL : item.path }}
+                                                            source={{ uri: config.contentUrl.concat("", item.filePath) }}
                                                             style={styles.dealImage}
                                                         />
                                                     </View>
@@ -697,24 +709,41 @@ const AddNew = ({ route }) => {
                             <View style={styles.ColInput}>
                                 <Text style={styles.labelInput}>Category</Text>
                                 <View style={styles.center}>
+                                    {/* {CItem1 !== null && CItem1 !== undefined && CItem1 !== "" ?
+                                        <View style={styles.rowtextinput}>
+                                            <TextInput
+                                                editable={false}
+                                                // value={CItem?.name.concat("/", Subitem?.name)}
+                                                value={CItem1?.name + "/" + Subitem1?.name}
+                                                placeholder="Select Category"
+                                                style={styles.categorytextbox}
+                                            />
+                                            <TouchableOpacity style={styles.categoryIcon}
+                                                onPress={() => {
+                                                    navigation.navigate('MyStuffcategory', {});
+                                                }}
+                                            >
+                                                <AntDesign name="copy1" size={20} color="white" />
+                                            </TouchableOpacity>
+                                        </View>
+                                        :<> */}
                                     <View style={styles.rowtextinput}>
                                         {
                                             (CItem != null && CItem != undefined && CItem != "") ?
                                                 <TextInput
                                                     editable={false}
-                                                    value={CItem?.name.concat("/", Subitem?.name)}
-                                                    // value={CItem.concat("/", Subitem)}
+                                                    value={CItem?.name + "/" + Subitem?.name}
                                                     placeholder="Select Category"
                                                     style={styles.categorytextbox}
                                                 />
                                                 : <TextInput
                                                     editable={false}
-                                                    value=""
+                                                    // value={CItem?.name.concat("/", Subitem?.name)}
+                                                    value={CItem?.name + "/" + Subitem?.name}
                                                     placeholder="Select Category"
                                                     style={styles.categorytextbox}
                                                 />
                                         }
-
                                         <TouchableOpacity style={styles.categoryIcon}
                                             onPress={() => {
                                                 navigation.navigate('MyStuffcategory', {});
@@ -723,6 +752,7 @@ const AddNew = ({ route }) => {
                                             <AntDesign name="copy1" size={20} color="white" />
                                         </TouchableOpacity>
                                     </View>
+                                    {/* </>} */}
                                 </View>
                             </View>
                             <View style={styles.ColInput}>
@@ -916,17 +946,18 @@ const AddNew = ({ route }) => {
                                 </View>
                                 : <></>}
                             <View style={styles.subcontainer}>
-                                <View style={styles.buttonContainer}>
-                                    <RightIconButton
-                                        title={'Set Alarm'}
-                                        color={Color.white}
-                                        backgroundColor={Color.themepink}
-                                        icon={'clockcircle'}
-                                        onPress={() => {
-                                            navigation.navigate('AddMyReminders', {});
-                                        }}
-                                    />
-                                </View>
+                                {ProductID !== null && ProductID !== undefined && ProductID !== '' ?
+                                    <View style={styles.buttonContainer}>
+                                        <RightIconButton
+                                            title={'Set Alarm'}
+                                            color={Color.white}
+                                            backgroundColor={Color.themepink}
+                                            icon={'clockcircle'}
+                                            onPress={() => {GoAddMyReminder(ProductDetails?._id) }}
+                                        />
+                                    </View>
+                                    : <></>
+                                }
                             </View>
                             <View style={styles.btnrow}>
                                 {ProductID !== null && ProductID !== undefined && ProductID !== '' ?
@@ -950,6 +981,9 @@ const AddNew = ({ route }) => {
                                 <View style={styles.buttonContainer3}>
                                     <LeftIconButton
                                         title={'Discard'}
+                                        onPress={() => {
+                                            navigation.navigate('MyStuff', {});
+                                        }}
                                         color={Color.themeColor}
                                         backgroundColor={Color.white}
                                     />

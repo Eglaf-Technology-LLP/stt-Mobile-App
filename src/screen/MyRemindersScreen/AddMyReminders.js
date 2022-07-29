@@ -12,6 +12,7 @@ import {
   Dimensions,
   TextInput,
   Button,
+  RefreshControl
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 
@@ -41,43 +42,60 @@ import { Dropdown } from 'react-native-element-dropdown';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
 // Constants
 import { Color, SIZES } from '../../constants/Constants';
-
+import { useSelector } from 'react-redux';
 import Loader from '../../components/Loader';
+import { getProductList, createReminder } from '../../app/Api/MyReminderApi/api'
 
-const data = [
-  { label: 'Product 1', value: '1' },
-  { label: 'Product 2', value: '2' },
-  { label: 'Product 3', value: '3' },
-  { label: 'Product 4', value: '1' },
-  { label: 'Product 5', value: '2' },
-  { label: 'Product 6', value: '3' },
-  { label: 'Product 7', value: '1' },
-  { label: 'Product 8', value: '2' },
-  { label: 'Product 9', value: '3' },
-];
+const AddMyReminders = ({ navigation, route }) => {
 
-const AddMyReminders = ({ navigation }) => {
+  const [ProductList, setProductList] = useState([]);
+  const [ProductID, setProductID] = useState(route.params.Productid);
+  console.log('ProductIdddgfh', ProductID);
+  const [ReminderID, setReminderID] = useState(route.params.ReminderId);
+  console.log('ReminderId=>', ReminderID)
 
-
-  const [value, setValue] = useState(null);
+  const { user } = useSelector(state => state.userReducer);
+  const [value, setValue] = useState(ProductID, ReminderID?.targetID);
+  console.log('value', value)
   const [isFocus, setIsFocus] = useState(false);
 
   const [RemindertypeList, setRemindertypeList] = useState([]);
   const [viewLoading, setViewLoading] = useState(false);
+  const [isRefresh, SetIsRefresh] = useState(false)
+  const [name, setName] = useState('');
+  const [category, setCategory] = useState(null)
+  const [ReminderTypeID, setReminderTypeID] = useState('');
+  const [subcategory, setsubcategory] = useState(false);
+  const [alerm, setAlerm] = useState('')
+  console.log('name=>', name)
 
   useEffect(() => {
+    GetProductList();
+    GetRemindertypeList();
     const unsubscribe = navigation.addListener('focus', () => {
+      GetProductList();
       GetRemindertypeList();
     });
-    //GetRemindertypeList();
+
+    return unsubscribe;
+    //GetProductList();
   }, []);
   const backButtonClick = () => {
     navigation.goBack()
+  }
+  const gotoAddNew = (ProductId) => {
+    navigation.navigate('MyReminders', { ProductId });
+  }
+  const OnchangName = (e) => {
+    setName(e);
   }
 
   // DatePicker
   const [DateObj, setDate] = React.useState(
     moment(new Date()).format('DD-MM-YYYY'),
+  );
+  const [dateFinal, setdateFinal] = React.useState(
+    moment(new Date()),
   );
   const [TimeObj, setTime] = React.useState(moment(new Date()).format('h:m'));
 
@@ -104,6 +122,7 @@ const AddMyReminders = ({ navigation }) => {
     console.log(date.getDate());
     // console.warn('A date has been picked: ', date);
     setDate(moment(date).format('YYYY-MM-DD'));
+    setdateFinal(date)
     hideDatePicker();
   };
 
@@ -120,6 +139,10 @@ const AddMyReminders = ({ navigation }) => {
   const [xlbtn, setxlbtn] = useState(false);
   const [xxlbtn, setxxlbtn] = useState(false);
   const [xxlbtn2, setxxlbtn2] = useState(false);
+
+  //   const cleremodel = () => {
+  //     setValueDetails("")
+  // }
 
   const sClick = () => {
     setsbtn(true);
@@ -170,8 +193,6 @@ const AddMyReminders = ({ navigation }) => {
     setxxlbtn2(true);
   };
 
-
-
   const GetRemindertypeList = () => {
     setViewLoading(true);
     fetch(config.apiUrl + "GenericListing/GetAllRepeatOptionType?categoryName=" + "RepeatOptionType",
@@ -197,8 +218,10 @@ const AddMyReminders = ({ navigation }) => {
         setRemindertypeList([]);
       });
   }
-
   const OnReminderClick = (ItemObj) => {
+    console.log('itemObg', ItemObj)
+    setAlerm(ItemObj)
+    console.log('Alerm', alerm)
     let AllRemindertypeList = [...RemindertypeList];
     AllRemindertypeList.map((items) => {
       if (items._id === ItemObj._id) {
@@ -213,10 +236,125 @@ const AddMyReminders = ({ navigation }) => {
     setRemindertypeList(AllRemindertypeList);
     debugger;
   }
+  const GetProductList = () => {
+    setProductList([]);
+    if (user !== null && user !== "" && user !== undefined) {
+      setViewLoading(true);
+      console.log("user=>", user?.id)
+      getProductList(user?.id, '')
+        .then((res) => {
+          SetIsRefresh(false)
+          setViewLoading(false);
+          console.log("My Stuff res.data-", res.data)
+
+          if (res.data !== null && res.data !== undefined && res.data !== "") {
+            let temp = [];
+            for (let index = 0; index < res.data?.length; index++) {
+              const element = res.data[index];
+              console.log('element', element);
+              var tep = {
+                label: element.articleName,
+                value: element?._id,
+                category: element?.categorydetail,
+                subCategory: element.subCategoryDetail,
+              }
+              setName(tep?.label)
+              setCategory(tep?.category)
+              setsubcategory(tep?.subCategory)
+              temp.push(tep)
+            }
+            setProductList(temp)
+          }
+          else {
+            setProductList([])
+          }
+        })
+        .catch((err) => {
+          setViewLoading(false);
+          SetIsRefresh(false)
+          setProductList([]);
+          console.log("My Stuff=>", err)
+        })
+    }
+    else {
+      setViewLoading(false);
+      SetIsRefresh(false)
+    }
+
+  }
+  console.log('RemindertypeList', RemindertypeList)
+  const CreateAlerm = () => {
+    console.log("364")
+    let retval = true;
+    if (name === '' || name === undefined || name === undefined) {
+      retval = false;
+    }
+    if (retval === true) {
+      if (user !== null && user !== "" && user !== undefined) {
+
+        var Articlemodel = {
+          "UserCompanyID": user?.id,
+          "name": name,
+          'alarmDate': dateFinal,
+          "targetID": value,
+          "targetType": 'ArticleProductAlarm',
+          "alarmTime": TimeObj,
+          "repeatOptionDetail":alerm,
+          "repeatOptionID ":alerm?._id
+        }
+        console.log("407=>", Articlemodel)
+      }
+      createReminder(Articlemodel, user?.id, "")
+        .then((res) => {
+          console.log("updatemy res.data", res.data)
+          if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
+            setViewLoading(false)
+            gotoAddNew();
+          }
+          else {
+            setViewLoading(false);
+          }
+        })
+        .catch((err) => {
+          console.log(err)
+        })
+      // fetch(config.apiUrl + "ArticleProduct/AppCreate",
+      //     {
+      //         method: "POST",
+      //         headers: {
+      //             'Content-Type': 'application/json',
+      //             "userCompanyID": loginid,
+      //         },
+      //         body: JSON.stringify(data)
+      //     }).then((result1) => {
+      //         result1.json().then((resp) => {
+      //             if (resp != null) {
+
+      //             }
+      //         })
+      //     })
+      //     .catch((error) => {
+      //         console.error('There was an error!', error);
+      //     })
+    }
+
+  }
+  const onRefresh = React.useCallback(() => {
+    GetProductList();
+    GetRemindertypeList();
+  }, []);
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
       <Loader visible={viewLoading} />
-      <ScrollView>
+      <ScrollView
+        refreshControl={
+          <RefreshControl
+            // enabled={true}
+            refreshing={isRefresh}
+            onRefresh={onRefresh}
+          />
+        }>
+
         <View>
           <View style={styles.header}>
             <Ripple
@@ -259,7 +397,7 @@ const AddMyReminders = ({ navigation }) => {
                 selectedTextStyle={styles.selectedTextStyle}
                 inputSearchStyle={styles.inputSearchStyle}
                 iconStyle={styles.iconStyle}
-                data={data}
+                data={ProductList}
                 search={true}
                 maxHeight={400}
                 labelField="label"
@@ -270,21 +408,54 @@ const AddMyReminders = ({ navigation }) => {
                 onFocus={() => setIsFocus(true)}
                 onBlur={() => setIsFocus(false)}
                 onChange={item => {
-                  setValue(item.value);
+                  setValue(item.value)
+                  setName(item?.label)
+                  setCategory(item?.category)
+                  setsubcategory(item?.subCategory)
                   setIsFocus(false);
                 }}
               />
             </View>
+            {value !== null && value !== undefined && value !== '' ?
+              <View>
+                <View styles={styles.ColInput}>
+                  <Text style={styles.labelInput}>Add Name</Text>
+                  <TextInput
+                    // editable={false}
+                    placeholder="Add Name"
+                    value={name}
+                    onChangeText={(e) => { OnchangName(e) }}
+                    style={styles.Textbox} />
+                </View>
+                <View styles={styles.ColInput}>
+                  <Text style={styles.labelInput}>Category</Text>
+                  <TextInput
+                    editable={false}
+                    placeholder="Category"
+                    value={subcategory?.name + '/' + subcategory?.name}
+                    style={styles.Textbox} />
+                </View>
+              </View>
+              : <>
+                <View>
+                  <View styles={styles.ColInput}>
+                    <Text style={styles.labelInput}>Add Name</Text>
+                    <TextInput
+                      editable={false}
+                      placeholder="Add Name"
+                      // value={ValueDetails?.label}
+                      style={styles.Textbox} />
+                  </View>
+                  <View styles={styles.ColInput}>
+                    <Text style={styles.labelInput}>Category</Text>
+                    <TextInput
+                      editable={false}
+                      placeholder="Category"
+                      // value={ValueDetails?.category?.name + '/' + ValueDetails?.subCategory?.name}
+                      style={styles.Textbox} />
+                  </View>
+                </View></>}
 
-            <View styles={styles.ColInput}>
-              <Text style={styles.labelInput}>Add Name</Text>
-              <TextInput placeholder="Add Name" style={styles.Textbox} />
-            </View>
-            <View styles={styles.ColInput}>
-              <Text style={styles.labelInput}>Category</Text>
-
-              <TextInput placeholder="Category" style={styles.Textbox} />
-            </View>
             {/* <View>
               <Text style={styles.labelInput}>Select Date</Text>
               <View style={styles.Textbox1}>
@@ -351,9 +522,10 @@ const AddMyReminders = ({ navigation }) => {
                 {
                   RemindertypeList.length > 0 ?
                     RemindertypeList.map((itemsObj1) => {
+                      // setAlerm(itemsObj1)
                       return <View style={itemsObj1.isDefault === true ? styles.ActiveBackground : ''}>
                         <TouchableOpacity
-                          disabled ={itemsObj1.isDefault === true}
+                          disabled={itemsObj1.isDefault === true}
                           style={itemsObj1.isDefault === false ? styles.roundBox : ''}
                           onPress={() => { OnReminderClick(itemsObj1) }}>
                           <Text style={[styles.sizeLabelText_active, itemsObj1.isDefault === true ? styles.activetext : '']}>{itemsObj1.name}</Text>
@@ -365,16 +537,34 @@ const AddMyReminders = ({ navigation }) => {
               </View>
             </View>
             <View style={styles.btnrow}>
-              <View style={styles.buttonContainer}>
-                <LeftIconButton
-                  title={'Save'}
-                  color={Color.white}
-                  backgroundColor={Color.themeColor}
-                />
-              </View>
+              {ReminderID?._id !== null && ReminderID?._id !== undefined && ReminderID?._id !== "" ?
+
+                <View style={styles.buttonContainer}>
+                  <LeftIconButton
+                    onPress={(e) => { CreateAlerm(e) }}
+                    // onPress={Update}
+                    title={'Update'}
+                    color={Color.white}
+                    backgroundColor={Color.themeColor}
+                  />
+                </View>
+                :
+                < View style={styles.buttonContainer}>
+                  <LeftIconButton
+                    onPress={(e) => { CreateAlerm(e) }}
+                    // onPress={CreateAlerm}
+                    title={'Save'}
+                    color={Color.white}
+                    backgroundColor={Color.themeColor}
+                  />
+                </View>
+              }
               <View style={styles.buttonContainer}>
                 <LeftIconButton
                   title={'Discard'}
+                  onPress={() => {
+                    navigation.navigate('AddNew', {});
+                  }}
                   color={Color.themeColor}
                   backgroundColor={Color.white}
                 />

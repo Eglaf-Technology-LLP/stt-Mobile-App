@@ -1,0 +1,1 @@
+export const GetWalletProduct = 'api/ArticleProduct/AppGetArticleProductListByCategoryList'

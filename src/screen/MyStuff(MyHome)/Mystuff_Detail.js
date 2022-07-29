@@ -60,6 +60,10 @@ const Mystuff_Detail = ({ route }) => {
     } = usePopover();
     const [isModalVisible, setModalVisible] = useState(false);
 
+    const onEditClick = (ProductId) => {
+        console.log('OnClickMyStuff_Edit', ProductId)
+        navigation.navigate('AddNew', { ProductId })
+    }
 
     const [ProductDetails, setProductDetails] = useState(null)
     const [viewLoading, setViewLoading] = useState(false);
@@ -80,6 +84,9 @@ const Mystuff_Detail = ({ route }) => {
     const navigation = useNavigation();
     const backButtonClick = () => {
         navigation.goBack()
+    }
+    const GoAddReminder =(ReminderId)=>{
+        navigation.navigate('AddMyReminders', {ReminderId});
     }
 
 
@@ -244,9 +251,11 @@ const Mystuff_Detail = ({ route }) => {
                             </View>
                             <View style={styles.editiconbtn}>
                                 <TouchableOpacity
-                                    onPress={() => {
-                                        navigation.navigate('SaveProduct');
-                                    }}>
+                                    onPress={() => { onEditClick(ProductDetails._id); }}
+                                // onPress={(ProductDetails) => {
+                                //     navigation.navigate((ProductId) => ('AddNew', { ProductId._id }));
+                                // }}
+                                >
                                     <MaterialIcons name="mode-edit" size={20} color={Color.themeblue} />
                                 </TouchableOpacity>
                             </View>
@@ -389,31 +398,33 @@ const Mystuff_Detail = ({ route }) => {
                         <View style={styles.textboxcontainer}>
                             <View style={styles.alarmcontainer}>
                                 <Text style={styles.labelInput}>Reminder :</Text>
-                                <View style={styles.alarmbox}>
-                                    {
-                                        ProductDetails?.articleImage != null ?
-                                            ProductDetails?.articleImage.map((itemsObj1) => {
-                                                return <View style={styles.flex}>
-                                                    <Text style={styles.remarktext}>Birthday Gift - 20-12-2025</Text>
+                                {
+                                    ProductDetails?.alarmReminderList != null ?
+                                        ProductDetails?.alarmReminderList.map((itemsObj1) => {
+                                            console.log('Praveen Upadhyay =>', itemsObj1)
+                                            return < View style={styles.alarmbox} >
+                                                < View style={styles.flex} >
+                                                    <Text style={styles.remarktext}>{ProductDetails.articleName} / {itemsObj1?.name !== null ? itemsObj1?.name : <>N/A</>} - {moment(itemsObj1?.alarmDate).format('DD-MM-YYYY')}</Text>
                                                     <Ripple
-                                                        onPress={() => {
-                                                            navigation.navigate('EditReminders', {});
+                                                        onPress={() => {GoAddReminder(itemsObj1)
+                                                            
                                                         }}
                                                         style={styles.editbtn}>
                                                         <Text style={styles.btntext}>Edit</Text>
                                                     </Ripple>
 
                                                 </View>
-                                            })
-                                            : <></>
-                                    }
-                                </View>
-                                {/* <Text style={styles.remarktext}>Birthday Gift - 20-12-2025</Text> */}
+                                            </View>
+                                        })
+                                        : <></>
+                                }
                             </View>
+
+
                         </View>
                     </View>
                 </View>
-            </ScrollView>
+            </ScrollView >
             <Modal isVisible={isModalVisible}>
                 <View style={styles.containerStyle}>
                     <View style={styles.modalheader}>
@@ -492,7 +503,7 @@ const Mystuff_Detail = ({ route }) => {
                     </View>
                 </View>
             </Modal>
-        </SafeAreaView>
+        </SafeAreaView >
     );
 };
 const styles = StyleSheet.create({
@@ -643,6 +654,7 @@ const styles = StyleSheet.create({
         paddingVertical: 5,
         marginHorizontal: 4,
         borderRadius: 3,
+        marginVertical: 2
         // width:'20%',
     },
     addbtn: {

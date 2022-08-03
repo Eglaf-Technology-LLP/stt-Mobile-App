@@ -8,6 +8,8 @@ import {
   TouchableOpacity,
   SafeAreaView,
   SearchBar,
+  Alert,
+  RefreshControl
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 
@@ -24,10 +26,11 @@ import { Button, Menu, Divider, Provider, Modal, RadioButton, List } from 'react
 import Ripple from 'react-native-material-ripple';
 import { Popover, usePopover } from 'react-native-modal-popover';
 import { Color, SIZES } from '../../constants/Constants';
-import {getWalletProductList} from '../../app/Api/MyWardrobApi/api'
+import { getWalletProductList, deleteWalletProduct } from '../../app/Api/MyWardrobApi/api'
 import config from '../../../config';
 // import { set } from 'lodash';
 import { useSelector } from 'react-redux';
+import Loader from '../../components/Loader';
 
 const MyWallet = ({ navigation }) => {
   const backButtonClick = () => {
@@ -36,17 +39,13 @@ const MyWallet = ({ navigation }) => {
   const { user } = useSelector(state => state.userReducer);
   const [isRefresh, SetIsRefresh] = useState(false)
   const [viewLoading, setViewLoading] = useState(false);
-  
+
   useEffect(() => {
     GetProductList();
-    // GetCategoryList();
     const unsubscribe = navigation.addListener('focus', () => {
       GetProductList();
-      // GetCategoryList();
     });
-
     return unsubscribe;
-    //GetProductList();
   }, []);
   const [isModalVisible, setModalVisible] = useState(false);
   const toggleModal = () => {
@@ -69,59 +68,63 @@ const MyWallet = ({ navigation }) => {
     marginHorizontal: 30,
     borderRadius: 10,
   };
+  const [filteredData, setFilteredData] = useState(ProductList);
+  const handleClick = (event) => {
+
+  }
   const [ProductList, setProductList] = useState([
-  //   {
-  //     id: '1',
-  //     title: 'U',
-  //     category: 'Uncategorised',
-  //     subcategory: 'Stuff',
-  //     badge: '4',
-  //     backgroundColor: '#89CA00',
-  //     img1: require('../../assets/Images/Product/prod-4.png'),
-  //     img2: require('../../assets/Images/Product/prod-2.png'),
-  //     img3: require('../../assets/Images/Product/prod-1.png'),
-  //     img4: require('../../assets/Images/Product/prod-3.png'),
-  //     img5: require('../../assets/Images/Product/prod-4.png'),
-  //   },
-  //   {
-  //     id: '2',
-  //     title: 'W',
-  //     category: 'Wife',
-  //     subcategory: 'Stuff',
-  //     badge: '8',
-  //     backgroundColor: '#F2CF18',
-  //     img1: require('../../assets/Images/Product/prod-4.png'),
-  //     img2: require('../../assets/Images/Product/prod-3.png'),
-  //     img3: require('../../assets/Images/Product/prod-1.png'),
-  //     img4: require('../../assets/Images/Product/prod-3.png'),
-  //     img5: require('../../assets/Images/Product/prod-4.png'),
-  //   },
-  //   {
-  //     id: '3',
-  //     title: 'H',
-  //     category: 'Home',
-  //     subcategory: 'Stuff',
-  //     badge: '16',
-  //     backgroundColor: '#888888',
-  //     img1: require('../../assets/Images/Product/prod-4.png'),
-  //     img2: require('../../assets/Images/Product/prod-2.png'),
-  //     img3: require('../../assets/Images/Product/prod-1.png'),
-  //     img4: require('../../assets/Images/Product/prod-4.png'),
-  //     img5: require('../../assets/Images/Product/prod-4.png'),
-  //   },
-  //   {
-  //     id: '4',
-  //     title: 'U',
-  //     category: 'Uncategorised',
-  //     subcategory: 'Stuff',
-  //     badge: '4',
-  //     backgroundColor: '#89CA00',
-  //     img1: require('../../assets/Images/Product/prod-4.png'),
-  //     img2: require('../../assets/Images/Product/prod-2.png'),
-  //     img3: require('../../assets/Images/Product/prod-1.png'),
-  //     img4: require('../../assets/Images/Product/prod-3.png'),
-  //     img5: require('../../assets/Images/Product/prod-4.png'),
-  //   },
+    // {
+    //   id: '1',
+    //   title: 'U',
+    //   category: 'Uncategorised',
+    //   subcategory: 'Stuff',
+    //   badge: '4',
+    //   backgroundColor: '#89CA00',
+    //   img1: require('../../assets/Images/Product/prod-4.png'),
+    //   img2: require('../../assets/Images/Product/prod-2.png'),
+    //   img3: require('../../assets/Images/Product/prod-1.png'),
+    //   img4: require('../../assets/Images/Product/prod-3.png'),
+    //   img5: require('../../assets/Images/Product/prod-4.png'),
+    // },
+    // {
+    //   id: '2',
+    //   title: 'W',
+    //   category: 'Wife',
+    //   subcategory: 'Stuff',
+    //   badge: '8',
+    //   backgroundColor: '#F2CF18',
+    //   img1: require('../../assets/Images/Product/prod-4.png'),
+    //   img2: require('../../assets/Images/Product/prod-3.png'),
+    //   img3: require('../../assets/Images/Product/prod-1.png'),
+    //   img4: require('../../assets/Images/Product/prod-3.png'),
+    //   img5: require('../../assets/Images/Product/prod-4.png'),
+    // },
+    //   {
+    //     id: '3',
+    //     title: 'H',
+    //     category: 'Home',
+    //     subcategory: 'Stuff',
+    //     badge: '16',
+    //     backgroundColor: '#888888',
+    //     img1: require('../../assets/Images/Product/prod-4.png'),
+    //     img2: require('../../assets/Images/Product/prod-2.png'),
+    //     img3: require('../../assets/Images/Product/prod-1.png'),
+    //     img4: require('../../assets/Images/Product/prod-4.png'),
+    //     img5: require('../../assets/Images/Product/prod-4.png'),
+    //   },
+    //   {
+    //     id: '4',
+    //     title: 'U',
+    //     category: 'Uncategorised',
+    //     subcategory: 'Stuff',
+    //     badge: '4',
+    //     backgroundColor: '#89CA00',
+    //     img1: require('../../assets/Images/Product/prod-4.png'),
+    //     img2: require('../../assets/Images/Product/prod-2.png'),
+    //     img3: require('../../assets/Images/Product/prod-1.png'),
+    //     img4: require('../../assets/Images/Product/prod-3.png'),
+    //     img5: require('../../assets/Images/Product/prod-4.png'),
+    //   },
   ]);
   const GetProductList = () => {
     setProductList([]);
@@ -132,7 +135,7 @@ const MyWallet = ({ navigation }) => {
         .then((res) => {
           SetIsRefresh(false)
           setViewLoading(false);
-          console.log("My Wallet res.data-" , res.data)
+          console.log("My Wallet res.data-", res.data)
           setProductList(res.data);
         })
         .catch((err) => {
@@ -148,10 +151,65 @@ const MyWallet = ({ navigation }) => {
     }
 
   }
+  const DeleteWalletProduct = (walletCategoryId) => {
+    hideModal()
+    console.log('ReminderIDdfkjgn', walletCategoryId)
+    setViewLoading(false);
+    if (walletCategoryId?._id != null && walletCategoryId?._id != "") {
+      setViewLoading(false);
+      if (user !== null && user !== "" && user !== undefined) {
+        console.log("user=>", user?.id)
+        Alert.alert(
+          "Delete" + ' ' + walletCategoryId?.name,
+          "Are You Sure Delete" + ' ' + walletCategoryId?.name,
+          [
+            {
+              text: "Cancel",
+              onPress: () => console.log("Cancel Pressed"),
+              style: "cancel"
+            },
+            {
+              text: "OK", onPress: () =>
+                deleteWalletProduct(user?.id, walletCategoryId?._id, "")
+                  .then((res) => {
+                    console.log("res.data=>", res.data)
+                    setViewLoading(false);
+                    if (res?.data?.responseType === "Success") {
+                      GetProductList();
+                      setSnackbarMessage("Your Product is Delete ");
+                    }
+                  })
+                  .catch((err) => {
+                    setViewLoading(false);
+                    // Alert.alert(err.data.status)
+                    console.log(err)
+                  })
+            }
+          ]
+        );
 
+      }
+    }
+  }
+  const onRefresh = React.useCallback(() => {
+    // SetIsRefresh(true)
+    GetCategoryList();
+    setselectedCategoryList([]);
+    setSelectedAllCategory(false);
+
+    GetProductList();
+  }, []);
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
-      <ScrollView>
+      <Loader visible={viewLoading} />
+      <ScrollView
+        refreshControl={
+          <RefreshControl
+            // enabled={true}
+            refreshing={isRefresh}
+            onRefresh={onRefresh}
+          />
+        }>
         <View>
           <View style={styles.header}>
             <Ripple
@@ -187,7 +245,7 @@ const MyWallet = ({ navigation }) => {
                   <Text style={styles.FilterBy}> Filter By</Text>
                   <View style={styles.radiobuttonitem}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', }}>
-                      <RadioButton value="Alphabet" />
+                      <RadioButton value="Alphabet" onPress={() => { handleClick(ProductList) }} />
                       <Text style={styles.subtext}>Alphabet</Text>
                     </View>
                     <View style={styles.flexrow}>
@@ -244,10 +302,10 @@ const MyWallet = ({ navigation }) => {
               data={ProductList}
 
               renderItem={({ item }) => <MyWalletitem item={item}
-                onarrowiconPress={() => {
-                  navigation.navigate('MainCategory', {});
+                onarrowiconPress={(WalletProductDetails) => {
+                  navigation.navigate('MainCategory', { WalletProductDetails });
                 }}
-                onpressdelete={showModal}
+                onpressdelete={(walletCategoryId) => { DeleteWalletProduct(walletCategoryId) }}
               />}
 
               keyExtractor={({ item }, index) => index.toString()}
@@ -283,47 +341,47 @@ const MyWallet = ({ navigation }) => {
   );
 };
 const styles = StyleSheet.create({
-  okbtn:{
+  okbtn: {
     backgroundColor: Color.gray,
-    marginHorizontal:5,
-    height:30,
-    width:50,
-    borderRadius:10,
-    alignItems:'center',
-    justifyContent:'center',
+    marginHorizontal: 5,
+    height: 30,
+    width: 50,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   canclebtn: {
     backgroundColor: Color.gray,
-    marginHorizontal:5,
-    height:30,
-    width:70,
-    borderRadius:6,
-    alignItems:'center',
-    justifyContent:'center',
+    marginHorizontal: 5,
+    height: 30,
+    width: 70,
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   textcolor: {
     color: Color.themeblack,
-    fontSize:15,
-    fontFamily:'Poppins-Regular',
-    lineHeight:19,
+    fontSize: 15,
+    fontFamily: 'Poppins-Regular',
+    lineHeight: 19,
   },
   modaltexttext: {
     fontSize: 15,
     color: 'black',
     fontFamily: 'Poppins-Regular',
-    lineHeight:19,
+    lineHeight: 19,
   },
 
   modalheadertext: {
     fontSize: 16,
     color: Color.white,
     fontFamily: 'Poppins-Medium',
-    lineHeight:19,
+    lineHeight: 19,
   },
   flexbutton: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
-    marginTop:15,
+    marginTop: 15,
   },
   modaltext: {
     padding: 15,

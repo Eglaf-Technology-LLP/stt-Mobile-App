@@ -268,24 +268,39 @@ const EditCategory = ({ route }) => {
   }
   const onDeleteCategory = () => {
     let CategoryID = CategoryItem?._id;
+    console.log('CategoryItem',CategoryItem)
     if (CategoryID !== null && CategoryID !== "", CategoryID !== undefined) {
-      setViewLoading(true);
+      setViewLoading(false);
       if (user !== null && user !== "" && user !== undefined) {
-        setViewLoading(true);
+        setViewLoading(false);
         console.log("user=>", user?.id)
-        deleteCategory(user?.id, CategoryID, "")
-          .then((res) => {
-            setViewLoading(false);
-            console.log("res.data Delete Category =", res.data)
-            if (res.data) {
-              onCancelCategory()
-            }
+        Alert.alert(
+          "Delete" + ' ' + CategoryItem?.name,
+          "Are You Sure Delete" + ' ' + CategoryItem?.name,
+          [
+            {
+              text: "Cancel",
+              onPress: () => console.log("Cancel Pressed"),
+              style: "cancel"
+            },
+            {
+              text: "OK", onPress: () =>
+                deleteCategory(user?.id, CategoryID, "")
+                  .then((res) => {
+                    setViewLoading(false);
+                    console.log("res.data Delete Category =", res.data)
+                    if (res.data) {
+                      onCancelCategory()
+                    }
 
-          })
-          .catch((err) => {
-            console.log(err)
-            setViewLoading(false);
-          })
+                  })
+                  .catch((err) => {
+                    console.log(err)
+                    setViewLoading(false);
+                  })
+            }
+          ]
+        );
       }
       else {
         setViewLoading(false);

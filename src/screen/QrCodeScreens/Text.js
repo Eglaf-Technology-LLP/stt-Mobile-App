@@ -23,15 +23,145 @@ import Entypo from 'react-native-vector-icons/Entypo';
 import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import { useSelector } from 'react-redux';
+import { useNavigation } from '@react-navigation/native';
+import { getQrcodestring, qrcodeTypesave, updateqrcodeTypestring } from '../../app/Api/QrCodeApi/api';
+import { baseURL } from '../../../config';
+const TextPage = ({ route }) => {
 
-const TextPage = ({ navigation }) => {
+  const navigation = useNavigation();
+  const { user } = useSelector(state => state.userReducer);
   const backButtonClick = () => {
     navigation.goBack()
   }
   const [isModalVisible, setModalVisible] = useState(false);
+
+  const [QRcodeName, setQRcodeName] = useState('');
+  const [QRcodeNameError, setQRcodeNameError] = useState('');
+  const [desctiption, setdesctiption] = useState('');
+  const [desctiptionError, setdesctiptionError] = useState('');
+  const [isRefresh, SetIsRefresh] = useState(false)
+  const [viewLoading, setViewLoading] = useState(false);
+  const [Qrcodetypedata, setQrcodetypedata] = useState(null);
+
   const toggleModal = () => {
     setModalVisible(!isModalVisible);
   };
+
+
+  const onChangeQrcodename = (e) => {
+    setQRcodeNameError('')
+    setQrcodetypedata(null)
+    setQRcodeName(e.nativeEvent.text)
+  }
+  const onChangedesctiption = (e) => {
+    setdesctiptionError('')
+    setQrcodetypedata(null)
+    // console.log("text=>", e.nativeEvent.text)
+    setdesctiption(e.nativeEvent.text)
+  }
+  const handleSubmitPress = () => {
+    if (user !== null && user !== "" && user !== undefined) {
+
+      if (!QRcodeName) {
+        setQRcodeNameError("Please fill Qrcode Name")
+        return;
+      }
+      if (!desctiption) {
+        setdesctiptionError("Please fill web site address")
+        return;
+      }
+
+      let qrcodeTypeModel = {
+        "UserCompanyID": user?.id,
+        "QrCodeType": "Text",
+        "TargetType": "personalqrcode",
+        "Name": QRcodeName,
+        "Website": "",
+        "Desctiption": desctiption,
+        "Subject": "",
+        "CategoryID": "",
+        "SubCategoryID": "",
+        "IsCategoryStatic": false,
+        "PhoneNo": "",
+        "TargetID": "0",
+        "StartDate": new Date(),
+        "EndDate": new Date(),
+        "Location": "",
+        "isStatic": false,
+        "Password": "",
+        "WifiType": "",
+        "Organization": "",
+        "Address": "",
+        "Email": "",
+        "IsMobileApp": true
+
+      }
+      console.log("qrcodeTypeModel ,", qrcodeTypeModel)
+      setViewLoading(true)
+      qrcodeTypesave(qrcodeTypeModel)
+        .then((res) => {
+          console.log("qrcodeType=>", res.data)
+          if (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "") {
+            Qrcodestringadd(res?.data?._id)
+          }
+        })
+        .catch((err) => {
+          console.log("qrcodeTypeerr=>", err)
+          setViewLoading(false)
+          if (err?.data?.status === 404) {
+
+          }
+          console.log(err.data)
+        })
+    }
+
+  };
+  const Qrcodestringadd = (PID) => {
+
+    let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID;
+    let Qrcodestring = {
+      _id: PID,
+      UserCompanyID: user?.id,
+      TargetID: PID,
+      CodeString: url,
+      IsDeleted: false,
+    }
+    updateqrcodeTypestring(Qrcodestring, user?.id, PID, "")
+      .then((res) => {
+        console.log("stuff=>", res.data)
+        if (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "") {
+          GetQrcodestring(PID)
+        }
+      })
+      .catch((err) => {
+        if (err?.data?.status === 404) {
+
+        }
+        setViewLoading(false)
+        console.log(err.data)
+      })
+
+  }
+  const GetQrcodestring = (PID) => {
+
+    if (user !== null && user !== "" && user !== undefined) {
+      setViewLoading(true);
+      console.log("user=>", user?.id)
+      getQrcodestring(user?.id, PID, "",)
+        .then((res) => {
+          setViewLoading(false)
+          console.log("My Qrcoddestring-", res.data)
+          setQrcodetypedata(res.data)
+        })
+        .catch((err) => {
+          setViewLoading(false);
+          SetIsRefresh(false)
+          console.log("My Stuff=>", err)
+        })
+    }
+
+  }
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
       <ScrollView>
@@ -58,7 +188,10 @@ const TextPage = ({ navigation }) => {
             <TextInput
               placeholder="Enter QR Code Name"
               style={styles.Textbox}
+              value={QRcodeName}
+              onChange={(e) => { onChangeQrcodename(e) }}
             />
+            {QRcodeNameError.length > 0 && <Text style={{ color: "red", fontSize: "15px" }}>{QRcodeNameError}</Text>}
           </View>
           <View style={styles.ColInput}>
             <Text style={styles.labelInput}>Write the Text below</Text>
@@ -71,7 +204,10 @@ const TextPage = ({ navigation }) => {
                 underlineColorAndroid="transparent"
                 placeholder="Enter Text Here..."
                 placeholderTextColor="grey"
+                onChange={(e) => { onChangedesctiption(e) }}
+                value={desctiption}
               />
+              {desctiptionError.length > 0 && <Text style={{ color: "red", fontSize: "15px" }}>{desctiptionError}</Text>}
             </View>
           </View>
           <View style={styles.ColInput1}>
@@ -80,38 +216,45 @@ const TextPage = ({ navigation }) => {
                 title={'Create QR Code'}
                 color={Color.white}
                 backgroundColor={Color.themeColor}
+                onPress={handleSubmitPress}
+                showLoader={false}
+
               />
             </View>
           </View>
-
-          <View style={styles.bgModal}>
-            <View style={styles.ModalBody}>
-              <View style={styles.qrbackground}>
-                <Image
-                  source={require('../../assets/Images/QRcode.png')}
-                  style={styles.QRCodeImage}
-                />
+          {
+            Qrcodetypedata !== null && Qrcodetypedata !== undefined ?
+              <View style={styles.bgModal}>
+                <View style={styles.ModalBody}>
+                  <View style={styles.qrbackground}>
+                    <Image
+                      source={require('../../assets/Images/QRcode.png')}
+                      style={styles.QRCodeImage}
+                    />
+                  </View>
+                </View>
+                <View style={styles.btnrow}>
+                  <View style={styles.buttonContainer3}>
+                    <LeftIconButton
+                      title={'Download'}
+                      icon={'download'}
+                      color={Color.white}
+                      backgroundColor={Color.themepink}
+                      showLoader={false}
+                    />
+                  </View>
+                  <View style={styles.buttonContainer3}>
+                    <LeftIconButton
+                      title={'Share'}
+                      icon={'sharealt'}
+                      color={Color.white}
+                      backgroundColor={Color.greybtn}
+                      showLoader={false}
+                    />
+                  </View>
+                </View>
               </View>
-            </View>
-            <View style={styles.btnrow}>
-              <View style={styles.buttonContainer3}>
-                <LeftIconButton
-                  title={'Download'}
-                  icon={'download'}
-                  color={Color.white}
-                  backgroundColor={Color.themepink}
-                />
-              </View>
-              <View style={styles.buttonContainer3}>
-                <LeftIconButton
-                  title={'Share'}
-                  icon={'sharealt'}
-                  color={Color.white}
-                  backgroundColor={Color.greybtn}
-                />
-              </View>
-            </View>
-          </View>
+              : <></>}
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -189,7 +332,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   buttonContainer3: {
-   marginHorizontal: 7,
+    marginHorizontal: 7,
   },
   ColInput1: {
     alignItems: 'center',

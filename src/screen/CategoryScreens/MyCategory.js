@@ -60,7 +60,7 @@ const MyCategory = ({ route }) => {
   const handlePressEditCategory = (CategoryItem) => {
     navigation.navigate('EditCategory', { CategoryItem });
   };
-  
+
   const containerStyle = {
     backgroundColor: 'white',
     // padding: 20,
@@ -231,25 +231,33 @@ const MyCategory = ({ route }) => {
                       <Text style={styles.MainTitle}>Delete All</Text>
                     </TouchableOpacity>
 
-                    <List.Section>
+                    <List.Section style={{flex:1}}>
+
                       <List.Accordion
                         title="Edit"
-                        titleStyle={styles.MainTitle}
+                        // titleStyle={styles.MainTitle}
                         style={styles.sidebarItem}>
-                        {
-                          CategoryList.length > 0 ?
-                            CategoryList.map((item ,i) => (
-                              <List.Item
-                              key={i}
-                                title={item.name}
-                                onPress={() => {
-                                  closePopover();
-                                  handlePressEditCategory(item);
-                                }}
-                              />
-                            ))
-                            : <></>
-                        }
+
+
+                        <ScrollView style={{height: 400,zIndex:1}} >
+                          {
+                            CategoryList.length > 0 ?
+                              CategoryList.map((item, i) => (
+
+                                <List.Item
+                                  key={i}
+                                  title={item.name}
+                                  onPress={() => {
+                                    closePopover();
+                                    handlePressEditCategory(item);
+                                  }}
+                                />
+
+                              ))
+                              : <></>
+                          }
+                        </ScrollView>
+
 
                         {/* <List.Item
                           onPress={handlePressTShirt}
@@ -263,12 +271,16 @@ const MyCategory = ({ route }) => {
                         />
                         <List.Item onPress={handlePressTShirt} title="Mama" /> */}
                       </List.Accordion>
+
                     </List.Section>
+
                   </Popover>
+                  
                 </View>
               </View>
             </View>
             <View>
+              
               <List.Section style={styles.color1}>
                 {
                   CategoryList.length > 0 ?
@@ -337,7 +349,7 @@ const MyCategory = ({ route }) => {
         }}>
         {SnackbarMessage}
       </Snackbar>
-    </SafeAreaView>
+    </SafeAreaView >
 
 
   );
@@ -439,6 +451,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     borderRadius: 8,
     width: 150,
+    // maxHeight: 300,
   },
   arrow: {
     borderTopColor: 'white',

@@ -70,7 +70,7 @@ export const ProductItem = props => {
 
   return (
     <View style={styles.container2}>
-      <Pressable onPress={()=> {onPressProduct(item.relatedproductID)}}>
+      <Pressable onPress={() => { onPressProduct(item.relatedproductID) }}>
         <View style={styles.dataripple2}>
           <View style={styles.similarSubBox2}>
             <View style={styles.imageView}>
@@ -94,33 +94,47 @@ export const ProductItem = props => {
   );
 };
 export const Qrcodeitem = props => {
-  const navigation = useNavigation();
-  const { item, onPressQRcode } = props;
+  // const navigation = useNavigation();
+  const { item, onPressQRcode, index } = props;
 
   return (
     <View style={styles.qrcodemaincontainer}>
       <View style={styles.qrcodecontainer}>
         <View style={styles.qrcodecodesrnumber}>
-          <Text style={styles.qrtext}>{item.SrNo}</Text>
+          <Text style={styles.qrtext}>{index + 1}</Text>
         </View>
         <View style={styles.qrcodecodetext}>
-          <Text style={styles.qrtext}>{item.Name}</Text>
+          <Text style={styles.qrtext}>{item?.name}</Text>
         </View>
         <View style={styles.qrcodecodetype}>
-          <Text style={styles.qrtext}>{item.Type}</Text>
+          <Text style={styles.qrtext}>{item?.qrCodeType}</Text>
         </View>
         <View style={styles.qrcodecodetext}>
-          <Text style={styles.qrtext}>{item.Date}</Text>
+          <Text style={styles.qrtext}>{moment(item?.createdDate).format('DD-MM-YYYY')}</Text>
         </View>
-        <Pressable onPress={onPressQRcode} style={styles.qrcodeimgcontainer}>
-          <Image
-            source={item.Qrcode}
-            resizeMode="cover"
-            style={styles.qrcodeimg}
-          />
-        </Pressable>
+        {
+          (item?.codeString !== null && item?.codeString !== "" && item.codeString !== undefined) ?
+            <Pressable onPress={(e)=>{onPressQRcode(item)}} style={styles.qrcodeimgcontainer}>
+              <Image
+                // source={item.Qrcode}
+                //source={require('../../assets/Images/QRcode.png')}
+                source={require('./../assets/Images/QRcode.png')}
+                resizeMode="cover"
+                style={styles.qrcodeimg}
+              />
+            </Pressable>
+            : <Pressable style={styles.qrcodeimgcontainer}>
+              <Image
+                source={require('./../assets/Images/QRcode.png')}
+                resizeMode="cover"
+                style={styles.qrcodeimg}
+              />
+
+            </Pressable>
+        }
+
       </View>
-    </View>
+    </View >
   );
 };
 export const MyWalletitem = props => {
@@ -145,27 +159,33 @@ export const MyWalletitem = props => {
       ]} onPress={onPresswalletitem}>
       <View style={styles.row}>
         <View style={styles.row1}>
-          <View style={[styles.Wbg2, { backgroundColor: item.backgroundColor }]}>
-            <Text style={styles.Wtext}>{item.title}</Text>
+          <View style={[styles.Wbg2, { backgroundColor: item.backgroundColor ? item.backgroundColor : '#89CA00' }]}>
+            <Text style={styles.Wtext}>{(item.name.charAt(0))}</Text>
           </View>
           <View style={styles.Width5}>
-            <Text style={styles.title}>{item.category}</Text>
+            <Text style={styles.title}>{item?.name}</Text>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <Text style={styles.subtitle}>{item.subcategory}</Text>
+              {/* <Text style={styles.subtitle}>{item?.name}</Text> */}
               <Badge size={18} style={{ backgroundColor: Color.gray }}>
-                {item.badge}
+                {item?.articleProductList.length}
               </Badge>
             </View>
           </View>
+
           <View style={styles.view}>
             <ScrollView
               horizontal={true}
               contentContainerStyle={{ alignItems: 'center' }}
               showsHorizontalScrollIndicator={false}>
-              <View style={styles.whiteborder1}>
-                <Image style={styles.image1} source={item.img1} />
-              </View>
-              <View style={styles.whiteborder}>
+              {item.articleProductList !== null && item.articleProductList !== undefined && item.articleProductList !== "" ? item?.articleProductList.map((Itemobg, key) => (console.log('Panditji', Itemobg),
+
+                <View style={[(key === 0 ? styles.whiteborder1 : styles.whiteborder)]}>
+                  <Image style={styles.image1}
+                    // source={item.img1}
+                    source={{ uri: config.contentUrl.concat("", Itemobg.articlePics) }} />
+                </View>
+              )) : <></>}
+              {/* <View style={styles.whiteborder}>
                 <Image style={styles.image} source={item.img2} />
               </View>
               <View style={styles.whiteborder}>
@@ -176,9 +196,13 @@ export const MyWalletitem = props => {
               </View>
               <View style={styles.whiteborder}>
                 <Image style={styles.image} source={item.img5} />
-              </View>
+              </View> */}
             </ScrollView>
+
           </View>
+
+
+
           {/* <View style={styles.Width1}>
             <Ripple
               style={styles.backarrow}
@@ -186,10 +210,10 @@ export const MyWalletitem = props => {
               <AntDesign name="arrowright" size={18} color="black" />
             </Ripple>
           </View> */}
-          <Ripple
+          < Ripple
             style={styles.Width2}
             ref={touchableRef}
-            onPress={openPopover}>
+            onPress={openPopover} >
             <Entypo name="dots-three-vertical" size={20} color="black" />
           </Ripple>
           <View>
@@ -207,7 +231,7 @@ export const MyWalletitem = props => {
                 <TouchableOpacity style={styles.iconcontainer}
                   onPress={() => {
                     closePopover();
-                    onarrowiconPress();
+                    onarrowiconPress(item);
                   }}>
                   <Entypo name="forward" size={18} color={Color.themeblue} />
 
@@ -218,7 +242,7 @@ export const MyWalletitem = props => {
                 <TouchableOpacity style={styles.iconcontainer}
                   onPress={() => {
                     closePopover();
-                    onpressdelete();
+                    onpressdelete(item);
                   }}
                 >
                   <FontAwesome name="trash" size={18} color={Color.red} />
@@ -230,7 +254,7 @@ export const MyWalletitem = props => {
           </View>
         </View>
       </View>
-    </Pressable>
+    </Pressable >
   );
 };
 
@@ -240,9 +264,9 @@ export const Subcategory = props => {
   const { item, } = props;
   return (
     <Ripple
-      style={[styles.complainbtn1, { backgroundColor: item.backgroundColor }, { opacity: hidePass ? item.activeopacity : item.opacity }]}
-      onPress={() => setHidePass(!hidePass)}>
-      <Text style={[styles.complaintext, { color: hidePass ? item.textstyle : item.activetext }]}>{item.text}</Text>
+      style={[styles.complainbtn1, { backgroundColor: item.backgroundColor ? item.backgroundColor : 'lightblue' }, { opacity: hidePass ? item.activeopacity ? item.activeopacity : 1 : item.opacity ? item.opacity : 0.5 }]}
+      onPress={() =>{setHidePass(!hidePass),SubCategoryOnPress(item)}}>
+      <Text style={[styles.complaintext, { color: hidePass ? item.textstyle : item.activetext }]}>{item.name}</Text>
       <Badge style={styles.bgwhite}>{item.numberofcategory}</Badge>
     </Ripple>
   );
@@ -326,6 +350,15 @@ const styles = StyleSheet.create({
     width: 50,
     borderRadius: 50,
     marginLeft: -16,
+    backgroundColor: Color.gray,
+    borderWidth: 3,
+    borderColor: 'white',
+  },
+  whiteborder1: {
+    height: 50,
+    width: 50,
+    borderRadius: 50,
+    // marginLeft: -16,
     backgroundColor: Color.gray,
     borderWidth: 3,
     borderColor: 'white',
@@ -428,7 +461,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius:100,
+    borderRadius: 100,
   },
   qrcodecodetext: {
     color: Color.black,

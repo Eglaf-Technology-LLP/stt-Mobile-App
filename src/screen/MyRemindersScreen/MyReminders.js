@@ -10,7 +10,6 @@ import {
   SearchBar,
   Pressable,
   Dimensions,
-  Button,
   RefreshControl,
   Alert
 } from 'react-native';
@@ -24,6 +23,7 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import { Button, Menu, Divider, Provider, Modal, List, Snackbar } from 'react-native-paper';
 
 import { MyReminderItem } from '../../components/SavedProductItem';
 import Fabbutton from '../../components/Fabbutton';
@@ -75,12 +75,22 @@ const MyReminders = ({ navigation }) => {
   useEffect(() => {
     GetReminderList();
   }, [searchStringProduct]);
+
+  const containerStyle = {
+    backgroundColor: 'white',
+    // padding: 20,
+    marginHorizontal: 30,
+    borderRadius: 10,
+  };
+  const [visible1, setVisible1] = React.useState(false);
   const [selectedCategoryList, setselectedCategoryList] = useState([]);
   const [SelectedAllCategory, setSelectedAllCategory] = useState(false);
   const [CategoryList, setCategoryList] = useState([]);
   const [viewLoading, setViewLoading] = useState(false);
   const [isRefresh, SetIsRefresh] = useState(false)
   const [searchStringProduct, setsearchStringProduct] = useState("");
+  const showModal = () => setVisible1(true);
+  const hideModal = () => setVisible1(false);
   const {
     openPopover,
     closePopover,
@@ -92,17 +102,19 @@ const MyReminders = ({ navigation }) => {
   const searchHeaderRef = React.useRef(null);
   //   List
   const [ReminderList, setReminderList] = useState([]);
+  const GoAddReminder = (ReminderId) => {
+    navigation.navigate('AddMyReminders', { ReminderId });
+  }
   const GetCategoryList = () => {
     setCategoryList([]);
     setselectedCategoryList([]);
     setSelectedAllCategory(false);
-
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
       console.log("user=>", user?.id)
       getallCategory(user?.id, "res.data")
         .then((res) => {
-          console.log('PanditJi',res.data)
+          console.log('PanditJi', res.data)
           setViewLoading(false);
           setCategoryList(res.data);
           SetIsRefresh(false)
@@ -135,6 +147,7 @@ const MyReminders = ({ navigation }) => {
     });
     setselectedCategoryList(CategoryIds);
     setCategoryList(AllCategorylist);
+    console.log('dfygsfdf', AllCategorylist)
     if (AllCategorylist.length === CategoryIds.length) {
       setSelectedAllCategory(true);
     } else {
@@ -205,15 +218,16 @@ const MyReminders = ({ navigation }) => {
 
   }
   const Deletereminder = (RememberID) => {
-    console.log('ReminderID', RememberID)
+    hideModal()
+    console.log('ReminderIDdfkjgn', RememberID)
     setViewLoading(false);
-    if (RememberID != null && RememberID != "") {
+    if (RememberID?._id != null && RememberID?._id != "") {
       setViewLoading(false);
       if (user !== null && user !== "" && user !== undefined) {
         console.log("user=>", user?.id)
         Alert.alert(
-          "Delete Reminder",
-          "Are You Sure Delete Reminder",
+          "Delete" + ' ' + RememberID?.name,
+          "Are You Sure Delete" + ' ' + RememberID?.name,
           [
             {
               text: "Cancel",
@@ -222,20 +236,20 @@ const MyReminders = ({ navigation }) => {
             },
             {
               text: "OK", onPress: () =>
-                deletereminder(user?.id, RememberID, "")
-                  .then((res) => {
-                    console.log("res.data=>", res.data)
-                    setViewLoading(false);
-                    if (res?.data?.responseType === "Success") {
-                      GetReminderList();
-                      setSnackbarMessage("Your Product is Delete ");
-                    }
-                  })
-                  .catch((err) => {
-                    setViewLoading(false);
-                    // Alert.alert(err.data.status)
-                    console.log(err)
-                  })
+        deletereminder(user?.id, RememberID?._id, "")
+          .then((res) => {
+            console.log("res.data=>", res.data)
+            setViewLoading(false);
+            if (res?.data?.responseType === "Success") {
+              GetReminderList();
+              setSnackbarMessage("Your Product is Delete ");
+            }
+          })
+          .catch((err) => {
+            setViewLoading(false);
+            // Alert.alert(err.data.status)
+            console.log(err)
+          })
             }
           ]
         );
@@ -243,7 +257,6 @@ const MyReminders = ({ navigation }) => {
       }
     }
   }
-
   const onRefresh = React.useCallback(() => {
     // SetIsRefresh(true)
     GetCategoryList();
@@ -286,170 +299,200 @@ const MyReminders = ({ navigation }) => {
           setReminderList([]);
           if (text) {
             setsearchStringProduct(text);
-            //await GetProductList();
+            // await GetReminderList();
             return setReminderList();
           } else {
             return [];
           }
         }}
       />
-      <ScrollView refreshControl={
-        <RefreshControl
-          // enabled={true}
-          refreshing={isRefresh}
-          onRefresh={onRefresh}
-        />
-      }>
-        <View>
-          <View style={styles.header}>
-            <Ripple
-              style={styles.backarrow}
-              onPress={backButtonClick}>
-              <AntDesign name="arrowleft" size={21} color={Color.black} />
-            </Ripple>
-            <View style={styles.icontext}>
-              <Text style={styles.headertext}>My Reminders</Text>
-            </View>
-            <TouchableOpacity onPress={() => searchHeaderRef.current.show()}>
-              <AntDesign name="search1" size={22} color={Color.black} />
-            </TouchableOpacity>
-          </View>
-          <View style={styles.row5}>
-            <View>
-              <TouchableOpacity
-                style={styles.alarmbtn}
-                onPress={() => {
-                  navigation.navigate('AddMyReminders', {});
-                }}>
-                <Ionicons name="alarm" size={18} color="white" />
-                <Text style={styles.alarmtext}>Add</Text>
+      <Provider>
+        <ScrollView refreshControl={
+          <RefreshControl
+            // enabled={true}
+            refreshing={isRefresh}
+            onRefresh={onRefresh}
+          />
+        }>
+          <View>
+            <View style={styles.header}>
+              <Ripple
+                style={styles.backarrow}
+                onPress={backButtonClick}>
+                <AntDesign name="arrowleft" size={21} color={Color.black} />
+              </Ripple>
+              <View style={styles.icontext}>
+                <Text style={styles.headertext}>My Reminders</Text>
+              </View>
+              <TouchableOpacity onPress={() => searchHeaderRef.current.show()}>
+                <AntDesign name="search1" size={22} color={Color.black} />
               </TouchableOpacity>
             </View>
-
-            <View>
-              <TouchableOpacity
-                style={styles.filterbtn}
-                ref={touchableRef}
-                onPress={openPopover}>
-                <AntDesign name="filter" size={18} color="red" />
-                <Text style={styles.filter}>Filter</Text>
-              </TouchableOpacity>
-
-              <Popover
-                contentStyle={styles.content}
-                arrowStyle={styles.arrow}
-                placement="bottom"
-                backgroundStyle={styles.background}
-                visible={popoverVisible}
-                onClose={closePopover}
-                fromRect={popoverAnchorRect}
-                supportedOrientations={['portrait', 'landscape']}>
-                <TouchableOpacity style={styles.alignItems}>
-                  <MaterialCommunityIcons
-                    name="sort"
-                    size={20}
-                    color={Color.themeblue}
-                  />
-                  <Text style={styles.filter1}>By Date</Text>
+            <View style={styles.row5}>
+              <View>
+                <TouchableOpacity
+                  style={styles.alarmbtn}
+                  // onPress={() => {
+                  //   navigation.navigate('AddMyReminders', {});
+                  // }}
+                  onPress={() => { GoAddReminder() }}
+                >
+                  <Ionicons name="alarm" size={18} color="white" />
+                  <Text style={styles.alarmtext}>Add</Text>
                 </TouchableOpacity>
-                <TouchableOpacity style={styles.alignItems} onPress={() => { toggle(); closePopover(); }}>
-                  <AntDesign name={'copy1'} size={20} color={Color.themeblack} />
-                  <Text style={styles.filter1}>Category</Text>
-                </TouchableOpacity>
-              </Popover>
-            </View>
-            <BottomSheet
-              visible={visible}
-              onBackButtonPress={DiscardCategory}
-              onBackdropPress={DiscardCategory}>
-              <View style={styles.maincard}>
-                {CategoryList.length > 0 ?
-                  <View style={styles.bottomsheet}>
-                    <Text style={styles.complaintitletext}>Select Category</Text>
-                    <View style={styles.checkboxcontainer}>
-                      <CheckBox
-                        disabled={false}
-                        value={SelectedAllCategory}
-                        onValueChange={(e) => setAllcategory()}
-                      />
-                      <Text style={styles.labelInput}>Select All</Text>
-                    </View>
-                  </View>
-                  : <></>
-                }
-                <View style={styles.card}>
-                  <View style={styles.cardcontainer}>
-                    <View style={styles.FlatListContainer}>
-                      <FlatList
-                        keyboardDismissMode={'on-drag'}
-                        horizontal={false}
-                        showsVerticalScrollIndicator={false}
-                        showsHorizontalScrollIndicator={false}
-                        data={CategoryList}
-                        numColumns={2} // set number of columns
-                        columnWrapperStyle={styles.categoryrow} // space them out evenly
-                        renderItem={({ item }, index) => (
-                          <View style={styles.checkboxcontainer}>
-                            <CheckBox
-                              disabled={false}
-                              value={item.isDeleted}
-                              onValueChange={(e) => { CategorycheckBoxupdate(item) }}
-                            />
-                            <Text style={styles.labelInput}>{item.name}</Text>
-                          </View>
+              </View>
 
-                        )}
-                        keyExtractor={({ item }, index) => index.toString()}
-                      />
+              <View>
+                <TouchableOpacity
+                  style={styles.filterbtn}
+                  ref={touchableRef}
+                  onPress={openPopover}>
+                  <AntDesign name="filter" size={18} color="red" />
+                  <Text style={styles.filter}>Filter</Text>
+                </TouchableOpacity>
+
+                <Popover
+                  contentStyle={styles.content}
+                  arrowStyle={styles.arrow}
+                  placement="bottom"
+                  backgroundStyle={styles.background}
+                  visible={popoverVisible}
+                  onClose={closePopover}
+                  fromRect={popoverAnchorRect}
+                  supportedOrientations={['portrait', 'landscape']}>
+                  <TouchableOpacity style={styles.alignItems}>
+                    <MaterialCommunityIcons
+                      name="sort"
+                      size={20}
+                      color={Color.themeblue}
+                    />
+                    <Text style={styles.filter1}>By Date</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity style={styles.alignItems} onPress={() => { toggle(); closePopover(); }}>
+                    <AntDesign name={'copy1'} size={20} color={Color.themeblack} />
+                    <Text style={styles.filter1}>Category</Text>
+                  </TouchableOpacity>
+                </Popover>
+              </View>
+              <BottomSheet
+                visible={visible}
+                onBackButtonPress={DiscardCategory}
+                onBackdropPress={DiscardCategory}>
+                <View style={styles.maincard}>
+                  {CategoryList.length > 0 ?
+                    <View style={styles.bottomsheet}>
+                      <Text style={styles.complaintitletext}>Select Category</Text>
+                      <View style={styles.checkboxcontainer}>
+                        <CheckBox
+                          disabled={false}
+                          value={SelectedAllCategory}
+                          onValueChange={(e) => setAllcategory(e)}
+                        />
+                        <Text style={styles.labelInput}>Select All</Text>
+                      </View>
                     </View>
-                  </View>
-                </View>
-                <View style={styles.btnrow}>
-                  {
-                    CategoryList.length > 0 ?
-                      <View style={styles.buttonContainer3}>
-                        <LeftIconButton
-                          title={'Apply'}
-                          color={Color.white}
-                          backgroundColor={Color.themeColor}
-                          onPress={ApplyCategory}
+                    : <></>
+                  }
+                  <View style={styles.card}>
+                    <View style={styles.cardcontainer}>
+                      <View style={styles.FlatListContainer}>
+                        <FlatList
+                          keyboardDismissMode={'on-drag'}
+                          horizontal={false}
+                          showsVerticalScrollIndicator={false}
+                          showsHorizontalScrollIndicator={false}
+                          data={CategoryList}
+                          numColumns={2} // set number of columns
+                          columnWrapperStyle={styles.categoryrow} // space them out evenly
+                          renderItem={({ item }, index) => (
+                            <View style={styles.checkboxcontainer}>
+                              <CheckBox
+                                disabled={false}
+                                value={item.isDeleted}
+                                onValueChange={(e) => {CategorycheckBoxupdate(item)}}
+                              />
+                              <Text style={styles.labelInput}>{item.name}</Text>
+                            </View>
+
+                          )}
+                          keyExtractor={({ item }, index) => index.toString()}
                         />
                       </View>
-                      : <></>
-                  }
-                  < View style={styles.buttonContainer3}>
-                    <LeftIconButton
-                      title={'Discard'}
-                      color={Color.white}
-                      backgroundColor={Color.red}
-                      onPress={DiscardCategory}
-                    />
+                    </View>
+                  </View>
+                  <View style={styles.btnrow}>
+                    {
+                      CategoryList.length > 0 ?
+                        <View style={styles.buttonContainer3}>
+                          <LeftIconButton
+                            title={'Apply'}
+                            color={Color.white}
+                            backgroundColor={Color.themeColor}
+                            onPress={ApplyCategory}
+                          />
+                        </View>
+                        : <></>
+                    }
+                    < View style={styles.buttonContainer3}>
+                      <LeftIconButton
+                        title={'Discard'}
+                        color={Color.white}
+                        backgroundColor={Color.red}
+                        onPress={DiscardCategory}
+                      />
+                    </View>
                   </View>
                 </View>
-              </View>
-            </BottomSheet>
+              </BottomSheet>
+            </View>
+            <View style={styles.SimilarData}>
+              <FlatList
+                keyboardDismissMode={'on-drag'}
+                data={ReminderList}
+                renderItem={({ item }) => (
+                  <MyReminderItem
+                    item={item}
+                    onarrowiconPress={() => {
+                      navigation.navigate('MainCategory', {});
+                    }}
+                    // onPressEdit={() => {
+                    //   navigation.navigate('EditReminders', {});
+                    // }}
+                    onPressEdit={GoAddReminder}
+                    onPressRemove={(RememberID) => { Deletereminder(RememberID) }}
+                  />
+                )}
+                keyExtractor={({ item }, index) => index.toString()}
+              />
+            </View>
           </View>
-          <View style={styles.SimilarData}>
-            <FlatList
-              keyboardDismissMode={'on-drag'}
-              data={ReminderList}
-              renderItem={({ item }) => (
-                <MyReminderItem
-                  item={item}
-                  onarrowiconPress={() => {
-                    navigation.navigate('MainCategory', {});
-                  }}
-                  onPressEdit={() => {
-                    navigation.navigate('EditReminders', {});
-                  }}
-                  onPressRemove={(RememberID) => { Deletereminder(RememberID) }}
-                />
-              )}
-              keyExtractor={({ item }, index) => index.toString()}
-            />
+
+        </ScrollView>
+      </Provider>
+      {/* <Modal
+        visible={visible1}
+        onDismiss={hideModal}
+        contentContainerStyle={containerStyle}>
+        <View>
+          <View style={styles.modalheader}>
+            <Text style={styles.modalheadertext}>Delete
+            </Text>
+          </View>
+          <View style={styles.modaltext}>
+            <Text style={styles.modaltexttext}>
+              do you want to delete
+           </Text>
+            <View style={styles.flexbutton}>
+              <Button style={styles.canclebtn} onPress={hideModal}>
+                <Text style={styles.textcolor}>Cancel</Text>
+              </Button>
+              <Button style={styles.okbtn} onPress={(RememberID) => { Deletereminder(RememberID) }}>
+                <Text style={styles.textcolor}>OK</Text>
+              </Button>
+            </View>
           </View>
         </View>
-      </ScrollView>
+      </Modal> */}
     </SafeAreaView>
   );
 };
@@ -461,8 +504,6 @@ const styles = StyleSheet.create({
     marginVertical: 5,
     width: '50%',
   },
-
-
   ButtonContainer: {
     width: '100%',
 
@@ -709,6 +750,48 @@ const styles = StyleSheet.create({
   },
   SimilarData: {
     paddingHorizontal: 15,
+  },
+  modaltext: {
+    padding: 10,
+  },
+  modalheader: {
+    backgroundColor: 'red',
+    padding: 10,
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
+  },
+  textcolor: {
+    color: Color.black,
+    fontSize: SIZES.font12,
+  },
+  canclebtn: {
+    borderWidth: 0.5,
+    borderColor: 'black',
+    marginTop: 20,
+    padding: 0,
+    marginRight: 10,
+    color: 'black',
+  },
+  okbtn: {
+    borderWidth: 0.5,
+    backgroundColor: Color.gray,
+    marginTop: 20,
+    paddingVertical: 0,
+  },
+  modaltexttext: {
+    fontSize: 18,
+    color: 'black',
+  },
+
+  modalheadertext: {
+    fontSize: 15,
+    color: Color.white,
+    fontFamily: 'Poppins-SemiBold',
+    lineHeight: 20,
+  },
+  flexbutton: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
   },
 });
 

@@ -1,6 +1,6 @@
 //import liraries
 import React, { Component } from 'react';
-import { View, Text, StyleSheet, Platform, Pressable } from 'react-native';
+import { View, Text, StyleSheet, Platform, Pressable, ActivityIndicator } from 'react-native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
@@ -9,7 +9,7 @@ import { Color } from '../constants/Constants';
 import Ripple from 'react-native-material-ripple';
 
 export const LeftIconButton = props => {
-  const { backgroundColor, title, color, ref,icon2, icon, onPress, isShadow } = props;
+  const { backgroundColor, title, color, ref, icon2, icon, onPress, isShadow, showLoader } = props;
 
   return (
     <View style={LeftIconButtonstyles.container}>
@@ -19,9 +19,9 @@ export const LeftIconButton = props => {
         ref={ref}
         style={[
           LeftIconButtonstyles.buttonBody,
-        
+
           { backgroundColor: backgroundColor },
-          {paddingHorizontal: icon ? 0 : 10 }
+          { paddingHorizontal: icon ? 0 : 10 }
         ]}
         onPress={onPress}>
         {icon ? (
@@ -33,11 +33,11 @@ export const LeftIconButton = props => {
           />
         ) : (
           <MaterialCommunityIcons
-          style={LeftIconButtonstyles.icon}
-          name={icon2}
-          color={color}
-          size={16}
-        />
+            style={LeftIconButtonstyles.icon}
+            name={icon2}
+            color={color}
+            size={16}
+          />
         )}
         <Text
           style={[
@@ -46,6 +46,10 @@ export const LeftIconButton = props => {
           ]}>
           {title}
         </Text>
+        <View style={{ position: 'absolute', top: 0, bottom: 0, right: 0, left: 0, alignItems: 'center', justifyContent: 'center' }}>
+          <ActivityIndicator animating={showLoader} size="small" color="#00ff00" />
+
+        </View>
       </Ripple>
     </View>
   );
@@ -55,12 +59,12 @@ const LeftIconButtonstyles = StyleSheet.create({
   container: {
     width: '100%',
   },
- 
+
   buttonBody: {
     height: 40,
     marginVertical: 5,
     shadowColor: Color.black,
-    shadowOffset: {height: 0, width: 0},
+    shadowOffset: { height: 0, width: 0 },
     shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
     shadowRadius: Platform.OS === 'android' ? 4 : 4,
     elevation: Platform.OS === 'android' ? 3 : 3,
@@ -74,8 +78,8 @@ const LeftIconButtonstyles = StyleSheet.create({
   text: {
     color: Color.white,
     fontSize: 14,
-    fontFamily:'Poppins-Medium',
-    lineHeight:20,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 20,
   },
   icon: {
     paddingHorizontal: 10,
@@ -93,7 +97,7 @@ export const RightIconButton = props => {
           RightIconButtonstyles.buttonBody,
           isShadow ? RightIconButtonstyles.shadowValue : {},
           { backgroundColor: backgroundColor, },
-         
+
         ]}
         onPress={onPress}>
         <Text
@@ -122,12 +126,12 @@ const RightIconButtonstyles = StyleSheet.create({
   container: {
     width: '100%',
   },
- 
+
   buttonBody: {
     height: 45,
     marginVertical: 5,
     shadowColor: Color.black,
-    shadowOffset: {height: 0, width: 0},
+    shadowOffset: { height: 0, width: 0 },
     shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
     shadowRadius: Platform.OS === 'android' ? 4 : 4,
     elevation: Platform.OS === 'android' ? 3 : 3,
@@ -169,7 +173,7 @@ const RoundStyle = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     shadowColor: Color.black,
-    shadowOffset: {height: 0, width: 0},
+    shadowOffset: { height: 0, width: 0 },
     shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
     shadowRadius: Platform.OS === 'android' ? 4 : 4,
     elevation: Platform.OS === 'android' ? 3 : 3,
@@ -197,15 +201,15 @@ const RoundIconButtonStyle = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     shadowColor: Color.black,
-    shadowOffset: {height: 0, width: 0},
+    shadowOffset: { height: 0, width: 0 },
     shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
     shadowRadius: Platform.OS === 'android' ? 4 : 4,
     elevation: Platform.OS === 'android' ? 3 : 3,
- 
+
   },
 });
 export const HorizontalButton = props => {
-  const { height,backgroundColor, title, color, icon, onPress, isShadow } = props;
+  const { height, backgroundColor, title, color, icon, onPress, isShadow } = props;
 
   return (
     <View style={HorizontalButtonStyle.container}>
@@ -214,7 +218,7 @@ export const HorizontalButton = props => {
         rippleSize={200}
         rippleContainerBorderRadius={10}
         style={[
-          
+
           HorizontalButtonStyle.buttonBody,
           isShadow ? HorizontalButtonStyle.shadowValue : {},
           { backgroundColor: backgroundColor },
@@ -247,7 +251,7 @@ const HorizontalButtonStyle = StyleSheet.create({
   container: {
     width: '100%',
   },
- 
+
   buttonBody: {
     marginVertical: 5,
     paddingVertical: 15,
@@ -258,7 +262,7 @@ const HorizontalButtonStyle = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     shadowColor: Color.black,
-    shadowOffset: {height: 0, width: 0},
+    shadowOffset: { height: 0, width: 0 },
     shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
     shadowRadius: Platform.OS === 'android' ? 4 : 4,
     elevation: Platform.OS === 'android' ? 3 : 3,

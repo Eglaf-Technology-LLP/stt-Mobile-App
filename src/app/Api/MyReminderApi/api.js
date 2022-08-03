@@ -1,6 +1,6 @@
 import Axios from "axios";
 import { baseURL } from "../../../../config";
-import { CreateReminder, GetAllProductList, GetAllReminderList ,DeleteReminder} from "./constants";
+import { CreateReminder, GetAllProductList, GetAllReminderList, DeleteReminder, UpdateReminder ,GetAlermDetails,GetReminderTypeList} from "./constants";
 
 export const createReminder = async (body, userID, Token) => {
     var url = baseURL + CreateReminder;
@@ -66,3 +66,50 @@ export const deletereminder = async (userID, PID, Token) => {
         throw e.response
     }
 }
+export const updateReminder = async (body, userID, PID, Token) => {
+    var url = baseURL + UpdateReminder + PID;
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+            'userCompanyID': userID,
+        }
+    }
+    try {
+        const res = await Axios.put(url, body, config);
+        return res;
+    } catch (e) {
+        throw e.response
+    }
+}
+export const getAlermDetails = async (userID,PID, Token) => {
+    var url = baseURL + GetAlermDetails + PID;
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+            'userCompanyID': userID,
+        }
+    }
+    try {
+        const res = await Axios.get(url, config);
+        return res;
+
+    } catch (e) {
+        throw e.response
+    }
+}
+export const getRemindertupeList = async (Token) => {
+    var url = baseURL + GetReminderTypeList + 'RepeatOptionType';
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+         }
+    }
+    try {
+        const res = await Axios.get(url, config);
+        return res;
+
+    } catch (e) {
+        throw e.response
+    }
+}
+

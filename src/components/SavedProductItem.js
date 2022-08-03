@@ -10,6 +10,7 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import { Divider, Badge } from 'react-native-paper';
+import moment from 'moment';
 import { Color, SIZES } from '../constants/Constants';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -33,6 +34,7 @@ import { Item } from 'react-native-paper/lib/typescript/components/List/List';
 
 export const SavedProductItem = props => {
   const { item, onDeleteClick, onEditClick, onAlarmClick, onProductClick } = props;
+  console.log('articaleProductlist',item)
 
   const [HeartActive, setHeartActive] = useState(true);
   const {
@@ -54,7 +56,8 @@ export const SavedProductItem = props => {
     <Pressable style={styles.dataripple} onPress={onProductClick}>
       <View style={styles.similarSubBox}>
         <Image
-          source={item.image}
+          // source={item.image}
+          source={{ uri: config.contentUrl.concat("", item.articlePics)}}
           resizeMode="contain"
           style={styles.similarmainimg}
         />
@@ -62,11 +65,11 @@ export const SavedProductItem = props => {
           {item.name}
         </Text>
         <Text style={styles.subcategorytext}>
-          {item.category}/{item.subcategory} : {item.prodcolor}
+          {item?.categorydetail.name}/{item?.subCategoryDetail.name} : {item.prodcolor}
         </Text>
         <View style={styles.remarkbox}>
           <Text style={styles.remarkTitle}>Remark Text</Text>
-          <Text style={styles.remarksubtitle}>{item.remark}</Text>
+          <Text style={styles.remarksubtitle}>{item.remarks}</Text>
         </View>
         <View style={styles.alarmicon}>
           <TouchableOpacity
@@ -85,20 +88,20 @@ export const SavedProductItem = props => {
           fromRect={popoverAnchorRect}
           supportedOrientations={['portrait', 'landscape']}>
           <View >
-            <TouchableOpacity onPress={() => { onDeleteClick(); closePopover(); }} style={styles.delete}>
+            <TouchableOpacity onPress={() => { onDeleteClick(item); closePopover(); }} style={styles.delete}>
               <FontAwesome name="trash" size={19} color={Color.red} />
               <Text style={styles.textfontsize}>Delete</Text>
             </TouchableOpacity>
           </View>
           <View>
-            <TouchableOpacity onPress={() => { onEditClick(); closePopover(); }} style={styles.edit}>
+            <TouchableOpacity onPress={() => { onEditClick(item?._id); closePopover(); }} style={styles.edit}>
               <MaterialIcons name="edit" size={19} color={Color.themeblue} />
               <Text style={styles.textfontsize}>Edit</Text>
             </TouchableOpacity>
           </View>
           <View>
             <TouchableOpacity
-              onPress={() => { onAlarmClick(); closePopover(); }}
+              onPress={() => { onAlarmClick(item?._id); closePopover(); }}
               style={styles.alarm}>
               <Ionicons name="alarm" size={19} color={Color.themeColor} />
               <Text style={styles.textfontsize}>Alarm</Text>
@@ -211,12 +214,12 @@ export const MyStuffItem = props => {
           onClose={closePopover}
           fromRect={popoverAnchorRect}
           supportedOrientations={['portrait', 'landscape']}>
-              <View>
-              <TouchableOpacity onPress={() => { onproEditClick(item._id); closePopover(); }} style={styles.edit}>
-                <MaterialIcons name="edit" size={18} color={Color.themeblue} />
-                <Text style={styles.textfontsize}>Edit</Text>
-              </TouchableOpacity>
-            </View>
+          <View>
+            <TouchableOpacity onPress={() => { onproEditClick(item._id); closePopover(); }} style={styles.edit}>
+              <MaterialIcons name="edit" size={18} color={Color.themeblue} />
+              <Text style={styles.textfontsize}>Edit</Text>
+            </TouchableOpacity>
+          </View>
 
           {/* {item.image ? (
             <View>
@@ -234,7 +237,7 @@ export const MyStuffItem = props => {
             </View>
           )} */}
           <View >
-            <TouchableOpacity onPress={() => { onDeleteClick(item._id); closePopover(); }} style={styles.delete}>
+            <TouchableOpacity onPress={() => { onDeleteClick(item); closePopover(); }} style={styles.delete}>
               <FontAwesome name="trash" size={19} color={Color.red} />
               <Text style={styles.textfontsize}>Delete</Text>
             </TouchableOpacity>
@@ -269,31 +272,32 @@ export const MyStuffItem = props => {
 
 export const MyReminderItem = props => {
   const { item, onPressEdit, onPressRemove, onAlarmClick } = props;
+  console.log('PraveenReminderItem', item)
 
   return (
     <View style={{}}>
       <View style={styles.bgwhite}>
-        <View>
+        <View style={{ width: "22%" }}>
           <Image
-            source={require('../assets/Images/Product/prod-1.png')}
+            // source={require('../assets/Images/Product/prod-1.png')}
+            source={{ uri: config.contentUrl.concat("", item?.articleProductDetail.articlePics) }}
             style={styles.dealImage}
           />
         </View>
-        <View>
-          <Text style={styles.title}>{item.name}</Text>
-
+        <View style={{ width: "75%" }}>
+          <Text style={styles.title}>{item?.name}</Text>
           <Text style={styles.subtitle1}>
-            Birthday Gift : <Text style={styles.subtitletext}>{item.date}</Text>
+            Birthday Gift : <Text style={styles.subtitletext}>{moment(item.alarmDate).format('DD-MM-YYYY')}</Text>
           </Text>
           <Text style={styles.subtitle1}>
-            Category : <Text style={styles.subtitletext}>{item.maincategory}/{item.subcategory}</Text>
+            Category : <Text style={styles.subtitletext}>{item?.articleProductDetail.categorydetail.name}/{item?.articleProductDetail.subCategoryDetail.name}</Text>
           </Text>
           <View style={styles.flexrow}>
-            <TouchableOpacity style={styles.editbtn} onPress={onPressEdit}>
+            <TouchableOpacity style={styles.editbtn} onPress={() => { onPressEdit(item) }}>
               <MaterialIcons name="edit" size={18} color={Color.white} />
               <Text style={styles.edittext}>Edit</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.removebtn} onPress={()=>{onPressRemove(item?._id)}}>
+            <TouchableOpacity style={styles.removebtn} onPress={() => { onPressRemove(item) }}>
               <FontAwesome name="trash" size={19} color={Color.red} />
               <Text style={styles.removetext}>Remove</Text>
             </TouchableOpacity>
@@ -388,15 +392,19 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
   subtitletext: {
+    flex: 1,
     fontSize: SIZES.font14,
     fontFamily: 'Poppins-Regular',
     color: '#898686',
+    flexWrap: 'wrap'
   },
   subtitle1: {
+
     fontSize: SIZES.font14,
     fontFamily: 'Poppins-SemiBold',
     color: Color.themeblack,
     lineHeight: 20,
+
   },
   title: {
     fontSize: SIZES.font14,

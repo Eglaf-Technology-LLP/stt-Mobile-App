@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   StyleSheet,
   View,
@@ -8,6 +8,7 @@ import {
   TextInput,
   SafeAreaView,
   FlatList,
+  Alert
 } from 'react-native';
 // styles
 import MainStyle from '../../Style/Styles';
@@ -31,15 +32,17 @@ import Entypo from 'react-native-vector-icons/Entypo';
 import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
-
-const MyQRCode = ({ navigation }) => {
+import { useSelector } from 'react-redux';
+import { useNavigation } from '@react-navigation/native';
+import { deleteQrcode, getallQrCodeType, getMyQrcode } from '../../app/Api/QrCodeApi/api';
+const MyQRCode = ({ route }) => {
+  const navigation = useNavigation();
+  const { user } = useSelector(state => state.userReducer);
   const backButtonClick = () => {
     navigation.goBack()
   }
   const [isModalVisible, setModalVisible] = useState(false);
-  const toggleModal = () => {
-    setModalVisible(!isModalVisible);
-  };
+
   const {
     openPopover,
     closePopover,
@@ -50,44 +53,222 @@ const MyQRCode = ({ navigation }) => {
   const [expanded, setExpanded] = React.useState(true);
   const handlePress = () => setExpanded(!expanded);
   const [value, setValue] = React.useState('first');
+  const [isRefresh, SetIsRefresh] = useState(false)
+  const [viewLoading, setViewLoading] = useState(false);
+  const [viewLoadingDelete, setViewLoadingDelete] = useState(false);
+  const [ProductData, setProductData] = useState([])
+  const [ProductDataTemp, setProductDataTemp] = useState([])
 
-  const [ProductData, setProductData] = useState([
-    {
-      id: '1',
-      SrNo: '1',
-      Name: 'My web',
-      Type: 'URL',
-      Date: '12.02.2021',
-      Qrcode: require('../../assets/Images/QRcode.png'),
-      onPressQRcode: '',
-    },
-    {
-      id: '2',
-      SrNo: '2',
-      Name: 'Call to friend',
-      Type: 'Call',
-      Date: '12.02.2021',
-      Qrcode: require('../../assets/Images/QRcode.png'),
-    },
-    {
-      id: '3',
-      SrNo: '3',
-      Name: 'My web',
-      Type: 'URL',
-      Date: '12.02.2021',
-      Qrcode: require('../../assets/Images/QRcode.png'),
-      onPressQRcode: '',
-    },
-    {
-      id: '4',
-      SrNo: '4',
-      Name: 'My web',
-      Type: 'URL',
-      Date: '12.02.2021',
-      Qrcode: require('../../assets/Images/QRcode.png'),
-      onPressQRcode: '',
-    },
-  ]);
+  // const [ProductData1, setProductData1] = useState([
+  //   {
+  //     id: '1',
+  //     SrNo: '1',
+  //     Name: 'My web',
+  //     Type: 'URL',
+  //     Date: '12.02.2021',
+  //     Qrcode: require('../../assets/Images/QRcode.png'),
+  //     onPressQRcode: '',
+  //   },
+  //   {
+  //     id: '2',
+  //     SrNo: '2',
+  //     Name: 'Call to friend',
+  //     Type: 'Call',
+  //     Date: '12.02.2021',
+  //     Qrcode: require('../../assets/Images/QRcode.png'),
+  //   },
+  //   {
+  //     id: '3',
+  //     SrNo: '3',
+  //     Name: 'My web',
+  //     Type: 'URL',
+  //     Date: '12.02.2021',
+  //     Qrcode: require('../../assets/Images/QRcode.png'),
+  //     onPressQRcode: '',
+  //   },
+  //   {
+  //     id: '4',
+  //     SrNo: '4',
+  //     Name: 'My web',
+  //     Type: 'URL',
+  //     Date: '12.02.2021',
+  //     Qrcode: require('../../assets/Images/QRcode.png'),
+  //     onPressQRcode: '',
+  //   },
+  // ]);
+
+
+  const [PerPageCount, setPerPageCount] = useState(20);
+  const [TotalCount, setTotalCount] = useState(0);
+  const [SortColumnType, setSortColumnType] = useState('Desc');
+  const [SortColumn, setSortColumn] = useState('addeddate');
+  const [CurrentPageNo, setCurrentPageNo] = useState(1);
+  const [QrCodeName, setQrCodeName] = useState('');
+  const [OwnerName, setOwnerName] = useState('');
+  const [CategoryId, setCategoryId] = useState('');
+  const [subcategoryId, setsubcategoryId] = useState('');
+
+  const [ProductDetalis, setProductDetalis] = useState(null)
+  useEffect(() => {
+    GetMyQrcode();
+    const unsubscribe = navigation.addListener('focus', () => {
+      GetMyQrcode();
+    });
+
+    return unsubscribe;
+  }, []);
+  const GetMyQrcode = async () => {
+    setProductData([]);
+    if (user !== null && user !== "" && user !== undefined) {
+      setModalVisible(false);
+      setViewLoading(true);
+      console.log("user=>", user?.id)
+      getMyQrcode(user?.id, "", SortColumn, SortColumnType, CurrentPageNo, PerPageCount, QrCodeName, CategoryId, OwnerName, subcategoryId)
+        .then((res) => {
+          SetIsRefresh(false)
+          setViewLoading(false)
+          setViewLoadingDelete(false)
+          console.log("My Stuff res.data-", res.data)
+          setProductData(res.data?.qrCodeListResource);
+          setProductDataTemp(res.data?.qrCodeListResource)
+        })
+        .catch((err) => {
+          setViewLoading(false);
+          SetIsRefresh(false)
+          setProductData([]);
+          console.log("My Stuff=>", err)
+        })
+    }
+    else {
+      setViewLoading(false);
+      SetIsRefresh(false)
+    }
+
+  }
+  const onFilter = () => {
+
+    let ProductDataTempobj = [...ProductDataTemp]
+    let ProductDataobj = [...ProductData]
+    console.log("value", value)
+    if (value === "Alphabet") {
+      if (ProductDataobj.length > 0) {
+        let Data = ProductDataobj?.sort((a, b) => a?.name.localeCompare(b?.name))
+        setProductData(Data)
+      }
+    }
+    else if (value === "Date") {
+      if (ProductDataobj.length > 0) {
+        let Data = ProductDataobj?.sort((a, b) => a?.updatedDate.localeCompare(b?.updatedDate)).reverse()
+        setProductData(Data)
+      }
+    }
+
+    closePopover()
+    return;
+  }
+  const onPressQRcode = (items) => {
+    console.log("QrCodeItem=>", items)
+    setProductDetalis(items)
+    setModalVisible(true);
+  };
+  const toggleModalclose = () => {
+    setProductDetalis(null)
+    setModalVisible(false);
+  };
+  const deletemyQrcode = (PID) => {
+    console.log("PID=>", PID)
+    if (user !== null && user !== "" && user !== undefined) {
+      // setViewLoadingDelete(true);
+      console.log("user=>", user?.id)
+
+      Alert.alert(
+        "Are you sure?",
+        "You won't be able to revert this!",
+        [
+
+          {
+            text: "Cancel",
+            onPress: () => console.log("Cancel Pressed"),
+            style: "cancel"
+          },
+          {
+            text: "OK", onPress: () => {
+              deleteQrcode(user?.id, PID, "")
+                .then((res) => {
+                  setModalVisible(false);
+                  console.log("Deleteres=", res.data)
+                  if (res.data === true) {
+                    GetMyQrcode()
+                  }
+
+                })
+                .catch((err) => {
+                  setViewLoadingDelete(false)
+                  console.log("My Delete=>", err)
+                })
+            }
+          }
+        ]
+      );
+      // deleteQrcode(user?.id, PID, "")
+      //   .then((res) => {
+      //     setModalVisible(false);
+      //     console.log("Deleteres=", res.data)
+      //     GetMyQrcode()
+      //   })
+      //   .catch((err) => {
+      //     setViewLoadingDelete(false)
+      //     console.log("My Delete=>", err)
+      //   })
+    }
+    else {
+      setViewLoadingDelete(false);
+      SetIsRefresh(false)
+    }
+
+  };
+
+  const EditQrcode = (items) => {
+    if (items !== null && items !== undefined && items !== "") {
+      setModalVisible(false);
+      items.qrCodeType = items?.qrCodeType.toLowerCase()
+
+      if (items?.qrCodeType === "url") {
+        navigation.navigate('Url', {items})
+      }
+      else if (items?.qrCodeType === "text") {
+        navigation.navigate('TextPage', {items})
+      }
+      else if (items?.qrCodeType === "contacts") {
+        navigation.navigate('contacts', {items})
+      }
+      else if (items?.qrCodeType === "email") {
+        navigation.navigate('Email', {items})
+      }
+      else if (items?.qrCodeType === "sms") {
+        navigation.navigate('Sms', {items})
+      }
+      else if (items?.qrCodeType === "calendar") {
+        navigation.navigate('Calendar', {items})
+      }
+      else if (items?.qrCodeType === "Geo") {
+        navigation.navigate('Geo', {items})
+      }
+      else if (items?.qrCodeType === "SmartApp") {
+        navigation.navigate('SmartApp', {items})
+      }
+      else if (items?.qrCodeType === "wifi") {
+        navigation.navigate('Wifi', {items})
+      }
+      else if (items?.qrCodeType === "phone") {
+        navigation.navigate('Phone', {items})
+      }
+      else if (items?.qrCodeType === "myqr") {
+        navigation.navigate('MyQr', {items})
+      }
+    }
+
+  }
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
       <ScrollView>
@@ -176,6 +357,7 @@ const MyQRCode = ({ navigation }) => {
               <View style={styles.flex5}></View>
               <View style={styles.flex1}>
                 <Ripple
+                  onPress={(e) => { setValue('first'); closePopover() }}
                   rippleContainerBorderRadius={50}
                   style={styles.btn3Container}>
                   <Text style={styles.textallow}>CANCEL</Text>
@@ -183,7 +365,9 @@ const MyQRCode = ({ navigation }) => {
                 <Ripple
                   rippleContainerBorderRadius={50}
                   style={styles.btn3Container}
-                  onPress={closePopover}>
+                  // onPress={closePopover}
+                  onPress={onFilter}
+                >
                   <Text style={styles.textallow}>OK</Text>
                 </Ripple>
               </View>
@@ -195,8 +379,8 @@ const MyQRCode = ({ navigation }) => {
             <FlatList
               keyboardDismissMode={'on-drag'}
               data={ProductData}
-              renderItem={({ item }) => (
-                <Qrcodeitem onPressQRcode={toggleModal} item={item} />
+              renderItem={({ item, index }) => (
+                <Qrcodeitem onPressQRcode={onPressQRcode} item={item} index={index} />
               )}
               keyExtractor={({ item }, index) => index.toString()}
             />
@@ -206,19 +390,19 @@ const MyQRCode = ({ navigation }) => {
             <View style={styles.containerStyle}>
               <View style={styles.modalheader}>
                 <Text style={styles.icontext}>
-                  <Entypo name="link" size={20} /> URL
+                  <Entypo name="link" size={20} /> {ProductDetalis?.qrCodeType}
                 </Text>
                 <View style={styles.closeicon}>
                   <AntDesign
                     name="closecircle"
                     size={22}
                     color={Color.red}
-                    onPress={toggleModal}
+                    onPress={toggleModalclose}
                   />
                 </View>
               </View>
               <View style={styles.modalcontant}>
-                <Text style={styles.linktext}>www.abc.com</Text>
+                <Text style={styles.linktext}>{ProductDetalis?.name}</Text>
                 <View style={styles.qrimg}>
                   <Image
                     source={require('../../assets/Images/QRcode.png')}
@@ -227,19 +411,29 @@ const MyQRCode = ({ navigation }) => {
                 </View>
                 <View style={styles.iconbtnposition}>
                   <View style={styles.editdeletecontainer}>
-                    <RoundIconButton icon="circle-edit-outline" color={Color.themeblue} />
+                    <RoundIconButton icon="circle-edit-outline" color={Color.themeblue}
+                      onPress={(e) => { EditQrcode(ProductDetalis) }} />
                   </View>
                   <View style={styles.editdeletecontainer}>
-                    <RoundIconButton icon="trash-can" color={Color.red} />
+                    <RoundIconButton icon="trash-can" color={Color.red} onPress={(e) => { deletemyQrcode(ProductDetalis?._id) }} />
                   </View>
                 </View>
                 <View style={styles.btnrow}>
-                  <View style={styles.buttonContainer3}>
+                  {/* <View style={styles.buttonContainer3}>
                     <LeftIconButton
                       title={'Open'}
                       icon={'folderopen'}
                       color={Color.white}
                       backgroundColor={Color.themeblue}
+                    />
+                  </View> */}
+                  <View style={styles.buttonContainer3}>
+                    <LeftIconButton
+                      title={'Copy'}
+                      icon={'copy1'}
+                      color={Color.white}
+                      backgroundColor={Color.themeColor}
+                      showLoader={false}
                     />
                   </View>
                   <View style={styles.buttonContainer3}>
@@ -248,6 +442,7 @@ const MyQRCode = ({ navigation }) => {
                       icon={'download'}
                       color={Color.white}
                       backgroundColor={Color.themepink}
+                      showLoader={false}
                     />
                   </View>
                   <View style={styles.buttonContainer3}>
@@ -256,18 +451,20 @@ const MyQRCode = ({ navigation }) => {
                       icon={'sharealt'}
                       color={Color.white}
                       backgroundColor={Color.greybtn}
+                      showLoader={false}
                     />
                   </View>
 
                 </View>
                 <View style={styles.btnrow2}>
                   <View style={styles.buttonContainer3}>
-                    <LeftIconButton
+                    {/* <LeftIconButton
                       title={'Copy'}
                       icon={'copy1'}
                       color={Color.white}
                       backgroundColor={Color.themeColor}
-                    />
+                      showLoader={false}
+                    /> */}
                   </View>
                 </View>
               </View>
@@ -341,7 +538,7 @@ const styles = StyleSheet.create({
   linktext: {
     fontSize: 16,
     fontFamily: 'Poppins-Medium',
-    lineHeight:22,
+    lineHeight: 22,
     marginVertical: 10,
     color: Color.black,
   },

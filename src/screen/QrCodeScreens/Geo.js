@@ -76,6 +76,7 @@ const Geo = ({ navigation }) => {
                 title={'Create QR Code'}
                 color={Color.white}
                 backgroundColor={Color.themeColor}
+                showLoader={false}
               />
             </View>
           </View>
@@ -96,6 +97,7 @@ const Geo = ({ navigation }) => {
                   icon={'download'}
                   color={Color.white}
                   backgroundColor={Color.themepink}
+                  showLoader={false}
                 />
               </View>
               <View style={styles.buttonContainer3}>
@@ -104,6 +106,7 @@ const Geo = ({ navigation }) => {
                   icon={'sharealt'}
                   color={Color.white}
                   backgroundColor={Color.greybtn}
+                  showLoader={false}
                 />
               </View>
             </View>

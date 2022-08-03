@@ -31,8 +31,14 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 // import {set} from 'react-native-reanimated';
+import { useSelector } from 'react-redux';
+import { useNavigation } from '@react-navigation/native';
+import { getQrcodestring, qrcodeTypesave, updateqrcodeTypestring } from '../../app/Api/QrCodeApi/api';
+import { baseURL } from '../../../config';
+const Calendar = ({ route }) => {
 
-const Calendar = ({ navigation }) => {
+  const navigation = useNavigation();
+  const { user } = useSelector(state => state.userReducer);
   const backButtonClick = () => {
     navigation.goBack()
   }
@@ -41,28 +47,198 @@ const Calendar = ({ navigation }) => {
   // end CheckBox
 
   // DatePicker
-  const [DateObj, setDate] = React.useState(
-    moment(new Date()).format('YYYY-MM-DD'),
-  );
+  // const [DateObj, setDate] = React.useState(
+  //   moment(new Date()).format('YYYY-MM-DD'),
+  // );
   const [isModalVisible, setModalVisible] = useState(false);
+
+  const [isRefresh, SetIsRefresh] = useState(false)
+  const [viewLoading, setViewLoading] = useState(false);
+  const [QRcodeName, setQRcodeName] = useState('');
+  const [QRcodeNameError, setQRcodeNameError] = useState('');
+  const [QRcodeEventName, setQRcodeEventName] = useState('');
+  const [QRcodeEventNameError, setQRcodeEventNameError] = useState('');
+  const [Qrcodetypedata, setQrcodetypedata] = useState(null);
+  const [QrcodeLocation, setQrcodeLocation] = useState('');
+  const [QrcodeLocationError, setQrcodeLocationError] = useState('');
+  const [startDate, setStartDate] = useState(moment(new Date()).format('DD-MM-YYYY'));
+  const [startDateError, setStartDateError] = useState('');
+  const [endDate, setEndDate] = useState(moment(new Date()).format('DD-MM-YYYY'));
+  const [EndDateError, setEndDateError] = useState('');
+  const [startDateFinal, setstartDateFinal] = useState(new Date());
+  const [endDateFinal, setendDateFinal] = useState(new Date());
+
+  const [desctiption, setdesctiption] = useState('');
+  const [desctiptionError, setdesctiptionError] = useState('');
   const toggleModal = () => {
     setModalVisible(!isModalVisible);
   };
   const [showDatePicker, setShowDatePicker] = useState(false);
+  const [showDatePickerEnd, setShowDatePickerEnd] = useState(false);
 
   const openDatePicker = () => {
     setShowDatePicker(true);
   };
+  const openDatePickerEnd = () => {
+    setShowDatePickerEnd(true);
+  };
 
   const onCancel = () => {
+    setShowDatePickerEnd(false)
     setShowDatePicker(false);
   };
 
   const onConfirm = date => {
-    setDate(moment(date).format('YYYY-MM-DD'));
+    console.log("Date =>", date)
+    console.log("Date=>String=>", moment(date).format('DD-MM-YYYY'))
+    // setDate(moment(date).format('YYYY-MM-DD'));
+    setStartDate(moment(date).format('DD-MM-YYYY'))
+    setstartDateFinal(date)
     setShowDatePicker(false);
-    console.log(date.getDate());
+    // console.log(date.getDate());
   };
+  const onConfirmEnd = date => {
+    console.log("Date=>End=>", date)
+    // setDate(moment(date).format('YYYY-MM-DD'));
+    setEndDate(moment(date).format('DD-MM-YYYY'))
+    setendDateFinal(date)
+    setShowDatePickerEnd(false)
+    // console.log(date.getDate());
+  };
+  const onChangeEventname = (e) => {
+    setQRcodeEventNameError('')
+    setQrcodetypedata(null)
+    setQRcodeEventName(e.nativeEvent.text)
+  }
+  const onChangeQrcodename = (e) => {
+    setQRcodeNameError('')
+    setQrcodetypedata(null)
+
+    setQRcodeName(e.nativeEvent.text)
+  }
+  const onChangeLoction = (e) => {
+    setQrcodeLocationError('')
+    setQrcodetypedata(null)
+    setQrcodeLocation(e.nativeEvent.text)
+  }
+  const onChangedesctiption = (e) => {
+    setdesctiptionError('')
+    setQrcodetypedata(null)
+    // console.log("text=>", e.nativeEvent.text)
+    setdesctiption(e.nativeEvent.text)
+  }
+
+  const handleSubmitPress = () => {
+    if (user !== null && user !== "" && user !== undefined) {
+
+      if (!QRcodeName) {
+        setQRcodeNameError("Please fill Qrcode Name")
+        return;
+      }
+      if (!QRcodeEventName) {
+        setQRcodeEventNameError("Please fill Event Name")
+        return;
+      }
+      if (!desctiption) {
+        setPhoneNumberError("Please fill Desctiption")
+        return;
+      }
+      if (!QrcodeLocation) {
+        setQrcodeLocationError("Please fill Location")
+        return;
+      }
+
+      let qrcodeTypeModel = {
+        "UserCompanyID": user?.id,
+        "QrCodeType": "Calendar",
+        "TargetType": "personalqrcode",
+        "Name": QRcodeName,
+        "Website": "",
+        "Desctiption": desctiption,
+        "Subject": "",
+        "CategoryID": "",
+        "SubCategoryID": "",
+        "IsCategoryStatic": false,
+        "PhoneNo": "",
+        "TargetID": "0",
+        "StartDate": startDateFinal,
+        "EndDate": endDateFinal,
+        "Location": QrcodeLocation,
+        "isStatic": false,
+        "Password": "",
+        "WifiType": "",
+        "Organization": "",
+        "Address": "",
+        "Email": "",
+        "isAllDays":toggleCheckBox,
+        "IsMobileApp": true
+
+      }
+      console.log("qrcodeTypeModel ,", JSON.stringify(qrcodeTypeModel))
+      setViewLoading(true)
+      qrcodeTypesave(qrcodeTypeModel, user?.id)
+        .then((res) => {
+          console.log("qrcodeType=>", res.data)
+          if (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "") {
+            Qrcodestringadd(res?.data?._id)
+          }
+        })
+        .catch((err) => {
+          console.log("qrcodeTypeerr=>", err)
+          setViewLoading(false)
+          if (err?.data?.status === 404) {
+
+          }
+          console.log(err.data)
+        })
+    }
+
+  };
+  const Qrcodestringadd = (PID) => {
+
+    let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID;
+    let Qrcodestring = {
+      _id: PID,
+      UserCompanyID: user?.id,
+      TargetID: PID,
+      CodeString: url,
+      IsDeleted: false,
+    }
+    updateqrcodeTypestring(Qrcodestring, user?.id, PID, "")
+      .then((res) => {
+        console.log("stuff=>", res.data)
+        if (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "") {
+          GetQrcodestring(PID)
+        }
+      })
+      .catch((err) => {
+        if (err?.data?.status === 404) {
+
+        }
+        setViewLoading(false)
+        console.log(err.data)
+      })
+
+  }
+  const GetQrcodestring = (PID) => {
+
+    if (user !== null && user !== "" && user !== undefined) {
+      setViewLoading(true);
+      console.log("user=>", user?.id)
+      getQrcodestring(user?.id, PID, "",)
+        .then((res) => {
+          setViewLoading(false)
+          console.log("My Qrcoddestring-", res.data)
+          setQrcodetypedata(res.data)
+        })
+        .catch((err) => {
+          setViewLoading(false);
+          SetIsRefresh(false)
+          console.log("My Stuff=>", err)
+        })
+    }
+
+  }
   // End DatePicker
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
@@ -89,18 +265,25 @@ const Calendar = ({ navigation }) => {
             <TextInput
               placeholder="Enter QR Code Name"
               style={styles.Textbox}
+              value={QRcodeName}
+              onChange={(e) => { onChangeQrcodename(e) }}
             />
+            {QRcodeNameError.length > 0 && <Text style={{ color: "red" }}>{QRcodeNameError}</Text>}
           </View>
           <View style={styles.ColInput}>
             <Text style={styles.labelInput}>
               Enter below the Calendar contents
             </Text>
-            <TextInput placeholder="Event Name" style={styles.Textbox} />
-
+            <TextInput placeholder="Event Name"
+              style={styles.Textbox}
+              value={QRcodeEventName}
+              onChange={(e) => { onChangeEventname(e) }}
+            />
+            {QRcodeEventNameError.length > 0 && <Text style={{ color: "red" }}>{QRcodeEventNameError}</Text>}
             <View>
               <View style={styles.Textbox1}>
                 <Text style={styles.labelInput}>Start</Text>
-                <TextInput editable={false} value={DateObj} />
+                <TextInput editable={false} value={startDate} />
                 <Ripple
                   rippleColor={Color.gray}
                   rippleSize={200}
@@ -113,35 +296,38 @@ const Calendar = ({ navigation }) => {
                 isVisible={showDatePicker}
                 mode={'single'}
                 onCancel={onCancel}
-                format="YYYY-MM-DD"
-                maximumDate={new Date()}
-                minimumDate={new Date()}
+                format="DD-MM-YYYY"
+                maxDate={new Date()}
                 onConfirm={onConfirm}
               />
             </View>
             <View>
               <View style={styles.Textbox1}>
                 <Text style={styles.labelInput}>End</Text>
-                <TextInput editable={false} value={DateObj} />
+                <TextInput editable={false} value={endDate} />
                 <Ripple
                   rippleColor={Color.gray}
                   rippleSize={200}
                   style={styles.ripple}
-                  onPress={openDatePicker}>
+                  onPress={openDatePickerEnd}>
                   <AntDesign name="calendar" size={18} color={Color.white} />
                 </Ripple>
               </View>
               <DatePicker
-                isVisible={showDatePicker}
+                isVisible={showDatePickerEnd}
                 mode={'single'}
                 onCancel={onCancel}
-                format="YYYY-MM-DD"
-                maximumDate={new Date()}
-                minimumDate={new Date()}
-                onConfirm={onConfirm}
+                format="DD-MM-YYYY"
+                // maxDate={new Date()}
+                onConfirm={onConfirmEnd}
               />
             </View>
-            <TextInput placeholder="Location" style={styles.Textbox} />
+            <TextInput placeholder="Location"
+              style={styles.Textbox}
+              value={QrcodeLocation}
+              onChange={(e) => { onChangeLoction(e) }}
+            />
+            {QrcodeLocationError.length > 0 && <Text style={{ color: "red" }}>{QrcodeLocationError}</Text>}
             <View style={styles.checkboxcontainer}>
               <CheckBox
                 disabled={false}
@@ -157,7 +343,10 @@ const Calendar = ({ navigation }) => {
                 style={styles.textArea}
                 underlineColorAndroid="transparent"
                 placeholder="Event Description"
+                onChange={(e) => { onChangedesctiption(e) }}
+                value={desctiption}
               />
+              {desctiptionError.length > 0 && <Text style={{ color: "red" }}>{desctiptionError}</Text>}
             </View>
           </View>
           <View style={styles.ColInput1}>
@@ -166,38 +355,42 @@ const Calendar = ({ navigation }) => {
                 title={'Create QR Code'}
                 color={Color.white}
                 backgroundColor={Color.themeColor}
+                showLoader={viewLoading}
+                onPress={handleSubmitPress}
               />
             </View>
           </View>
-
-          <View style={styles.bgModal}>
-            <View style={styles.ModalBody}>
-              <View style={styles.qrbackground}>
-                <Image
-                  source={require('../../assets/Images/QRcode.png')}
-                  style={styles.QRCodeImage}
-                />
+          {
+            (Qrcodetypedata !== null && Qrcodetypedata !== undefined)?
+              <View style={styles.bgModal}>
+                <View style={styles.ModalBody}>
+                  <View style={styles.qrbackground}>
+                    <Image
+                      source={require('../../assets/Images/QRcode.png')}
+                      style={styles.QRCodeImage}
+                    />
+                  </View>
+                </View>
+                <View style={styles.btnrow}>
+                  <View style={styles.buttonContainer3}>
+                    <LeftIconButton
+                      title={'Download'}
+                      icon={'download'}
+                      color={Color.white}
+                      backgroundColor={Color.themepink}
+                    />
+                  </View>
+                  <View style={styles.buttonContainer3}>
+                    <LeftIconButton
+                      title={'Share'}
+                      icon={'sharealt'}
+                      color={Color.white}
+                      backgroundColor={Color.greybtn}
+                    />
+                  </View>
+                </View>
               </View>
-            </View>
-            <View style={styles.btnrow}>
-              <View style={styles.buttonContainer3}>
-                <LeftIconButton
-                  title={'Download'}
-                  icon={'download'}
-                  color={Color.white}
-                  backgroundColor={Color.themepink}
-                />
-              </View>
-              <View style={styles.buttonContainer3}>
-                <LeftIconButton
-                  title={'Share'}
-                  icon={'sharealt'}
-                  color={Color.white}
-                  backgroundColor={Color.greybtn}
-                />
-              </View>
-            </View>
-          </View>
+              : <></>}
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -270,7 +463,7 @@ const styles = StyleSheet.create({
   icontext: {
     justifyContent: 'center',
     flexDirection: 'row',
-    alignItems:'center',
+    alignItems: 'center',
   },
   text: {
     fontSize: 20,

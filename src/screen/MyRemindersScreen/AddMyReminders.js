@@ -44,7 +44,7 @@ import DateTimePickerModal from 'react-native-modal-datetime-picker';
 import { Color, SIZES } from '../../constants/Constants';
 import { useSelector } from 'react-redux';
 import Loader from '../../components/Loader';
-import { getProductList, createReminder } from '../../app/Api/MyReminderApi/api'
+import { getProductList, createReminder, updateReminder, getAlermDetails, getRemindertupeList } from '../../app/Api/MyReminderApi/api'
 
 const AddMyReminders = ({ navigation, route }) => {
 
@@ -55,20 +55,18 @@ const AddMyReminders = ({ navigation, route }) => {
   console.log('ReminderId=>', ReminderID)
 
   const { user } = useSelector(state => state.userReducer);
-  const [value, setValue] = useState(ProductID, ReminderID?.targetID);
+  const [value, setValue] = useState(ProductID);
   console.log('value', value)
   const [isFocus, setIsFocus] = useState(false);
 
   const [RemindertypeList, setRemindertypeList] = useState([]);
   const [viewLoading, setViewLoading] = useState(false);
   const [isRefresh, SetIsRefresh] = useState(false)
-  const [name, setName] = useState('');
-  const [category, setCategory] = useState(null)
+  const [name, setName] = useState(ReminderID?.name);
+  const [category, setCategory] = useState(ReminderID?.articleProductDetail.categorydetail)
   const [ReminderTypeID, setReminderTypeID] = useState('');
-  const [subcategory, setsubcategory] = useState(false);
+  const [subcategory, setsubcategory] = useState(ReminderID?.articleProductDetail.subCategoryDetail);
   const [alerm, setAlerm] = useState('')
-  console.log('name=>', name)
-
   useEffect(() => {
     GetProductList();
     GetRemindertypeList();
@@ -78,7 +76,6 @@ const AddMyReminders = ({ navigation, route }) => {
     });
 
     return unsubscribe;
-    //GetProductList();
   }, []);
   const backButtonClick = () => {
     navigation.goBack()
@@ -89,15 +86,11 @@ const AddMyReminders = ({ navigation, route }) => {
   const OnchangName = (e) => {
     setName(e);
   }
-
-  // DatePicker
-  const [DateObj, setDate] = React.useState(
-    moment(new Date()).format('DD-MM-YYYY'),
-  );
+  const [DateObj, setDate] = React.useState(moment(ReminderID != null && ReminderID != undefined && ReminderID != "" ? new Date(ReminderID?.alarmDate) : new Date()).format('DD-MM-YYYY'));
   const [dateFinal, setdateFinal] = React.useState(
     moment(new Date()),
   );
-  const [TimeObj, setTime] = React.useState(moment(new Date()).format('h:m'));
+  const [TimeObj, setTime] = React.useState(ReminderID != null && ReminderID != undefined && ReminderID != "" ? ReminderID?.alarmTime : moment(new Date()).format('hh:mm'));
 
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
   const [isTimePickerVisible, setTimePickerVisibility] = useState(false);
@@ -120,14 +113,13 @@ const AddMyReminders = ({ navigation, route }) => {
 
   const handleConfirm = date => {
     console.log(date.getDate());
-    // console.warn('A date has been picked: ', date);
-    setDate(moment(date).format('YYYY-MM-DD'));
+    setDate(moment(date).format('DD-MM-YYYY'));
     setdateFinal(date)
     hideDatePicker();
   };
 
   const handleTimeConfirm = Time => {
-    setTime(moment(Time).format('H:m AM'));
+    setTime(moment(Time).format('hh:mm'));
     hideTimePicker();
   };
 
@@ -195,28 +187,46 @@ const AddMyReminders = ({ navigation, route }) => {
 
   const GetRemindertypeList = () => {
     setViewLoading(true);
-    fetch(config.apiUrl + "GenericListing/GetAllRepeatOptionType?categoryName=" + "RepeatOptionType",
-      {
-        method: "GET",
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      })
-      .then((resp) => {
-        resp.json().then((result) => {
-          debugger;
-          setViewLoading(false);
-          if (result !== null) {
-            setRemindertypeList(result);
-          }
-          else {
-            setRemindertypeList([]);
-          }
-        });
-      }).catch((error) => {
+    getRemindertupeList('')
+      .then((res) => {
+        SetIsRefresh(false)
         setViewLoading(false);
+        console.log("GetAll type list", res.data)
+        if (res.data !== null && res.data !== undefined &&res.data !=="") {
+          setRemindertypeList(res.data);
+        }
+        else {
+          setRemindertypeList([]);
+        }
+      })
+      .catch((err) => {
+        setViewLoading(false);
+        SetIsRefresh(false)
         setRemindertypeList([]);
-      });
+        console.log("My Stuff=>", err)
+      })
+    // fetch(config.apiUrl + "GenericListing/GetAllRepeatOptionType?categoryName=" + "RepeatOptionType",
+    //   {
+    //     method: "GET",
+    //     headers: {
+    //       'Content-Type': 'application/json',
+    //     },
+    //   })
+    //   .then((resp) => {
+    //     resp.json().then((result) => {
+    //       debugger;
+    //       setViewLoading(false);
+    //       if (result !== null) {
+    //         setRemindertypeList(result);
+    //       }
+    //       else {
+    //         setRemindertypeList([]);
+    //       }
+    //     });
+    //   }).catch((error) => {
+    //     setViewLoading(false);
+    //     setRemindertypeList([]);
+    //   });
   }
   const OnReminderClick = (ItemObj) => {
     console.log('itemObg', ItemObj)
@@ -241,40 +251,41 @@ const AddMyReminders = ({ navigation, route }) => {
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
       console.log("user=>", user?.id)
-      getProductList(user?.id, '')
-        .then((res) => {
-          SetIsRefresh(false)
-          setViewLoading(false);
-          console.log("My Stuff res.data-", res.data)
-
-          if (res.data !== null && res.data !== undefined && res.data !== "") {
-            let temp = [];
-            for (let index = 0; index < res.data?.length; index++) {
-              const element = res.data[index];
-              console.log('element', element);
-              var tep = {
-                label: element.articleName,
-                value: element?._id,
-                category: element?.categorydetail,
-                subCategory: element.subCategoryDetail,
+      if (ReminderID?._id === null || ReminderID?._id === undefined || ReminderID?._id === '') {
+        getProductList(user?.id, '')
+          .then((res) => {
+            SetIsRefresh(false)
+            setViewLoading(false);
+            console.log("My Stuff res.data-", res.data)
+            if (res.data !== null && res.data !== undefined && res.data !== "") {
+              let temp = [];
+              for (let index = 0; index < res.data?.length; index++) {
+                const element = res.data[index];
+                // console.log('element', element);
+                var tep = {
+                  label: element.articleName,
+                  value: element?._id,
+                  category: element?.categorydetail,
+                  subCategory: element.subCategoryDetail,
+                }
+                setName(tep?.label)
+                setCategory(tep?.category)
+                setsubcategory(tep?.subCategory)
+                temp.push(tep)
               }
-              setName(tep?.label)
-              setCategory(tep?.category)
-              setsubcategory(tep?.subCategory)
-              temp.push(tep)
+              setProductList(temp)
             }
-            setProductList(temp)
-          }
-          else {
-            setProductList([])
-          }
-        })
-        .catch((err) => {
-          setViewLoading(false);
-          SetIsRefresh(false)
-          setProductList([]);
-          console.log("My Stuff=>", err)
-        })
+            else {
+              setProductList([])
+            }
+          })
+          .catch((err) => {
+            setViewLoading(false);
+            SetIsRefresh(false)
+            setProductList([]);
+            console.log("My Stuff=>", err)
+          })
+      }
     }
     else {
       setViewLoading(false);
@@ -282,7 +293,6 @@ const AddMyReminders = ({ navigation, route }) => {
     }
 
   }
-  console.log('RemindertypeList', RemindertypeList)
   const CreateAlerm = () => {
     console.log("364")
     let retval = true;
@@ -299,8 +309,8 @@ const AddMyReminders = ({ navigation, route }) => {
           "targetID": value,
           "targetType": 'ArticleProductAlarm',
           "alarmTime": TimeObj,
-          "repeatOptionDetail":alerm,
-          "repeatOptionID ":alerm?._id
+          "repeatOptionDetail": alerm,
+          "repeatOptionID ": alerm?._id
         }
         console.log("407=>", Articlemodel)
       }
@@ -318,24 +328,46 @@ const AddMyReminders = ({ navigation, route }) => {
         .catch((err) => {
           console.log(err)
         })
-      // fetch(config.apiUrl + "ArticleProduct/AppCreate",
-      //     {
-      //         method: "POST",
-      //         headers: {
-      //             'Content-Type': 'application/json',
-      //             "userCompanyID": loginid,
-      //         },
-      //         body: JSON.stringify(data)
-      //     }).then((result1) => {
-      //         result1.json().then((resp) => {
-      //             if (resp != null) {
+    }
 
-      //             }
-      //         })
-      //     })
-      //     .catch((error) => {
-      //         console.error('There was an error!', error);
-      //     })
+  }
+  const UpdateReminder = () => {
+    console.log("364")
+    let retval = true;
+    if (name === '' || name === undefined || name === undefined) {
+      retval = false;
+    }
+    if (retval === true) {
+      if (user !== null && user !== "" && user !== undefined) {
+
+        var Articlemodel = {
+          "_id": ReminderID?._id,
+          "UserCompanyID": user?.id,
+          "name": name,
+          'alarmDate': dateFinal,
+          "targetID": ReminderID?.targetID,
+          "targetType": 'ArticleProductAlarm',
+          "alarmTime": TimeObj,
+          "repeatOptionDetail": alerm,
+          "repeatOptionID ": alerm?._id,
+          'UUID': '123'
+        }
+        console.log("407=>", Articlemodel)
+      }
+      updateReminder(Articlemodel, user?.id, ReminderID?._id, "")
+        .then((res) => {
+          console.log("updatemy res.data", res.data)
+          if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
+            setViewLoading(false)
+            gotoAddNew();
+          }
+          else {
+            setViewLoading(false);
+          }
+        })
+        .catch((err) => {
+          console.log(err)
+        })
     }
 
   }
@@ -363,60 +395,61 @@ const AddMyReminders = ({ navigation, route }) => {
               <AntDesign name="arrowleft" size={21} color="black" />
             </Ripple>
             <View>
-              <Text style={styles.icontext}> Add Reminder</Text>
+              {ReminderID?._id !== null && ReminderID?._id !== undefined && ReminderID?._id !== "" ?
+                <Text style={styles.icontext}> Edit Reminder</Text>
+                :
+                <Text style={styles.icontext}> Add Reminder</Text>
+              }
             </View>
             <View style={styles.searchicons}>
               <TouchableOpacity></TouchableOpacity>
             </View>
           </View>
           <View style={styles.container}>
-            {/* <View style={styles.flex}>
-              <View style={styles.flex2}>
-                <View style={styles.dealImagecontainer}>
-                  <Image
-                    source={require('../assets/Images/Product/prod-3.png')}
-                    style={styles.dealImage}
-                  />
+            {ReminderID?._id !== null && ReminderID?._id !== undefined && ReminderID?._id !== "" ?
+              <View style={styles.flex}>
+                <View style={styles.flex2}>
+                  <View style={styles.dealImagecontainer}>
+                    <Image
+                      // source={require('../../assets/Images/Product/prod-3.png')}
+                      source={{ uri: config.contentUrl.concat("", ReminderID?.articleProductDetail.articlePics) }}
+                      style={styles.dealImage}
+                    />
+                  </View>
+                  <Text style={styles.prodname}>{ReminderID?.articleProductDetail.articleName}</Text>
                 </View>
-                <Text style={styles.prodname}>T-shirt</Text>
+
               </View>
-              <View style={styles.buttonContainer2}>
-                <LeftIconButton
-                  title={'Add'}
-                  icon={'addfile'}
-                  color={Color.white}
-                  backgroundColor={Color.themeColor}
+              :
+              <View styles={styles.ColInput}>
+                <Text style={styles.labelInput}>Select Product</Text>
+                <Dropdown
+                  style={styles.dropdown}
+                  placeholderStyle={styles.placeholderStyle}
+                  selectedTextStyle={styles.selectedTextStyle}
+                  inputSearchStyle={styles.inputSearchStyle}
+                  iconStyle={styles.iconStyle}
+                  data={ProductList}
+                  search={true}
+                  maxHeight={400}
+                  labelField="label"
+                  valueField="value"
+                  placeholder={!isFocus ? 'Select item' : '...'}
+                  searchPlaceholder="Search..."
+                  value={value}
+                  onFocus={() => setIsFocus(true)}
+                  onBlur={() => setIsFocus(false)}
+                  onChange={item => {
+                    setValue(item.value)
+                    setName(item?.label)
+                    setCategory(item?.category)
+                    setsubcategory(item?.subCategory)
+                    setIsFocus(false);
+                  }}
                 />
               </View>
-            </View> */}
-            <View styles={styles.ColInput}>
-              <Text style={styles.labelInput}>Select Product</Text>
-              <Dropdown
-                style={styles.dropdown}
-                placeholderStyle={styles.placeholderStyle}
-                selectedTextStyle={styles.selectedTextStyle}
-                inputSearchStyle={styles.inputSearchStyle}
-                iconStyle={styles.iconStyle}
-                data={ProductList}
-                search={true}
-                maxHeight={400}
-                labelField="label"
-                valueField="value"
-                placeholder={!isFocus ? 'Select item' : '...'}
-                searchPlaceholder="Search..."
-                value={value}
-                onFocus={() => setIsFocus(true)}
-                onBlur={() => setIsFocus(false)}
-                onChange={item => {
-                  setValue(item.value)
-                  setName(item?.label)
-                  setCategory(item?.category)
-                  setsubcategory(item?.subCategory)
-                  setIsFocus(false);
-                }}
-              />
-            </View>
-            {value !== null && value !== undefined && value !== '' ?
+            }
+            {ReminderID?._id !== null && ReminderID?._id !== undefined && ReminderID?._id !== "" ?
               <View>
                 <View styles={styles.ColInput}>
                   <Text style={styles.labelInput}>Add Name</Text>
@@ -432,18 +465,19 @@ const AddMyReminders = ({ navigation, route }) => {
                   <TextInput
                     editable={false}
                     placeholder="Category"
-                    value={subcategory?.name + '/' + subcategory?.name}
+                    value={category?.name + '/' + subcategory?.name}
                     style={styles.Textbox} />
                 </View>
               </View>
-              : <>
+              : value !== null && value !== undefined && value !== '' ?
                 <View>
                   <View styles={styles.ColInput}>
                     <Text style={styles.labelInput}>Add Name</Text>
                     <TextInput
-                      editable={false}
+                      // editable={false}
                       placeholder="Add Name"
-                      // value={ValueDetails?.label}
+                      value={name}
+                      onChangeText={(e) => { OnchangName(e) }}
                       style={styles.Textbox} />
                   </View>
                   <View styles={styles.ColInput}>
@@ -451,33 +485,31 @@ const AddMyReminders = ({ navigation, route }) => {
                     <TextInput
                       editable={false}
                       placeholder="Category"
-                      // value={ValueDetails?.category?.name + '/' + ValueDetails?.subCategory?.name}
+                      value={category?.name + '/' + subcategory?.name}
                       style={styles.Textbox} />
                   </View>
-                </View></>}
+                </View>
+                : <View>
+                  <View styles={styles.ColInput}>
+                    <Text style={styles.labelInput}>Add Name</Text>
+                    <TextInput
+                      // editable={false}
+                      placeholder="Add Name"
+                      // value={name}
+                      // onChangeText={(e) => { OnchangName(e) }}
+                      style={styles.Textbox} />
+                  </View>
+                  <View styles={styles.ColInput}>
+                    <Text style={styles.labelInput}>Category</Text>
+                    <TextInput
+                      editable={false}
+                      placeholder="Category"
+                      // value={category?.name + '/' + subcategory?.name}
+                      style={styles.Textbox} />
+                  </View>
+                </View>}
 
-            {/* <View>
-              <Text style={styles.labelInput}>Select Date</Text>
-              <View style={styles.Textbox1}>
-                <TextInput editable={false} value={DateObj} />
-                <Ripple
-                  rippleColor={Color.gray}
-                  rippleSize={200}
-                  style={styles.ripple}
-                  onPress={openDatePicker}>
-                  <AntDesign name="calendar" size={21} color={Color.black} />
-                </Ripple>
-              </View>
-              <DatePicker
-                isVisible={showDatePicker}
-                mode={'single'}
-                onCancel={onCancel}
-                format="YYYY-MM-DD"
-                maximumDate={new Date()}
-                minimumDate={new Date()}
-                onConfirm={onConfirm}
-              />
-            </View> */}
+
             <View>
               <Text style={styles.labelInput}>Select Date</Text>
               <View style={styles.Textbox1}>
@@ -541,8 +573,7 @@ const AddMyReminders = ({ navigation, route }) => {
 
                 <View style={styles.buttonContainer}>
                   <LeftIconButton
-                    onPress={(e) => { CreateAlerm(e) }}
-                    // onPress={Update}
+                    onPress={UpdateReminder}
                     title={'Update'}
                     color={Color.white}
                     backgroundColor={Color.themeColor}
@@ -749,6 +780,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     borderRadius: 10,
     marginRight: 30,
+    // marginLeft:5,
     shadowColor: 'black',
     shadowOffset: {
       width: 1,

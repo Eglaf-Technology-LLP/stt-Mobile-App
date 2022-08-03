@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   StyleSheet,
   View,
@@ -9,7 +9,7 @@ import {
   SafeAreaView,
   TextInput,
 } from 'react-native';
-import {ScrollView} from 'react-native-gesture-handler';
+import { ScrollView } from 'react-native-gesture-handler';
 // styles
 import MainStyle from '../../Style/Styles';
 // iconsList
@@ -21,14 +21,15 @@ import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 // components
-import {LeftIconButton} from '../../components/Button';
-import {Button, Menu, Divider, Provider, Modal, List} from 'react-native-paper';
+import { LeftIconButton } from '../../components/Button';
+import { Button, Menu, Divider, Provider, Modal, List } from 'react-native-paper';
 import Ripple from 'react-native-material-ripple';
-import {Popover, usePopover} from 'react-native-modal-popover';
+import { Popover, usePopover } from 'react-native-modal-popover';
 // Constants
-import {Color, SIZES} from '../../constants/Constants';
+import { Color, SIZES } from '../../constants/Constants';
 
-const CreateQrCode = ({navigation}) => {
+const CreateQrCode = ({ navigation }) => {
+  const [items, setitems] = useState(null)
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
       <ScrollView>
@@ -37,7 +38,7 @@ const CreateQrCode = ({navigation}) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('Url', {});
+                navigation.navigate('Url', {items});
               }}>
               <View>
                 <Entypo name="link" size={30} color="#3DB2FF" />
@@ -47,7 +48,7 @@ const CreateQrCode = ({navigation}) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('TextPage', {});
+                navigation.navigate('TextPage', {items});
               }}>
               <View>
                 <Feather name="file-text" size={30} color="#F43B86" />
@@ -57,7 +58,7 @@ const CreateQrCode = ({navigation}) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('Contact', {});
+                navigation.navigate('Contact', {items});
               }}>
               <View>
                 <AntDesign name="contacts" size={30} color="#512D6D" />
@@ -67,7 +68,7 @@ const CreateQrCode = ({navigation}) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('Email', {});
+                navigation.navigate('Email', {items});
               }}>
               <View>
                 <MaterialIcons name="email" size={30} color="#185ADB" />
@@ -87,7 +88,7 @@ const CreateQrCode = ({navigation}) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('Calendar', {});
+                navigation.navigate('Calendar', {items});
               }}>
               <View>
                 <AntDesign name="calendar" size={30} color="#A3A847" />
@@ -97,7 +98,7 @@ const CreateQrCode = ({navigation}) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('Geo', {});
+                navigation.navigate('Geo', {items});
               }}>
               <View>
                 <Ionicons name="location-sharp" size={30} color="#005A8D" />
@@ -107,7 +108,7 @@ const CreateQrCode = ({navigation}) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('SmartApp', {});
+                navigation.navigate('SmartApp', {items});
               }}>
               <View>
                 <AntDesign name="mobile1" size={30} color="#E93B81" />
@@ -117,7 +118,7 @@ const CreateQrCode = ({navigation}) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('Wifi', {});
+                navigation.navigate('Wifi', {items});
               }}>
               <View>
                 <Feather name="wifi" size={30} color="#F7A440" />
@@ -128,7 +129,7 @@ const CreateQrCode = ({navigation}) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('Phone', {});
+                navigation.navigate('Phone', {items});
               }}>
               <View>
                 <Feather name="phone-call" size={30} color="#04009A" />
@@ -139,7 +140,7 @@ const CreateQrCode = ({navigation}) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('MyQr', {});
+                navigation.navigate('MyQr', {items});
               }}>
               <View>
                 <Ionicons name="qr-code-outline" size={30} color="#325288" />
@@ -171,7 +172,7 @@ const styles = StyleSheet.create({
   SubTitle: {
     color: Color.black,
     fontFamily: 'Poppins-Medium',
-    fontSize:16,
+    fontSize: 16,
     marginTop: 8,
   },
   RowBox: {

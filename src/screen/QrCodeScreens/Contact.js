@@ -99,6 +99,7 @@ const Contact = ({ navigation }) => {
                 title={'Create QR Code'}
                 color={Color.white}
                 backgroundColor={Color.themeColor}
+                showLoader={false}
               />
             </View>
           </View>
@@ -118,6 +119,7 @@ const Contact = ({ navigation }) => {
                   title={'Download'}
                   icon={'download'}
                   color={Color.white}
+                  showLoader={false}
                   backgroundColor={Color.themepink}
                 />
               </View>
@@ -126,6 +128,7 @@ const Contact = ({ navigation }) => {
                   title={'Share'}
                   icon={'sharealt'}
                   color={Color.white}
+                  showLoader={false}
                   backgroundColor={Color.greybtn}
                 />
               </View>

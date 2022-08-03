@@ -269,12 +269,24 @@ const MyStuff = ({ route }) => {
     setVisible(false);
   }
   const DeleteMyStuff = (ProductID) => {
-    setViewLoading(true);
-    if (ProductID != null && ProductID != "") {
-      setViewLoading(true);
+    console.log("PraveenProductDetails",ProductID)
+    setViewLoading(false);
+    if (ProductID?._id != null && ProductID?._id != "") {
+      setViewLoading(false);
       if (user !== null && user !== "" && user !== undefined) {
         console.log("user=>", user?.id)
-        deletemystuff(user?.id, ProductID, "")
+        Alert.alert(
+          "Delete "+ ' ' + ProductID?.articleName,
+          "Are You Sure Delete "+ ' ' + ProductID?.articleName,
+          [
+            {
+              text: "Cancel",
+              onPress: () => console.log("Cancel Pressed"),
+              style: "cancel"
+            },
+            {
+              text: "OK", onPress: () =>
+        deletemystuff(user?.id, ProductID?._id, "")
           .then((res) => {
             console.log("res.data=>", res.data)
             setViewLoading(false);
@@ -290,9 +302,11 @@ const MyStuff = ({ route }) => {
             Alert.alert(err.data.status)
             console.log(err)
           })
-      }
-
-    }
+        }
+        ]
+        );
+     }
+   }
   }
 
 
@@ -441,8 +455,8 @@ const MyStuff = ({ route }) => {
                     }
 
                     <View style={styles.card}>
-                      <View style={styles.cardcontainer}>
-                      </View>
+                      {/* <View style={styles.cardcontainer}>
+                      </View> */}
                       <View>
                         <FlatList
                           keyboardDismissMode={'on-drag'}

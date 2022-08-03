@@ -10,6 +10,7 @@ import {
   SearchBar,
   Dimensions,
   Button,
+  Alert
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
@@ -32,80 +33,90 @@ import { Popover, usePopover } from 'react-native-modal-popover';
 import SearchHeader from 'react-native-search-header';
 // Constants
 import { Color, SIZES } from '../../constants/Constants';
-
-
-
-const MainCategory = ({ }) => {
+import { useSelector } from 'react-redux';
+import { deletemystuff, } from '../../app/Api/MyStuffApi/api';
+import Loader from '../../components/Loader';
+const MainCategory = ({ route }) => {
   const navigation = useNavigation();
   const backButtonClick = () => {
     navigation.goBack()
   }
+  const { user } = useSelector(state => state.userReducer);
+  const [WalletProductDetails, setWalletProductDetails] = useState(route.params.WalletProductDetails);
+  console.log('ReminderId=>', WalletProductDetails)
   const [snackbar, setsnackbar] = React.useState(false);
 
   const onToggleSnackBar = () => setsnackbar(!snackbar);
   const [hidePass, setHidePass] = useState(true);
   const onDismissSnackBar = () => setsnackbar(false)
+  const [viewLoading, setViewLoading] = useState(false);
+  const [isRefresh, SetIsRefresh] = useState(false)
   const searchHeaderRef = React.useRef(null);
+  const OnClickMyStuff_Edit = (ProductId) => {
+    console.log('OnClickMyStuff_Edit', ProductId)
+    // navigation.navigate('SaveProduct', { ProductId })
+    navigation.navigate('AddNew', { ProductId })
+  }
   const [Subcategorydata, setSubcategorydata] = useState([
     {
       id: '1',
       text: 'T—Shirts',
       numberofcategory: '10',
-      backgroundColor:Color.yellowbtn,
-      activetext:Color.white,
-      textstyle:Color.white,
-      activeopacity:1,
-      opacity:0.6,
+      backgroundColor: Color.yellowbtn,
+      activetext: Color.white,
+      textstyle: Color.white,
+      activeopacity: 1,
+      opacity: 0.6,
     },
     {
       id: '2',
       text: 'Scarf',
       numberofcategory: '10',
-      backgroundColor:Color.redbtn,
-      activetext:Color.white,
-      textstyle:Color.white,
-      activeopacity:1,
-      opacity:0.6,
+      backgroundColor: Color.redbtn,
+      activetext: Color.white,
+      textstyle: Color.white,
+      activeopacity: 1,
+      opacity: 0.6,
     },
     {
       id: '3',
       text: 'Jeans',
       numberofcategory: '18',
-      backgroundColor:Color.greenbtn,
-      activetext:Color.white,
-      textstyle:Color.white,
-      activeopacity:1,
-      opacity:0.6,
+      backgroundColor: Color.greenbtn,
+      activetext: Color.white,
+      textstyle: Color.white,
+      activeopacity: 1,
+      opacity: 0.6,
     },
     {
       id: '4',
       text: 'C & A',
       numberofcategory: '7',
-      backgroundColor:Color.greybtn,
-      activetext:Color.white,
-      textstyle:Color.white,
-      activeopacity:1,
-      opacity:0.6,
+      backgroundColor: Color.greybtn,
+      activetext: Color.white,
+      textstyle: Color.white,
+      activeopacity: 1,
+      opacity: 0.6,
     },
     {
       id: '5',
       text: 'T—Shirts',
       numberofcategory: '10',
-      backgroundColor:Color.yellowbtn,
-      activetext:Color.white,
-      textstyle:Color.white,
-      activeopacity:1,
-      opacity:0.6,
+      backgroundColor: Color.yellowbtn,
+      activetext: Color.white,
+      textstyle: Color.white,
+      activeopacity: 1,
+      opacity: 0.6,
     },
     {
       id: '6',
       text: 'Scarf',
       numberofcategory: '10',
-      backgroundColor:Color.redbtn,
-      activetext:Color.white,
-      textstyle:Color.white,
-      activeopacity:1,
-      opacity:0.6,
+      backgroundColor: Color.redbtn,
+      activetext: Color.white,
+      textstyle: Color.white,
+      activeopacity: 1,
+      opacity: 0.6,
     },
   ]);
   const [ProductData, setProductData] = useState([
@@ -164,8 +175,72 @@ const MainCategory = ({ }) => {
       remark: 'best quality products....',
     },
   ]);
+  const DeleteMyStuff = (ProductID) => {
+    console.log("PraveenProductDetails", ProductID)
+    setViewLoading(false);
+    if (ProductID?._id != null && ProductID?._id != "") {
+      setViewLoading(false);
+      if (user !== null && user !== "" && user !== undefined) {
+        console.log("user=>", user?.id)
+        Alert.alert(
+          "Delete " + ' ' + ProductID?.articleName,
+          "Are You Sure Delete " + ' ' + ProductID?.articleName,
+          [
+            {
+              text: "Cancel",
+              onPress: () => console.log("Cancel Pressed"),
+              style: "cancel"
+            },
+            {
+              text: "OK", onPress: () =>
+                deletemystuff(user?.id, ProductID?._id, "")
+                  .then((res) => {
+                    console.log("res.data=>", res.data)
+                    setViewLoading(false);
+                    if (res?.data?.responseType === "Success") {
+                      GetProductList();
+                      setSnackbarMessage("Your Product is Delete ");
+                      setIssnackbar(true);
+                    }
+
+                  })
+                  .catch((err) => {
+                    setViewLoading(false);
+                    Alert.alert(err.data.status)
+                    console.log(err)
+                  })
+            }
+          ]
+        );
+      }
+    }
+  }
+  const handellsubcategory = (item) => {
+    let CategoryIds = [...selectedCategoryList];
+    let AllCategorylist = [...CategoryList];
+    AllCategorylist.map((items) => {
+      if (items._id === item._id) {
+        if (items.isDeleted === true) {
+          CategoryIds.pop(items._id);
+          items.isDeleted = false;
+        } else {
+          CategoryIds.push(items._id);
+          items.isDeleted = true;
+        }
+      }
+    });
+    setselectedCategoryList(CategoryIds);
+    setCategoryList(AllCategorylist);
+    console.log('dfygsfdf', AllCategorylist)
+    if (AllCategorylist.length === CategoryIds.length) {
+      setSelectedAllCategory(true);
+    } else {
+      setSelectedAllCategory(false);
+    }
+  }
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
+       <Loader visible={viewLoading} />
       <SearchHeader
         ref={searchHeaderRef}
         placeholder="Search..."
@@ -210,6 +285,7 @@ const MainCategory = ({ }) => {
                 }}
               />
             </View> */}
+           
       <ScrollView>
         <View>
           <View style={styles.header}>
@@ -227,9 +303,8 @@ const MainCategory = ({ }) => {
           </View>
           <View style={styles.alignSpace2}>
             <Ripple style={styles.complainbtn}>
-              <Badge style={styles.bggrey}>43</Badge>
-              <Text style={styles.complaintitletext}>Wife </Text>
-
+              <Badge style={styles.bggrey}>{WalletProductDetails?.articleProductList.length}</Badge>
+              <Text style={styles.complaintitletext}>{WalletProductDetails?.name}</Text>
             </Ripple>
           </View>
           <View style={styles.alignSpace3}>
@@ -240,11 +315,11 @@ const MainCategory = ({ }) => {
               horizontal={true}
               showsVerticalScrollIndicator={false}
               showsHorizontalScrollIndicator={false}
-              data={Subcategorydata}
+              data={WalletProductDetails?.subCategoryModelList}
               renderItem={({ item }) => (
                 <Subcategory
                   item={item}
-
+                  SubCategoryOnPress={(Item)=>{handellsubcategory(Item)}}
                 />)}
             />
           </View>
@@ -254,7 +329,7 @@ const MainCategory = ({ }) => {
               horizontal={false}
               showsVerticalScrollIndicator={false}
               showsHorizontalScrollIndicator={false}
-              data={ProductData}
+              data={WalletProductDetails?.articleProductList}
               numColumns={2} // set number of columns
               columnWrapperStyle={styles.row} // space them out evenly
               renderItem={({ item }) => (
@@ -267,18 +342,21 @@ const MainCategory = ({ }) => {
                   onProductClick={() => {
                     navigation.navigate('QrCode_Detail', {});
                   }}
-                  onAlarmClick={() => {
-                    navigation.navigate('AddMyReminders', {});
+                  onAlarmClick={(Productid) => {
+                    console.log("Productidzdfsfgd", Productid)
+                    navigation.navigate('AddMyReminders', { Productid });
                   }}
-                  onEditClick={() => {
-                    navigation.navigate('SaveProduct', {});
-                  }}
+                  onEditClick={OnClickMyStuff_Edit}
+                  //   () => {
+                  //   navigation.navigate('SaveProduct', {});
+                  // }
+                
 
                   // QR Screen
                   // onEditClick={() => {
                   //   navigation.navigate('SaveQrCode', {});
                   // }}
-                  onDeleteClick={onToggleSnackBar}
+                  onDeleteClick={(ProductID) => DeleteMyStuff(ProductID)}
                 />
               )}
               keyExtractor={({ item }, index) => index.toString()}
@@ -315,7 +393,7 @@ const styles = StyleSheet.create({
   },
   alignSpace3: {
     marginHorizontal: 15,
-    marginBottom:4,
+    marginBottom: 4,
     overflow: 'hidden',
     borderRadius: 8,
   },

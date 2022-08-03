@@ -112,17 +112,16 @@ const MyStuff = ({ route }) => {
   const backButtonClick = () => {
     navigation.goBack()
   }
-
   const GetProductList = () => {
     setProductList([]);
     if (user !== null && user !== "" && user !== undefined) {
-      setViewLoading(true);
+      setViewLoading(false);
       console.log("user=>", user?.id)
       getallmystuff(searchStringProduct, user?.id, "", selectedCategoryList)
         .then((res) => {
           SetIsRefresh(false)
           setViewLoading(false);
-          console.log("My Stuff res.data-" , res.data)
+          console.log("My Stuff res.data-", res.data)
           setProductList(res.data);
         })
         .catch((err) => {
@@ -269,15 +268,15 @@ const MyStuff = ({ route }) => {
     setVisible(false);
   }
   const DeleteMyStuff = (ProductID) => {
-    console.log("PraveenProductDetails",ProductID)
+    console.log("PraveenProductDetails", ProductID)
     setViewLoading(false);
     if (ProductID?._id != null && ProductID?._id != "") {
       setViewLoading(false);
       if (user !== null && user !== "" && user !== undefined) {
         console.log("user=>", user?.id)
         Alert.alert(
-          "Delete "+ ' ' + ProductID?.articleName,
-          "Are You Sure Delete "+ ' ' + ProductID?.articleName,
+          "Delete " + ' ' + ProductID?.articleName,
+          "Are You Sure Delete " + ' ' + ProductID?.articleName,
           [
             {
               text: "Cancel",
@@ -286,27 +285,27 @@ const MyStuff = ({ route }) => {
             },
             {
               text: "OK", onPress: () =>
-        deletemystuff(user?.id, ProductID?._id, "")
-          .then((res) => {
-            console.log("res.data=>", res.data)
-            setViewLoading(false);
-            if (res?.data?.responseType === "Success") {
-              GetProductList();
-              setSnackbarMessage("Your Product is Delete ");
-              setIssnackbar(true);
-            }
+                deletemystuff(user?.id, ProductID?._id, "")
+                  .then((res) => {
+                    console.log("res.data=>", res.data)
+                    setViewLoading(false);
+                    if (res?.data?.responseType === "Success") {
+                      GetProductList();
+                      setSnackbarMessage("Your Product is Delete ");
+                      setIssnackbar(true);
+                    }
 
-          })
-          .catch((err) => {
-            setViewLoading(false);
-            Alert.alert(err.data.status)
-            console.log(err)
-          })
-        }
-        ]
+                  })
+                  .catch((err) => {
+                    setViewLoading(false);
+                    Alert.alert(err.data.status)
+                    console.log(err)
+                  })
+            }
+          ]
         );
-     }
-   }
+      }
+    }
   }
 
 
@@ -363,17 +362,7 @@ const MyStuff = ({ route }) => {
           setProductList([]);
           if (text) {
             setsearchStringProduct(text);
-            //await GetProductList();
-            debugger;
-            return ProductList();
-            // const response = await fetch(
-            //   `http://suggestqueries.google.com/complete/search?client=firefox&q=${text}`,
-            //   {
-            //     method: `get`,
-            //   },
-            // );
-            // const data = await response.json();
-            // return data[1];
+            return ProductList[0];
           } else {
             return [];
           }
@@ -525,7 +514,7 @@ const MyStuff = ({ route }) => {
                   // onimagePress={() => {
                   //   //navigation.navigate('Mystuff_Detail', {});
                   // }}
-                  onimagePress={ OnClickMystuff_Detail}
+                  onimagePress={OnClickMystuff_Detail}
                   onimage1Press={() => {
                     navigation.navigate('QrCode_Detail', {});
                   }}
@@ -536,7 +525,7 @@ const MyStuff = ({ route }) => {
 
                   onqrEditClick={(ProductId) => {
                     console.log('OnClickMyStuff_Edit', ProductId)
-                    navigation.navigate('SaveQrCode', {ProductId});
+                    navigation.navigate('SaveQrCode', { ProductId });
                   }}
                   OnHeartClickMyStuffItem={
                     OnHeartClickMyStuffItem

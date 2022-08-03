@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState,useEffect } from 'react';
 import {
   StyleSheet,
   View,
@@ -33,10 +33,10 @@ import FontAwesome from 'react-native-vector-icons/FontAwesome';
 // import {set} from 'react-native-reanimated';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
-import { getQrcodestring, qrcodeTypesave, updateqrcodeTypestring } from '../../app/Api/QrCodeApi/api';
+import { getQrcodestring, qrcodeTypesave, updateqrcodeTypestring ,qrcodeTypeUpdate} from '../../app/Api/QrCodeApi/api';
 import { baseURL } from '../../../config';
 const Calendar = ({ route }) => {
-
+  const { items } = route.params;
   const navigation = useNavigation();
   const { user } = useSelector(state => state.userReducer);
   const backButtonClick = () => {
@@ -73,6 +73,13 @@ const Calendar = ({ route }) => {
   const toggleModal = () => {
     setModalVisible(!isModalVisible);
   };
+useEffect(() => {
+    QrcodeDetalis();
+    const unsubscribe = navigation.addListener('focus', () => {
+      QrcodeDetalis();
+    });
+    return unsubscribe;
+  }, []);
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [showDatePickerEnd, setShowDatePickerEnd] = useState(false);
 
@@ -194,6 +201,7 @@ const Calendar = ({ route }) => {
     }
 
   };
+
   const Qrcodestringadd = (PID) => {
 
     let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID;
@@ -238,6 +246,84 @@ const Calendar = ({ route }) => {
         })
     }
 
+  }
+  const handleUpdatePress = () => {
+    if (user !== null && user !== "" && user !== undefined) {
+
+      if (!QRcodeName) {
+        setQRcodeNameError("Please fill Qrcode Name")
+        return;
+      }
+      if (!QRcodeEventName) {
+        setQRcodeEventNameError("Please fill Event Name")
+        return;
+      }
+      if (!desctiption) {
+        setPhoneNumberError("Please fill Desctiption")
+        return;
+      }
+      if (!QrcodeLocation) {
+        setQrcodeLocationError("Please fill Location")
+        return;
+      }
+
+      let qrcodeTypeModel = {
+        "_id":items?._id,
+        "UserCompanyID": user?.id,
+        "QrCodeType": "Calendar",
+        "TargetType": "personalqrcode",
+        "Name": QRcodeName,
+        "Website": "",
+        "Desctiption": desctiption,
+        "Subject": "",
+        "CategoryID": "",
+        "SubCategoryID": "",
+        "IsCategoryStatic": false,
+        "PhoneNo": "",
+        "TargetID": "0",
+        "StartDate": startDateFinal,
+        "EndDate": endDateFinal,
+        "Location": QrcodeLocation,
+        "isStatic": false,
+        "Password": "",
+        "WifiType": "",
+        "Organization": "",
+        "Address": "",
+        "Email": "",
+        "isAllDays":toggleCheckBox,
+        "IsMobileApp": true
+
+      }
+      console.log("qrcodeTypeModel ,", JSON.stringify(qrcodeTypeModel))
+      setViewLoading(true)
+      qrcodeTypeUpdate(qrcodeTypeModel, user?.id ,items?._id)
+        .then((res) => {
+          console.log("qrcodeType=>", res.data)
+          if (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "") {
+            Qrcodestringadd(res?.data?._id)
+          }
+        })
+        .catch((err) => {
+          console.log("qrcodeTypeerr=>", err)
+          setViewLoading(false)
+          if (err?.data?.status === 404) {
+
+          }
+          console.log(err.data)
+        })
+    }
+
+  };
+  const QrcodeDetalis = () => {
+    if (items !== null && items !== undefined && items !== "") {
+      console.log("items=", items)
+      setQRcodeName(items?.name)
+      setdesctiption(items?.desctiption)
+      setStartDate(moment(items?.startDate).format('DD-MM-YYYY'))
+      setEndDate(moment(items?.endDate).format('DD-MM-YYYY'))
+      setQrcodeLocation(items?.location)
+      setToggleCheckBox(items?.isAllDays)
+    }
   }
   // End DatePicker
   return (
@@ -350,18 +436,30 @@ const Calendar = ({ route }) => {
             </View>
           </View>
           <View style={styles.ColInput1}>
-            <View style={styles.buttonContainer}>
-              <LeftIconButton
-                title={'Create QR Code'}
-                color={Color.white}
-                backgroundColor={Color.themeColor}
-                showLoader={viewLoading}
-                onPress={handleSubmitPress}
-              />
-            </View>
+          {items?._id !== null && items?._id !== undefined && items?._id !== "" ?
+              <View style={styles.buttonContainer}>
+                <LeftIconButton
+                  title={'Update QR Code'}
+                  color={Color.white}
+                  backgroundColor={Color.themeColor}
+                  onPress={handleUpdatePress}
+                  showLoader={viewLoading}
+                />
+              </View>
+
+              : <View style={styles.buttonContainer}>
+                <LeftIconButton
+                  title={'Create QR Code'}
+                  color={Color.white}
+                  backgroundColor={Color.themeColor}
+                  onPress={handleSubmitPress}
+                  showLoader={viewLoading}
+                />
+              </View>
+            }
           </View>
           {
-            (Qrcodetypedata !== null && Qrcodetypedata !== undefined)?
+            (Qrcodetypedata !== null && Qrcodetypedata !== undefined) || (items !== null && items !== undefined && items !== "")?
               <View style={styles.bgModal}>
                 <View style={styles.ModalBody}>
                   <View style={styles.qrbackground}>

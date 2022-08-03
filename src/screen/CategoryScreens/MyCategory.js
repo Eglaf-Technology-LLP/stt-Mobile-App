@@ -9,6 +9,7 @@ import {
   TouchableOpacity,
   SafeAreaView,
   SearchBar,
+  TextInput
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 
@@ -38,8 +39,10 @@ const MyCategory = ({ route }) => {
   const [isRefresh, SetIsRefresh] = useState(false)
   const [visible1, setVisible1] = React.useState(false);
   const [CategoryList, setCategoryList] = useState([]);
+  const [CategoryListtemp, setCategoryListtemp] = useState([]);
   const [viewLoading, setViewLoading] = useState(false);
   const [Issnackbar, setIssnackbar] = React.useState(false);
+  const [searchString, setsearchString] = useState("");
   const onToggleSnackBar = () => setIssnackbar(!Issnackbar);
   const onDismissSnackBar = () => setIssnackbar(false);
   const [SnackbarMessage, setSnackbarMessage] = useState('');
@@ -77,7 +80,9 @@ const MyCategory = ({ route }) => {
     return unsubscribe;
   }, []);
 
-
+  useEffect(() => {
+    GetCategoryList();
+  }, [searchString]);
   const TempCall = () => {
     fetch("https://api.getaddress.io/find/EC2A2EW/1?api-key=33Q1_bbrK02fE3ib0Z5cgg34408",
       {
@@ -101,15 +106,17 @@ const MyCategory = ({ route }) => {
   const GetCategoryList = () => {
     setCategoryList([]);
     if (user !== null && user !== "" && user !== undefined) {
-      setViewLoading(true);
+      setViewLoading(false);
       console.log("user=>", user?.id)
-      getallCategorywithsubCategory(user?.id, "", "")
+      getallCategorywithsubCategory(user?.id, searchString, "")
         .then((res) => {
           setViewLoading(false);
           setCategoryList(res.data);
+          setCategoryListtemp(res.data)
           SetIsRefresh(false)
         })
         .catch((err) => {
+          setCategoryListtemp([])
           setCategoryList([]);
           console.log(err)
           SetIsRefresh(false)
@@ -140,7 +147,6 @@ const MyCategory = ({ route }) => {
       setViewLoading(false);
     }
   }
-
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
       <Loader visible={viewLoading} />
@@ -148,24 +154,38 @@ const MyCategory = ({ route }) => {
         ref={searchHeaderRef}
         placeholder="Search..."
         placeholderColor="gray"
+
         onClear={() => {
           console.log(`Clearing input!`);
+          let ProductDataobj = [...CategoryListtemp]
+          setCategoryList(ProductDataobj)
         }}
         onGetAutocompletions={async text => {
           if (text) {
-            const response = await fetch(
-              `http://suggestqueries.google.com/complete/search?client=firefox&q=${text}`,
-              {
-                method: `get`,
-              },
-            );
-            const data = await response.json();
-            return data[1];
+            // const response = await fetch(
+            //   `http://suggestqueries.google.com/complete/search?client=firefox&q=${text}`,
+            //   {
+            //     method: `get`,
+            //   },
+            // );
+            // const data = await response.json();
+            let ProductDataobj = [...CategoryListtemp]
+
+            const results = ProductDataobj.filter((user) => {
+              console.log("user=>", user)
+              return user.name.toLowerCase().startsWith(text.toLowerCase());
+            });
+            setCategoryList(results)
+            return;
           } else {
-            return [];
+            console.log("text", text)
+            let ProductDataobj = [...CategoryListtemp]
+            setCategoryList(ProductDataobj)
+            return;
+
           }
         }}
-      />
+     />
       <Provider>
         <ScrollView>
           <View>
@@ -231,7 +251,7 @@ const MyCategory = ({ route }) => {
                       <Text style={styles.MainTitle}>Delete All</Text>
                     </TouchableOpacity>
 
-                    <List.Section style={{flex:1}}>
+                    <List.Section style={{ flex: 1 }}>
 
                       <List.Accordion
                         title="Edit"
@@ -239,7 +259,7 @@ const MyCategory = ({ route }) => {
                         style={styles.sidebarItem}>
 
 
-                        <ScrollView style={{height: 400,zIndex:1}} >
+                        <ScrollView style={{ height: 400, zIndex: 1 }} >
                           {
                             CategoryList.length > 0 ?
                               CategoryList.map((item, i) => (
@@ -275,12 +295,12 @@ const MyCategory = ({ route }) => {
                     </List.Section>
 
                   </Popover>
-                  
+
                 </View>
               </View>
             </View>
             <View>
-              
+
               <List.Section style={styles.color1}>
                 {
                   CategoryList.length > 0 ?

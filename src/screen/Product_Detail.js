@@ -51,6 +51,7 @@ import { deletemystuff, getMystuffByID } from '../app/Api/MyStuffApi/api';
 import Loader from '../components/Loader';
 const Product_Detail = ({ navigation, route }) => {
   const [ProductID, setProductID] = useState(route.params.ProductID);
+  console.log('ProductID', ProductID)
   const { user } = useSelector(state => state.userReducer);
   const [isRefresh, SetIsRefresh] = useState(false)
   const [iscertificate, setcertificate] = useState(false);
@@ -64,8 +65,8 @@ const Product_Detail = ({ navigation, route }) => {
     });
     return unsubscribe;
   }, []);
- const onCardClick = (ProductID) => {
-    navigation.navigate('Product_Detail',{ProductID});
+  const onCardClick = (ProductID) => {
+    navigation.navigate('Product_Detail', { ProductID });
   };
   const [HeartActive, setHeartActive] = useState(true);
   const [searchQuery, setSearchQuery] = React.useState('');
@@ -195,7 +196,7 @@ const Product_Detail = ({ navigation, route }) => {
   return (
 
     <SafeAreaView style={MainStyle.safeAreaView}>
-        <Loader visible={viewLoading} />
+      <Loader visible={viewLoading} />
       <ScrollView
         refreshControl={
           <RefreshControl
@@ -412,62 +413,69 @@ const Product_Detail = ({ navigation, route }) => {
               </View> */}
 
               <View style={styles.flex1}>
-                <Modal isVisible={sizeModalVisible}>
-                  <View style={styles.bgModal}>
-                    <TouchableOpacity
-                      style={styles.posclose}
-                      onPress={toggleModal}>
-                      <AntDesign
-                        name="closecircle"
-                        size={24}
-                        color={Color.black}
+                {ProductDetails.sizeTabel !== null && ProductDetails.sizeTabel !== undefined && ProductDetails.sizeTabel !== "" ?
+                  <Modal isVisible={sizeModalVisible}>
+                    <View style={styles.bgModal}>
+                      <TouchableOpacity
+                        style={styles.posclose}
+                        onPress={toggleModal}>
+                        <AntDesign
+                          name="closecircle"
+                          size={24}
+                          color={Color.black}
+                        />
+                      </TouchableOpacity>
+
+                      <Text style={styles.ModalTitle}>Size Table</Text>
+
+                      <Image
+                        // source={require('../assets/Images/TshirtSize.png')}
+                        source={Config.contentUrl + ProductDetails?.sizeTabel}
+                        style={styles.tshirtsize}
                       />
-                    </TouchableOpacity>
-                    <Text style={styles.ModalTitle}>Size Table</Text>
-                    <Image
-                      source={require('../assets/Images/TshirtSize.png')}
-                      style={styles.tshirtsize}
-                    />
-                    <View>
-                      <View style={styles.TableRow}>
-                        <Text style={styles.HeadTitle}>SIZE</Text>
-                        <Text style={styles.HeadTitle1}>SHOULDER</Text>
-                        <Text style={styles.HeadTitle}>CHEST</Text>
-                        <Text style={styles.HeadTitle}>LENGTH</Text>
-                      </View>
-                      <View style={styles.TableBody}>
-                        <Text style={styles.BodyTitle}>S</Text>
-                        <Text style={styles.BodyTitle1}>18”</Text>
-                        <Text style={styles.BodyTitle}>38” </Text>
-                        <Text style={styles.BodyTitle}>27” </Text>
-                      </View>
-                      <View style={[styles.TableBody, styles.bgTable]}>
-                        <Text style={styles.BodyTitle}>M</Text>
-                        <Text style={styles.BodyTitle1}>20”</Text>
-                        <Text style={styles.BodyTitle}>25” </Text>
-                        <Text style={styles.BodyTitle}>35” </Text>
-                      </View>
-                      <View style={styles.TableBody}>
-                        <Text style={styles.BodyTitle}>L</Text>
-                        <Text style={styles.BodyTitle1}>11”</Text>
-                        <Text style={styles.BodyTitle}>25” </Text>
-                        <Text style={styles.BodyTitle}>11” </Text>
-                      </View>
-                      <View style={[styles.TableBody, styles.bgTable]}>
-                        <Text style={styles.BodyTitle}>XL</Text>
-                        <Text style={styles.BodyTitle1}>20”</Text>
-                        <Text style={styles.BodyTitle}>28” </Text>
-                        <Text style={styles.BodyTitle}>21” </Text>
-                      </View>
-                      <View style={styles.TableBody}>
-                        <Text style={styles.BodyTitle}>XXL</Text>
-                        <Text style={styles.BodyTitle1}>15”</Text>
-                        <Text style={styles.BodyTitle}>17” </Text>
-                        <Text style={styles.BodyTitle}>05” </Text>
-                      </View>
+
+                      {/* // <View>
+                      //   <View style={styles.TableRow}>
+                      //     <Text style={styles.HeadTitle}>SIZE</Text>
+                      //     <Text style={styles.HeadTitle1}>SHOULDER</Text>
+                      //     <Text style={styles.HeadTitle}>CHEST</Text>
+                      //     <Text style={styles.HeadTitle}>LENGTH</Text>
+                      //   </View>
+                      //   <View style={styles.TableBody}>
+                      //     <Text style={styles.BodyTitle}>S</Text>
+                      //     <Text style={styles.BodyTitle1}>18”</Text>
+                      //     <Text style={styles.BodyTitle}>38” </Text>
+                      //     <Text style={styles.BodyTitle}>27” </Text>
+                      //   </View>
+                      //   <View style={[styles.TableBody, styles.bgTable]}>
+                      //     <Text style={styles.BodyTitle}>M</Text>
+                      //     <Text style={styles.BodyTitle1}>20”</Text>
+                      //     <Text style={styles.BodyTitle}>25” </Text>
+                      //     <Text style={styles.BodyTitle}>35” </Text>
+                      //   </View>
+                      //   <View style={styles.TableBody}>
+                      //     <Text style={styles.BodyTitle}>L</Text>
+                      //     <Text style={styles.BodyTitle1}>11”</Text>
+                      //     <Text style={styles.BodyTitle}>25” </Text>
+                      //     <Text style={styles.BodyTitle}>11” </Text>
+                      //   </View>
+                      //   <View style={[styles.TableBody, styles.bgTable]}>
+                      //     <Text style={styles.BodyTitle}>XL</Text>
+                      //     <Text style={styles.BodyTitle1}>20”</Text>
+                      //     <Text style={styles.BodyTitle}>28” </Text>
+                      //     <Text style={styles.BodyTitle}>21” </Text>
+                      //   </View>
+                      //   <View style={styles.TableBody}>
+                      //     <Text style={styles.BodyTitle}>XXL</Text>
+                      //     <Text style={styles.BodyTitle1}>15”</Text>
+                      //     <Text style={styles.BodyTitle}>17” </Text>
+                      //     <Text style={styles.BodyTitle}>05” </Text>
+                      //   </View>
+                      // </View> */}
+
                     </View>
-                  </View>
-                </Modal>
+                  </Modal>
+                  : <></>}
               </View>
             </View>
 

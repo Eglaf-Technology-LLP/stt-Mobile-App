@@ -59,6 +59,7 @@ const MyWishList = ({ }) => {
     const onDismissSnackBar = () => setIssnackbar(false);
     const [isRefresh, SetIsRefresh] = useState(false)
     const [ProductList, setProductList] = useState([]);
+    const [ProductListTemp, setProductListTemp] = useState([]);
     const [viewLoading, setViewLoading] = useState(false);
     const [searchStringProduct, setsearchStringProduct] = useState("");
     const [SnackbarMessage, setSnackbarMessage] = useState('');
@@ -116,17 +117,19 @@ const MyWishList = ({ }) => {
             setViewLoading(true);
             let searchString = "";
             console.log("user=>", user?.id)
-            getallwishlist(user?.id, searchString, "",)
+            getallwishlist(user?.id, '', "",)
                 .then((res) => {
                     SetIsRefresh(false)
                     setViewLoading(false);
                     setProductList(res.data);
+                    setProductListTemp(res.data)
                 })
                 .catch((err) => {
                     console.log(err)
                     setViewLoading(false);
                     SetIsRefresh(false)
                     setProductList([]);
+                    setProductListTemp([])
 
                 })
         }
@@ -177,11 +180,10 @@ const MyWishList = ({ }) => {
     }
 
     const MyWishlistRemoved = (ItemObj) => {
-
         try {
             console.log("ItemObj =", ItemObj)
             if (ItemObj != null) {
-                setViewLoading(true);
+                setViewLoading(false);
                 if (user !== null && user !== "" && user !== undefined) {
                     console.log("user=>", user?.id)
                     let wishlistmodel = {
@@ -190,31 +192,46 @@ const MyWishList = ({ }) => {
                         "IsMyWishList": ItemObj?.isMyWishList === false ? true : false
                     }
                     console.log("wishlistmodel =", wishlistmodel)
-                    myWishlistRemoved(user?.id, wishlistmodel, ItemObj._id, "")
-                        .then((res) => {
-                            console.log("updatemy res.data", res.data)
-                            if (res.data?.responseType === "Success") {
-                                GetProductList();
-                                setSnackbarMessage("update wishlist");
-                                setIssnackbar(true);
-                                setViewLoading(false);
-                            }
-                            else {
-                                setSnackbarMessage(" not update wishlist");
-                                setIssnackbar(true);
-                                setViewLoading(false);
-                            }
+                    Alert.alert(
+                        "Remove " + ' ' + ItemObj?.articleName + 'To Wishlist',
+                        "Are You Sure remove " + ' ' + ItemObj?.articleName + 'To Wishlist',
+                        [
+                            {
+                                text: "Cancel",
+                                onPress: () => console.log("Cancel Pressed"),
+                                style: "cancel"
+                            },
+                            {
+                                text: "OK", onPress: () =>
+                                    myWishlistRemoved(user?.id, wishlistmodel, ItemObj._id, "")
+                                        .then((res) => {
+                                            console.log("updatemy res.data", res.data)
+                                            if (res.data?.responseType === "Success") {
+                                                GetProductList();
+                                                setSnackbarMessage("update wishlist");
+                                                setIssnackbar(true);
+                                                setViewLoading(false);
+                                            }
+                                            else {
+                                                setSnackbarMessage(" not update wishlist");
+                                                setIssnackbar(true);
+                                                setViewLoading(false);
+                                            }
 
-                        })
-                        .catch((err) => {
-                            console.log(err)
-                        })
+                                        })
+                                        .catch((err) => {
+                                            console.log(err)
+                                        })
+                            }
+                        ]
+                    );
                 }
 
             }
         } catch (error) {
             setViewLoading(false);
         }
+
 
     };
     const onRefresh = React.useCallback(() => {
@@ -231,19 +248,35 @@ const MyWishList = ({ }) => {
 
                 onClear={() => {
                     console.log(`Clearing input!`);
+                    let ProductDataobj = [...ProductListTemp]
+                    setProductList(ProductDataobj)
                 }}
                 onGetAutocompletions={async text => {
                     if (text) {
-                        const response = await fetch(
-                            `http://suggestqueries.google.com/complete/search?client=firefox&q=${text}`,
-                            {
-                                method: `get`,
-                            },
-                        );
-                        const data = await response.json();
-                        return data[1];
+                        // const response = await fetch(
+                        //     `http://suggestqueries.google.com/complete/search?client=firefox&q=${text}`,
+                        //     {
+                        //         method: `get`,
+                        //     },
+                        // );
+                        // const data = await response.json();
+                        // return data[1];
+                        // } 
+                        // else {
+                        //         return [];
+                        //     }
+                        let ProductDataobj = [...ProductListTemp]
+                        const results = ProductDataobj.filter((user) => {
+                            console.log("user=>", user)
+                            return user.articleName.toLowerCase().startsWith(text.toLowerCase());
+                        });
+                        setProductList(results)
+                        return;
                     } else {
-                        return [];
+                        console.log("text", text)
+                        let ProductDataobj = [...ProductListTemp]
+                        setProductList(ProductDataobj)
+                        return;
                     }
                 }}
             />

@@ -20,6 +20,7 @@ import { Popover, usePopover } from 'react-native-modal-popover';
 import Ripple from 'react-native-material-ripple';
 import { useNavigation } from '@react-navigation/native';
 import config from '../../config';
+import moment from "moment";
 // components
 import {
   LeftIconButton,
@@ -265,13 +266,12 @@ export const Subcategory = props => {
   return (
     <Ripple
       style={[styles.complainbtn1, { backgroundColor: item.backgroundColor ? item.backgroundColor : 'lightblue' }, { opacity: hidePass ? item.activeopacity ? item.activeopacity : 1 : item.opacity ? item.opacity : 0.5 }]}
-      onPress={() =>{setHidePass(!hidePass),SubCategoryOnPress(item)}}>
+      onPress={() =>{setHidePass(!hidePass)}}>
       <Text style={[styles.complaintext, { color: hidePass ? item.textstyle : item.activetext }]}>{item.name}</Text>
       <Badge style={styles.bgwhite}>{item.numberofcategory}</Badge>
     </Ripple>
   );
 };
-
 // define your styles
 const styles = StyleSheet.create({
   bgwhite: {

@@ -300,7 +300,7 @@ const MyReminders = ({ navigation }) => {
           if (text) {
             setsearchStringProduct(text);
             // await GetReminderList();
-            return setReminderList();
+            return ReminderList[1];
           } else {
             return [];
           }

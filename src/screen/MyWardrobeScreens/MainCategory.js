@@ -43,6 +43,7 @@ const MainCategory = ({ route }) => {
   }
   const { user } = useSelector(state => state.userReducer);
   const [WalletProductDetails, setWalletProductDetails] = useState(route.params.WalletProductDetails);
+  const [WalletProduct, setWalletProduct] = useState(WalletProductDetails?.articleProductList);
   console.log('ReminderId=>', WalletProductDetails)
   const [snackbar, setsnackbar] = React.useState(false);
 
@@ -240,7 +241,7 @@ const MainCategory = ({ route }) => {
   }
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
-       <Loader visible={viewLoading} />
+      <Loader visible={viewLoading} />
       <SearchHeader
         ref={searchHeaderRef}
         placeholder="Search..."
@@ -253,19 +254,45 @@ const MainCategory = ({ route }) => {
         // ]}
         onClear={() => {
           console.log(`Clearing input!`);
+          let ProductDataobj = [...WalletProduct]
+          setWalletProduct(ProductDataobj)
         }}
+        // onGetAutocompletions={async text => {
+        //   if (text) {
+        //     const response = await fetch(
+        //       `http://suggestqueries.google.com/complete/search?client=firefox&q=${text}`,
+        //       {
+        //         method: `get`,
+        //       },
+        //     );
+        //     const data = await response.json();
+        //     return data[1];
+        //   } else {
+        //     return [];
+        //   }
+        // }}
         onGetAutocompletions={async text => {
           if (text) {
-            const response = await fetch(
-              `http://suggestqueries.google.com/complete/search?client=firefox&q=${text}`,
-              {
-                method: `get`,
-              },
-            );
-            const data = await response.json();
-            return data[1];
+            // const response = await fetch(
+            //   `http://suggestqueries.google.com/complete/search?client=firefox&q=${text}`,
+            //   {
+            //     method: `get`,
+            //   },
+            // );
+            // const data = await response.json();
+            let ProductDataobj = [...WalletProduct]
+            const results = ProductDataobj.filter((user) => {
+              console.log("user=>", user)
+              return user.categorydetail.name.toLowerCase().startsWith(text.toLowerCase());
+            });
+            setWalletProduct(results)
+            return;
           } else {
-            return [];
+            console.log("text", text)
+            let ProductDataobj = [...WalletProduct]
+            setWalletProduct(ProductDataobj)
+            return;
+
           }
         }}
       />
@@ -285,7 +312,6 @@ const MainCategory = ({ route }) => {
                 }}
               />
             </View> */}
-           
       <ScrollView>
         <View>
           <View style={styles.header}>
@@ -319,7 +345,7 @@ const MainCategory = ({ route }) => {
               renderItem={({ item }) => (
                 <Subcategory
                   item={item}
-                  SubCategoryOnPress={(Item)=>{handellsubcategory(Item)}}
+                // SubCategoryOnPress={(Item)=>{handellsubcategory(Item)}}
                 />)}
             />
           </View>
@@ -329,7 +355,7 @@ const MainCategory = ({ route }) => {
               horizontal={false}
               showsVerticalScrollIndicator={false}
               showsHorizontalScrollIndicator={false}
-              data={WalletProductDetails?.articleProductList}
+              data={WalletProduct}
               numColumns={2} // set number of columns
               columnWrapperStyle={styles.row} // space them out evenly
               renderItem={({ item }) => (
@@ -350,7 +376,7 @@ const MainCategory = ({ route }) => {
                   //   () => {
                   //   navigation.navigate('SaveProduct', {});
                   // }
-                
+
 
                   // QR Screen
                   // onEditClick={() => {

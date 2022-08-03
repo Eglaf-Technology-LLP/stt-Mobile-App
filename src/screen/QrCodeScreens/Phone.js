@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState,useEffect } from 'react';
 import {
   StyleSheet,
   View,
@@ -28,10 +28,10 @@ import FontAwesome from 'react-native-vector-icons/FontAwesome';
 
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
-import { getQrcodestring, qrcodeTypesave, updateqrcodeTypestring } from '../../app/Api/QrCodeApi/api';
+import { getQrcodestring, qrcodeTypesave, updateqrcodeTypestring,qrcodeTypeUpdate } from '../../app/Api/QrCodeApi/api';
 import { baseURL } from '../../../config';
 const Phone = ({ route }) => {
-
+  const { items } = route.params;
   const navigation = useNavigation();
   const { user } = useSelector(state => state.userReducer);
   const backButtonClick = () => {
@@ -48,6 +48,13 @@ const Phone = ({ route }) => {
   const toggleModal = () => {
     setModalVisible(!isModalVisible);
   };
+  useEffect(() => {
+    QrcodeDetalis();
+    const unsubscribe = navigation.addListener('focus', () => {
+      QrcodeDetalis();
+    });
+    return unsubscribe;
+  }, []);
 
 
   const onChangeQrcodename = (e) => {
@@ -165,6 +172,71 @@ const Phone = ({ route }) => {
     }
 
   }
+  const handleUpdatePress = () => {
+    if (user !== null && user !== "" && user !== undefined) {
+
+      if (!QRcodeName) {
+        setQRcodeNameError("Please fill Qrcode Name")
+        return;
+      }
+      if (!PhoneNumber) {
+        setPhoneNumberError("Please fill Phone Number")
+        return;
+      }
+
+      let qrcodeTypeModel = {
+        "_id":items?._id,
+        "UserCompanyID": user?.id,
+        "QrCodeType": "Phone",
+        "TargetType": "personalqrcode",
+        "Name": QRcodeName,
+        "Website": "",
+        "Desctiption": "",
+        "Subject": "",
+        "CategoryID": "",
+        "SubCategoryID": "",
+        "IsCategoryStatic": false,
+        "PhoneNo": PhoneNumber,
+        "TargetID": "0",
+        "StartDate": new Date(),
+        "EndDate": new Date(),
+        "Location": "",
+        "isStatic": false,
+        "Password": "",
+        "WifiType": "",
+        "Organization": "",
+        "Address": "",
+        "Email": "",
+        "IsMobileApp": true
+
+      }
+      console.log("qrcodeTypeModel ,", JSON.stringify(qrcodeTypeModel))
+      setViewLoading(true)
+      qrcodeTypeUpdate(qrcodeTypeModel, user?.id,items?._id)
+        .then((res) => {
+          console.log("qrcodeType=>", res.data)
+          if (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "") {
+            Qrcodestringadd(res?.data?._id)
+          }
+        })
+        .catch((err) => {
+          console.log("qrcodeTypeerr=>", err)
+          setViewLoading(false)
+          if (err?.data?.status === 404) {
+
+          }
+          console.log(err.data)
+        })
+    }
+
+  };
+  const QrcodeDetalis = () => {
+    if (items !== null && items !== undefined && items !== "") {
+      console.log("items=", items)
+      setQRcodeName(items?.name)
+      setPhoneNumber(items?.phoneNo)
+    }
+  }
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
       <ScrollView>
@@ -208,18 +280,30 @@ const Phone = ({ route }) => {
 
           </View>
           <View style={styles.ColInput1}>
-            <View style={styles.buttonContainer}>
-              <LeftIconButton
-                title={'Create QR Code'}
-                color={Color.white}
-                backgroundColor={Color.themeColor}
-                showLoader={viewLoading}
-                onPress={handleSubmitPress}
-              />
-            </View>
+          {items?._id !== null && items?._id !== undefined && items?._id !== "" ?
+              <View style={styles.buttonContainer}>
+                <LeftIconButton
+                  title={'Update QR Code'}
+                  color={Color.white}
+                  backgroundColor={Color.themeColor}
+                  onPress={handleUpdatePress}
+                  showLoader={viewLoading}
+                />
+              </View>
+
+              : <View style={styles.buttonContainer}>
+                <LeftIconButton
+                  title={'Create QR Code'}
+                  color={Color.white}
+                  backgroundColor={Color.themeColor}
+                  onPress={handleSubmitPress}
+                  showLoader={viewLoading}
+                />
+              </View>
+            }
           </View>
           {
-            Qrcodetypedata !== null && Qrcodetypedata !== undefined ?
+            (Qrcodetypedata !== null && Qrcodetypedata !== undefined) || (items !== null && items !== undefined && items !== "") ?
               <View style={styles.bgModal}>
                 <View style={styles.ModalBody}>
                   <View style={styles.qrbackground}>

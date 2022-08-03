@@ -39,6 +39,8 @@ const MyWallet = ({ navigation }) => {
   const { user } = useSelector(state => state.userReducer);
   const [isRefresh, SetIsRefresh] = useState(false)
   const [viewLoading, setViewLoading] = useState(false);
+    const [SortColumnType, setSortColumnType] = useState('Desc');
+  const [SortColumn, setSortColumn] = useState('addeddate');
 
   useEffect(() => {
     GetProductList();
@@ -69,64 +71,28 @@ const MyWallet = ({ navigation }) => {
     borderRadius: 10,
   };
   const [filteredData, setFilteredData] = useState(ProductList);
-  const handleClick = (event) => {
+  const handleClick = () => {
+    let ProductDataTempobj = [...filteredData]
+    let ProductDataobj = [...ProductList]
+    console.log("value", value)
+    if (value === "Alphabet") {
+      if (ProductDataobj.length > 0) {
+        let Data = ProductDataobj?.sort((a, b) => a?.name.localeCompare(b?.name))
+        setProductList(Data)
+      }
+    }
+    else if (value === "Date") {
+      if (ProductDataobj.length > 0) {
+        let Data = ProductDataobj?.sort((a, b) => a?.updatedDate.localeCompare(b?.updatedDate)).reverse() 
+        setProductList(Data)
+      }
+    }
+    closePopover()
+    return;
 
   }
-  const [ProductList, setProductList] = useState([
-    // {
-    //   id: '1',
-    //   title: 'U',
-    //   category: 'Uncategorised',
-    //   subcategory: 'Stuff',
-    //   badge: '4',
-    //   backgroundColor: '#89CA00',
-    //   img1: require('../../assets/Images/Product/prod-4.png'),
-    //   img2: require('../../assets/Images/Product/prod-2.png'),
-    //   img3: require('../../assets/Images/Product/prod-1.png'),
-    //   img4: require('../../assets/Images/Product/prod-3.png'),
-    //   img5: require('../../assets/Images/Product/prod-4.png'),
-    // },
-    // {
-    //   id: '2',
-    //   title: 'W',
-    //   category: 'Wife',
-    //   subcategory: 'Stuff',
-    //   badge: '8',
-    //   backgroundColor: '#F2CF18',
-    //   img1: require('../../assets/Images/Product/prod-4.png'),
-    //   img2: require('../../assets/Images/Product/prod-3.png'),
-    //   img3: require('../../assets/Images/Product/prod-1.png'),
-    //   img4: require('../../assets/Images/Product/prod-3.png'),
-    //   img5: require('../../assets/Images/Product/prod-4.png'),
-    // },
-    //   {
-    //     id: '3',
-    //     title: 'H',
-    //     category: 'Home',
-    //     subcategory: 'Stuff',
-    //     badge: '16',
-    //     backgroundColor: '#888888',
-    //     img1: require('../../assets/Images/Product/prod-4.png'),
-    //     img2: require('../../assets/Images/Product/prod-2.png'),
-    //     img3: require('../../assets/Images/Product/prod-1.png'),
-    //     img4: require('../../assets/Images/Product/prod-4.png'),
-    //     img5: require('../../assets/Images/Product/prod-4.png'),
-    //   },
-    //   {
-    //     id: '4',
-    //     title: 'U',
-    //     category: 'Uncategorised',
-    //     subcategory: 'Stuff',
-    //     badge: '4',
-    //     backgroundColor: '#89CA00',
-    //     img1: require('../../assets/Images/Product/prod-4.png'),
-    //     img2: require('../../assets/Images/Product/prod-2.png'),
-    //     img3: require('../../assets/Images/Product/prod-1.png'),
-    //     img4: require('../../assets/Images/Product/prod-3.png'),
-    //     img5: require('../../assets/Images/Product/prod-4.png'),
-    //   },
-  ]);
-  const GetProductList = () => {
+  const [ProductList, setProductList] = useState([]);
+  const GetProductList = async () => {
     setProductList([]);
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
@@ -137,6 +103,7 @@ const MyWallet = ({ navigation }) => {
           setViewLoading(false);
           console.log("My Wallet res.data-", res.data)
           setProductList(res.data);
+          setFilteredData(res.data)
         })
         .catch((err) => {
           setViewLoading(false);
@@ -193,10 +160,6 @@ const MyWallet = ({ navigation }) => {
   }
   const onRefresh = React.useCallback(() => {
     // SetIsRefresh(true)
-    GetCategoryList();
-    setselectedCategoryList([]);
-    setSelectedAllCategory(false);
-
     GetProductList();
   }, []);
   return (
@@ -245,7 +208,7 @@ const MyWallet = ({ navigation }) => {
                   <Text style={styles.FilterBy}> Filter By</Text>
                   <View style={styles.radiobuttonitem}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', }}>
-                      <RadioButton value="Alphabet" onPress={() => { handleClick(ProductList) }} />
+                      <RadioButton value="Alphabet" />
                       <Text style={styles.subtext}>Alphabet</Text>
                     </View>
                     <View style={styles.flexrow}>
@@ -289,7 +252,7 @@ const MyWallet = ({ navigation }) => {
                   <Ripple style={styles.btn3Container}>
                     <Text style={styles.textallow}>CANCEL</Text>
                   </Ripple>
-                  <Ripple style={styles.btn3Container} onPress={closePopover}>
+                  <Ripple style={styles.btn3Container} onPress={handleClick}>
                     <Text style={styles.textallow}>OK</Text>
                   </Ripple>
                 </View>

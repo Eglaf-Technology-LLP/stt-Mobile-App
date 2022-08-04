@@ -96,12 +96,12 @@ const MyWallet = ({ navigation }) => {
     setProductList([]);
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
-      console.log("user=>", user?.id)
+      // console.log("user=>", user?.id)
       getWalletProductList(user?.id, "",)
         .then((res) => {
           SetIsRefresh(false)
           setViewLoading(false);
-          console.log("My Wallet res.data-", res.data)
+          // console.log("MyWalletres.data-", res.data)
           setProductList(res.data);
           setFilteredData(res.data)
         })
@@ -120,7 +120,7 @@ const MyWallet = ({ navigation }) => {
   }
   const DeleteWalletProduct = (walletCategoryId) => {
     hideModal()
-    console.log('ReminderIDdfkjgn', walletCategoryId)
+    // console.log('ReminderIDdfkjgn', walletCategoryId)
     setViewLoading(false);
     if (walletCategoryId?._id != null && walletCategoryId?._id != "") {
       setViewLoading(false);

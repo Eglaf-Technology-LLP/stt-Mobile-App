@@ -1,6 +1,6 @@
 import Axios from "axios";
 import { baseURL } from "../../../../config";
-import { ArticleProductCreate, DeletemyStuff, DeleteMywishlist, Getallmystuff, Getallwishlist, GetByID, GetGenericListing, GetMystuffByID, UpdatemyMyWishList } from "./constants";
+import { ArticleProductCreate, DeletemyStuff, DeleteMywishlist, Getallmystuff, Getallwishlist, GetByID, GetGenericListing,UploadFiles, GetMystuffByID, UpdatemyMyWishList } from "./constants";
 
 //My Wishlist screen
 
@@ -91,6 +91,22 @@ export const getGenericListing = async (userID, categoryName, Token) => {
 
 export const articleProductcreate = async (body , userID, Token) => {
     var url = baseURL + ArticleProductCreate;
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+            'userCompanyID': userID,
+        }
+    }
+    try {
+        const res = await Axios.post(url, body, config);
+        return res;
+
+    } catch (e) {
+        throw e.response
+    }
+}
+export const uploadFiles = async (body , userID, Token) => {
+    var url = baseURL + UploadFiles;
     const config = {
         headers: {
             'Content-Type': 'application/json',

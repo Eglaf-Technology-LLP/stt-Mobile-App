@@ -115,7 +115,7 @@ export const Qrcodeitem = props => {
         </View>
         {
           (item?.codeString !== null && item?.codeString !== "" && item.codeString !== undefined) ?
-            <Pressable onPress={(e)=>{onPressQRcode(item)}} style={styles.qrcodeimgcontainer}>
+            <Pressable onPress={(e) => { onPressQRcode(item) }} style={styles.qrcodeimgcontainer}>
               <Image
                 // source={item.Qrcode}
                 //source={require('../../assets/Images/QRcode.png')}
@@ -178,14 +178,14 @@ export const MyWalletitem = props => {
               horizontal={true}
               contentContainerStyle={{ alignItems: 'center' }}
               showsHorizontalScrollIndicator={false}>
-              {item.articleProductList !== null && item.articleProductList !== undefined && item.articleProductList !== "" ? item?.articleProductList.map((Itemobg, key) => (console.log('Panditji', Itemobg),
-
-                <View style={[(key === 0 ? styles.whiteborder1 : styles.whiteborder)]}>
-                  <Image style={styles.image1}
-                    // source={item.img1}
-                    source={{ uri: config.contentUrl.concat("", Itemobg.articlePics) }} />
-                </View>
-              )) : <></>}
+              {item.articleProductList !== null && item.articleProductList !== undefined && item.articleProductList !== "" ?
+                item?.articleProductList.map((Itemobg, key) => (
+                  <View style={[(key === 0 ? styles.whiteborder1 : styles.whiteborder)]}>
+                    <Image style={styles.image1}
+                      // source={item.img1}
+                      source={{ uri: config.contentUrl.concat("", Itemobg.articlePics) }} />
+                  </View>
+                )) : <></>}
               {/* <View style={styles.whiteborder}>
                 <Image style={styles.image} source={item.img2} />
               </View>
@@ -266,7 +266,7 @@ export const Subcategory = props => {
   return (
     <Ripple
       style={[styles.complainbtn1, { backgroundColor: item.backgroundColor ? item.backgroundColor : 'lightblue' }, { opacity: hidePass ? item.activeopacity ? item.activeopacity : 1 : item.opacity ? item.opacity : 0.5 }]}
-      onPress={() =>{setHidePass(!hidePass)}}>
+      onPress={() => { setHidePass(!hidePass) }}>
       <Text style={[styles.complaintext, { color: hidePass ? item.textstyle : item.activetext }]}>{item.name}</Text>
       <Badge style={styles.bgwhite}>{item.numberofcategory}</Badge>
     </Ripple>

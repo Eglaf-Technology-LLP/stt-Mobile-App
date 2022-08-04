@@ -10,7 +10,8 @@ import {
   SearchBar,
   Dimensions,
   Button,
-  Alert
+  Alert,
+  RefreshControl
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
@@ -34,7 +35,8 @@ import SearchHeader from 'react-native-search-header';
 // Constants
 import { Color, SIZES } from '../../constants/Constants';
 import { useSelector } from 'react-redux';
-import { deletemystuff, } from '../../app/Api/MyStuffApi/api';
+import { deletemystuff } from '../../app/Api/MyStuffApi/api';
+import { walletproductdetails } from '../../app/Api/MyWardrobApi/api';
 import Loader from '../../components/Loader';
 const MainCategory = ({ route }) => {
   const navigation = useNavigation();
@@ -44,13 +46,14 @@ const MainCategory = ({ route }) => {
   const { user } = useSelector(state => state.userReducer);
   const [WalletProductDetails, setWalletProductDetails] = useState(route.params.WalletProductDetails);
   const [WalletProduct, setWalletProduct] = useState(WalletProductDetails?.articleProductList);
-  console.log('ReminderId=>', WalletProductDetails)
+  // console.log('ReminderId=>', WalletProductDetails)
   const [snackbar, setsnackbar] = React.useState(false);
 
   const onToggleSnackBar = () => setsnackbar(!snackbar);
   const [hidePass, setHidePass] = useState(true);
   const onDismissSnackBar = () => setsnackbar(false)
   const [viewLoading, setViewLoading] = useState(false);
+  const [searchString, setsearchString] = useState('');
   const [isRefresh, SetIsRefresh] = useState(false)
   const searchHeaderRef = React.useRef(null);
   const OnClickMyStuff_Edit = (ProductId) => {
@@ -176,6 +179,40 @@ const MainCategory = ({ route }) => {
       remark: 'best quality products....',
     },
   ]);
+  useEffect(() => {
+    GetProductList(WalletProductDetails?._id);
+    const unsubscribe = navigation.addListener('focus', () => {
+      GetProductList(WalletProductDetails?._id);
+    });
+    return unsubscribe;
+  }, []);
+  const GetProductList = async (ID) => {
+    console.log("id",ID)
+    setProductData();
+    if (user !== null && user !== "" && user !== undefined) {
+      setViewLoading(false);
+      console.log("user=>", user?._id)
+      walletproductdetails(user?._id , ID , "" ,"","")
+        .then((res) => {
+          SetIsRefresh(false)
+          setViewLoading(false);
+          console.log("MyWalletres.dataDetails",res.data)
+          setProductData(res.data);
+          setFilteredData(res.data)
+        })
+        .catch((err) => {
+          setViewLoading(false);
+          SetIsRefresh(false)
+          setProductData();
+          console.log("My Wallet=>", err)
+        })
+    }
+    else {
+      setViewLoading(false);
+      SetIsRefresh(false)
+    }
+
+  }
   const DeleteMyStuff = (ProductID) => {
     console.log("PraveenProductDetails", ProductID)
     setViewLoading(false);
@@ -216,29 +253,33 @@ const MainCategory = ({ route }) => {
       }
     }
   }
-  const handellsubcategory = (item) => {
-    let CategoryIds = [...selectedCategoryList];
-    let AllCategorylist = [...CategoryList];
-    AllCategorylist.map((items) => {
-      if (items._id === item._id) {
-        if (items.isDeleted === true) {
-          CategoryIds.pop(items._id);
-          items.isDeleted = false;
-        } else {
-          CategoryIds.push(items._id);
-          items.isDeleted = true;
-        }
-      }
-    });
-    setselectedCategoryList(CategoryIds);
-    setCategoryList(AllCategorylist);
-    console.log('dfygsfdf', AllCategorylist)
-    if (AllCategorylist.length === CategoryIds.length) {
-      setSelectedAllCategory(true);
-    } else {
-      setSelectedAllCategory(false);
-    }
-  }
+  // const handellsubcategory = (item) => {
+  //   let CategoryIds = [...selectedCategoryList];
+  //   let AllCategorylist = [...CategoryList];
+  //   AllCategorylist.map((items) => {
+  //     if (items._id === item._id) {
+  //       if (items.isDeleted === true) {
+  //         CategoryIds.pop(items._id);
+  //         items.isDeleted = false;
+  //       } else {
+  //         CategoryIds.push(items._id);
+  //         items.isDeleted = true;
+  //       }
+  //     }
+  //   });
+  //   setselectedCategoryList(CategoryIds);
+  //   setCategoryList(AllCategorylist);
+  //   console.log('dfygsfdf', AllCategorylist)
+  //   if (AllCategorylist.length === CategoryIds.length) {
+  //     setSelectedAllCategory(true);
+  //   } else {
+  //     setSelectedAllCategory(false);
+  //   }
+  // }
+  const onRefresh = React.useCallback(() => {
+    // SetIsRefresh(true)
+    GetProductList();
+  }, []);
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
       <Loader visible={viewLoading} />
@@ -312,7 +353,14 @@ const MainCategory = ({ route }) => {
                 }}
               />
             </View> */}
-      <ScrollView>
+      <ScrollView
+        refreshControl={
+          <RefreshControl
+            // enabled={true}
+            refreshing={isRefresh}
+            onRefresh={onRefresh}
+          />
+        }>
         <View>
           <View style={styles.header}>
             <Ripple

@@ -7,3 +7,6 @@ export const GetByID = 'api/ArticleProduct/AppById?id='
 //Save my wallet
 export const GetGenericListing = 'api/GenericListing/DropdownList?categoryName='
 export const ArticleProductCreate = 'api/ArticleProduct/AppCreate'
+
+//Upoload file
+export const UploadFiles = 'api/FileUpload/AppCreate'

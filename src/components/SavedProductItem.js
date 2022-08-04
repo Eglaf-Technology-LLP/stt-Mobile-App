@@ -34,7 +34,7 @@ import { Item } from 'react-native-paper/lib/typescript/components/List/List';
 
 export const SavedProductItem = props => {
   const { item, onDeleteClick, onEditClick, onAlarmClick, onProductClick } = props;
-  console.log('articaleProductlist',item)
+  // console.log('articaleProductlist',item)
 
   const [HeartActive, setHeartActive] = useState(true);
   const {
@@ -272,7 +272,7 @@ export const MyStuffItem = props => {
 
 export const MyReminderItem = props => {
   const { item, onPressEdit, onPressRemove, onAlarmClick } = props;
-  console.log('PraveenReminderItem', item)
+  // console.log('PraveenReminderItem', item)
 
   return (
     <View style={{}}>

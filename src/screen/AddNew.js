@@ -826,7 +826,7 @@ const AddNew = ({ route }) => {
                                 {ProductID !== null && ProductID !== undefined && ProductID !== '' ?
                                     <View style={styles.buttonContainer3}>
                                         <LeftIconButton
-                                            viewLoading={false}
+                                           showLoader={false}
                                             title={'Update'}
                                             color={Color.white}
                                             backgroundColor={Color.themeColor}
@@ -835,7 +835,7 @@ const AddNew = ({ route }) => {
                                     </View>
                                     : <><View style={styles.buttonContainer3}>
                                         <LeftIconButton
-                                            viewLoading={false}
+                                           showLoader={false}
                                             title={'SAVE'}
                                             color={Color.white}
                                             backgroundColor={Color.themeColor}
@@ -845,7 +845,7 @@ const AddNew = ({ route }) => {
                                 }
                                 <View style={styles.buttonContainer3}>
                                     <LeftIconButton
-                                        viewLoading={false}
+                                       showLoader={false}
                                         title={'Discard'}
                                         onPress={() => {
                                             navigation.navigate('MyStuff', {});

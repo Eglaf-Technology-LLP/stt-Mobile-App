@@ -1525,8 +1525,10 @@ drawable src_assets_images_iron
 drawable src_assets_images_know1
 drawable src_assets_images_know2
 drawable src_assets_images_know3
+drawable src_assets_images_login
 drawable src_assets_images_login1
 drawable src_assets_images_mastercard
+drawable src_assets_images_noproduct
 drawable src_assets_images_pdf
 drawable src_assets_images_planeimg
 drawable src_assets_images_product_prod1

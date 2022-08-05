@@ -172,7 +172,7 @@ const Product_Detail = ({ navigation, route }) => {
           .then((res) => {
             console.log("resStuffDetalis=>", res.data)
             setViewLoading(false);
-            setProductDetails(res.data)
+            setProductDetails(res?.data)
             SetIsRefresh(false)
             console.log('ProductDetails', ProductDetails)
           })
@@ -413,7 +413,7 @@ const Product_Detail = ({ navigation, route }) => {
               </View> */}
 
               <View style={styles.flex1}>
-                {ProductDetails.sizeTabel !== null && ProductDetails.sizeTabel !== undefined && ProductDetails.sizeTabel !== "" ?
+                {ProductDetails?.sizeTabel !== null && ProductDetails?.sizeTabel !== undefined && ProductDetails?.sizeTabel !== "" ?
                   <Modal isVisible={sizeModalVisible}>
                     <View style={styles.bgModal}>
                       <TouchableOpacity

@@ -28,20 +28,20 @@
         "source": "D:\\github\\SttLatest\\stt-Mobile-App\\android\\app\\src\\main\\res\\drawable-mdpi\\src_assets_images_canada.png"
     },
     {
-        "merged": "D:\\github\\SttLatest\\stt-Mobile-App\\android\\app\\build\\intermediates\\res\\merged\\debug\\drawable-mdpi_src_assets_images_know2.png.flat",
-        "source": "D:\\github\\SttLatest\\stt-Mobile-App\\android\\app\\src\\main\\res\\drawable-mdpi\\src_assets_images_know2.png"
-    },
-    {
         "merged": "D:\\github\\SttLatest\\stt-Mobile-App\\android\\app\\build\\intermediates\\res\\merged\\debug\\drawable-hdpi_node_modules_reactnavigation_elements_src_assets_backicon.png.flat",
         "source": "D:\\github\\SttLatest\\stt-Mobile-App\\android\\app\\src\\main\\res\\drawable-hdpi\\node_modules_reactnavigation_elements_src_assets_backicon.png"
     },
     {
-        "merged": "D:\\github\\SttLatest\\stt-Mobile-App\\android\\app\\build\\intermediates\\res\\merged\\debug\\drawable-mdpi_node_modules_reactnativesearchheader_assets_icons_history3x.png.flat",
-        "source": "D:\\github\\SttLatest\\stt-Mobile-App\\android\\app\\src\\main\\res\\drawable-mdpi\\node_modules_reactnativesearchheader_assets_icons_history3x.png"
+        "merged": "D:\\github\\SttLatest\\stt-Mobile-App\\android\\app\\build\\intermediates\\res\\merged\\debug\\drawable-mdpi_src_assets_images_know2.png.flat",
+        "source": "D:\\github\\SttLatest\\stt-Mobile-App\\android\\app\\src\\main\\res\\drawable-mdpi\\src_assets_images_know2.png"
     },
     {
         "merged": "D:\\github\\SttLatest\\stt-Mobile-App\\android\\app\\build\\intermediates\\res\\merged\\debug\\drawable-mdpi_src_assets_images_planeimg.png.flat",
         "source": "D:\\github\\SttLatest\\stt-Mobile-App\\android\\app\\src\\main\\res\\drawable-mdpi\\src_assets_images_planeimg.png"
+    },
+    {
+        "merged": "D:\\github\\SttLatest\\stt-Mobile-App\\android\\app\\build\\intermediates\\res\\merged\\debug\\drawable-mdpi_node_modules_reactnativesearchheader_assets_icons_history3x.png.flat",
+        "source": "D:\\github\\SttLatest\\stt-Mobile-App\\android\\app\\src\\main\\res\\drawable-mdpi\\node_modules_reactnativesearchheader_assets_icons_history3x.png"
     },
     {
         "merged": "D:\\github\\SttLatest\\stt-Mobile-App\\android\\app\\build\\intermediates\\res\\merged\\debug\\mipmap-xxxhdpi_ic_launcher_foreground.png.flat",
@@ -72,12 +72,20 @@
         "source": "D:\\github\\SttLatest\\stt-Mobile-App\\android\\app\\src\\main\\res\\drawable-mdpi\\node_modules_reactnavigation_elements_src_assets_backicon.png"
     },
     {
+        "merged": "D:\\github\\SttLatest\\stt-Mobile-App\\android\\app\\build\\intermediates\\res\\merged\\debug\\drawable-mdpi_src_assets_images_noproduct.jpg.flat",
+        "source": "D:\\github\\SttLatest\\stt-Mobile-App\\android\\app\\src\\main\\res\\drawable-mdpi\\src_assets_images_noproduct.jpg"
+    },
+    {
         "merged": "D:\\github\\SttLatest\\stt-Mobile-App\\android\\app\\build\\intermediates\\res\\merged\\debug\\drawable-mdpi_src_assets_images_fullcircle.png.flat",
         "source": "D:\\github\\SttLatest\\stt-Mobile-App\\android\\app\\src\\main\\res\\drawable-mdpi\\src_assets_images_fullcircle.png"
     },
     {
         "merged": "D:\\github\\SttLatest\\stt-Mobile-App\\android\\app\\build\\intermediates\\res\\merged\\debug\\drawable-mdpi_src_assets_images_c2.png.flat",
         "source": "D:\\github\\SttLatest\\stt-Mobile-App\\android\\app\\src\\main\\res\\drawable-mdpi\\src_assets_images_c2.png"
+    },
+    {
+        "merged": "D:\\github\\SttLatest\\stt-Mobile-App\\android\\app\\build\\intermediates\\res\\merged\\debug\\drawable-mdpi_src_assets_images_login.png.flat",
+        "source": "D:\\github\\SttLatest\\stt-Mobile-App\\android\\app\\src\\main\\res\\drawable-mdpi\\src_assets_images_login.png"
     },
     {
         "merged": "D:\\github\\SttLatest\\stt-Mobile-App\\android\\app\\build\\intermediates\\res\\merged\\debug\\drawable-mdpi_node_modules_reactnativeelementdropdown_src_textinput_icon_close.png.flat",

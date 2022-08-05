@@ -18,8 +18,7 @@ const Camera = ({ navigation }) => {
 
         <View style={styles.maincontainer}>
             <ScrollView>
-               
-                <View style={styles.margin}>
+               <View style={styles.margin}>
                     <Text style={styles.signtitle}>Camera</Text>
                 </View>
                 

@@ -2,5 +2,5 @@ export const Getallmystuff = 'api/ArticleProduct/AppMyStuffSearchAndFilter?searc
 export const DeletemyStuff = 'api/ArticleProduct/AppDelete?id='
 export const UpdatemyMyWishList = 'api/ArticleProduct/AppUpdateIsWishList?id='
 // export const GetMystuffByID = 'api/ArticleProduct/AppById?id='
-export const GetMystuffByID = 'api/ArticleProduct/GetArticleAllInformationWithOutUserCompanyId?id='
+export const GetMystuffByID = 'api/ArticleProduct/AppGetByIdWithOutUserId?id='
 export const UpdateMyStuffById='api/ArticleProduct/AppUpdate?id='

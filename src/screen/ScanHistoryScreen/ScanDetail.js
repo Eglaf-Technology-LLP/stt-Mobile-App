@@ -52,7 +52,7 @@ import CheckBox from '@react-native-community/checkbox';
 // Constants
 import { Color, SIZES } from '../../constants/Constants';
 // import { createQrCodeScanhistory } from '../app/Api/ScanHistoryApi/api';
-import {createQrCodeScanhistory, getByIDQrCodeScanhistory, updateQrCodeScanhistory, updateQrCodeScanHistoryhistoryName, updateQrCodeScanHistoryIsWishList } from '../../app/Api/ScanHistoryApi/api';
+import { createQrCodeScanhistory, getByIDQrCodeScanhistory, updateQrCodeScanhistory, updateQrCodeScanHistoryhistoryName, updateQrCodeScanHistoryIsWishList } from '../../app/Api/ScanHistoryApi/api';
 
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
@@ -236,7 +236,7 @@ const ScanDetail = ({ route }) => {
           updateQrCodeScanHistoryhistoryName(user?.id, SID, Histroyname, "")
             .then((res) => {
               console.log("updatemy res.data", res.data)
-              if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
+              if (res.data?.responseType === 'Success') {
                 seteditvisible(false)
                 GetQrCodeScanhistory()
 
@@ -328,9 +328,10 @@ const ScanDetail = ({ route }) => {
           <View style={styles.btnMaincontainer}>
             <View style={styles.btncontainer}>
               <HorizontalButton
-                onPress={()=>{
+                onPress={() => {
                   // CreateQrCodeScanhistory(),
-                  onOpen()}}
+                  onOpen()
+                }}
                 title={'Open'}
                 color={Color.themeblue}
                 backgroundColor={Color.white}

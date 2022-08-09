@@ -83,7 +83,7 @@ const QRCodeScannerScreen = ({ route }) => {
         "City": "City123",
         "County": "county123",
         "Country": "country13",
-        'Postcode': "URL",
+        'Postcode': "PostCode123",
         'DeviceOS': Platform.OS === "ios" ? 'android' : 'ios',
         'IsSavedToSTT': false,
         'scanDate': new Date(),

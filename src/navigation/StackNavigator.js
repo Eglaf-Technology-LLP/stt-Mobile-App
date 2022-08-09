@@ -1294,7 +1294,7 @@ export const CameraStackScreen = ({ navigation }) => (
       },
     }}>
     <CameraStack.Screen
-      name="CameraScreen"
+      name="QRCodeScannerScreen"
       component={QRCodeScannerScreen}
       options={{
         title: '',

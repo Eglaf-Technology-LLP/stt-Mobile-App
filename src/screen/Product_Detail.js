@@ -114,11 +114,6 @@ const Product_Detail = ({ navigation, route }) => {
   const GreenWashesModal = () => {
     setGreenWashesModal(!isGreenWashesModal);
   };
-  const Complaintheproduct = () => {
-    navigation.navigate('ComplainProduct');
-  };
-
-
   const onShare = async () => {
     try {
       const result = await Share.share({
@@ -163,6 +158,9 @@ const Product_Detail = ({ navigation, route }) => {
     console.log("ProductDetailvcxbvx",ProductDetail)
     navigation.navigate('AddNew', {ProductDetail});
   }
+  const Complaintheproduct = () => {
+    navigation.navigate('ComplainProduct',{ProductDetails});
+  };
   // console.log('Praghdfdskfdkjfn', ProductDetails?.relatedproduct)
   const handelurl = (item) => {
     if (item.slice(0, 4) === 'http') {

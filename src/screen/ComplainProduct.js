@@ -13,8 +13,10 @@ import { ScrollView } from 'react-native-gesture-handler';
 import Ripple from 'react-native-material-ripple';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { LeftIconButton } from '../components/Button';
-
+import config from '../../config';
 const ComplainProduct = ({ route, navigation }) => {
+  console.log("ComplainProduct", route?.params)
+  const { ProductDetails } = route?.params
   const backButtonClick = () => {
     navigation.goBack()
   }
@@ -43,12 +45,20 @@ const ComplainProduct = ({ route, navigation }) => {
           </View>
           <View>
             <View style={styles.productbg}>
-              <Text style={styles.producttext}>Plus Yellow Printed Below Knee Dress</Text>
+              <Text style={styles.producttext}>{ProductDetails?.articleName}</Text>
               <View style={styles.imgcontainer}>
-                <Image
+                {/* <Image
                   source={require('../assets/Images/Product/prod-1.png')}
                   style={styles.dealImage}
-                />
+                /> */}
+                {
+                  ProductDetails != null ?
+                    <Image
+                      source={{ uri: config.contentUrl.concat("", ProductDetails?.articleImage[0].filePath) }}
+                      style={styles.dealImage}
+                    />
+                    : <></>
+                }
               </View>
             </View>
           </View>

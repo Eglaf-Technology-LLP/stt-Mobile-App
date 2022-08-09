@@ -26,6 +26,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import { MyReminderItem } from '../../components/SavedProductItem';
 import { ScanHistoryItem } from '../../components/ScanHistoryItem';
 import Fabbutton from '../../components/Fabbutton';
+import Loader from '../../components/Loader';
 // components
 import {
   LeftIconButton,
@@ -44,7 +45,7 @@ import { BottomSheet } from 'react-native-btr';
 import CheckBox from '@react-native-community/checkbox';
 // Constants
 import { Color, SIZES } from '../../constants/Constants';
-import { getallQrCodeScanhistory } from '../../app/Api/ScanHistoryApi/api';
+import { deleteQrCodeScanHistory, getallQrCodeScanhistory, updateQrCodeScanHistoryIsWishList, updateQrCodeScanHistoryhistoryName } from '../../app/Api/ScanHistoryApi/api';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import moment from 'moment';
@@ -60,13 +61,15 @@ const ScanHistory = ({ navigation }) => {
   // end CheckBox
 
   // modal
-
-  const [deletevisible, setdeletevisible] = React.useState(false);
   const [editnamevisible, seteditvisible] = React.useState(false);
-  const showModal = () => setdeletevisible(true);
-  const hideModal = () => setdeletevisible(false);
-  const editnameshowModal = () => seteditvisible(true);
-  const editnamehideModal = () => seteditvisible(false);
+  const [deletevisible, setdeletevisible] = React.useState(false);
+  const [viewLoading, setViewLoading] = useState(false);
+  const [ScanData, setscandata] = useState(null)
+  const [Histroyname, setHistroyname] = useState('')
+  const [HistroynameError, setHistroynameError] = useState('')
+  const [CItem , setCItem] = useState(null)
+  const [Subitem , setSubitem] = useState(null)
+  
   const containerStyle = {
     backgroundColor: 'white',
     marginHorizontal: 30,
@@ -94,10 +97,11 @@ const ScanHistory = ({ navigation }) => {
   } = usePopover();
 
   // Share
-  const onShare = async () => {
+  const onShare = async (items) => {
+    console.log("items =", items)
     try {
       const result = await Share.share({
-        message: 'Share STT App ',
+        message: items,
       });
       if (result.action === Share.sharedAction) {
         if (result.activityType) {
@@ -115,53 +119,139 @@ const ScanHistory = ({ navigation }) => {
 
   //   search
   const searchHeaderRef = React.useRef(null);
+  const [ProductData, setProductData] = useState([]);
 
-  //   List
-  const [ProductData, setProductData] = useState([
-    {
-      id: '1',
-      qricon: 'link',
-      name: 'URL',
-      date: '12/12/2021',
-      time: '14:51:23',
-      qrlink: 'QR_CODE https://www.asto.de/inde.php=122',
-    },
-    {
-      id: '1',
-      qricon: 'link',
-      name: 'URL',
-      date: '12/12/2021',
-      time: '14:51:23',
-      qrlink: 'QR_CODE https://www.asto.de/inde.php=122',
-    },
-    {
-      id: '1',
-      qricon: 'link',
-      name: 'URL',
-      date: '12/12/2021',
-      time: '14:51:23',
-      qrlink: 'QR_CODE https://www.asto.de/inde.php=122',
-    },
-    {
-      id: '1',
-      qricon: 'link',
-      name: 'URL',
-      date: '12/12/2021',
-      time: '14:51:23',
-      qrlink: 'QR_CODE https://www.asto.de/inde.php=122',
-    },
-  ]);
+
+
   const GetallQrCodeScanhistory = () => {
     if (user !== null && user !== "" && user !== undefined) {
+      setViewLoading(true);
       getallQrCodeScanhistory(user?.id, "")
         .then((res) => {
-          console.log("ScanHistoryData", res.data)
-          setProductData(res.data)
+          setViewLoading(false);
+          if (res.data !== null) {
+            let Data = res.data?.sort((a, b) => Date.parse(a?.currentDate) - Date.parse(b?.currentDate)).reverse()
+            console.log("ScanHistoryData", Data)
+            setProductData(Data)
+          }
+
         });
     }
   }
+  const OnHeartClick = (items) => {
+    console.log("items-", items)
+    if (items !== null && items !== "" && items !== undefined) {
+      if (user !== null && user !== "" && user !== undefined) {
+        let iswislist = false;
+        if (items?.isMyWishList === false) {
+          iswislist = true;
+        }
+        updateQrCodeScanHistoryIsWishList(user?.id, items?._id, iswislist, "")
+          .then((res) => {
+            console.log("updatemy res.data", res.data)
+            if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
+              GetallQrCodeScanhistory()
+
+            }
+
+          })
+          .catch((err) => {
+            console.log("156", err)
+          })
+      }
+      else {
+        console.log("usernotFound")
+      }
+    } else {
+      console.log("item not found")
+    }
+  }
+  const OnDeleteClick = () => {
+    if (ScanData !== null && ScanData !== "" && ScanData !== undefined) {
+      if (user !== null && user !== "" && user !== undefined) {
+        deleteQrCodeScanHistory(user?.id, ScanData?._id)
+          .then((res) => {
+            hideModalDelete()
+            console.log("updatemy res.data", res.data)
+            if (res.data?.responseType === 'Success') {
+              GetallQrCodeScanhistory()
+
+            }
+
+          })
+          .catch((err) => {
+            console.log("156", err)
+          })
+      }
+      else {
+        console.log("usernotFound")
+      }
+    } else {
+      console.log("item not found")
+    }
+  }
+
+  const OnhistoryNamechanged = () => {
+    if (Histroyname === null || Histroyname === "" || Histroyname === undefined) {
+      setHistroynameError("Please enter your name")
+      return;
+    }
+    if (ScanData !== null && ScanData !== "" && ScanData !== undefined) {
+      if (user !== null && user !== "" && user !== undefined) {
+        updateQrCodeScanHistoryhistoryName(user?.id, ScanData?._id, Histroyname, "")
+          .then((res) => {
+            console.log("updatemy res.data", res.data)
+            if (res.data?.responseType === 'Success') {
+              HideModalEdit()
+              seteditvisible(false)
+              GetallQrCodeScanhistory()
+            }
+            else {
+              console.log("207", res.data?.message)
+            }
+
+          })
+          .catch((err) => {
+            console.log("212", err)
+          })
+
+      }
+
+    }
+    else {
+      console.log("usernotFound")
+    }
+  }
+
+  const showModalDelete = (items) => {
+    console.log("items-", items?._id)
+    setscandata(items)
+    setdeletevisible(true)
+  }
+  const showModalEdit = (items) => {
+    console.log("itemsEdit-", items?._id)
+    setscandata(items)
+    setHistroyname(items?.historyName)
+    seteditvisible(true)
+  }
+  const HideModalEdit = () => {
+    setscandata(null)
+    seteditvisible(false)
+  }
+  const onchangedhistroyname = (e) => {
+    console.log("e=", e.nativeEvent.text)
+    setHistroynameError('')
+    setHistroyname(e.nativeEvent.text)
+  }
+
+  const hideModalDelete = () => {
+    setscandata(null)
+    setdeletevisible(false)
+  }
+
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
+      <Loader visible={viewLoading} />
       <ScrollView>
         <View>
           <View style={styles.header}>
@@ -205,64 +295,55 @@ const ScanHistory = ({ navigation }) => {
             </View>
           </View>
           <View>
-            <View style={styles.HeaderTitle}>
-              <Text style={styles.LabelText}>Today</Text>
-            </View>
+            {
+              ProductData.length > 0 && ProductData.map((items, i) => (
+                <>
+                  {items?.qrCodeScanHistoryList.length && items?.qrCodeScanHistoryList !== null ?
+                    <>
+                      <View style={styles.HeaderTitle} key={"Date" + i}>
+                        <Text style={styles.LabelText}>{(moment(items?.currentDate).calendar()).split("at")[0]}</Text>
+                      </View>
 
-            <View style={styles.SimilarData}>
-              <FlatList
-                keyboardDismissMode={'on-drag'}
-                data={ProductData}
-                renderItem={({ item }) => (
-                  <ScanHistoryItem
-                    item={item}
-                    onPressdelete={() => {
-                      showModal();
-                    }}
-                    onscanClick={() => {
-                      navigation.navigate('ScanDetail', {});
-                    }}
-                    onPressedit={() => {
-                      navigation.navigate('ScanDetail', {});
-                    }}
-                    onPressShare={onShare}
-                    onPressSave={() => {
-                      navigation.navigate('SaveQrCode', {});
-                    }}
-                  />
-                )}
-                keyExtractor={({ item }, index) => index.toString()}
-              />
-            </View>
+                      <View style={styles.SimilarData} key={"item" + i}>
+                        <FlatList
+                          keyboardDismissMode={'on-drag'}
+                          data={items?.qrCodeScanHistoryList}
+                          renderItem={({ item }) => (
+                            <ScanHistoryItem
+                              item={item}
+                              onPressdelete={() => {
+                                // showModal();
+                                showModalDelete(item);
+                              }}
+                              onscanClick={() => {
+                                navigation.navigate('ScanDetail', {});
+                                
+                              }}
+                              onPressedit={() => {
+                                // navigation.navigate('ScanDetail', {});
+                                showModalEdit(item)
+                              }}
+                              onPressShare={() => { onShare(item?.url) }}
+                              onPressSave={() => {
+                                // navigation.navigate('SaveQrCode', {});
+                                navigation.navigate('AddNew', { CItem, Subitem });
+                              }}
+                              OnHeartClick={() => { OnHeartClick(item); }}
+                            />
+                          )}
+                          keyExtractor={({ item }, index) => index.toString()}
+                        />
+                      </View>
+                    </>
+                    : <></>
+                  }
+                </>
+              ))
+            }
+
           </View>
 
-          <View>
-            <View style={styles.HeaderTitle}>
-              <Text style={styles.LabelText}>Yesterday</Text>
-            </View>
 
-            <View style={styles.SimilarData}>
-              <FlatList
-                keyboardDismissMode={'on-drag'}
-                data={ProductData}
-                renderItem={({ item }) => (
-                  <ScanHistoryItem
-                    item={item}
-                    onscanClick={() => {
-                      navigation.navigate('ScanDetail', {});
-                    }}
-                    onPressedit={editnameshowModal}
-                    onPressdelete={showModal}
-                    onPressShare={onShare}
-                    onPressSave={() => {
-                      navigation.navigate('SaveProduct', {});
-                    }}
-                  />
-                )}
-                keyExtractor={({ item }, index) => index.toString()}
-              />
-            </View>
-          </View>
         </View>
       </ScrollView>
 
@@ -270,7 +351,7 @@ const ScanHistory = ({ navigation }) => {
       {/* modal */}
       <Modal
         visible={deletevisible}
-        onDismiss={hideModal}
+        onDismiss={hideModalDelete}
         contentContainerStyle={containerStyle}>
         <View>
           <View style={styles.modalheader}>
@@ -279,12 +360,39 @@ const ScanHistory = ({ navigation }) => {
           <View style={styles.modaltext}>
             <Text style={styles.modaltexttext}>do you want to delete?</Text>
             <View style={styles.flexbutton}>
-              <Ripple style={styles.canclebtn} onPress={hideModal}>
+              <Ripple style={styles.canclebtn} onPress={hideModalDelete}>
                 <Text style={styles.textcolor}>Cancel</Text>
               </Ripple>
-              <Ripple style={styles.okbtn} onPress={hideModal}>
+              <Ripple style={styles.okbtn} onPress={OnDeleteClick}>
                 <Text style={styles.textcolor}>OK</Text>
               </Ripple>
+            </View>
+          </View>
+        </View>
+      </Modal>
+      <Modal
+        visible={editnamevisible}
+        onDismiss={HideModalEdit}
+        contentContainerStyle={containerStyle}>
+        <View>
+          <View style={styles.modaltext}>
+            <View styles={styles.ColInput}>
+              <Text style={styles.labelInput}>Enter New Name</Text>
+              <TextInput placeholder="Enter New Name" style={styles.Textbox} value={Histroyname}
+                onChange={(e) => { onchangedhistroyname(e) }} />
+            </View>
+            {HistroynameError.length > 0 ? <Text style={{ color: 'red' }}>{HistroynameError}</Text> : <></>}
+            <View style={styles.flexbutton}>
+              <Button style={styles.canclebtn} onPress={() => {
+                setHistroynameError('');
+                setHistroyname('');
+                HideModalEdit();
+              }}>
+                <Text style={styles.canceltext}>Cancel</Text>
+              </Button>
+              <Button style={styles.okbtn} onPress={OnhistoryNamechanged}>
+                <Text style={styles.oktext}>OK</Text>
+              </Button>
             </View>
           </View>
         </View>

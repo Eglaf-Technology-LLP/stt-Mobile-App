@@ -122,13 +122,13 @@ const MyStuff = ({ route }) => {
   const GetProductList = () => {
     setProductList([]);
     if (user !== null && user !== "" && user !== undefined) {
-      setViewLoading(false);
-      console.log("user=>", user?.id)
+      setViewLoading(true);
+      // console.log("user=>", user?.id)
       getallmystuff(searchStringProduct, user?.id, "", selectedCategoryList)
         .then((res) => {
           SetIsRefresh(false)
           setViewLoading(false);
-          console.log("My Stuff res.data-", res.data)
+          // console.log("My Stuff res.data-", res.data)
           setProductList(res.data);
         })
         .catch((err) => {
@@ -151,7 +151,7 @@ const MyStuff = ({ route }) => {
 
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
-      console.log("user=>", user?.id)
+      // console.log("user=>", user?.id)
       getallCategory(user?.id, "")
         .then((res) => {
           setViewLoading(false);
@@ -173,20 +173,20 @@ const MyStuff = ({ route }) => {
 
   const OnHeartClickMyStuffItem = (ItemObj) => {
     try {
-      console.log("ItemObj =", ItemObj)
+      // console.log("ItemObj =", ItemObj)
       if (ItemObj != null) {
         setViewLoading(true);
         if (user !== null && user !== "" && user !== undefined) {
-          console.log("user=>", user?.id)
+          // console.log("user=>", user?.id)
           let wishlistmodel = {
             "_id": ItemObj._id,
             "UserCompanyID": user?.id,
             "IsMyWishList": ItemObj?.isMyWishList === false ? true : false
           }
-          console.log("wishlistmodel =", wishlistmodel)
+          // console.log("wishlistmodel =", wishlistmodel)
           updatemyMyWishList(user?.id, wishlistmodel, ItemObj._id, "")
             .then((res) => {
-              console.log("updatemy res.data", res.data)
+              // console.log("updatemy res.data", res.data)
               if (res.data?.responseType === "Success") {
                 GetProductList();
                 setSnackbarMessage("update wishlist");
@@ -275,12 +275,12 @@ const MyStuff = ({ route }) => {
     setVisible(false);
   }
   const DeleteMyStuff = (ProductID) => {
-    console.log("PraveenProductDetails", ProductID)
+    // console.log("PraveenProductDetails", ProductID)
     setViewLoading(false);
     if (ProductID?._id != null && ProductID?._id != "") {
       setViewLoading(false);
       if (user !== null && user !== "" && user !== undefined) {
-        console.log("user=>", user?.id)
+        // console.log("user=>", user?.id)
         Alert.alert(
           "Delete " + ' ' + ProductID?.articleName,
           "Are You Sure Delete " + ' ' + ProductID?.articleName,
@@ -294,7 +294,7 @@ const MyStuff = ({ route }) => {
               text: "OK", onPress: () =>
                 deletemystuff(user?.id, ProductID?._id, "")
                   .then((res) => {
-                    console.log("res.data=>", res.data)
+                    // console.log("res.data=>", res.data)
                     setViewLoading(false);
                     if (res?.data?.responseType === "Success") {
                       GetProductList();
@@ -317,11 +317,11 @@ const MyStuff = ({ route }) => {
 
 
   const OnClickMystuff_Detail = (ProductID) => {
-    console.log("StuffDetails=>", ProductID)
+    // console.log("StuffDetails=>", ProductID)
     navigation.navigate('Mystuff_Detail', { ProductID });
   }
   const OnClickMyStuff_Edit = (ProductId) => {
-    console.log('OnClickMyStuff_Edit', ProductId)
+    // console.log('OnClickMyStuff_Edit', ProductId)
     // navigation.navigate('SaveProduct', { ProductId })
     navigation.navigate('AddNew', { ProductId })
   }
@@ -348,6 +348,7 @@ const MyStuff = ({ route }) => {
         // ]}
         onClear={() => {
           console.log(`Clearing input!`);
+          setProductList([]);
         }}
         // onGetAutocompletions={async text => {
         //   if (text) {

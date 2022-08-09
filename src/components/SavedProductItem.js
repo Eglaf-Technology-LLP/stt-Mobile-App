@@ -245,7 +245,7 @@ export const MyStuffItem = props => {
 
           <View>
             <TouchableOpacity
-              onPress={() => { onAlarmClick(); closePopover(); }}
+              onPress={() => { onAlarmClick(item?._id); closePopover(); }}
               style={styles.alarm}>
               <Ionicons name="alarm" size={19} color={Color.themeColor} />
               <Text style={styles.textfontsize}>Alarm</Text>

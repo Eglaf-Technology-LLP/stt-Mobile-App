@@ -85,8 +85,8 @@ const Mystuff_Detail = ({ route }) => {
     const backButtonClick = () => {
         navigation.goBack()
     }
-    const GoAddReminder =(ReminderId)=>{
-        navigation.navigate('AddMyReminders', {ReminderId});
+    const GoAddReminder = (ReminderId) => {
+        navigation.navigate('AddMyReminders', { ReminderId });
     }
 
 
@@ -406,8 +406,9 @@ const Mystuff_Detail = ({ route }) => {
                                                 < View style={styles.flex} >
                                                     <Text style={styles.remarktext}>{ProductDetails.articleName} / {itemsObj1?.name !== null ? itemsObj1?.name : <>N/A</>} - {moment(itemsObj1?.alarmDate).format('DD-MM-YYYY')}</Text>
                                                     <Ripple
-                                                        onPress={() => {GoAddReminder(itemsObj1)
-                                                            
+                                                        onPress={() => {
+                                                            GoAddReminder(itemsObj1)
+
                                                         }}
                                                         style={styles.editbtn}>
                                                         <Text style={styles.btntext}>Edit</Text>
@@ -466,6 +467,7 @@ const Mystuff_Detail = ({ route }) => {
                         <View style={styles.btnrow}>
                             <View style={styles.buttonContainer3}>
                                 <LeftIconButton
+                                    showLoader={false}
                                     title={'Open'}
                                     icon={'folderopen'}
                                     color={Color.white}
@@ -474,6 +476,7 @@ const Mystuff_Detail = ({ route }) => {
                             </View>
                             <View style={styles.buttonContainer3}>
                                 <LeftIconButton
+                                    showLoader={false}
                                     title={'Download'}
                                     icon={'download'}
                                     color={Color.white}
@@ -482,6 +485,7 @@ const Mystuff_Detail = ({ route }) => {
                             </View>
                             <View style={styles.buttonContainer3}>
                                 <LeftIconButton
+                                    showLoader={false}
                                     title={'share'}
                                     icon={'sharealt'}
                                     color={Color.white}
@@ -493,6 +497,7 @@ const Mystuff_Detail = ({ route }) => {
                         <View style={styles.btnrow2}>
                             <View style={styles.buttonContainer3}>
                                 <LeftIconButton
+                                    showLoader={false}
                                     title={'Copy'}
                                     icon={'copy1'}
                                     color={Color.white}
@@ -664,11 +669,11 @@ const styles = StyleSheet.create({
         marginHorizontal: 4,
         borderRadius: 3
     },
-    // slide1: {
-    //     flexDirection: 'row',
-    //     alignItems:'center',
-    //     justifyContent:'center',
-    // },
+    slide1: {
+        flexDirection: 'row',
+        alignItems:'center',
+        justifyContent:'center',
+    },
     alarmbox: {
 
         flexDirection: 'row',

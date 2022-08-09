@@ -268,7 +268,7 @@ const EditCategory = ({ route }) => {
   }
   const onDeleteCategory = () => {
     let CategoryID = CategoryItem?._id;
-    console.log('CategoryItem',CategoryItem)
+    console.log('CategoryItem', CategoryItem)
     if (CategoryID !== null && CategoryID !== "", CategoryID !== undefined) {
       setViewLoading(false);
       if (user !== null && user !== "" && user !== undefined) {
@@ -409,6 +409,7 @@ const EditCategory = ({ route }) => {
         <View style={styles.btnrow}>
           <View style={styles.buttonContainer}>
             <LeftIconButton
+              showLoader={false}
               title={'Save'}
               color={Color.white}
               backgroundColor={Color.themeColor}
@@ -418,6 +419,7 @@ const EditCategory = ({ route }) => {
           </View>
           <View style={styles.buttonContainer}>
             <LeftIconButton
+              showLoader={false}
               title={'Cancel'}
               color={Color.themeColor}
               backgroundColor={Color.white}
@@ -426,6 +428,7 @@ const EditCategory = ({ route }) => {
           </View>
           <View style={styles.buttonContainer}>
             <LeftIconButton
+              showLoader={false}
               title={'Delete'}
               color={Color.white}
               backgroundColor={Color.red}

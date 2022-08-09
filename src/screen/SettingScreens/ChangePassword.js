@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   StyleSheet,
   View,
@@ -10,21 +10,21 @@ import {
 } from 'react-native';
 // styles
 import MainStyle from '../../Style/Styles';
-import {ScrollView} from 'react-native-gesture-handler';
-import {Button} from 'react-native-paper';
+import { ScrollView } from 'react-native-gesture-handler';
+import { Button } from 'react-native-paper';
 import Modal from 'react-native-modal';
 import Ripple from 'react-native-material-ripple';
 // Constants
-import {Color, SIZES} from '../../constants/Constants';
+import { Color, SIZES } from '../../constants/Constants';
 // components
-import {LeftIconButton, TextButton} from '../../components/Button';
+import { LeftIconButton, TextButton } from '../../components/Button';
 // iconsList
 import Entypo from 'react-native-vector-icons/Entypo';
 import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 
-const ChangePassword = ({navigation}) => {
+const ChangePassword = ({ navigation }) => {
   const backButtonClick = () => {
     navigation.goBack()
   }
@@ -73,6 +73,7 @@ const ChangePassword = ({navigation}) => {
           <View style={styles.ColInput1}>
             <View style={styles.buttonContainer}>
               <LeftIconButton
+                showLoader={false}
                 title={'Save Change'}
                 color={Color.white}
                 backgroundColor={Color.themeColor}
@@ -126,7 +127,7 @@ const styles = StyleSheet.create({
   icontext: {
     fontSize: 18,
     fontFamily: 'Poppins-Medium',
-    color:Color.black,
+    color: Color.black,
   },
   qrbackground: {
     backgroundColor: Color.white,
@@ -192,7 +193,7 @@ const styles = StyleSheet.create({
     paddingTop: 10,
     paddingBottom: 10,
     width: '95%',
-    alignSelf:'center',
+    alignSelf: 'center',
   },
 
   ModalBody: {

@@ -44,17 +44,23 @@ import { BottomSheet } from 'react-native-btr';
 import CheckBox from '@react-native-community/checkbox';
 // Constants
 import { Color, SIZES } from '../../constants/Constants';
+import { getallQrCodeScanhistory } from '../../app/Api/ScanHistoryApi/api';
+import { useSelector } from 'react-redux';
+import { useNavigation } from '@react-navigation/native';
+import moment from 'moment';
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const ScanHistory = ({ navigation }) => {
   const backButtonClick = () => {
     navigation.goBack();
   };
+  const { user } = useSelector(state => state.userReducer);
   // CheckBox
   const [toggleCheckBox, setToggleCheckBox] = useState(false);
   // end CheckBox
 
   // modal
+
   const [deletevisible, setdeletevisible] = React.useState(false);
   const [editnamevisible, seteditvisible] = React.useState(false);
   const showModal = () => setdeletevisible(true);
@@ -66,6 +72,15 @@ const ScanHistory = ({ navigation }) => {
     marginHorizontal: 30,
     borderRadius: 10,
   };
+  useEffect(() => {
+    GetallQrCodeScanhistory();
+    const unsubscribe = navigation.addListener('focus', () => {
+      GetallQrCodeScanhistory();
+
+    });
+
+    return unsubscribe;
+  }, []);
   //   endmodal
 
   // Popover
@@ -136,6 +151,15 @@ const ScanHistory = ({ navigation }) => {
       qrlink: 'QR_CODE https://www.asto.de/inde.php=122',
     },
   ]);
+  const GetallQrCodeScanhistory = () => {
+    if (user !== null && user !== "" && user !== undefined) {
+      getallQrCodeScanhistory(user?.id, "")
+        .then((res) => {
+          console.log("ScanHistoryData", res.data)
+          setProductData(res.data)
+        });
+    }
+  }
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
       <ScrollView>
@@ -192,7 +216,6 @@ const ScanHistory = ({ navigation }) => {
                 renderItem={({ item }) => (
                   <ScanHistoryItem
                     item={item}
-
                     onPressdelete={() => {
                       showModal();
                     }}
@@ -273,17 +296,17 @@ const ScanHistory = ({ navigation }) => {
 };
 const styles = StyleSheet.create({
 
-  textcolor:{
+  textcolor: {
     color: Color.black,
     fontSize: SIZES.font15,
     fontFamily: 'Poppins-Medium',
-    lineHeight:22,
+    lineHeight: 22,
   },
   labelInput: {
     color: Color.black,
     fontSize: SIZES.font15,
     fontFamily: 'Poppins-Medium',
-    lineHeight:19,
+    lineHeight: 19,
     marginTop: 5,
     marginBottom: 0,
     marginHorizontal: 15,
@@ -317,44 +340,44 @@ const styles = StyleSheet.create({
   },
   canclebtn: {
     backgroundColor: Color.gray,
-    marginHorizontal:5,
-    height:35,
-    paddingHorizontal:10,
+    marginHorizontal: 5,
+    height: 35,
+    paddingHorizontal: 10,
     shadowColor: Color.black,
-    shadowOffset: {height: 0, width: 0},
+    shadowOffset: { height: 0, width: 0 },
     shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
     shadowRadius: Platform.OS === 'android' ? 4 : 4,
     elevation: Platform.OS === 'android' ? 3 : 3,
-    borderRadius:6,
-    alignItems:'center',
-    justifyContent:'center',
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   okbtn: {
     backgroundColor: Color.gray,
-    marginHorizontal:5,
-    height:35,
-    paddingHorizontal:10,
+    marginHorizontal: 5,
+    height: 35,
+    paddingHorizontal: 10,
     shadowColor: Color.black,
-    shadowOffset: {height: 0, width: 0},
+    shadowOffset: { height: 0, width: 0 },
     shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
     shadowRadius: Platform.OS === 'android' ? 4 : 4,
     elevation: Platform.OS === 'android' ? 3 : 3,
-    borderRadius:6,
-    alignItems:'center',
-    justifyContent:'center',
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   modaltexttext: {
     fontSize: 15,
     color: 'black',
     fontFamily: 'Poppins-Regular',
-    lineHeight:19,
+    lineHeight: 19,
   },
 
   modalheadertext: {
     fontSize: 16,
     color: Color.white,
     fontFamily: 'Poppins-Medium',
-    lineHeight:19,
+    lineHeight: 19,
   },
   flexbutton: {
     flexDirection: 'row',
@@ -370,10 +393,10 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 10,
   },
   LabelText: {
-    color:Color.themeblack,
+    color: Color.themeblack,
     fontSize: 16,
     fontFamily: 'Poppins-SemiBold',
-    marginLeft:7,
+    marginLeft: 7,
     marginVertical: 4,
   },
   labelInput: {
@@ -591,7 +614,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     shadowColor: Color.black,
-    shadowOffset: {height: 0, width: 0},
+    shadowOffset: { height: 0, width: 0 },
     shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
     shadowRadius: Platform.OS === 'android' ? 4 : 4,
     elevation: Platform.OS === 'android' ? 4 : 3,

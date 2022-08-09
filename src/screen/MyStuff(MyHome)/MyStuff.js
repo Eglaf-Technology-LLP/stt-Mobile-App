@@ -112,6 +112,13 @@ const MyStuff = ({ route }) => {
   const backButtonClick = () => {
     navigation.goBack()
   }
+  const GoAddMyReminder = (Productid) => {
+    navigation.navigate('AddMyReminders', { Productid });
+    // navigation.navigate('AddMyReminders', { ReminderId });
+  }
+  // const GoAddReminder = (ReminderId) => {
+  //   navigation.navigate('AddMyReminders', { ReminderId });
+  // }
   const GetProductList = () => {
     setProductList([]);
     if (user !== null && user !== "" && user !== undefined) {
@@ -323,7 +330,6 @@ const MyStuff = ({ route }) => {
     GetCategoryList();
     setselectedCategoryList([]);
     setSelectedAllCategory(false);
-
     GetProductList();
   }, []);
 
@@ -475,6 +481,7 @@ const MyStuff = ({ route }) => {
                         CategoryList.length > 0 ?
                           <View style={styles.buttonContainer3}>
                             <LeftIconButton
+                              showLoader={false}
                               title={'Apply'}
                               color={Color.white}
                               backgroundColor={Color.themeColor}
@@ -485,6 +492,7 @@ const MyStuff = ({ route }) => {
                       }
                       < View style={styles.buttonContainer3}>
                         <LeftIconButton
+                          showLoader={false}
                           title={'Discard'}
                           color={Color.white}
                           backgroundColor={Color.red}
@@ -518,13 +526,11 @@ const MyStuff = ({ route }) => {
                   onimage1Press={() => {
                     navigation.navigate('QrCode_Detail', {});
                   }}
-                  onAlarmClick={() => {
-                    navigation.navigate('AddMyReminders', {});
-                  }}
+                  onAlarmClick={GoAddMyReminder}
                   onproEditClick={OnClickMyStuff_Edit}
 
                   onqrEditClick={(ProductId) => {
-                    console.log('OnClickMyStuff_Edit', ProductId)
+                    // console.log('OnClickMyStuff_Edit', ProductId)
                     navigation.navigate('SaveQrCode', { ProductId });
                   }}
                   OnHeartClickMyStuffItem={

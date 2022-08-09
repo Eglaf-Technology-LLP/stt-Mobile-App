@@ -132,9 +132,11 @@ const AddMyReminders = ({ navigation, route }) => {
   const [xxlbtn, setxxlbtn] = useState(false);
   const [xxlbtn2, setxxlbtn2] = useState(false);
 
-  //   const cleremodel = () => {
-  //     setValueDetails("")
-  // }
+  const cleremodel = () => {
+    setName("")
+    setCategory("")
+    subcategory("")
+}
 
   const sClick = () => {
     setsbtn(true);
@@ -192,7 +194,7 @@ const AddMyReminders = ({ navigation, route }) => {
         SetIsRefresh(false)
         setViewLoading(false);
         console.log("GetAll type list", res.data)
-        if (res.data !== null && res.data !== undefined &&res.data !=="") {
+        if (res.data !== null && res.data !== undefined && res.data !== "") {
           setRemindertypeList(res.data);
         }
         else {
@@ -319,6 +321,7 @@ const AddMyReminders = ({ navigation, route }) => {
           console.log("updatemy res.data", res.data)
           if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
             setViewLoading(false)
+            cleremodel();
             gotoAddNew();
           }
           else {
@@ -573,6 +576,7 @@ const AddMyReminders = ({ navigation, route }) => {
 
                 <View style={styles.buttonContainer}>
                   <LeftIconButton
+                    showLoader={false}
                     onPress={UpdateReminder}
                     title={'Update'}
                     color={Color.white}
@@ -582,6 +586,7 @@ const AddMyReminders = ({ navigation, route }) => {
                 :
                 < View style={styles.buttonContainer}>
                   <LeftIconButton
+                    showLoader={false}
                     onPress={(e) => { CreateAlerm(e) }}
                     // onPress={CreateAlerm}
                     title={'Save'}
@@ -592,6 +597,7 @@ const AddMyReminders = ({ navigation, route }) => {
               }
               <View style={styles.buttonContainer}>
                 <LeftIconButton
+                  showLoader={false}
                   title={'Discard'}
                   onPress={() => {
                     navigation.navigate('AddNew', {});

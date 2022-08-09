@@ -236,20 +236,20 @@ const MyReminders = ({ navigation }) => {
             },
             {
               text: "OK", onPress: () =>
-        deletereminder(user?.id, RememberID?._id, "")
-          .then((res) => {
-            console.log("res.data=>", res.data)
-            setViewLoading(false);
-            if (res?.data?.responseType === "Success") {
-              GetReminderList();
-              setSnackbarMessage("Your Product is Delete ");
-            }
-          })
-          .catch((err) => {
-            setViewLoading(false);
-            // Alert.alert(err.data.status)
-            console.log(err)
-          })
+                deletereminder(user?.id, RememberID?._id, "")
+                  .then((res) => {
+                    console.log("res.data=>", res.data)
+                    setViewLoading(false);
+                    if (res?.data?.responseType === "Success") {
+                      GetReminderList();
+                      setSnackbarMessage("Your Product is Delete ");
+                    }
+                  })
+                  .catch((err) => {
+                    setViewLoading(false);
+                    // Alert.alert(err.data.status)
+                    console.log(err)
+                  })
             }
           ]
         );
@@ -332,10 +332,10 @@ const MyReminders = ({ navigation }) => {
               <View>
                 <TouchableOpacity
                   style={styles.alarmbtn}
-                  // onPress={() => {
-                  //   navigation.navigate('AddMyReminders', {});
-                  // }}
-                  onPress={() => { GoAddReminder() }}
+                  onPress={() => {
+                    navigation.navigate('AddMyReminders', {});
+                  }}
+                  // onPress={() => { GoAddReminder() }}
                 >
                   <Ionicons name="alarm" size={18} color="white" />
                   <Text style={styles.alarmtext}>Add</Text>
@@ -409,7 +409,7 @@ const MyReminders = ({ navigation }) => {
                               <CheckBox
                                 disabled={false}
                                 value={item.isDeleted}
-                                onValueChange={(e) => {CategorycheckBoxupdate(item)}}
+                                onValueChange={(e) => { CategorycheckBoxupdate(item) }}
                               />
                               <Text style={styles.labelInput}>{item.name}</Text>
                             </View>
@@ -425,6 +425,7 @@ const MyReminders = ({ navigation }) => {
                       CategoryList.length > 0 ?
                         <View style={styles.buttonContainer3}>
                           <LeftIconButton
+                            showLoader={false}
                             title={'Apply'}
                             color={Color.white}
                             backgroundColor={Color.themeColor}
@@ -435,6 +436,7 @@ const MyReminders = ({ navigation }) => {
                     }
                     < View style={styles.buttonContainer3}>
                       <LeftIconButton
+                        showLoader={false}
                         title={'Discard'}
                         color={Color.white}
                         backgroundColor={Color.red}

@@ -82,6 +82,7 @@ const AddPaymentMethod = ({navigation}) => {
           <View style={styles.ColInput1}>
             <View style={styles.buttonContainer}>
               <LeftIconButton
+                showLoader={false}
                 title={'Save Change'}
                 color={Color.white}
                 backgroundColor={Color.themeColor}

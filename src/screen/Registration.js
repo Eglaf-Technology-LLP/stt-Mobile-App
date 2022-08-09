@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   StyleSheet,
   View,
@@ -7,20 +7,20 @@ import {
   SafeAreaView,
   Dimensions,
 } from 'react-native';
-import {ScrollView} from 'react-native-gesture-handler';
+import { ScrollView } from 'react-native-gesture-handler';
 
 // styles
 import MainStyle from '../Style/Styles';
 // components
-import {LeftIconButton, TextButton} from '../components/Button';
+import { LeftIconButton, TextButton } from '../components/Button';
 // Constants
-import {Color} from '../constants/Constants';
+import { Color } from '../constants/Constants';
 
-import {Button} from 'react-native-paper';
+import { Button } from 'react-native-paper';
 // iconsList
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 
-const Registration = ({navigation}) => {
+const Registration = ({ navigation }) => {
   const Registration2 = () => {
     navigation.navigate('Registration2');
   };
@@ -50,18 +50,21 @@ const Registration = ({navigation}) => {
           />
           <View style={styles.buttonContainer}>
             <LeftIconButton
+              showLoader={false}
               title={'Sign In with Google'}
               color={Color.white}
               backgroundColor={Color.orange}
               icon={'google'}
             />
             <LeftIconButton
+              showLoader={false}
               title={'Sign In with Apple'}
               color={Color.white}
               backgroundColor={Color.black}
               icon={'apple1'}
             />
             <LeftIconButton
+              showLoader={false}
               title={'View other sign in options'}
               color={Color.black}
               onPress={Registration2}

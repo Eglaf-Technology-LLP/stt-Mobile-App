@@ -1,16 +1,21 @@
 import React, { useState } from 'react';
-import { StyleSheet, View, StatusBar, Text, Image, SafeAreaView } from 'react-native';
+import { StyleSheet, View, StatusBar, Text, Image, SafeAreaView, Platform } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 import { ScrollView } from 'react-native-gesture-handler';
 // styles
 import MainStyle from '../Style/Styles';
 import CameraModel from '../components/CameraModel';
 import { Color } from '../constants/Constants';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import { Button } from 'react-native-paper';
+import { useSelector } from 'react-redux';
 // iconsList
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
+
 import QRCodeScanner from 'react-native-qrcode-scanner';
-const QRCodeScannerScreen = ({ navigation }) => {
+import { createQrCodeScanhistory } from '../app/Api/ScanHistoryApi/api';
+const QRCodeScannerScreen = ({ route }) => {
+
+  const navigation = useNavigation();
+  const { user } = useSelector(state => state.userReducer);
   const [openCamera, SetopenCamera] = useState(true)
   const [isError, SetError] = useState(false)
   const backButtonClick = () => {
@@ -19,35 +24,111 @@ const QRCodeScannerScreen = ({ navigation }) => {
   }
 
   const onSuccess = ({ data }) => {
-    // "https://stt-temp.eagletechsolutions.uk/productdetails?mapId=62ea0c668162c79d6bc3e55c&render=details&maptarget=article"
-    var regex = /[?&]([^=#]+)=([^&#]*)/g,
-      params = {},
-      match;
-    while ((match = regex.exec(data))) {
-      params[match[1]] = match[2]
-      console.log(match[1], match[2])
-    }
-    const { mapId } = params
-    console.log("mapId", mapId)
-    let ProductID = mapId
-    if (mapId !== null && mapId !== "" && mapId !== "") {
-      navigation.navigate('Product_Detail', { ProductID })
+    console.log("Data =", data)
+    if (data !== null && data !== "" && data !== undefined) {
+
+      var regex = /[?&]([^=#]+)=([^&#]*)/g,
+        params = {},
+        match;
+      while ((match = regex.exec(data))) {
+        params[match[1]] = match[2]
+        // console.log(match[1], match[2])
+      }
+      const { mapId, render, maptarget } = params
+      console.log("mapId", mapId)
+      let ProductID = mapId;
+      let Qrcodetype = maptarget;
+      let QrcodeCombinationORdetails = render
+      let Url = data;
+      console.log("ProductID=>", ProductID)
+      console.log("Qrcodetype=>", Qrcodetype)
+      console.log("QrcodeCombinationORdetails=>", QrcodeCombinationORdetails)
+      console.log("Url=>", Url)
+      // navigation.navigate('ScanDetail', { Url,ProductID,Qrcodetype,QrcodeCombinationORdetails})
+      CreateQrCodeScanhistory(ProductID, Qrcodetype, QrcodeCombinationORdetails, Url)
     }
     else {
       navigation.navigate('SideDrower')
     }
+    // "https://stt-temp.eagletechsolutions.uk/productdetails?mapId=62ea0c668162c79d6bc3e55c&render=details&maptarget=article"
+    // var regex = /[?&]([^=#]+)=([^&#]*)/g,
+    //   params = {},
+    //   match;
+    // while ((match = regex.exec(data))) {
+    //   params[match[1]] = match[2]
+    //   console.log(match[1], match[2])
+    // }
+    // const { mapId } = params
+    // console.log("mapId", mapId)
+    // let ProductID = mapId
+    // if (mapId !== null && mapId !== "" && mapId !== "") {
+    //   navigation.navigate('Product_Detail', { ProductID })
+    // }
+    // else {
+    //   navigation.navigate('SideDrower')
+    // }
 
     // console.log("call")
     // console.log("Data=" ,data)
 
   }
+  const CreateQrCodeScanhistory = (ProductID, Qrcodetype, QrcodeCombinationORdetails, Url) => {
+    if (user !== null && user !== "" && user !== undefined) {
+      console.log('user=>', user?.id)
+      var ScanhistoryModel = {
+        "UserCompanyID": user?.id,
+        "QrCodeID": "",
+        "Latitude": "Lat123",
+        "Longitude": 'Log123',
+        "City": "City123",
+        "County": "county123",
+        "Country": "country13",
+        'Postcode': "URL",
+        'DeviceOS': Platform.OS === "ios" ? 'android' : 'ios',
+        'IsSavedToSTT': false,
+        'scanDate': new Date(),
+        'TargetID': ProductID,
+        'TargetType': Qrcodetype,
+        'IsDeleted': false,
+        'CreatedBy': user?.id,
+        'UpdatedBy': user?.id,
+        'CreatedDate': new Date(),
+        'UpdatedDate': new Date(),
+        'IsMyWishList': false,
+        'HistoryName': "URL",
+        'URL': Url
+      }
+      console.log("ScanhistoryModel=>", ScanhistoryModel)
+
+      createQrCodeScanhistory(user?.id, ScanhistoryModel, "")
+        .then((res) => {
+          console.log("updatemy res.data", res.data)
+          if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
+            let SID = res.data?._id
+            navigation.navigate('ScanDetail', { Url, SID })
+          }
+          else {
+            navigation.navigate('SideDrower')
+          }
+
+        })
+        .catch((err) => {
+          console.log(err)
+          navigation.navigate('SideDrower')
+        })
+    }
+    else {
+      console.log("usernotFound")
+      navigation.navigate('SideDrower')
+    }
+  }
   const setQrData = (Id) => {
     debugger;
   }
+
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
       {openCamera ? (
-
         <View
           style={{
             height: '100%',

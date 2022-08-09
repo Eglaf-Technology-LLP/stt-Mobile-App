@@ -67,6 +67,8 @@ const SaveProduct = ({ navigation, route }) => {
     const backButtonClick = () => {
         navigation.goBack()
     }
+    const [OnScanProductDetail, setOnScanProductDetail] = useState(route.params.ProductDetail);
+    console.log('OnScanProductDetails', OnScanProductDetail)
     useEffect(() => {
         GetProductDetlis(ProductID);
         const unsubscribe = navigation.addListener('focus', () => {
@@ -429,6 +431,7 @@ const SaveProduct = ({ navigation, route }) => {
                             <View style={styles.btnrow}>
                                 <View style={styles.buttonContainer3}>
                                     <LeftIconButton
+                                        showLoader={false}
                                         title={'SAVE'}
                                         color={Color.white}
                                         backgroundColor={Color.themeColor}
@@ -436,6 +439,7 @@ const SaveProduct = ({ navigation, route }) => {
                                 </View>
                                 <View style={styles.buttonContainer3}>
                                     <LeftIconButton
+                                        showLoader={false}
                                         title={'Discard'}
                                         color={Color.themeColor}
                                         backgroundColor={Color.white}
@@ -511,6 +515,7 @@ const SaveProduct = ({ navigation, route }) => {
                     <View style={styles.btnrow}>
                         <View style={styles.modalbtn}>
                             <LeftIconButton
+                                showLoader={false}
                                 title={'Open'}
                                 icon={'folderopen'}
                                 color={Color.white}
@@ -519,6 +524,7 @@ const SaveProduct = ({ navigation, route }) => {
                         </View>
                         <View style={styles.modalbtn}>
                             <LeftIconButton
+                                showLoader={false}
                                 title={'Download'}
                                 icon={'download'}
                                 color={Color.white}
@@ -527,6 +533,7 @@ const SaveProduct = ({ navigation, route }) => {
                         </View>
                         <View style={styles.modalbtn}>
                             <LeftIconButton
+                                showLoader={false}
                                 title={'Share'}
                                 icon={'sharealt'}
                                 color={Color.white}

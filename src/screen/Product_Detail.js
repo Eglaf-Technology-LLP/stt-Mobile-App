@@ -47,8 +47,10 @@ import { ProductItem } from '../components/Items';
 import { VideoPlayerModal } from '../components/VideoPlayerModal';
 import { Accordion } from 'react-native-paper/lib/typescript/components/List/List';
 import { useSelector } from 'react-redux'
-import { deletemystuff, getMystuffByID } from '../app/Api/MyStuffApi/api';
+import { getMystuffByID, updatemyMyWishList } from '../app/Api/MyStuffApi/api';
+// import { deletemystuff, getallmystuff, updatemyMyWishList } from '../../app/Api/MyStuffApi/api';
 import Loader from '../components/Loader';
+import HtmlText from 'react-native-html-to-text'
 const Product_Detail = ({ navigation, route }) => {
   const [ProductID, setProductID] = useState(route.params.ProductID);
   console.log('ProductID', ProductID)
@@ -154,7 +156,14 @@ const Product_Detail = ({ navigation, route }) => {
   const [viewLoading, setViewLoading] = useState(false);
   const [Wishlist, setWishlist] = useState('');
   const [ProductDetails, setProductDetails] = useState(null);
-  console.log('Praghdfdskfdkjfn', ProductDetails?.relatedproduct)
+  const GotoWebsite = () => {
+    Linking.openURL('https://stt-temp.eagletechsolutions.uk/dashboard/home',)
+  }
+  const GotoSaveProduct = (ProductDetail) =>{
+    console.log("ProductDetailvcxbvx",ProductDetail)
+    navigation.navigate('AddNew', {ProductDetail});
+  }
+  // console.log('Praghdfdskfdkjfn', ProductDetails?.relatedproduct)
   const handelurl = (item) => {
     if (item.slice(0, 4) === 'http') {
       Linking.openURL(item);
@@ -188,6 +197,48 @@ const Product_Detail = ({ navigation, route }) => {
     }
 
   }
+  // const OnHeartClickMyStuffItem = (ItemObj) => {
+  //   try {
+  //     console.log("ItemObj =", ItemObj)
+  //     if (ItemObj != null) {
+  //       setViewLoading(true);
+  //       if (user !== null && user !== "" && user !== undefined) {
+  //         console.log("user=>", user?.id)
+  //         let wishlistmodel = {
+  //           "_id": ItemObj._id,
+  //           "UserCompanyID": user?.id,
+  //           "IsMyWishList": ItemObj?.isMyWishList === false ? true : false
+  //         }
+  //         console.log("wishlistmodel =", wishlistmodel)
+  //         updatemyMyWishList(user?.id, wishlistmodel, ItemObj._id, "")
+  //           .then((res) => {
+  //             console.log("updatemy res.data", res.data)
+  //             if (res.data?.responseType === "Success") {
+  //               GetProductDetlis();
+  //               alert('update wishlist')
+  //               // setSnackbarMessage("update wishlist");
+  //               // setIssnackbar(true);
+  //               setViewLoading(false);
+  //             }
+  //             else {
+  //               // setSnackbarMessage(" not update wishlist");
+  //               alert('not update wishlist')
+  //               // setIssnackbar(true);
+  //               setViewLoading(false);
+  //             }
+
+  //           })
+  //           .catch((err) => {
+  //             console.log(err)
+  //           })
+  //       }
+
+  //     }
+  //   } catch (error) {
+  //     setViewLoading(false);
+  //   }
+
+  // };
   const onRefresh = React.useCallback(() => {
     SetIsRefresh(true)
     GetProductDetlis(ProductID)
@@ -222,219 +273,192 @@ const Product_Detail = ({ navigation, route }) => {
             </View>
           </View>
           <View style={styles.mainContainer}>
-            <View style={styles.dealsListWrapper}>
-              <Swiper
-                style={styles.wrapper}
-                index={0}
-                showsPagination={true}
-                activeDotColor="#FFC833"
-                automaticallyAdjustContentInsets={true}
-                scrollsToTop={true}
-                dotStyle={{
-                  borderRadius: 15,
-                  marginHorizontal: 15,
-                  padding: 0,
-                  margin: 0,
-                }}>
-                {
-                  ProductDetails != null ?
-                    ProductDetails?.articleImage.map((itemsObj1) => (
-                      <View style={styles.slide1}>
-                        <Image
-                          source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
-                          style={styles.dealImage}
-                        />
-                      </View>
-                    ))
-                    : <></>
-                }
-                {/* <View style={styles.slide1}>
-                  <Image
-                    source={require('../assets/Images/Product/prod-1.png')}
-                    style={styles.dealImage}
-                  />
+            {ProductDetails?.isArticleImageDisplay === true ?
+              <View style={styles.center1}>
+                <Swiper
+                  style={styles.wrapper}
+                  index={0}
+                  showsPagination={true}
+                  activeDotColor="#FFC833"
+                  automaticallyAdjustContentInsets={true}
+                  scrollsToTop={true}
+                  dotStyle={{
+                    borderRadius: 15,
+                    marginHorizontal: 15,
+                    padding: 0,
+                    margin: 0,
+                  }}>
+                  {
+                    ProductDetails != null ?
+                      ProductDetails?.articleImage.map((itemsObj1) => (
+                        <View style={styles.slide1}>
+                          <Image
+                            source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
+                            style={styles.dealImage}
+                          />
+                        </View>
+                      ))
+                      : <></>
+                  }
+                </Swiper>
+                <View style={styles.pos4}>
+                  <TouchableOpacity
+                    ref={touchableRef}
+                    onPress={openPopover}>
+                    <Entypo name="dots-three-vertical" size={20} color={Color.black} />
+                  </TouchableOpacity>
                 </View>
-                <View style={styles.slide2}>
-                  <Image
-                    source={require('../assets/Images/Product/prod-2.png')}
-                    style={styles.dealImage}
-                  />
-                </View>
-                <View style={styles.slide3}>
-                  <Image
-                    source={require('../assets/Images/Product/prod-3.png')}
-                    style={styles.dealImage}
-                  />
-                </View> */}
-              </Swiper>
-              <View style={styles.pos4}>
-                <TouchableOpacity
-                  ref={touchableRef}
-                  onPress={openPopover}>
-                  <Entypo name="dots-three-vertical" size={20} color={Color.black} />
-                </TouchableOpacity>
+                <Popover
+                  contentStyle={styles.content}
+                  arrowStyle={styles.arrow}
+                  placement="bottom"
+                  backgroundStyle={styles.background}
+                  visible={popoverVisible}
+                  onClose={closePopover}
+                  fromRect={popoverAnchorRect}
+                  supportedOrientations={['portrait', 'landscape']}>
+
+                  <View style={styles.editiconbtn}>
+                    <TouchableOpacity
+                      onPress={onShare}>
+                      <MaterialCommunityIcons name="share-variant" size={20} color={Color.black} />
+                    </TouchableOpacity>
+                  </View>
+                  <View style={styles.editiconbtn}>
+                    {ProductDetails?.isMyWishList !== true ?
+                      <TouchableOpacity
+                        onPress={() => {
+                          // OnHeartClickMyStuffItem(ProductDetails),
+                          setWishlist(!Wishlist)
+                        }}>
+                        <MaterialCommunityIcons
+                          name={Wishlist ? 'heart' : 'heart-outline'}
+                          size={20}
+                          color={Color.pink} />
+                      </TouchableOpacity>
+                      : <TouchableOpacity
+                        onPress={() => {
+                          // OnHeartClickMyStuffItem(ProductDetails),
+                          setWishlist(!Wishlist)
+                        }}>
+                        <MaterialCommunityIcons
+                          name={Wishlist ? 'heart-outline' : 'heart'}
+                          size={20}
+                          color={Color.pink} />
+                      </TouchableOpacity>
+                    }
+                  </View>
+                  <View style={styles.editiconbtn}>
+                    <TouchableOpacity
+                      // onPress={() => {
+                      //   navigation.navigate('SaveProduct', {});
+                      // }}
+                      onPress={(e)=>{GotoSaveProduct(ProductDetails)}}
+                    >
+                      <MaterialCommunityIcons name="wallet" size={20} color={Color.themeColor} />
+                    </TouchableOpacity>
+                  </View>
+                  <View style={styles.editiconbtn}>
+                    <TouchableOpacity
+                      onPress={() => console.log("Pressed")}>
+                      <MaterialCommunityIcons name="qrcode" size={20} color={Color.greybtn} />
+                    </TouchableOpacity>
+                  </View>
+                  <View style={styles.editiconbtn}>
+                    <TouchableOpacity
+                      onPress={() => { toggleModal(); closePopover(); }}
+                    >
+                      <Image
+                        source={require('../assets/Images/size-chart-icon.jpg')}
+                        style={styles.tableicon}
+                      />
+                    </TouchableOpacity>
+                  </View>
+
+                </Popover>
+
               </View>
-              <Popover
-                contentStyle={styles.content}
-                arrowStyle={styles.arrow}
-                placement="bottom"
-                backgroundStyle={styles.background}
-                visible={popoverVisible}
-                onClose={closePopover}
-                fromRect={popoverAnchorRect}
-                supportedOrientations={['portrait', 'landscape']}>
-
-                <View style={styles.editiconbtn}>
-                  <TouchableOpacity
-                    onPress={onShare}>
-                    <MaterialCommunityIcons name="share-variant" size={20} color={Color.black} />
-                  </TouchableOpacity>
-                </View>
-                <View style={styles.editiconbtn}>
-                  <TouchableOpacity
-                    onPress={() => setWishlist(!Wishlist)}>
-                    <MaterialCommunityIcons
-                      name={Wishlist ? 'heart-outline' : 'heart'}
-                      size={20}
-                      color={Color.pink} />
-                  </TouchableOpacity>
-                </View>
-                <View style={styles.editiconbtn}>
-                  <TouchableOpacity
-                    onPress={() => {
-                      navigation.navigate('SaveProduct', {});
-                    }}
-                  >
-                    <MaterialCommunityIcons name="wallet" size={20} color={Color.themeColor} />
-                  </TouchableOpacity>
-                </View>
-                <View style={styles.editiconbtn}>
-                  <TouchableOpacity
-                    onPress={() => console.log("Pressed")}>
-                    <MaterialCommunityIcons name="qrcode" size={20} color={Color.greybtn} />
-                  </TouchableOpacity>
-                </View>
-                <View style={styles.editiconbtn}>
-                  <TouchableOpacity
-                    onPress={() => { toggleModal(); closePopover(); }}
-                  >
-                    <Image
-                      source={require('../assets/Images/size-chart-icon.jpg')}
-                      style={styles.tableicon}
-                    />
-                  </TouchableOpacity>
-                </View>
-
-              </Popover>
-
-            </View>
+              : <></>}
             <View style={styles.TopContent}>
               <View style={styles.row}>
                 <View style={styles.maintitlecontainer}>
-                  <Text style={styles.maintitle}>
-                    {ProductDetails?.articleName}
-                  </Text>
-                  <Text style={styles.pricevalue}>{ProductDetails?.regularPrice} {ProductDetails?.currencyDetail?.otherName}</Text>
+                {ProductDetails?.isNameAndCatDisplay === true ?
+                  <Text style={styles.maintitle}>{ProductDetails?.articleName}</Text>
+                  : <></>}
+                  {ProductDetails?.isPriceDisplay === true ?
+                    <Text style={styles.pricevalue}>{ProductDetails?.regularPrice} {ProductDetails?.currencyDetail?.otherName}</Text>
+                    : <></>}
                 </View>
-
+                {/* {ProductDetails?.userDetail.isPublishedLogo === true ? */}
                 <View style={styles.logoWrapper}>
                   <Image
-                    source={require('../assets/Images/complogo.jpg')}
+                    // source={require('../assets/Images/complogo.jpg')}
+                    source={{ uri: config.contentUrl + ProductDetails?.productLogoPath }}
                     style={styles.compLogoImg}
                   />
                 </View>
+                {/* :<></>} */}
               </View>
+              {ProductDetails?.IsArticleDescriptionDisplay === true ?
+                <View style={styles.textboxvontainer}>
+                  {ProductDetails?.articleAttribute !== null ? ProductDetails?.articleAttribute.map((Attribute, i) => (
+                    <View style={{ width: '48%' }}>
+                      <Text style={styles.sizeText}>{Attribute.attributeName}</Text>
+                      <Dropdown
+                        style={styles.Textbox}
+                        containerStyle={styles.containerStyle}
+                        // style={[styles.dropdown, isFocus && {borderColor: 'blue'}]}
+                        placeholderStyle={styles.placeholderStyle}
+                        selectedTextStyle={styles.selectedTextStyle}
+                        inputSearchStyle={styles.inputSearchStyle}
+                        iconStyle={styles.iconStyle}
+                        selectedTextProps={false}
+                        data={Attribute?.articleAttributeValue}
+                        search={false}
+                        maxHeight={200}
+                        labelField="value"
+                        valueField="label"
+                        placeholder={!isColor ? 'Select item' : '...'}
+                        searchPlaceholder="Search..."
+                        value={color}
+                        // onFocus={() => setIsColor(true)}
+                        // onBlur={() => setIsColor(false)}
+                        renderItem={renderItem}
+                        onChange={item => {
+                          renderItem
+                          setIsColor(false);
+                        }}
 
-              <View style={styles.textboxvontainer}>
-                {ProductDetails?.articleAttribute !== null ? ProductDetails?.articleAttribute.map((Attribute) => (
-                  <View style={{ width: '48%' }}>
-                    <Text style={styles.sizeText}>{Attribute.attributeName}</Text>
-                    <Dropdown
-                      style={styles.Textbox}
-                      containerStyle={styles.containerStyle}
-                      // style={[styles.dropdown, isFocus && {borderColor: 'blue'}]}
-                      placeholderStyle={styles.placeholderStyle}
-                      selectedTextStyle={styles.selectedTextStyle}
-                      inputSearchStyle={styles.inputSearchStyle}
-                      iconStyle={styles.iconStyle}
-                      selectedTextProps={false}
-                      data={Attribute.articleAttributeValue}
-                      search={false}
-                      maxHeight={200}
-                      labelField="value"
-                      valueField="label"
-                      placeholder={!isColor ? 'Select item' : '...'
-                      }
-                      searchPlaceholder="Search..."
-                      value={color}
-                      onFocus={() => setIsColor(true)}
-                      onBlur={() => setIsColor(false)}
-                      renderItem={renderItem}
-                      onChange={item => {
-                        console.log('Praveenhhfdfghb', item)
-                        setColor(item.value);
-                        setIsColor(false);
-                      }}
-                    // onChange={renderItem}
-                    />
-
-                  </View>
-                )) : <></>}
-
-              </View>
-
-              {/* <View style={{ width: '48%' }}>
-                <View style={styles.alignSpace}>
-                  <Text style={styles.sizeText}>Select Size</Text>
-                </View>
-                <Dropdown
-                  style={styles.Textbox}
-                  containerStyle={styles.containerStyle}
-                  renderItem={renderItem}
-                  placeholderStyle={styles.placeholderStyle}
-                  selectedTextStyle={styles.selectedTextStyle}
-                  inputSearchStyle={styles.inputSearchStyle}
-                  iconStyle={styles.iconStyle}
-                  data={sizedata}
-                  search={false}
-                  maxHeight={200}
-                  labelField="label"
-                  valueField="value"
-                  placeholder={!isSize ? 'Select item' : '...'}
-                  searchPlaceholder="Search..."
-                  value={Size}
-                  onFocus={() => setIsSize(true)}
-                  onBlur={() => setIsSize(false)}
-                  onChange={item => {
-                    setSize(item.value);
-                    setIsSize(false);
-                  }}
-                />
-              </View> */}
-
-              <View style={styles.flex1}>
-                {ProductDetails?.sizeTabel !== null && ProductDetails?.sizeTabel !== undefined && ProductDetails?.sizeTabel !== "" ?
-                  <Modal isVisible={sizeModalVisible}>
-                    <View style={styles.bgModal}>
-                      <TouchableOpacity
-                        style={styles.posclose}
-                        onPress={toggleModal}>
-                        <AntDesign
-                          name="closecircle"
-                          size={24}
-                          color={Color.black}
-                        />
-                      </TouchableOpacity>
-
-                      <Text style={styles.ModalTitle}>Size Table</Text>
-
-                      <Image
-                        // source={require('../assets/Images/TshirtSize.png')}
-                        source={Config.contentUrl + ProductDetails?.sizeTabel}
-                        style={styles.tshirtsize}
                       />
 
-                      {/* // <View>
+                    </View>
+                  )) : <></>}
+                </View>
+                : <></>}
+              {ProductDetails?.isSizeTabelDisplay === true ?
+                <View style={styles.flex1}>
+                  {ProductDetails?.sizeTabel !== null && ProductDetails?.sizeTabel !== undefined && ProductDetails?.sizeTabel !== "" ?
+                    <Modal isVisible={sizeModalVisible}>
+                      <View style={styles.bgModal}>
+                        <TouchableOpacity
+                          style={styles.posclose}
+                          onPress={toggleModal}>
+                          <AntDesign
+                            name="closecircle"
+                            size={24}
+                            color={Color.black}
+                          />
+                        </TouchableOpacity>
+
+                        <Text style={styles.ModalTitle}>Size Table</Text>
+
+                        <Image
+                          // source={require('../assets/Images/TshirtSize.png')}
+                          source={{ uri: config.contentUrl + ProductDetails?.sizeTabel }}
+                          style={styles.tshirtsize}
+                        />
+
+                        {/* // <View>
                       //   <View style={styles.TableRow}>
                       //     <Text style={styles.HeadTitle}>SIZE</Text>
                       //     <Text style={styles.HeadTitle1}>SHOULDER</Text>
@@ -473,31 +497,57 @@ const Product_Detail = ({ navigation, route }) => {
                       //   </View>
                       // </View> */}
 
-                    </View>
-                  </Modal>
-                  : <></>}
-              </View>
+                      </View>
+                    </Modal>
+                    : <></>}
+                </View>
+                : <></>}
             </View>
 
             <View style={styles.btnMaincontainer}>
               <View style={styles.btncontainer}>
-                <HorizontalButton
-                  title={'Wishlist'}
-                  height={85}
-                  icon={Wishlist ? 'heart-outline' : 'heart'}
-                  backgroundColor={Wishlist ? Color.white : Color.pink}
-                  color={Wishlist ? Color.pink : Color.white}
-                  onPress={() => setWishlist(!Wishlist)}
-                />
+                {ProductDetails?.isMyWishList !== true ?
+                  <HorizontalButton
+                    title={'Wishlist'}
+                    height={85}
+                    icon={Wishlist ? 'heart' : 'heart-outline'}
+                    backgroundColor={Wishlist ? Color.pink : Color.white}
+                    color={Wishlist ? Color.white : Color.pink}
+                    onPress={(e) => {
+                      //  OnHeartClickMyStuffItem(ProductDetails), 
+                      setWishlist(!Wishlist)
+                    }}
+                  />
+                  : <HorizontalButton
+                    title={'Wishlist'}
+                    height={85}
+                    icon={Wishlist ? 'heart-outline' : 'heart'}
+                    backgroundColor={Wishlist ? Color.white : Color.pink}
+                    color={Wishlist ? Color.pink : Color.white}
+                    onPress={(e) => {
+                      //  OnHeartClickMyStuffItem(ProductDetails),
+                      setWishlist(!Wishlist)
+                    }}
+                  />
+
+                }
               </View>
               <View style={styles.btncontainer}>
-                <HorizontalButton
+                {/* <HorizontalButton
                   title={'Add to Wardrobe'}
                   height={85}
                   icon={wallethidePass ? 'wallet' : 'wallet'}
                   backgroundColor={wallethidePass ? Color.white : Color.themeColor}
                   color={wallethidePass ? Color.themeColor : Color.white}
                   onPress={() => setwalletHidePass(!wallethidePass)}
+                /> */}
+                  <HorizontalButton
+                  title={'Add to Wardrobe'}
+                  height={85}
+                  icon={'wallet'}
+                  backgroundColor={Color.white}
+                  color={Color.themeColor}
+                  onPress={(e) => {GotoSaveProduct(ProductDetails)}}
                 />
               </View>
               <View style={styles.btncontainer}>
@@ -514,91 +564,76 @@ const Product_Detail = ({ navigation, route }) => {
                 <HorizontalButton
                   title={'Visit to website'}
                   height={85}
-                  icon={webhidePass ? 'web' : 'web'}
-                  backgroundColor={webhidePass ? Color.white : Color.themeblue}
-                  color={webhidePass ? Color.themeblue : Color.white}
-                  onPress={() => setwebHidePass(!webhidePass)}
+                  icon={'web'}
+                  backgroundColor={Color.white}
+                  color={Color.themeblue}
+                  onPress={() => { GotoWebsite(), {} }}
                 />
               </View>
             </View>
 
             <View>
-
               <Surface style={styles.surface}>
                 <List.Section style={styles.bgExpandBox}>
                   <View>
                     {
                       ProductDetails?.aarticleProductSegment !== null ?
                         ProductDetails?.aarticleProductSegment.map((ListDetails) => (
-                          console.log('listdescriptionPraveen', ListDetails),
-                          <List.Accordion
-                            title={ListDetails.title}
-                            style={[styles.ExpandBox, styles.mb10]}
-                            titleStyle={styles.ExpandTitle}>
-                            <View style={styles.center1}>
-                              <Swiper
-                                style={styles.wrapper1}
-                                index={0}
-                                showsPagination={true}
-                                activeDotColor="yellow"
-                                automaticallyAdjustContentInsets={true}
-                                scrollsToTop={true}
-                                dotStyle={{
-                                  width: 10,
-                                  height: 10,
-                                  borderRadius: 15,
-                                  marginHorizontal: 10,
-                                  padding: 0,
-                                  margin: 0,
-                                }}>
-                                {
-                                  ListDetails.articleSegmentImageList !== null ?
-                                    ListDetails.articleSegmentImageList.map((accordionimagelist) => (
-                                      <View style={styles.slide1}>
-                                        <Image
-                                          source={{ uri: config.contentUrl.concat("", accordionimagelist.filePath) }}
-                                          style={styles.dealImage1}
-                                        />
-                                      </View>
-                                    ))
-                                    : <><Image source={require('../assets/Images/Product/prod-1.png')} style={styles.dealImage1}
-                                    /></>}
-                                {/* <View style={styles.slide2}>
-                                  <Image
-                                    source={require('../assets/Images/Product/prod-2.png')}
-                                    style={styles.dealImage1}
-                                  />
+                          // console.log('listdescriptionPraveen', ListDetails),
+                          // ListDetails?.isArticleDescriptionDisplay === true ?
+                            <List.Accordion
+                              title={ListDetails.title}
+                              style={[styles.ExpandBox, styles.mb10]}
+                              titleStyle={styles.ExpandTitle}>
+                              {ListDetails.isArticleSegmentImageDisplay === true ?
+                                <View style={styles.center1}>
+                                  <Swiper
+                                    style={styles.wrapper1}
+                                    index={0}
+                                    showsPagination={true}
+                                    activeDotColor="yellow"
+                                    automaticallyAdjustContentInsets={true}
+                                    scrollsToTop={true}
+                                    dotStyle={{
+                                      width: 10,
+                                      height: 10,
+                                      borderRadius: 15,
+                                      marginHorizontal: 10,
+                                      padding: 0,
+                                      margin: 0,
+                                    }}>
+                                    {
+                                      ListDetails.articleSegmentImageList !== null ?
+                                        ListDetails.articleSegmentImageList.map((accordionimagelist) => (
+                                          <View style={styles.slide1}>
+                                            <Image
+                                              source={{ uri: config.contentUrl.concat("", accordionimagelist.filePath) }}
+                                              style={styles.dealImage1}
+                                            />
+                                          </View>
+                                        ))
+                                        : <><Image source={require('../assets/Images/Product/prod-1.png')} style={styles.dealImage1}
+                                        /></>}
+                                  </Swiper>
                                 </View>
-                                <View style={styles.slide3}>
-                                  <Image
-                                    source={require('../assets/Images/Product/prod-3.png')}
-                                    style={styles.dealImage1}
-                                  />
-                                </View> */}
-                              </Swiper>
-                            </View>
-                            <View style={styles.DescWrapper}>
-                              <Text style={styles.DetailParagraph}>
-                                {ListDetails.description}
-                              </Text>
-                              {/* <Text style={styles.DetailParagraph}>
-                                The Nike Air Max 270 React ENG combines a full-length
-                                React foam midsole with a 270 Max Air unit for
-                                unrivaled comfort and a striking visual experience.The
-                                Nike Air Max 270 React ENG combines a full-length
-                                React foam midsole with a 270 Max Air unit for
-                                unrivaled comfort and a striking visual experience.
-                              </Text> */}
-                            </View>
-                            <View style={{ paddingBottom: 10 }}>
-                              <View style={styles.mb10}>
-                                <List.Accordion
-                                  title="Know more"
-                                  style={styles.ExpandSubBox}
-                                  titleStyle={styles.ExpandSubTitle}>
-                                  <View style={styles.KnowMoreWraper}>
-                                    <View style={styles.KnowMoreRow}>
-                                      {/* <View style={styles.width50}>
+                                : <></>}
+                              {ListDetails.isArticleSegmentDescriptionDisplay === true ?
+                                <View style={styles.DescWrapper}>
+                                  {ListDetails?.description !== null && ListDetails?.description !== undefined && ListDetails?.description !== "" ?
+                                    <HtmlText style={styles.DetailParagraph} html={ListDetails?.description}></HtmlText>
+                                    : <Text style={styles.DetailParagraph}></Text>}
+                                </View>
+                                : <></>}
+                              <View style={{ paddingBottom: 10 }}>
+                                {ListDetails.isArticleSegmentVideoDisplay === true ?
+                                  <View style={styles.mb10}>
+                                    <List.Accordion
+                                      title="Know more"
+                                      style={styles.ExpandSubBox}
+                                      titleStyle={styles.ExpandSubTitle}>
+                                      <View style={styles.KnowMoreWraper}>
+                                        <View style={styles.KnowMoreRow}>
+                                          {/* <View style={styles.width50}>
                                         <Image
                                           source={require('../assets/Images/Know3.png')}
                                           style={styles.KnowMoreImg}
@@ -648,108 +683,108 @@ const Product_Detail = ({ navigation, route }) => {
                                         play={playing}
                                         onChangeState={onStateChange}
                                       /> */}
-                                      {
-                                        ListDetails.articleVideoList !== null ?
-                                          ListDetails.articleVideoList.map((accordionVideotlist) => (
-                                            // console.log('accordionlistimage', accordionVideotlist),
-                                            <View style={styles.width50}>
-                                              <Image
-                                                source={{ uri: config.contentUrl.concat("", accordionVideotlist.filePath) }}
-                                                // source={require('../assets/Images/Know1.png')}
-                                                style={styles.KnowMoreImg}
-                                              />
-                                              <Text style={styles.KnowMoreTitle}>
-                                                {accordionVideotlist.originalFileName}
-                                              </Text>
-                                              <TouchableOpacity
-                                                style={styles.YoutubeModal}
-                                                onPress={GreenWashesModal}>
-                                                <Ionicons
-                                                  name="ios-logo-youtube"
-                                                  size={35}
-                                                  color="#FF0000"
-                                                />
-                                              </TouchableOpacity>
+                                          {
+                                            ListDetails.articleVideoList !== null ?
+                                              ListDetails.articleVideoList.map((accordionVideotlist) => (
+                                                // console.log('accordionlistimage', accordionVideotlist),
+                                                <View style={styles.width50}>
+                                                  <Image
+                                                    source={{ uri: config.contentUrl.concat("", accordionVideotlist.filePath) }}
+                                                    // source={require('../assets/Images/Know1.png')}
+                                                    style={styles.KnowMoreImg}
+                                                  />
+                                                  <Text style={styles.KnowMoreTitle}>
+                                                    {accordionVideotlist.originalFileName}
+                                                  </Text>
+                                                  <TouchableOpacity
+                                                    style={styles.YoutubeModal}
+                                                    onPress={GreenWashesModal}>
+                                                    <Ionicons
+                                                      name="ios-logo-youtube"
+                                                      size={35}
+                                                      color="#FF0000"
+                                                    />
+                                                  </TouchableOpacity>
 
-                                              <VideoPlayerModal
-                                                visible={isGreenWashesModal}
-                                                onPressclose={GreenWashesModal}
-                                                videoId={'iee2TATGMyI'}
-                                                play={playing}
-                                                onChangeState={onStateChange}
-                                              />
-                                            </View>
-                                          )) : <></>}
-                                    </View>
+                                                  <VideoPlayerModal
+                                                    visible={isGreenWashesModal}
+                                                    onPressclose={GreenWashesModal}
+                                                    videoId={'iee2TATGMyI'}
+                                                    play={playing}
+                                                    onChangeState={onStateChange}
+                                                  />
+                                                </View>
+                                              )) : <></>}
+                                        </View>
+                                      </View>
+                                    </List.Accordion>
                                   </View>
-                                </List.Accordion>
-                              </View>
-                              <View style={styles.mb10}>
-                                <List.Accordion
-                                  title="Read further"
-                                  style={styles.ExpandSubBox}
-                                  titleStyle={styles.ExpandSubTitle}>
-                                  <View style={styles.ExploreWraper}>
-                                    <View style={styles.KnowMoreRow}>
-                                      {
-                                        ListDetails.articleDocumentList !== null ?
-                                          ListDetails.articleDocumentList.map((accordionDocumentlist) => (
-                                            // console.log('accordionlistimage', accordionDocumentlist),
-                                            <View style={styles.width50}>
-                                              {accordionDocumentlist.fileExtension === '.pdf' ? <Image
-                                                source={require('../assets/Images/pdf.png')}
-                                                style={styles.ReadMoreimg}
-                                              /> : <> <Image
-                                                source={{ uri: config.contentUrl.concat("", accordionDocumentlist.filePath) }}
-                                                style={styles.ReadMoreimg}
-                                              /></>}
-                                              <Text style={styles.KnowMoreTitle}>
-                                                {accordionDocumentlist.originalFileName}
-                                              </Text>
-                                            </View>
-                                          ))
-                                          : <></>}
-                                    </View>
+                                  : <></>}
+                                {ListDetails.isArticleSegmentDocumentDisplay === true ?
+                                  <View style={styles.mb10}>
+                                    <List.Accordion
+                                      title="Read further"
+                                      style={styles.ExpandSubBox}
+                                      titleStyle={styles.ExpandSubTitle}>
+                                      <View style={styles.ExploreWraper}>
+                                        <View style={styles.KnowMoreRow}>
+                                          {
+                                            ListDetails.articleDocumentList !== null ?
+                                              ListDetails.articleDocumentList.map((accordionDocumentlist) => (
+                                                // console.log('accordionlistimage', accordionDocumentlist),
+                                                <View style={styles.width50}>
+                                                  {accordionDocumentlist.fileExtension === '.pdf' ? <Image
+                                                    source={require('../assets/Images/pdf.png')}
+                                                    style={styles.ReadMoreimg}
+                                                  /> : <> <Image
+                                                    source={{ uri: config.contentUrl.concat("", accordionDocumentlist.filePath) }}
+                                                    style={styles.ReadMoreimg}
+                                                  /></>}
+                                                  <Text style={styles.KnowMoreTitle}>
+                                                    {accordionDocumentlist.originalFileName}
+                                                  </Text>
+                                                </View>
+                                              ))
+                                              : <></>}
+                                        </View>
+                                      </View>
+                                    </List.Accordion>
                                   </View>
-                                </List.Accordion>
-                              </View>
-                              <View style={styles.mb10}>
-                                <List.Accordion
-                                  title="Explore further"
-                                  style={styles.ExpandSubBox}
-                                  titleStyle={styles.ExpandSubTitle}>
-                                  <View style={styles.AllLinksWrapper}>
-                                    {
-                                      ListDetails.articleExternalLinkList !== null ?
-                                        ListDetails.articleExternalLinkList.map((accordionLinklist) => (
-                                          console.log('accordionlistimage', accordionLinklist),
-                                          <View style={styles.Link}>
-                                            {/* {accordionLinklist.linkURL.lowercaseString.hasPrefix("http://","https://")==false?
-                                            // accordionLinklist.linkURL.lowercaseString.hasPrefix("http://")==false{
-                                              accordionLinklist.linkURL = "http://".stringByAppendingString(strUrl)
-                                            :<></>} */}
-                                            <Pressable
-                                              // onPress={() =>
-                                              //   Linking.openURL(accordionLinklist.linkURL)
-                                              // }
-                                              onPress={() => { handelurl(accordionLinklist.linkURL) }}
-                                            >
-                                              <Text style={styles.LinkCopy}>
-                                                {accordionLinklist.linkURL}
-                                              </Text>
-                                            </Pressable>
-                                            <TouchableOpacity
-                                              onPress={Clipboard.setString(accordionLinklist.linkURL)}
-                                              style={styles.CopiedIcon}>
-                                              <MaterialIcons
-                                                name="content-copy"
-                                                size={22}
-                                                color={Color.white}
-                                              />
-                                            </TouchableOpacity>
-                                          </View>
-                                        )) : <></>}
-                                    {/* <View style={styles.Link}>
+                                  : <></>}
+                                {ListDetails.isArticleSegmentWebLinkDisplay === true ?
+                                  <View style={styles.mb10}>
+                                    <List.Accordion
+                                      title="Explore further"
+                                      style={styles.ExpandSubBox}
+                                      titleStyle={styles.ExpandSubTitle}>
+                                      <View style={styles.AllLinksWrapper}>
+                                        {
+                                          ListDetails.articleExternalLinkList !== null ?
+                                            ListDetails.articleExternalLinkList.map((accordionLinklist) => (
+                                              console.log('accordionlistimage', accordionLinklist),
+                                              <View style={styles.Link}>
+                                                <Pressable
+                                                  // onPress={() =>
+                                                  //   Linking.openURL(accordionLinklist.linkURL)
+                                                  // }
+                                                  onPress={() => { handelurl(accordionLinklist.linkURL) }}
+                                                >
+                                                  <Text style={styles.LinkCopy}>
+                                                    {accordionLinklist.linkURL}
+                                                  </Text>
+                                                </Pressable>
+                                                <TouchableOpacity
+                                                  onPress={Clipboard.setString(accordionLinklist.linkURL)}
+                                                  style={styles.CopiedIcon}>
+                                                  <MaterialIcons
+                                                    name="content-copy"
+                                                    size={22}
+                                                    color={Color.white}
+                                                  />
+                                                </TouchableOpacity>
+                                              </View>
+                                            )) : <></>}
+                                        {/* <View style={styles.Link}>
                                       <Pressable
                                         onPress={() =>
                                           Linking.openURL(
@@ -770,85 +805,90 @@ const Product_Detail = ({ navigation, route }) => {
                                         />
                                       </Card>
                                     </View> */}
+                                      </View>
+                                    </List.Accordion>
                                   </View>
-                                </List.Accordion>
+                                  : <></>}
                               </View>
-
-                            </View>
-                          </List.Accordion>
+                            </List.Accordion>
+                            // : <></>
                         ))
                         : <></>
+
                     }
                   </View>
                   <View>
-                    <View style={styles.mb10}>
+                    {ProductDetails?.isCertificateDisplay === true ?
+                      <View style={styles.mb10}>
+                        <List.Accordion
+                          title="Certificates"
+                          style={styles.ExpandBox}
+                          titleStyle={styles.ExpandTitle}>
 
-                      <List.Accordion
-                        title="Certificates"
-                        style={styles.ExpandBox}
-                        titleStyle={styles.ExpandTitle}>
+                          <View style={styles.CertyWraper}>
 
-                        <View style={styles.CertyWraper}>
-
-                          <View style={styles.CertyRow}>
-                            {
-                              ProductDetails?.certificateDetail !== null ?
-                                ProductDetails?.certificateDetail.map((certificat) => (
-                                  <Ripple
-                                    rippleContainerBorderRadius={15}
-                                    style={styles.CertyImgBox}
-                                    onPress={() => { opencertificate(); }}
-                                  >
-                                    <Image
-                                      source={{ uri: config.contentUrl.concat("", certificat._LogoPath) }}
-                                      // source={require('../assets/Images/C1.png')}
-                                      style={styles.CertyImg}
-                                    />
-                                  </Ripple>
-                                )) : <></>}
-                          </View>
-                        </View>
-                        <Modal isVisible={iscertificate}>
-                          <View style={styles.certificatemodal}>
-                            <TouchableOpacity
-                              style={styles.posclose}
-                              onPress={opencertificate}>
-                              <AntDesign
-                                name="closecircle"
-                                size={24}
-                                color={Color.black}
-                              />
-                            </TouchableOpacity>
-                            <View>
-                              <Image
-                                source={require('../assets/Images/C3.png')}
-                                style={styles.CertyImg}
-                              />
-                            </View>
-                            <View style={styles.btnrow}>
-                              <View style={styles.modalbtn}>
-                                <LeftIconButton
-                                  title={'View The Document'}
-                                  icon2={'file-document'}
-                                  color={Color.white}
-                                  backgroundColor={Color.themeblue}
-                                />
-                              </View>
-                              <View style={styles.modalbtn}>
-                                <LeftIconButton
-                                  title={'The Visit Certificate'}
-                                  icon2={'earth'}
-                                  color={Color.white}
-                                  backgroundColor={Color.themepink}
-                                />
-                              </View>
-
+                            <View style={styles.CertyRow}>
+                              {
+                                ProductDetails?.certificateDetail !== null ?
+                                  ProductDetails?.certificateDetail.map((certificat) => (
+                                    <Ripple
+                                      rippleContainerBorderRadius={15}
+                                      style={styles.CertyImgBox}
+                                      onPress={() => { opencertificate(); }}
+                                    >
+                                      <Image
+                                        source={{ uri: config.contentUrl.concat("", certificat._LogoPath) }}
+                                        // source={require('../assets/Images/C1.png')}
+                                        style={styles.CertyImg}
+                                      />
+                                    </Ripple>
+                                  )) : <></>}
                             </View>
                           </View>
-                        </Modal>
-                      </List.Accordion>
+                          <Modal isVisible={iscertificate}>
+                            <View style={styles.certificatemodal}>
+                              <TouchableOpacity
+                                style={styles.posclose}
+                                onPress={opencertificate}>
+                                <AntDesign
+                                  name="closecircle"
+                                  size={24}
+                                  color={Color.black}
+                                />
+                              </TouchableOpacity>
+                              <View>
+                                <Image
+                                  source={require('../assets/Images/C3.png')}
+                                  style={styles.CertyImg}
+                                />
+                              </View>
+                              <View style={styles.btnrow}>
+                                <View style={styles.modalbtn}>
+                                  <LeftIconButton
+                                    showLoader={false}
+                                    title={'View The Document'}
+                                    icon2={'file-document'}
+                                    color={Color.white}
+                                    backgroundColor={Color.themeblue}
+                                  />
+                                </View>
+                                <View style={styles.modalbtn}>
+                                  <LeftIconButton
+                                    showLoader={false}
+                                    title={'The Visit Certificate'}
+                                    icon2={'earth'}
+                                    color={Color.white}
+                                    backgroundColor={Color.themepink}
+                                  />
+                                </View>
 
-                    </View>
+                              </View>
+                            </View>
+                          </Modal>
+                        </List.Accordion>
+
+                      </View>
+                      : <></>}
                     {/* <View style={styles.mb10}>
                       <List.Accordion
                         title="Made in"
@@ -923,32 +963,34 @@ const Product_Detail = ({ navigation, route }) => {
                   </View>
                 </List.Section>
               </Surface>
-
             </View>
-            <View style={styles.similarItemWrapper}>
-              <View style={styles.alignSpace}>
-                <Text style={styles.sizeText}>Related Products</Text>
-                <TouchableOpacity>
-                  <Text style={styles.linkText}>See More</Text>
-                </TouchableOpacity>
+            {ProductDetails?.isRelatedProductDisplay === true ?
+              <View style={styles.similarItemWrapper}>
+                <View style={styles.alignSpace}>
+                  <Text style={styles.sizeText}>Related Products</Text>
+                  <TouchableOpacity>
+                    <Text style={styles.linkText}>See More</Text>
+                  </TouchableOpacity>
+                </View>
+                <View style={styles.SimilarData}>
+                  <FlatList
+                    horizontal={true}
+                    showsVerticalScrollIndicator={true}
+                    showsHorizontalScrollIndicator={true}
+                    keyboardDismissMode={'on-drag'}
+                    data={ProductDetails?.relatedproduct}
+                    renderItem={({ item }) => (
+                      <ProductItem item={item} onPressProduct={onCardClick} />
+                    )}
+                    keyExtractor={({ item }, index) => index.toString()}
+                  />
+                </View>
               </View>
-              <View style={styles.SimilarData}>
-                <FlatList
-                  horizontal={true}
-                  showsVerticalScrollIndicator={true}
-                  showsHorizontalScrollIndicator={true}
-                  keyboardDismissMode={'on-drag'}
-                  data={ProductDetails?.relatedproduct}
-                  renderItem={({ item }) => (
-                    <ProductItem item={item} onPressProduct={onCardClick} />
-                  )}
-                  keyExtractor={({ item }, index) => index.toString()}
-                />
-              </View>
-            </View>
+              : <></>}
             <View style={styles.alignSpace2}>
               <View style={styles.buttonContainer}>
                 <LeftIconButton
+                  showLoader={false}
                   title={'Contact the company'}
                   color={Color.white}
                   backgroundColor={Color.themeColor}

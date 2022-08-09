@@ -67,6 +67,7 @@ const ComplainProduct = ({ route, navigation }) => {
           <View style={styles.alignSpace2}>
             <View style={styles.buttonContainer}>
               <LeftIconButton
+                showLoader={false}
                 title={'Send '}
                 color={Color.white}
                 backgroundColor={Color.themeColor}

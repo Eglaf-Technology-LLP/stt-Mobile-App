@@ -331,6 +331,7 @@ const QrCode_Detail = ({ }) => {
                         <View style={styles.btnrow}>
                             <View style={styles.buttonContainer3}>
                                 <LeftIconButton
+                                    showLoader={false}
                                     title={'Open'}
                                     icon={'folderopen'}
                                     color={Color.white}
@@ -339,6 +340,7 @@ const QrCode_Detail = ({ }) => {
                             </View>
                             <View style={styles.buttonContainer3}>
                                 <LeftIconButton
+                                    showLoader={false}
                                     title={'Download'}
                                     icon={'download'}
                                     color={Color.white}
@@ -347,6 +349,7 @@ const QrCode_Detail = ({ }) => {
                             </View>
                             <View style={styles.buttonContainer3}>
                                 <LeftIconButton
+                                    showLoader={false}
                                     title={'share'}
                                     icon={'sharealt'}
                                     color={Color.white}
@@ -358,6 +361,7 @@ const QrCode_Detail = ({ }) => {
                         <View style={styles.btnrow2}>
                             <View style={styles.buttonContainer3}>
                                 <LeftIconButton
+                                    showLoader={false}
                                     title={'Copy'}
                                     icon={'copy1'}
                                     color={Color.white}

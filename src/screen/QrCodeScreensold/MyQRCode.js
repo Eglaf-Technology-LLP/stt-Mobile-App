@@ -236,6 +236,7 @@ const MyQRCode = ({ navigation }) => {
                 <View style={styles.btnrow}>
                   <View style={styles.buttonContainer3}>
                     <LeftIconButton
+                      showLoader={false}
                       title={'Open'}
                       icon={'folderopen'}
                       color={Color.white}
@@ -244,6 +245,7 @@ const MyQRCode = ({ navigation }) => {
                   </View>
                   <View style={styles.buttonContainer3}>
                     <LeftIconButton
+                      showLoader={false}
                       title={'Download'}
                       icon={'download'}
                       color={Color.white}
@@ -252,6 +254,7 @@ const MyQRCode = ({ navigation }) => {
                   </View>
                   <View style={styles.buttonContainer3}>
                     <LeftIconButton
+                      showLoader={false}
                       title={'share'}
                       icon={'sharealt'}
                       color={Color.white}
@@ -263,6 +266,7 @@ const MyQRCode = ({ navigation }) => {
                 <View style={styles.btnrow2}>
                   <View style={styles.buttonContainer3}>
                     <LeftIconButton
+                      showLoader={false}
                       title={'Copy'}
                       icon={'copy1'}
                       color={Color.white}
@@ -341,7 +345,7 @@ const styles = StyleSheet.create({
   linktext: {
     fontSize: 16,
     fontFamily: 'Poppins-Medium',
-    lineHeight:22,
+    lineHeight: 22,
     marginVertical: 10,
     color: Color.black,
   },

@@ -134,6 +134,7 @@ const Wifi = ({ navigation }) => {
             <View style={styles.ColInput1}>
               <View style={styles.buttonContainer}>
                 <LeftIconButton
+                  showLoader={false}
                   title={'Create QR Code'}
                   color={Color.white}
                   backgroundColor={Color.themeColor}
@@ -153,6 +154,7 @@ const Wifi = ({ navigation }) => {
               <View style={styles.btnrow}>
                 <View style={styles.buttonContainer3}>
                   <LeftIconButton
+                    showLoader={false}
                     title={'Download'}
                     icon={'download'}
                     color={Color.white}
@@ -161,6 +163,7 @@ const Wifi = ({ navigation }) => {
                 </View>
                 <View style={styles.buttonContainer3}>
                   <LeftIconButton
+                    showLoader={false}
                     title={'Share'}
                     icon={'sharealt'}
                     color={Color.white}
@@ -180,7 +183,7 @@ const styles = StyleSheet.create({
   checkboxcontainer: {
     width: '90%',
     flexDirection: 'row',
-    alignItems:'center',
+    alignItems: 'center',
     marginHorizontal: 17,
     marginVertical: 5,
   },
@@ -227,7 +230,7 @@ const styles = StyleSheet.create({
   icontext: {
     justifyContent: 'center',
     flexDirection: 'row',
-    alignItems:'center',
+    alignItems: 'center',
   },
   text: {
     fontSize: 20,
@@ -282,7 +285,7 @@ const styles = StyleSheet.create({
     alignContent: 'center',
   },
   Textbox: {
-    alignSelf:'center',
+    alignSelf: 'center',
     marginVertical: 5,
     paddingHorizontal: 10,
     alignContent: 'center',

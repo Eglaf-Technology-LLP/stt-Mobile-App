@@ -352,6 +352,7 @@ const MyWishList = ({ }) => {
                     <View style={styles.btnrow}>
                         <View style={styles.modalbtn}>
                             <LeftIconButton
+                                showLoader={false}
                                 title={'Open'}
                                 icon={'folderopen'}
                                 color={Color.white}
@@ -360,6 +361,7 @@ const MyWishList = ({ }) => {
                         </View>
                         <View style={styles.modalbtn}>
                             <LeftIconButton
+                                showLoader={false}
                                 title={'Download'}
                                 icon={'download'}
                                 color={Color.white}
@@ -368,6 +370,7 @@ const MyWishList = ({ }) => {
                         </View>
                         <View style={styles.modalbtn}>
                             <LeftIconButton
+                                showLoader={false}
                                 title={'Share'}
                                 icon={'sharealt'}
                                 color={Color.white}

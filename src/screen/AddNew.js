@@ -57,6 +57,8 @@ const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const AddNew = ({ route }) => {
     const [ProductID, setProductID] = useState(route.params.ProductId);
+    const [OnScanProductDetail, setOnScanProductDetail] = useState(route.params.ProductDetail);
+    // console.log('OnScanProductDetails', OnScanProductDetail)
     const navigation = useNavigation();
     const { user } = useSelector(state => state.userReducer);
     const [CItem, setCItem] = useState('');
@@ -64,7 +66,7 @@ const AddNew = ({ route }) => {
     const [CItem1, setCItem1] = useState('');
     const [Subitem1, setSubitem1] = useState('');
     const [isdone, setisdone] = useState(false);
-    const [isRefresh, SetIsRefresh] = useState(false)
+    const [isRefresh, SetIsRefresh] = useState(false);
     const [viewLoading, setViewLoading] = useState(false);
     const [StuffName, setStuffName] = useState('');
     const [StuffNameError, setStuffNameError] = useState('');
@@ -85,6 +87,8 @@ const AddNew = ({ route }) => {
     const [StuffCurrencyID, setStuffCurrencyID] = useState('');
     const [StuffCurrencyError, setStuffCurrencyIDError] = useState('');
     const [StuffImage, setStuffImage] = useState([]);
+    console.log('stuffImage', StuffImage)
+    const [StuffImage1, setStuffImage1] = useState([]);
     const [StuffFileUploadImage, setStuffFileUploadImage] = useState([]);
     const [StuffFileUploadPdf, setStuffFileUploadPdf] = useState([]);
     const [StuffImageError, setStuffImageError] = useState('');
@@ -118,6 +122,7 @@ const AddNew = ({ route }) => {
     useEffect(() => {
         GetCurrencyList();
         GetProductDetlis(ProductID);
+        OnScanProduct()
     }, []);
     const backButtonClick = () => {
         navigation.goBack()
@@ -289,6 +294,7 @@ const AddNew = ({ route }) => {
             const file = await DocumentPicker.pickMultiple({
                 type: [DocumentPicker.types.pdf],
                 copyTo: 'documentDirectory',
+                includeBase64: true,
             });
 
             if (file.length > 0) {
@@ -316,36 +322,103 @@ const AddNew = ({ route }) => {
     const onchangeStuffRemark = (e) => {
         setStuffRemark(e);
     }
+
     const fileUploadLablePost = (LabelIDObj) => {
         let retval = true;
-        if (StuffImage === '' || StuffImage === undefined || StuffImage === undefined) {
+        if (StuffImage === null || StuffImage === undefined || StuffImage === "") {
             setStuffImageError('Please Select Image')
             retval = false;
         }
         if (retval === true) {
             let temp = []
+            let temp1 = []
             if (StuffImage.length > 0) {
                 StuffImage?.forEach((item, i) => {
-                    console.log('item=>', item)
-                    let tep = {
-                        'path': item.path,
-                        'sourceURL': item.path,
-                        'data': item.data
+                    if (item.data !== null && item.data !== undefined && item.data !== "") {
+                        console.log('item=>', item)
+                        let tep = {
+                            'path': item.path,
+                            'sourceURL': item.path,
+                            'data': item.data
+                        }
+                        temp.push(tep)
                     }
-                    temp.push(tep)
+                    else {
+                        if (ProductID !== null && ProductID !== undefined && ProductID !== "") {
+                            navigation.navigate('MyStuff');
+                            cleremodel();
+                        }
+                        else {
+                            temp1.push(item.fileName)
+                        }
+                        navigation.navigate('MyStuff');
+                        cleremodel();
+                    }
+                    console.log('temp1', temp1)
                 })
             }
             console.log('temp', temp)
             let UploadModel = {
                 'TargetID': LabelIDObj,
                 'TargerType': 'articleimage',
-                'FileList': temp
+                'FileList': temp,
+                'FilePathList': temp1
             }
             let jsonStrigyfimodel = JSON.stringify(UploadModel)
             console.log('datafg', jsonStrigyfimodel)
             uploadFiles(jsonStrigyfimodel, user?.id, "")
                 .then((res) => {
                     console.log('UploadfileSrver', res?.data)
+                    if (res?.data.responseType === 'Success') {
+                        navigation.navigate('MyStuff');
+                        cleremodel();
+                    }
+                });
+        }
+    }
+    const CombineDocument = StuffFileUploadImage?.concat(StuffFileUploadPdf)
+    console.log('Combine123',CombineDocument)
+    const DocumentImageUploadPost = (LabelIDObj) => {
+        let retval = true;
+        if (CombineDocument === null || CombineDocument === undefined || CombineDocument === "") {
+            setStuffImageError('Please Select Image')
+            retval = false;
+        }
+        if (retval === true) {
+            let temp = []
+            // let temp1 = []
+            if (CombineDocument.length > 0) {
+                CombineDocument?.forEach((item, i) => {
+                    if (item.data !== null && item.data !== undefined && item.data !== "") {
+                        console.log('item=>', item)
+                        let tep = {
+                            'path': item.path,
+                            'sourceURL': item.path,
+                            'data': item.data
+                        }
+                        temp.push(tep)
+                    }
+                    else {
+                        // navigation.navigate('MyStuff');
+                        // cleremodel();
+                        // temp1.push(item.filePath)
+                    }
+                    // console.log('temp1',temp1)
+                })
+            }
+            console.log('temp', temp)
+            let UploadModel = {
+                'TargetID': LabelIDObj,
+                'TargerType': 'ArticleProductDocument',
+                'FileList': temp,
+                // 'FilePathList':temp1
+                // 'FilePathList': StuffImage
+            }
+            let jsonStrigyfimodel = JSON.stringify(UploadModel)
+            console.log('datafg', jsonStrigyfimodel)
+            uploadFiles(jsonStrigyfimodel, user?.id, "")
+                .then((res) => {
+                    console.log('DocumentUploadfileSrver', res?.data)
                     if (res?.data.responseType === 'Success') {
                         navigation.navigate('MyStuff');
                         cleremodel();
@@ -366,7 +439,11 @@ const AddNew = ({ route }) => {
     }
     const Submit = () => {
         let retval = true;
-        if (StuffCurrencyID === '' || StuffCurrencyID === undefined || StuffCurrencyID === undefined) {
+        if (StuffCurrencyID === null || StuffCurrencyID === undefined || StuffCurrencyID === "") {
+            retval = false;
+        }
+        if (StuffImage.length <= 0) {
+            setStuffImageError('Please Select Image')
             retval = false;
         }
         if (retval === true) {
@@ -391,6 +468,7 @@ const AddNew = ({ route }) => {
                 .then((res) => {
                     if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
                         fileUploadLablePost(res.data?._id);
+                        DocumentImageUploadPost(res.data?._id)
                         // cleremodel()
                         setViewLoading(false)
                     }
@@ -400,7 +478,7 @@ const AddNew = ({ route }) => {
 
                 })
                 .catch((err) => {
-                    console.log(err)
+                    // console.log(err)
                 })
         }
 
@@ -410,6 +488,7 @@ const AddNew = ({ route }) => {
         if (stuffImageList.length > 0 && i > -1) {
             stuffImageList.splice(i, 1);
             setStuffImage(stuffImageList);
+            setStuffImage1(stuffImageList);
         }
     }
     const DeleteFileUplodFile = (i) => {
@@ -433,6 +512,7 @@ const AddNew = ({ route }) => {
             if (user !== null && user !== "" && user !== undefined) {
                 getMystuffByID(user?.id, ProductIDObj, "")
                     .then((res) => {
+                        console.log("Praveen Upadhyay =>", res.data)
                         setViewLoading(false);
                         setProductDetails(res.data)
                         setStuffName(res.data?.articleName)
@@ -444,6 +524,8 @@ const AddNew = ({ route }) => {
                         setStuffPrice(res.data?.regularPrice.toString())
                         setStuffPurchaseDate(moment(res.data?.purchaseDate).format("DD-MM-YYYY"))
                         setStuffExpiryDate(moment(res.data?.warrantyExpiryDate).format("DD-MM-YYYY"))
+                        setFinalStuffPurchaseDate(res.data?.purchaseDate)
+                        setFinalStuffExpiryDate(res.data?.warrantyExpiryDate)
                         SetIsRefresh(false)
                     })
                     .catch((err) => {
@@ -459,6 +541,10 @@ const AddNew = ({ route }) => {
     const Update = (ProductObj) => {
         if (ProductObj != null && ProductObj != "" && ProductObj != "undefined")
             setViewLoading(true)
+        if (StuffImage.length <= 0) {
+            setStuffImageError('Please Select Image')
+            retval = false;
+        }
         if (user !== null && user !== "" && user !== undefined) {
             var Articlemodel = {
                 '_id': ProductObj,
@@ -479,6 +565,7 @@ const AddNew = ({ route }) => {
                 .then((res) => {
                     if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
                         fileUploadLablePost(res.data?._id)
+                        // DocumentUploadPost(res.data?._id)
                         setViewLoading(false)
                     }
                     else {
@@ -489,7 +576,21 @@ const AddNew = ({ route }) => {
                 .catch((err) => {
                 })
         }
-
+    }
+    const OnScanProduct = () => {
+        if (OnScanProductDetail !== null && OnScanProductDetail !== undefined && OnScanProductDetail !== "") {
+            setStuffName(OnScanProductDetail?.articleName)
+            setCItem1(OnScanProductDetail?.categorydetail)
+            setSubitem1(OnScanProductDetail?.subCategoryDetail)
+            setStuffImage(OnScanProductDetail?.articleImage)
+            setStuffRemark(OnScanProductDetail?.remarks)
+            setStuffCurrencyID(OnScanProductDetail?.currencyDetail._id)
+            setStuffPrice(OnScanProductDetail?.regularPrice.toString())
+            setStuffPurchaseDate(moment(OnScanProductDetail?.purchaseDate).format("DD-MM-YYYY"))
+            setStuffExpiryDate(moment(OnScanProductDetail?.warrantyExpiryDate).format("DD-MM-YYYY"))
+            setFinalStuffPurchaseDate(OnScanProductDetail?.purchaseDate)
+            setFinalStuffExpiryDate(OnScanProductDetail?.warrantyExpiryDate)
+        }
     }
     //   IAMGE
     return (
@@ -552,10 +653,10 @@ const AddNew = ({ route }) => {
                                                                 style={styles.dealImage}
                                                             />
                                                         }
-                                                        <Image
+                                                        {/* <Image
                                                             source={{ uri: Platform.OS === 'ios' ? item.sourceURL : item.path }}
                                                             style={styles.dealImage}
-                                                        />
+                                                        /> */}
                                                     </View>
                                                 })
                                                 : <>
@@ -826,7 +927,7 @@ const AddNew = ({ route }) => {
                                 {ProductID !== null && ProductID !== undefined && ProductID !== '' ?
                                     <View style={styles.buttonContainer3}>
                                         <LeftIconButton
-                                           showLoader={false}
+                                            showLoader={false}
                                             title={'Update'}
                                             color={Color.white}
                                             backgroundColor={Color.themeColor}
@@ -835,7 +936,7 @@ const AddNew = ({ route }) => {
                                     </View>
                                     : <><View style={styles.buttonContainer3}>
                                         <LeftIconButton
-                                           showLoader={false}
+                                            showLoader={false}
                                             title={'SAVE'}
                                             color={Color.white}
                                             backgroundColor={Color.themeColor}
@@ -845,7 +946,7 @@ const AddNew = ({ route }) => {
                                 }
                                 <View style={styles.buttonContainer3}>
                                     <LeftIconButton
-                                       showLoader={false}
+                                        showLoader={false}
                                         title={'Discard'}
                                         onPress={() => {
                                             navigation.navigate('MyStuff', {});

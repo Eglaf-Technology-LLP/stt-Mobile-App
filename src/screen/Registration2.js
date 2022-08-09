@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   StyleSheet,
   View,
@@ -7,20 +7,20 @@ import {
   SafeAreaView,
   Dimensions,
 } from 'react-native';
-import {ScrollView} from 'react-native-gesture-handler';
+import { ScrollView } from 'react-native-gesture-handler';
 
 // styles
 import MainStyle from '../Style/Styles';
 // components
-import {LeftIconButton,TextButton} from '../components/Button';
+import { LeftIconButton, TextButton } from '../components/Button';
 // Constants
-import {Color} from '../constants/Constants';
+import { Color } from '../constants/Constants';
 
-import {Button} from 'react-native-paper';
+import { Button } from 'react-native-paper';
 // iconsList
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 
-const Registration2 = ({navigation}) => {
+const Registration2 = ({ navigation }) => {
   const InAppRegistration = () => {
     navigation.navigate('InAppRegistration');
   };
@@ -50,18 +50,21 @@ const Registration2 = ({navigation}) => {
           />
           <View style={styles.buttonContainer}>
             <LeftIconButton
+              showLoader={false}
               title={'Sign In with Facebook'}
               color={Color.white}
               backgroundColor={'#3766C9'}
               icon={'facebook-square'}
             />
             <LeftIconButton
+              showLoader={false}
               title={' Register with Instagram'}
               color={Color.black}
               backgroundColor={Color.white}
               icon={'instagram'}
             />
             <LeftIconButton
+              showLoader={false}
               title={'In App Registration'}
               color={Color.white}
               backgroundColor={Color.themeColor}

@@ -131,6 +131,7 @@ const ContactandHelp = ({ navigation }) => {
           <View style={styles.ColInput1}>
             <View style={styles.buttonContainer}>
               <LeftIconButton
+                showLoader={false}
                 title={'Send'}
                 color={Color.white}
                 backgroundColor={Color.themeColor}
@@ -146,7 +147,7 @@ const ContactandHelp = ({ navigation }) => {
   );
 };
 const styles = StyleSheet.create({
-  titletext:{
+  titletext: {
     fontSize: 20,
     fontFamily: 'Poppins-Medium',
     color: Color.black,

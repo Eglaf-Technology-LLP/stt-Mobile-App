@@ -201,6 +201,7 @@ const InAppRegistration = ({ route, navigation }) => {
                     <View style={styles.btnrow}>
                         <View style={styles.buttonContainer}>
                             <LeftIconButton
+                                showLoader={false}
                                 title={'Register'}
                                 color={Color.white}
                                 backgroundColor={Color.themeColor}
@@ -208,6 +209,7 @@ const InAppRegistration = ({ route, navigation }) => {
                         </View>
                         <View style={styles.buttonContainer}>
                             <LeftIconButton
+                                showLoader={false}
                                 title={'Discard'}
                                 color={Color.themeColor}
                                 backgroundColor={Color.white}
@@ -224,7 +226,7 @@ const styles = StyleSheet.create({
     imgprofile: {
         height: 45,
         width: 45,
-        borderRadius:50,
+        borderRadius: 50,
     },
     searchicons: {
         height: 25,

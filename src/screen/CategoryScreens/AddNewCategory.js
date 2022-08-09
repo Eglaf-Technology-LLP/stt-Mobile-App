@@ -312,6 +312,7 @@ const AddNewCategory = ({ route }) => {
         <View style={styles.btnrow}>
           <View style={styles.buttonContainer}>
             <LeftIconButton
+              showLoader={false}
               title={'Save'}
               color={Color.white}
               backgroundColor={Color.themeColor}
@@ -320,6 +321,7 @@ const AddNewCategory = ({ route }) => {
           </View>
           <View style={styles.buttonContainer}>
             <LeftIconButton
+              showLoader={false}
               title={'Cancel'}
               color={Color.themeColor}
               backgroundColor={Color.white}

@@ -174,12 +174,12 @@ const EditReminders = ({ navigation }) => {
             </View>
             <View styles={styles.ColInput}>
               <Text style={styles.labelInput}>Add Name</Text>
-              <TextInput editable={false}  placeholder="Fabricon" placeholderTextColor={Color.black} style={styles.Textbox} />
+              <TextInput editable={false} placeholder="Fabricon" placeholderTextColor={Color.black} style={styles.Textbox} />
             </View>
             <View styles={styles.ColInput}>
               <Text style={styles.labelInput}>Category</Text>
 
-              <TextInput editable={false}  placeholder="Wife/T-Shirt" placeholderTextColor={Color.black} style={styles.Textbox} />
+              <TextInput editable={false} placeholder="Wife/T-Shirt" placeholderTextColor={Color.black} style={styles.Textbox} />
             </View>
             {/* <View>
               <Text style={styles.labelInput}>Select Date</Text>
@@ -293,6 +293,7 @@ const EditReminders = ({ navigation }) => {
             <View style={styles.btnrow}>
               <View style={styles.buttonContainer}>
                 <LeftIconButton
+                  showLoader={false}
                   title={'Save'}
                   color={Color.white}
                   backgroundColor={Color.themeColor}
@@ -300,6 +301,7 @@ const EditReminders = ({ navigation }) => {
               </View>
               <View style={styles.buttonContainer}>
                 <LeftIconButton
+                  showLoader={false}
                   title={'Discard'}
                   color={Color.themeColor}
                   backgroundColor={Color.white}
@@ -381,7 +383,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  clockripple:{
+  clockripple: {
     height: 35,
     width: 35,
     borderRadius: 50,
@@ -453,9 +455,9 @@ const styles = StyleSheet.create({
   },
   prodname: {
     fontSize: 20,
-    color:Color.black,
+    color: Color.black,
     fontFamily: 'Poppins-Medium',
-    lineHeight:28,
+    lineHeight: 28,
   },
   dealImagecontainer: {
     height: 130,
@@ -471,7 +473,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.13,
     shadowRadius: 1.62,
     shadowColor: Color.black,
-    shadowOffset: {height: 0, width: 0},
+    shadowOffset: { height: 0, width: 0 },
     shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
     shadowRadius: Platform.OS === 'android' ? 4 : 4,
     elevation: Platform.OS === 'android' ? 3 : 3,

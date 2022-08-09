@@ -185,7 +185,7 @@ const EditProfile = ({ route, navigation }) => {
     updateUserDetails(user?.id, EditProfileModel, user?.id, "")
       .then((res) => {
         console.log("updatemy res.data", res.data)
-        if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !=='') {
+        if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
           cleremodel()
           setViewLoading(false)
           navigation.navigate('Profile');
@@ -421,6 +421,7 @@ const EditProfile = ({ route, navigation }) => {
           <View style={styles.btnrow}>
             <View style={styles.buttonContainer}>
               <LeftIconButton
+                showLoader={false}
                 title={'Save'}
                 onPress={EditUserProfile}
                 color={Color.white}
@@ -429,6 +430,7 @@ const EditProfile = ({ route, navigation }) => {
             </View>
             <View style={styles.buttonContainer}>
               <LeftIconButton
+                showLoader={false}
                 title={'Discard'}
                 onPress={() => navigation.navigate('Profile', {})}
                 color={Color.themeColor}

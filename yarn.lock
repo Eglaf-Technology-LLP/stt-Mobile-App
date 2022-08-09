@@ -5722,6 +5722,11 @@
     "error-ex" "^1.3.1"
     "json-parse-better-errors" "^1.0.1"
 
+"parse5@^1.4.1":
+  "integrity" "sha512-w2jx/0tJzvgKwZa58sj2vAYq/S/K1QJfIB3cWYea/Iu1scFPDQQ3IQiVZTHWtRBwAjv2Yd7S/xeZf3XqLDb3bA=="
+  "resolved" "https://registry.npmjs.org/parse5/-/parse5-1.5.1.tgz"
+  "version" "1.5.1"
+
 "parse5@6.0.1":
   "integrity" "sha512-Ofn/CTFzRGTTxwpNEs9PP93gXShHcTq255nzRYSKe8AkVpZY7e1fpmTfOyoIvjP5HG7Z2ZM7VS9PPhQGW2pOpw=="
   "resolved" "https://registry.npmjs.org/parse5/-/parse5-6.0.1.tgz"
@@ -6086,6 +6091,13 @@
     "prop-types" "^15.7.2"
     "qs" "~6.9.1"
 
+"react-native-html-to-text@^0.0.5":
+  "integrity" "sha512-vOpeuPd3PW4RZQfBydFBww2p2GZrduZknXFbHlC0IKHNdwkHTrMH6PqwBcuFKxrabbt8Q3L4aFCO+4qkKzy11w=="
+  "resolved" "https://registry.npmjs.org/react-native-html-to-text/-/react-native-html-to-text-0.0.5.tgz"
+  "version" "0.0.5"
+  dependencies:
+    "parse5" "^1.4.1"
+
 "react-native-image-crop-picker@^0.37.2":
   "integrity" "sha512-YwZXW21Km8+3tSt0smTaLVgY4398c0/OJcpcH6EP0JDOt1BNNxl/R8m6qdvnwdXdIoa0CCnMVW6TL9IN5ia9OA=="
   "resolved" "https://registry.npmjs.org/react-native-image-crop-picker/-/react-native-image-crop-picker-0.37.2.tgz"
@@ -6185,10 +6197,10 @@
   "resolved" "https://registry.npmjs.org/react-native-permissions/-/react-native-permissions-3.2.0.tgz"
   "version" "3.2.0"
 
-"react-native-qrcode-scanner@^1.5.4":
-  "integrity" "sha512-FqY6C+vi+1u7XUunCfCBoBGTjEhK9mIOhthOBgmCWH2xAXZkytrRV7ycCmnkTIFMqOIWzomlfSc7l+2vF01BzA=="
-  "resolved" "https://registry.npmjs.org/react-native-qrcode-scanner/-/react-native-qrcode-scanner-1.5.4.tgz"
-  "version" "1.5.4"
+"react-native-qrcode-scanner@^1.5.5":
+  "integrity" "sha512-il79uStkFqUvofqXJQfOL30qgQyU17MUKxj7IGHv6oT2OxIY/vutTwuPPDbsivtv0yTMHP4dGx/79oys4eAuNw=="
+  "resolved" "https://registry.npmjs.org/react-native-qrcode-scanner/-/react-native-qrcode-scanner-1.5.5.tgz"
+  "version" "1.5.5"
   dependencies:
     "@react-native-async-storage/async-storage" "^1.13.4"
     "prop-types" "^15.5.10"

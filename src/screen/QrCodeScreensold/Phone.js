@@ -72,6 +72,7 @@ const Phone = ({ navigation }) => {
           <View style={styles.ColInput1}>
             <View style={styles.buttonContainer}>
               <LeftIconButton
+                showLoader={false}
                 title={'Create QR Code'}
                 color={Color.white}
                 backgroundColor={Color.themeColor}
@@ -91,6 +92,7 @@ const Phone = ({ navigation }) => {
             <View style={styles.btnrow}>
               <View style={styles.buttonContainer3}>
                 <LeftIconButton
+                  showLoader={false}
                   title={'Download'}
                   icon={'download'}
                   color={Color.white}
@@ -99,6 +101,7 @@ const Phone = ({ navigation }) => {
               </View>
               <View style={styles.buttonContainer3}>
                 <LeftIconButton
+                  showLoader={false}
                   title={'Share'}
                   icon={'sharealt'}
                   color={Color.white}
@@ -178,7 +181,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   buttonContainer3: {
-   marginHorizontal: 7,
+    marginHorizontal: 7,
   },
   ColInput1: {
     alignItems: 'center',

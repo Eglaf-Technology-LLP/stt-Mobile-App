@@ -69,6 +69,7 @@ const Url = ({ navigation }) => {
           <View style={styles.ColInput1}>
             <View style={styles.buttonContainer}>
               <LeftIconButton
+                showLoader={false}
                 title={'Create QR Code'}
                 color={Color.white}
                 backgroundColor={Color.themeColor}
@@ -88,6 +89,7 @@ const Url = ({ navigation }) => {
             <View style={styles.btnrow}>
               <View style={styles.buttonContainer3}>
                 <LeftIconButton
+                  showLoader={false}
                   title={'Download'}
                   icon={'download'}
                   color={Color.white}
@@ -96,6 +98,7 @@ const Url = ({ navigation }) => {
               </View>
               <View style={styles.buttonContainer3}>
                 <LeftIconButton
+                  showLoader={false}
                   title={'Share'}
                   icon={'sharealt'}
                   color={Color.white}

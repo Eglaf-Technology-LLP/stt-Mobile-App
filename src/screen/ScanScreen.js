@@ -69,6 +69,7 @@ const ScanScreen = ({ navigation }) => {
               color={Color.white}
               backgroundColor={Color.themeColor}
               onPress={Scan}
+              showLoader={false}
             />
           </View>
         </View>

@@ -21,6 +21,8 @@ import com.reactcommunity.rndatetimepicker.RNDateTimePickerPackage;
 import org.reactnative.camera.RNCameraPackage;
 // react-native-document-picker
 import com.reactnativedocumentpicker.DocumentPickerPackage;
+// react-native-fs
+import com.rnfs.RNFSPackage;
 // react-native-gesture-handler
 import com.swmansion.gesturehandler.react.RNGestureHandlerPackage;
 // react-native-image-crop-picker
@@ -89,6 +91,7 @@ public class PackageList {
       new RNDateTimePickerPackage(),
       new RNCameraPackage(),
       new DocumentPickerPackage(),
+      new RNFSPackage(),
       new RNGestureHandlerPackage(),
       new PickerPackage(),
       new RNPermissionsPackage(),

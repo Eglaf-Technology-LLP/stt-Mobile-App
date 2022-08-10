@@ -23,19 +23,21 @@ const Logout = ({route}) => {
     let navigation = useNavigation()
     const { isSurvey, user } = useSelector(state => state.userReducer)
 
-    const mapDispatchToProps = async (value) => {
-        dispatch({ type: 'update_redux', payload: value });
-    };
+   
+    useEffect(() => {
+        onLogout()
+    }, [])
     const onLogout = async () => {
         await mapDispatchToProps({ user: null })
         navigation.navigate('Login')
     }
-    useEffect(() => {
-        onLogout()
-    }, [])
+    const mapDispatchToProps = async (value) => {
+        dispatch({ type: 'update_redux', payload: value });
+    };
+    
     return (
         <View style={styles.container}>
-            <ActivityIndicator color={Color.darkgray} size={60} />
+            {/* <ActivityIndicator color={Color.darkgray} size={60} /> */}
 
         </View>
     )

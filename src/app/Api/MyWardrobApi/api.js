@@ -33,7 +33,7 @@ export const deleteWalletProduct = async (userID, PID, Token) => {
         throw e.response
     }
 }
-export const walletproductdetails = async (userID, PID, searchString, SubCategoryIds, Token) => {
+export const walletproductdetails = async (userID,PID,searchString,SubCategoryIds,Token) => {
     var url = baseURL + WalletProductdetails + PID + "&searchString=" + searchString ;
     console.log("Url =>", url)
     const config = {

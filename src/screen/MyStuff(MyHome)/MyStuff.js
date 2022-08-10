@@ -116,9 +116,6 @@ const MyStuff = ({ route }) => {
     navigation.navigate('AddMyReminders', { Productid });
     // navigation.navigate('AddMyReminders', { ReminderId });
   }
-  // const GoAddReminder = (ReminderId) => {
-  //   navigation.navigate('AddMyReminders', { ReminderId });
-  // }
   const GetProductList = () => {
     setProductList([]);
     if (user !== null && user !== "" && user !== undefined) {
@@ -127,9 +124,9 @@ const MyStuff = ({ route }) => {
       getallmystuff(searchStringProduct, user?.id, "", selectedCategoryList)
         .then((res) => {
           SetIsRefresh(false)
-          setViewLoading(false);
           // console.log("My Stuff res.data-", res.data)
           setProductList(res.data);
+          setViewLoading(false);
         })
         .catch((err) => {
           setViewLoading(false);

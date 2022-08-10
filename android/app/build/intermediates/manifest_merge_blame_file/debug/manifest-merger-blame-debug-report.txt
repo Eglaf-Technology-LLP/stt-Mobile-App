@@ -37,130 +37,129 @@
 23    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
 23-->[com.facebook.flipper:flipper:0.99.0] C:\Users\pande\.gradle\caches\transforms-3\2f5725507f1929c6ddf8255f0bef77bd\transformed\jetified-flipper-0.99.0\AndroidManifest.xml:16:5-76
 23-->[com.facebook.flipper:flipper:0.99.0] C:\Users\pande\.gradle\caches\transforms-3\2f5725507f1929c6ddf8255f0bef77bd\transformed\jetified-flipper-0.99.0\AndroidManifest.xml:16:22-73
-24
-25    <uses-feature
-25-->[:react-native-camera] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-camera\android\build\intermediates\merged_manifest\generalDebug\AndroidManifest.xml:14:5-16:36
-26        android:name="android.hardware.camera.autofocus"
-26-->[:react-native-camera] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-camera\android\build\intermediates\merged_manifest\generalDebug\AndroidManifest.xml:15:9-57
-27        android:required="false" />
-27-->[:react-native-camera] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-camera\android\build\intermediates\merged_manifest\generalDebug\AndroidManifest.xml:16:9-33
-28
-29    <queries>
-29-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:9:5-13:15
-30        <intent>
-30-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:10:9-12:18
-31            <action android:name="android.media.action.IMAGE_CAPTURE" />
-31-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:11:13-73
-31-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:11:21-70
-32        </intent>
-33    </queries>
-34
-35    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-35-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:15:5-81
-35-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:15:22-78
-36
-37    <application
-37-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:11:5-29:19
-38        android:name="com.stt.MainApplication"
-38-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:12:7-38
-39        android:allowBackup="false"
-39-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:16:7-34
-40        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-40-->[androidx.core:core:1.6.0] C:\Users\pande\.gradle\caches\transforms-3\5efa136d6b7a2c594211658eacead3c1\transformed\core-1.6.0\AndroidManifest.xml:24:18-86
-41        android:debuggable="true"
-42        android:icon="@mipmap/ic_launcher"
-42-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:14:7-41
-43        android:label="@string/app_name"
-43-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:13:7-39
-44        android:roundIcon="@mipmap/ic_launcher_round"
-44-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:15:7-52
-45        android:theme="@style/AppTheme"
-45-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:17:7-38
-46        android:usesCleartextTraffic="true" >
-46-->D:\github\SttLatest\stt-Mobile-App\android\app\src\debug\AndroidManifest.xml:8:9-44
-47        <activity android:name="com.facebook.react.devsupport.DevSettingsActivity" />
-47-->D:\github\SttLatest\stt-Mobile-App\android\app\src\debug\AndroidManifest.xml:11:9-86
-47-->D:\github\SttLatest\stt-Mobile-App\android\app\src\debug\AndroidManifest.xml:11:19-83
-48        <activity
-48-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:18:7-28:18
-49            android:name="com.stt.MainActivity"
-49-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:19:9-37
-50            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|uiMode"
-50-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:21:9-86
-51            android:label="@string/app_name"
-51-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:20:9-41
-52            android:launchMode="singleTask"
-52-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:22:9-40
-53            android:windowSoftInputMode="adjustResize" >
-53-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:23:9-51
-54            <intent-filter>
-54-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:24:9-27:25
-55                <action android:name="android.intent.action.MAIN" />
-55-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:25:13-65
-55-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:25:21-62
-56
-57                <category android:name="android.intent.category.LAUNCHER" />
-57-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:26:13-73
-57-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:26:23-70
-58            </intent-filter>
-59        </activity>
-60
-61        <provider
-61-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:10:9-18:20
-62            android:name="com.reactnativecommunity.webview.RNCWebViewFileProvider"
-62-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:11:13-83
-63            android:authorities="com.stt.fileprovider"
-63-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:12:13-64
-64            android:exported="false"
-64-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:13:13-37
-65            android:grantUriPermissions="true" >
-65-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:14:13-47
-66            <meta-data
-66-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:15:13-17:63
-67                android:name="android.support.FILE_PROVIDER_PATHS"
-67-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:16:17-67
-68                android:resource="@xml/file_provider_paths" />
-68-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:17:17-60
-69        </provider>
-70        <provider
-70-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:18:9-26:20
-71            android:name="androidx.core.content.FileProvider"
-71-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:19:13-62
-72            android:authorities="com.stt.provider"
-72-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:20:13-60
-73            android:exported="false"
-73-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:21:13-37
-74            android:grantUriPermissions="true" >
-74-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:22:13-47
-75            <meta-data
-75-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:15:13-17:63
-76                android:name="android.support.FILE_PROVIDER_PATHS"
-76-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:16:17-67
-77                android:resource="@xml/provider_paths" />
-77-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:17:17-60
-78        </provider>
-79
-80        <activity
-80-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:28:9-30:72
-81            android:name="com.yalantis.ucrop.UCropActivity"
-81-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:29:13-60
-82            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
-82-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:30:13-69
-83        <activity
-83-->[com.google.android.gms:play-services-base:16.0.1] C:\Users\pande\.gradle\caches\transforms-3\4823338223a82e3c81f155beaf637ca8\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:23:9-26:75
-84            android:name="com.google.android.gms.common.api.GoogleApiActivity"
-84-->[com.google.android.gms:play-services-base:16.0.1] C:\Users\pande\.gradle\caches\transforms-3\4823338223a82e3c81f155beaf637ca8\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:24:13-79
-85            android:exported="false"
-85-->[com.google.android.gms:play-services-base:16.0.1] C:\Users\pande\.gradle\caches\transforms-3\4823338223a82e3c81f155beaf637ca8\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:25:13-37
-86            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-86-->[com.google.android.gms:play-services-base:16.0.1] C:\Users\pande\.gradle\caches\transforms-3\4823338223a82e3c81f155beaf637ca8\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:26:13-72
-87
-88        <meta-data
-88-->[com.google.android.gms:play-services-basement:16.1.0] C:\Users\pande\.gradle\caches\transforms-3\78d25717367f7afda2d3cc06a91f95cb\transformed\jetified-play-services-basement-16.1.0\AndroidManifest.xml:23:9-25:69
-89            android:name="com.google.android.gms.version"
-89-->[com.google.android.gms:play-services-basement:16.1.0] C:\Users\pande\.gradle\caches\transforms-3\78d25717367f7afda2d3cc06a91f95cb\transformed\jetified-play-services-basement-16.1.0\AndroidManifest.xml:24:13-58
-90            android:value="@integer/google_play_services_version" />
-90-->[com.google.android.gms:play-services-basement:16.1.0] C:\Users\pande\.gradle\caches\transforms-3\78d25717367f7afda2d3cc06a91f95cb\transformed\jetified-play-services-basement-16.1.0\AndroidManifest.xml:25:13-66
-91    </application>
-92
-93</manifest>
+24    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+24-->[:react-native-fs] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-fs\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:9:5-81
+24-->[:react-native-fs] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-fs\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:9:22-78
+25
+26    <uses-feature
+26-->[:react-native-camera] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-camera\android\build\intermediates\merged_manifest\generalDebug\AndroidManifest.xml:14:5-16:36
+27        android:name="android.hardware.camera.autofocus"
+27-->[:react-native-camera] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-camera\android\build\intermediates\merged_manifest\generalDebug\AndroidManifest.xml:15:9-57
+28        android:required="false" />
+28-->[:react-native-camera] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-camera\android\build\intermediates\merged_manifest\generalDebug\AndroidManifest.xml:16:9-33
+29
+30    <queries>
+30-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:9:5-13:15
+31        <intent>
+31-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:10:9-12:18
+32            <action android:name="android.media.action.IMAGE_CAPTURE" />
+32-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:11:13-73
+32-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:11:21-70
+33        </intent>
+34    </queries>
+35
+36    <application
+36-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:11:5-29:19
+37        android:name="com.stt.MainApplication"
+37-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:12:7-38
+38        android:allowBackup="false"
+38-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:16:7-34
+39        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+39-->[androidx.core:core:1.6.0] C:\Users\pande\.gradle\caches\transforms-3\5efa136d6b7a2c594211658eacead3c1\transformed\core-1.6.0\AndroidManifest.xml:24:18-86
+40        android:debuggable="true"
+41        android:icon="@mipmap/ic_launcher"
+41-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:14:7-41
+42        android:label="@string/app_name"
+42-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:13:7-39
+43        android:roundIcon="@mipmap/ic_launcher_round"
+43-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:15:7-52
+44        android:theme="@style/AppTheme"
+44-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:17:7-38
+45        android:usesCleartextTraffic="true" >
+45-->D:\github\SttLatest\stt-Mobile-App\android\app\src\debug\AndroidManifest.xml:8:9-44
+46        <activity android:name="com.facebook.react.devsupport.DevSettingsActivity" />
+46-->D:\github\SttLatest\stt-Mobile-App\android\app\src\debug\AndroidManifest.xml:11:9-86
+46-->D:\github\SttLatest\stt-Mobile-App\android\app\src\debug\AndroidManifest.xml:11:19-83
+47        <activity
+47-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:18:7-28:18
+48            android:name="com.stt.MainActivity"
+48-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:19:9-37
+49            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|uiMode"
+49-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:21:9-86
+50            android:label="@string/app_name"
+50-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:20:9-41
+51            android:launchMode="singleTask"
+51-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:22:9-40
+52            android:windowSoftInputMode="adjustResize" >
+52-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:23:9-51
+53            <intent-filter>
+53-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:24:9-27:25
+54                <action android:name="android.intent.action.MAIN" />
+54-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:25:13-65
+54-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:25:21-62
+55
+56                <category android:name="android.intent.category.LAUNCHER" />
+56-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:26:13-73
+56-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:26:23-70
+57            </intent-filter>
+58        </activity>
+59
+60        <provider
+60-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:10:9-18:20
+61            android:name="com.reactnativecommunity.webview.RNCWebViewFileProvider"
+61-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:11:13-83
+62            android:authorities="com.stt.fileprovider"
+62-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:12:13-64
+63            android:exported="false"
+63-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:13:13-37
+64            android:grantUriPermissions="true" >
+64-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:14:13-47
+65            <meta-data
+65-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:15:13-17:63
+66                android:name="android.support.FILE_PROVIDER_PATHS"
+66-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:16:17-67
+67                android:resource="@xml/file_provider_paths" />
+67-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:17:17-60
+68        </provider>
+69        <provider
+69-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:18:9-26:20
+70            android:name="androidx.core.content.FileProvider"
+70-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:19:13-62
+71            android:authorities="com.stt.provider"
+71-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:20:13-60
+72            android:exported="false"
+72-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:21:13-37
+73            android:grantUriPermissions="true" >
+73-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:22:13-47
+74            <meta-data
+74-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:15:13-17:63
+75                android:name="android.support.FILE_PROVIDER_PATHS"
+75-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:16:17-67
+76                android:resource="@xml/provider_paths" />
+76-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:17:17-60
+77        </provider>
+78
+79        <activity
+79-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:28:9-30:72
+80            android:name="com.yalantis.ucrop.UCropActivity"
+80-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:29:13-60
+81            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+81-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:30:13-69
+82        <activity
+82-->[com.google.android.gms:play-services-base:16.0.1] C:\Users\pande\.gradle\caches\transforms-3\4823338223a82e3c81f155beaf637ca8\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:23:9-26:75
+83            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+83-->[com.google.android.gms:play-services-base:16.0.1] C:\Users\pande\.gradle\caches\transforms-3\4823338223a82e3c81f155beaf637ca8\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:24:13-79
+84            android:exported="false"
+84-->[com.google.android.gms:play-services-base:16.0.1] C:\Users\pande\.gradle\caches\transforms-3\4823338223a82e3c81f155beaf637ca8\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:25:13-37
+85            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+85-->[com.google.android.gms:play-services-base:16.0.1] C:\Users\pande\.gradle\caches\transforms-3\4823338223a82e3c81f155beaf637ca8\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:26:13-72
+86
+87        <meta-data
+87-->[com.google.android.gms:play-services-basement:16.1.0] C:\Users\pande\.gradle\caches\transforms-3\78d25717367f7afda2d3cc06a91f95cb\transformed\jetified-play-services-basement-16.1.0\AndroidManifest.xml:23:9-25:69
+88            android:name="com.google.android.gms.version"
+88-->[com.google.android.gms:play-services-basement:16.1.0] C:\Users\pande\.gradle\caches\transforms-3\78d25717367f7afda2d3cc06a91f95cb\transformed\jetified-play-services-basement-16.1.0\AndroidManifest.xml:24:13-58
+89            android:value="@integer/google_play_services_version" />
+89-->[com.google.android.gms:play-services-basement:16.1.0] C:\Users\pande\.gradle\caches\transforms-3\78d25717367f7afda2d3cc06a91f95cb\transformed\jetified-play-services-basement-16.1.0\AndroidManifest.xml:25:13-66
+90    </application>
+91
+92</manifest>

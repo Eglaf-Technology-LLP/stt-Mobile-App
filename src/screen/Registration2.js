@@ -7,7 +7,7 @@ import {
   SafeAreaView,
   Dimensions,
 } from 'react-native';
-import { ScrollView } from 'react-native-gesture-handler';
+
 
 // styles
 import MainStyle from '../Style/Styles';
@@ -16,14 +16,17 @@ import { LeftIconButton, TextButton } from '../components/Button';
 // Constants
 import { Color } from '../constants/Constants';
 
-import { Button } from 'react-native-paper';
-// iconsList
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import { useNavigation } from '@react-navigation/native';
 
-const Registration2 = ({ navigation }) => {
+const Registration2 = ({ route }) => {
+  let navigation = useNavigation();
   const InAppRegistration = () => {
     navigation.navigate('InAppRegistration');
   };
+  const Gotologin = () => {
+    navigation.navigate('Login');
+  }
+
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
       <View style={styles.container}>
@@ -72,6 +75,12 @@ const Registration2 = ({ navigation }) => {
               onPress={InAppRegistration}
             />
           </View>
+          <Text
+            style={styles.registerTextStyle}
+            onPress={Gotologin}
+          >
+            Already Registered? Click here to login
+          </Text>
         </View>
       </View>
     </SafeAreaView>

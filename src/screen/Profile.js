@@ -46,51 +46,50 @@ const Profile = ({ route, navigation }) => {
   const [isRefresh, SetIsRefresh] = useState(false)
   const [viewLoading, setViewLoading] = useState(false);
   const [userDetails, setUserDetails] = useState('')
-  // console.log('ProfileData', user)
+  console.log('ProfileData', user)
   const backButtonClick = () => {
     navigation.goBack()
   }
-  useEffect(() => {
-    GetUserDetails();
-    const unsubscribe = navigation.addListener('focus', () => {
-      GetUserDetails();
-    });
+  // useEffect(() => {
+  //   GetUserDetails();
+  //   const unsubscribe = navigation.addListener('focus', () => {
+  //     GetUserDetails();
+  //   });
 
-    return unsubscribe;
-    //GetProductList();
-  }, []);
+  //   return unsubscribe;
+  //   //GetProductList();
+  // }, []);
 const UpdateProfile = (UserId) =>{
   console.log('UserId')
   navigation.navigate('EditProfile', {UserId})
 }
-  const GetUserDetails = () => {
-    setUserDetails('');
-    if (user !== null && user !== "" && user !== undefined) {
-      setViewLoading(true);
-      console.log("user=>", user?.id)
-      getUserDetail(user?.id, user?.id, "")
-        .then((res) => {
-          SetIsRefresh(false)
-          setViewLoading(false);
-          console.log("User-Details", res.data)
-          setUserDetails(res.data);
-          console.log('setUserDetails',userDetails)
-        })
-        .catch((err) => {
-          setViewLoading(false);
-          SetIsRefresh(false)
-          setUserDetails('');
-          console.log("My Stuff=>", err)
-        })
-    }
-    else {
-      GetUserDetails(false);
-      SetIsRefresh(false)
-    }
-  }
+  // const GetUserDetails = () => {
+  //   setUserDetails('');
+  //   if (user !== null && user !== "" && user !== undefined) {
+  //     setViewLoading(true);
+  //     console.log("user=>", user?.id)
+  //     getUserDetail(user?.id, user?.id, "")
+  //       .then((res) => {
+  //         SetIsRefresh(false)
+  //         setViewLoading(false);
+  //         console.log("User-Details", res.data)
+  //         setUserDetails(res.data);
+  //         console.log('setUserDetails',userDetails)
+  //       })
+  //       .catch((err) => {
+  //         setViewLoading(false);
+  //         SetIsRefresh(false)
+  //         setUserDetails('');
+  //         console.log("My Stuff=>", err)
+  //       })
+  //   }
+  //   else {
+  //     GetUserDetails(false);
+  //     SetIsRefresh(false)
+  //   }
+  // }
   const onRefresh = React.useCallback(() => {
     SetIsRefresh(true)
-    GetUserDetails()
   }, []);
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
@@ -130,14 +129,14 @@ const UpdateProfile = (UserId) =>{
             <View style={styles.Textbox1}>
               <Image
                 // source={require('../assets/Images/profile-2.jpg')}
-                source={{ uri: baseURL + user?.userImage }}
+                source={{ uri: baseURL + user?.profilePicture }}
                 style={styles.mainimg}
               />
             </View>
             </View>
             <View style={{width:'50%', justifyContent:'center'}}>
             {/* <Text style={styles.labelInput1}>Martha Ebni</Text> */}
-            <Text style={styles.labelInput1}>{userDetails.name}</Text>
+            <Text style={styles.labelInput1}>{user?.name}</Text>
           </View>
           </View>
           <View style={styles.ColInput}>
@@ -145,7 +144,7 @@ const UpdateProfile = (UserId) =>{
 
             <View style={styles.Textbox}>
               {/* <Text>martha@gmail.com</Text> */}
-              <Text>{userDetails.email}</Text>
+              <Text>{user?.email}</Text>
             </View>
           </View>
           <View style={styles.ColInput}>
@@ -153,7 +152,7 @@ const UpdateProfile = (UserId) =>{
 
             <View style={styles.Textbox}>
               {/* <Text>ZhfpoH OIHJP</Text> */}
-              <Text>{userDetails.password}</Text>
+              <Text>{user?.password}</Text>
             </View>
           </View>
           <View style={styles.ColInput}>
@@ -161,7 +160,7 @@ const UpdateProfile = (UserId) =>{
 
             <View style={styles.Textbox}>
               {/* <Text>+49 151 8619 954</Text> */}
-              <Text>{userDetails.contactNo}</Text>
+              <Text>{user?.contactNo}</Text>
             </View>
           </View>
           <View style={styles.ColInput}>
@@ -169,7 +168,7 @@ const UpdateProfile = (UserId) =>{
 
             <View style={styles.Textbox}>
               {/* <Text>Female</Text> */}
-              <Text>{userDetails.gender}</Text>
+              <Text>{user?.gender}</Text>
             </View>
           </View>
           <View style={styles.ColInput}>
@@ -177,7 +176,7 @@ const UpdateProfile = (UserId) =>{
 
             <View style={styles.Textbox}>
               {/* <Text>15.25.1985</Text> */}
-              <Text>{moment(userDetails.dob).format("DD-MM-YYYY")}</Text>
+              <Text>{moment(user?.dob).format("DD-MM-YYYY")}</Text>
             </View>
           </View>
         </View>

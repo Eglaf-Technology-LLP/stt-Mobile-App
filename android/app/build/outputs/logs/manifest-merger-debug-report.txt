@@ -9,6 +9,7 @@ MERGED from [com.facebook.flipper:flipper:0.99.0] C:\Users\pande\.gradle\caches\
 MERGED from [com.facebook.flipper:flipper-network-plugin:0.99.0] C:\Users\pande\.gradle\caches\transforms-3\2c29b736c8f2a9d82fade7115b471d70\transformed\jetified-flipper-network-plugin-0.99.0\AndroidManifest.xml:8:1-15:12
 MERGED from [com.facebook.flipper:flipper-fresco-plugin:0.99.0] C:\Users\pande\.gradle\caches\transforms-3\e3a733608d857c466939da27af54ba77\transformed\jetified-flipper-fresco-plugin-0.99.0\AndroidManifest.xml:8:1-15:12
 MERGED from [:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-21:12
+MERGED from [:react-native-fs] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-fs\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-11:12
 MERGED from [:react-native-async-storage_async-storage] D:\github\SttLatest\stt-Mobile-App\node_modules\@react-native-async-storage\async-storage\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-9:12
 MERGED from [:react-native-community_checkbox] D:\github\SttLatest\stt-Mobile-App\node_modules\@react-native-community\checkbox\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-9:12
 MERGED from [:react-native-community_datetimepicker] D:\github\SttLatest\stt-Mobile-App\node_modules\@react-native-community\datetimepicker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-11:12
@@ -240,6 +241,8 @@ MERGED from [com.facebook.flipper:flipper-fresco-plugin:0.99.0] C:\Users\pande\.
 MERGED from [com.facebook.flipper:flipper-fresco-plugin:0.99.0] C:\Users\pande\.gradle\caches\transforms-3\e3a733608d857c466939da27af54ba77\transformed\jetified-flipper-fresco-plugin-0.99.0\AndroidManifest.xml:11:5-13:41
 MERGED from [:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
 MERGED from [:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
+MERGED from [:react-native-fs] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-fs\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
+MERGED from [:react-native-fs] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-fs\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
 MERGED from [:react-native-async-storage_async-storage] D:\github\SttLatest\stt-Mobile-App\node_modules\@react-native-async-storage\async-storage\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
 MERGED from [:react-native-async-storage_async-storage] D:\github\SttLatest\stt-Mobile-App\node_modules\@react-native-async-storage\async-storage\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
 MERGED from [:react-native-community_checkbox] D:\github\SttLatest\stt-Mobile-App\node_modules\@react-native-community\checkbox\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
@@ -450,6 +453,12 @@ ADDED from [:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modul
 		ADDED from [:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:17:17-60
 	android:name
 		ADDED from [:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:16:17-67
+uses-permission#android.permission.WRITE_EXTERNAL_STORAGE
+ADDED from [:react-native-fs] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-fs\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:9:5-81
+MERGED from [:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:15:5-81
+MERGED from [:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:15:5-81
+	android:name
+		ADDED from [:react-native-fs] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-fs\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:9:22-78
 uses-feature#android.hardware.camera.autofocus
 ADDED from [:react-native-camera] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-camera\android\build\intermediates\merged_manifest\generalDebug\AndroidManifest.xml:14:5-16:36
 	android:required
@@ -464,10 +473,6 @@ action#android.media.action.IMAGE_CAPTURE
 ADDED from [:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:11:13-73
 	android:name
 		ADDED from [:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:11:21-70
-uses-permission#android.permission.WRITE_EXTERNAL_STORAGE
-ADDED from [:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:15:5-81
-	android:name
-		ADDED from [:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:15:22-78
 provider#androidx.core.content.FileProvider
 ADDED from [:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:18:9-26:20
 	android:grantUriPermissions

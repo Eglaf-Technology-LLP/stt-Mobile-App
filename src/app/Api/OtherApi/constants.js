@@ -12,3 +12,8 @@ export const GetAllArticleSegmentList ='api/ArticleProductSegment?articleProduct
 
 //Upoload file
 export const UploadFiles = 'api/FileUpload/AppCreate'
+export const DeleteUploadedFile = 'api/FileUpload/AppDelete?id='
+
+//Registration App
+
+export const RegistrationApp = 'api/UserCompany/AppCreate'

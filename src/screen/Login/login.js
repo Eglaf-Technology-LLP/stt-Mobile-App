@@ -51,10 +51,13 @@ const login = ({ route }) => {
                     mapDispatchToProps({ user: res.data })
                     GotoHome()
                 }
+                else {
+                    Alert.alert('Your Email And Password Incorrect');
+                }
             })
             .catch((err) => {
                 if (err?.data?.status === 404) {
-                    alert('Your Email And Password Incorrect');
+                    Alert.alert('Your Email And Password Incorrect');
                 }
                 console.log(err.data)
             })
@@ -65,8 +68,8 @@ const login = ({ route }) => {
     };
 
     useEffect(() => {
-        console.log("ShowSlider " , showSlider)
-        console.log("user " , user)
+        console.log("ShowSlider ", showSlider)
+        console.log("user ", user)
         if (user) {
             navigation.navigate('SideDrower')
         }

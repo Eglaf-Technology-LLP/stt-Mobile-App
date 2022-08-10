@@ -51,6 +51,7 @@ import SaveProduct from '../screen/ScanHistoryScreen/SaveProduct';
 import AddNew from '../screen/AddNew';
 import MyStuff from '../screen/MyStuff(MyHome)/MyStuff';
 import Notification from '../screen/Notification';
+import Chat from '../screen/chat';
 import Message from '../screen/Message';
 import Mystuff_Detail from '../screen/MyStuff(MyHome)/Mystuff_Detail';
 import QrCode_Detail from '../screen/MyStuff(MyHome)/QrCode_Detail';
@@ -1004,6 +1005,30 @@ export const MyHomeStackScreen = ({ navigation }) => (
     <MyHomeStack.Screen
       name="Notification"
       component={Notification}
+      options={{
+        title: '',
+        headerLeft: () => (
+          <NavigationDrawerStructure navigationProps={navigation} />
+        ),
+        headerRight: () => (
+          <View style={{ flexDirection: 'row', marginRight: 10 }}>
+            <TouchableOpacity
+              style={{ paddingHorizontal: 13, marginTop: 5 }}
+              onPress={() => {
+                navigation.navigate('MyHome');
+              }}>
+              <Image
+                source={require('../assets/Images/Sttlogo.png')}
+                style={styles.logoimg}
+              />
+            </TouchableOpacity>
+          </View>
+        ),
+      }}
+    />
+      <MyHomeStack.Screen
+      name="chat"
+      component={Chat}
       options={{
         title: '',
         headerLeft: () => (

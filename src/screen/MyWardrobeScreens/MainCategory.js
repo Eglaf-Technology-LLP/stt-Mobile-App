@@ -188,11 +188,14 @@ const MainCategory = ({ route }) => {
   }, []);
   const GetProductList = async (ID) => {
     console.log("id",ID)
+    let SubCategoryList =[]
+    let jsonStrigyfimodel = JSON.stringify(SubCategoryList)
+    console.log('jsonStrigyfimodel',jsonStrigyfimodel)
     setProductData();
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(false);
-      console.log("user=>", user?._id)
-      walletproductdetails(user?._id , ID , "" ,"","")
+      console.log("user=>", user?.id)
+      walletproductdetails(user?.id, ID ,"",jsonStrigyfimodel,"")
         .then((res) => {
           SetIsRefresh(false)
           setViewLoading(false);

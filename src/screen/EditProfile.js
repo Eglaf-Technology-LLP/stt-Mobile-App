@@ -38,6 +38,7 @@ import { baseURL } from "../../config";
 import { useSelector, useDispatch } from 'react-redux';
 import Loader from '../components/Loader';
 import { updateUserDetails, getUserDetail } from '../app/Api/Setting/api'
+import { uploadFiles } from '../app/Api/OtherApi/api'
 
 const data = [
   { label: 'Male', value: 'Male' },
@@ -45,95 +46,202 @@ const data = [
 ];
 
 const EditProfile = ({ route, navigation }) => {
-  const [Userid, setUserid] = useState(route.params.Userid);
-  const dispatch = useDispatch();
-  const backButtonClick = () => {
-    navigation.goBack()
-  }
-  // BottomSheet
-  const [visible, setVisible] = useState(false);
-  function toggle() {
-    setVisible(visible => !visible);
-  }
-  // IMAGE
-  const takePhotoFromCamera = () => {
-    ImagePicker.openCamera({
-      compressImageMaxWidth: 300,
-      compressImageMaxHeight: 300,
-      cropping: true,
-      compressImageQuality: 0.7,
-    }).then(image => {
-      console.log(image);
-      // setImage(image.path);
-      // this.bs.current.snapTo(1);
-    });
-  };
-
-  const choosePhotoFromLibrary = () => {
-
-    ImagePicker.openPicker({
-      multiple: true,
-      compressImageQuality: 0.5,
-    }).then(async images => {
-      const result = [];
-
-      for await (const image of images) {
-        const img = await ImagePicker.openCropper({
-          mediaType: 'photo',
-          path: image.path,
-          width: 300,
-          height: 300,
-        });
-        result.push(img.path);
-      }
-
-      return result;
-    });
-  };
-  //   IAMGE
-  const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
-  const [value, setValue] = useState(null);
-  const [isFocus, setIsFocus] = useState(false);
   const { user } = useSelector(state => state.userReducer);
+  const dispatch = useDispatch();
+  const [visible, setVisible] = useState(false);
+  const [ProfileImage, setProfileImage] = useState(user?.profilePicture);
+  const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
+  const [value, setValue] = useState(user?.gender);
+  const [isFocus, setIsFocus] = useState(false);
   const [isRefresh, SetIsRefresh] = useState(false)
   const [viewLoading, setViewLoading] = useState(false);
-  const [ProfilefName, setProfilefName] = useState('')
-  const [ProfilelName, setProfilelName] = useState('')
-  const [ProfileEmail, setProfileEmail] = useState('')
-  const [ContactNumber, setContactNumber] = useState('')
+  const [ProfilefName, setProfilefName] = useState(user?.name)
+  const [ProfilelName, setProfilelName] = useState(user?.lastName)
+  const [ProfileEmail, setProfileEmail] = useState(user?.email)
+  const [ContactNumber, setContactNumber] = useState(user?.contactNo)
+  const [ProfilefNameError, setProfilefNameError] = useState('')
+  const [ProfilelNameError, setProfilelNameError] = useState('')
+  const [ContactNumberError, setContactNumberError] = useState('')
   const [Datefinal, setDateFinal] = useState(new Date())
   const [userDetails, setUserDetails] = useState('')
   // DatePicker
   const [DateObj, setDate] = React.useState(
-    moment(new Date()).format('DD-MM-YYYY'),
+    moment(new Date(user?.dob)).format('DD-MM-YYYY'),
   );
+  const toggle = () => {
+    setVisible(visible => !visible);
+  }
+  const backButtonClick = () => {
+   navigation.goBack()
+  }
   const showDatePicker = () => {
     setDatePickerVisibility(true);
   };
-  useEffect(() => {
-    GetUserDetails();
-    const unsubscribe = navigation.addListener('focus', () => {
-      GetUserDetails();
-    });
+  const onchangeProfilefName = (e) => {
+    setProfilefName(e);
+    setProfilefNameError('')
+  }
+  const onchangeProfilelName = (e) => {
+    setProfilelName(e);
+    setProfilelNameError('')
+  }
+  const onchangeEmail = (e) => {
+    setProfileEmail(e);
+    setProfileEmailError("")
+  }
+  const onchangeContactNumber = (e) => {
+    setContactNumber(e);
+    setContactNumberError('')
+  }
+  const hideDatePicker = () => {
+    setDatePickerVisibility(false);
+  };
+  // useEffect(() => {
+  //   GetUserProfileDetails();
+  //   const unsubscribe = navigation.addListener('focus', () => {
+  //     GetUserProfileDetails();
+  //   });
 
-    return unsubscribe;
-    //GetProductList();
-  }, []);
+  //   return unsubscribe;
+  //   //GetProductList();
+  // }, []);
   const cleremodel = () => {
     setContactNumber('');
     setProfileEmail('');
     setProfilefName('');
     setProfilelName('')
   }
-  const hideDatePicker = () => {
-    setDatePickerVisibility(false);
-  };
   const handleConfirm = date => {
     setDate(moment(date).format('YYYY-MM-DD'));
     hideDatePicker();
     setDateFinal(date)
     console.log('final', Datefinal)
   };
+  const EditUserProfile = () => {
+    console.log("364")
+    let retval = true;
+    if (ProfilefName === null || ProfilefName === undefined || ProfilefName === "") {
+      setProfilefNameError('Please Enter Your First Name')
+      retval = false;
+    }
+    if (ProfilelName === null || ProfilelName === undefined || ProfilelName === "") {
+      setProfilelNameError('Please Enter Your Last Name')
+      retval = false;
+    }
+    if (ContactNumber === null || ContactNumber === undefined || ContactNumber === "") {
+      setContactNumberError('Please Enter Contact Number')
+      retval = false;
+    }
+    if (retval === true) {
+      if (user !== null && user !== "" && user !== undefined) {
+        setViewLoading(true)
+        var EditProfileModel = {
+          "_id": user?.id,
+          "name": ProfilefName,
+          "lastName": ProfilelName,
+          "email": ProfileEmail,
+          "contactNo": ContactNumber,
+          "dob": Datefinal,
+          "gender": value,
+          'UUID': '123'
+        }
+        console.log("407=>", EditProfileModel)
+      }
+      updateUserDetails(user?.id, EditProfileModel, user?.id, "")
+        .then((res) => {
+          console.log("updatemy res.data", res.data)
+          if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
+            setViewLoading(false)
+            fileUploadLablePost(res.data?._id)
+          }
+          else {
+            setViewLoading(false);
+          }
+
+        })
+        .catch((err) => {
+          console.log(err)
+        })
+    }
+  }
+  //Image Uploading Start
+  const takePhotoFromCamera = () => {
+    ImagePicker.openCamera({
+      compressImageMaxWidth: 300,
+      compressImageMaxHeight: 300,
+      cropping: true,
+      compressImageQuality: 0.7,
+      includeBase64: true,
+    }).then(image => {
+      console.log(image);
+      setProfileImage(image);
+      setVisible(false)
+      // this.bs.current.snapTo(1);
+    }).catch(error => {
+      setVisible(false)
+      console.log("error:-", error)
+    });
+  };
+  const choosePhotoFromLibrary = () => {
+
+    ImagePicker.openPicker({
+      // multiple: true,
+      compressImageQuality: 0.5,
+      mediaType: 'photo',
+      includeBase64: true,
+    }).then(async images => {
+      // const result = [];
+      // for await (const image of images) {
+      //   const img = await ImagePicker.openCropper({
+      //     mediaType: 'photo',
+      //     path: image.path,
+      //     width: 300,
+      //     height: 300,
+      //     data:image.data
+      //   });
+      //   result.push(img.path);
+      // }
+      setProfileImage(images);
+      setVisible(false)
+    }).catch(error => {
+      setVisible(false)
+      console.log("error:-", error)
+    });
+  };
+  const fileUploadLablePost = (LabelIDObj) => {
+    console.log('LabelIDObj', LabelIDObj)
+    let temp = []
+    if (ProfileImage.data !== null && ProfileImage.data !== undefined && ProfileImage.data !== "") {
+      let tep = {
+        'path': ProfileImage.path,
+        'sourceURL': ProfileImage.path,
+        'data': ProfileImage.data
+      }
+      temp.push(tep)
+      let UploadModel = {
+        'TargetID': LabelIDObj,
+        'TargerType': 'profileimage',
+        'FileList': temp,
+        'FilePathList': []
+      }
+      let jsonStrigyfimodel = JSON.stringify(UploadModel)
+      console.log('datafg', jsonStrigyfimodel)
+      uploadFiles(jsonStrigyfimodel, user?.id, "")
+        .then((res) => {
+          console.log('UploadProfileSrver', res?.data)
+          if (res?.data.responseType === 'Success') {
+            GetUserDetails();
+            // navigation.navigate('Profile');
+            // cleremodel();
+          }
+        });
+    }
+    else {
+      GetUserDetails();
+      // navigation.navigate('Profile');
+      // cleremodel();
+    }
+  }
   const GetUserDetails = () => {
     setUserDetails('');
     if (user !== null && user !== "" && user !== undefined) {
@@ -143,15 +251,10 @@ const EditProfile = ({ route, navigation }) => {
         .then((res) => {
           SetIsRefresh(false)
           setViewLoading(false);
-          // console.log("User-Details", res.data)
-          setUserDetails(res.data);
-          setProfilefName(res.data?.name)
-          setProfilelName(res.data?.lastName)
-          setProfileEmail(res.data?.email)
-          setContactNumber(res.data?.contactNo)
-          setDate(moment(res.data?.dob).format('DD-MM-YYYY'))
-          setValue(res.data?.gender)
-          console.log('setUserDetails', userDetails)
+          console.log('resData', res.data)
+          mapDispatchToProps({ user: res.data })
+          navigation.navigate('Profile');
+          cleremodel();
         })
         .catch((err) => {
           setViewLoading(false);
@@ -160,92 +263,29 @@ const EditProfile = ({ route, navigation }) => {
           console.log("My Stuff=>", err)
         })
     }
-    else {
-      GetUserDetails(false);
-      SetIsRefresh(false)
-    }
-  }
-  const EditUserProfile = () => {
-    console.log("364")
-    setViewLoading(true)
-    if (user !== null && user !== "" && user !== undefined) {
-      var EditProfileModel = {
-        "_id": user?.id,
-        // "userCompanyID": user?.id,
-        "name": ProfilefName,
-        "lastName": ProfilelName,
-        "email": ProfileEmail,
-        "contactNo": ContactNumber,
-        "dob": Datefinal,
-        "gender": value,
-        'UUID': '123'
-      }
-      console.log("407=>", EditProfileModel)
-    }
-    updateUserDetails(user?.id, EditProfileModel, user?.id, "")
-      .then((res) => {
-        console.log("updatemy res.data", res.data)
-        if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
-          cleremodel()
-          setViewLoading(false)
-          navigation.navigate('Profile');
-          // mapDispatchToProps({ user: res.data });
-          console.log('PraveenUpadhyay', user)
-        }
-        else {
-          setViewLoading(false);
-        }
-
-      })
-      .catch((err) => {
-        console.log(err)
-      })
-
   }
   const mapDispatchToProps = (value) => {
     dispatch({ type: 'update_redux', payload: value });
   };
-  //   useEffect(() => {
-  //     // console.log("ShowSlider " , showSlider)
-  //     console.log("user " , user)
-  //     if (user) {
-  //         navigation.navigate('Profile')
-  //     }
-  //     else {
-  //         // setShowSlider(true)
-  //     }
-  // }, [])
-  // console.log('Users=>', user)
-  const onchangeProfilefName = (e) => {
-    setProfilefName(e);
-  }
-  const onchangeProfilelName = (e) => {
-    setProfilelName(e);
-  }
-  const onchangeEmail = (e) => {
-    setProfileEmail(e);
-  }
-  const onchangeContactNumber = (e) => {
-    setContactNumber(e);
-  }
-  // End DatePicker
-  const onRefresh = React.useCallback(() => {
-    SetIsRefresh(true)
-    // GetProductDetlis(ProductID)
-    GetUserDetails()
-  }, []);
+  //Image Uploading End
+  // const onRefresh = React.useCallback(() => {
+  //   SetIsRefresh(true)
+  //   // GetProductDetlis(ProductID)
+  //   // GetUserDetails()
+  // }, []);
 
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
       <Loader visible={viewLoading} />
       <ScrollView
-        refreshControl={
-          <RefreshControl
-            // enabled={true}
-            refreshing={isRefresh}
-            onRefresh={onRefresh}
-          />
-        }>
+      // refreshControl={
+      //   <RefreshControl
+      //     // enabled={true}
+      //     refreshing={isRefresh}
+      //     onRefresh={onRefresh}
+      //   />
+      // }
+      >
         <View style={styles.header}>
           <Ripple
             style={styles.backarrow}
@@ -262,10 +302,20 @@ const EditProfile = ({ route, navigation }) => {
         <View styles={styles.FormView}>
           <View style={styles.ColInput1}>
             <View style={styles.Textbox2}>
-              <Image
+              {/* <Image
                 source={require('../assets/Images/profile-2.jpg')}
                 style={styles.mainimg}
-              />
+              /> */}
+              {ProfileImage.data === null || ProfileImage.data === undefined || ProfileImage.data === "" ?
+                <Image
+                  source={{ uri: baseURL + ProfileImage }}
+                  style={styles.mainimg}
+                />
+                : <Image
+                  source={{ uri: Platform.OS === 'ios' ? item.sourceURL : ProfileImage.path }}
+                  style={styles.mainimg}
+                />
+              }
               <TouchableOpacity onPress={toggle} style={styles.iconcontainer}>
                 <Ionicons name="camera" size={21} color={Color.white} />
               </TouchableOpacity>
@@ -319,6 +369,7 @@ const EditProfile = ({ route, navigation }) => {
               onChangeText={(e) => { onchangeProfilefName(e) }}
             />
           </View>
+          {ProfilefNameError.length > 0 && <Text style={styles.errorText}>{ProfilefNameError}</Text>}
           <View styles={styles.ColInput}>
             <Text style={styles.labelInput}>Last Name</Text>
             <TextInput
@@ -328,6 +379,7 @@ const EditProfile = ({ route, navigation }) => {
               onChangeText={(e) => { onchangeProfilelName(e) }}
             />
           </View>
+          {ProfilelNameError.length > 0 && <Text style={styles.errorText}>{ProfilelNameError}</Text>}
           <View styles={styles.ColInput}>
             <Text style={styles.labelInput}>Gender</Text>
             <View style={styles.SelectBox}>
@@ -361,6 +413,7 @@ const EditProfile = ({ route, navigation }) => {
             <Text style={styles.labelInput}>Email</Text>
             <TextInput placeholder="Enter your Email"
               style={styles.Textbox}
+              editable={false}
               value={ProfileEmail}
               onChangeText={(e) => { onchangeEmail(e) }}
             />
@@ -418,6 +471,7 @@ const EditProfile = ({ route, navigation }) => {
               onChangeText={(e) => { onchangeContactNumber(e) }}
             />
           </View>
+          {ContactNumberError.length > 0 && <Text style={styles.errorText}>{ContactNumberError}</Text>}
           <View style={styles.btnrow}>
             <View style={styles.buttonContainer}>
               <LeftIconButton
@@ -531,6 +585,15 @@ const styles = StyleSheet.create({
   },
   labelInput: {
     color: Color.black,
+    fontSize: SIZES.font15,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 18,
+    marginLeft: 15,
+    marginVertical: 4,
+    alignContent: 'center',
+  },
+  errorText: {
+    color: Color.red,
     fontSize: SIZES.font15,
     fontFamily: 'Poppins-Medium',
     lineHeight: 18,

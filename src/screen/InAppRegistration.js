@@ -8,6 +8,7 @@ import {
     TouchableOpacity,
     TextInput,
     Image,
+    Alert,
 } from 'react-native';
 import moment from 'moment';
 
@@ -31,60 +32,33 @@ import { BottomSheet } from 'react-native-btr';
 import ImagePicker from 'react-native-image-crop-picker';
 // components
 import { LeftIconButton } from '../components/Button';
+import { registrationapp } from '../app/Api/OtherApi/api';
 
+import { useNavigation } from '@react-navigation/native';
 const data = [
-    { label: 'Male', value: '1' },
-    { label: 'Female', value: '2' },
+    { label: 'Male', value: 'Male' },
+    { label: 'Female', value: 'Female' },
 ];
 
-const InAppRegistration = ({ route, navigation }) => {
-    const backButtonClick = () => {
-        navigation.goBack()
-    }
-    // BottomSheet
-    const [visible, setVisible] = useState(false);
-    function toggle() {
-        setVisible(visible => !visible);
-    }
-    // IMAGE
-    const takePhotoFromCamera = () => {
-        ImagePicker.openCamera({
-            compressImageMaxWidth: 300,
-            compressImageMaxHeight: 300,
-            cropping: true,
-            compressImageQuality: 0.7,
-        }).then(image => {
-            console.log(image);
-            // setImage(image.path);
-            // this.bs.current.snapTo(1);
-        });
-    };
-
-    const choosePhotoFromLibrary = () => {
-
-        ImagePicker.openPicker({
-            multiple: true,
-            compressImageQuality: 0.5,
-        }).then(async images => {
-            const result = [];
-
-            for await (const image of images) {
-                const img = await ImagePicker.openCropper({
-                    mediaType: 'photo',
-                    path: image.path,
-                    width: 300,
-                    height: 300,
-                });
-                result.push(img.path);
-            }
-
-            return result;
-        });
-    };
-    //   IAMGE
+const InAppRegistration = ({ route }) => {
+    let navigation = useNavigation()
     const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
     const [value, setValue] = useState(null);
     const [isFocus, setIsFocus] = useState(false);
+    const [Fname, setFname] = useState('');
+    const [FnameError, setFnameError] = useState('');
+    const [Lname, setLname] = useState('');
+    const [LnameError, setLnameError] = useState('');
+    const [UserGender, setUserGender] = useState('');
+    const [GenderError, setGenderError] = useState('');
+    const [Email, setEmail] = useState('');
+    const [EmailError, setEmailError] = useState('');
+    const [Password, setPassword] = useState('');
+    const [PasswordError, setPasswordError] = useState('');
+    const [PhoneNumber, setPhoneNumber] = useState('');
+    const [PhoneNumberError, setPhoneNumberError] = useState('');
+    const [DOB, setDob] = useState(moment(new Date()).format('DD-MM-YYYY'));
+    const [DOBFinal, setDobFinal] = useState(new Date());
     // DatePicker
     const [DateObj, setDate] = React.useState(
         moment(new Date()).format('DD-MM-YYYY'),
@@ -92,6 +66,9 @@ const InAppRegistration = ({ route, navigation }) => {
     const showDatePicker = () => {
         setDatePickerVisibility(true);
     };
+    const backButtonClick = () => {
+        navigation.goBack()
+    }
 
     const hideDatePicker = () => {
         setDatePickerVisibility(false);
@@ -99,10 +76,100 @@ const InAppRegistration = ({ route, navigation }) => {
     const handleConfirm = date => {
         console.log(date.getDate());
         // console.warn('A date has been picked: ', date);
-        setDate(moment(date).format('YYYY-MM-DD'));
+        setDob(moment(date).format('DD-MM-YYYY'));
+        setDate(moment(date).format('DD-MM-YYYY'))
+        setDobFinal(date)
         hideDatePicker();
     };
     // End DatePicker
+    const isvalid = async () => {
+        let isvalid = true;
+        if (Fname === null || Fname === "" || Fname === undefined) {
+            isvalid = false
+            setFnameError("Please Fill First Name")
+            return;
+        }
+        if (Lname === null || Lname === "" || Lname === undefined) {
+            isvalid = false
+            setLnameError("Please Fill Last Name")
+            return;
+        }
+        if (UserGender === null || UserGender === "" || UserGender === undefined) {
+            isvalid = false
+            setGenderError("Please Select Gender")
+            return;
+        }
+        if (Email === null || Email === "" || Email === undefined) {
+            isvalid = false
+            setEmailError("Please Fill Email")
+            return;
+        }
+        else {
+            const reg = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w\w+)+$/;
+            if (reg.test(Email) === false) {
+                isvalid = false
+                setEmailError("Please Valid Email")
+                return;
+            }
+        }
+
+        if (Password === null || Password === "" || Password === undefined) {
+            isvalid = false
+            setPasswordError("Please Fill Password")
+            return;
+        }
+        if (PhoneNumber === null || PhoneNumber === "" || PhoneNumber === undefined) {
+            isvalid = false
+            setPhoneNumberError("Please Fill Phone Number")
+            return;
+        }
+        if (isvalid) {
+            console.log("isvalid")
+            CreateRegistration()
+        }
+
+    }
+    const CreateRegistration = async () => {
+        let registrationModel =
+        {
+            "email": Email,
+            "name": Fname,
+            "lastName": Lname,
+            "contactNo": PhoneNumber,
+            "password": Password,
+            "gender": UserGender,
+            "createdDate": new Date(),
+            "updatedDate": new Date(),
+            "isPublishedLogo": true,
+            "dob": DOBFinal
+
+        };
+        console.log("registrationModel ->", JSON.stringify(registrationModel))
+        registrationapp(JSON.stringify(registrationModel))
+            .then((res) => {
+                console.log("registrationRes=>", res.data)
+                // if (res?.data?.id !== null && res?.data?.id !== undefined && res?.data?.id !== "") {
+                //     mapDispatchToProps({ user: res.data })
+                //     GotoHome()
+                // }
+                if (res.data?.responseType === "Error") {
+                    Alert.alert(res.data?.message)
+                }
+                else if (res.data?.responseType === "Success") {
+                    Alert.alert("your account has been credited")
+                    navigation.navigate('Login');
+                }
+
+            })
+            .catch((err) => {
+                // if (err?.data?.status === 404) {
+                //     Alert.alert('Your Email And Password Incorrect');
+                // }
+                console.log("171=>",err)
+                Alert.alert('Error' + "please contact administrator");
+            })
+
+    }
 
     return (
         <SafeAreaView style={MainStyle.safeAreaView}>
@@ -128,14 +195,26 @@ const InAppRegistration = ({ route, navigation }) => {
                         <TextInput
                             placeholder="Enter your First Name"
                             style={styles.Textbox}
+                            value={Fname}
+                            onChange={(e) => {
+                                setFnameError('')
+                                setFname(e.nativeEvent.text)
+                            }}
                         />
+                        {FnameError.length > 0 ? <Text style={{ color: 'red', marginLeft: 15, marginVertical: 4, fontSize: SIZES.font15 }}>{FnameError}</Text> : <></>}
                     </View>
                     <View styles={styles.ColInput}>
                         <Text style={styles.labelInput}>Last Name</Text>
                         <TextInput
                             placeholder="Enter your Last Name"
                             style={styles.Textbox}
+                            value={Lname}
+                            onChange={(e) => {
+                                setLnameError('')
+                                setLname(e.nativeEvent.text)
+                            }}
                         />
+                        {LnameError.length > 0 ? <Text style={{ color: 'red', marginLeft: 15, marginVertical: 4, fontSize: SIZES.font15 }}>{LnameError}</Text> : <></>}
                     </View>
                     <View styles={styles.ColInput}>
                         <Text style={styles.labelInput}>Gender</Text>
@@ -159,16 +238,38 @@ const InAppRegistration = ({ route, navigation }) => {
                                     onFocus={() => setIsFocus(true)}
                                     onBlur={() => setIsFocus(false)}
                                     onChange={item => {
-                                        setValue(item.value);
+                                        setGenderError('')
+                                        setUserGender(item.value);
                                         setIsFocus(false);
                                     }}
                                 />
                             </View>
                         </View>
+                        {GenderError.length > 0 ? <Text style={{ color: 'red', marginLeft: 15, marginVertical: 4, fontSize: SIZES.font15 }}>{GenderError}</Text> : <></>}
                     </View>
                     <View styles={styles.ColInput}>
                         <Text style={styles.labelInput}>Email</Text>
-                        <TextInput placeholder="Enter your Email" style={styles.Textbox} />
+                        <TextInput placeholder="Enter your Email"
+                            style={styles.Textbox}
+                            value={Email}
+                            onChange={(e) => {
+                                setEmailError('')
+                                setEmail(e.nativeEvent.text)
+                            }}
+                        />
+                        {EmailError.length > 0 ? <Text style={{ color: 'red', marginLeft: 15, marginVertical: 4, fontSize: SIZES.font15 }}>{EmailError}</Text> : <></>}
+                    </View>
+                    <View styles={styles.ColInput}>
+                        <Text style={styles.labelInput}>Password</Text>
+                        <TextInput placeholder="Enter your Password"
+                            style={styles.Textbox}
+                            value={Password}
+                            onChange={(e) => {
+                                setPasswordError('')
+                                setPassword(e.nativeEvent.text)
+                            }}
+                        />
+                        {PasswordError.length > 0 ? <Text style={{ color: 'red', marginLeft: 15, marginVertical: 4, fontSize: SIZES.font15 }}>{PasswordError}</Text> : <></>}
                     </View>
                     <View styles={styles.ColInput}>
                         <Text style={styles.labelInput}>Your BirthDate</Text>
@@ -195,8 +296,15 @@ const InAppRegistration = ({ route, navigation }) => {
                         <Text style={styles.labelInput}>Phone Number</Text>
                         <TextInput
                             placeholder="Enter your Phone Number"
+                            keyboardType="phone-pad"
                             style={styles.Textbox}
+                            value={PhoneNumber}
+                            onChange={(e) => {
+                                setPhoneNumberError('')
+                                setPhoneNumber(e.nativeEvent.text)
+                            }}
                         />
+                        {PhoneNumberError.length > 0 ? <Text style={{ color: 'red', marginLeft: 15, marginVertical: 4, fontSize: SIZES.font15 }}>{PhoneNumberError}</Text> : <></>}
                     </View>
                     <View style={styles.btnrow}>
                         <View style={styles.buttonContainer}>
@@ -205,6 +313,7 @@ const InAppRegistration = ({ route, navigation }) => {
                                 title={'Register'}
                                 color={Color.white}
                                 backgroundColor={Color.themeColor}
+                                onPress={isvalid}
                             />
                         </View>
                         <View style={styles.buttonContainer}>
@@ -213,6 +322,7 @@ const InAppRegistration = ({ route, navigation }) => {
                                 title={'Discard'}
                                 color={Color.themeColor}
                                 backgroundColor={Color.white}
+                                onPress={backButtonClick}
                             />
                         </View>
                     </View>

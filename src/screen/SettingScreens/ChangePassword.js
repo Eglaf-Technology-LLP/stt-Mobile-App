@@ -23,15 +23,87 @@ import Entypo from 'react-native-vector-icons/Entypo';
 import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import { useSelector, useDispatch } from 'react-redux';
+// import Loader from '../../components/Loader';
+import { changePassword, getUserDetail } from '../../app/Api/Setting/api'
+import { uploadFiles } from '../app/Api/OtherApi/api'
 
 const ChangePassword = ({ navigation }) => {
+  const { user } = useSelector(state => state.userReducer);
   const backButtonClick = () => {
     navigation.goBack()
   }
   const [isModalVisible, setModalVisible] = useState(false);
+  const [OldPassword, setOldPassword] = useState('')
+  const [NewPassword, setNewPassword] = useState('')
+  const [ConfrmPassword, setConfrmPassword] = useState('')
+  const [OldPasswordError, setOldPasswordError] = useState('')
+  const [NewPasswordError, setNewPasswordError] = useState('')
+  const [ConfrmPasswordError, setConfrmPasswordError] = useState('')
+  const [isRefresh, SetIsRefresh] = useState(false)
+  const [viewLoading, setViewLoading] = useState(false);
   const toggleModal = () => {
     setModalVisible(!isModalVisible);
   };
+  const onchangeOldPassword = (e) => {
+    setOldPassword(e);
+    setOldPasswordError('')
+  }
+  const onchangeNewPassword = (e) => {
+    setNewPassword(e);
+    setNewPasswordError('')
+  }
+  const onchangeConfrmPassword = (e) => {
+    setConfrmPassword(e);
+    setConfrmPasswordError('')
+  }
+  const ChangePassword = () => {
+    console.log("364")
+    let retval = true;
+    if ((OldPassword === null || OldPassword === undefined || OldPassword === "")||(OldPassword!==user?.password))
+     {
+      setOldPasswordError('Please Enter Correct Password')
+      retval = false;
+    }
+    if (NewPassword === null || NewPassword === undefined || NewPassword === "") {
+      setNewPasswordError('Please Enter New Passwords')
+      retval = false;
+    }
+    if (ConfrmPassword === null || ConfrmPassword === undefined || ConfrmPassword === "") {
+      setConfrmPasswordError('Please Enter Confirm Password')
+      retval = false;
+    }
+    if (ConfrmPassword !== NewPassword) {
+      setConfrmPasswordError('Plese Enter Confirm Password Same as New Password')
+      retval = false;
+    }
+    if (retval === true) {
+      if (user !== null && user !== "" && user !== undefined) {
+        setViewLoading(true)
+        var ChangePasswordModel = {
+          // "_id": user?.id,
+          "Password":NewPassword,
+          "UpdatedBy":user?.id,
+          // 'UUID': '123'
+        }
+        console.log("407=>", ChangePasswordModel)
+      }
+      changePassword(user?.id, ChangePasswordModel, user?.id, "")
+        .then((res) => {
+          console.log("updatemy res.data", res.data)
+          if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
+            setViewLoading(false)
+          }
+          else {
+            setViewLoading(false);
+          }
+
+        })
+        .catch((err) => {
+          console.log("err=>",err.data)
+        })
+    }
+  }
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
       <ScrollView>
@@ -54,27 +126,37 @@ const ChangePassword = ({ navigation }) => {
             <TextInput
               placeholder="Enter Old Password"
               style={styles.Textbox}
+              value={OldPassword}
+              onChangeText={(e) => { onchangeOldPassword(e) }}
             />
           </View>
+          {OldPasswordError.length > 0 && <Text style={styles.errorText}>{OldPasswordError}</Text>}
           <View style={styles.ColInput}>
             <Text style={styles.labelInput}>Set a New Password</Text>
             <TextInput
               placeholder="Enter New Password"
               style={styles.Textbox}
+              value={NewPassword}
+              onChangeText={(e) => { onchangeNewPassword(e) }}
             />
           </View>
+          {NewPasswordError.length > 0 && <Text style={styles.errorText}>{NewPasswordError}</Text>}
           <View style={styles.ColInput}>
             <Text style={styles.labelInput}>Confirm Password</Text>
             <TextInput
               placeholder="Enter Confirm Password"
               style={styles.Textbox}
+              value={ConfrmPassword}
+              onChangeText={(e) => { onchangeConfrmPassword(e) }}
             />
           </View>
+          {ConfrmPasswordError.length > 0 && <Text style={styles.errorText}>{ConfrmPasswordError}</Text>}
           <View style={styles.ColInput1}>
             <View style={styles.buttonContainer}>
               <LeftIconButton
                 showLoader={false}
                 title={'Save Change'}
+                onPress={ChangePassword}
                 color={Color.white}
                 backgroundColor={Color.themeColor}
               />
@@ -137,6 +219,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: 8,
     elevation: 1,
+  },
+  errorText: {
+    color: Color.red,
+    fontSize: SIZES.font15,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 18,
+    marginLeft: 15,
+    marginVertical: 4,
+    alignContent: 'center',
   },
   btnrow: {
     flexDirection: 'row',

@@ -44,8 +44,8 @@ const MainCategory = ({ route }) => {
     navigation.goBack()
   }
   const { user } = useSelector(state => state.userReducer);
-  const [WalletProductDetails, setWalletProductDetails] = useState(route.params.WalletProductDetails);
-  const [WalletProduct, setWalletProduct] = useState(WalletProductDetails?.articleProductList);
+  const [WalletId, setWalletId] = useState(route.params.WalletProductDetails);
+  // const [WalletProduct, setWalletProduct] = useState(WalletProductDetails?.articleProductList);
   // console.log('ReminderId=>', WalletProductDetails)
   const [snackbar, setsnackbar] = React.useState(false);
 
@@ -61,153 +61,78 @@ const MainCategory = ({ route }) => {
     // navigation.navigate('SaveProduct', { ProductId })
     navigation.navigate('AddNew', { ProductId })
   }
-  const [Subcategorydata, setSubcategorydata] = useState([
-    {
-      id: '1',
-      text: 'T—Shirts',
-      numberofcategory: '10',
-      backgroundColor: Color.yellowbtn,
-      activetext: Color.white,
-      textstyle: Color.white,
-      activeopacity: 1,
-      opacity: 0.6,
-    },
-    {
-      id: '2',
-      text: 'Scarf',
-      numberofcategory: '10',
-      backgroundColor: Color.redbtn,
-      activetext: Color.white,
-      textstyle: Color.white,
-      activeopacity: 1,
-      opacity: 0.6,
-    },
-    {
-      id: '3',
-      text: 'Jeans',
-      numberofcategory: '18',
-      backgroundColor: Color.greenbtn,
-      activetext: Color.white,
-      textstyle: Color.white,
-      activeopacity: 1,
-      opacity: 0.6,
-    },
-    {
-      id: '4',
-      text: 'C & A',
-      numberofcategory: '7',
-      backgroundColor: Color.greybtn,
-      activetext: Color.white,
-      textstyle: Color.white,
-      activeopacity: 1,
-      opacity: 0.6,
-    },
-    {
-      id: '5',
-      text: 'T—Shirts',
-      numberofcategory: '10',
-      backgroundColor: Color.yellowbtn,
-      activetext: Color.white,
-      textstyle: Color.white,
-      activeopacity: 1,
-      opacity: 0.6,
-    },
-    {
-      id: '6',
-      text: 'Scarf',
-      numberofcategory: '10',
-      backgroundColor: Color.redbtn,
-      activetext: Color.white,
-      textstyle: Color.white,
-      activeopacity: 1,
-      opacity: 0.6,
-    },
-  ]);
-  const [ProductData, setProductData] = useState([
-    {
-      id: '1',
-      image: require('../../assets/Images/Product/prod-2.png'),
-      name: 'Fabricon',
-      category: 'Wife',
-      subcategory: 'T-Shirt',
-      prodcolor: 'white',
-      remark: 'best quality products....',
-    },
-    {
-      id: '2',
-      image: require('../../assets/Images/Product/prod-1.png'),
-      name: 'Fabricon',
-      category: 'Wife',
-      subcategory: 'T-Shirt',
-      prodcolor: 'white',
-      remark: 'best quality products....',
-    },
-    {
-      id: '3',
-      image: require('../../assets/Images/Product/prod-2.png'),
-      name: 'Fabricon',
-      category: 'Wife',
-      subcategory: 'T-Shirt',
-      prodcolor: 'white',
-      remark: 'best quality products....',
-    },
-    {
-      id: '4',
-      image: require('../../assets/Images/Product/prod-3.png'),
-      name: 'Fabricon',
-      category: 'Wife',
-      subcategory: 'T-Shirt',
-      prodcolor: 'white',
-      remark: 'best quality products....',
-    },
-    {
-      id: '5',
-      image: require('../../assets/Images/Product/prod-4.png'),
-      name: 'Fabricon',
-      category: 'Wife',
-      subcategory: 'T-Shirt',
-      prodcolor: 'white',
-      remark: 'best quality products....',
-    },
-    {
-      id: '6',
-      image: require('../../assets/Images/Product/prod-2.png'),
-      name: 'Fabricon',
-      category: 'Wife',
-      subcategory: 'T-Shirt',
-      prodcolor: 'white',
-      remark: 'best quality products....',
-    },
-  ]);
+  const [searchStringProduct, setsearchStringProduct] = useState("");
+  const [selectedSubCategoryList, setselectedSubCategoryList] = useState([]);
+  const [subCategoryList, setSubCategoryList] = useState(WalletId?.subCategoryModelList);
+  const [ProductData, setProductData] = useState([]);
   useEffect(() => {
-    GetProductList(WalletProductDetails?._id);
+    GetProductList(WalletId?._id);
     const unsubscribe = navigation.addListener('focus', () => {
-      GetProductList(WalletProductDetails?._id);
+      GetProductList(WalletId?._id);
     });
     return unsubscribe;
   }, []);
+
+  useEffect(() => {
+    GetProductList(WalletId?._id);
+
+  }, [selectedSubCategoryList]);
+  const handellsubcategory = (item) => {
+    // console.log("Item=>", item)
+    let subCategoryIds = [...selectedSubCategoryList];
+    let AllSubCategorylist = [...subCategoryList];
+    AllSubCategorylist.map((items) => {
+      // console.log('Items.id', items._id)
+      if (items._id === item) {
+        if (items.isDeleted === true) {
+          subCategoryIds.pop(items._id);
+          items.isDeleted = false;
+        } else {
+          subCategoryIds.push(items._id);
+          items.isDeleted = false;
+        }
+      }
+    });
+    setselectedSubCategoryList(subCategoryIds);
+    setSubCategoryList(AllSubCategorylist);
+    // console.log('dfygsfdf', AllSubCategorylist)
+    GetProductList();
+  }
+  const DiscardCategory = (item) => {
+    // console.log("index=>", item)
+    let subCategoryIds = [...selectedSubCategoryList];
+    let AllCategorylist = [...subCategoryList]
+    AllCategorylist.map((items) => {
+      // console.log('Items.id', items._id)
+      if (items._id === item) {
+        subCategoryIds.pop(items._id);
+        items.isDeleted = false;
+      }
+    });
+    setselectedSubCategoryList(subCategoryIds)
+    setSubCategoryList(AllCategorylist);
+    GetProductList();
+  }
   const GetProductList = async (ID) => {
-    console.log("id",ID)
-    let SubCategoryList =[]
-    let jsonStrigyfimodel = JSON.stringify(SubCategoryList)
-    console.log('jsonStrigyfimodel',jsonStrigyfimodel)
+    console.log("id", ID)
     setProductData();
     if (user !== null && user !== "" && user !== undefined) {
-      setViewLoading(false);
+      setViewLoading(true);
       console.log("user=>", user?.id)
-      walletproductdetails(user?.id, ID ,"",jsonStrigyfimodel,"")
+      console.log("selectedSubCategoryList", selectedSubCategoryList)
+      walletproductdetails(searchStringProduct, user?.id, ID, "", selectedSubCategoryList)
         .then((res) => {
           SetIsRefresh(false)
           setViewLoading(false);
-          console.log("MyWalletres.dataDetails",res.data)
-          setProductData(res.data);
-          setFilteredData(res.data)
+          // console.log("MyWalletres.dataDetails", res.data)
+          setProductData(res.data?.articleProductList);
+          // setSubCategoryList(res.data?.subCategoryModelList)
         })
         .catch((err) => {
           setViewLoading(false);
           SetIsRefresh(false)
           setProductData();
-          console.log("My Wallet=>", err)
+          console.log("My Wallet=>", err.data)
         })
     }
     else {
@@ -218,9 +143,9 @@ const MainCategory = ({ route }) => {
   }
   const DeleteMyStuff = (ProductID) => {
     console.log("PraveenProductDetails", ProductID)
-    setViewLoading(false);
+    setViewLoading(true);
     if (ProductID?._id != null && ProductID?._id != "") {
-      setViewLoading(false);
+      setViewLoading(true);
       if (user !== null && user !== "" && user !== undefined) {
         console.log("user=>", user?.id)
         Alert.alert(
@@ -256,32 +181,10 @@ const MainCategory = ({ route }) => {
       }
     }
   }
-  // const handellsubcategory = (item) => {
-  //   let CategoryIds = [...selectedCategoryList];
-  //   let AllCategorylist = [...CategoryList];
-  //   AllCategorylist.map((items) => {
-  //     if (items._id === item._id) {
-  //       if (items.isDeleted === true) {
-  //         CategoryIds.pop(items._id);
-  //         items.isDeleted = false;
-  //       } else {
-  //         CategoryIds.push(items._id);
-  //         items.isDeleted = true;
-  //       }
-  //     }
-  //   });
-  //   setselectedCategoryList(CategoryIds);
-  //   setCategoryList(AllCategorylist);
-  //   console.log('dfygsfdf', AllCategorylist)
-  //   if (AllCategorylist.length === CategoryIds.length) {
-  //     setSelectedAllCategory(true);
-  //   } else {
-  //     setSelectedAllCategory(false);
-  //   }
-  // }
   const onRefresh = React.useCallback(() => {
     // SetIsRefresh(true)
-    GetProductList();
+    setselectedSubCategoryList([]);
+    GetProductList(WalletId?._id);
   }, []);
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
@@ -298,47 +201,66 @@ const MainCategory = ({ route }) => {
         // ]}
         onClear={() => {
           console.log(`Clearing input!`);
-          let ProductDataobj = [...WalletProduct]
-          setWalletProduct(ProductDataobj)
+          setProductData([]);
         }}
-        // onGetAutocompletions={async text => {
-        //   if (text) {
-        //     const response = await fetch(
-        //       `http://suggestqueries.google.com/complete/search?client=firefox&q=${text}`,
-        //       {
-        //         method: `get`,
-        //       },
-        //     );
-        //     const data = await response.json();
-        //     return data[1];
-        //   } else {
-        //     return [];
-        //   }
-        // }}
         onGetAutocompletions={async text => {
+          setProductData([]);
           if (text) {
-            // const response = await fetch(
-            //   `http://suggestqueries.google.com/complete/search?client=firefox&q=${text}`,
-            //   {
-            //     method: `get`,
-            //   },
-            // );
-            // const data = await response.json();
-            let ProductDataobj = [...WalletProduct]
-            const results = ProductDataobj.filter((user) => {
-              console.log("user=>", user)
-              return user.categorydetail.name.toLowerCase().startsWith(text.toLowerCase());
-            });
-            setWalletProduct(results)
-            return;
+            setsearchStringProduct(text);
+            return ProductData[0];
           } else {
-            console.log("text", text)
-            let ProductDataobj = [...WalletProduct]
-            setWalletProduct(ProductDataobj)
-            return;
-
+            return [];
           }
         }}
+      // iconImageComponents={}
+      // pinnedSuggestions={[
+      //   `react-native-search-header`,
+      //   `react-native`,
+      //   `javascript`,
+      // ]}
+      // onClear={() => {
+      //   console.log(`Clearing input!`);
+      //   let ProductDataobj = [...WalletProduct]
+      //   setWalletProduct(ProductDataobj)
+      // }}
+      // onGetAutocompletions={async text => {
+      //   if (text) {
+      //     const response = await fetch(
+      //       `http://suggestqueries.google.com/complete/search?client=firefox&q=${text}`,
+      //       {
+      //         method: `get`,
+      //       },
+      //     );
+      //     const data = await response.json();
+      //     return data[1];
+      //   } else {
+      //     return [];
+      //   }
+      // }}
+      // onGetAutocompletions={async text => {
+      //   if (text) {
+      // const response = await fetch(
+      //   `http://suggestqueries.google.com/complete/search?client=firefox&q=${text}`,
+      //   {
+      //     method: `get`,
+      //   },
+      // );
+      //     // const data = await response.json();
+      //     let ProductDataobj = [...WalletProduct]
+      //     const results = ProductDataobj.filter((user) => {
+      //       console.log("user=>", user)
+      //       return user.categorydetail.name.toLowerCase().startsWith(text.toLowerCase());
+      //     });
+      //     setWalletProduct(results)
+      //     return;
+      //   } else {
+      //     console.log("text", text)
+      //     let ProductDataobj = [...WalletProduct]
+      //     setWalletProduct(ProductDataobj)
+      //     return;
+
+      //   }
+      // }}
       />
       {/* <View style={styles.button}>
               <Button
@@ -380,24 +302,24 @@ const MainCategory = ({ route }) => {
           </View>
           <View style={styles.alignSpace2}>
             <Ripple style={styles.complainbtn}>
-              <Badge style={styles.bggrey}>{WalletProductDetails?.articleProductList.length}</Badge>
-              <Text style={styles.complaintitletext}>{WalletProductDetails?.name}</Text>
+              <Badge style={styles.bggrey}>{ProductData?.length}</Badge>
+              <Text style={styles.complaintitletext}>{WalletId?.name}</Text>
             </Ripple>
           </View>
           <View style={styles.alignSpace3}>
-
-
             <FlatList
               keyboardDismissMode={'on-drag'}
               horizontal={true}
               showsVerticalScrollIndicator={false}
               showsHorizontalScrollIndicator={false}
-              data={WalletProductDetails?.subCategoryModelList}
+              data={subCategoryList}
               renderItem={({ item }) => (
                 <Subcategory
                   item={item}
-                // SubCategoryOnPress={(Item)=>{handellsubcategory(Item)}}
+                  SubCategoryOnPress={(e) => { handellsubcategory(e) }}
+                  SubCategoryOnPress1={(e) => { DiscardCategory(e) }}
                 />)}
+              keyExtractor={({ item }, index) => index.toString()}
             />
           </View>
           <View style={styles.SimilarData}>
@@ -406,16 +328,12 @@ const MainCategory = ({ route }) => {
               horizontal={false}
               showsVerticalScrollIndicator={false}
               showsHorizontalScrollIndicator={false}
-              data={WalletProduct}
+              data={ProductData}
               numColumns={2} // set number of columns
               columnWrapperStyle={styles.row} // space them out evenly
               renderItem={({ item }) => (
                 <SavedProductItem
                   item={item}
-                  // onProductClick={() => {
-                  //   navigation.navigate('Mystuff_Detail', {});
-                  // }}
-                  // QR Screen
                   onProductClick={() => {
                     navigation.navigate('QrCode_Detail', {});
                   }}

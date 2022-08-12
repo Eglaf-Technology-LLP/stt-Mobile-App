@@ -36,7 +36,7 @@ const DrawerContent = ({ props, route }) => {
             <Avatar.Image
               size={50}
               // source={require('../assets/Images/profile-1.jpg')}
-              source={{ uri: baseURL + user?.userImage }}
+              source={{ uri: baseURL + user?.profilePicture }}
             />
             <View style={styles.rightSectionProfile}>
               <Title>{user?.name}</Title>

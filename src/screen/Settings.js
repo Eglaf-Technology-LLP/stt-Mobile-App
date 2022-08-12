@@ -30,6 +30,8 @@ import {Switch} from 'react-native-paper';
 import Ripple from 'react-native-material-ripple';
 import {Dropdown} from 'react-native-element-dropdown';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
+import { baseURL } from "../../config";
+import { useSelector } from 'react-redux';
 // components
 import {
   LeftIconButton,
@@ -45,16 +47,22 @@ const wait = timeout => {
 };
 
 const Settings = ({route, navigation}) => {
+  const { user } = useSelector(state => state.userReducer);
+  console.log("user=>",user.id)
   const backButtonClick = () => {
     navigation.goBack()
   }
   const [text, setText] = React.useState('');
   const [selectedValue, setSelectedValue] = useState('Select');
   const [isSwitchOn, setIsSwitchOn] = React.useState(false);
+  const [isSwitchOnurl, setIsSwitchOnurl] = React.useState(false);
+  const [isSwitchOnnotification, setIsSwitchOnnotification] = React.useState(false);
   const [visible, setVisible] = React.useState(false);
   const openMenu = () => setVisible(true);
   const closeMenu = () => setVisible(false);
   const onToggleSwitch = () => setIsSwitchOn(!isSwitchOn);
+  const onToggleSwitchurl = () => setIsSwitchOnurl(!isSwitchOnurl);
+  const onToggleSwitchnotification = () => setIsSwitchOnnotification(!isSwitchOnnotification);
 
   const [refreshing, setRefreshing] = React.useState(false);
 
@@ -87,12 +95,13 @@ const Settings = ({route, navigation}) => {
             <View style={styles.UploadProfile}>
               <View style={styles.row}>
                 <Image
-                  source={require('../assets/Images/profile-1.jpg')}
+                  // source={require('../assets/Images/profile-1.jpg')}
+                  source={{ uri: baseURL + user?.profilePicture }}
                   style={styles.ProfileImg}
                 />
                 <View style={styles.bgupload}>
-                  <Text style={styles.MainTitle}>Emily Morgan</Text>
-                  <Text style={styles.TextTitle}>Emily12345@gmail.com</Text>
+                  <Text style={styles.MainTitle}>{user?.name}</Text>
+                  <Text style={styles.TextTitle}>{user?.email}</Text>
                 </View>
               </View>
             </View>
@@ -139,8 +148,8 @@ const Settings = ({route, navigation}) => {
               </View>
               <View>
                 <Switch
-                  value={isSwitchOn}
-                  onValueChange={onToggleSwitch}
+                  value={isSwitchOnnotification}
+                  onValueChange={onToggleSwitchnotification}
                   color={Color.themeblue}
                 />
               </View>
@@ -154,8 +163,8 @@ const Settings = ({route, navigation}) => {
               </View>
               <View>
                 <Switch
-                  value={isSwitchOn}
-                  onValueChange={onToggleSwitch}
+                  value={isSwitchOnurl}
+                  onValueChange={onToggleSwitchurl}
                   color={Color.themeblue}
                 />
               </View>
@@ -375,7 +384,7 @@ const styles = StyleSheet.create({
     color: '#05A473',
     fontSize: 15,
     fontFamily: 'Poppins-SemiBold',
-    marginLeft: 20,
+    marginLeft: 8,
     marginTop: -3,
   },
 

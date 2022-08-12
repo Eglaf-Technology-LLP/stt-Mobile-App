@@ -87,7 +87,6 @@ const EditProfile = ({ route, navigation }) => {
   }
   const onchangeEmail = (e) => {
     setProfileEmail(e);
-    setProfileEmailError("")
   }
   const onchangeContactNumber = (e) => {
     setContactNumber(e);

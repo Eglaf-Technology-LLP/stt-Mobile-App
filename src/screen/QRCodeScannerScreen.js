@@ -15,16 +15,18 @@ import { createQrCodeScanhistory } from '../app/Api/ScanHistoryApi/api';
 const QRCodeScannerScreen = ({ route }) => {
 
   const navigation = useNavigation();
-  const { user } = useSelector(state => state.userReducer);
+  const { user , accessToken} = useSelector(state => state.userReducer);
   const [openCamera, SetopenCamera] = useState(true)
   const [isError, SetError] = useState(false)
   const backButtonClick = () => {
     //navigation.navigate('SideDrower');
+
     navigation.navigate('MyStuff');
   }
 
   const onSuccess = ({ data }) => {
     console.log("Data =", data)
+    console.log("accessToken",accessToken)
     if (data !== null && data !== "" && data !== undefined) {
 
       var regex = /[?&]([^=#]+)=([^&#]*)/g,
@@ -100,7 +102,7 @@ const QRCodeScannerScreen = ({ route }) => {
       }
       console.log("ScanhistoryModel=>", ScanhistoryModel)
 
-      createQrCodeScanhistory(user?.id, ScanhistoryModel, "")
+      createQrCodeScanhistory(user?.id, ScanhistoryModel, accessToken)
         .then((res) => {
           console.log("updatemy res.data", res.data)
           if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {

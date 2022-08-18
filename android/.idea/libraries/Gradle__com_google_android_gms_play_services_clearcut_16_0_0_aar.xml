@@ -7,6 +7,9 @@
       <root url="file://$USER_HOME$/.gradle/caches/transforms-3/5458b4554cc05c21503f2c8d9f02ab85/transformed/jetified-play-services-clearcut-16.0.0/res" />
       <root url="file://$USER_HOME$/.gradle/caches/transforms-3/5458b4554cc05c21503f2c8d9f02ab85/transformed/jetified-play-services-clearcut-16.0.0/AndroidManifest.xml" />
       <root url="jar://$USER_HOME$/.gradle/caches/transforms-3/5458b4554cc05c21503f2c8d9f02ab85/transformed/jetified-play-services-clearcut-16.0.0/jars/classes.jar!/" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-3/caef0a46c6a1990823bd10838ab81a62/transformed/jetified-play-services-clearcut-16.0.0/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-3/caef0a46c6a1990823bd10838ab81a62/transformed/jetified-play-services-clearcut-16.0.0/res" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-3/caef0a46c6a1990823bd10838ab81a62/transformed/jetified-play-services-clearcut-16.0.0/AndroidManifest.xml" />
     </CLASSES>
     <JAVADOC />
     <SOURCES />

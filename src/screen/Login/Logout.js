@@ -18,23 +18,35 @@ import { useNavigation } from '@react-navigation/native';
 import { userLogin } from '../../app/Api/LoginApi/api';
 import { Color } from '../../constants/Constants';
 import Loader from '../../components/Loader';
-const Logout = ({route}) => {
+import Auth0 from 'react-native-auth0';
+var credentials = require('./auth0-configuration');
+const auth0 = new Auth0(credentials);
+const Logout = ({ route }) => {
     const dispatch = useDispatch();
     let navigation = useNavigation()
     const { isSurvey, user } = useSelector(state => state.userReducer)
 
-   
+
     useEffect(() => {
         onLogout()
     }, [])
     const onLogout = async () => {
         await mapDispatchToProps({ user: null })
+        auth0.webAuth
+            .clearSession({})
+            .then(success => {
+
+            })
+            .catch(error => {
+                console.log('Log out cancelled');
+            });
+
         navigation.navigate('Login')
     }
     const mapDispatchToProps = async (value) => {
         dispatch({ type: 'update_redux', payload: value });
     };
-    
+
     return (
         <View style={styles.container}>
             {/* <ActivityIndicator color={Color.darkgray} size={60} /> */}

@@ -3,7 +3,8 @@ export const mapStateToProps = (state) => {
     let store = state.userReducer;
     return {
         user: store.user,
-        isSurvey: store.isSurvey
+        isSurvey: store.isSurvey,
+        accessToken:store.accessToken
     }
 };
 //data set

@@ -9,7 +9,8 @@ import {
     Keyboard,
     TouchableOpacity,
     KeyboardAvoidingView,
-    ActivityIndicator
+    ActivityIndicator,
+    Alert,
 } from 'react-native';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -18,6 +19,11 @@ import { useNavigation } from '@react-navigation/native';
 import { userLogin } from '../../app/Api/LoginApi/api';
 import { Color } from '../../constants/Constants';
 import Loader from '../../components/Loader';
+
+
+import Auth0 from 'react-native-auth0';
+var credentials = require('./auth0-configuration');
+const auth0 = new Auth0(credentials);
 const login = ({ route }) => {
     const dispatch = useDispatch();
     let navigation = useNavigation()
@@ -27,6 +33,7 @@ const login = ({ route }) => {
     const [loading, setLoading] = useState(false);
     const [errortext, setErrortext] = useState('');
     const [showSlider, setShowSlider] = useState(false)
+    const [accessToken, setAccessToken] = useState(null);
     const passwordInputRef = createRef();
     const GotoHome = () => {
         navigation.navigate('SideDrower')
@@ -43,12 +50,14 @@ const login = ({ route }) => {
         }
         //   setLoading(true);
         let LoginModel = { "Email": userEmail, "Password": userPassword };
-        console.log("LoginModel ->", LoginModel)
-        userLogin(LoginModel)
+        console.log("LoginModel ->", JSON.stringify(LoginModel))
+        userLogin(JSON.stringify(LoginModel))
             .then((res) => {
                 console.log("stuff=>", res.data)
                 if (res?.data?.id !== null && res?.data?.id !== undefined && res?.data?.id !== "") {
                     mapDispatchToProps({ user: res.data })
+                    // console.log("accessToken", accessToken)
+                    // mapDispatchToProps({ accessToken: accessToken })
                     GotoHome()
                 }
                 else {
@@ -66,6 +75,52 @@ const login = ({ route }) => {
     const mapDispatchToProps = (value) => {
         dispatch({ type: 'update_redux', payload: value });
     };
+    const AuthoLogin = async () => {
+        try {
+
+
+            auth0.webAuth
+                .authorize({
+                    scope: 'openid profile email'
+                })
+                .then(credentials => {
+                    // let user = auth0.users(credentials?.accessToken)
+                    console.log("user=", user)
+                    console.log("credentials", credentials)
+                    // Alert.alert('AccessToken: ' + credentials.accessToken);
+                    setAccessToken(credentials.accessToken);
+                    handleSubmitPress()
+
+                })
+                .catch(error => console.log(error));
+        } catch (error) {
+            console.log("error ", error)
+        }
+        console.log("Autho call")
+
+        // auth0
+        //     .webAuth
+        //     .authorize({ scope: 'openid profile email' })
+        //     .then(credentials =>
+        //         // Successfully authenticated
+        //         // Store the accessToken
+        //         console.log("accessToken:" , credentials.accessToke)
+        //     )
+        //     .catch(error => console.log("Error",error));
+    }
+
+    const onLogout = async () => {
+        auth0.webAuth
+            .clearSession({})
+            .then(success => {
+                console.log('Log out success');
+            })
+            .catch(error => {
+                console.log('Log out cancelled');
+            });
+        // await mapDispatchToProps({ user: null })
+        // navigation.navigate('Login')
+    }
 
     useEffect(() => {
         console.log("ShowSlider ", showSlider)
@@ -102,6 +157,7 @@ const login = ({ route }) => {
                             </View>
                             <View style={styles.SectionStyle}>
                                 <TextInput
+                                    editable={false}
                                     value={userEmail}
                                     style={styles.inputStyle}
                                     onChangeText={(UserEmail) =>
@@ -124,6 +180,7 @@ const login = ({ route }) => {
                                 <TextInput
                                     style={styles.inputStyle}
                                     value={userPassword}
+                                    editable={false}
                                     onChangeText={(UserPassword) =>
                                         setUserPassword(UserPassword)
                                     }
@@ -146,9 +203,20 @@ const login = ({ route }) => {
                             <TouchableOpacity
                                 style={styles.buttonStyle}
                                 activeOpacity={0.5}
-                                onPress={handleSubmitPress}>
+                                //onPress={handleSubmitPress}
+                                onPress={AuthoLogin}
+                            >
                                 <Text style={styles.buttonTextStyle}>LOGIN</Text>
                             </TouchableOpacity>
+                            {/* <TouchableOpacity
+                                style={styles.buttonStyle}
+                                activeOpacity={0.5}
+                                // onPress={handleSubmitPress}
+                                onPress={onLogout}
+                            >
+                                <Text style={styles.buttonTextStyle}>Logout</Text>
+                            </TouchableOpacity> */}
+
                             <Text
                                 style={styles.registerTextStyle}
                             // onPress={() => navigation.navigate('RegisterScreen')}
@@ -161,6 +229,8 @@ const login = ({ route }) => {
             </View>
         );
     }
+
+
     return (
         <View style={styles.container}>
             <ActivityIndicator color={Color.darkgray} size={60} />

@@ -60,7 +60,7 @@ const ScanDetail = ({ route }) => {
   const [ScanHistoryCreate, setScanHistoryCreate] = useState(route.params)
   console.log('ScanHistoryCreate=>', ScanHistoryCreate)
   const navigation = useNavigation();
-  const { user } = useSelector(state => state.userReducer);
+  const { user , accessToken } = useSelector(state => state.userReducer);
   const { Url, SID } = route.params
   console.log(" route.params", route.params)
   const [TodayDate, setTodayDate] = useState(moment(new Date()).format('DD-MM-YYYY'))
@@ -83,6 +83,7 @@ const ScanDetail = ({ route }) => {
 
   useEffect(() => {
     GetQrCodeScanhistory();
+    console.log("accessToken", accessToken)
     // GetCreateScanHistoryDetails();
     const unsubscribe = navigation.addListener('focus', () => {
       // GetQrCodeScanhistory();

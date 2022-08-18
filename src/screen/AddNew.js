@@ -101,6 +101,7 @@ const AddNew = ({ route }) => {
     const [showDatePicker1, setShowDatePicker1] = useState(false);
     const [visible, setVisible] = useState(false);
     const [ProductDetails, setProductDetails] = useState(null)
+    const [loading, setLoading] = useState(false);
     let RNFS = require("react-native-fs");
     useEffect(() => {
         GetpropsRenderdata();
@@ -409,7 +410,7 @@ const AddNew = ({ route }) => {
         }
         if (retval === true) {
             if (user !== null && user !== "" && user !== undefined) {
-
+                setLoading(true)
                 var Articlemodel = {
                     "UserCompanyID": user?.id,
                     "ArticleName": StuffName,
@@ -434,20 +435,24 @@ const AddNew = ({ route }) => {
             }
             articleProductcreate(Articlemodel, user?.id, "")
                 .then((res) => {
+                    console.log("res", res)
                     if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
                         fileUploadLablePost(res.data?._id);
                         CreateSegmentList(res.data?._id)
                         // DocumentImageUploadPost(res.data?._id)
                         // cleremodel()
                         setViewLoading(false)
+                        setLoading(false)
                     }
                     else {
                         setViewLoading(false);
+                        setLoading(false)
                     }
 
                 })
                 .catch((err) => {
-                    // console.log(err)
+                    console.log(err)
+                    setLoading(false)
                 })
         }
 
@@ -577,6 +582,7 @@ const AddNew = ({ route }) => {
             retval = false;
         }
         if (user !== null && user !== "" && user !== undefined) {
+            setLoading(true)
             var Articlemodel = {
                 '_id': ProductObj,
                 "userCompanyID": user?.id,
@@ -598,13 +604,16 @@ const AddNew = ({ route }) => {
                         fileUploadLablePost(res.data?._id)
                         GetAllArticleSegmentList(res.data?._id);
                         setViewLoading(false)
+                        setLoading(false)
                     }
                     else {
                         setViewLoading(false);
+                        setLoading(false)
                     }
 
                 })
                 .catch((err) => {
+                    setLoading(false)
                 })
         }
     }
@@ -621,8 +630,8 @@ const AddNew = ({ route }) => {
             setStuffExpiryDate(moment(OnScanProductDetail?.warrantyExpiryDate).format("DD-MM-YYYY"))
             setFinalStuffPurchaseDate(OnScanProductDetail?.purchaseDate)
             setFinalStuffExpiryDate(OnScanProductDetail?.warrantyExpiryDate)
-            setFinalStuffPurchaseDate(res.data?.purchaseDate)
-            setFinalStuffExpiryDate(res.data?.warrantyExpiryDate)
+            setFinalStuffPurchaseDate(OnScanProductDetail?.purchaseDate)
+            setFinalStuffExpiryDate(OnScanProductDetail?.warrantyExpiryDate)
         }
     }
     //segment List And document Upload
@@ -867,9 +876,9 @@ const AddNew = ({ route }) => {
                                             style={styles.categorytextbox}
                                         />
                                         <TouchableOpacity style={styles.qrcodeIcon}
-                                            onPress={() => {
-                                                showModal();
-                                            }}
+                                        // onPress={() => {
+                                        //     showModal();
+                                        // }}
                                         >
                                             <Image
                                                 source={require('../assets/Images/qr.png')}
@@ -1134,7 +1143,7 @@ const AddNew = ({ route }) => {
                                 {ProductID !== null && ProductID !== undefined && ProductID !== '' ?
                                     <View style={styles.buttonContainer3}>
                                         <LeftIconButton
-                                            showLoader={false}
+                                            showLoader={loading}
                                             title={'Update'}
                                             color={Color.white}
                                             backgroundColor={Color.themeColor}
@@ -1143,7 +1152,7 @@ const AddNew = ({ route }) => {
                                     </View>
                                     : <><View style={styles.buttonContainer3}>
                                         <LeftIconButton
-                                            showLoader={false}
+                                            showLoader={loading}
                                             title={'SAVE'}
                                             color={Color.white}
                                             backgroundColor={Color.themeColor}

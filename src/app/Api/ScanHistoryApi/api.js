@@ -9,6 +9,7 @@ export const createQrCodeScanhistory = async (userID, body, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            // Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -24,6 +25,7 @@ export const getallQrCodeScanhistory = async (userID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            // Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -40,6 +42,7 @@ export const updateQrCodeScanhistory = async (userID, body, SID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            // Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -56,6 +59,7 @@ export const getByIDQrCodeScanhistory = async (userID, SID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            // Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -73,6 +77,7 @@ export const updateQrCodeScanHistoryIsWishList = async (userID, SID, isMywishlis
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            // Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -89,6 +94,7 @@ export const updateQrCodeScanHistoryhistoryName = async (userID, SID, historyNam
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            // Authorization: 'Bearer ' + Token,
         }
     }
     try {

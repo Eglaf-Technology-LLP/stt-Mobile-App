@@ -9,157 +9,211 @@
 9        android:targetSdkVersion="30" />
 10
 11    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-11-->D:\github\SttLatest\stt-Mobile-App\android\app\src\debug\AndroidManifest.xml:5:5-77
-11-->D:\github\SttLatest\stt-Mobile-App\android\app\src\debug\AndroidManifest.xml:5:22-75
+11-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\debug\AndroidManifest.xml:5:5-77
+11-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\debug\AndroidManifest.xml:5:22-75
 12    <uses-permission android:name="android.permission.INTERNET" />
-12-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:4:5-67
-12-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:4:22-64
+12-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:4:5-67
+12-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:4:22-64
 13    <uses-permission android:name="android.permission.VIBRATE" />
-13-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:5:5-65
-13-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:5:22-63
+13-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:5:5-65
+13-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:5:22-63
 14    <uses-permission android:name="android.permission.CAMERA" />
-14-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:6:5-64
-14-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:6:22-62
+14-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:6:5-64
+14-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:6:22-62
 15
 16    <uses-feature
-16-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:7:5-85
+16-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:7:5-85
 17        android:name="android.hardware.camera"
-17-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:7:19-57
+17-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:7:19-57
 18        android:required="false" />
-18-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:7:58-82
+18-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:7:58-82
 19    <uses-feature
-19-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:8:5-91
+19-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:8:5-91
 20        android:name="android.hardware.camera.front"
-20-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:8:19-63
+20-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:8:19-63
 21        android:required="false" />
-21-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:8:64-88
+21-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:8:64-88
 22
 23    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-23-->[com.facebook.flipper:flipper:0.99.0] C:\Users\pande\.gradle\caches\transforms-3\2f5725507f1929c6ddf8255f0bef77bd\transformed\jetified-flipper-0.99.0\AndroidManifest.xml:16:5-76
-23-->[com.facebook.flipper:flipper:0.99.0] C:\Users\pande\.gradle\caches\transforms-3\2f5725507f1929c6ddf8255f0bef77bd\transformed\jetified-flipper-0.99.0\AndroidManifest.xml:16:22-73
+23-->[com.facebook.flipper:flipper:0.99.0] C:\Users\Dell\.gradle\caches\transforms-3\2f5725507f1929c6ddf8255f0bef77bd\transformed\jetified-flipper-0.99.0\AndroidManifest.xml:16:5-76
+23-->[com.facebook.flipper:flipper:0.99.0] C:\Users\Dell\.gradle\caches\transforms-3\2f5725507f1929c6ddf8255f0bef77bd\transformed\jetified-flipper-0.99.0\AndroidManifest.xml:16:22-73
 24    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-24-->[:react-native-fs] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-fs\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:9:5-81
-24-->[:react-native-fs] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-fs\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:9:22-78
+24-->[:react-native-fs] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-fs\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:9:5-81
+24-->[:react-native-fs] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-fs\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:9:22-78
 25
-26    <uses-feature
-26-->[:react-native-camera] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-camera\android\build\intermediates\merged_manifest\generalDebug\AndroidManifest.xml:14:5-16:36
-27        android:name="android.hardware.camera.autofocus"
-27-->[:react-native-camera] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-camera\android\build\intermediates\merged_manifest\generalDebug\AndroidManifest.xml:15:9-57
-28        android:required="false" />
-28-->[:react-native-camera] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-camera\android\build\intermediates\merged_manifest\generalDebug\AndroidManifest.xml:16:9-33
+26    <queries>
+26-->[:react-native-auth0] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-auth0\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:14:5-22:15
+27        <intent>
+27-->[:react-native-auth0] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-auth0\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:15:9-21:18
+28            <action android:name="android.intent.action.VIEW" />
+28-->[:react-native-auth0] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-auth0\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:16:13-65
+28-->[:react-native-auth0] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-auth0\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:16:21-62
 29
-30    <queries>
-30-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:9:5-13:15
-31        <intent>
-31-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:10:9-12:18
-32            <action android:name="android.media.action.IMAGE_CAPTURE" />
-32-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:11:13-73
-32-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:11:21-70
+30            <category android:name="android.intent.category.BROWSABLE" />
+30-->[:react-native-auth0] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-auth0\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:18:13-74
+30-->[:react-native-auth0] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-auth0\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:18:23-71
+31
+32            <data android:scheme="https" />
+32-->[:react-native-auth0] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-auth0\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:20:13-44
+32-->[:react-native-auth0] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-auth0\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:20:19-41
 33        </intent>
-34    </queries>
-35
-36    <application
-36-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:11:5-29:19
-37        android:name="com.stt.MainApplication"
-37-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:12:7-38
-38        android:allowBackup="false"
-38-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:16:7-34
-39        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-39-->[androidx.core:core:1.6.0] C:\Users\pande\.gradle\caches\transforms-3\5efa136d6b7a2c594211658eacead3c1\transformed\core-1.6.0\AndroidManifest.xml:24:18-86
-40        android:debuggable="true"
-41        android:icon="@mipmap/ic_launcher"
-41-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:14:7-41
-42        android:label="@string/app_name"
-42-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:13:7-39
-43        android:roundIcon="@mipmap/ic_launcher_round"
-43-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:15:7-52
-44        android:theme="@style/AppTheme"
-44-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:17:7-38
-45        android:usesCleartextTraffic="true" >
-45-->D:\github\SttLatest\stt-Mobile-App\android\app\src\debug\AndroidManifest.xml:8:9-44
-46        <activity android:name="com.facebook.react.devsupport.DevSettingsActivity" />
-46-->D:\github\SttLatest\stt-Mobile-App\android\app\src\debug\AndroidManifest.xml:11:9-86
-46-->D:\github\SttLatest\stt-Mobile-App\android\app\src\debug\AndroidManifest.xml:11:19-83
-47        <activity
-47-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:18:7-28:18
-48            android:name="com.stt.MainActivity"
-48-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:19:9-37
-49            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|uiMode"
-49-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:21:9-86
-50            android:label="@string/app_name"
-50-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:20:9-41
-51            android:launchMode="singleTask"
-51-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:22:9-40
-52            android:windowSoftInputMode="adjustResize" >
-52-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:23:9-51
-53            <intent-filter>
-53-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:24:9-27:25
-54                <action android:name="android.intent.action.MAIN" />
-54-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:25:13-65
-54-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:25:21-62
-55
-56                <category android:name="android.intent.category.LAUNCHER" />
-56-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:26:13-73
-56-->D:\github\SttLatest\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:26:23-70
-57            </intent-filter>
-58        </activity>
-59
-60        <provider
-60-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:10:9-18:20
-61            android:name="com.reactnativecommunity.webview.RNCWebViewFileProvider"
-61-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:11:13-83
-62            android:authorities="com.stt.fileprovider"
-62-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:12:13-64
-63            android:exported="false"
-63-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:13:13-37
-64            android:grantUriPermissions="true" >
-64-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:14:13-47
-65            <meta-data
-65-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:15:13-17:63
-66                android:name="android.support.FILE_PROVIDER_PATHS"
-66-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:16:17-67
-67                android:resource="@xml/file_provider_paths" />
-67-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:17:17-60
-68        </provider>
-69        <provider
-69-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:18:9-26:20
-70            android:name="androidx.core.content.FileProvider"
-70-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:19:13-62
-71            android:authorities="com.stt.provider"
-71-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:20:13-60
-72            android:exported="false"
-72-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:21:13-37
-73            android:grantUriPermissions="true" >
-73-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:22:13-47
-74            <meta-data
-74-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:15:13-17:63
-75                android:name="android.support.FILE_PROVIDER_PATHS"
-75-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:16:17-67
-76                android:resource="@xml/provider_paths" />
-76-->[:react-native-webview] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:17:17-60
-77        </provider>
-78
-79        <activity
-79-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:28:9-30:72
-80            android:name="com.yalantis.ucrop.UCropActivity"
-80-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:29:13-60
-81            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
-81-->[:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:30:13-69
+34        <intent>
+34-->[:react-native-image-crop-picker] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:10:9-12:18
+35            <action android:name="android.media.action.IMAGE_CAPTURE" />
+35-->[:react-native-image-crop-picker] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:11:13-73
+35-->[:react-native-image-crop-picker] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:11:21-70
+36        </intent>
+37    </queries>
+38
+39    <uses-feature
+39-->[:react-native-camera] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-camera\android\build\intermediates\merged_manifest\generalDebug\AndroidManifest.xml:14:5-16:36
+40        android:name="android.hardware.camera.autofocus"
+40-->[:react-native-camera] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-camera\android\build\intermediates\merged_manifest\generalDebug\AndroidManifest.xml:15:9-57
+41        android:required="false" />
+41-->[:react-native-camera] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-camera\android\build\intermediates\merged_manifest\generalDebug\AndroidManifest.xml:16:9-33
+42
+43    <application
+43-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:11:5-29:19
+44        android:name="com.stt.MainApplication"
+44-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:12:7-38
+45        android:allowBackup="false"
+45-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:16:7-34
+46        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+46-->[androidx.core:core:1.6.0] C:\Users\Dell\.gradle\caches\transforms-3\5efa136d6b7a2c594211658eacead3c1\transformed\core-1.6.0\AndroidManifest.xml:24:18-86
+47        android:debuggable="true"
+48        android:icon="@mipmap/ic_launcher"
+48-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:14:7-41
+49        android:label="@string/app_name"
+49-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:13:7-39
+50        android:roundIcon="@mipmap/ic_launcher_round"
+50-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:15:7-52
+51        android:theme="@style/AppTheme"
+51-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:17:7-38
+52        android:usesCleartextTraffic="true" >
+52-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\debug\AndroidManifest.xml:8:9-44
+53        <activity android:name="com.facebook.react.devsupport.DevSettingsActivity" />
+53-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\debug\AndroidManifest.xml:11:9-86
+53-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\debug\AndroidManifest.xml:11:19-83
+54        <activity
+54-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:18:7-28:18
+55            android:name="com.stt.MainActivity"
+55-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:19:9-37
+56            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|uiMode"
+56-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:21:9-86
+57            android:label="@string/app_name"
+57-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:20:9-41
+58            android:launchMode="singleTask"
+58-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:22:9-40
+59            android:windowSoftInputMode="adjustResize" >
+59-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:23:9-51
+60            <intent-filter>
+60-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:24:9-27:25
+61                <action android:name="android.intent.action.MAIN" />
+61-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:25:13-65
+61-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:25:21-62
+62
+63                <category android:name="android.intent.category.LAUNCHER" />
+63-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:26:13-73
+63-->D:\Rajani\WorkingProject\GH\stt-Mobile-App\android\app\src\main\AndroidManifest.xml:26:23-70
+64            </intent-filter>
+65        </activity>
+66
+67        <provider
+67-->[:react-native-webview] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:10:9-18:20
+68            android:name="com.reactnativecommunity.webview.RNCWebViewFileProvider"
+68-->[:react-native-webview] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:11:13-83
+69            android:authorities="com.stt.fileprovider"
+69-->[:react-native-webview] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:12:13-64
+70            android:exported="false"
+70-->[:react-native-webview] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:13:13-37
+71            android:grantUriPermissions="true" >
+71-->[:react-native-webview] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:14:13-47
+72            <meta-data
+72-->[:react-native-webview] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:15:13-17:63
+73                android:name="android.support.FILE_PROVIDER_PATHS"
+73-->[:react-native-webview] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:16:17-67
+74                android:resource="@xml/file_provider_paths" />
+74-->[:react-native-webview] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:17:17-60
+75        </provider>
+76
+77        <activity
+77-->[:react-native-auth0] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-auth0\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:25:9-29:75
+78            android:name="com.auth0.react.AuthenticationActivity"
+78-->[:react-native-auth0] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-auth0\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:26:13-66
+79            android:exported="false"
+79-->[:react-native-auth0] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-auth0\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:27:13-37
+80            android:launchMode="singleTask"
+80-->[:react-native-auth0] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-auth0\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:28:13-44
+81            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+81-->[:react-native-auth0] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-auth0\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:29:13-72
 82        <activity
-82-->[com.google.android.gms:play-services-base:16.0.1] C:\Users\pande\.gradle\caches\transforms-3\4823338223a82e3c81f155beaf637ca8\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:23:9-26:75
-83            android:name="com.google.android.gms.common.api.GoogleApiActivity"
-83-->[com.google.android.gms:play-services-base:16.0.1] C:\Users\pande\.gradle\caches\transforms-3\4823338223a82e3c81f155beaf637ca8\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:24:13-79
-84            android:exported="false"
-84-->[com.google.android.gms:play-services-base:16.0.1] C:\Users\pande\.gradle\caches\transforms-3\4823338223a82e3c81f155beaf637ca8\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:25:13-37
-85            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-85-->[com.google.android.gms:play-services-base:16.0.1] C:\Users\pande\.gradle\caches\transforms-3\4823338223a82e3c81f155beaf637ca8\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:26:13-72
-86
-87        <meta-data
-87-->[com.google.android.gms:play-services-basement:16.1.0] C:\Users\pande\.gradle\caches\transforms-3\78d25717367f7afda2d3cc06a91f95cb\transformed\jetified-play-services-basement-16.1.0\AndroidManifest.xml:23:9-25:69
-88            android:name="com.google.android.gms.version"
-88-->[com.google.android.gms:play-services-basement:16.1.0] C:\Users\pande\.gradle\caches\transforms-3\78d25717367f7afda2d3cc06a91f95cb\transformed\jetified-play-services-basement-16.1.0\AndroidManifest.xml:24:13-58
-89            android:value="@integer/google_play_services_version" />
-89-->[com.google.android.gms:play-services-basement:16.1.0] C:\Users\pande\.gradle\caches\transforms-3\78d25717367f7afda2d3cc06a91f95cb\transformed\jetified-play-services-basement-16.1.0\AndroidManifest.xml:25:13-66
-90    </application>
-91
-92</manifest>
+82-->[:react-native-auth0] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-auth0\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:30:9-46:20
+83            android:name="com.auth0.react.RedirectActivity"
+83-->[:react-native-auth0] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-auth0\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:31:13-60
+84            android:exported="true" >
+84-->[:react-native-auth0] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-auth0\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:32:13-36
+85            <intent-filter android:autoVerify="true" >
+85-->[:react-native-auth0] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-auth0\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:33:13-45:29
+85-->[:react-native-auth0] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-auth0\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:34:17-42
+86                <action android:name="android.intent.action.VIEW" />
+86-->[:react-native-auth0] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-auth0\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:16:13-65
+86-->[:react-native-auth0] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-auth0\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:16:21-62
+87
+88                <category android:name="android.intent.category.DEFAULT" />
+88-->[:react-native-auth0] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-auth0\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:38:17-76
+88-->[:react-native-auth0] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-auth0\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:38:27-73
+89                <category android:name="android.intent.category.BROWSABLE" />
+89-->[:react-native-auth0] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-auth0\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:18:13-74
+89-->[:react-native-auth0] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-auth0\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:18:23-71
+90
+91                <data
+91-->[:react-native-auth0] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-auth0\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:20:13-44
+92                    android:host="dev-f56x0-ac.us.auth0.com"
+93                    android:pathPrefix="/android/com.stt/callback"
+94                    android:scheme="com.stt" />
+94-->[:react-native-auth0] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-auth0\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:20:19-41
+95            </intent-filter>
+96        </activity>
+97
+98        <provider
+98-->[:react-native-image-crop-picker] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:18:9-26:20
+99            android:name="androidx.core.content.FileProvider"
+99-->[:react-native-image-crop-picker] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:19:13-62
+100            android:authorities="com.stt.provider"
+100-->[:react-native-image-crop-picker] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:20:13-60
+101            android:exported="false"
+101-->[:react-native-image-crop-picker] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:21:13-37
+102            android:grantUriPermissions="true" >
+102-->[:react-native-image-crop-picker] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:22:13-47
+103            <meta-data
+103-->[:react-native-webview] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:15:13-17:63
+104                android:name="android.support.FILE_PROVIDER_PATHS"
+104-->[:react-native-webview] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:16:17-67
+105                android:resource="@xml/provider_paths" />
+105-->[:react-native-webview] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:17:17-60
+106        </provider>
+107
+108        <activity
+108-->[:react-native-image-crop-picker] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:28:9-30:72
+109            android:name="com.yalantis.ucrop.UCropActivity"
+109-->[:react-native-image-crop-picker] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:29:13-60
+110            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+110-->[:react-native-image-crop-picker] D:\Rajani\WorkingProject\GH\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:30:13-69
+111        <activity
+111-->[com.google.android.gms:play-services-base:16.0.1] C:\Users\Dell\.gradle\caches\transforms-3\89ce7831593fa5b6f27c65d559e75e04\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:23:9-26:75
+112            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+112-->[com.google.android.gms:play-services-base:16.0.1] C:\Users\Dell\.gradle\caches\transforms-3\89ce7831593fa5b6f27c65d559e75e04\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:24:13-79
+113            android:exported="false"
+113-->[com.google.android.gms:play-services-base:16.0.1] C:\Users\Dell\.gradle\caches\transforms-3\89ce7831593fa5b6f27c65d559e75e04\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:25:13-37
+114            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+114-->[com.google.android.gms:play-services-base:16.0.1] C:\Users\Dell\.gradle\caches\transforms-3\89ce7831593fa5b6f27c65d559e75e04\transformed\jetified-play-services-base-16.0.1\AndroidManifest.xml:26:13-72
+115
+116        <meta-data
+116-->[com.google.android.gms:play-services-basement:16.1.0] C:\Users\Dell\.gradle\caches\transforms-3\cf05a81f52b8f26e2570db22d9174a84\transformed\jetified-play-services-basement-16.1.0\AndroidManifest.xml:23:9-25:69
+117            android:name="com.google.android.gms.version"
+117-->[com.google.android.gms:play-services-basement:16.1.0] C:\Users\Dell\.gradle\caches\transforms-3\cf05a81f52b8f26e2570db22d9174a84\transformed\jetified-play-services-basement-16.1.0\AndroidManifest.xml:24:13-58
+118            android:value="@integer/google_play_services_version" />
+118-->[com.google.android.gms:play-services-basement:16.1.0] C:\Users\Dell\.gradle\caches\transforms-3\cf05a81f52b8f26e2570db22d9174a84\transformed\jetified-play-services-basement-16.1.0\AndroidManifest.xml:25:13-66
+119    </application>
+120
+121</manifest>

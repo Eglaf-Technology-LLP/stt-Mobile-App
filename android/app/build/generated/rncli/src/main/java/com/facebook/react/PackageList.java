@@ -17,6 +17,8 @@ import com.reactnativecommunity.asyncstorage.AsyncStoragePackage;
 import com.reactnativecommunity.checkbox.ReactCheckBoxPackage;
 // @react-native-community/datetimepicker
 import com.reactcommunity.rndatetimepicker.RNDateTimePickerPackage;
+// react-native-auth0
+import com.auth0.react.A0Auth0Package;
 // react-native-camera
 import org.reactnative.camera.RNCameraPackage;
 // react-native-document-picker
@@ -37,8 +39,6 @@ import com.th3rdwave.safeareacontext.SafeAreaContextPackage;
 import com.swmansion.rnscreens.RNScreensPackage;
 // react-native-vector-icons
 import com.oblador.vectoricons.VectorIconsPackage;
-// react-native-webview
-import com.reactnativecommunity.webview.RNCWebViewPackage;
 // react-native-youtube
 import com.inprogress.reactnativeyoutube.ReactNativeYouTube;
 
@@ -89,6 +89,7 @@ public class PackageList {
       new AsyncStoragePackage(),
       new ReactCheckBoxPackage(),
       new RNDateTimePickerPackage(),
+      new A0Auth0Package(),
       new RNCameraPackage(),
       new DocumentPickerPackage(),
       new RNFSPackage(),
@@ -99,7 +100,6 @@ public class PackageList {
       new SafeAreaContextPackage(),
       new RNScreensPackage(),
       new VectorIconsPackage(),
-      new RNCWebViewPackage(),
       new ReactNativeYouTube()
     ));
   }

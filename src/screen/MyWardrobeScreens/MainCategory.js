@@ -43,7 +43,7 @@ const MainCategory = ({ route }) => {
   const backButtonClick = () => {
     navigation.goBack()
   }
-  const { user } = useSelector(state => state.userReducer);
+  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const [WalletId, setWalletId] = useState(route.params.WalletProductDetails);
   // const [WalletProduct, setWalletProduct] = useState(WalletProductDetails?.articleProductList);
   // console.log('ReminderId=>', WalletProductDetails)
@@ -120,7 +120,7 @@ const MainCategory = ({ route }) => {
       setViewLoading(true);
       console.log("user=>", user?.id)
       console.log("selectedSubCategoryList", selectedSubCategoryList)
-      walletproductdetails(searchStringProduct, user?.id, ID, "", selectedSubCategoryList)
+      walletproductdetails(searchStringProduct, user?.id, ID, auth0Tokeninfo?.accessToken, selectedSubCategoryList)
         .then((res) => {
           SetIsRefresh(false)
           setViewLoading(false);
@@ -159,7 +159,7 @@ const MainCategory = ({ route }) => {
             },
             {
               text: "OK", onPress: () =>
-                deletemystuff(user?.id, ProductID?._id, "")
+                deletemystuff(user?.id, ProductID?._id, auth0Tokeninfo?.accessToken)
                   .then((res) => {
                     console.log("res.data=>", res.data)
                     setViewLoading(false);

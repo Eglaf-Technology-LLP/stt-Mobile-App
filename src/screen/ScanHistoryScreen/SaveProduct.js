@@ -62,7 +62,7 @@ const data = [
 
 const SaveProduct = ({ navigation, route }) => {
     const [ProductID, setProductID] = useState(route.params.ProductId);
-    const { user } = useSelector(state => state.userReducer);
+    const { user , auth0Tokeninfo} = useSelector(state => state.userReducer);
     console.log('Productid', ProductID)
     const backButtonClick = () => {
         navigation.goBack()
@@ -155,7 +155,7 @@ const SaveProduct = ({ navigation, route }) => {
             setViewLoading(true);
             if (user !== null && user !== "" && user !== undefined) {
                 console.log("user=>", user?.id)
-                getMystuffByID(user?.id, ProductIDObj, "")
+                getMystuffByID(user?.id, ProductIDObj, auth0Tokeninfo?.accessToken)
                     .then((res) => {
                         console.log("resStuffDetalis=>", res.data)
                         setViewLoading(false);

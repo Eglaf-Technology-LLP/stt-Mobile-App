@@ -46,7 +46,7 @@ const data = [
 ];
 
 const EditProfile = ({ route, navigation }) => {
-  const { user } = useSelector(state => state.userReducer);
+  const { user , auth0Tokeninfo} = useSelector(state => state.userReducer);
   const dispatch = useDispatch();
   const [visible, setVisible] = useState(false);
   const [ProfileImage, setProfileImage] = useState(user?.profilePicture);
@@ -146,7 +146,7 @@ const EditProfile = ({ route, navigation }) => {
         }
         console.log("407=>", EditProfileModel)
       }
-      updateUserDetails(user?.id, EditProfileModel, user?.id, "")
+      updateUserDetails(user?.id, EditProfileModel, user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log("updatemy res.data", res.data)
           if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
@@ -225,7 +225,7 @@ const EditProfile = ({ route, navigation }) => {
       }
       let jsonStrigyfimodel = JSON.stringify(UploadModel)
       console.log('datafg', jsonStrigyfimodel)
-      uploadFiles(jsonStrigyfimodel, user?.id, "")
+      uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log('UploadProfileSrver', res?.data)
           if (res?.data.responseType === 'Success') {
@@ -246,7 +246,7 @@ const EditProfile = ({ route, navigation }) => {
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
       console.log("user=>", user?.id)
-      getUserDetail(user?.id, user?.id, "")
+      getUserDetail(user?.id, user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
           SetIsRefresh(false)
           setViewLoading(false);

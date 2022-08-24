@@ -49,7 +49,7 @@ import Loader from '../../components/Loader';
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const MyReminders = ({ navigation }) => {
-  const { user } = useSelector(state => state.userReducer);
+  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const backButtonClick = () => {
     navigation.goBack()
   }
@@ -112,7 +112,7 @@ const MyReminders = ({ navigation }) => {
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
       console.log("user=>", user?.id)
-      getallCategory(user?.id, "res.data")
+      getallCategory(user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log('PanditJi', res.data)
           setViewLoading(false);
@@ -197,7 +197,7 @@ const MyReminders = ({ navigation }) => {
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
       console.log("user=>", user?.id)
-      getallmyReminder(searchStringProduct, user?.id, "", selectedCategoryList)
+      getallmyReminder(searchStringProduct, user?.id, auth0Tokeninfo?.accessToken, selectedCategoryList)
         .then((res) => {
           SetIsRefresh(false)
           setViewLoading(false);
@@ -236,7 +236,7 @@ const MyReminders = ({ navigation }) => {
             },
             {
               text: "OK", onPress: () =>
-                deletereminder(user?.id, RememberID?._id, "")
+                deletereminder(user?.id, RememberID?._id, auth0Tokeninfo?.accessToken)
                   .then((res) => {
                     console.log("res.data=>", res.data)
                     setViewLoading(false);

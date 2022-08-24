@@ -9,6 +9,7 @@ export const createchat = async (userID, body, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -25,6 +26,7 @@ export const getallchatlist = async (userID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -41,6 +43,7 @@ export const updateQrCodeScanhistory = async (userID, body, SID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {

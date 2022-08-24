@@ -9,6 +9,8 @@ export const getWalletProductList = async (userID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -24,6 +26,8 @@ export const deleteWalletProduct = async (userID, PID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -43,6 +47,8 @@ export const walletproductdetails = async (searchString, userID, PID, Token, Sub
             'Content-Type': 'application/json; charset=utf-8',
             'Accept': 'application/json',
             'userCompanyID': userID,
+            'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {

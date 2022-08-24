@@ -55,7 +55,7 @@ const ScanHistory = ({ navigation }) => {
   const backButtonClick = () => {
     navigation.goBack();
   };
-  const { user } = useSelector(state => state.userReducer);
+  const { user , auth0Tokeninfo} = useSelector(state => state.userReducer);
   // CheckBox
   const [toggleCheckBox, setToggleCheckBox] = useState(false);
   // end CheckBox
@@ -126,7 +126,7 @@ const ScanHistory = ({ navigation }) => {
   const GetallQrCodeScanhistory = () => {
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
-      getallQrCodeScanhistory(user?.id, "")
+      getallQrCodeScanhistory(user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
           setViewLoading(false);
           if (res.data !== null) {
@@ -146,7 +146,7 @@ const ScanHistory = ({ navigation }) => {
         if (items?.isMyWishList === false) {
           iswislist = true;
         }
-        updateQrCodeScanHistoryIsWishList(user?.id, items?._id, iswislist, "")
+        updateQrCodeScanHistoryIsWishList(user?.id, items?._id, iswislist,auth0Tokeninfo?.accessToken)
           .then((res) => {
             console.log("updatemy res.data", res.data)
             if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
@@ -169,7 +169,7 @@ const ScanHistory = ({ navigation }) => {
   const OnDeleteClick = () => {
     if (ScanData !== null && ScanData !== "" && ScanData !== undefined) {
       if (user !== null && user !== "" && user !== undefined) {
-        deleteQrCodeScanHistory(user?.id, ScanData?._id)
+        deleteQrCodeScanHistory(user?.id, ScanData?._id,auth0Tokeninfo?.accessToken)
           .then((res) => {
             hideModalDelete()
             console.log("updatemy res.data", res.data)
@@ -198,7 +198,7 @@ const ScanHistory = ({ navigation }) => {
     }
     if (ScanData !== null && ScanData !== "" && ScanData !== undefined) {
       if (user !== null && user !== "" && user !== undefined) {
-        updateQrCodeScanHistoryhistoryName(user?.id, ScanData?._id, Histroyname, "")
+        updateQrCodeScanHistoryhistoryName(user?.id, ScanData?._id, Histroyname, auth0Tokeninfo?.accessToken)
           .then((res) => {
             console.log("updatemy res.data", res.data)
             if (res.data?.responseType === 'Success') {

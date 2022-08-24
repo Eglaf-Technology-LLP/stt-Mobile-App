@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "D:\\github\\SttLatest\\stt-Mobile-App\\android\\app\\build\\intermediates\\incremental\\mergeDebugResources\\merged.dir\\values-en-rAU\\values-en-rAU.xml",
+            "outputFile": "D:\\github\\SttNew\\stt-Mobile-App\\android\\app\\build\\intermediates\\incremental\\mergeDebugResources\\merged.dir\\values-en-rAU\\values-en-rAU.xml",
             "map": [
                 {
                     "source": "C:\\Users\\pande\\.gradle\\caches\\transforms-3\\b60f51b9f7d700c677832de70ca15a75\\transformed\\browser-1.2.0\\res\\values-en-rAU\\values-en-rAU.xml",

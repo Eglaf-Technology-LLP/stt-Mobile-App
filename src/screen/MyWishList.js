@@ -53,7 +53,7 @@ const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const MyWishList = ({ }) => {
     const navigation = useNavigation();
-    const { user } = useSelector(state => state.userReducer);
+    const { user , auth0Tokeninfo} = useSelector(state => state.userReducer);
     const [Issnackbar, setIssnackbar] = React.useState(false);
     const onToggleSnackBar = () => setIssnackbar(!Issnackbar);
     const onDismissSnackBar = () => setIssnackbar(false);
@@ -117,7 +117,7 @@ const MyWishList = ({ }) => {
             setViewLoading(true);
             let searchString = "";
             console.log("user=>", user?.id)
-            getallwishlist(user?.id, '', "",)
+            getallwishlist(user?.id, '', auth0Tokeninfo?.accessToken,)
                 .then((res) => {
                     SetIsRefresh(false)
                     setViewLoading(false);
@@ -203,7 +203,7 @@ const MyWishList = ({ }) => {
                             },
                             {
                                 text: "OK", onPress: () =>
-                                    myWishlistRemoved(user?.id, wishlistmodel, ItemObj._id, "")
+                                    myWishlistRemoved(user?.id, wishlistmodel, ItemObj._id, auth0Tokeninfo?.accessToken)
                                         .then((res) => {
                                             console.log("updatemy res.data", res.data)
                                             if (res.data?.responseType === "Success") {

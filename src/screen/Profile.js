@@ -42,7 +42,7 @@ import { Provider } from 'react-native-paper';
 import { getUserDetail } from '../app/Api/Setting/api'
 
 const Profile = ({ route, navigation }) => {
-  const { user } = useSelector(state => state.userReducer);
+  const { user , auth0Tokeninfo} = useSelector(state => state.userReducer);
   const [isRefresh, SetIsRefresh] = useState(false)
   const [viewLoading, setViewLoading] = useState(false);
   const [userDetails, setUserDetails] = useState('')

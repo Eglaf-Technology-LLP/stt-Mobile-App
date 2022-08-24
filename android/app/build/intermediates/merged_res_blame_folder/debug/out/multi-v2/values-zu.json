@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "D:\\github\\SttLatest\\stt-Mobile-App\\android\\app\\build\\intermediates\\incremental\\mergeDebugResources\\merged.dir\\values-zu\\values-zu.xml",
+            "outputFile": "D:\\github\\SttNew\\stt-Mobile-App\\android\\app\\build\\intermediates\\incremental\\mergeDebugResources\\merged.dir\\values-zu\\values-zu.xml",
             "map": [
                 {
                     "source": "C:\\Users\\pande\\.gradle\\caches\\transforms-3\\4823338223a82e3c81f155beaf637ca8\\transformed\\jetified-play-services-base-16.0.1\\res\\values-zu\\values.xml",

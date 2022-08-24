@@ -9,6 +9,8 @@ export const getMyQrcode = async (userID, Token, SortColumn, SortColumnType, Cur
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
+            
         }
     }
     try {
@@ -25,6 +27,7 @@ export const getallQrCodeType = async (userID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -41,6 +44,7 @@ export const qrcodeTypesave = async (body, userID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -58,6 +62,7 @@ export const updateqrcodeTypestring = async (body, userID, PID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -75,6 +80,7 @@ export const getQrcodestring = async (userID, PID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -91,6 +97,7 @@ export const getallWifiType = async (Token) => {
         headers: {
             'Content-Type': 'application/json',
             //'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -107,6 +114,7 @@ export const deleteQrcode = async (userID, PID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -123,6 +131,7 @@ export const qrcodeTypeUpdate = async (body, userID, PID, Token,) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {

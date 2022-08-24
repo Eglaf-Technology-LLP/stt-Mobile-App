@@ -35,7 +35,7 @@ import { baseURL } from '../../../config';
 const Wifi = ({ route }) => {
   const { items } = route.params;
   const navigation = useNavigation();
-  const { user } = useSelector(state => state.userReducer);
+  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const backButtonClick = () => {
     navigation.goBack()
   }
@@ -85,7 +85,7 @@ const Wifi = ({ route }) => {
   const getAllWifiTypelist = () => {
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
-      getallWifiType()
+      getallWifiType(auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log("Type=", res.data)
           if (res?.data?.length > 0) {
@@ -172,7 +172,7 @@ const Wifi = ({ route }) => {
       }
       console.log("qrcodeTypeModel ,", JSON.stringify(qrcodeTypeModel))
       setViewLoading(true)
-      qrcodeTypesave(qrcodeTypeModel, user?.id)
+      qrcodeTypesave(qrcodeTypeModel, user?.id,auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log("qrcodeType=>", res.data)
           if (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "") {
@@ -200,7 +200,7 @@ const Wifi = ({ route }) => {
       CodeString: url,
       IsDeleted: false,
     }
-    updateqrcodeTypestring(Qrcodestring, user?.id, PID, "")
+    updateqrcodeTypestring(Qrcodestring, user?.id, PID, auth0Tokeninfo?.accessToken)
       .then((res) => {
         console.log("stuff=>", res.data)
         if (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "") {
@@ -221,7 +221,7 @@ const Wifi = ({ route }) => {
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
       console.log("user=>", user?.id)
-      getQrcodestring(user?.id, PID, "",)
+      getQrcodestring(user?.id, PID, auth0Tokeninfo?.accessToken,)
         .then((res) => {
           setViewLoading(false)
           console.log("My Qrcoddestring-", res.data)
@@ -271,7 +271,7 @@ const Wifi = ({ route }) => {
       }
       console.log("qrcodeTypeModel ,", JSON.stringify(qrcodeTypeModel))
       setViewLoading(true)
-      qrcodeTypeUpdate(qrcodeTypeModel, user?.id ,items?._id)
+      qrcodeTypeUpdate(qrcodeTypeModel, user?.id ,items?._id,auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log("qrcodeType=>", res.data)
           if (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "") {

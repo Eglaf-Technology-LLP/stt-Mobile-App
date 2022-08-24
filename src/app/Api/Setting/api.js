@@ -7,6 +7,7 @@ export const getUserDetail = async (userID, PID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -22,6 +23,7 @@ export const updateUserDetails = async (userID, body, PID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -37,6 +39,7 @@ export const changePassword = async (userID, body, PID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -52,6 +55,7 @@ export const updatePushNotification = async (userID,isPushNotification, Token) =
         headers: {
             'Content-Type': 'application/json',
             // 'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -67,6 +71,7 @@ export const updateIsScanURL = async (userID, isScanUrl, Token) => {
         headers: {
             'Content-Type': 'application/json',
             // 'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -82,6 +87,7 @@ export const updateUponFistPage = async (userID, isTypeName, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -97,6 +103,7 @@ export const updateUponScan = async (userID, isTypeName, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -112,6 +119,7 @@ export const getCoustomerSetting = async (userID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {

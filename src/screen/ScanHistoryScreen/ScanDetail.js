@@ -60,7 +60,7 @@ const ScanDetail = ({ route }) => {
   const [ScanHistoryCreate, setScanHistoryCreate] = useState(route.params)
   console.log('ScanHistoryCreate=>', ScanHistoryCreate)
   const navigation = useNavigation();
-  const { user } = useSelector(state => state.userReducer);
+  const { user , auth0Tokeninfo} = useSelector(state => state.userReducer);
   const { Url, SID } = route.params
   console.log(" route.params", route.params)
   const [TodayDate, setTodayDate] = useState(moment(new Date()).format('DD-MM-YYYY'))
@@ -153,7 +153,7 @@ const ScanDetail = ({ route }) => {
   const GetQrCodeScanhistory = () => {
     if (user !== null && user !== "" && user !== undefined) {
       if (SID !== null && SID !== undefined && SID !== "") {
-        getByIDQrCodeScanhistory(user?.id, SID, "")
+        getByIDQrCodeScanhistory(user?.id, SID,auth0Tokeninfo?.accessToken)
           .then((res) => {
             console.log("ScenData", res.data)
             if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
@@ -201,7 +201,7 @@ const ScanDetail = ({ route }) => {
         if (Qrcodescannerdetails?.isMyWishList === false) {
           iswislist = true;
         }
-        updateQrCodeScanHistoryIsWishList(user?.id, SID, iswislist, "")
+        updateQrCodeScanHistoryIsWishList(user?.id, SID, iswislist, auth0Tokeninfo?.accessToken)
           .then((res) => {
             console.log("updatemy res.data", res.data)
             if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
@@ -233,7 +233,7 @@ const ScanDetail = ({ route }) => {
     if (SID !== null && SID !== "" && SID !== undefined) {
       if (user !== null && user !== "" && user !== undefined) {
         if (Qrcodescannerdetails !== null && Qrcodescannerdetails !== undefined && Qrcodescannerdetails !== "") {
-          updateQrCodeScanHistoryhistoryName(user?.id, SID, Histroyname, "")
+          updateQrCodeScanHistoryhistoryName(user?.id, SID, Histroyname, auth0Tokeninfo?.accessToken)
             .then((res) => {
               console.log("updatemy res.data", res.data)
               if (res.data?.responseType === 'Success') {

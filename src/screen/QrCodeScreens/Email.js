@@ -33,7 +33,7 @@ const Email = ({ route }) => {
   const { items } = route.params;
 
   const navigation = useNavigation();
-  const { user } = useSelector(state => state.userReducer);
+  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const backButtonClick = () => {
     navigation.goBack()
   }
@@ -124,7 +124,7 @@ const Email = ({ route }) => {
       }
       console.log("qrcodeTypeModel ,", JSON.stringify(qrcodeTypeModel))
       setViewLoading(true)
-      qrcodeTypesave(qrcodeTypeModel, user?.id)
+      qrcodeTypesave(qrcodeTypeModel, user?.id,auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log("qrcodeType=>", res.data)
           if (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "") {
@@ -149,7 +149,7 @@ const Email = ({ route }) => {
       CodeString: url,
       IsDeleted: false,
     }
-    updateqrcodeTypestring(Qrcodestring, user?.id, PID, "")
+    updateqrcodeTypestring(Qrcodestring, user?.id, PID, auth0Tokeninfo?.accessToken)
       .then((res) => {
         console.log("stuff=>", res.data)
         if (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "") {
@@ -170,7 +170,7 @@ const Email = ({ route }) => {
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
       console.log("user=>", user?.id)
-      getQrcodestring(user?.id, PID, "",)
+      getQrcodestring(user?.id, PID, auth0Tokeninfo?.accessToken,)
         .then((res) => {
           setViewLoading(false)
           console.log("My Qrcoddestring-", res.data)
@@ -225,7 +225,7 @@ const Email = ({ route }) => {
       }
       console.log("qrcodeTypeModel ,", JSON.stringify(qrcodeTypeModelUpdate))
       setViewLoading(true)
-      qrcodeTypeUpdate(qrcodeTypeModelUpdate, user?.id, items._id, "")
+      qrcodeTypeUpdate(qrcodeTypeModelUpdate, user?.id, items._id, auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log("qrcodeTypeUpdate=>", res.data)
           setViewLoading(false)

@@ -8,6 +8,7 @@ export const createReminder = async (body, userID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -24,6 +25,7 @@ export const getProductList = async (userID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -41,7 +43,8 @@ export const getallmyReminder = async (body, userID, Token, selectedCategoryList
     const config = {
         headers: {
             'Content-Type': 'application/json',
-            'userCompanyID': userID,
+            'userCompanyID': userID, 
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -57,6 +60,7 @@ export const deletereminder = async (userID, PID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -72,6 +76,7 @@ export const updateReminder = async (body, userID, PID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -87,6 +92,7 @@ export const getAlermDetails = async (userID,PID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -102,6 +108,7 @@ export const getRemindertupeList = async (Token) => {
     const config = {
         headers: {
             'Content-Type': 'application/json',
+             Authorization: 'Bearer ' + Token,
          }
     }
     try {

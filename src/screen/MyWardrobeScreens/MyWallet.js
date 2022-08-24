@@ -36,7 +36,7 @@ const MyWallet = ({ navigation }) => {
   const backButtonClick = () => {
     navigation.goBack()
   }
-  const { user } = useSelector(state => state.userReducer);
+  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const [isRefresh, SetIsRefresh] = useState(false)
   const [viewLoading, setViewLoading] = useState(false);
     const [SortColumnType, setSortColumnType] = useState('Desc');
@@ -97,7 +97,7 @@ const MyWallet = ({ navigation }) => {
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
       // console.log("user=>", user?.id)
-      getWalletProductList(user?.id, "",)
+      getWalletProductList(user?.id, auth0Tokeninfo?.accessToken,)
         .then((res) => {
           SetIsRefresh(false)
           setViewLoading(false);
@@ -137,7 +137,7 @@ const MyWallet = ({ navigation }) => {
             },
             {
               text: "OK", onPress: () =>
-                deleteWalletProduct(user?.id, walletCategoryId?._id, "")
+                deleteWalletProduct(user?.id, walletCategoryId?._id, auth0Tokeninfo?.accessToken)
                   .then((res) => {
                     console.log("res.data=>", res.data)
                     setViewLoading(false);

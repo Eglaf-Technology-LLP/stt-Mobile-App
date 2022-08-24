@@ -10,6 +10,8 @@ export const getallwishlist = async (userID, body, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -25,6 +27,8 @@ export const deleteMywishlist = async (userID, PID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -42,6 +46,8 @@ export const myWishlistRemoved = async (userID, body, PID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -59,6 +65,8 @@ export const getMystuffByID = async (userID, PID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -78,6 +86,8 @@ export const getGenericListing = async (userID, categoryName, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -95,6 +105,8 @@ export const articleProductcreate = async (body , userID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -111,6 +123,8 @@ export const uploadFiles = async (body , userID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -127,6 +141,8 @@ export const createSegmentList = async (body,userID,PID,Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -143,6 +159,8 @@ export const getAllArticleSegmentList = async (userID, PID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -158,6 +176,8 @@ export const deleteUploadedFile = async (userID, PID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -170,11 +190,13 @@ export const deleteUploadedFile = async (userID, PID, Token) => {
 //Registration App
 
 
-export const registrationapp = async (body) => {
+export const registrationapp = async (body,Token) => {
     var url = baseURL + RegistrationApp;
     const config = {
         headers: {
             'Content-Type': 'application/json',
+            'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {

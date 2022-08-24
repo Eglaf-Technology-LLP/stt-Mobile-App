@@ -59,7 +59,7 @@ const AddNew = ({ route }) => {
     const [ProductID, setProductID] = useState(route.params.ProductId);
     const [OnScanProductDetail, setOnScanProductDetail] = useState(route.params.ProductDetail);
     const navigation = useNavigation();
-    const { user } = useSelector(state => state.userReducer);
+    const { user , auth0Tokeninfo} = useSelector(state => state.userReducer);
     const [CItem, setCItem] = useState('');
     const [Subitem, setSubitem] = useState('');
     const [CItem1, setCItem1] = useState('');
@@ -176,7 +176,7 @@ const AddNew = ({ route }) => {
         setViewLoading(true);
         if (user !== null && user !== "" && user !== undefined) {
             setViewLoading(true);
-            getGenericListing(user?.id, "Currency", "")
+            getGenericListing(user?.id, "Currency", auth0Tokeninfo?.accessToken)
                 .then((res) => {
                     SetIsRefresh(false)
                     setViewLoading(false);
@@ -373,7 +373,7 @@ const AddNew = ({ route }) => {
             }
             let jsonStrigyfimodel = JSON.stringify(UploadModel)
             // console.log('datafg', jsonStrigyfimodel)
-            uploadFiles(jsonStrigyfimodel, user?.id, "")
+            uploadFiles(jsonStrigyfimodel, user?.id,auth0Tokeninfo?.accessToken)
                 .then((res) => {
                     // console.log('UploadfileSrver', res?.data)
                     if (res?.data.responseType === 'Success') {
@@ -432,7 +432,7 @@ const AddNew = ({ route }) => {
                     // "isPublished": true,
                 }
             }
-            articleProductcreate(Articlemodel, user?.id, "")
+            articleProductcreate(Articlemodel, user?.id, auth0Tokeninfo?.accessToken)
                 .then((res) => {
                     if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
                         fileUploadLablePost(res.data?._id);
@@ -466,7 +466,7 @@ const AddNew = ({ route }) => {
         if (itemobj.filePath !== null && itemobj.filePath !== undefined && itemobj.filePath !== "") {
             setViewLoading(false);
             if (user !== null && user !== "" && user !== undefined) {
-                deleteUploadedFile(user?.id, itemobj?._id, "")
+                deleteUploadedFile(user?.id, itemobj?._id, auth0Tokeninfo?.accessToken)
                     .then((res) => {
                         console.log('DeleteRes.data=>', res.data)
                         setViewLoading(false);
@@ -492,7 +492,7 @@ const AddNew = ({ route }) => {
         if (itemobj.filePath !== null && itemobj.filePath !== undefined && itemobj.filePath !== "") {
             setViewLoading(false);
             if (user !== null && user !== "" && user !== undefined) {
-                deleteUploadedFile(user?.id, itemobj?._id, "")
+                deleteUploadedFile(user?.id, itemobj?._id,auth0Tokeninfo?.accessToken)
                     .then((res) => {
                         console.log('DeleteRes.data=>', res.data)
                         setViewLoading(false);
@@ -518,7 +518,7 @@ const AddNew = ({ route }) => {
         if (itemobj.filePath !== null && itemobj.filePath !== undefined && itemobj.filePath !== "") {
             setViewLoading(false);
             if (user !== null && user !== "" && user !== undefined) {
-                deleteUploadedFile(user?.id, itemobj?._id, "")
+                deleteUploadedFile(user?.id, itemobj?._id, auth0Tokeninfo?.accessToken)
                     .then((res) => {
                         console.log('DeleteRes.data=>', res.data)
                         setViewLoading(false);
@@ -538,7 +538,7 @@ const AddNew = ({ route }) => {
             setViewLoading(true);
             if (user !== null && user !== "" && user !== undefined) {
                 setViewLoading(true);
-                getMystuffByID(user?.id, ProductIDObj, "")
+                getMystuffByID(user?.id, ProductIDObj, auth0Tokeninfo?.accessToken)
                     .then((res) => {
                         console.log("Praveen Upadhyay =>", res.data)
                         // setViewLoading(true);
@@ -592,7 +592,7 @@ const AddNew = ({ route }) => {
                 "purchaseDate": finalStuffPurchaseDate,
                 "warrantyExpiryDate": finalStuffExpiryDate,
             }
-            updateMyStuff(user?.id, Articlemodel, ProductObj, "")
+            updateMyStuff(user?.id, Articlemodel, ProductObj, auth0Tokeninfo?.accessToken)
                 .then((res) => {
                     if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
                         fileUploadLablePost(res.data?._id)
@@ -635,7 +635,7 @@ const AddNew = ({ route }) => {
         if (retval === true) {
             if (user !== null && user !== undefined && user !== "") {
                 let ArticleSegment = ['Product Detail', 'Material', 'Sustainability']
-                createSegmentList(ArticleSegment, user?.id, ArticleproductId, '')
+                createSegmentList(ArticleSegment, user?.id, ArticleproductId, auth0Tokeninfo?.accessToken)
                     .then((res) => {
                         console.log('SegmentList', res.data)
                         GetAllArticleSegmentList(ArticleproductId);
@@ -649,7 +649,7 @@ const AddNew = ({ route }) => {
             setViewLoading(true);
         }
         if (user !== null && user !== "" && user !== undefined) {
-            getAllArticleSegmentList(user?.id, ProductObj, "")
+            getAllArticleSegmentList(user?.id, ProductObj, auth0Tokeninfo?.accessToken)
                 .then((res) => {
                     console.log('allSegmentList', res.data)
                     if (res.data.length > 0) {
@@ -708,7 +708,7 @@ const AddNew = ({ route }) => {
             }
             let jsonStrigyfimodel = JSON.stringify(UploadModel)
             console.log('datafgvxbcvxb', jsonStrigyfimodel)
-            uploadFiles(jsonStrigyfimodel, user?.id, "")
+            uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
                 .then((res) => {
                     console.log('DocumentUploadfileSrver', res?.data)
                     if (res?.data.responseType === 'Success') {
@@ -762,7 +762,7 @@ const AddNew = ({ route }) => {
             }
             let jsonStrigyfimodel = JSON.stringify(UploadModel)
             console.log('datafg', jsonStrigyfimodel)
-            uploadFiles(jsonStrigyfimodel, user?.id, "")
+            uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
                 .then((res) => {
                     console.log('UploadfileSrver', res?.data)
                     if (res?.data.responseType === 'Success') {

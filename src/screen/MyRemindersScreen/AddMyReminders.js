@@ -54,7 +54,7 @@ const AddMyReminders = ({ navigation, route }) => {
   const [ReminderID, setReminderID] = useState(route.params.ReminderId);
   console.log('ReminderId=>', ReminderID)
 
-  const { user } = useSelector(state => state.userReducer);
+  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const [value, setValue] = useState(ProductID);
   console.log('value', value)
   const [isFocus, setIsFocus] = useState(false);
@@ -189,7 +189,7 @@ const AddMyReminders = ({ navigation, route }) => {
 
   const GetRemindertypeList = () => {
     setViewLoading(true);
-    getRemindertupeList('')
+    getRemindertupeList(auth0Tokeninfo?.accessToken)
       .then((res) => {
         SetIsRefresh(false)
         setViewLoading(false);
@@ -254,7 +254,7 @@ const AddMyReminders = ({ navigation, route }) => {
       setViewLoading(true);
       console.log("user=>", user?.id)
       if (ReminderID?._id === null || ReminderID?._id === undefined || ReminderID?._id === '') {
-        getProductList(user?.id, '')
+        getProductList(user?.id, auth0Tokeninfo?.accessToken)
           .then((res) => {
             SetIsRefresh(false)
             setViewLoading(false);
@@ -316,7 +316,7 @@ const AddMyReminders = ({ navigation, route }) => {
         }
         console.log("407=>", Articlemodel)
       }
-      createReminder(Articlemodel, user?.id, "")
+      createReminder(Articlemodel, user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log("updatemy res.data", res.data)
           if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
@@ -357,7 +357,7 @@ const AddMyReminders = ({ navigation, route }) => {
         }
         console.log("407=>", Articlemodel)
       }
-      updateReminder(Articlemodel, user?.id, ReminderID?._id, "")
+      updateReminder(Articlemodel, user?.id, ReminderID?._id, auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log("updatemy res.data", res.data)
           if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {

@@ -37,7 +37,7 @@ import { useNavigation } from '@react-navigation/native';
 import { deleteQrcode, getallQrCodeType, getMyQrcode } from '../../app/Api/QrCodeApi/api';
 const MyQRCode = ({ route }) => {
   const navigation = useNavigation();
-  const { user } = useSelector(state => state.userReducer);
+  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const backButtonClick = () => {
     navigation.goBack()
   }
@@ -123,7 +123,7 @@ const MyQRCode = ({ route }) => {
       setModalVisible(false);
       setViewLoading(true);
       console.log("user=>", user?.id)
-      getMyQrcode(user?.id, "", SortColumn, SortColumnType, CurrentPageNo, PerPageCount, QrCodeName, CategoryId, OwnerName, subcategoryId)
+      getMyQrcode(user?.id, auth0Tokeninfo?.accessToken, SortColumn, SortColumnType, CurrentPageNo, PerPageCount, QrCodeName, CategoryId, OwnerName, subcategoryId)
         .then((res) => {
           SetIsRefresh(false)
           setViewLoading(false)
@@ -193,7 +193,7 @@ const MyQRCode = ({ route }) => {
           },
           {
             text: "OK", onPress: () => {
-              deleteQrcode(user?.id, PID, "")
+              deleteQrcode(user?.id, PID, auth0Tokeninfo?.accessToken)
                 .then((res) => {
                   setModalVisible(false);
                   console.log("Deleteres=", res.data)

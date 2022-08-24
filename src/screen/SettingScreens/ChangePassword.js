@@ -29,7 +29,7 @@ import { changePassword, getUserDetail } from '../../app/Api/Setting/api'
 import { uploadFiles } from '../app/Api/OtherApi/api'
 
 const ChangePassword = ({ navigation }) => {
-  const { user } = useSelector(state => state.userReducer);
+  const { user , auth0Tokeninfo} = useSelector(state => state.userReducer);
   // console.log('Userpdg', user)
   const backButtonClick = () => {
     navigation.goBack()
@@ -88,7 +88,7 @@ const ChangePassword = ({ navigation }) => {
         }
         console.log("407=>", ChangePasswordModel)
       }
-      changePassword(user?.id, ChangePasswordModel, user?.id, "")
+      changePassword(user?.id, ChangePasswordModel, user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log("updatemy res.data", res.data)
           if (res.data?.responseType ==="Success") {

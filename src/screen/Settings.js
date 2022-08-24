@@ -48,7 +48,7 @@ const wait = timeout => {
 };
 
 const Settings = ({ route, navigation }) => {
-  const { user } = useSelector(state => state.userReducer);
+  const { user , auth0Tokeninfo} = useSelector(state => state.userReducer);
   // console.log("user=>", user)
   const backButtonClick = () => {
     navigation.goBack()
@@ -135,7 +135,7 @@ const Settings = ({ route, navigation }) => {
   const UpdatePushNotification = () => {
     if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
       setViewLoading(true);
-      updatePushNotification(user?.id, isSwitchOnnotification, "")
+      updatePushNotification(user?.id, isSwitchOnnotification, auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log("UpdateResponse", res?.data)
           setViewLoading(false);
@@ -149,7 +149,7 @@ const Settings = ({ route, navigation }) => {
   const UpdateIsScanURL = () => {
     if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
       setViewLoading(true);
-      updateIsScanURL(user?.id, isSwitchOnurl, "")
+      updateIsScanURL(user?.id, isSwitchOnurl, auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log("UpdateResponseUrl", res?.data)
           setViewLoading(false);
@@ -163,7 +163,7 @@ const Settings = ({ route, navigation }) => {
   const UpdateUponFistPage = () => {
     if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
       setViewLoading(true);
-      updateUponFistPage(user?.id, selectedValue, "")
+      updateUponFistPage(user?.id, selectedValue, auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log("UpdateResponseUrlljfnd", res?.data)
           // setIsSwitchOnurl(!isSwitchOnurl)
@@ -173,7 +173,7 @@ const Settings = ({ route, navigation }) => {
   const UpdateUponScan = () => {
     if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
       setViewLoading(true);
-      updateUponScan(user?.id, selectedValueUponScan, "")
+      updateUponScan(user?.id, selectedValueUponScan, auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log("UpdateResponseUrl", res?.data)
           // setIsSwitchOnurl(!isSwitchOnurl)
@@ -183,7 +183,7 @@ const Settings = ({ route, navigation }) => {
   const GetCoustomerSetting = () => {
     if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
       setViewLoading(true);
-      getCoustomerSetting(user?.id, "")
+      getCoustomerSetting(user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
           setViewLoading(false);
           console.log("UpdateResponseUrlGetMethod", res?.data)

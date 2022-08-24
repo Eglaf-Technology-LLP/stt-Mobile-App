@@ -21,7 +21,6 @@ export const getallCategory = async (userID, Token) => {
 }
 export const getallCategorywithsubCategory = async (userID, searchString, Token) => {
     var url = baseURL + GetallCategorywithsubCategory + searchString;
-    console.log("Url =>", url)
     const config = {
         headers: {
             'Content-Type': 'application/json',

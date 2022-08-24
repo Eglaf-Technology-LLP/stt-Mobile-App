@@ -34,7 +34,8 @@ import { useSelector } from 'react-redux';
 import { deleteallCategory, getallCategory, getallCategorywithsubCategory } from '../../app/Api/CategoryApi/api';
 const MyStuffcategory = ({ route }) => {
     const navigation = useNavigation();
-    const { user } = useSelector(state => state.userReducer);
+
+    const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
     const searchHeaderRef = React.useRef(null);
     const backButtonClick = () => {
         navigation.goBack()
@@ -126,7 +127,7 @@ const MyStuffcategory = ({ route }) => {
         if (user !== null && user !== "" && user !== undefined) {
             setViewLoading(true);
             console.log("user=>", user?.id)
-            getallCategorywithsubCategory(user?.id, "", "")
+            getallCategorywithsubCategory(user?.id, "", auth0Tokeninfo?.accessToken)
                 .then((res) => {
                     setViewLoading(false);
                     setCategoryList(res.data);

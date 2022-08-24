@@ -7,9 +7,9 @@
       <root url="jar://$USER_HOME$/.gradle/caches/transforms-3/f6549fbe406220b6a691681d48f5358a/transformed/jetified-play-services-phenotype-16.0.0/jars/classes.jar!/" />
       <root url="file://$USER_HOME$/.gradle/caches/transforms-3/f6549fbe406220b6a691681d48f5358a/transformed/jetified-play-services-phenotype-16.0.0/res" />
       <root url="file://$USER_HOME$/.gradle/caches/transforms-3/f6549fbe406220b6a691681d48f5358a/transformed/jetified-play-services-phenotype-16.0.0/AndroidManifest.xml" />
-      <root url="file://$USER_HOME$/.gradle/caches/transforms-3/ddc5e7fcaaabfe9f456de7e47b0cbeb9/transformed/jetified-play-services-phenotype-16.0.0/res" />
-      <root url="file://$USER_HOME$/.gradle/caches/transforms-3/ddc5e7fcaaabfe9f456de7e47b0cbeb9/transformed/jetified-play-services-phenotype-16.0.0/AndroidManifest.xml" />
-      <root url="jar://$USER_HOME$/.gradle/caches/transforms-3/ddc5e7fcaaabfe9f456de7e47b0cbeb9/transformed/jetified-play-services-phenotype-16.0.0/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-3/13c4c9ecc9e6a5e464df9c6b7212dab0/transformed/jetified-play-services-phenotype-16.0.0/res" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-3/13c4c9ecc9e6a5e464df9c6b7212dab0/transformed/jetified-play-services-phenotype-16.0.0/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-3/13c4c9ecc9e6a5e464df9c6b7212dab0/transformed/jetified-play-services-phenotype-16.0.0/AndroidManifest.xml" />
     </CLASSES>
     <JAVADOC />
     <SOURCES />

@@ -5,13 +5,15 @@ import { DeletemyStuff, Getallmystuff, GetMystuffByID, UpdatemyMyWishList, Updat
 
 export const getallmystuff = async (body, userID, Token, selectedCategoryList) => {
     console.log("selectedCategoryList", selectedCategoryList)
-
+    console.log("Token 8 =" , Token)
     var url = baseURL + Getallmystuff + body;
     console.log("url", url)
     const config = {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
+
         }
     }
     try {
@@ -23,10 +25,12 @@ export const getallmystuff = async (body, userID, Token, selectedCategoryList) =
 }
 export const deletemystuff = async (userID, PID, Token) => {
     var url = baseURL + DeletemyStuff + PID;
+    console.log("28 Token = " ,Token)
     const config = {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -39,11 +43,12 @@ export const deletemystuff = async (userID, PID, Token) => {
 
 export const updatemyMyWishList = async (userID, body, PID, Token) => {
     var url = baseURL + UpdatemyMyWishList + PID;
-
+    console.log("46 Token = " ,Token)
     const config = {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -57,10 +62,12 @@ export const updatemyMyWishList = async (userID, body, PID, Token) => {
 
 export const getMystuffByID = async (userID, PID, Token) => {
     var url = baseURL + GetMystuffByID + PID;
+    console.log("65 Token = " ,Token)
     const config = {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -94,10 +101,12 @@ export const getMystuffByID = async (userID, PID, Token) => {
 // }
 export const updateMyStuff = async (userID, body, PID, Token) => {
     var url = baseURL + UpdateMyStuffById + PID;
+    console.log("104 Token = " ,Token)
     const config = {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {

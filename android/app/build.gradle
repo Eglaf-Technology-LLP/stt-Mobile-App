@@ -137,8 +137,8 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
-        missingDimensionStrategy 'react-native-camera', 'general'
-        manifestPlaceholders = [auth0Domain: "dev-f56x0-ac.us.auth0.com", auth0Scheme: "${applicationId}"]
+        missingDimensionStrategy 'react-native-camera', 'general' 
+        manifestPlaceholders = [auth0Domain: "dev-3yjin90z.us.auth0.com", auth0Scheme: "${applicationId}"]
     }
     splits {
         abi {

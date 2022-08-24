@@ -49,7 +49,7 @@ import { deletemystuff, getMystuffByID } from '../../app/Api/MyStuffApi/api';
 
 const Mystuff_Detail = ({ route }) => {
     const [ProductID, setProductID] = useState(route.params.ProductID);
-    const { user } = useSelector(state => state.userReducer);
+    const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
     const [isRefresh, SetIsRefresh] = useState(false)
     const {
         openPopover,
@@ -95,7 +95,7 @@ const Mystuff_Detail = ({ route }) => {
             setViewLoading(true);
             if (user !== null && user !== "" && user !== undefined) {
                 console.log("user=>", user?.id)
-                getMystuffByID(user?.id, ProductIDObj, "")
+                getMystuffByID(user?.id, ProductIDObj,auth0Tokeninfo?.accessToken )
                     .then((res) => {
                         console.log("resStuffDetalis=>", res.data)
                         setViewLoading(false);
@@ -180,7 +180,7 @@ const Mystuff_Detail = ({ route }) => {
                             <AntDesign name="arrowleft" size={21} color={Color.black} />
                         </Ripple>
                         <View style={styles.icontext}>
-                            <Text style={styles.headertext}>My Stuff</Text>
+                            <Text style={styles.headertext}>Product Details</Text>
                         </View>
                         <View style={styles.rows}>
 

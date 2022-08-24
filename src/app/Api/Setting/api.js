@@ -1,6 +1,6 @@
 import Axios from "axios";
 import { baseURL } from "../../../../config";
-import { GetProfileDetails,UpdateProfileDetails,ChangePassword } from "./constants";
+import { GetProfileDetails, UpdateProfileDetails, ChangePassword, UpdatePushNotification, UpdateIsScanURL,UpdateUponFistPage,UpdateUponScan ,GetCoustomerSetting} from "./constants";
 export const getUserDetail = async (userID, PID, Token) => {
     var url = baseURL + GetProfileDetails + PID;
     const config = {
@@ -16,7 +16,7 @@ export const getUserDetail = async (userID, PID, Token) => {
         throw e.response
     }
 }
-export const updateUserDetails = async (userID,body,PID, Token) => {
+export const updateUserDetails = async (userID, body, PID, Token) => {
     var url = baseURL + UpdateProfileDetails + PID;
     const config = {
         headers: {
@@ -25,13 +25,13 @@ export const updateUserDetails = async (userID,body,PID, Token) => {
         }
     }
     try {
-        const res = await Axios.put(url,body,config);
+        const res = await Axios.put(url, body, config);
         return res;
     } catch (e) {
         throw e.response
     }
 }
-export const changePassword = async (userID,body,PID, Token) => {
+export const changePassword = async (userID, body, PID, Token) => {
     var url = baseURL + ChangePassword + PID;
     const config = {
         headers: {
@@ -40,7 +40,82 @@ export const changePassword = async (userID,body,PID, Token) => {
         }
     }
     try {
-        const res = await Axios.put(url,body,config);
+        const res = await Axios.put(url, body, config);
+        return res;
+    } catch (e) {
+        throw e.response
+    }
+}
+export const updatePushNotification = async (userID,isPushNotification, Token) => {
+    var url = baseURL + UpdatePushNotification + userID + '&isPushNotification=' + isPushNotification;
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+            // 'userCompanyID': userID,
+        }
+    }
+    try {
+        const res = await Axios.put(url, config);
+        return res;
+    } catch (e) {
+        throw e.response
+    }
+}
+export const updateIsScanURL = async (userID, isScanUrl, Token) => {
+    var url = baseURL + UpdateIsScanURL + userID + '&isScanUrl=' + isScanUrl;
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+            // 'userCompanyID': userID,
+        }
+    }
+    try {
+        const res = await Axios.put(url, config);
+        return res;
+    } catch (e) {
+        throw e.response
+    }
+}
+export const updateUponFistPage = async (userID, isTypeName, Token) => {
+    var url = baseURL + UpdateUponFistPage + userID + '&typeName=' + isTypeName;
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+            'userCompanyID': userID,
+        }
+    }
+    try {
+        const res = await Axios.put(url, config);
+        return res;
+    } catch (e) {
+        throw e.response
+    }
+}
+export const updateUponScan = async (userID, isTypeName, Token) => {
+    var url = baseURL + UpdateUponScan + userID + '&typeName=' + isTypeName;
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+            'userCompanyID': userID,
+        }
+    }
+    try {
+        const res = await Axios.put(url, config);
+        return res;
+    } catch (e) {
+        throw e.response
+    }
+}
+export const getCoustomerSetting = async (userID, Token) => {
+    var url = baseURL + GetCoustomerSetting ;
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+            'userCompanyID': userID,
+        }
+    }
+    try {
+        const res = await Axios.get(url, config);
         return res;
     } catch (e) {
         throw e.response

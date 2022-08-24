@@ -9,6 +9,7 @@ export const getallCategory = async (userID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -25,6 +26,7 @@ export const getallCategorywithsubCategory = async (userID, searchString, Token)
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -42,6 +44,7 @@ export const deleteallCategory = async (userID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -57,6 +60,7 @@ export const createCategory = async (body , userID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -73,6 +77,7 @@ export const updateCategory = async (body , userID, CID,Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -89,6 +94,7 @@ export const checktegory = async (userID, categoryName ,Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -106,6 +112,7 @@ export const deleteCategory = async (userID, CID ,Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {

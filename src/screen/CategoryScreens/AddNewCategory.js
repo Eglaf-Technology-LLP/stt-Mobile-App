@@ -32,7 +32,8 @@ import { useSelector } from 'react-redux';
 import { checktegory, createCategory } from '../../app/Api/CategoryApi/api';
 const AddNewCategory = ({ route }) => {
   const navigation = useNavigation();
-  const { user } = useSelector(state => state.userReducer);
+
+  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const backButtonClick = () => {
     navigation.goBack()
   }
@@ -191,7 +192,7 @@ const AddNewCategory = ({ route }) => {
       }
       setViewLoading(true);
       console.log("user=>", user?.id)
-      createCategory(CategoryModel, user?.id, "")
+      createCategory(CategoryModel, user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
           SetIsRefresh(false)
           setViewLoading(false);
@@ -216,7 +217,7 @@ const AddNewCategory = ({ route }) => {
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
       console.log("user=>", user?.id)
-      checktegory(user?.id, MainCategory, "")
+      checktegory(user?.id, MainCategory, auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log("checkCategoryName Rea= ", res.data)
           if (res.data === false) {

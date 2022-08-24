@@ -57,7 +57,8 @@ const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const MyStuff = ({ route }) => {
   const navigation = useNavigation();
-  const { user } = useSelector(state => state.userReducer);
+  // const { user } = useSelector(state => state.userReducer);
+  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const [Issnackbar, setIssnackbar] = React.useState(false);
   const onToggleSnackBar = () => setIssnackbar(!Issnackbar);
   const onDismissSnackBar = () => setIssnackbar(false);
@@ -88,7 +89,9 @@ const MyStuff = ({ route }) => {
   const [SelectedAllCategory, setSelectedAllCategory] = useState(false);
   const [SnackbarMessage, setSnackbarMessage] = useState('');
 
-
+  useEffect(() => {
+    GetProductList();
+  }, [searchStringProduct]);
 
   useEffect(() => {
     //GetProductList();
@@ -102,9 +105,7 @@ const MyStuff = ({ route }) => {
     //GetProductList();
   }, []);
 
-  useEffect(() => {
-    GetProductList();
-  }, [searchStringProduct]);
+
 
   const toggle = () => {
     setVisible(visible => !visible);
@@ -116,12 +117,12 @@ const MyStuff = ({ route }) => {
     navigation.navigate('AddMyReminders', { Productid });
     // navigation.navigate('AddMyReminders', { ReminderId });
   }
-  const GetProductList = () => {
+  const GetProductList = async () => {
     setProductList([]);
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
       // console.log("user=>", user?.id)
-      getallmystuff(searchStringProduct, user?.id, "", selectedCategoryList)
+      getallmystuff(searchStringProduct, user?.id, auth0Tokeninfo?.accessToken, selectedCategoryList)
         .then((res) => {
           SetIsRefresh(false)
           // console.log("My Stuff res.data-", res.data)
@@ -149,7 +150,7 @@ const MyStuff = ({ route }) => {
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
       // console.log("user=>", user?.id)
-      getallCategory(user?.id, "")
+      getallCategory(user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
           setViewLoading(false);
           setCategoryList(res.data);
@@ -181,7 +182,7 @@ const MyStuff = ({ route }) => {
             "IsMyWishList": ItemObj?.isMyWishList === false ? true : false
           }
           // console.log("wishlistmodel =", wishlistmodel)
-          updatemyMyWishList(user?.id, wishlistmodel, ItemObj._id, "")
+          updatemyMyWishList(user?.id, wishlistmodel, ItemObj._id, auth0Tokeninfo?.accessToken)
             .then((res) => {
               // console.log("updatemy res.data", res.data)
               if (res.data?.responseType === "Success") {
@@ -289,7 +290,7 @@ const MyStuff = ({ route }) => {
             },
             {
               text: "OK", onPress: () =>
-                deletemystuff(user?.id, ProductID?._id, "")
+                deletemystuff(user?.id, ProductID?._id, auth0Tokeninfo?.accessToken)
                   .then((res) => {
                     // console.log("res.data=>", res.data)
                     setViewLoading(false);
@@ -388,7 +389,7 @@ const MyStuff = ({ route }) => {
               <AntDesign name="arrowleft" size={21} color={Color.black} />
             </Ripple>
             <View style={styles.icontext}>
-              <Text style={styles.headertext}>My Stuff</Text>
+              <Text style={styles.headertext}>My Home</Text>
             </View>
             <View style={styles.rows}>
               <TouchableOpacity onPress={() => searchHeaderRef.current.show()} >

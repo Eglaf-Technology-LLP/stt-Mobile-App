@@ -31,17 +31,19 @@ const Logout = ({ route }) => {
         onLogout()
     }, [])
     const onLogout = async () => {
-        await mapDispatchToProps({ user: null })
+
         auth0.webAuth
             .clearSession({})
-            .then(success => {
-
+            .then(async success => {
+                await mapDispatchToProps({ user: null })
+                await mapDispatchToProps({ auth0Tokeninfo: null })
+                await mapDispatchToProps({ auth0User: null })
+                navigation.navigate('Login')
             })
             .catch(error => {
                 console.log('Log out cancelled');
             });
 
-        navigation.navigate('Login')
     }
     const mapDispatchToProps = async (value) => {
         dispatch({ type: 'update_redux', payload: value });

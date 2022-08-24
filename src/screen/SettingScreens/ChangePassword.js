@@ -30,6 +30,7 @@ import { uploadFiles } from '../app/Api/OtherApi/api'
 
 const ChangePassword = ({ navigation }) => {
   const { user } = useSelector(state => state.userReducer);
+  // console.log('Userpdg', user)
   const backButtonClick = () => {
     navigation.goBack()
   }
@@ -60,8 +61,7 @@ const ChangePassword = ({ navigation }) => {
   const ChangePassword = () => {
     console.log("364")
     let retval = true;
-    if ((OldPassword === null || OldPassword === undefined || OldPassword === "")||(OldPassword!==user?.password))
-     {
+    if ((OldPassword === null || OldPassword === undefined || OldPassword === "") || (OldPassword !== user?.password)) {
       setOldPasswordError('Please Enter Correct Password')
       retval = false;
     }
@@ -81,9 +81,9 @@ const ChangePassword = ({ navigation }) => {
       if (user !== null && user !== "" && user !== undefined) {
         setViewLoading(true)
         var ChangePasswordModel = {
-          // "_id": user?.id,
-          "Password":NewPassword,
-          "UpdatedBy":user?.id,
+          "_id": user?.id,
+          "Password": NewPassword,
+          "UpdatedBy": user?.id,
           // 'UUID': '123'
         }
         console.log("407=>", ChangePasswordModel)
@@ -91,7 +91,8 @@ const ChangePassword = ({ navigation }) => {
       changePassword(user?.id, ChangePasswordModel, user?.id, "")
         .then((res) => {
           console.log("updatemy res.data", res.data)
-          if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
+          if (res.data?.responseType ==="Success") {
+            alert(res.data?.message)
             setViewLoading(false)
           }
           else {
@@ -100,7 +101,7 @@ const ChangePassword = ({ navigation }) => {
 
         })
         .catch((err) => {
-          console.log("err=>",err.data)
+          console.log("err=>", err.data)
         })
     }
   }

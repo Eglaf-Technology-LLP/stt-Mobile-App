@@ -19,6 +19,7 @@
     "@react-navigation/native": "^6.0.6",
     "@react-navigation/stack": "^6.0.11",
     "axios": "^0.27.2",
+    "jwt-decode": "^3.1.2",
     "moment": "^2.29.1",
     "react": "17.0.2",
     "react-basic-table": "^1.0.16",
@@ -35,6 +36,7 @@
     "react-native-google-places-autocomplete": "^2.4.1",
     "react-native-html-to-text": "^0.0.5",
     "react-native-image-crop-picker": "^0.37.2",
+    "react-native-image-viewing": "^0.2.2",
     "react-native-material-ripple": "^0.9.1",
     "react-native-modal": "^13.0.0",
     "react-native-modal-datetime-picker": "^13.0.0",
@@ -50,13 +52,16 @@
     "react-native-search-header": "^0.3.5",
     "react-native-swiper": "^1.6.0",
     "react-native-vector-icons": "^9.0.0",
+    "react-native-video-player": "^0.12.0",
+    "react-native-webview": "^11.15.0",
     "react-native-youtube": "^2.0.2",
     "react-native-youtube-iframe": "^2.2.1",
     "react-redux": "^7.2.8",
     "redux": "^4.2.0",
     "redux-logger": "^3.0.6",
     "redux-persist": "^6.0.0",
-    "redux-saga": "^1.1.3"
+    "redux-saga": "^1.1.3",
+    "rn-fetch-blob": "^0.12.0"
   },
   "devDependencies": {
     "@babel/core": "^7.16.0",

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { StyleSheet, View, StatusBar, Text, Image, SafeAreaView, Platform } from 'react-native';
+import { StyleSheet, View, StatusBar, Text, Image, SafeAreaView, Platform, Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { ScrollView } from 'react-native-gesture-handler';
 // styles
@@ -15,8 +15,9 @@ import { createQrCodeScanhistory } from '../app/Api/ScanHistoryApi/api';
 const QRCodeScannerScreen = ({ route }) => {
 
   const navigation = useNavigation();
-  const { user , accessToken} = useSelector(state => state.userReducer);
+  const { user , auth0Tokeninfo} = useSelector(state => state.userReducer);
   const [openCamera, SetopenCamera] = useState(true)
+
   const [isError, SetError] = useState(false)
   const backButtonClick = () => {
     //navigation.navigate('SideDrower');
@@ -26,7 +27,8 @@ const QRCodeScannerScreen = ({ route }) => {
 
   const onSuccess = ({ data }) => {
     console.log("Data =", data)
-    console.log("accessToken",accessToken)
+    console.log("auth0Tokeninfo 30 =>",auth0Tokeninfo)
+
     if (data !== null && data !== "" && data !== undefined) {
 
       var regex = /[?&]([^=#]+)=([^&#]*)/g,
@@ -50,6 +52,7 @@ const QRCodeScannerScreen = ({ route }) => {
       CreateQrCodeScanhistory(ProductID, Qrcodetype, QrcodeCombinationORdetails, Url)
     }
     else {
+      Alert.alert("please repeat qrcode again!")
       navigation.navigate('SideDrower')
     }
     // "https://stt-temp.eagletechsolutions.uk/productdetails?mapId=62ea0c668162c79d6bc3e55c&render=details&maptarget=article"
@@ -101,8 +104,8 @@ const QRCodeScannerScreen = ({ route }) => {
         'URL': Url
       }
       console.log("ScanhistoryModel=>", ScanhistoryModel)
-
-      createQrCodeScanhistory(user?.id, ScanhistoryModel, accessToken)
+      console.log("auth0Tokeninfo => " , auth0Tokeninfo)
+      createQrCodeScanhistory(user?.id, ScanhistoryModel, auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log("updatemy res.data", res.data)
           if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
@@ -110,12 +113,14 @@ const QRCodeScannerScreen = ({ route }) => {
             navigation.navigate('ScanDetail', { Url, SID })
           }
           else {
+            Alert.alert("please repeat qrcode again!")
             navigation.navigate('SideDrower')
           }
 
         })
         .catch((err) => {
           console.log(err)
+          Alert.alert("please repeat qrcode again!")
           navigation.navigate('SideDrower')
         })
     }

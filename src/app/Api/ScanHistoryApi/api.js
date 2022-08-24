@@ -5,11 +5,12 @@ import { CreateQrCodeScanHistory, GetallQrCodeScanHistory, GetByIDQrCodeScanHist
 export const createQrCodeScanhistory = async (userID, body, Token) => {
     var url = baseURL + CreateQrCodeScanHistory;
     console.log("Url =>", url)
+    console.log("Token= " , Token)
     const config = {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
-            // Authorization: 'Bearer ' + Token,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -25,7 +26,7 @@ export const getallQrCodeScanhistory = async (userID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
-            // Authorization: 'Bearer ' + Token,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -42,7 +43,7 @@ export const updateQrCodeScanhistory = async (userID, body, SID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
-            // Authorization: 'Bearer ' + Token,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -59,7 +60,7 @@ export const getByIDQrCodeScanhistory = async (userID, SID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
-            // Authorization: 'Bearer ' + Token,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -71,13 +72,13 @@ export const getByIDQrCodeScanhistory = async (userID, SID, Token) => {
 }
 
 export const updateQrCodeScanHistoryIsWishList = async (userID, SID, isMywishlist, Token) => {
-    var url = baseURL + UpdateQrCodeScanHistoryIsWishList + SID  + "&isMywishlist=" +isMywishlist;
+    var url = baseURL + UpdateQrCodeScanHistoryIsWishList + SID + "&isMywishlist=" + isMywishlist;
     console.log("Url =>", url)
     const config = {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
-            // Authorization: 'Bearer ' + Token,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {
@@ -88,13 +89,13 @@ export const updateQrCodeScanHistoryIsWishList = async (userID, SID, isMywishlis
     }
 }
 export const updateQrCodeScanHistoryhistoryName = async (userID, SID, historyName, Token) => {
-    var url = baseURL + UpdateQrCodeScanHistoryHistoryName + SID  + "&historyName=" +historyName;
+    var url = baseURL + UpdateQrCodeScanHistoryHistoryName + SID + "&historyName=" + historyName;
     console.log("Url =>", url)
     const config = {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
-            // Authorization: 'Bearer ' + Token,
+            Authorization: 'Bearer ' + Token,
         }
     }
     try {

@@ -39,8 +39,12 @@ import com.th3rdwave.safeareacontext.SafeAreaContextPackage;
 import com.swmansion.rnscreens.RNScreensPackage;
 // react-native-vector-icons
 import com.oblador.vectoricons.VectorIconsPackage;
+// react-native-webview
+import com.reactnativecommunity.webview.RNCWebViewPackage;
 // react-native-youtube
 import com.inprogress.reactnativeyoutube.ReactNativeYouTube;
+// rn-fetch-blob
+import com.RNFetchBlob.RNFetchBlobPackage;
 
 public class PackageList {
   private Application application;
@@ -100,7 +104,9 @@ public class PackageList {
       new SafeAreaContextPackage(),
       new RNScreensPackage(),
       new VectorIconsPackage(),
-      new ReactNativeYouTube()
+      new RNCWebViewPackage(),
+      new ReactNativeYouTube(),
+      new RNFetchBlobPackage()
     ));
   }
 }

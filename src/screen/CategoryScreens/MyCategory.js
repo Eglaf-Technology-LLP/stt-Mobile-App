@@ -35,7 +35,7 @@ import { deleteallCategory, getallCategory, getallCategorywithsubCategory } from
 
 const MyCategory = ({ route }) => {
   const navigation = useNavigation();
-  const { user } = useSelector(state => state.userReducer);
+  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const [isRefresh, SetIsRefresh] = useState(false)
   const [visible1, setVisible1] = React.useState(false);
   const [CategoryList, setCategoryList] = useState([]);
@@ -108,7 +108,7 @@ const MyCategory = ({ route }) => {
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(false);
       console.log("user=>", user?.id)
-      getallCategorywithsubCategory(user?.id, searchString, "")
+      getallCategorywithsubCategory(user?.id, searchString, auth0Tokeninfo?.accessToken)
         .then((res) => {
           setViewLoading(false);
           setCategoryList(res.data);

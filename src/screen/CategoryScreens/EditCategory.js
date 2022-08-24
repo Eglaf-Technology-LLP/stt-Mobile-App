@@ -35,7 +35,7 @@ import { useSelector } from 'react-redux';
 const EditCategory = ({ route }) => {
   const navigation = useNavigation();
 
-  const { user } = useSelector(state => state.userReducer);
+  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const [CategoryItem, setCategoryItem] = useState(route.params.CategoryItem);
   const [isSubcategoryMaltiple, setisSubcategoryMaltiple] = useState(false);
   const [subcategorylistnew, setsubcategorylistnew] = useState([]);
@@ -186,7 +186,7 @@ const EditCategory = ({ route }) => {
         }
         setViewLoading(false);
         console.log("CategoryModel=>", CategoryModel)
-        updateCategory(CategoryModel, user?.id, CategoryItem?._id, "")
+        updateCategory(CategoryModel, user?.id, CategoryItem?._id, auth0Tokeninfo?.accessToken)
           .then((res) => {
             SetIsRefresh(false)
             setViewLoading(false);

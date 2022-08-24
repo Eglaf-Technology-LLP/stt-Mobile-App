@@ -16,14 +16,16 @@ import {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
-import { userLogin } from '../../app/Api/LoginApi/api';
+import { auth0Token, userLogin } from '../../app/Api/LoginApi/api';
 import { Color } from '../../constants/Constants';
 import Loader from '../../components/Loader';
-
+// import SInfo from "react-native-sensitive-info";
 
 import Auth0 from 'react-native-auth0';
 var credentials = require('./auth0-configuration');
 const auth0 = new Auth0(credentials);
+
+import jwtDecode from "jwt-decode";
 const login = ({ route }) => {
     const dispatch = useDispatch();
     let navigation = useNavigation()
@@ -32,83 +34,143 @@ const login = ({ route }) => {
     const [userPassword, setUserPassword] = useState('Eglaf@123');
     const [loading, setLoading] = useState(false);
     const [errortext, setErrortext] = useState('');
-    const [showSlider, setShowSlider] = useState(false)
+    const [showSlider, setShowSlider] = useState(true)
     const [accessToken, setAccessToken] = useState(null);
     const passwordInputRef = createRef();
     const GotoHome = () => {
         navigation.navigate('SideDrower')
     }
-    const handleSubmitPress = () => {
+    const handleSubmitPress = async (Credentials) => {
         setErrortext('');
-        if (!userEmail) {
-            alert('Please fill Email');
-            return;
-        }
-        if (!userPassword) {
-            alert('Please fill Password');
-            return;
-        }
+        // if (!userEmail) {
+        //     alert('Please fill Email');
+        //     return;
+        // }
+        // if (!userPassword) {
+        //     alert('Please fill Password');
+        //     return;
+        // }
+        const auth0user = await getUserData(Credentials.idToken);
+
+        // console.log("auth0user->", auth0user)
+        // console.log("Credentials->", Credentials)
         //   setLoading(true);
-        let LoginModel = { "Email": userEmail, "Password": userPassword };
-        console.log("LoginModel ->", JSON.stringify(LoginModel))
-        userLogin(JSON.stringify(LoginModel))
-            .then((res) => {
-                console.log("stuff=>", res.data)
-                if (res?.data?.id !== null && res?.data?.id !== undefined && res?.data?.id !== "") {
-                    mapDispatchToProps({ user: res.data })
-                    // console.log("accessToken", accessToken)
-                    // mapDispatchToProps({ accessToken: accessToken })
-                    GotoHome()
-                }
-                else {
-                    Alert.alert('Your Email And Password Incorrect');
-                }
-            })
-            .catch((err) => {
-                if (err?.data?.status === 404) {
-                    Alert.alert('Your Email And Password Incorrect');
-                }
-                console.log(err.data)
-            })
+        if (auth0user !== null && auth0user !== undefined && auth0user !== "") {
+            // let LoginModel = { "Email": auth0user?.email, "Password": userPassword };
+            var LoginModel = {
+                "email": auth0user?.email,
+                "name": auth0user?.nickname
+            };
+            console.log("LoginModel ->", JSON.stringify(LoginModel))
+            userLogin(JSON.stringify(LoginModel))
+                .then(async (res) => {
+                    console.log("Login=>", res.data)
+                    if ((res?.data?.id !== null && res?.data?.id !== undefined && res?.data?.id !== "") ||
+                        (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "")) {
+                        if (res?.data?.id === null || res?.data?.id === undefined || res?.data?.id === "") {
+                            res.data.id = res?.data?._id;
+                        }
+                        console.log("auth0user 64->", auth0user)
+                        console.log("Credentials 65->", Credentials)
+                        await mapDispatchToProps({ user: res.data })
+                        await mapDispatchToProps({ auth0Tokeninfo: Credentials })
+                        await mapDispatchToProps({ auth0User: auth0user })
+                        GotoHome()
+                    }
+                    else {
+                        Alert.alert('please contact administrator');
+                    }
+                })
+                .catch((err) => {
+                    if (err?.data?.status === 404) {
+                        Alert.alert('please contact administrator');
+                    }
+                    else {
+                        Alert.alert(err.data);
+                    }
+                    console.log(err.data)
+                })
+        }
+        else {
+            auth0.webAuth
+                .clearSession({})
+                .then(success => {
+                    Alert.alert("User Not Found")
+                })
+                .catch(error => {
+                    console.log('Log out cancelled');
+                });
+        }
+
 
     };
-    const mapDispatchToProps = (value) => {
-        dispatch({ type: 'update_redux', payload: value });
+    const gettoken = () => {
+        auth0Token()
+            .then((res) => {
+                console.log("auth=>", res.data)
+            })
+            .catch((err) => {
+
+                console.log(err)
+            })
+
+    }
+    const mapDispatchToProps = async (value) => {
+        await dispatch({ type: 'update_redux', payload: value });
     };
     const AuthoLogin = async () => {
         try {
-
-
             auth0.webAuth
                 .authorize({
-                    scope: 'openid profile email'
+                    scope: 'openid profile email',
+                    audience: 'https://stt-api-stage.eagletechsolutions.uk/weatherforecast',
+                    // device: DeviceInfo.getUniqueID(),
+                    prompt: "login"
                 })
-                .then(credentials => {
-                    // let user = auth0.users(credentials?.accessToken)
-                    console.log("user=", user)
-                    console.log("credentials", credentials)
-                    // Alert.alert('AccessToken: ' + credentials.accessToken);
+                .then(async credentials => {
+                    // console.log("credentials", credentials)
+                    // const user_data = await getUserData(credentials.idToken);
+                    // console.log("user_data", user_data)
                     setAccessToken(credentials.accessToken);
-                    handleSubmitPress()
-
+                    // mapDispatchToProps({ auth0User: user_data })
+                    // console.log("accessToken", credentials?.accessToken)
+                    // gettoken()
+                    handleSubmitPress(credentials)
                 })
                 .catch(error => console.log(error));
         } catch (error) {
             console.log("error ", error)
         }
-        console.log("Autho call")
 
-        // auth0
-        //     .webAuth
-        //     .authorize({ scope: 'openid profile email' })
-        //     .then(credentials =>
-        //         // Successfully authenticated
-        //         // Store the accessToken
-        //         console.log("accessToken:" , credentials.accessToke)
-        //     )
-        //     .catch(error => console.log("Error",error));
+
     }
+    const getUserData = async id => {
+        const idToken = id;
+        console.log("idToken =", jwtDecode(idToken))
+        const { name, picture, exp, email, nickname, sid, iss, aud,
+            email_verified, iat, sub, updated_at
+        } = jwtDecode(idToken);
 
+        if (exp < Date.now() / 1000) {
+            throw new Error('ID token expired!');
+        }
+
+        return {
+            name,
+            picture,
+            exp,
+            email,
+            nickname,
+            sid,
+            iss,
+            aud,
+            email_verified,
+            iat,
+            sub,
+            updated_at
+
+        };
+    };
     const onLogout = async () => {
         auth0.webAuth
             .clearSession({})
@@ -125,6 +187,7 @@ const login = ({ route }) => {
     useEffect(() => {
         console.log("ShowSlider ", showSlider)
         console.log("user ", user)
+        console.log("accessToken", accessToken)
         if (user) {
             navigation.navigate('SideDrower')
         }
@@ -233,7 +296,11 @@ const login = ({ route }) => {
 
     return (
         <View style={styles.container}>
-            <ActivityIndicator color={Color.darkgray} size={60} />
+            {
+                showSlider === false ? <ActivityIndicator color={Color.darkgray} size={60} />
+                    : <></>
+            }
+
 
         </View>
 

@@ -55,6 +55,7 @@ import HtmlText from 'react-native-html-to-text'
 import RNFetchBlob from 'rn-fetch-blob';
 import { baseURL } from "../../config";
 import ImageView from "react-native-image-viewing";
+import {updateQrCodeScanHistoryIsWishList } from '../../app/Api/ScanHistoryApi/api';
 const Product_Detail = ({ navigation, route }) => {
   const [ProductID, setProductID] = useState(route.params.ProductID);
   console.log('ProductID', ProductID)
@@ -253,6 +254,31 @@ const Product_Detail = ({ navigation, route }) => {
     SetIsRefresh(true)
     GetProductDetlis(ProductID)
   }, []);
+  // const OnHeartClick = () => {
+  //   if (user !== null && user !== "" && user !== undefined) {
+  //     if (Qrcodescannerdetails !== null && Qrcodescannerdetails !== undefined && Qrcodescannerdetails !== "") {
+  //       let iswislist = false;
+  //       if (Qrcodescannerdetails?.isMyWishList === false) {
+  //         iswislist = true;
+  //       }
+  //       updateQrCodeScanHistoryIsWishList(user?.id,iswislist, auth0Tokeninfo?.accessToken)
+  //         .then((res) => {
+  //           console.log("updatemy res.data", res.data)
+  //           if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
+  //             GetQrCodeScanhistory()
+  //           }
+
+  //         })
+  //         .catch((err) => {
+  //           console.log("156", err)
+  //         })
+  //     }
+
+  //   }
+  //   else {
+  //     console.log("usernotFound")
+  //   }
+  // }
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
       <Loader visible={viewLoading} />

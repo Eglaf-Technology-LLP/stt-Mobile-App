@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState,useEffect } from 'react';
 import {
   StyleSheet,
   View,
@@ -7,17 +7,18 @@ import {
   TouchableOpacity,
   TextInput,
   SafeAreaView,
+  RefreshControl
 } from 'react-native';
 // styles
 import MainStyle from '../../Style/Styles';
-import {ScrollView} from 'react-native-gesture-handler';
-import {Button} from 'react-native-paper';
+import { ScrollView } from 'react-native-gesture-handler';
+import { Button } from 'react-native-paper';
 import Modal from 'react-native-modal';
 import Ripple from 'react-native-material-ripple';
 // Constants
-import {Color, SIZES} from '../../constants/Constants';
+import { Color, SIZES } from '../../constants/Constants';
 // components
-import {LeftIconButton, TextButton} from '../../components/Button';
+import { LeftIconButton, TextButton } from '../../components/Button';
 // iconsList
 import Entypo from 'react-native-vector-icons/Entypo';
 import Feather from 'react-native-vector-icons/Feather';
@@ -25,14 +26,66 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 
 import CheckBox from '@react-native-community/checkbox';
-import {Colors} from 'react-native/Libraries/NewAppScreen';
-const Aboutus = ({navigation}) => {
+import { Colors } from 'react-native/Libraries/NewAppScreen';
+import Loader from '../../components/Loader';
+import { useSelector } from 'react-redux';
+import { getAboutUs } from '../../app/Api/Setting/api';
+import HtmlText from 'react-native-html-to-text'
+import RNFetchBlob from 'rn-fetch-blob';
+const Aboutus = ({ navigation }) => {
+  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
+   console.log("kjxkjgxlcvb=>",auth0Tokeninfo)
+  const [viewLoading, setViewLoading] = useState(false);
+  const [isRefresh, SetIsRefresh] = useState(false)
+  const [AbouUsData, setAbouUsData] = useState('');
+  // console.log("kjxkjgxlcvb=>",AbouUsData?.fullDescription)
   const backButtonClick = () => {
     navigation.goBack()
   }
+  useEffect(() => {
+    let isMounted = true;
+    GetAboutUs();
+    const unsubscribe = navigation.addListener('focus', () => {
+      GetAboutUs();
+    });
+    return()=>{
+      unsubscribe;
+      isMounted = false;
+    }
+  }, []);
+  const GetAboutUs = () => {
+    setAbouUsData('');
+    if (user !== null && user !== "" && user !== undefined) {
+      setViewLoading(true);
+      getAboutUs(user?.id, 'Aboutus', auth0Tokeninfo?.accessToken)
+        .then((res) => {
+           setAbouUsData(res?.data);
+          SetIsRefresh(false)
+          setViewLoading(false);
+        })
+        .catch((err) => {
+          setViewLoading(false);
+          SetIsRefresh(false)
+          setAbouUsData('');
+          console.log("Aboutus=>", err.data)
+        })
+    }
+
+  }
+  const onRefresh = React.useCallback(() => {
+    GetAboutUs();
+  }, []);
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
-      <ScrollView>
+      <Loader visible={viewLoading} />
+      <ScrollView
+        refreshControl={
+          <RefreshControl
+            // enabled={true}
+            refreshing={isRefresh}
+            onRefresh={onRefresh}
+          />
+        }>
         <View style={styles.header}>
           <Ripple
             style={styles.backarrow}
@@ -46,7 +99,7 @@ const Aboutus = ({navigation}) => {
             <TouchableOpacity></TouchableOpacity>
           </View>
         </View>
-        <View style={{marginHorizontal: 26}}>
+        <View style={{ marginHorizontal: 26 }}>
           <Text style={styles.title}>STT</Text>
           <Text style={styles.text}>
             Lorem Ipsum is simply dummy text of the printing and typesetting
@@ -56,6 +109,12 @@ const Aboutus = ({navigation}) => {
             only five centuries, but also the leap into electronic typesetting,
             remaining essentially unchanged.
           </Text>
+          {/* {AbouUsData?._id!==null||AbouUsData?._id!==undefined||AbouUsData?._id!==""?
+          <View>
+          <HtmlText style={styles.text} html={AbouUsData?.fullDescription}></HtmlText>
+          <Text style={styles.text} >{AbouUsData?.fullDescription}</Text>
+          </View>
+        :<></>} */}
           <Text style={styles.text}>
             It was popularised in the 1960s with the release of Letraset sheets
             containing Lorem Ipsum passages, and more recently with desktop
@@ -64,7 +123,7 @@ const Aboutus = ({navigation}) => {
           </Text>
         </View>
       </ScrollView>
-      <Text style={{textAlign:'center', marginVertical:10, color:'gray'}}>Copyright © 2021, STT.com, Inc.</Text>
+      <Text style={{ textAlign: 'center', marginVertical: 10, color: 'gray' }}>Copyright © 2021, STT.com, Inc.</Text>
     </SafeAreaView>
   );
 };

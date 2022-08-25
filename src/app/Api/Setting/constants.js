@@ -7,3 +7,5 @@ export const UpdateIsScanURL = 'api/CustomerSetting/UpdateIsScanURL?userCompanyI
 export const UpdateUponFistPage = 'api/CustomerSetting/UpdateUponFirstPage?userCompanyID='
 export const UpdateUponScan = 'api/CustomerSetting/UpdateUponScan?userCompanyID='
 export const GetCoustomerSetting = 'api/CustomerSetting/ByUserCompanyId'
+export const GetAboutUs ='api/CmsPage/BySystemName?systemName='
+export const GetDataSequrity ='api/CmsPage/BySystemName?systemName='

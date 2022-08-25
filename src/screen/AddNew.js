@@ -12,7 +12,8 @@ import {
     TextInput,
     Dimensions,
     Share,
-    Platform
+    Platform,
+    Pressable
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import moment from 'moment';
@@ -46,6 +47,7 @@ import { Popover, usePopover, PopoverController } from 'react-native-modal-popov
 import SearchHeader from 'react-native-search-header';
 import { BottomSheet } from 'react-native-btr';
 import CheckBox from '@react-native-community/checkbox';
+import ImageView from "react-native-image-viewing";
 // Constants
 import { Color, SIZES } from '../constants/Constants';
 import { useSelector } from 'react-redux';
@@ -59,7 +61,7 @@ const AddNew = ({ route }) => {
     const [ProductID, setProductID] = useState(route.params.ProductId);
     const [OnScanProductDetail, setOnScanProductDetail] = useState(route.params.ProductDetail);
     const navigation = useNavigation();
-    const { user , auth0Tokeninfo} = useSelector(state => state.userReducer);
+    const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
     const [CItem, setCItem] = useState('');
     const [Subitem, setSubitem] = useState('');
     const [CItem1, setCItem1] = useState('');
@@ -74,7 +76,8 @@ const AddNew = ({ route }) => {
     const [CategoryError, setCategory] = useState('');
     const [StuffRemark, setStuffRemark] = useState('');
     const [StuffRemarkError, setStuffRemarkError] = useState('');
-    const [StuffPrice, setStuffPrice] = useState(0);
+    const [StuffPrice, setStuffPrice] = useState('');
+    console.log("StuffPrice", StuffPrice)
     const [StuffPriceError, setStuffPriceError] = useState('');
     const [StuffPurchaseDate, setStuffPurchaseDate] = useState(moment(new Date()).format('DD-MM-YYYY'));
     const [StuffExpiryDate, setStuffExpiryDate] = useState(moment(new Date()).format('DD-MM-YYYY'));
@@ -101,10 +104,19 @@ const AddNew = ({ route }) => {
     const [showDatePicker1, setShowDatePicker1] = useState(false);
     const [visible, setVisible] = useState(false);
     const [ProductDetails, setProductDetails] = useState(null)
+    const [images, setImages] = useState([]);
+    console.log('imageUrlsetValue', images)
+    const [isVisible, setIsVisible] = useState(false);
+    const onRequestClose = () => setIsVisible(false);
     let RNFS = require("react-native-fs");
     useEffect(() => {
         GetpropsRenderdata();
     });
+    useEffect(() => {
+        GetCurrencyList();
+        GetProductDetlis(ProductID);
+        OnScanProduct()
+    }, []);
     const GoAddMyReminder = (Productid) => {
         navigation.navigate('AddMyReminders', { Productid });
     }
@@ -118,11 +130,6 @@ const AddNew = ({ route }) => {
             setSubitem(Subitem1);
         }
     }
-    useEffect(() => {
-        GetCurrencyList();
-        GetProductDetlis(ProductID);
-        OnScanProduct()
-    }, []);
     const backButtonClick = () => {
         navigation.goBack()
     }
@@ -160,6 +167,9 @@ const AddNew = ({ route }) => {
         setShowDatePicker1(true);
     };
     const onCancel = () => {
+        setShowDatePicker(false);
+    };
+    const onCancel1 = () => {
         setShowDatePicker1(false);
     };
     const onConfirmStuffPurchase = date => {
@@ -197,15 +207,18 @@ const AddNew = ({ route }) => {
         setVisible(visible => !visible);
     }
     const setDataPress = async (status, data) => {
+        // setStuffCurrencyIDError('')
         let tempdata = [];
         let StuffImageTemp = [...StuffImage];
         if (status != 'error') {
             if (StuffImageTemp.length > 0) {
+                setStuffImageError('')
                 for (let index = 0; index < StuffImageTemp.length; index++) {
                     tempdata.push(StuffImageTemp[index]);
                 }
             }
             if (data.length > 0) {
+                setStuffImageError('')
                 for (let index = 0; index < data.length; index++) {
                     tempdata.push(data[index]);
                 }
@@ -221,6 +234,7 @@ const AddNew = ({ route }) => {
         //setStuffImage(StuffImageTemp);
     };
     const takePhotoFromCamera = () => {
+        // setStuffCurrencyIDError('')
         ImagePicker.openCamera({
             compressImageMaxWidth: 300,
             compressImageMaxHeight: 300,
@@ -323,9 +337,11 @@ const AddNew = ({ route }) => {
     //File upload  End
     const OnchangStuffName = (e) => {
         setStuffName(e);
+        setStuffNameError('')
     }
     const OnchangStuffPrice = (e) => {
         setStuffPrice(e);
+        setStuffPriceError('')
     }
     const onchangeStuffRemark = (e) => {
         setStuffRemark(e);
@@ -352,14 +368,14 @@ const AddNew = ({ route }) => {
                     }
                     else {
                         if (ProductID !== null && ProductID !== undefined && ProductID !== "") {
-                            navigation.navigate('MyStuff');
-                            cleremodel();
+                            // navigation.navigate('MyStuff');
+                            // cleremodel();
                         }
                         else {
                             temp1.push(item.fileName)
                         }
-                        navigation.navigate('MyStuff');
-                        cleremodel();
+                        // navigation.navigate('MyStuff');
+                        // cleremodel();
                     }
                     // console.log('temp1', temp1)
                 })
@@ -373,12 +389,13 @@ const AddNew = ({ route }) => {
             }
             let jsonStrigyfimodel = JSON.stringify(UploadModel)
             // console.log('datafg', jsonStrigyfimodel)
-            uploadFiles(jsonStrigyfimodel, user?.id,auth0Tokeninfo?.accessToken)
+            uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
                 .then((res) => {
                     // console.log('UploadfileSrver', res?.data)
                     if (res?.data.responseType === 'Success') {
                         // navigation.navigate('MyStuff');
                         // cleremodel();
+                        setProductID(LabelIDObj)
                     }
                 });
         }
@@ -399,17 +416,26 @@ const AddNew = ({ route }) => {
         setStuffExpiryDate(new (Date))
     }
     const Submit = () => {
+        setViewLoading(true)
         let retval = true;
-        if (StuffCurrencyID === null || StuffCurrencyID === undefined || StuffCurrencyID === "") {
-            retval = false;
-        }
         if (StuffImage.length <= 0) {
             setStuffImageError('Please Select Image')
             retval = false;
         }
+        if (StuffName === null || StuffName === undefined || StuffName === "") {
+            setStuffNameError('Please Enter Your Name')
+            retval = false;
+        }
+        if (StuffCurrencyID === null || StuffCurrencyID === undefined || StuffCurrencyID === "") {
+            setStuffCurrencyIDError('Please Select Currency')
+            retval = false;
+        }
+        if (StuffPrice === null || StuffPrice === undefined || StuffPrice === '') {
+            setStuffPriceError('Please Enter Price')
+            retval = false;
+        }
         if (retval === true) {
             if (user !== null && user !== "" && user !== undefined) {
-
                 var Articlemodel = {
                     "UserCompanyID": user?.id,
                     "ArticleName": StuffName,
@@ -434,6 +460,7 @@ const AddNew = ({ route }) => {
             }
             articleProductcreate(Articlemodel, user?.id, auth0Tokeninfo?.accessToken)
                 .then((res) => {
+                    setViewLoading(true)
                     if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
                         fileUploadLablePost(res.data?._id);
                         CreateSegmentList(res.data?._id)
@@ -492,7 +519,7 @@ const AddNew = ({ route }) => {
         if (itemobj.filePath !== null && itemobj.filePath !== undefined && itemobj.filePath !== "") {
             setViewLoading(false);
             if (user !== null && user !== "" && user !== undefined) {
-                deleteUploadedFile(user?.id, itemobj?._id,auth0Tokeninfo?.accessToken)
+                deleteUploadedFile(user?.id, itemobj?._id, auth0Tokeninfo?.accessToken)
                     .then((res) => {
                         console.log('DeleteRes.data=>', res.data)
                         setViewLoading(false);
@@ -621,8 +648,8 @@ const AddNew = ({ route }) => {
             setStuffExpiryDate(moment(OnScanProductDetail?.warrantyExpiryDate).format("DD-MM-YYYY"))
             setFinalStuffPurchaseDate(OnScanProductDetail?.purchaseDate)
             setFinalStuffExpiryDate(OnScanProductDetail?.warrantyExpiryDate)
-            setFinalStuffPurchaseDate(res.data?.purchaseDate)
-            setFinalStuffExpiryDate(res.data?.warrantyExpiryDate)
+            // setFinalStuffPurchaseDate(res.data?.purchaseDate)
+            // setFinalStuffExpiryDate(res.data?.warrantyExpiryDate)
         }
     }
     //segment List And document Upload
@@ -638,7 +665,8 @@ const AddNew = ({ route }) => {
                 createSegmentList(ArticleSegment, user?.id, ArticleproductId, auth0Tokeninfo?.accessToken)
                     .then((res) => {
                         console.log('SegmentList', res.data)
-                        GetAllArticleSegmentList(ArticleproductId);
+                        if (StuffFileUploadPdf.length > 0 || StuffFileUploadImage.length > 0)
+                            GetAllArticleSegmentList(ArticleproductId);
                     })
             }
         }
@@ -666,8 +694,7 @@ const AddNew = ({ route }) => {
     }
     const SegmentDocumentUpload = (LabelIDObj) => {
         let retval = true;
-        if (StuffFileUploadPdf === null || StuffFileUploadPdf === undefined || StuffFileUploadPdf === "") {
-            setStuffImageError('Please Select Image')
+        if (StuffFileUploadPdf.length === 0) {
             retval = false;
         }
         if (retval === true) {
@@ -687,14 +714,14 @@ const AddNew = ({ route }) => {
                     }
                     else {
                         if (ProductID !== null && ProductID !== undefined && ProductID !== "") {
-                            navigation.navigate('MyStuff');
-                            cleremodel();
+                            // navigation.navigate('MyStuff');
+                            // cleremodel();
                         }
                         else {
                             temp1.push(item.fileName)
                         }
-                        navigation.navigate('MyStuff');
-                        cleremodel();
+                        // navigation.navigate('MyStuff');
+                        // cleremodel();
                     }
                     // console.log('temp1',temp1)
                 })
@@ -712,8 +739,8 @@ const AddNew = ({ route }) => {
                 .then((res) => {
                     console.log('DocumentUploadfileSrver', res?.data)
                     if (res?.data.responseType === 'Success') {
-                        navigation.navigate('MyStuff');
-                        cleremodel();
+                        // navigation.navigate('MyStuff');
+                        // cleremodel();
                     }
                 });
         }
@@ -721,8 +748,7 @@ const AddNew = ({ route }) => {
     const SegmentImageUpload = (LabelIDObj) => {
         let retval = true;
         console.log('LabelIDObj', LabelIDObj)
-        if (StuffFileUploadImage.length <= 0) {
-            setStuffImageError('Please Select Image')
+        if (StuffFileUploadImage.length === 0) {
             retval = false;
         }
         if (retval === true) {
@@ -741,14 +767,14 @@ const AddNew = ({ route }) => {
                     }
                     else {
                         if (ProductID !== null && ProductID !== undefined && ProductID !== "") {
-                            navigation.navigate('MyStuff');
-                            cleremodel();
+                            // navigation.navigate('MyStuff');
+                            // cleremodel();
                         }
                         else {
                             temp1.push(item.fileName)
                         }
-                        navigation.navigate('MyStuff');
-                        cleremodel();
+                        // navigation.navigate('MyStuff');
+                        // cleremodel();
                     }
                     console.log('temp1', temp1)
                 })
@@ -766,11 +792,33 @@ const AddNew = ({ route }) => {
                 .then((res) => {
                     console.log('UploadfileSrver', res?.data)
                     if (res?.data.responseType === 'Success') {
-                        navigation.navigate('MyStuff');
-                        cleremodel();
+                        // navigation.navigate('MyStuff');
+                        // cleremodel();
                     }
                 });
         }
+    }
+    const OpenFullImage = (img) => {
+        console.log("PraveenUpadhyayImage=>", img)
+        let Images = []
+        if (img !== null) {
+            for (let index = 0; index < img.length; index++) {
+                const element = img[index];
+                let Image = ""
+                if (element.filePath !== null && element.filePath !== undefined && element.filePath !== "") {
+                    Image = { uri: config.contentUrl.concat("", element.filePath) }
+                }
+                else {
+                    Image = { uri: Platform.OS === 'ios' ? element.sourceURL : element.path }
+                }
+
+                Images.push(Image)
+            }
+        }
+        console.log('imageUrl', Images)
+        // setImageIndex(index);
+        setImages(Images);
+        setIsVisible(true);
     }
     //IAMGE
     return (
@@ -832,16 +880,25 @@ const AddNew = ({ route }) => {
                                                             }}>
                                                                 <AntDesign name="closecircle" size={23} color={Color.red} />
                                                             </Ripple>}
-                                                        {item.filePath !== null && item.filePath !== undefined && item.filePath !== "" ?
-                                                            <Image
-                                                                source={{ uri: config.contentUrl.concat("", item.filePath) }}
-                                                                style={styles.dealImage}
-                                                            />
-                                                            : <Image
-                                                                source={{ uri: Platform.OS === 'ios' ? item.sourceURL : item.path }}
-                                                                style={styles.dealImage}
-                                                            />
-                                                        }
+                                                        <TouchableOpacity onPress={() => { OpenFullImage(StuffImage) }}>
+                                                            {item.filePath !== null && item.filePath !== undefined && item.filePath !== "" ?
+                                                                <Image
+                                                                    source={{ uri: config.contentUrl.concat("", item.filePath) }}
+                                                                    style={styles.dealImage}
+                                                                />
+                                                                : <Image
+                                                                    source={{ uri: Platform.OS === 'ios' ? item.sourceURL : item.path }}
+                                                                    style={styles.dealImage}
+                                                                />
+                                                            }
+                                                        </TouchableOpacity>
+                                                        <ImageView
+                                                            images={images}
+                                                            imageIndex={0}
+                                                            presentationStyle="overFullScreen"
+                                                            visible={isVisible}
+                                                            onRequestClose={onRequestClose}
+                                                        />
                                                         {/* <Image
                                                             source={{ uri: Platform.OS === 'ios' ? item.sourceURL : item.path }}
                                                             style={styles.dealImage}
@@ -855,6 +912,7 @@ const AddNew = ({ route }) => {
                                     </Swiper>
                                 </View>
                             </View>
+                            {StuffImageError.length > 0 && <Text style={styles.errorText}>{StuffImageError}</Text>}
 
                             <View style={styles.ColInput}>
                                 <Text style={styles.labelInput}>Name</Text>
@@ -879,6 +937,7 @@ const AddNew = ({ route }) => {
                                     </View>
                                 </View>
                             </View>
+                            {StuffNameError.length > 0 && <Text style={styles.errorText}>{StuffNameError}</Text>}
                             <View style={styles.ColInput}>
                                 <Text style={styles.labelInput}>Category</Text>
                                 <View style={styles.center}>
@@ -961,28 +1020,32 @@ const AddNew = ({ route }) => {
                                                     onFocus={() => setIsFocus(true)}
                                                     onBlur={() => setIsFocus(false)}
                                                     onChange={item => {
+                                                        setStuffCurrencyIDError('')
                                                         setStuffCurrencyID(item.value);
                                                         setIsFocus(false);
                                                     }}
                                                 />
                                             </View>
                                         </View>
+                                        {StuffPriceError.length > 0 && <Text style={styles.errorText}>{StuffPriceError}</Text>}
+                                        {StuffCurrencyError.length > 0 && <Text style={styles.errorText}>{StuffCurrencyError}</Text>}
                                         <View style={styles.textboxrow}>
                                             <View style={styles.listtextboxcontainer}>
                                                 <Text style={styles.textboxlabel}>Purchase Date</Text>
+                                                <Pressable onPress={openDatePicker}>
+                                                    <View style={styles.listtextbox}>
 
-                                                <View style={styles.listtextbox}>
-
-                                                    <TextInput editable={false} value={StuffPurchaseDate} />
-                                                    <Ripple
-                                                        rippleColor={Color.gray}
-                                                        rippleSize={200}
-                                                        style={styles.calendarbtn}
-                                                        rippleContainerBorderRadius={50}
-                                                        onPress={openDatePicker}>
-                                                        <AntDesign name="calendar" size={15} color={Color.white} />
-                                                    </Ripple>
-                                                </View>
+                                                        <TextInput editable={false} value={StuffPurchaseDate} />
+                                                        <Ripple
+                                                            rippleColor={Color.gray}
+                                                            rippleSize={200}
+                                                            style={styles.calendarbtn}
+                                                            rippleContainerBorderRadius={50}
+                                                            onPress={openDatePicker}>
+                                                            <AntDesign name="calendar" size={15} color={Color.white} />
+                                                        </Ripple>
+                                                    </View>
+                                                </Pressable>
                                                 <DatePicker
                                                     isVisible={showDatePicker}
                                                     mode={'single'}
@@ -995,22 +1058,23 @@ const AddNew = ({ route }) => {
                                             </View>
                                             <View style={styles.listtextboxcontainer}>
                                                 <Text style={styles.textboxlabel}>Warranty Expiry Date</Text>
-                                                <View style={styles.listtextbox}>
-
-                                                    <TextInput editable={false} value={StuffExpiryDate} />
-                                                    <Ripple
-                                                        rippleColor={Color.gray}
-                                                        rippleSize={200}
-                                                        rippleContainerBorderRadius={50}
-                                                        style={styles.calendarbtn}
-                                                        onPress={openDatePicker1}>
-                                                        <AntDesign name="calendar" size={15} color={Color.white} />
-                                                    </Ripple>
-                                                </View>
+                                                <Pressable onPress={openDatePicker1}>
+                                                    <View style={styles.listtextbox}>
+                                                        <TextInput editable={false} value={StuffExpiryDate} />
+                                                        <Ripple
+                                                            rippleColor={Color.gray}
+                                                            rippleSize={200}
+                                                            rippleContainerBorderRadius={50}
+                                                            style={styles.calendarbtn}
+                                                            onPress={openDatePicker1}>
+                                                            <AntDesign name="calendar" size={15} color={Color.white} />
+                                                        </Ripple>
+                                                    </View>
+                                                </Pressable>
                                                 <DatePicker
                                                     isVisible={showDatePicker1}
                                                     mode={'single'}
-                                                    onCancel={onCancel}
+                                                    onCancel={onCancel1}
                                                     format="YYYY-MM-DD"
                                                     maximumDate={new Date()}
                                                     //minimumDate={new Date()}
@@ -1124,7 +1188,7 @@ const AddNew = ({ route }) => {
                                             color={Color.white}
                                             backgroundColor={Color.themepink}
                                             icon={'clockcircle'}
-                                            onPress={() => { GoAddMyReminder(ProductDetails?._id) }}
+                                            onPress={() => { GoAddMyReminder(ProductID) }}
                                         />
                                     </View>
                                     : <></>
@@ -1672,6 +1736,15 @@ const styles = StyleSheet.create({
         backgroundColor: Color.white,
         marginHorizontal: 15,
         borderRadius: 10,
+    },
+    errorText: {
+        color: Color.red,
+        fontSize: SIZES.font15,
+        fontFamily: 'Poppins-Medium',
+        lineHeight: 18,
+        marginLeft: 15,
+        marginVertical: 4,
+        alignContent: 'center',
     },
 });
 

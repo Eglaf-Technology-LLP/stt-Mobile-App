@@ -335,7 +335,7 @@ const MyReminders = ({ navigation }) => {
                   onPress={() => {
                     navigation.navigate('AddMyReminders', {});
                   }}
-                  // onPress={() => { GoAddReminder() }}
+                // onPress={() => { GoAddReminder() }}
                 >
                   <Ionicons name="alarm" size={18} color="white" />
                   <Text style={styles.alarmtext}>Add</Text>

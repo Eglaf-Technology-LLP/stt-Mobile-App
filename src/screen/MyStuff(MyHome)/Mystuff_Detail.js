@@ -91,6 +91,7 @@ const Mystuff_Detail = ({ route }) => {
 
 
     const GetProductDetlis = (ProductIDObj) => {
+        console.log("ProductIDObj",ProductIDObj)
         if (ProductIDObj != null && ProductIDObj != "" && ProductIDObj != "undefined") {
             setViewLoading(true);
             if (user !== null && user !== "" && user !== undefined) {

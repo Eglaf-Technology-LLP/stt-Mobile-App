@@ -32,7 +32,7 @@ import { Dropdown } from 'react-native-element-dropdown';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
 import { baseURL } from "../../config";
 import { useSelector } from 'react-redux';
-import { updatePushNotification, updateIsScanURL, updateUponFistPage, updateUponScan,getCoustomerSetting } from '../app/Api/Setting/api';
+import { updatePushNotification, updateIsScanURL, updateUponFistPage, updateUponScan, getCoustomerSetting } from '../app/Api/Setting/api';
 // components
 import {
   LeftIconButton,
@@ -48,8 +48,8 @@ const wait = timeout => {
 };
 
 const Settings = ({ route, navigation }) => {
-  const { user , auth0Tokeninfo} = useSelector(state => state.userReducer);
-  // console.log("user=>", user)
+  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
+  // console.log('user?.id=>fdgf',auth0Tokeninfo)
   const backButtonClick = () => {
     navigation.goBack()
   }
@@ -57,7 +57,9 @@ const Settings = ({ route, navigation }) => {
   const [isRefresh, SetIsRefresh] = useState(false)
   const [text, setText] = React.useState('');
   const [selectedValue, setSelectedValue] = useState('');
+  // console.log('setSelectedValue',selectedValue)
   const [selectedValueUponScan, setSelectedValueUponScan] = useState('');
+  // console.log('setSelectedValueUponScan',selectedValueUponScan)
   const [isSwitchOn, setIsSwitchOn] = React.useState('');
   const [isSwitchOnHome, setIsSwitchOnHome] = React.useState('');
   const [isSwitchOnTouch, setIsSwitchOnTouch] = React.useState('');
@@ -66,48 +68,50 @@ const Settings = ({ route, navigation }) => {
   const [isSwitchOnWeep, setIsSwitchOnWeep] = React.useState('');
   const [isSwitchOnVibrate, setIsSwitchOnVibrate] = React.useState('');
   const [isSwitchOnurl, setIsSwitchOnurl] = React.useState('');
+  // console.log('setIsSwitchOnurl',isSwitchOnurl)
   const [isSwitchOnnotification, setIsSwitchOnnotification] = React.useState('');
+  // console.log('setIsSwitchOnnotification',isSwitchOnnotification)
   const [visible, setVisible] = React.useState(false);
   const openMenu = () => setVisible(true);
   const closeMenu = () => setVisible(false);
   const onToggleSwitch = () => setIsSwitchOn(!isSwitchOn);
   const onToggleSwitchCamera = () => {
-    setIsSwitchOnCamera(!isSwitchOnCamera);
+    // setIsSwitchOnCamera(!isSwitchOnCamera);
     setIsSwitchOnTouch(false)
     setIsSwitchOnHome(false);
     setSelectedValue('camera');
     UpdateUponFistPage();
   }
   const onToggleSwitchHome = () => {
-    setIsSwitchOnHome(!isSwitchOnHome);
+    // setIsSwitchOnHome(!isSwitchOnHome);
     setIsSwitchOnTouch(false);
     setIsSwitchOnCamera(false)
     setSelectedValue('home');
     UpdateUponFistPage();
   }
   const onToggleSwitchTouch = () => {
-    setIsSwitchOnTouch(!isSwitchOnTouch);
+    // setIsSwitchOnTouch(!isSwitchOnTouch);
     setIsSwitchOnHome(false);
     setIsSwitchOnCamera(false)
     setSelectedValue('touch');
     UpdateUponFistPage();
   }
   const onToggleSwitchMute = () => {
-    setIsSwitchOnMute(!isSwitchOnMute);
+    // setIsSwitchOnMute(!isSwitchOnMute);
     setIsSwitchOnWeep(false)
     setIsSwitchOnVibrate(false)
     setSelectedValueUponScan('mute')
     UpdateUponScan();
   }
   const onToggleSwitchWeep = () => {
-    setIsSwitchOnWeep(!isSwitchOnWeep);
+    // setIsSwitchOnWeep(!isSwitchOnWeep);
     setIsSwitchOnMute(false);
     setIsSwitchOnVibrate(false);
     setSelectedValueUponScan('beep');
     UpdateUponScan();
   }
   const onToggleSwitchVibrate = () => {
-    setIsSwitchOnVibrate(!isSwitchOnVibrate);
+    // setIsSwitchOnVibrate(!isSwitchOnVibrate);
     setIsSwitchOnWeep(false)
     setIsSwitchOnMute(false);
     setSelectedValueUponScan('vibrate');
@@ -140,8 +144,9 @@ const Settings = ({ route, navigation }) => {
           console.log("UpdateResponse", res?.data)
           setViewLoading(false);
           if (res?.data?.responseType === "Success") {
-            setViewLoading(false);
             setIsSwitchOnnotification(!isSwitchOnnotification)
+            // GetCoustomerSetting()
+            setViewLoading(false);
           }
         })
     }
@@ -154,8 +159,9 @@ const Settings = ({ route, navigation }) => {
           console.log("UpdateResponseUrl", res?.data)
           setViewLoading(false);
           if (res?.data?.responseType === "Success") {
-            setViewLoading(false);
             setIsSwitchOnurl(!isSwitchOnurl)
+            // GetCoustomerSetting()
+            setViewLoading(false);
           }
         })
     }
@@ -166,7 +172,9 @@ const Settings = ({ route, navigation }) => {
       updateUponFistPage(user?.id, selectedValue, auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log("UpdateResponseUrlljfnd", res?.data)
-          // setIsSwitchOnurl(!isSwitchOnurl)
+          if (res?.data?.responseType === "Success") {
+            // GetCoustomerSetting()
+          }
         })
     }
   }
@@ -176,12 +184,15 @@ const Settings = ({ route, navigation }) => {
       updateUponScan(user?.id, selectedValueUponScan, auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log("UpdateResponseUrl", res?.data)
-          // setIsSwitchOnurl(!isSwitchOnurl)
+          if (res?.data?.responseType === "Success") {
+            // GetCoustomerSetting()
+          }
         })
     }
   }
   const GetCoustomerSetting = () => {
     if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
+      console.log('user?.id=>', user?.id)
       setViewLoading(true);
       getCoustomerSetting(user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
@@ -191,10 +202,9 @@ const Settings = ({ route, navigation }) => {
           setIsSwitchOnurl(res?.data?.isScanUrlOpen)
           setSelectedValue(res?.data?.openingAPPNextPage)
           setSelectedValueUponScan(res?.data?.qrCodeScanAction)
-         })
+        })
     }
   }
-
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
       <ScrollView refreshControl={<RefreshControl refreshing={refreshing} />}>
@@ -308,7 +318,7 @@ const Settings = ({ route, navigation }) => {
               <View>
                 {
                   selectedValue === 'touch' ?
-                   <View>
+                    <View>
                       <View style={styles.row2}>
                         <View style={styles.row}>
                           <Text style={styles.BtnText}>Touch to scan</Text>
@@ -347,7 +357,7 @@ const Settings = ({ route, navigation }) => {
                       </View>
                     </View>
                     : selectedValue === 'camera' ?
-                    <View>
+                      <View>
                         <View style={styles.row2}>
                           <View style={styles.row}>
                             <Text style={styles.BtnText}>Touch to scan</Text>
@@ -385,7 +395,7 @@ const Settings = ({ route, navigation }) => {
                           </View>
                         </View>
                       </View>
-                      : selectedValue === 'home'?
+                      : selectedValue === 'home' ?
                         <View>
                           <View style={styles.row2}>
                             <View style={styles.row}>
@@ -425,45 +435,45 @@ const Settings = ({ route, navigation }) => {
                           </View>
                         </View>
                         :
-                <View>
-                  <View style={styles.row2}>
-                    <View style={styles.row}>
-                      <Text style={styles.BtnText}>Touch to scan</Text>
-                    </View>
-                    <View>
-                      <Switch
-                        value={isSwitchOnTouch}
-                        onValueChange={onToggleSwitchTouch}
-                        color={Color.themeblue}
-                      />
-                    </View>
-                  </View>
-                  <View style={styles.row2}>
-                    <View style={styles.row}>
-                      <Text style={styles.BtnText}>Camera to scan</Text>
-                    </View>
-                    <View>
-                      <Switch
-                        value={isSwitchOnCamera}
-                        onValueChange={onToggleSwitchCamera}
-                        color={Color.themeblue}
-                      />
-                    </View>
-                  </View>
-                  <View style={styles.row2}>
-                    <View style={styles.row}>
-                      <Text style={styles.BtnText}>My home</Text>
-                    </View>
-                    <View>
-                      <Switch
-                        value={isSwitchOnHome}
-                        onValueChange={onToggleSwitchHome}
-                        color={Color.themeblue}
-                      />
-                    </View>
-                  </View>
-                </View>
-                 }
+                        <View>
+                          <View style={styles.row2}>
+                            <View style={styles.row}>
+                              <Text style={styles.BtnText}>Touch to scan</Text>
+                            </View>
+                            <View>
+                              <Switch
+                                value={isSwitchOnTouch}
+                                onValueChange={onToggleSwitchTouch}
+                                color={Color.themeblue}
+                              />
+                            </View>
+                          </View>
+                          <View style={styles.row2}>
+                            <View style={styles.row}>
+                              <Text style={styles.BtnText}>Camera to scan</Text>
+                            </View>
+                            <View>
+                              <Switch
+                                value={isSwitchOnCamera}
+                                onValueChange={onToggleSwitchCamera}
+                                color={Color.themeblue}
+                              />
+                            </View>
+                          </View>
+                          <View style={styles.row2}>
+                            <View style={styles.row}>
+                              <Text style={styles.BtnText}>My home</Text>
+                            </View>
+                            <View>
+                              <Switch
+                                value={isSwitchOnHome}
+                                onValueChange={onToggleSwitchHome}
+                                color={Color.themeblue}
+                              />
+                            </View>
+                          </View>
+                        </View>
+                }
               </View>
             </List.Accordion>
           </List.Section>
@@ -481,8 +491,8 @@ const Settings = ({ route, navigation }) => {
               title="Upon scan..."
               titleStyle={styles.MainTitle}
               style={styles.Bgwhite1}>
-              {/* {isSwitchOnMute === true ?
-               <View>
+              {selectedValueUponScan === "mute" ?
+                <View>
                   <View style={styles.row2}>
                     <View style={styles.row}>
                       <Text style={styles.BtnText}>Mute</Text>
@@ -520,8 +530,8 @@ const Settings = ({ route, navigation }) => {
                     </View>
                   </View>
                 </View>
-                : isSwitchOnWeep === true ?
-                 <View>
+                : selectedValueUponScan === "beep" ?
+                  <View>
                     <View style={styles.row2}>
                       <View style={styles.row}>
                         <Text style={styles.BtnText}>Mute</Text>
@@ -559,8 +569,8 @@ const Settings = ({ route, navigation }) => {
                       </View>
                     </View>
                   </View>
-                  : isSwitchOnWeep === true ?
-                   <View>
+                  : selectedValueUponScan === "vibrate" ?
+                    <View>
                       <View style={styles.row2}>
                         <View style={styles.row}>
                           <Text style={styles.BtnText}>Mute</Text>
@@ -598,46 +608,46 @@ const Settings = ({ route, navigation }) => {
                         </View>
                       </View>
                     </View>
-                    : */}
-              <View>
-                <View style={styles.row2}>
-                  <View style={styles.row}>
-                    <Text style={styles.BtnText}>Mute</Text>
-                  </View>
-                  <View>
-                    <Switch
-                      value={isSwitchOnMute}
-                      onValueChange={onToggleSwitchMute}
-                      color={Color.themeblue}
-                    />
-                  </View>
-                </View>
-                <View style={styles.row2}>
-                  <View style={styles.row}>
-                    <Text style={styles.BtnText}>Beep</Text>
-                  </View>
-                  <View>
-                    <Switch
-                      value={isSwitchOnWeep}
-                      onValueChange={onToggleSwitchWeep}
-                      color={Color.themeblue}
-                    />
-                  </View>
-                </View>
-                <View style={styles.row2}>
-                  <View style={styles.row}>
-                    <Text style={styles.BtnText}>Vibrate</Text>
-                  </View>
-                  <View>
-                    <Switch
-                      value={isSwitchOnVibrate}
-                      onValueChange={onToggleSwitchVibrate}
-                      color={Color.themeblue}
-                    />
-                  </View>
-                </View>
-              </View>
-              {/* } */}
+                    :
+                    <View>
+                      <View style={styles.row2}>
+                        <View style={styles.row}>
+                          <Text style={styles.BtnText}>Mute</Text>
+                        </View>
+                        <View>
+                          <Switch
+                            value={isSwitchOnMute}
+                            onValueChange={onToggleSwitchMute}
+                            color={Color.themeblue}
+                          />
+                        </View>
+                      </View>
+                      <View style={styles.row2}>
+                        <View style={styles.row}>
+                          <Text style={styles.BtnText}>Beep</Text>
+                        </View>
+                        <View>
+                          <Switch
+                            value={isSwitchOnWeep}
+                            onValueChange={onToggleSwitchWeep}
+                            color={Color.themeblue}
+                          />
+                        </View>
+                      </View>
+                      <View style={styles.row2}>
+                        <View style={styles.row}>
+                          <Text style={styles.BtnText}>Vibrate</Text>
+                        </View>
+                        <View>
+                          <Switch
+                            value={isSwitchOnVibrate}
+                            onValueChange={onToggleSwitchVibrate}
+                            color={Color.themeblue}
+                          />
+                        </View>
+                      </View>
+                    </View>
+              }
             </List.Accordion>
           </List.Section>
 

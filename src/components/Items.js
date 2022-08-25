@@ -262,13 +262,15 @@ export const MyWalletitem = props => {
 
 export const Subcategory = props => {
   const [hidePass, setHidePass] = useState(true);
-  const { item,SubCategoryOnPress ,SubCategoryOnPress1} = props;
+  const { item, SubCategoryOnPress, SubCategoryOnPress1 } = props;
+  console.log("item=+>", item)
+  let lucky = item?.ProductList.filter(data => data?.subCategoryID == item?._id);
   return (
     <Ripple
-     style={[styles.complainbtn1, { backgroundColor: item.backgroundColor ? item.backgroundColor : 'lightblue' }, { opacity: hidePass ? item.activeopacity ? item.activeopacity : 1 : item.opacity ? item.opacity : 0.5 }]}
-      onPress={() => hidePass?(setHidePass(!hidePass),SubCategoryOnPress(item?._id)):(setHidePass(!hidePass),SubCategoryOnPress1(item?._id))}>
+      style={[styles.complainbtn1, { backgroundColor: item.backgroundColor ? item.backgroundColor : 'lightblue' }, { opacity: hidePass ? item.activeopacity ? item.activeopacity : 1 : item.opacity ? item.opacity : 0.5 }]}
+      onPress={() => hidePass ? (setHidePass(!hidePass), SubCategoryOnPress(item?._id)) : (setHidePass(!hidePass), SubCategoryOnPress1(item?._id))}>
       <Text style={[styles.complaintext, { color: hidePass ? item.textstyle : item.activetext }]}>{item.name}</Text>
-      <Badge style={styles.bgwhite}>{item.numberofcategory}</Badge>
+      <Badge style={styles.bgwhite}>{lucky.length}</Badge>
     </Ripple>
   );
 };

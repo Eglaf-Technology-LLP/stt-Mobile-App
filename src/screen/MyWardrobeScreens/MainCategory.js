@@ -46,7 +46,7 @@ const MainCategory = ({ route }) => {
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const [WalletId, setWalletId] = useState(route.params.WalletProductDetails);
   // const [WalletProduct, setWalletProduct] = useState(WalletProductDetails?.articleProductList);
-  // console.log('ReminderId=>', WalletProductDetails)
+  // console.log('ReminderId=>', WalletId)
   const [snackbar, setsnackbar] = React.useState(false);
 
   const onToggleSnackBar = () => setsnackbar(!snackbar);
@@ -62,17 +62,35 @@ const MainCategory = ({ route }) => {
     navigation.navigate('AddNew', { ProductId })
   }
   const [searchStringProduct, setsearchStringProduct] = useState("");
-  const [selectedSubCategoryList, setselectedSubCategoryList] = useState([]);
-  const [subCategoryList, setSubCategoryList] = useState(WalletId?.subCategoryModelList);
+ const [selectedSubCategoryList, setselectedSubCategoryList] = useState([]);
+  // const [subCategoryList, setSubCategoryList] = useState(WalletId?.subCategoryModelList);
+  const [subCategoryList, setSubCategoryList] = useState([]);
+  const SubCategoryModel = () => {
+   if(WalletId?.subCategoryModelList.length>0){
+    let temp = []
+    for(index=0;index<WalletId?.subCategoryModelList.length;index++){
+      let element = WalletId?.subCategoryModelList[index]
+      console.log("element",element)
+      let tep ={
+        _id:element?._id,
+        name:element?.name,
+        ProductList:WalletId?.articleProductList
+      }
+      temp.push(tep)
+    }
+    setSubCategoryList(temp)
+   }
+  }
   const [ProductData, setProductData] = useState([]);
   useEffect(() => {
     GetProductList(WalletId?._id);
+    SubCategoryModel();
     const unsubscribe = navigation.addListener('focus', () => {
       GetProductList(WalletId?._id);
+      SubCategoryModel();
     });
     return unsubscribe;
   }, []);
-
   useEffect(() => {
     GetProductList(WalletId?._id);
 
@@ -118,8 +136,8 @@ const MainCategory = ({ route }) => {
     setProductData();
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
-      console.log("user=>", user?.id)
-      console.log("selectedSubCategoryList", selectedSubCategoryList)
+      // console.log("user=>", user?.id)
+      // console.log("selectedSubCategoryList", selectedSubCategoryList)
       walletproductdetails(searchStringProduct, user?.id, ID, auth0Tokeninfo?.accessToken, selectedSubCategoryList)
         .then((res) => {
           SetIsRefresh(false)
@@ -212,72 +230,7 @@ const MainCategory = ({ route }) => {
             return [];
           }
         }}
-      // iconImageComponents={}
-      // pinnedSuggestions={[
-      //   `react-native-search-header`,
-      //   `react-native`,
-      //   `javascript`,
-      // ]}
-      // onClear={() => {
-      //   console.log(`Clearing input!`);
-      //   let ProductDataobj = [...WalletProduct]
-      //   setWalletProduct(ProductDataobj)
-      // }}
-      // onGetAutocompletions={async text => {
-      //   if (text) {
-      //     const response = await fetch(
-      //       `http://suggestqueries.google.com/complete/search?client=firefox&q=${text}`,
-      //       {
-      //         method: `get`,
-      //       },
-      //     );
-      //     const data = await response.json();
-      //     return data[1];
-      //   } else {
-      //     return [];
-      //   }
-      // }}
-      // onGetAutocompletions={async text => {
-      //   if (text) {
-      // const response = await fetch(
-      //   `http://suggestqueries.google.com/complete/search?client=firefox&q=${text}`,
-      //   {
-      //     method: `get`,
-      //   },
-      // );
-      //     // const data = await response.json();
-      //     let ProductDataobj = [...WalletProduct]
-      //     const results = ProductDataobj.filter((user) => {
-      //       console.log("user=>", user)
-      //       return user.categorydetail.name.toLowerCase().startsWith(text.toLowerCase());
-      //     });
-      //     setWalletProduct(results)
-      //     return;
-      //   } else {
-      //     console.log("text", text)
-      //     let ProductDataobj = [...WalletProduct]
-      //     setWalletProduct(ProductDataobj)
-      //     return;
-
-      //   }
-      // }}
       />
-      {/* <View style={styles.button}>
-              <Button
-                title="Open Search"
-                color="#f5fcff"
-                onPress={() => searchHeaderRef.current.show()}
-              />
-            </View>
-            <View style={styles.button}>
-              <Button
-                title="Clear"
-                color="#f5fcff"
-                onPress={() => {
-                  searchHeaderRef.current.clear();
-                }}
-              />
-            </View> */}
       <ScrollView
         refreshControl={
           <RefreshControl
@@ -314,6 +267,7 @@ const MainCategory = ({ route }) => {
               showsHorizontalScrollIndicator={false}
               data={subCategoryList}
               renderItem={({ item }) => (
+                // console.log("item=+>", item),
                 <Subcategory
                   item={item}
                   SubCategoryOnPress={(e) => { handellsubcategory(e) }}

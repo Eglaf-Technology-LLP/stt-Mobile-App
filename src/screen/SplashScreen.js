@@ -31,7 +31,12 @@ const SplashScreen = () => {
     const unsubscribe = navigation.addListener('focus', () => {
       setTimeout(() => {
         console.log("user=", user)
-        navigation.navigate('Login')
+        if (user) {
+          navigation.navigate('SideDrower')
+        } else {
+          navigation.navigate('Login')
+        }
+
 
       }, 2000);
     });

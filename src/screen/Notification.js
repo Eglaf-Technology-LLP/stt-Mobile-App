@@ -13,56 +13,36 @@ import {
     FlatList,
     Picker,
     RefreshControl,
+    Alert,
 } from 'react-native';
-import { SliderBox } from 'react-native-image-slider-box';
-import { Color, SIZES } from '../constants/Constants';
-
-import { ScrollView } from 'react-native-gesture-handler';
-
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Entypo from 'react-native-vector-icons/Entypo';
 import Ripple from 'react-native-material-ripple';
+import { SliderBox } from 'react-native-image-slider-box';
+import { Color, SIZES } from '../constants/Constants';
+import { useSelector } from 'react-redux'
+import { ScrollView } from 'react-native-gesture-handler';
+import { useNavigation } from '@react-navigation/native';
 import { Popover, usePopover } from 'react-native-modal-popover';
 import { Notificationitem } from '../components/Notificationitem';
 import { Button, Paragraph, Dialog, Modal, Provider, Divider } from 'react-native-paper';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import Loader from '../components/Loader';
 // styles
 import MainStyle from '../Style/Styles';
+import { getallchatlist } from '../app/Api/ChatApi/api';
 const wait = timeout => {
     return new Promise(resolve => setTimeout(resolve, timeout));
 };
 
-const Notification = ({ navigation }) => {
+const Notification = ({ route }) => {
     //   List
-    const [ProductData, setProductData] = useState([
-        {
-            id: '1',
-            image: require('../assets/Images/profile-1.jpg'),
-            title: ' Will JenkinsWill Jenkins',
-            detail: 'Culpa cillum consectetur labore nulla nulla magna irure. Id veniam culpa.',
-            date: 'April 30, 2014',
-            time: ' 1:01 PM',
-        },
-        {
-            id: '2',
-            image: require('../assets/Images/Product/prod-1.png'),
-            title: ' Will JenkinsWill Jenkins',
-            detail: 'Culpa cillum consectetur labore nulla nulla magna irure. Id veniam culpa.',
-            date: 'April 30, 2014',
-            time: ' 1:01 PM',
-        },
-        {
-            id: '3',
-            image: require('../assets/Images/Product/prod-2.png'),
-            title: ' Will JenkinsWill Jenkins',
-            detail: 'Culpa cillum consectetur labore nulla nulla magna irure. Id veniam culpa.',
-            date: 'April 30, 2014',
-            time: ' 1:01 PM',
-        },
-    ])
+    const navigation = useNavigation();
+    const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
+
     const {
         openPopover,
         closePopover,
@@ -70,19 +50,34 @@ const Notification = ({ navigation }) => {
         touchableRef,
         popoverAnchorRect,
     } = usePopover();
-
+    const [Productchat, setProductchat] = useState([]);
     const [visible1, setVisible1] = React.useState(false);
-    const showModal = () => setVisible1(true);
+    const showModal = () => {
+        setVisible1(true);
+    }
     const hideModal = () => setVisible1(false);
 
     const [refreshing, setRefreshing] = React.useState(false);
-
+    const [viewLoading, setViewLoading] = useState(false);
+    useEffect(() => {
+        console.log("auth0Tokeninfo =" ,auth0Tokeninfo?.accessToken)
+        Getproductchat();
+    }, [])
     const onRefresh = React.useCallback(() => {
         setRefreshing(true);
-        wait(1500).then(() => setRefreshing(false));
+        Getproductchat()
+        // wait(1500).then(() => setRefreshing(false));
     }, []);
-    const Message = () => {
-        navigation.navigate('Message');
+    const GotoMessage = (item) => {
+        let roomId = item?.roomID;
+        console.log("roomId", roomId)
+        if (roomId !== null) {
+            navigation.navigate('Message', { roomId });
+        }
+        else {
+            Alert.alert("please contact administrator");
+        }
+
     };
     const containerStyle = {
         backgroundColor: 'white',
@@ -90,9 +85,29 @@ const Notification = ({ navigation }) => {
         borderRadius: 10,
     };
 
+    const Getproductchat = async () => {
+        if (user !== null && user !== "" && user !== undefined) {
+            setViewLoading(true);
+            await getallchatlist(user?.id, auth0Tokeninfo?.accessToken)
+                .then((res) => {
+                    console.log("resProductchat", res.data)
+                    setProductchat(res.data)
+                    setViewLoading(false);
+                    setRefreshing(false)
+                })
+                .catch((err) => {
+                    setProductchat([])
+                    setViewLoading(false);
+                    setRefreshing(false)
+                })
+        }
+    }
+    const Deletechat = () => {
+
+    }
     return (
         <SafeAreaView style={MainStyle.safeAreaView}>
-
+            <Loader visible={viewLoading} />
             <ScrollView
                 refreshControl={
                     <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
@@ -118,15 +133,15 @@ const Notification = ({ navigation }) => {
                     <View style={styles.SimilarData}>
                         <FlatList
                             keyboardDismissMode={'on-drag'}
-                            data={ProductData}
+                            data={Productchat}
                             renderItem={({ item }) => (
                                 <Notificationitem
                                     item={item}
-                                    onPress={Message}
-                                    onreplypress={Message}
-                                    onopenpress={Message}
-                                    ondeletepress={() => {
-                                        showModal();
+                                    onPressMessage={(item) => {
+                                        GotoMessage(item);
+                                    }}
+                                    ondeletepress={(item) => {
+                                        showModal(item);
                                     }} />
                             )}
                             keyExtractor={({ item }, index) => index.toString()}
@@ -152,7 +167,7 @@ const Notification = ({ navigation }) => {
                             <Button style={styles.canclebtn} onPress={hideModal}>
                                 <Text style={styles.textcolor}>Cancel</Text>
                             </Button>
-                            <Button style={styles.okbtn} onPress={hideModal}>
+                            <Button style={styles.okbtn} onPress={hideModal} onPress={Deletechat()}>
                                 <Text style={styles.textcolor}>OK</Text>
                             </Button>
                         </View>
@@ -167,45 +182,45 @@ const styles = StyleSheet.create({
     textcolor: {
         color: Color.black,
         fontSize: SIZES.font12,
-      },
-      canclebtn: {
+    },
+    canclebtn: {
         borderWidth: 0.5,
         borderColor: 'black',
         marginTop: 20,
         padding: 0,
         marginRight: 10,
         color: 'black',
-      },
-      okbtn: {
+    },
+    okbtn: {
         borderWidth: 0.5,
         backgroundColor: Color.gray,
         marginTop: 20,
         paddingVertical: 0,
-      },
-      modaltexttext: {
+    },
+    modaltexttext: {
         fontSize: 18,
         color: 'black',
-      },
+    },
 
-      modalheadertext: {
+    modalheadertext: {
         fontSize: 15,
         color: Color.white,
         fontFamily: 'Poppins-SemiBold',
-        lineHeight:20,
-      },
-      flexbutton: {
+        lineHeight: 20,
+    },
+    flexbutton: {
         flexDirection: 'row',
         justifyContent: 'flex-end',
-      },
-      modaltext: {
+    },
+    modaltext: {
         padding: 10,
-      },
-      modalheader: {
+    },
+    modalheader: {
         backgroundColor: 'red',
         padding: 10,
         borderTopLeftRadius: 10,
         borderTopRightRadius: 10,
-      },
+    },
     text: {
         fontSize: 15,
         fontFamily: 'Poppins-Regular',

@@ -24,11 +24,32 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Ripple from 'react-native-material-ripple';
 import { Popover, usePopover } from 'react-native-modal-popover';
+import { useSelector } from 'react-redux'
+import { useNavigation } from '@react-navigation/native';
+import { getallchatlist, getallchatmessage , createchat } from '../app/Api/ChatApi/api';
+import { baseURL } from "../../config";
+import Loader from '../components/Loader';
 // components
 import { LeftIconButton } from '../components/Button';
 
 import { Provider } from 'react-native-paper';
-const Message = ({ route, navigation }) => {
+const Message = ({ route}) => {
+    const { roomId } = route.params;
+    const navigation = useNavigation();
+    const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            Getchatlistbyroomid();
+        }, 10000);
+        return () => clearInterval(interval);
+    }, [])
+    const [Productchat, setProductchat] = useState([]);
+    const [Allchatmessage, setAllchatmessage] = useState([]);
+    const [refreshing, setRefreshing] = React.useState(false);
+    const [viewLoading, setViewLoading] = useState(false);
+    const [description, setdescription] = useState('')
+    const [descriptionError, setdescriptionError] = useState('')
 
     const backButtonClick = () => {
 
@@ -45,9 +66,87 @@ const Message = ({ route, navigation }) => {
         touchableRef,
         popoverAnchorRect,
     } = usePopover();
+    const Getchatlistbyroomid = async () => {
+        if (user !== null && user !== "" && user !== undefined) {
+            setViewLoading(true);
+            await getallchatmessage(user?.id, roomId, auth0Tokeninfo?.accessToken)
+                .then((res) => {
+                    console.log("resProductchat", res.data)
+                    let Data = res.data?.chatList?.sort((a, b) => Date.parse(a?.createdDate) - Date.parse(b?.createdDate))
+                    setProductchat(res.data)
+                    setAllchatmessage(Data)
+                    console.log("resProductchat After date", Data)
+                    setViewLoading(false);
+                    setRefreshing(false)
+                    let temp = [];
+                    // if (Data !== null && Data !== undefined) {
+                    //     Data.map((item) => {
+                    //         const messageModel = {
+                    //             _id: res.data.?_id,
+                    //             text: item.message,
+                    //             createdAt: item.createdDate,
+                    //             user: {
+                    //                 _id: item.fromUserID,
+                    //                 email: email,
+                    //                 // avatar: config.contentUrl + oppositeUserId?.imagePath
+
+                    //             }
+                    //         }
+                    //         temp.push(messageModel)
+                    //     })
+                    // }
+                    // setAllchatmessage(temp)
+                })
+                .catch((err) => {
+                    setProductchat([])
+                    setAllchatmessage([])
+                    setViewLoading(false);
+                    setRefreshing(false)
+                })
+        }
+    }
+    const sendmessage = () => {
+        if (description === null || description === "" || description === undefined) {
+            // setdescriptionError('Please Fill description')
+            return;
+        }
+        if (user !== null && user !== "" && user !== undefined) {
+            setViewLoading(true)
+            let chatmodel = {
+                "userCompanyID": user?.id,
+                // "isPublishedLogo": true,
+                // "targetID": ProductDetails?._id,
+                "targetType": "ArticleProductChat",
+                "fromUserCompanyId": user?.id,
+                "toUserCompanyId": Productchat?.toUserCompanyDetail?._id,
+                "description": description,
+                "isRead": false,
+                "createdBy": user?.id,
+                "updatedBy": user?.id,
+                "createdDate": new Date(),
+                "updatedDate": new Date(),
+                "isDeleted": false,
+                "roomID": roomId,
+            }
+            console.log("chatmodel ->", JSON.stringify(chatmodel))
+            createchat(user?.id, JSON.stringify(chatmodel), auth0Tokeninfo?.accessToken)
+                .then((res) => {
+                    setViewLoading(false)
+                    console.log("chates=>", res.data)
+                    Alert.alert("your complain is submit ")
+
+                })
+                .catch((err) => {
+                    console.log("100=>", err)
+                    setViewLoading(false)
+                    Alert.alert('Error' + "please contact administrator");
+                })
+        }
+    }
     return (
         <Provider>
             <SafeAreaView style={MainStyle.safeAreaView}>
+            <Loader visible={viewLoading} />
 
                 <View style={styles.header}>
                     <View style={styles.Left_View}>
@@ -76,7 +175,6 @@ const Message = ({ route, navigation }) => {
                     <View style={styles.Right_View}>
                         <Ripple
                             rippleContainerBorderRadius={50}
-                            style={styles.Width2}
                             ref={touchableRef}
                             onPress={openPopover}
                             style={styles.Width2}>

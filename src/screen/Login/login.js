@@ -40,6 +40,11 @@ const login = ({ route }) => {
     const GotoHome = () => {
         navigation.navigate('SideDrower')
     }
+    useEffect(() => {
+        navigation.addListener('beforeRemove', (e) => {
+            e.preventDefault()
+        })
+    }, [navigation])
     const handleSubmitPress = async (Credentials) => {
         setErrortext('');
         // if (!userEmail) {
@@ -183,7 +188,6 @@ const login = ({ route }) => {
         // await mapDispatchToProps({ user: null })
         // navigation.navigate('Login')
     }
-
     useEffect(() => {
         console.log("ShowSlider ", showSlider)
         console.log("user ", user)

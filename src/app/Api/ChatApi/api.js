@@ -1,6 +1,6 @@
 import Axios from "axios";
 import { baseURL } from "../../../../config";
-import { Createproductchat, Getallproductbychat } from "./constants";
+import { Createproductchat, Getallchatmessage, Getallproductbychat, Getroomid } from "./constants";
 
 export const createchat = async (userID, body, Token) => {
     var url = baseURL + Createproductchat;
@@ -21,6 +21,7 @@ export const createchat = async (userID, body, Token) => {
 }
 export const getallchatlist = async (userID, Token) => {
     var url = baseURL + Getallproductbychat;
+    console.log("chatToken = ", Token)
     console.log("userid =>", userID)
     const config = {
         headers: {
@@ -48,6 +49,43 @@ export const updateQrCodeScanhistory = async (userID, body, SID, Token) => {
     }
     try {
         const res = await Axios.put(url, body, config);
+        return res;
+    } catch (e) {
+        throw e.response
+    }
+}
+
+export const getroomid = async (FuserID, TuserID, targetId, targetType, roomId, Token) => {
+    var url = baseURL + Getroomid + FuserID + "&toUserCompanyId=" + TuserID + "&targetId=" + targetId + "&targetType=" + targetType + "&roomId=" + roomId;
+    console.log("userid =>", FuserID)
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+            'userCompanyID': FuserID,
+            Authorization: 'Bearer ' + Token,
+        }
+    }
+    try {
+        const res = await Axios.get(url, config);
+        return res;
+    } catch (e) {
+        throw e.response
+    }
+}
+
+export const getallchatmessage = async (userID, roomid, Token) => {
+    var url = baseURL + Getallchatmessage + roomid;
+    console.log("chatToken = ", Token)
+    console.log("userid =>", userID)
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+            'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
+        }
+    }
+    try {
+        const res = await Axios.get(url, config);
         return res;
     } catch (e) {
         throw e.response

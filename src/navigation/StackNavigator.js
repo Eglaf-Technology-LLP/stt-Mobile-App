@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { StyleSheet, View, Text, Image } from 'react-native';
 import { Avatar } from 'react-native-paper';
 import { TouchableOpacity } from 'react-native-gesture-handler';
@@ -12,6 +12,7 @@ import ScanScreen from '../screen/ScanScreen';
 import Product_Detail from '../screen/Product_Detail';
 import Camera from '../screen/Camera';
 import QRCodeScannerScreen from '../screen/QRCodeScannerScreen';
+import QRCodeScannerScreen1 from '../screen/QRCodeScannerScreen';
 import ComplainProduct from '../screen/ComplainProduct';
 import MyCategory from '../screen/CategoryScreens/MyCategory';
 import MyStuffcategory from '../screen/CategoryScreens/MyStuffcategory'
@@ -50,6 +51,7 @@ import SaveQrCode from '../screen/ScanHistoryScreen/SaveQrCode';
 import SaveProduct from '../screen/ScanHistoryScreen/SaveProduct';
 import AddNew from '../screen/AddNew';
 import MyStuff from '../screen/MyStuff(MyHome)/MyStuff';
+import MyStuff1 from '../screen/MyStuff(MyHome)/MyStuff';
 import Notification from '../screen/Notification';
 import Chat from '../screen/chat';
 import Message from '../screen/Message';
@@ -59,6 +61,8 @@ import ScanDetail from '../screen/ScanHistoryScreen/ScanDetail';
 import AddCard from '../screen/SettingScreens/AddCard';
 import InAppRegistration from '../screen/InAppRegistration';
 import MyWishList from '../screen/MyWishList';
+import { useSelector } from 'react-redux';
+import { getCoustomerSetting } from '../app/Api/Setting/api';
 // Constants
 import { Color } from '../constants/Constants';
 const MyHomeStack = createStackNavigator();
@@ -97,10 +101,43 @@ const styles = StyleSheet.create({
     width: 30,
   },
 });
-
-export const MyHomeStackScreen = ({ navigation }) => (
+// const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
+// useEffect(() => {
+//   GetCoustomerSetting();
+//   const unsubscribe = navigation.addListener('focus', () => {
+//     GetCoustomerSetting();
+//   });
+//   return unsubscribe;
+// }, []);
+// const [SettingData, setSettingData] = React.useState("");
+// console.log("UpdateResponseUrlGetMethod", SettingData)
+// const GetCoustomerSetting = () => {
+//   if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
+//     console.log('user?.id=>', user?.id)
+//     getCoustomerSetting(user?.id, auth0Tokeninfo?.accessToken)
+//       .then((res) => {
+//         setSettingData(res?.data?.openingAPPNextPage)
+//       })
+//       .catch((error) => {
+//         console.log("UpdateResponseUrlGetMethodError=>", error?.data)
+//       })
+//   }
+// }
+export const MyHomeStackScreen = ({ navigation }) => {
+  const { user, auth0Tokeninfo ,openFirstPage} = useSelector(state => state.userReducer);
+  console.log("openFirstPage",openFirstPage)
+  return(
   <MyHomeStack.Navigator
-    initialRouteName={'ScanScreen'}
+          initialRouteName={
+            openFirstPage === "touch" ?
+              "ScanScreen"
+              : openFirstPage === "camera" ?
+                "QRCodeScannerScreen"
+                : openFirstPage === "myhome"?
+                  "MyStuff"
+                  : <></>
+     }
+    // initialRouteName={"ScanScreen"}
     screenOptions={{
       headerStyle: {
         backgroundColor: Color.white,
@@ -128,7 +165,31 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
+                style={styles.logoimg}
+              />
+            </TouchableOpacity>
+          </View>
+        ),
+      }}
+    />
+    <MyHomeStack.Screen
+      name="QRCodeScannerScreen1"
+      component={QRCodeScannerScreen1}
+      options={{
+        title: '',
+        headerLeft: () => (
+          <NavigationDrawerStructure navigationProps={navigation} />
+        ),
+        headerRight: () => (
+          <View style={{ flexDirection: 'row', marginRight: 10 }}>
+            <TouchableOpacity
+              style={{ paddingHorizontal: 13, marginTop: 5 }}
+              onPress={() => {
+                navigation.navigate('MyHome');
+              }}>
+              <Image
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -176,7 +237,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -200,7 +261,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -224,7 +285,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -248,7 +309,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('AddNew');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -272,7 +333,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -296,7 +357,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -320,7 +381,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -344,7 +405,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -368,7 +429,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -392,7 +453,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -416,7 +477,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -440,7 +501,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -464,7 +525,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -488,7 +549,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -512,7 +573,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -536,7 +597,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -560,7 +621,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -584,7 +645,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -608,7 +669,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -657,7 +718,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -705,7 +766,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -729,7 +790,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -753,7 +814,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -777,7 +838,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -801,7 +862,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -849,7 +910,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -873,7 +934,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -897,7 +958,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -921,7 +982,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -945,7 +1006,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -969,7 +1030,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -993,7 +1054,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -1026,7 +1087,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
         ),
       }}
     />
-      <MyHomeStack.Screen
+    <MyHomeStack.Screen
       name="chat"
       component={Chat}
       options={{
@@ -1066,7 +1127,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -1090,7 +1151,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -1138,7 +1199,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -1162,7 +1223,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -1186,7 +1247,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -1210,7 +1271,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -1220,7 +1281,7 @@ export const MyHomeStackScreen = ({ navigation }) => (
     />
   </MyHomeStack.Navigator>
 );
-
+    };
 export const MyWalletStackScreen = ({ navigation }) => (
   <MyWalletStack.Navigator
     screenOptions={{
@@ -1248,7 +1309,7 @@ export const MyWalletStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -1272,7 +1333,7 @@ export const MyWalletStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -1296,7 +1357,7 @@ export const MyWalletStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>
@@ -1334,7 +1395,7 @@ export const CameraStackScreen = ({ navigation }) => (
                 navigation.navigate('MyHome');
               }}>
               <Image
-               source={require('../assets/Images/Sttlogo.png')}
+                source={require('../assets/Images/Sttlogo.png')}
                 style={styles.logoimg}
               />
             </TouchableOpacity>

@@ -408,7 +408,7 @@ const Mystuff_Detail = ({ route }) => {
                                                     <Text style={styles.remarktext}>{ProductDetails.articleName} / {itemsObj1?.name !== null ? itemsObj1?.name : <>N/A</>} - {moment(itemsObj1?.alarmDate).format('DD-MM-YYYY')}</Text>
                                                     <Ripple
                                                         onPress={() => {
-                                                            GoAddReminder(itemsObj1)
+                                                            GoAddReminder(itemsObj1?._id)
 
                                                         }}
                                                         style={styles.editbtn}>

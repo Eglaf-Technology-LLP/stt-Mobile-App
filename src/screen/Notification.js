@@ -69,10 +69,12 @@ const Notification = ({ route }) => {
         // wait(1500).then(() => setRefreshing(false));
     }, []);
     const GotoMessage = (item) => {
+        console.log("roomitem=" , item)
         let roomId = item?.roomID;
+        let targetID = item?.chatMessageRoomDetail?.targetID;
         console.log("roomId", roomId)
         if (roomId !== null) {
-            navigation.navigate('Message', { roomId });
+            navigation.navigate('Message', { roomId:roomId,targetID:targetID  });
         }
         else {
             Alert.alert("please contact administrator");

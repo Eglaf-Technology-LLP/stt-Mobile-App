@@ -19,6 +19,7 @@ import { useNavigation } from '@react-navigation/native';
 import { auth0Token, userLogin } from '../../app/Api/LoginApi/api';
 import { Color } from '../../constants/Constants';
 import Loader from '../../components/Loader';
+import { getCoustomerSetting } from '../../app/Api/Setting/api';
 // import SInfo from "react-native-sensitive-info";
 
 import Auth0 from 'react-native-auth0';
@@ -40,11 +41,11 @@ const login = ({ route }) => {
     const GotoHome = () => {
         navigation.navigate('SideDrower')
     }
-    useEffect(() => {
-        navigation.addListener('beforeRemove', (e) => {
-            e.preventDefault()
-        })
-    }, [navigation])
+    // useEffect(() => {
+    //     navigation.addListener('beforeRemove', (e) => {
+    //         e.preventDefault()
+    //     })
+    // }, [navigation])
     const handleSubmitPress = async (Credentials) => {
         setErrortext('');
         // if (!userEmail) {
@@ -75,12 +76,20 @@ const login = ({ route }) => {
                         if (res?.data?.id === null || res?.data?.id === undefined || res?.data?.id === "") {
                             res.data.id = res?.data?._id;
                         }
-                        console.log("auth0user 64->", auth0user)
-                        console.log("Credentials 65->", Credentials)
-                        await mapDispatchToProps({ user: res.data })
-                        await mapDispatchToProps({ auth0Tokeninfo: Credentials })
-                        await mapDispatchToProps({ auth0User: auth0user })
-                        GotoHome()
+                        getCoustomerSetting(res.data?.id, Credentials?.accessToken)
+                            .then(async(resp) => {
+                                console.log("UpdateResponseUrlGetMethodError=>", resp?.data)
+                                console.log("auth0user 64->", auth0user)
+                                console.log("Credentials 65->", Credentials)
+                                await mapDispatchToProps({ user: res.data })
+                                await mapDispatchToProps({ auth0Tokeninfo: Credentials })
+                                await mapDispatchToProps({ auth0User: auth0user })
+                                await mapDispatchToProps({ openFirstPage: resp?.data?.openingAPPNextPage })
+                                GotoHome()
+                            })
+                            .catch((error) => {
+                                console.log("UpdateResponseUrlGetMethodError=>", error?.data)
+                            })
                     }
                     else {
                         Alert.alert('please contact administrator');

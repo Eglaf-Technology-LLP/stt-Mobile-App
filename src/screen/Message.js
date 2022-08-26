@@ -26,19 +26,29 @@ import Ripple from 'react-native-material-ripple';
 import { Popover, usePopover } from 'react-native-modal-popover';
 import { useSelector } from 'react-redux'
 import { useNavigation } from '@react-navigation/native';
-import { getallchatlist, getallchatmessage , createchat } from '../app/Api/ChatApi/api';
+import { getallchatlist, getallchatmessage, createchat } from '../app/Api/ChatApi/api';
 import { baseURL } from "../../config";
 import Loader from '../components/Loader';
 // components
 import { LeftIconButton } from '../components/Button';
-
+import moment from 'moment';
 import { Provider } from 'react-native-paper';
-const Message = ({ route}) => {
-    const { roomId } = route.params;
+// import { LogBox , AppState } from "react-native";
+const Message = ({ route }) => {
+    const { roomId, targetID } = route.params;
     const navigation = useNavigation();
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
 
+    // useEffect(() => {
+    //     const subscription = AppState.addEvenListener('change', ()=>{})
+    //     return () => {
+    //       subscription.remove()
+    //     }
+    //    }, [])
     useEffect(() => {
+        Getchatlistbyroomid();
+        console.log("roomId", roomId)
+        console.log("targetID", targetID)
         const interval = setInterval(() => {
             Getchatlistbyroomid();
         }, 10000);
@@ -74,6 +84,7 @@ const Message = ({ route}) => {
                     console.log("resProductchat", res.data)
                     let Data = res.data?.chatList?.sort((a, b) => Date.parse(a?.createdDate) - Date.parse(b?.createdDate))
                     setProductchat(res.data)
+                    console.log("chat data =", Data)
                     setAllchatmessage(Data)
                     console.log("resProductchat After date", Data)
                     setViewLoading(false);
@@ -115,7 +126,7 @@ const Message = ({ route}) => {
             let chatmodel = {
                 "userCompanyID": user?.id,
                 // "isPublishedLogo": true,
-                // "targetID": ProductDetails?._id,
+                "targetID": targetID,
                 "targetType": "ArticleProductChat",
                 "fromUserCompanyId": user?.id,
                 "toUserCompanyId": Productchat?.toUserCompanyDetail?._id,
@@ -131,22 +142,23 @@ const Message = ({ route}) => {
             console.log("chatmodel ->", JSON.stringify(chatmodel))
             createchat(user?.id, JSON.stringify(chatmodel), auth0Tokeninfo?.accessToken)
                 .then((res) => {
+                    setdescription('');
                     setViewLoading(false)
                     console.log("chates=>", res.data)
-                    Alert.alert("your complain is submit ")
+                    Getchatlistbyroomid();
 
                 })
                 .catch((err) => {
                     console.log("100=>", err)
                     setViewLoading(false)
-                    Alert.alert('Error' + "please contact administrator");
+                    // Alert.alert('Error' + "please contact administrator");
                 })
         }
     }
     return (
         <Provider>
             <SafeAreaView style={MainStyle.safeAreaView}>
-            <Loader visible={viewLoading} />
+                <Loader visible={viewLoading} />
 
                 <View style={styles.header}>
                     <View style={styles.Left_View}>
@@ -157,16 +169,23 @@ const Message = ({ route}) => {
                         >
                             <AntDesign name="arrowleft" size={21} color="black" />
                         </Ripple>
-                        <Image
-                            source={require('../assets/Images/profile-1.jpg')}
-                            style={styles.ProfileImg}
-                        />
+                        {
+                            Productchat?.toUserCompanyDetail?.profilePicture ?
+                                <Image
+                                    source={{ uri: baseURL + Productchat?.toUserCompanyDetail?.profilePicture }}
+                                    style={styles.ProfileImg}
+                                />
+                                : <Image
+                                    source={require('../assets/Images/Profile.png')}
+                                    style={styles.ProfileImg}
+                                />
+                        }
+
                         <View>
                             <Text style={styles.ContentTitle}>
-                                Will JenkinsWill Jenkins
+                                {Productchat?.toUserCompanyDetail?.name}
                             </Text>
                             <Text style={styles.onlinetext}>
-                                Online
                             </Text>
                         </View>
 
@@ -209,61 +228,52 @@ const Message = ({ route}) => {
                     </View>
                 </View>
                 <ScrollView>
-                    <View style={styles.aligncenter}>
-                        <View style={styles.msgdatecontainer}>
-                            <Text style={styles.msgdatetext}>24 October, Sunday</Text>
-                        </View>
-                    </View>
-                    <View style={styles.alignstart}>
-                        <View style={styles.leftMessage}>
-                            <Text style={styles.msgfontsize}>
-                                This is a sample big message with a
-                                longer text paragraph
-                            </Text>
-                        </View>
-                        <Text style={styles.msgtime}>10:30 AM</Text>
-                    </View>
-                    <View style={styles.alignend}>
-                        <View style={styles.rightMessage}>
-                            <Text style={styles.msgfontsizeright}>
-                                This is a sample big message with a
-                                longer text paragraph
-                            </Text>
-                        </View>
-                        <Text style={styles.msgtime}>10:30 AM</Text>
-                    </View>
-                    <View style={styles.alignstart}>
-                        <View style={styles.leftMessage}>
-                            <Text style={styles.msgfontsize}>
-                                This is a sample big message with a
-                                longer text paragraph
-                            </Text>
-                        </View>
-                        <Text style={styles.msgtime}>10:30 AM</Text>
-                    </View>
-                    <View style={styles.alignend}>
-                        <View style={styles.rightMessage}>
-                            <Text style={styles.msgfontsizeright}>
-                                This is a sample big message with a
-                                longer text paragraph
-                            </Text>
-                        </View>
-
-                        <Text style={styles.msgtime}>10:30 AM</Text>
-                    </View>
+                    {Allchatmessage.length > 0 && !viewLoading ?
+                        Allchatmessage.map((item, i) => (
+                            <View key={i}>
+                                <View style={styles.aligncenter}>
+                                </View>
+                                {
+                                    item.fromUserCompanyId !== user?.id ?
+                                        <View style={styles.alignstart}>
+                                            <View style={styles.leftMessage}>
+                                                <Text style={styles.msgfontsize}>
+                                                    {item.description}
+                                                </Text>
+                                            </View>
+                                            <Text style={styles.msgtime}> {moment(item.createdDate).format('hh:mm A')}</Text>
+                                        </View>
+                                        :
+                                        <View style={styles.alignend}>
+                                            <View style={styles.rightMessage}>
+                                                <Text style={styles.msgfontsizeright}>
+                                                    {item.description}
+                                                </Text>
+                                            </View>
+                                            <Text style={styles.msgtime}>{moment(item.createdDate).format('hh:mm A')}</Text>
+                                        </View>
+                                }
+                            </View>
+                        ))
+                        :
+                        <Text style={styles.emptynotitext}>
+                            You have no new messages
+                        </Text>}
                 </ScrollView>
                 <View style={styles.sendmsgcontainer}>
                     <View style={styles.Textbox}>
-                        <Ripple  rippleContainerBorderRadius={50}>
-                            <MaterialIcons name="attachment" size={20} color={Color.gray} />
-                        </Ripple>
                         <TextInput
                             multiline={true}
                             placeholder="Enter"
                             style={styles.textinput}
+                            value={description}
+                            onChange={(e) => {
+                                setdescription(e.nativeEvent.text)
+                                setdescriptionError('')
+                            }}
                         />
                     </View>
-                    <Ripple style={styles.sendiconcontainer} rippleContainerBorderRadius={10}>
+                    <Ripple style={styles.sendiconcontainer} onPress={sendmessage} rippleContainerBorderRadius={10}>
                         <Ionicons name="send" size={20} color={Color.white} />
                     </Ripple>
                 </View>
@@ -318,13 +328,13 @@ const styles = StyleSheet.create({
     textinput: {
         marginLeft: 6,
         marginRight: 6,
-        width:'95%',
+        width: '95%',
     },
     sendmsgcontainer: {
         flexDirection: 'row',
         alignItems: 'center',
         marginBottom: 20,
-        backgroundColor:'transparent'
+        backgroundColor: 'transparent'
     },
     sendiconcontainer: {
         backgroundColor: Color.themeColor,

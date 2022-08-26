@@ -1541,6 +1541,7 @@ drawable src_assets_images_product_prod1
 drawable src_assets_images_product_prod2
 drawable src_assets_images_product_prod3
 drawable src_assets_images_product_prod4
+drawable src_assets_images_profile
 drawable src_assets_images_profile1
 drawable src_assets_images_profile2
 drawable src_assets_images_qr

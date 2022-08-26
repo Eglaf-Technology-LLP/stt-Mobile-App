@@ -55,7 +55,7 @@ const ScanHistory = ({ navigation }) => {
   const backButtonClick = () => {
     navigation.goBack();
   };
-  const { user , auth0Tokeninfo} = useSelector(state => state.userReducer);
+  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   // CheckBox
   const [toggleCheckBox, setToggleCheckBox] = useState(false);
   // end CheckBox
@@ -67,9 +67,9 @@ const ScanHistory = ({ navigation }) => {
   const [ScanData, setscandata] = useState(null)
   const [Histroyname, setHistroyname] = useState('')
   const [HistroynameError, setHistroynameError] = useState('')
-  const [CItem , setCItem] = useState(null)
-  const [Subitem , setSubitem] = useState(null)
-  
+  const [CItem, setCItem] = useState(null)
+  const [Subitem, setSubitem] = useState(null)
+
   const containerStyle = {
     backgroundColor: 'white',
     marginHorizontal: 30,
@@ -131,7 +131,7 @@ const ScanHistory = ({ navigation }) => {
           setViewLoading(false);
           if (res.data !== null) {
             let Data = res.data?.sort((a, b) => Date.parse(a?.currentDate) - Date.parse(b?.currentDate)).reverse()
-            console.log("ScanHistoryData", Data)
+
             setProductData(Data)
           }
 
@@ -146,7 +146,7 @@ const ScanHistory = ({ navigation }) => {
         if (items?.isMyWishList === false) {
           iswislist = true;
         }
-        updateQrCodeScanHistoryIsWishList(user?.id, items?._id, iswislist,auth0Tokeninfo?.accessToken)
+        updateQrCodeScanHistoryIsWishList(user?.id, items?._id, iswislist, auth0Tokeninfo?.accessToken)
           .then((res) => {
             console.log("updatemy res.data", res.data)
             if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
@@ -169,7 +169,7 @@ const ScanHistory = ({ navigation }) => {
   const OnDeleteClick = () => {
     if (ScanData !== null && ScanData !== "" && ScanData !== undefined) {
       if (user !== null && user !== "" && user !== undefined) {
-        deleteQrCodeScanHistory(user?.id, ScanData?._id,auth0Tokeninfo?.accessToken)
+        deleteQrCodeScanHistory(user?.id, ScanData?._id, auth0Tokeninfo?.accessToken)
           .then((res) => {
             hideModalDelete()
             console.log("updatemy res.data", res.data)
@@ -228,6 +228,14 @@ const ScanHistory = ({ navigation }) => {
     setscandata(items)
     setdeletevisible(true)
   }
+  const onscanClickScanDetail = (items) => {
+    console.log("items-", items)
+
+    let Url = items?.url;
+    let SID =  items?._id;
+    navigation.navigate('ScanDetail', {SID:SID , Url:Url});
+  }
+
   const showModalEdit = (items) => {
     console.log("itemsEdit-", items?._id)
     setscandata(items)
@@ -316,8 +324,9 @@ const ScanHistory = ({ navigation }) => {
                                 showModalDelete(item);
                               }}
                               onscanClick={() => {
-                                navigation.navigate('ScanDetail', {});
-                                
+                                onscanClickScanDetail(item)
+                                // navigation.navigate('ScanDetail', {});
+
                               }}
                               onPressedit={() => {
                                 // navigation.navigate('ScanDetail', {});

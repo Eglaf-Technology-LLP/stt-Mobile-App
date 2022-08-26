@@ -42,6 +42,7 @@ import {
 
 import { Provider } from 'react-native-paper';
 import SimpleLineIcons from 'react-native-vector-icons/SimpleLineIcons';
+import Loader from '../components/Loader';
 
 const wait = timeout => {
   return new Promise(resolve => setTimeout(resolve, timeout));
@@ -57,75 +58,64 @@ const Settings = ({ route, navigation }) => {
   const [isRefresh, SetIsRefresh] = useState(false)
   const [text, setText] = React.useState('');
   const [selectedValue, setSelectedValue] = useState('');
-  // console.log('setSelectedValue',selectedValue)
+  // const [selectedValue1, setSelectedValue1] = useState('');
+  console.log('setSelectedValue', selectedValue)
   const [selectedValueUponScan, setSelectedValueUponScan] = useState('');
   // console.log('setSelectedValueUponScan',selectedValueUponScan)
   const [isSwitchOn, setIsSwitchOn] = React.useState('');
-  const [isSwitchOnHome, setIsSwitchOnHome] = React.useState('');
-  const [isSwitchOnTouch, setIsSwitchOnTouch] = React.useState('');
-  const [isSwitchOnCamera, setIsSwitchOnCamera] = React.useState('');
-  const [isSwitchOnMute, setIsSwitchOnMute] = React.useState('');
-  const [isSwitchOnWeep, setIsSwitchOnWeep] = React.useState('');
-  const [isSwitchOnVibrate, setIsSwitchOnVibrate] = React.useState('');
-  const [isSwitchOnurl, setIsSwitchOnurl] = React.useState('');
-  // console.log('setIsSwitchOnurl',isSwitchOnurl)
+  const [isSwitchOnHome, setIsSwitchOnHome] = React.useState(false);
+  const [isSwitchOnTouch, setIsSwitchOnTouch] = React.useState(false);
+  const [isSwitchOnCamera, setIsSwitchOnCamera] = React.useState(false);
+  const [isSwitchOnMute, setIsSwitchOnMute] = React.useState(false);
+  const [isSwitchOnWeep, setIsSwitchOnWeep] = React.useState(false);
+  const [isSwitchOnVibrate, setIsSwitchOnVibrate] = React.useState(false);
+  const [isSwitchOnurl, setIsSwitchOnurl] = React.useState(false);
+  console.log('setIsSwitchOnurl',isSwitchOnurl)
   const [isSwitchOnnotification, setIsSwitchOnnotification] = React.useState('');
-  // console.log('setIsSwitchOnnotification',isSwitchOnnotification)
+  console.log('setIsSwitchOnnotification',isSwitchOnnotification)
   const [visible, setVisible] = React.useState(false);
   const openMenu = () => setVisible(true);
   const closeMenu = () => setVisible(false);
   const onToggleSwitch = () => setIsSwitchOn(!isSwitchOn);
   const onToggleSwitchCamera = () => {
-    // setIsSwitchOnCamera(!isSwitchOnCamera);
     setIsSwitchOnTouch(false)
     setIsSwitchOnHome(false);
     setSelectedValue('camera');
     UpdateUponFistPage();
   }
   const onToggleSwitchHome = () => {
-    // setIsSwitchOnHome(!isSwitchOnHome);
     setIsSwitchOnTouch(false);
     setIsSwitchOnCamera(false)
-    setSelectedValue('home');
+    setSelectedValue('myhome');
     UpdateUponFistPage();
   }
   const onToggleSwitchTouch = () => {
-    // setIsSwitchOnTouch(!isSwitchOnTouch);
     setIsSwitchOnHome(false);
     setIsSwitchOnCamera(false)
     setSelectedValue('touch');
     UpdateUponFistPage();
   }
   const onToggleSwitchMute = () => {
-    // setIsSwitchOnMute(!isSwitchOnMute);
     setIsSwitchOnWeep(false)
     setIsSwitchOnVibrate(false)
     setSelectedValueUponScan('mute')
     UpdateUponScan();
   }
   const onToggleSwitchWeep = () => {
-    // setIsSwitchOnWeep(!isSwitchOnWeep);
     setIsSwitchOnMute(false);
     setIsSwitchOnVibrate(false);
     setSelectedValueUponScan('beep');
     UpdateUponScan();
   }
   const onToggleSwitchVibrate = () => {
-    // setIsSwitchOnVibrate(!isSwitchOnVibrate);
     setIsSwitchOnWeep(false)
     setIsSwitchOnMute(false);
     setSelectedValueUponScan('vibrate');
     UpdateUponScan();
   }
-  // const onToggleSwitchurl = () => setIsSwitchOnurl(!isSwitchOnurl);
-  // const onToggleSwitchnotification = () => setIsSwitchOnnotification(!isSwitchOnnotification);
-
+  const onToggleSwitchurl = () => setIsSwitchOnurl(!isSwitchOnurl);
+  const onToggleSwitchnotification = () => setIsSwitchOnnotification(!isSwitchOnnotification);
   const [refreshing, setRefreshing] = React.useState(false);
-
-  const onRefresh = React.useCallback(() => {
-    setRefreshing(true);
-    wait(1500).then(() => setRefreshing(false));
-  }, []);
   const handlePressTShirt = () => {
     navigation.navigate('EditCategory');
   };
@@ -136,22 +126,41 @@ const Settings = ({ route, navigation }) => {
     });
     return unsubscribe;
   }, []);
+  // useEffect(() => {
+  //   UpdatePushNotification();
+  //  }, [isSwitchOnnotification]);
+  //  useEffect(() => {
+  //   UpdateIsScanURL();
+  //  }, [isSwitchOnurl]);
+  //  useEffect(() => {
+  //   UpdateUponFistPage();
+  //  }, [selectedValue]);
+  //  useEffect(() => {
+  //   UpdateUponScan();
+  //  }, [selectedValueUponScan]);
+
   const UpdatePushNotification = () => {
+    setIsSwitchOnnotification(!isSwitchOnnotification)
     if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
       setViewLoading(true);
       updatePushNotification(user?.id, isSwitchOnnotification, auth0Tokeninfo?.accessToken)
         .then((res) => {
-          console.log("UpdateResponse", res?.data)
+          console.log("UpdateNotificationResponse", res?.data)
           setViewLoading(false);
           if (res?.data?.responseType === "Success") {
-            setIsSwitchOnnotification(!isSwitchOnnotification)
-            // GetCoustomerSetting()
+            // setIsSwitchOnnotification(!isSwitchOnnotification)
+            GetCoustomerSetting()
             setViewLoading(false);
           }
+        })
+        .catch((error) => {
+          console.log("UpdateNotificationError=>", error)
+          setViewLoading(false);
         })
     }
   }
   const UpdateIsScanURL = () => {
+    setIsSwitchOnurl(!isSwitchOnurl)
     if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
       setViewLoading(true);
       updateIsScanURL(user?.id, isSwitchOnurl, auth0Tokeninfo?.accessToken)
@@ -159,10 +168,14 @@ const Settings = ({ route, navigation }) => {
           console.log("UpdateResponseUrl", res?.data)
           setViewLoading(false);
           if (res?.data?.responseType === "Success") {
-            setIsSwitchOnurl(!isSwitchOnurl)
-            // GetCoustomerSetting()
+            // setIsSwitchOnurl(!isSwitchOnurl)
+            GetCoustomerSetting()
             setViewLoading(false);
           }
+        })
+        .catch((error) => {
+          console.log("UpdateResponseUrlError=>", error)
+          setViewLoading(false);
         })
     }
   }
@@ -171,10 +184,14 @@ const Settings = ({ route, navigation }) => {
       setViewLoading(true);
       updateUponFistPage(user?.id, selectedValue, auth0Tokeninfo?.accessToken)
         .then((res) => {
-          console.log("UpdateResponseUrlljfnd", res?.data)
+          console.log("UpdateFirstPageResponse=>", res?.data)
           if (res?.data?.responseType === "Success") {
-            // GetCoustomerSetting()
+            GetCoustomerSetting()
           }
+        })
+        .catch((error) => {
+          console.log("UpdateFirstPageError=>", error)
+          setViewLoading(false);
         })
     }
   }
@@ -183,10 +200,14 @@ const Settings = ({ route, navigation }) => {
       setViewLoading(true);
       updateUponScan(user?.id, selectedValueUponScan, auth0Tokeninfo?.accessToken)
         .then((res) => {
-          console.log("UpdateResponseUrl", res?.data)
+          console.log("UpdateUponScanResposnce=>", res?.data)
           if (res?.data?.responseType === "Success") {
-            // GetCoustomerSetting()
+            GetCoustomerSetting()
           }
+        })
+        .catch((error) => {
+          console.log("UpdateUponScanError=>", error)
+          setViewLoading(false);
         })
     }
   }
@@ -203,11 +224,26 @@ const Settings = ({ route, navigation }) => {
           setSelectedValue(res?.data?.openingAPPNextPage)
           setSelectedValueUponScan(res?.data?.qrCodeScanAction)
         })
+        .catch((error) => {
+          console.log("UpdateResponseUrlGetMethodError=>", error?.data)
+          setViewLoading(false);
+        })
     }
   }
+  const onRefresh = React.useCallback(() => {
+    setRefreshing(true);
+    wait(1500).then(() => setRefreshing(false));
+  }, []);
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
-      <ScrollView refreshControl={<RefreshControl refreshing={refreshing} />}>
+      <Loader visible={viewLoading} />
+      <ScrollView
+        refreshControl={
+          <RefreshControl
+            refreshing={isRefresh}
+            onRefresh={onRefresh}
+          />
+        }>
         <View style={styles.header}>
           <Ripple
             style={styles.backarrow}
@@ -326,7 +362,7 @@ const Settings = ({ route, navigation }) => {
                         <View>
                           <Switch
                             value={!isSwitchOnTouch}
-                            onValueChange={onToggleSwitchTouch}
+                            onValueChange={()=>{onToggleSwitchTouch()}}
                             color={Color.themeblue}
                           />
                         </View>
@@ -338,7 +374,7 @@ const Settings = ({ route, navigation }) => {
                         <View>
                           <Switch
                             value={isSwitchOnCamera}
-                            onValueChange={onToggleSwitchCamera}
+                            onValueChange={()=>{onToggleSwitchCamera()}}
                             color={Color.themeblue}
                           />
                         </View>
@@ -350,7 +386,7 @@ const Settings = ({ route, navigation }) => {
                         <View>
                           <Switch
                             value={isSwitchOnHome}
-                            onValueChange={onToggleSwitchHome}
+                            onValueChange={()=>{onToggleSwitchHome()}}
                             color={Color.themeblue}
                           />
                         </View>
@@ -365,7 +401,7 @@ const Settings = ({ route, navigation }) => {
                           <View>
                             <Switch
                               value={isSwitchOnTouch}
-                              onValueChange={onToggleSwitchTouch}
+                              onValueChange={()=>{onToggleSwitchTouch()}}
                               color={Color.themeblue}
                             />
                           </View>
@@ -377,7 +413,7 @@ const Settings = ({ route, navigation }) => {
                           <View>
                             <Switch
                               value={!isSwitchOnCamera}
-                              onValueChange={onToggleSwitchCamera}
+                              onValueChange={()=>{onToggleSwitchCamera()}}
                               color={Color.themeblue}
                             />
                           </View>
@@ -389,13 +425,13 @@ const Settings = ({ route, navigation }) => {
                           <View>
                             <Switch
                               value={isSwitchOnHome}
-                              onValueChange={onToggleSwitchHome}
+                              onValueChange={()=>{onToggleSwitchHome()}}
                               color={Color.themeblue}
                             />
                           </View>
                         </View>
                       </View>
-                      : selectedValue === 'home' ?
+                      : selectedValue === 'myhome' ?
                         <View>
                           <View style={styles.row2}>
                             <View style={styles.row}>
@@ -404,7 +440,7 @@ const Settings = ({ route, navigation }) => {
                             <View>
                               <Switch
                                 value={isSwitchOnTouch}
-                                onValueChange={onToggleSwitchTouch}
+                                onValueChange={()=>{onToggleSwitchTouch()}}
                                 color={Color.themeblue}
                               />
                             </View>
@@ -416,7 +452,7 @@ const Settings = ({ route, navigation }) => {
                             <View>
                               <Switch
                                 value={isSwitchOnCamera}
-                                onValueChange={onToggleSwitchCamera}
+                                onValueChange={()=>{onToggleSwitchCamera()}}
                                 color={Color.themeblue}
                               />
                             </View>
@@ -428,7 +464,7 @@ const Settings = ({ route, navigation }) => {
                             <View>
                               <Switch
                                 value={!isSwitchOnHome}
-                                onValueChange={onToggleSwitchHome}
+                                onValueChange={()=>{onToggleSwitchHome()}}
                                 color={Color.themeblue}
                               />
                             </View>
@@ -443,7 +479,7 @@ const Settings = ({ route, navigation }) => {
                             <View>
                               <Switch
                                 value={isSwitchOnTouch}
-                                onValueChange={onToggleSwitchTouch}
+                                onValueChange={()=>{onToggleSwitchTouch()}}
                                 color={Color.themeblue}
                               />
                             </View>
@@ -455,7 +491,7 @@ const Settings = ({ route, navigation }) => {
                             <View>
                               <Switch
                                 value={isSwitchOnCamera}
-                                onValueChange={onToggleSwitchCamera}
+                                onValueChange={()=>{onToggleSwitchCamera()}}
                                 color={Color.themeblue}
                               />
                             </View>
@@ -467,7 +503,7 @@ const Settings = ({ route, navigation }) => {
                             <View>
                               <Switch
                                 value={isSwitchOnHome}
-                                onValueChange={onToggleSwitchHome}
+                                onValueChange={()=>{onToggleSwitchHome()}}
                                 color={Color.themeblue}
                               />
                             </View>

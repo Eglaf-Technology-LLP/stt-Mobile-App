@@ -25,21 +25,21 @@ import {
     TextButton,
     RoundIconButton,
 } from '../components/Button';
-
+import moment from 'moment';
 // create a component
 export const ScanHistoryItem = props => {
     const [HeartActive, setHeartActive] = useState(true);
 
-    const OnHeartClick = () => {
-        if (HeartActive === true) {
-            setHeartActive(false);
-        } else {
-            setHeartActive(true);
-        }
-    };
+    // const OnHeartClick = () => {
+    //     if (HeartActive === true) {
+    //         setHeartActive(false);
+    //     } else {
+    //         setHeartActive(true);
+    //     }
+    // };
 
     const navigation = useNavigation();
-    const { item, onPressdelete, onscanClick, onPressedit, onPressShare, onPressSave, onClose } = props;
+    const { item, onPressdelete, onscanClick, onPressedit, onPressShare, onPressSave, onClose , OnHeartClick } = props;
     const {
         openPopover,
         closePopover,
@@ -50,23 +50,23 @@ export const ScanHistoryItem = props => {
 
 
     return (
-        <Pressable 
-        android_ripple={{ color: Color.gray }} 
-        onPress={onscanClick} 
-        
+        <Pressable
+        android_ripple={{ color: Color.gray }}
+        onPress={onscanClick}
+
         style={styles.qrcodemaincontainer}>
 
             <View style={[styles.qricon]}>
-                <MaterialCommunityIcons name={item.qricon} size={20} color="black" />
+                <MaterialCommunityIcons name="qrcode" size={20} color="black" />
             </View>
 
             <View style={styles.name}>
-                <Text style={styles.title}>{item.name}</Text>
-                <Text style={styles.subtext}>{item.date}{item.time}{item.qrlink}</Text>
+                <Text style={styles.title}>{item?.name}</Text>
+                <Text style={styles.subtext}>{moment(item?.scanDate).format('DD-MM-YYYY')} {moment(item?.scanDate).format('hh:mm A')} {item.url}</Text>
             </View>
             <View style={styles.heartcontainer}>
                 <View style={styles.hearticon}>
-                    {HeartActive === true ? (
+                    {item?.isMyWishList === true ? (
                         <TouchableOpacity onPress={OnHeartClick}>
                             <AntDesign name="hearto" size={20} color={Color.pink} />
                         </TouchableOpacity>

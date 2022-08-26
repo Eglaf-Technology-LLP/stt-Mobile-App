@@ -5,7 +5,7 @@ import { CreateQrCodeScanHistory, GetallQrCodeScanHistory, GetByIDQrCodeScanHist
 export const createQrCodeScanhistory = async (userID, body, Token) => {
     var url = baseURL + CreateQrCodeScanHistory;
     console.log("Url =>", url)
-    console.log("Token= " , Token)
+    console.log("Token= ", Token)
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -56,6 +56,7 @@ export const updateQrCodeScanhistory = async (userID, body, SID, Token) => {
 
 export const getByIDQrCodeScanhistory = async (userID, SID, Token) => {
     var url = baseURL + GetByIDQrCodeScanHistory + SID;
+
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -82,7 +83,7 @@ export const updateQrCodeScanHistoryIsWishList = async (userID, SID, isMywishlis
         }
     }
     try {
-        const res = await Axios.put(url, config);
+        const res = await Axios.get(url, config);
         return res;
     } catch (e) {
         throw e.response
@@ -99,7 +100,7 @@ export const updateQrCodeScanHistoryhistoryName = async (userID, SID, historyNam
         }
     }
     try {
-        const res = await Axios.put(url, config);
+        const res = await Axios.get(url, config);
         return res;
     } catch (e) {
         throw e.response

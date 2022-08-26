@@ -5,15 +5,17 @@ import MainStyle from '../Style/Styles';
 import * as Animatable from 'react-native-animatable';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useNavigation } from '@react-navigation/native';
+import { getCoustomerSetting } from '../app/Api/Setting/api';
 
 import { useDispatch, useSelector } from 'react-redux';
 const SplashScreen = () => {
-  const { isSurvey, user } = useSelector(state => state.userReducer)
+  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const navigation = useNavigation();
   const dispatch = useDispatch()
   const [showSlider, setShowSlider] = useState(false)
   const mapDispatchToProps = (value) => {
     dispatch({ type: 'update_redux', payload: value });
+   
   };
   const zoomOut = {
     0: {
@@ -27,21 +29,57 @@ const SplashScreen = () => {
     },
   };
   useEffect(() => {
-
     const unsubscribe = navigation.addListener('focus', () => {
       setTimeout(() => {
         console.log("user=", user)
-        if (user) {
-          navigation.navigate('SideDrower')
+        if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
+          getCoustomerSetting(user?.id, auth0Tokeninfo?.accessToken)
+          .then(async(resp) => {
+            console.log("UpdateResponseUrlGetMethodError=>", resp?.data)
+            await mapDispatchToProps({ openFirstPage: resp?.data?.openingAPPNextPage })
+         })
+         .catch((error) => {
+              console.log("UpdateResponseUrlGetMethodError=>", error?.data)
+          })
+          navigation.navigate("SideDrower")
         } else {
           navigation.navigate('Login')
         }
-
-
       }, 2000);
     });
   }, []);
-
+  // useEffect(() => {
+  //   GetCoustomerSetting();
+  //   const unsubscribe = navigation.addListener('focus', () => {
+  //     GetCoustomerSetting();
+  //   });
+  //   return unsubscribe;
+  // }, []);
+  // const [RouteValue, setRouteValue] = useState("MyStuff");
+  // console.log("UpdateResponseUrlGetMethod", RouteValue)
+  // const GetCoustomerSetting = () => {
+  //   if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
+  //     console.log('user?.id=>', user?.id)
+  //     getCoustomerSetting(user?.id, auth0Tokeninfo?.accessToken)
+  //       .then((res) => {
+  //         setRouteValue(res?.data?.openingAPPNextPage)
+  //         // if (res?.data !== null && res?.data !== undefined && res?.data !== "") {
+  //         //   if(res?.data?.openingAPPNextPage==="touch"){
+  //         //     setRouteValue('ScanScreen')
+  //         //   }
+  //         //   else if(res?.data?.openingAPPNextPage==="camera"){
+  //         //     setRouteValue("ScanScreen")
+  //         //   }
+  //         //   else if(res?.data?.openingAPPNextPage==="myhome"){
+  //         //     setRouteValue("MyStuff")
+  //         //   }
+  //         //   }
+  //       })
+  //       .catch((error) => {
+  //         console.log("UpdateResponseUrlGetMethodError=>", error?.data)
+  //       })
+  //   }
+  // }
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
       <View style={styles.container}>

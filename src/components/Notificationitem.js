@@ -17,11 +17,11 @@ import Entypo from 'react-native-vector-icons/Entypo';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { Popover, usePopover } from 'react-native-modal-popover';
 import Ripple from 'react-native-material-ripple';
-
-
+import { baseURL } from "../../config";
+import moment from 'moment';
 // create a component
 export const Notificationitem = props => {
-    const { item, onPress, onreplypress, onopenpress, ondeletepress } = props;
+    const { item, onPressMessage, onreplypress, onopenpress, ondeletepress } = props;
     const {
         openPopover,
         closePopover,
@@ -32,21 +32,30 @@ export const Notificationitem = props => {
 
     return (
         <Pressable
-            onPress={onPress}
+            onPress={()=>{onPressMessage(item)}}
             style={styles.Notifi_Main_View}>
             <View style={styles.Notifi_Content}>
                 <View style={styles.Left_View}>
-                    <Image
-                        source={item.image}
-                        style={styles.ProfileImg}
-                    />
+                    {
+                        item?.profilePicture ?
+                            <Image
+                                // source={item.image}
+                                source={{ uri: baseURL + item?.profilePicture }}
+                                style={styles.ProfileImg}
+                            />
+                            : <Image
+                                source={require('../assets/Images/Profile.png')}
+                                style={styles.ProfileImg}
+                            />
+                    }
+
                 </View>
                 <View style={styles.Center_View}>
                     <Text style={styles.ContentTitle}>
-                        {item.title}
+                        {item.name}
                     </Text>
                     <Text style={styles.ContentText}>
-                        {item.detail}
+                        {item?.chatMessageDetail?.description}
                     </Text>
                 </View>
                 <View style={styles.Right_View}>
@@ -71,7 +80,7 @@ export const Notificationitem = props => {
                             <View style={styles.flex5}>
                                 <TouchableOpacity style={styles.iconcontainer}
                                     onPress={() => {
-                                        onopenpress();
+                                        onPressMessage(item)
                                         closePopover();
                                     }}>
                                     <AntDesign name="folderopen" size={18} color={Color.themeColor} />
@@ -79,7 +88,7 @@ export const Notificationitem = props => {
                                 </TouchableOpacity>
                                 <TouchableOpacity style={styles.iconcontainer}
                                     onPress={() => {
-                                        onreplypress();
+                                        onPressMessage(item)
                                         closePopover();
                                     }}>
                                     <FontAwesome name="reply" size={18} color={Color.themeblue} />
@@ -87,7 +96,7 @@ export const Notificationitem = props => {
                                 </TouchableOpacity>
                                 <TouchableOpacity style={styles.iconcontainer}
                                     onPress={() => {
-                                        ondeletepress();
+                                        ondeletepress(item);
                                         closePopover();
                                     }}
                                 >
@@ -104,7 +113,7 @@ export const Notificationitem = props => {
             <View style={styles.Notifi_Content}>
                 <View style={styles.Center_View}>
                     <Text style={styles.TimeText}>
-                        {item.date}{item.time}
+                        {moment(item.createdDate).format('DD-MM-YYYY')} {moment(item.createdDate).format('hh:mm A')}
                     </Text>
                 </View>
             </View>
@@ -114,18 +123,18 @@ export const Notificationitem = props => {
 const styles = StyleSheet.create({
     background: {
         backgroundColor: 'rgba(0, 0, 0, 0.41)',
-      },
-    
-      arrow: {
+    },
+
+    arrow: {
         borderTopColor: 'white',
-      },
+    },
     Width2: {
         height: 35,
         width: 35,
         alignItems: "center",
         justifyContent: 'center',
-   
-        borderRadius:50,
+
+        borderRadius: 50,
     },
     text: {
         fontSize: 15,

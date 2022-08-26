@@ -293,7 +293,7 @@ export const MyReminderItem = props => {
             Category : <Text style={styles.subtitletext}>{item?.articleProductDetail.categorydetail.name}/{item?.articleProductDetail.subCategoryDetail.name}</Text>
           </Text>
           <View style={styles.flexrow}>
-            <TouchableOpacity style={styles.editbtn} onPress={() => { onPressEdit(item) }}>
+            <TouchableOpacity style={styles.editbtn} onPress={() => { onPressEdit(item?._id) }}>
               <MaterialIcons name="edit" size={18} color={Color.white} />
               <Text style={styles.edittext}>Edit</Text>
             </TouchableOpacity>

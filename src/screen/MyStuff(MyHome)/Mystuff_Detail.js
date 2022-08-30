@@ -91,12 +91,12 @@ const Mystuff_Detail = ({ route }) => {
 
 
     const GetProductDetlis = (ProductIDObj) => {
-        console.log("ProductIDObj",ProductIDObj)
+        console.log("ProductIDObj", ProductIDObj)
         if (ProductIDObj != null && ProductIDObj != "" && ProductIDObj != "undefined") {
             setViewLoading(true);
             if (user !== null && user !== "" && user !== undefined) {
                 console.log("user=>", user?.id)
-                getMystuffByID(user?.id, ProductIDObj,auth0Tokeninfo?.accessToken )
+                getMystuffByID(user?.id, ProductIDObj, auth0Tokeninfo?.accessToken)
                     .then((res) => {
                         console.log("resStuffDetalis=>", res.data)
                         setViewLoading(false);
@@ -352,14 +352,22 @@ const Mystuff_Detail = ({ route }) => {
 
                                     {
 
-                                        ProductDetails?.articleImage != null ?
-                                            ProductDetails?.articleImage.map((itemsObj1) => {
+                                        ProductDetails?.aarticleProductSegment[0].articleDocumentList != null ?
+                                            ProductDetails?.aarticleProductSegment[0].articleDocumentList.map((itemsObj1) => {
+                                                console.log("itemsObj1",itemsObj1)
                                                 return <View style={styles.slide1}>
-                                                    <Image
-                                                        //source={require('../assets/Images/Product/prod-1.png')}
-                                                        source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
-                                                        style={styles.docimage}
-                                                    />
+                                                    {/* {itemsObj1?.type !== "application/pdf" ? */}
+                                                        <Image
+                                                            //source={require('../assets/Images/Product/prod-1.png')}
+                                                            source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
+                                                            style={styles.docimage}
+                                                        />
+                                                        {/* :
+                                                        <Image
+                                                            source={require('../assets/Images/pdf.png')}
+                                                            style={styles.docimage}
+                                                        /> */}
+                                                    {/* } */}
                                                 </View>
                                             })
                                             : <>
@@ -672,8 +680,8 @@ const styles = StyleSheet.create({
     },
     slide1: {
         flexDirection: 'row',
-        alignItems:'center',
-        justifyContent:'center',
+        alignItems: 'center',
+        justifyContent: 'center',
     },
     alarmbox: {
 
@@ -834,8 +842,8 @@ const styles = StyleSheet.create({
         marginVertical: 12,
     },
     dealImage: {
-        width: '100%',
-        height: 290,
+        width: '98%',
+        height: 270,
         marginTop: 0,
         alignSelf: 'center',
         justifyContent: 'center',
@@ -844,10 +852,11 @@ const styles = StyleSheet.create({
     },
     docimage: {
         height: 130,
-        width: 130,
+        width: '95%',
         alignSelf: 'center',
         marginTop: 0,
         borderRadius: 5,
+        resizeMode: 'contain'
     },
     wrapper: {
         marginTop: 4,

@@ -101,1187 +101,1164 @@ const styles = StyleSheet.create({
     width: 30,
   },
 });
-// const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
-// useEffect(() => {
-//   GetCoustomerSetting();
-//   const unsubscribe = navigation.addListener('focus', () => {
-//     GetCoustomerSetting();
-//   });
-//   return unsubscribe;
-// }, []);
-// const [SettingData, setSettingData] = React.useState("");
-// console.log("UpdateResponseUrlGetMethod", SettingData)
-// const GetCoustomerSetting = () => {
-//   if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
-//     console.log('user?.id=>', user?.id)
-//     getCoustomerSetting(user?.id, auth0Tokeninfo?.accessToken)
-//       .then((res) => {
-//         setSettingData(res?.data?.openingAPPNextPage)
-//       })
-//       .catch((error) => {
-//         console.log("UpdateResponseUrlGetMethodError=>", error?.data)
-//       })
-//   }
-// }
 export const MyHomeStackScreen = ({ navigation }) => {
-  const { user, auth0Tokeninfo ,openFirstPage} = useSelector(state => state.userReducer);
-  console.log("openFirstPage",openFirstPage)
-  return(
-  <MyHomeStack.Navigator
-          initialRouteName={
-            openFirstPage === "touch" ?
-              "ScanScreen"
-              : openFirstPage === "camera" ?
-                "QRCodeScannerScreen"
-                : openFirstPage === "myhome"?
-                  "MyStuff"
-                  : <></>
-     }
-    // initialRouteName={"ScanScreen"}
-    screenOptions={{
-      headerStyle: {
-        backgroundColor: Color.white,
-        shadowColor: Color.black, // iOS
-        elevation: 2, // Android
+  const { user, auth0Tokeninfo, openFirstPage } = useSelector(state => state.userReducer);
+  console.log("openFirstPage", auth0Tokeninfo)
+  return (
+    <MyHomeStack.Navigator
+      initialRouteName={
+        openFirstPage === "touch" ?
+          "ScanScreen"
+          : openFirstPage === "camera" ?
+            "QRCodeScannerScreen"
+            : openFirstPage === "myhome" ?
+              "MyStuff"
+              : <></>
+      }
+      screenOptions={{
+        headerStyle: {
+          backgroundColor: Color.white,
+          shadowColor: Color.black, // iOS
+          elevation: 2, // Android
 
-      },
-      headerTitleStyle: {
-        fontWeight: '600',
-      },
-    }}>
-    <MyHomeStack.Screen
-      name="ScanScreen"
-      component={ScanScreen}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="QRCodeScannerScreen1"
-      component={QRCodeScannerScreen1}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="MyStuff"
-      component={MyStuff}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="Product_Detail"
-      component={Product_Detail}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="ComplainProduct"
-      component={ComplainProduct}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="MyCategory"
-      component={MyCategory}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="MyStuffcategory"
-      component={MyStuffcategory}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('AddNew');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="EditCategory"
-      component={EditCategory}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="AddNewCategory"
-      component={AddNewCategory}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="CreateQrCode"
-      component={CreateQrCode}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="Url"
-      component={Url}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="TextPage"
-      component={TextPage}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="Contact"
-      component={Contact}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="Email"
-      component={Email}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="Sms"
-      component={Sms}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="Geo"
-      component={Geo}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="Calendar"
-      component={Calendar}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="SmartApp"
-      component={SmartApp}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="Wifi"
-      component={Wifi}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="Phone"
-      component={Phone}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="MyQr"
-      component={MyQr}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="MyQRCode"
-      component={MyQRCode}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
+        },
+        headerTitleStyle: {
+          fontWeight: '600',
+        },
+      }}>
+      <MyHomeStack.Screen
+        name="ScanScreen"
+        component={ScanScreen}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="QRCodeScannerScreen"
+        component={QRCodeScannerScreen}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="MyStuff"
+        component={MyStuff}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="Product_Detail"
+        component={Product_Detail}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="ComplainProduct"
+        component={ComplainProduct}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="MyCategory"
+        component={MyCategory}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="MyStuffcategory"
+        component={MyStuffcategory}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('AddNew');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="EditCategory"
+        component={EditCategory}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="AddNewCategory"
+        component={AddNewCategory}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="CreateQrCode"
+        component={CreateQrCode}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="Url"
+        component={Url}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="TextPage"
+        component={TextPage}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="Contact"
+        component={Contact}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="Email"
+        component={Email}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="Sms"
+        component={Sms}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="Geo"
+        component={Geo}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="Calendar"
+        component={Calendar}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="SmartApp"
+        component={SmartApp}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="Wifi"
+        component={Wifi}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="Phone"
+        component={Phone}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="MyQr"
+        component={MyQr}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="MyQRCode"
+        component={MyQRCode}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
 
-    <MyHomeStack.Screen
-      name="MyReminders"
-      component={MyReminders}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="AddMyReminders"
-      component={AddMyReminders}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="EditReminders"
-      component={EditReminders}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="DataSecurity"
-      component={DataSecurity}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="Profile"
-      component={Profile}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="EditProfile"
-      component={EditProfile}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="Settings"
-      component={Settings}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="ChangePassword"
-      component={ChangePassword}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="AddPaymentMethod"
-      component={AddPaymentMethod}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="PaymentMethod"
-      component={PaymentMethod}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="Aboutus"
-      component={Aboutus}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="ContactandHelp"
-      component={ContactandHelp}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="ScanHistory"
-      component={ScanHistory}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="SaveQrCode"
-      component={SaveQrCode}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="SaveProduct"
-      component={SaveProduct}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="AddNew"
-      component={AddNew}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
+      <MyHomeStack.Screen
+        name="MyReminders"
+        component={MyReminders}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="AddMyReminders"
+        component={AddMyReminders}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="EditReminders"
+        component={EditReminders}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="DataSecurity"
+        component={DataSecurity}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="Profile"
+        component={Profile}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="EditProfile"
+        component={EditProfile}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="Settings"
+        component={Settings}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="ChangePassword"
+        component={ChangePassword}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="AddPaymentMethod"
+        component={AddPaymentMethod}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="PaymentMethod"
+        component={PaymentMethod}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="Aboutus"
+        component={Aboutus}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="ContactandHelp"
+        component={ContactandHelp}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="ScanHistory"
+        component={ScanHistory}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="SaveQrCode"
+        component={SaveQrCode}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="SaveProduct"
+        component={SaveProduct}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="AddNew"
+        component={AddNew}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
 
-    <MyHomeStack.Screen
-      name="Notification"
-      component={Notification}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="chat"
-      component={Chat}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="Message"
-      component={Message}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="Mystuff_Detail"
-      component={Mystuff_Detail}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="QrCode_Detail"
-      component={QrCode_Detail}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="ScanDetail"
-      component={ScanDetail}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="AddCard"
-      component={AddCard}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="InAppRegistration"
-      component={InAppRegistration}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-    <MyHomeStack.Screen
-      name="MyWishList"
-      component={MyWishList}
-      options={{
-        title: '',
-        headerLeft: () => (
-          <NavigationDrawerStructure navigationProps={navigation} />
-        ),
-        headerRight: () => (
-          <View style={{ flexDirection: 'row', marginRight: 10 }}>
-            <TouchableOpacity
-              style={{ paddingHorizontal: 13, marginTop: 5 }}
-              onPress={() => {
-                navigation.navigate('MyHome');
-              }}>
-              <Image
-                source={require('../assets/Images/Sttlogo.png')}
-                style={styles.logoimg}
-              />
-            </TouchableOpacity>
-          </View>
-        ),
-      }}
-    />
-  </MyHomeStack.Navigator>
-);
-    };
+      <MyHomeStack.Screen
+        name="Notification"
+        component={Notification}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="chat"
+        component={Chat}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="Message"
+        component={Message}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="Mystuff_Detail"
+        component={Mystuff_Detail}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="QrCode_Detail"
+        component={QrCode_Detail}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="ScanDetail"
+        component={ScanDetail}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="AddCard"
+        component={AddCard}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="InAppRegistration"
+        component={InAppRegistration}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="MyWishList"
+        component={MyWishList}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+    </MyHomeStack.Navigator>
+  );
+};
 export const MyWalletStackScreen = ({ navigation }) => (
   <MyWalletStack.Navigator
     screenOptions={{

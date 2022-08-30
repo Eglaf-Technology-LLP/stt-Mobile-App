@@ -49,6 +49,7 @@ import {
 import SearchHeader from 'react-native-search-header';
 import { BottomSheet } from 'react-native-btr';
 import CheckBox from '@react-native-community/checkbox';
+import { getMystuffByID, updatemyMyWishList } from '../../app/Api/MyStuffApi/api';
 // Constants
 import { Color, SIZES } from '../../constants/Constants';
 // import { createQrCodeScanhistory } from '../app/Api/ScanHistoryApi/api';
@@ -60,7 +61,7 @@ const ScanDetail = ({ route }) => {
   const [ScanHistoryCreate, setScanHistoryCreate] = useState(route.params)
   console.log('ScanHistoryCreate=>', ScanHistoryCreate)
   const navigation = useNavigation();
-  const { user , auth0Tokeninfo} = useSelector(state => state.userReducer);
+  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const { Url, SID } = route.params
   console.log(" route.params", route.params)
   const [TodayDate, setTodayDate] = useState(moment(new Date()).format('DD-MM-YYYY'))
@@ -91,6 +92,10 @@ const ScanDetail = ({ route }) => {
 
     return unsubscribe;
   }, []);
+  const GotoSaveProduct = (ProductDetail) => {
+    console.log("ProductDetailvcxbvx", ProductDetail)
+    navigation.navigate('AddNew', { ProductDetail });
+  }
   // const OnHeartClick = () => {
   //   if (HeartActive === true) {
   //     setHeartActive(false);
@@ -153,7 +158,7 @@ const ScanDetail = ({ route }) => {
   const GetQrCodeScanhistory = () => {
     if (user !== null && user !== "" && user !== undefined) {
       if (SID !== null && SID !== undefined && SID !== "") {
-        getByIDQrCodeScanhistory(user?.id, SID,auth0Tokeninfo?.accessToken)
+        getByIDQrCodeScanhistory(user?.id, SID, auth0Tokeninfo?.accessToken)
           .then((res) => {
             console.log("ScenData", res.data)
             if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
@@ -254,7 +259,6 @@ const ScanDetail = ({ route }) => {
       console.log("usernotFound")
     }
   }
-
   const onOpen = () => {
     if (Qrcodescannerdetails?.targetID !== null && Qrcodescannerdetails?.targetID !== "" && Qrcodescannerdetails?.targetID !== undefined) {
       let ProductID = Qrcodescannerdetails?.targetID;
@@ -265,6 +269,31 @@ const ScanDetail = ({ route }) => {
       let ProductID = null;
       navigation.navigate('Product_Detail', { ProductID })
     }
+  }
+  const GetProductDetlis = (ProductIDObj) => {
+    console.log("ProductIDObj=>", ProductIDObj)
+    if (ProductIDObj != null && ProductIDObj != "" && ProductIDObj != "undefined") {
+      // setViewLoading(true);
+      if (user !== null && user !== "" && user !== undefined) {
+        console.log("user=>", user?.id)
+        getMystuffByID(user?.id, ProductIDObj, auth0Tokeninfo?.accessToken)
+          .then((res) => {
+            console.log("resStuffDetalis=>", res.data)
+            // setViewLoading(false);
+            GotoSaveProduct(res?.data)
+            SetIsRefresh(false)
+          })
+          .catch((err) => {
+            console.log(err)
+            SetIsRefresh(false)
+          })
+      }
+      else {
+        // setViewLoading(false);
+        SetIsRefresh(false)
+      }
+    }
+
   }
 
   return (
@@ -361,9 +390,7 @@ const ScanDetail = ({ route }) => {
                 color={Color.themeColor}
                 backgroundColor={Color.white}
                 icon={'wallet'}
-                onPress={() => {
-                  navigation.navigate('SaveQrCode', {});
-                }}
+                onPress={(e) => { GetProductDetlis(Qrcodescannerdetails?.targetID) }}
               />
             </View>
           </View>

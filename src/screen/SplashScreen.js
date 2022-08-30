@@ -13,10 +13,10 @@ const SplashScreen = () => {
   const navigation = useNavigation();
   const dispatch = useDispatch()
   const [showSlider, setShowSlider] = useState(false)
-  const mapDispatchToProps = (value) => {
-    dispatch({ type: 'update_redux', payload: value });
+  // const mapDispatchToProps = (value) => {
+  //   dispatch({ type: 'update_redux', payload: value });
    
-  };
+  // };
   const zoomOut = {
     0: {
       opacity: 0.5,
@@ -33,14 +33,14 @@ const SplashScreen = () => {
       setTimeout(() => {
         console.log("user=", user)
         if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
-          getCoustomerSetting(user?.id, auth0Tokeninfo?.accessToken)
-          .then(async(resp) => {
-            console.log("UpdateResponseUrlGetMethodError=>", resp?.data)
-            await mapDispatchToProps({ openFirstPage: resp?.data?.openingAPPNextPage })
-         })
-         .catch((error) => {
-              console.log("UpdateResponseUrlGetMethodError=>", error?.data)
-          })
+        //   getCoustomerSetting(user?.id, auth0Tokeninfo?.accessToken)
+        //   .then(async(resp) => {
+        //     console.log("UpdateResponseUrlGetMethodError=>", resp?.data)
+        //     await mapDispatchToProps({ openFirstPage: resp?.data?.openingAPPNextPage })
+        //  })
+        //  .catch((error) => {
+        //       console.log("UpdateResponseUrlGetMethodError=>", error?.data)
+        //   })
           navigation.navigate("SideDrower")
         } else {
           navigation.navigate('Login')

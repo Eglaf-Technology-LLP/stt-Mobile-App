@@ -69,6 +69,7 @@ const AddMyReminders = ({ navigation, route }) => {
   const [ReminderTypeID, setReminderTypeID] = useState('');
   const [subcategory, setsubcategory] = useState(ReminderDetails?.articleProductDetail?.subCategoryDetail);
   const [alerm, setAlerm] = useState('')
+  console.log('alerm',alerm)
   const [ProductImage, setProductImage] = useState('')
   // console.log('ProductImage',ProductImage)
   useEffect(() => {
@@ -86,9 +87,9 @@ const AddMyReminders = ({ navigation, route }) => {
   const backButtonClick = () => {
     navigation.goBack()
   }
-  // const gotoAddNew = (ProductId) => {
-  //   navigation.navigate('MyReminders', { ProductId });
-  // }
+  const gotoAddNew = (ProductId) => {
+    navigation.navigate('MyReminders', { ProductId });
+  }
   const OnchangName = (e) => {
     setName(e);
   }
@@ -149,7 +150,7 @@ const AddMyReminders = ({ navigation, route }) => {
   const OnReminderClick = (ItemObj) => {
     // console.log('itemObg', ItemObj)
     setAlerm(ItemObj)
-    // console.log('Alerm', alerm)
+    console.log('Alerm', alerm)
     let AllRemindertypeList = [...RemindertypeList];
     AllRemindertypeList.map((items) => {
       if (items._id === ItemObj._id) {
@@ -231,9 +232,9 @@ const AddMyReminders = ({ navigation, route }) => {
           "targetType": 'ArticleProductAlarm',
           "alarmTime": TimeObj,
           "repeatOptionDetail": alerm,
-          "repeatOptionID ": alerm?._id
+          "repeatOptionID": alerm?._id
         }
-        // console.log("407=>", Articlemodel)
+        console.log("407=>", Articlemodel)
       }
       createReminder(Articlemodel, user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
@@ -271,7 +272,7 @@ const AddMyReminders = ({ navigation, route }) => {
           "targetType": 'ArticleProductAlarm',
           "alarmTime": TimeObj,
           "repeatOptionDetail": alerm,
-          "repeatOptionID ": alerm?._id,
+          "repeatOptionID": alerm?._id,
           'UUID': '123'
         }
         // console.log("407=>", Articlemodel)
@@ -305,7 +306,7 @@ const AddMyReminders = ({ navigation, route }) => {
         setsubcategory(res?.data?.articleProductDetail?.subCategoryDetail)
         setTime(res?.data?.alarmTime)
         setDate(moment(res?.data?.alarmDate).format('DD-MM-YYYY'))
-        setAlerm()
+        setAlerm(res?.data?.repeatOptionDetail)
       })
       .catch((error)=>{
         console.log('error=>',error?.data)
@@ -527,7 +528,7 @@ const AddMyReminders = ({ navigation, route }) => {
                           onPress={() => { OnReminderClick(itemsObj1) }}>
                           <Text style={[styles.sizeLabelText_active, itemsObj1.isDefault === true ? styles.activetext : '']}>{itemsObj1.name}</Text>
                         </TouchableOpacity>
-                      </View>
+                      </View> 
                     })
                     : <></>
                 }

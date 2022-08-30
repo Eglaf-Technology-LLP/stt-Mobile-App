@@ -149,6 +149,7 @@ export const MyWalletitem = props => {
     popoverAnchorRect,
   } = usePopover();
   return (
+    item?.articleProductList.length>0?
     <Pressable
       style={({ pressed }) => [
         {
@@ -256,6 +257,7 @@ export const MyWalletitem = props => {
         </View>
       </View>
     </Pressable >
+    :<></>
   );
 };
 
@@ -528,6 +530,7 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     height: 120,
     marginBottom: 5,
+    resizeMode:'contain'
   },
   similarItemText: {
     marginHorizontal: 10,

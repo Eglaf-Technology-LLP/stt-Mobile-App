@@ -13,7 +13,8 @@ import {
     Dimensions,
     Share,
     Platform,
-    Pressable
+    Pressable,
+    unstable_batchedUpdates
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import moment from 'moment';
@@ -40,6 +41,7 @@ import config from '../../config';
 import ImagePicker from 'react-native-image-crop-picker';
 import { Dropdown } from 'react-native-element-dropdown';
 import DatePicker from 'react-native-neat-date-picker';
+import DateTimePickerModal from 'react-native-modal-datetime-picker';
 import Swiper from 'react-native-swiper';
 import { Badge, Modal, Button, List } from 'react-native-paper';
 import Ripple from 'react-native-material-ripple';
@@ -77,8 +79,7 @@ const AddNew = ({ route }) => {
     const [StuffRemark, setStuffRemark] = useState('');
     const [StuffRemarkError, setStuffRemarkError] = useState('');
     const [StuffPrice, setStuffPrice] = useState('');
-    console.log("StuffPrice", StuffPrice)
-    const [StuffPriceError, setStuffPriceError] = useState('');
+    const [StuffPriceError, setStuffPriceError] = useState(0);
     const [StuffPurchaseDate, setStuffPurchaseDate] = useState(moment(new Date()).format('DD-MM-YYYY'));
     const [StuffExpiryDate, setStuffExpiryDate] = useState(moment(new Date()).format('DD-MM-YYYY'));
     const [finalStuffPurchaseDate, setFinalStuffPurchaseDate] = useState(moment(new Date()));
@@ -105,7 +106,6 @@ const AddNew = ({ route }) => {
     const [visible, setVisible] = useState(false);
     const [ProductDetails, setProductDetails] = useState(null)
     const [images, setImages] = useState([]);
-    console.log('imageUrlsetValue', images)
     const [isVisible, setIsVisible] = useState(false);
     const onRequestClose = () => setIsVisible(false);
     let RNFS = require("react-native-fs");
@@ -276,13 +276,23 @@ const AddNew = ({ route }) => {
     };
     //File upload start
     const setDataPressFileUploadImage = async (status, data) => {
+        let TempData = []
         let StuffFileUploadImageTemp = [...StuffFileUploadImage];
         if (status != 'error') {
-            if (data != null && data != "") {
-                StuffFileUploadImageTemp.push(data);
+            if (StuffFileUploadImageTemp.length > 0) {
+                setStuffImageError('')
+                for (let index = 0; index < StuffFileUploadImageTemp.length; index++) {
+                    TempData.push(StuffFileUploadImageTemp[index]);
+                }
+            }
+            if (data.length > 0) {
+                setStuffImageError('')
+                for (let index = 0; index < data.length; index++) {
+                    TempData.push(data[index]);
+                }
             }
         }
-        setStuffFileUploadImage(StuffFileUploadImageTemp);
+        setStuffFileUploadImage(TempData);
     };
     const takePhotoFromCameraUpload = () => {
         ImagePicker.openCamera({
@@ -292,7 +302,9 @@ const AddNew = ({ route }) => {
             compressImageQuality: 0.7,
             includeBase64: true,
         }).then(image => {
-            setDataPressFileUploadImage('image', image);
+            let temp = [];
+            temp.push(image);
+            setDataPressFileUploadImage('image', temp);
 
         }).catch(error => {
             setDataPressFileUploadImage('error', error);
@@ -301,9 +313,8 @@ const AddNew = ({ route }) => {
     }
     const choosePdfFileFromLibrary = async () => {
         try {
-            let StuffFileTemp = [...StuffFileUploadPdf];
             const file = await DocumentPicker.pickMultiple({
-                type: [DocumentPicker.types.pdf],
+                type: [DocumentPicker.types.pdf, DocumentPicker.types.images],
                 copyTo: 'documentDirectory',
             });
             if (file.length > 0) {
@@ -311,7 +322,7 @@ const AddNew = ({ route }) => {
                 // for (let index = 0; index < file.length; index++) {
                 //     StuffFileTemp.push(file[index])
                 // }
-
+                let StuffFileTemp = [];
                 for (let index = 0; index < file.length; index++) {
                     const element = file[index];
                     console.log('élement', element)
@@ -320,12 +331,13 @@ const AddNew = ({ route }) => {
                         type: element.type,
                         data: bitvalue,
                         uri: element.uri,
-                        fileCopyUri: element.fileCopyUri
+                        path: element.fileCopyUri
                     };
                     StuffFileTemp.push(dataModel);
                 }
+                setDataPressFileUploadImage("image", StuffFileTemp);
             }
-            setStuffFileUploadPdf(StuffFileTemp);
+
         } catch (error) {
             if (DocumentPicker.isCancel(error)) {
                 // The user canceled the document picker.
@@ -418,10 +430,10 @@ const AddNew = ({ route }) => {
     const Submit = () => {
         setViewLoading(true)
         let retval = true;
-        if (StuffImage.length <= 0) {
-            setStuffImageError('Please Select Image')
-            retval = false;
-        }
+        // if (StuffImage.length <= 0) {
+        //     setStuffImageError('Please Select Image')
+        //     retval = false;
+        // }
         if (StuffName === null || StuffName === undefined || StuffName === "") {
             setStuffNameError('Please Enter Your Name')
             retval = false;
@@ -430,10 +442,10 @@ const AddNew = ({ route }) => {
             setStuffCurrencyIDError('Please Select Currency')
             retval = false;
         }
-        if (StuffPrice === null || StuffPrice === undefined || StuffPrice === '') {
-            setStuffPriceError('Please Enter Price')
-            retval = false;
-        }
+        // if (StuffPrice === null || StuffPrice === undefined || StuffPrice === '') {
+        //     setStuffPriceError('Please Enter Price')
+        //     retval = false;
+        // }
         if (retval === true) {
             if (user !== null && user !== "" && user !== undefined) {
                 var Articlemodel = {
@@ -477,6 +489,9 @@ const AddNew = ({ route }) => {
                     // console.log(err)
                 })
         }
+        else{
+            setViewLoading(false)
+        }
 
     }
     const RemoveStuffImage = (i) => {
@@ -507,37 +522,37 @@ const AddNew = ({ route }) => {
             RemoveStuffImage(i)
         }
     }
-    const RemoveFileUplodFile = (i) => {
-        let StuffFileUploadPdflist = [...StuffFileUploadPdf];
-        if (StuffFileUploadPdflist.length > 0 && i > -1) {
-            StuffFileUploadPdflist.splice(i, 1);
-            setStuffFileUploadPdf(StuffFileUploadPdflist);
-        }
-    }
-    const DeleteFileUplodFile = (itemobj, i) => {
-        console.log('itemobjDelete', itemobj)
-        if (itemobj.filePath !== null && itemobj.filePath !== undefined && itemobj.filePath !== "") {
-            setViewLoading(false);
-            if (user !== null && user !== "" && user !== undefined) {
-                deleteUploadedFile(user?.id, itemobj?._id, auth0Tokeninfo?.accessToken)
-                    .then((res) => {
-                        console.log('DeleteRes.data=>', res.data)
-                        setViewLoading(false);
-                        if (res.data.responseType === "Success") {
-                            RemoveFileUplodFile(i)
-                        }
-                    })
-            }
-        }
-        else {
-            RemoveFileUplodFile(i)
-        }
-    }
+    // const RemoveFileUplodFile = (i) => {
+    //     let StuffFileUploadPdflist = [...StuffFileUploadPdf];
+    //     if (StuffFileUploadPdflist.length > 0 && i > -1) {
+    //         StuffFileUploadPdflist.splice(i, 1);
+    //         setStuffFileUploadPdf(StuffFileUploadPdflist);
+    //     }
+    // }
+    // const DeleteFileUplodFile = (itemobj, i) => {
+    //     console.log('itemobjDelete', itemobj)
+    //     if (itemobj.filePath !== null && itemobj.filePath !== undefined && itemobj.filePath !== "") {
+    //         setViewLoading(false);
+    //         if (user !== null && user !== "" && user !== undefined) {
+    //             deleteUploadedFile(user?.id, itemobj?._id, auth0Tokeninfo?.accessToken)
+    //                 .then((res) => {
+    //                     console.log('DeleteRes.data=>', res.data)
+    //                     setViewLoading(false);
+    //                     if (res.data.responseType === "Success") {
+    //                         RemoveFileUplodFile(i)
+    //                     }
+    //                 })
+    //         }
+    //     }
+    //     else {
+    //         RemoveFileUplodFile(i)
+    //     }
+    // }
     const RemoveFileUplodImage = (i) => {
         let StuffFileUploadImageList = [...StuffFileUploadImage];
         if (StuffFileUploadImageList.length > 0 && i > -1) {
             StuffFileUploadImageList.splice(i, 1);
-            setStuffFileUploadImage(StuffFileUploadImageList);
+            setStuffFileUploadImage(StuffFileUploadImageList)
         }
     }
     const DeleteFileUplodImage = (itemobj, i) => {
@@ -575,8 +590,7 @@ const AddNew = ({ route }) => {
                         setSubitem1(res.data?.subCategoryDetail)
                         setStuffImage(res.data?.articleImage)
                         setStuffRemark(res.data?.remarks)
-                        setStuffFileUploadImage(res.data?.aarticleProductSegment[0].articleSegmentImageList)
-                        setStuffFileUploadPdf(res.data?.aarticleProductSegment[0].articleDocumentList)
+                        setStuffFileUploadImage(res.data?.aarticleProductSegment[0].articleDocumentList)
                         setStuffCurrencyID(res.data?.currencyDetail._id)
                         setStuffPrice(res.data?.regularPrice.toString())
                         setStuffPurchaseDate(moment(res.data?.purchaseDate).format("DD-MM-YYYY"))
@@ -638,8 +652,8 @@ const AddNew = ({ route }) => {
     const OnScanProduct = () => {
         if (OnScanProductDetail !== null && OnScanProductDetail !== undefined && OnScanProductDetail !== "") {
             setStuffName(OnScanProductDetail?.articleName)
-            setCItem1(OnScanProductDetail?.categorydetail)
-            setSubitem1(OnScanProductDetail?.subCategoryDetail)
+            // setCItem1(OnScanProductDetail?.categorydetail)
+            // setSubitem1(OnScanProductDetail?.subCategoryDetail)
             setStuffImage(OnScanProductDetail?.articleImage)
             setStuffRemark(OnScanProductDetail?.remarks)
             setStuffCurrencyID(OnScanProductDetail?.currencyDetail._id)
@@ -685,7 +699,7 @@ const AddNew = ({ route }) => {
                         var first = res.data[0];
                         if (first != null && first !== undefined) {
                             SegmentDocumentUpload(first._id);
-                            SegmentImageUpload(first._id);
+                            // SegmentImageUpload(first._id);
                             console.log('First', first?._id)
                         }
                     }
@@ -694,19 +708,19 @@ const AddNew = ({ route }) => {
     }
     const SegmentDocumentUpload = (LabelIDObj) => {
         let retval = true;
-        if (StuffFileUploadPdf.length === 0) {
+        if (StuffFileUploadImage.length === 0) {
             retval = false;
         }
         if (retval === true) {
             let temp = []
             let temp1 = []
-            if (StuffFileUploadPdf.length > 0) {
-                StuffFileUploadPdf?.forEach((item, i) => {
-                    console.log('item=>', item)
+            if (StuffFileUploadImage.length > 0) {
+                StuffFileUploadImage?.forEach((item, i) => {
+                    // console.log('item=>', item)
                     if (item.data !== null && item.data !== undefined && item.data !== "") {
                         let tep = {
-                            'path': item.fileCopyUri,
-                            'sourceURL': item.fileCopyUri,
+                            'path': item.path,
+                            'sourceURL': item.path,
                             'data': item.data
                         }
                         temp.push(tep)
@@ -745,59 +759,59 @@ const AddNew = ({ route }) => {
                 });
         }
     }
-    const SegmentImageUpload = (LabelIDObj) => {
-        let retval = true;
-        console.log('LabelIDObj', LabelIDObj)
-        if (StuffFileUploadImage.length === 0) {
-            retval = false;
-        }
-        if (retval === true) {
-            let temp = []
-            let temp1 = []
-            if (StuffFileUploadImage.length > 0) {
-                StuffFileUploadImage?.forEach((item, i) => {
-                    if (item.data !== null && item.data !== undefined && item.data !== "") {
-                        console.log('item=>', item)
-                        let tep = {
-                            'path': item.path,
-                            'sourceURL': item.path,
-                            'data': item.data
-                        }
-                        temp.push(tep)
-                    }
-                    else {
-                        if (ProductID !== null && ProductID !== undefined && ProductID !== "") {
-                            // navigation.navigate('MyStuff');
-                            // cleremodel();
-                        }
-                        else {
-                            temp1.push(item.fileName)
-                        }
-                        // navigation.navigate('MyStuff');
-                        // cleremodel();
-                    }
-                    console.log('temp1', temp1)
-                })
-            }
-            console.log('temp', temp)
-            let UploadModel = {
-                'TargetID': LabelIDObj,
-                'TargerType': 'ArticleSegmentImage',
-                'FileList': temp,
-                'FilePathList': temp1
-            }
-            let jsonStrigyfimodel = JSON.stringify(UploadModel)
-            console.log('datafg', jsonStrigyfimodel)
-            uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
-                .then((res) => {
-                    console.log('UploadfileSrver', res?.data)
-                    if (res?.data.responseType === 'Success') {
-                        // navigation.navigate('MyStuff');
-                        // cleremodel();
-                    }
-                });
-        }
-    }
+    // const SegmentImageUpload = (LabelIDObj) => {
+    //     let retval = true;
+    //     console.log('LabelIDObj', LabelIDObj)
+    //     if (StuffFileUploadImage.length === 0) {
+    //         retval = false;
+    //     }
+    //     if (retval === true) {
+    //         let temp = []
+    //         let temp1 = []
+    //         if (StuffFileUploadImage.length > 0) {
+    //             StuffFileUploadImage?.forEach((item, i) => {
+    //                 if (item.data !== null && item.data !== undefined && item.data !== "") {
+    //                     console.log('item=>', item)
+    //                     let tep = {
+    //                         'path': item.path,
+    //                         'sourceURL': item.path,
+    //                         'data': item.data
+    //                     }
+    //                     temp.push(tep)
+    //                 }
+    //                 else {
+    //                     if (ProductID !== null && ProductID !== undefined && ProductID !== "") {
+    //                         // navigation.navigate('MyStuff');
+    //                         // cleremodel();
+    //                     }
+    //                     else {
+    //                         temp1.push(item.fileName)
+    //                     }
+    //                     // navigation.navigate('MyStuff');
+    //                     // cleremodel();
+    //                 }
+    //                 console.log('temp1', temp1)
+    //             })
+    //         }
+    //         console.log('temp', temp)
+    //         let UploadModel = {
+    //             'TargetID': LabelIDObj,
+    //             'TargerType': 'ArticleSegmentImage',
+    //             'FileList': temp,
+    //             'FilePathList': temp1
+    //         }
+    //         let jsonStrigyfimodel = JSON.stringify(UploadModel)
+    //         console.log('datafg', jsonStrigyfimodel)
+    //         uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
+    //             .then((res) => {
+    //                 console.log('UploadfileSrver', res?.data)
+    //                 if (res?.data.responseType === 'Success') {
+    //                     // navigation.navigate('MyStuff');
+    //                     // cleremodel();
+    //                 }
+    //             });
+    //     }
+    // }
     const OpenFullImage = (img) => {
         console.log("PraveenUpadhyayImage=>", img)
         let Images = []
@@ -820,7 +834,6 @@ const AddNew = ({ route }) => {
         setImages(Images);
         setIsVisible(true);
     }
-    //IAMGE
     return (
         <SafeAreaView style={MainStyle.safeAreaView}>
             <Loader visible={viewLoading} />
@@ -1046,7 +1059,7 @@ const AddNew = ({ route }) => {
                                                         </Ripple>
                                                     </View>
                                                 </Pressable>
-                                                <DatePicker
+                                                <DateTimePickerModal
                                                     isVisible={showDatePicker}
                                                     mode={'single'}
                                                     onCancel={onCancel}
@@ -1071,7 +1084,7 @@ const AddNew = ({ route }) => {
                                                         </Ripple>
                                                     </View>
                                                 </Pressable>
-                                                <DatePicker
+                                                <DateTimePickerModal
                                                     isVisible={showDatePicker1}
                                                     mode={'single'}
                                                     onCancel={onCancel1}
@@ -1113,7 +1126,8 @@ const AddNew = ({ route }) => {
                                     </View>
                                 </View>
                             </View>
-                            {(StuffFileUploadImage.length > 0 || StuffFileUploadPdf.length > 0) ?
+                            {/* {(StuffFileUploadImage.length > 0 || StuffFileUploadPdf.length > 0) ? */}
+                            {StuffFileUploadImage.length > 0 ?
                                 <View style={styles.filestextbox}>
                                     <View style={styles.subcontainer}>
 
@@ -1140,25 +1154,44 @@ const AddNew = ({ route }) => {
                                                             : <Ripple rippleContainerBorderRadius={100} onPress={() => { RemoveFileUplodImage(i) }} style={styles.docslide1deletebtn}>
                                                                 <FontAwesome name="trash" size={20} color={Color.red} />
                                                             </Ripple>}
-                                                        {item.filePath !== null && item.filePath !== undefined && item.filePath !== "" ?
-                                                            <Image
-                                                                source={{ uri: config.contentUrl.concat("", item.filePath) }}
-                                                                style={styles.dealImage}
-                                                            />
-                                                            : <Image
-                                                                source={{ uri: Platform.OS === 'ios' ? item.sourceURL : item.path }}
-                                                                style={styles.dealImage}
-                                                            />
+                                                        {
+                                                            item.type !== "application/pdf" ?
+                                                                item.filePath !== null && item.filePath !== undefined && item.filePath !== "" ?
+                                                                    <Image
+                                                                        source={{ uri: config.contentUrl.concat("", item.filePath) }}
+                                                                        style={styles.dealImage}
+                                                                    />
+                                                                    : <Image
+                                                                        source={{ uri: Platform.OS === 'ios' ? item.sourceURL : item.path }}
+                                                                        style={styles.dealImage}
+                                                                    />
+                                                                : <Image
+                                                                    source={require('../assets/Images/pdf.png')}
+                                                                    style={styles.ProductImage}
+                                                                />
                                                         }
                                                         {/* <Image
                                                             source={{ uri: Platform.OS === 'ios' ? item.sourceURL : item.path }}
                                                             style={styles.ProductImage}
                                                         /> */}
                                                     </View>
-                                                ))
 
+                                                    //         <View style={styles.docslide1} key={i}>
+                                                    //             {ProductID !== null && ProductID !== undefined && ProductID !== "" ?
+                                                    //                 <Ripple rippleContainerBorderRadius={100} onPress={() => { DeleteFileUplodFile(item, i) }} style={styles.docslide1deletebtn}>
+                                                    //                     <FontAwesome name="trash" size={20} color={Color.red} />
+                                                    //                 </Ripple>
+                                                    //                 : <Ripple rippleContainerBorderRadius={100} onPress={() => { RemoveFileUplodFile(i) }} style={styles.docslide1deletebtn}>
+                                                    //                     <FontAwesome name="trash" size={20} color={Color.red} />
+                                                    //                 </Ripple>}
+                                                    //             <Image
+                                                    //                 source={require('../assets/Images/pdf.png')}
+                                                    //                 style={styles.ProductImage}
+                                                    //             />
+                                                    //         </View>
+                                                ))
                                             }
-                                            {
+                                            {/* {
                                                 StuffFileUploadPdf.map((item, i) => (
                                                     <View style={styles.docslide1} key={i}>
                                                         {ProductID !== null && ProductID !== undefined && ProductID !== "" ?
@@ -1174,7 +1207,7 @@ const AddNew = ({ route }) => {
                                                         />
                                                     </View>
                                                 ))
-                                            }
+                                            } */}
                                         </Swiper>
 
                                     </View>
@@ -1660,11 +1693,12 @@ const styles = StyleSheet.create({
     dealImage: {
         // height: 150,
         // width: 150,
-        height: 150,
-        width: 150,
+        height: 170,
+        width: 200,
         alignSelf: 'center',
         marginTop: 0,
         borderRadius: 5,
+        resizeMode:'contain'
     },
 
     labelInput: {

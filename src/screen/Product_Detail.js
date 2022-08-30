@@ -626,7 +626,7 @@ const Product_Detail = ({ navigation, route }) => {
                     {
                       ProductDetails?.aarticleProductSegment !== null ?
                         ProductDetails?.aarticleProductSegment.map((ListDetails) => (
-                          // console.log('listdescriptionPraveen', ListDetails),
+                          console.log('listdescriptionPraveen', ListDetails?.description),
                           // ListDetails?.isArticleDescriptionDisplay === true ?
                           <List.Accordion
                             title={ListDetails.title}
@@ -678,7 +678,7 @@ const Product_Detail = ({ navigation, route }) => {
                             {ListDetails.isArticleSegmentDescriptionDisplay === true ?
                               <View style={styles.DescWrapper}>
                                 {ListDetails?.description !== null && ListDetails?.description !== undefined && ListDetails?.description !== "" ?
-                                  <HtmlText style={styles.DetailParagraph} html={ListDetails?.description}></HtmlText>
+                                <HtmlText style={styles.DetailParagraph} html={ListDetails?.description}></HtmlText>
                                   : <Text style={styles.DetailParagraph}></Text>}
                               </View>
                               : <></>}

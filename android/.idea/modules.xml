@@ -5,6 +5,7 @@
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/STT.iml" filepath="$PROJECT_DIR$/.idea/modules/STT.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/STT.app.iml" filepath="$PROJECT_DIR$/.idea/modules/app/STT.app.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/2019217178/STT.react-native-async-storage_async-storage.iml" filepath="$PROJECT_DIR$/.idea/modules/2019217178/STT.react-native-async-storage_async-storage.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/1076766741/STT.react-native-auth0.iml" filepath="$PROJECT_DIR$/.idea/modules/1076766741/STT.react-native-auth0.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/536188682/STT.react-native-camera.iml" filepath="$PROJECT_DIR$/.idea/modules/536188682/STT.react-native-camera.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/145836084/STT.react-native-community_checkbox.iml" filepath="$PROJECT_DIR$/.idea/modules/145836084/STT.react-native-community_checkbox.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/78557562/STT.react-native-community_datetimepicker.iml" filepath="$PROJECT_DIR$/.idea/modules/78557562/STT.react-native-community_datetimepicker.iml" />
@@ -17,7 +18,6 @@
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/909486186/STT.react-native-safe-area-context.iml" filepath="$PROJECT_DIR$/.idea/modules/909486186/STT.react-native-safe-area-context.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/967484674/STT.react-native-screens.iml" filepath="$PROJECT_DIR$/.idea/modules/967484674/STT.react-native-screens.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/337627957/STT.react-native-vector-icons.iml" filepath="$PROJECT_DIR$/.idea/modules/337627957/STT.react-native-vector-icons.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/164967809/STT.react-native-video.iml" filepath="$PROJECT_DIR$/.idea/modules/164967809/STT.react-native-video.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/226427252/STT.react-native-webview.iml" filepath="$PROJECT_DIR$/.idea/modules/226427252/STT.react-native-webview.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/-381540706/STT.react-native-youtube.iml" filepath="$PROJECT_DIR$/.idea/modules/-381540706/STT.react-native-youtube.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/1621471315/STT.rn-fetch-blob.iml" filepath="$PROJECT_DIR$/.idea/modules/1621471315/STT.rn-fetch-blob.iml" />

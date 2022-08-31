@@ -30,6 +30,7 @@ import Fabbutton from '../../components/Fabbutton';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import moment from 'moment';
+import Loader from '../../components/Loader';
 // import QRCode from 'react-native-qrcode-svg';
 
 // components
@@ -53,13 +54,13 @@ import { getMystuffByID, updatemyMyWishList } from '../../app/Api/MyStuffApi/api
 // Constants
 import { Color, SIZES } from '../../constants/Constants';
 // import { createQrCodeScanhistory } from '../app/Api/ScanHistoryApi/api';
-import { createQrCodeScanhistory, getByIDQrCodeScanhistory, updateQrCodeScanhistory, updateQrCodeScanHistoryhistoryName, updateQrCodeScanHistoryIsWishList } from '../../app/Api/ScanHistoryApi/api';
+import { createQrCodeScanhistory, getByIDQrCodeScanhistory, getQrcodestring, updateQrCodeScanhistory, updateQrCodeScanHistoryhistoryName, updateQrCodeScanHistoryIsWishList, getProductarticleCombination } from '../../app/Api/ScanHistoryApi/api';
 
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const ScanDetail = ({ route }) => {
-  const [ScanHistoryCreate, setScanHistoryCreate] = useState(route.params)
-  console.log('ScanHistoryCreate=>', ScanHistoryCreate)
+  // const [ScanHistoryCreate, setScanHistoryCreate] = useState(route.params)
+
   const navigation = useNavigation();
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const { Url, SID } = route.params
@@ -73,7 +74,10 @@ const ScanDetail = ({ route }) => {
   const [HistroynameError, setHistroynameError] = useState('')
   const [editnamevisible, seteditvisible] = React.useState(false);
   const [Qrcodescannerdetails, setQrcodescannerdetails] = React.useState(null);
-  const [HeartActive, setHeartActive] = useState(true);
+  const [Qrcodestringdetails, setQrcodestringdetails] = React.useState(null);
+  const [CombinationID, setCombinationID] = React.useState('');
+  const [productID, setproductID] = React.useState('');
+  const [viewLoading, setViewLoading] = useState(false);
   const editnameshowModal = () => seteditvisible(true);
   const editnamehideModal = () => seteditvisible(false);
   const containerStyle = {
@@ -84,9 +88,11 @@ const ScanDetail = ({ route }) => {
 
   useEffect(() => {
     GetQrCodeScanhistory();
+    getproductID()
     // GetCreateScanHistoryDetails();
     const unsubscribe = navigation.addListener('focus', () => {
       // GetQrCodeScanhistory();
+      // getproductID()
 
     });
 
@@ -96,77 +102,25 @@ const ScanDetail = ({ route }) => {
     console.log("ProductDetailvcxbvx", ProductDetail)
     navigation.navigate('AddNew', { ProductDetail });
   }
-  // const OnHeartClick = () => {
-  //   if (HeartActive === true) {
-  //     setHeartActive(false);
-  //   } else {
-  //     setHeartActive(true);
-  //   }
-  // };
-  // const CreateQrCodeScanhistory = () => {
-  //   if (user !== null && user !== "" && user !== undefined) {
-  //     console.log('user=>', user?.id)
-  //     var ScanhistoryModel = {
-  //       "UserCompanyID": user?.id,
-  //       "QrCodeID": "",
-  //       "Latitude": "Lat123",
-  //       "Longitude": 'Log123',
-  //       "City": "City123",
-  //       "County": "county123",
-  //       "Country": "country13",
-  //       'Postcode': ScanHistoryCreate?.Url,
-  //       'DeviceOS': Platform.OS === "ios" ? 'android' : 'ios',
-  //       'IsSavedToSTT': false,
-  //       // 'scanDate': new Date(),
-  //       'TargetID': ScanHistoryCreate?.ProductID,
-  //       'TargetType': ScanHistoryCreate?.Qrcodetype,
-  //       'IsDeleted': false,
-  //       'CreatedBy': user?.id,
-  //       'UpdatedBy': user?.id,
-  //       'CreatedDate': new Date(),
-  //       'UpdatedDate': new Date(),
-  //       'IsMyWishList': false,
-  //       'HistoryName': "URL",
-  //       'URL': ScanHistoryCreate?.Url
-  //     }
-  //     console.log("ScanhistoryModel=>", ScanhistoryModel)
 
-  //     createQrCodeScanhistory(user?.id, ScanhistoryModel, "")
-  //       .then((res) => {
-  //         console.log("updatemy res.data", res.data)
-  //         if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
-  //           let SID = res.data?._id
-  //           // navigation.navigate('ScanDetail', { Url, SID })
-  //           navigation.navigate('Product_Detail', { ProductID })
-  //         }
-  //         else {
-  //           navigation.navigate('SideDrower')
-  //         }
 
-  //       })
-  //       .catch((err) => {
-  //         console.log(err)
-  //         navigation.navigate('SideDrower')
-  //       })
-  //   }
-  //   else {
-  //     console.log("usernotFound")
-  //     navigation.navigate('SideDrower')
-  //   }
-  // }
 
   const GetQrCodeScanhistory = () => {
     if (user !== null && user !== "" && user !== undefined) {
       if (SID !== null && SID !== undefined && SID !== "") {
+        setViewLoading(true)
         getByIDQrCodeScanhistory(user?.id, SID, auth0Tokeninfo?.accessToken)
           .then((res) => {
             console.log("ScenData", res.data)
             if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
               setQrcodescannerdetails(res.data)
+
             }
+            setViewLoading(false)
 
           })
           .catch((err) => {
+            setViewLoading(false)
             console.log(err)
           })
       }
@@ -180,6 +134,108 @@ const ScanDetail = ({ route }) => {
 
 
   }
+
+  const getproductID = () => {
+
+    var regex = /[?&]([^=#]+)=([^&#]*)/g,
+      params = {},
+      match;
+    while ((match = regex.exec(Url))) {
+      params[match[1]] = match[2]
+      // console.log(match[1], match[2])
+    }
+    const { mapId, render, maptarget } = params
+    console.log("143", mapId)
+    console.log("144", render)
+    console.log("145", maptarget)
+    if (maptarget === "article") {
+      if (render === "details") {
+        console.log("146")
+        setproductID(mapId)
+
+      }
+      else if (render === "Combination") {
+        console.log("150")
+        GetProductarticleCombination(mapId)
+      }
+    }
+    else if (maptarget === "product") {
+      console.log("155")
+      getProductid(mapId)
+    }
+    // else if (maptarget === "product" && render === "Combination") {
+    //   console.log("154")
+    //   getProductid(mapId)
+    // }
+    else {
+      console.log("158")
+      setproductID('')
+      setViewLoading(false)
+    }
+
+
+  }
+  const GetProductarticleCombination = (targetId) => {
+    if (targetId !== null && targetId !== "" && targetId !== undefined) {
+      setViewLoading(true)
+      getProductarticleCombination(targetId, auth0Tokeninfo?.accessToken)
+        .then((res) => {
+          console.log("ScenData Combination ", res.data)
+          if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
+            setproductID(res.data?.articleID)
+            setCombinationID(res.data?._id)
+          }
+          else {
+            setproductID("");
+          }
+          setViewLoading(false)
+
+        })
+        .catch((err) => {
+          console.log(err)
+          setViewLoading(false)
+        })
+    }
+
+
+  }
+  const getProductid = (targetId) => {
+    console.log("targetId = ", targetId)
+    if (targetId !== null && targetId !== "" && targetId !== undefined) {
+      setViewLoading(true)
+      getQrcodestring(targetId, auth0Tokeninfo?.accessToken)
+        .then((res) => {
+          console.log("ScenData Product", res.data)
+          console.log("res.data?.targetType", res.data?.targetType)
+          if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
+            if (res.data?.targetType === "productqrcode") {
+              setproductID(res?.data?.mainTargetID);
+              setViewLoading(false)
+            }
+            else if (res.data?.targetType === "productqrcodeattributes") {
+              console.log("res.data?.targetType = 197", res.data?.targetType)
+              GetProductarticleCombination(res?.data?.targetID)
+            }
+            else {
+              setViewLoading(false)
+              setproductID('')
+            }
+
+          }
+          else {
+            setproductID('')
+          }
+
+        })
+        .catch((err) => {
+          console.log(err)
+          setproductID('');
+        })
+    }
+
+  }
+
+
   // share
   const onShare = async () => {
     try {
@@ -260,14 +316,17 @@ const ScanDetail = ({ route }) => {
     }
   }
   const onOpen = () => {
-    if (Qrcodescannerdetails?.targetID !== null && Qrcodescannerdetails?.targetID !== "" && Qrcodescannerdetails?.targetID !== undefined) {
-      let ProductID = Qrcodescannerdetails?.targetID;
-      console.log("ProductID=>", ProductID)
-      navigation.navigate('Product_Detail', { ProductID })
+    if (productID !== null && productID !== "" && productID !== undefined) {
+      let ProductID = productID;
+      let combinationID = CombinationID;
+      console.log("ProductID=>302", ProductID)
+      console.log("combinationID=>325", combinationID)
+      navigation.navigate('Product_Detail', { ProductID , combinationID})
     }
     else {
       let ProductID = null;
-      navigation.navigate('Product_Detail', { ProductID })
+      let combinationID = CombinationID;
+      navigation.navigate('Product_Detail', { ProductID , combinationID })
     }
   }
   const GetProductDetlis = (ProductIDObj) => {
@@ -298,6 +357,7 @@ const ScanDetail = ({ route }) => {
 
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
+      <Loader visible={viewLoading} />
       <ScrollView>
         <View style={styles.maincontainer}>
           <View style={styles.header}>
@@ -390,7 +450,8 @@ const ScanDetail = ({ route }) => {
                 color={Color.themeColor}
                 backgroundColor={Color.white}
                 icon={'wallet'}
-                onPress={(e) => { GetProductDetlis(Qrcodescannerdetails?.targetID) }}
+                // onPress={(e) => { GetProductDetlis(Qrcodescannerdetails?.targetID)}}
+                onPress={(e) => { GetProductDetlis(productID) }}
               />
             </View>
           </View>

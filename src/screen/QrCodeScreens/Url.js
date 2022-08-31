@@ -126,7 +126,8 @@ const Url = ({ route }) => {
   };
   const Qrcodestringadd = (PID) => {
 
-    let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID;
+    // let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID;
+    let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID + '&render=details&maptarget=personal';
     let Qrcodestring = {
       _id: PID,
       UserCompanyID: user?.id,

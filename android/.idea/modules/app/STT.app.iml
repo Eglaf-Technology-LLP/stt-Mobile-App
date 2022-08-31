@@ -140,6 +140,7 @@
     <orderEntry type="module" module-name="STT.react-native-async-storage_async-storage" />
     <orderEntry type="module" module-name="STT.react-native-community_checkbox" />
     <orderEntry type="module" module-name="STT.react-native-community_datetimepicker" />
+    <orderEntry type="module" module-name="STT.react-native-auth0" />
     <orderEntry type="module" module-name="STT.react-native-camera" />
     <orderEntry type="module" module-name="STT.react-native-document-picker" />
     <orderEntry type="module" module-name="STT.react-native-gesture-handler" />
@@ -147,7 +148,6 @@
     <orderEntry type="module" module-name="STT.react-native-permissions" />
     <orderEntry type="module" module-name="STT.react-native-safe-area-context" />
     <orderEntry type="module" module-name="STT.react-native-vector-icons" />
-    <orderEntry type="module" module-name="STT.react-native-video" />
     <orderEntry type="module" module-name="STT.react-native-youtube" />
     <orderEntry type="module" module-name="STT.rn-fetch-blob" />
   </component>

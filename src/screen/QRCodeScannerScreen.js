@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { StyleSheet, View, StatusBar, Text, Image, SafeAreaView, Platform, Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { ScrollView } from 'react-native-gesture-handler';
@@ -15,19 +15,35 @@ import { createQrCodeScanhistory } from '../app/Api/ScanHistoryApi/api';
 const QRCodeScannerScreen = ({ route }) => {
 
   const navigation = useNavigation();
-  const { user , auth0Tokeninfo} = useSelector(state => state.userReducer);
+  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const [openCamera, SetopenCamera] = useState(true)
-
+  let scanner = useRef(null);
   const [isError, SetError] = useState(false)
+  const [viewFocused, setViewFocused] = useState(true);
   const backButtonClick = () => {
     //navigation.navigate('SideDrower');
-
     navigation.navigate('MyStuff');
   }
 
+
+  useEffect(() => {
+    // try {
+    //   scanner.reactivate();
+    //   console.log("30,=>", "call Done")
+    //   const unsubscribe = navigation.addListener('focus', () => {
+    //     scanner.reactivate()
+    //     console.log("32,=>", "call Done")
+    //   });
+
+    //   return unsubscribe;
+    // } catch (error) {
+    //   console.log("36,=>", error)
+    // }
+
+  }, []);
   const onSuccess = ({ data }) => {
     console.log("Data =", data)
-    console.log("auth0Tokeninfo 30 =>",auth0Tokeninfo)
+    console.log("auth0Tokeninfo 30 =>", auth0Tokeninfo)
 
     if (data !== null && data !== "" && data !== undefined) {
 
@@ -104,7 +120,7 @@ const QRCodeScannerScreen = ({ route }) => {
         'URL': Url
       }
       console.log("ScanhistoryModel=>", ScanhistoryModel)
-      console.log("auth0Tokeninfo => " , auth0Tokeninfo)
+      console.log("auth0Tokeninfo => ", auth0Tokeninfo)
       createQrCodeScanhistory(user?.id, ScanhistoryModel, auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log("updatemy res.data", res.data)
@@ -130,7 +146,6 @@ const QRCodeScannerScreen = ({ route }) => {
     }
   }
   const setQrData = (Id) => {
-    debugger;
   }
 
   return (
@@ -144,14 +159,18 @@ const QRCodeScannerScreen = ({ route }) => {
             zIndex: 1000,
           }}>
           <QRCodeScanner
-            onRead={onSuccess}
+            reactivate={viewFocused}
+            showMarker={viewFocused}
+            reactivateTimeout={5}
             // ref={(node) => { scanner = node }}
             // ref={(node) => { this.scanner = node }}
+            // ref={(node) => { console.log("node", node); scanner = node }}
+            onRead={onSuccess}
             cameraStyle={{ height: '100%', marginTop: 60 }}
 
             topContent={
               <View style={styles.HeaderContainer}>
-                <Text style={styles.textBold}>Meal Ordering System </Text>
+                <Text style={styles.textBold}>STT  System </Text>
                 <MaterialIcons name='qr-code-scanner' size={35} color='black' />
               </View>
             }

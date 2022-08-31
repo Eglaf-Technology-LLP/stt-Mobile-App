@@ -149,45 +149,45 @@ export const MyWalletitem = props => {
     popoverAnchorRect,
   } = usePopover();
   return (
-    item?.articleProductList.length>0?
-    <Pressable
-      style={({ pressed }) => [
-        {
-          backgroundColor: pressed
-            ? 'rgba(0, 0, 0,0.2)'
-            : 'white'
-        },
-        styles.qrcodemaincontainer
-      ]} onPress={onPresswalletitem}>
-      <View style={styles.row}>
-        <View style={styles.row1}>
-          <View style={[styles.Wbg2, { backgroundColor: item.backgroundColor ? item.backgroundColor : '#89CA00' }]}>
-            <Text style={styles.Wtext}>{(item.name.charAt(0))}</Text>
-          </View>
-          <View style={styles.Width5}>
-            <Text style={styles.title}>{item?.name}</Text>
-            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              {/* <Text style={styles.subtitle}>{item?.name}</Text> */}
-              <Badge size={18} style={{ backgroundColor: Color.gray }}>
-                {item?.articleProductList.length}
-              </Badge>
+    item?.articleProductList.length > 0 ?
+      <Pressable
+        style={({ pressed }) => [
+          {
+            backgroundColor: pressed
+              ? 'rgba(0, 0, 0,0.2)'
+              : 'white'
+          },
+          styles.qrcodemaincontainer
+        ]} onPress={onPresswalletitem}>
+        <View style={styles.row}>
+          <View style={styles.row1}>
+            <View style={[styles.Wbg2, { backgroundColor: item.backgroundColor ? item.backgroundColor : '#89CA00' }]}>
+              <Text style={styles.Wtext}>{(item.name.charAt(0))}</Text>
             </View>
-          </View>
+            <View style={styles.Width5}>
+              <Text style={styles.title}>{item?.name}</Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                {/* <Text style={styles.subtitle}>{item?.name}</Text> */}
+                <Badge size={18} style={{ backgroundColor: Color.gray }}>
+                  {item?.articleProductList.length}
+                </Badge>
+              </View>
+            </View>
 
-          <View style={styles.view}>
-            <ScrollView
-              horizontal={true}
-              contentContainerStyle={{ alignItems: 'center' }}
-              showsHorizontalScrollIndicator={false}>
-              {item.articleProductList !== null && item.articleProductList !== undefined && item.articleProductList !== "" ?
-                item?.articleProductList.map((Itemobg, key) => (
-                  <View style={[(key === 0 ? styles.whiteborder1 : styles.whiteborder)]}>
-                    <Image style={styles.image1}
-                      // source={item.img1}
-                      source={{ uri: config.contentUrl.concat("", Itemobg.articlePics) }} />
-                  </View>
-                )) : <></>}
-              {/* <View style={styles.whiteborder}>
+            <View style={styles.view}>
+              <ScrollView
+                horizontal={true}
+                contentContainerStyle={{ alignItems: 'center' }}
+                showsHorizontalScrollIndicator={false}>
+                {item.articleProductList !== null && item.articleProductList !== undefined && item.articleProductList !== "" ?
+                  item?.articleProductList.map((Itemobg, key) => (
+                    <View style={[(key === 0 ? styles.whiteborder1 : styles.whiteborder)]}>
+                      <Image style={styles.image1}
+                        // source={item.img1}
+                        source={{ uri: config.contentUrl.concat("", Itemobg.articlePics) }} />
+                    </View>
+                  )) : <></>}
+                {/* <View style={styles.whiteborder}>
                 <Image style={styles.image} source={item.img2} />
               </View>
               <View style={styles.whiteborder}>
@@ -199,65 +199,65 @@ export const MyWalletitem = props => {
               <View style={styles.whiteborder}>
                 <Image style={styles.image} source={item.img5} />
               </View> */}
-            </ScrollView>
+              </ScrollView>
 
-          </View>
+            </View>
 
 
 
-          {/* <View style={styles.Width1}>
+            {/* <View style={styles.Width1}>
             <Ripple
               style={styles.backarrow}
               onPress={onarrowiconPress}>
               <AntDesign name="arrowright" size={18} color="black" />
             </Ripple>
           </View> */}
-          < Ripple
-            style={styles.Width2}
-            ref={touchableRef}
-            onPress={openPopover} >
-            <Entypo name="dots-three-vertical" size={20} color="black" />
-          </Ripple>
-          <View>
-            <Popover
-              contentStyle={styles.content}
-              arrowStyle={styles.arrow}
-              placement="bottom"
-              backgroundStyle={styles.background}
-              visible={popoverVisible}
-              onClose={closePopover}
-              fromRect={popoverAnchorRect}
-              supportedOrientations={['portrait', 'landscape']}>
-              <View style={styles.flex5}>
+            < Ripple
+              style={styles.Width2}
+              ref={touchableRef}
+              onPress={openPopover} >
+              <Entypo name="dots-three-vertical" size={20} color="black" />
+            </Ripple>
+            <View>
+              <Popover
+                contentStyle={styles.content}
+                arrowStyle={styles.arrow}
+                placement="bottom"
+                backgroundStyle={styles.background}
+                visible={popoverVisible}
+                onClose={closePopover}
+                fromRect={popoverAnchorRect}
+                supportedOrientations={['portrait', 'landscape']}>
+                <View style={styles.flex5}>
 
-                <TouchableOpacity style={styles.iconcontainer}
-                  onPress={() => {
-                    closePopover();
-                    onarrowiconPress(item);
-                  }}>
-                  <Entypo name="forward" size={18} color={Color.themeblue} />
+                  <TouchableOpacity style={styles.iconcontainer}
+                    onPress={() => {
+                      closePopover();
+                      onarrowiconPress(item);
+                    }}>
+                    <Entypo name="forward" size={18} color={Color.themeblue} />
 
-                  <Text style={styles.text}>Explore</Text>
+                    <Text style={styles.text}>Explore</Text>
 
-                </TouchableOpacity>
-                <Divider />
-                <TouchableOpacity style={styles.iconcontainer}
-                  onPress={() => {
-                    closePopover();
-                    onpressdelete(item);
-                  }}
-                >
-                  <FontAwesome name="trash" size={18} color={Color.red} />
+                  </TouchableOpacity>
+                  <Divider />
+                  <TouchableOpacity style={styles.iconcontainer}
+                    onPress={() => {
+                      closePopover();
+                      onpressdelete(item);
+                    }}
+                  >
+                    <FontAwesome name="trash" size={18} color={Color.red} />
 
-                  <Text style={styles.text}>Delete</Text>
-                </TouchableOpacity>
-              </View>
-            </Popover>
+                    <Text style={styles.text}>Delete</Text>
+                  </TouchableOpacity>
+                </View>
+              </Popover>
+            </View>
           </View>
         </View>
-      </View>
-    </Pressable >
-    :<></>
+      </Pressable >
+      : <></>
   );
 };
 
@@ -265,12 +265,11 @@ export const MyWalletitem = props => {
 export const Subcategory = props => {
   const [hidePass, setHidePass] = useState(true);
   const { item, SubCategoryOnPress, SubCategoryOnPress1 } = props;
-  console.log("item=+>", item)
   let lucky = item?.ProductList.filter(data => data?.subCategoryID == item?._id);
   return (
     <Ripple
       style={[styles.complainbtn1, { backgroundColor: item.backgroundColor ? item.backgroundColor : 'lightblue' }, { opacity: hidePass ? item.activeopacity ? item.activeopacity : 1 : item.opacity ? item.opacity : 0.5 }]}
-      onPress={() => hidePass ? (setHidePass(!hidePass), SubCategoryOnPress(item?._id)) : (setHidePass(!hidePass), SubCategoryOnPress1(item?._id))}>
+      onPress={() => hidePass ? (setHidePass(!hidePass), SubCategoryOnPress(item?._id)) : (setHidePass(!hidePass), SubCategoryOnPress1())}>
       <Text style={[styles.complaintext, { color: hidePass ? item.textstyle : item.activetext }]}>{item.name}</Text>
       <Badge style={styles.bgwhite}>{lucky.length}</Badge>
     </Ripple>
@@ -530,7 +529,7 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     height: 120,
     marginBottom: 5,
-    resizeMode:'contain'
+    resizeMode: 'contain'
   },
   similarItemText: {
     marginHorizontal: 10,

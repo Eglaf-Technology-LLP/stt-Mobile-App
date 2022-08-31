@@ -1,6 +1,6 @@
 import Axios from "axios";
 import { baseURL } from "../../../../config";
-import { ArticleProductCreate, DeletemyStuff, DeleteMywishlist, Getallmystuff, Getallwishlist, GetByID, GetGenericListing,UploadFiles, GetMystuffByID, UpdatemyMyWishList,CreateSegmentList,GetAllArticleSegmentList,DeleteUploadedFile } from "./constants";
+import { ArticleProductCreate, DeletemyStuff, DeleteMywishlist, Getallmystuff, Getallwishlist, GetByID, GetGenericListing,UploadFiles, GetMystuffByID, UpdatemyMyWishList,CreateSegmentList,GetAllArticleSegmentList,DeleteUploadedFile,ComplaintChat } from "./constants";
 
 //My Wishlist screen
 
@@ -207,3 +207,5 @@ export const registrationapp = async (body,Token) => {
         throw e.response
     }
 }
+
+

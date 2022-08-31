@@ -34,7 +34,7 @@ import { Item } from 'react-native-paper/lib/typescript/components/List/List';
 
 export const SavedProductItem = props => {
   const { item, onDeleteClick, onEditClick, onAlarmClick, onProductClick } = props;
-  // console.log('articaleProductlist',item)
+  console.log('articaleProductlist',item)
 
   const [HeartActive, setHeartActive] = useState(true);
   const {
@@ -53,8 +53,8 @@ export const SavedProductItem = props => {
   };
 
   return (
-    <Pressable style={styles.dataripple} onPress={onProductClick}>
-      <View style={styles.similarSubBox}>
+    <Pressable style={styles.dataripple} onPress={()=>{onProductClick(item?._id)}}>
+       <View style={styles.similarSubBox}>
         <Image
           // source={item.image}
           source={{ uri: config.contentUrl.concat("", item.articlePics)}}
@@ -62,10 +62,10 @@ export const SavedProductItem = props => {
           style={styles.similarmainimg}
         />
         <Text style={styles.similarItemText}>
-          {item.name}
+          {item?.name}
         </Text>
         <Text style={styles.subcategorytext}>
-          {item?.categorydetail.name}/{item?.subCategoryDetail.name} : {item.prodcolor}
+          {item?.categorydetail?.name}/{item?.subCategoryDetail?.name} : {item?.prodcolor}
         </Text>
         <View style={styles.remarkbox}>
           <Text style={styles.remarkTitle}>Remark Text</Text>

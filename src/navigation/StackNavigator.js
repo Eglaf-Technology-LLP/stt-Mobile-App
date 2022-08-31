@@ -103,7 +103,7 @@ const styles = StyleSheet.create({
 });
 export const MyHomeStackScreen = ({ navigation }) => {
   const { user, auth0Tokeninfo, openFirstPage } = useSelector(state => state.userReducer);
-  console.log("openFirstPage", auth0Tokeninfo)
+  console.log("openFirstPage", openFirstPage)
   return (
     <MyHomeStack.Navigator
       initialRouteName={

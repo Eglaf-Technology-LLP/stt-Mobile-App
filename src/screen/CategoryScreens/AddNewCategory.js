@@ -247,7 +247,8 @@ const AddNewCategory = ({ route }) => {
 
   const GoToCategory = () => {
     CategoryClere();
-    navigation.navigate('MyCategory');
+    // navigation.navigate('MyCategory');
+    navigation.goBack()
   }
   const CategoryClere = () => {
     setMainCategory("")

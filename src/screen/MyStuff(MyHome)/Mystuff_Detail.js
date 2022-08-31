@@ -50,6 +50,7 @@ import { deletemystuff, getMystuffByID } from '../../app/Api/MyStuffApi/api';
 const Mystuff_Detail = ({ route }) => {
     const [ProductID, setProductID] = useState(route.params.ProductID);
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
+    console.log("auth0Tokeninfo",auth0Tokeninfo)
     const [isRefresh, SetIsRefresh] = useState(false)
     const {
         openPopover,
@@ -352,8 +353,8 @@ const Mystuff_Detail = ({ route }) => {
 
                                     {
 
-                                        ProductDetails?.aarticleProductSegment[0].articleDocumentList != null ?
-                                            ProductDetails?.aarticleProductSegment[0].articleDocumentList.map((itemsObj1) => {
+                                        ProductDetails?.aarticleProductSegment[0]?.articleDocumentList != null ?
+                                            ProductDetails?.aarticleProductSegment[0]?.articleDocumentList.map((itemsObj1) => {
                                                 console.log("itemsObj1",itemsObj1)
                                                 return <View style={styles.slide1}>
                                                     {/* {itemsObj1?.type !== "application/pdf" ? */}

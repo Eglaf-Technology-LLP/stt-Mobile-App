@@ -1,6 +1,6 @@
 import Axios from "axios";
 import { baseURL } from "../../../../config";
-import { DeletemyStuff, Getallmystuff, GetMystuffByID, UpdatemyMyWishList, UpdateMyStuffById } from "./constants";
+import { DeletemyStuff, Getallmystuff, GetMystuffByID, UpdatemyMyWishList, UpdateMyStuffById,GetMystuffWithoutByID } from "./constants";
 
 
 export const getallmystuff = async (body, userID, Token, selectedCategoryList) => {
@@ -67,6 +67,23 @@ export const getMystuffByID = async (userID, PID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
+        }
+    }
+    try {
+        const res = await Axios.get(url, config);
+        return res;
+    } catch (e) {
+        throw e.response
+    }
+}
+export const getMystuffWithoutByID = async (PID, Token) => {
+    var url = baseURL + GetMystuffWithoutByID + PID;
+    console.log("65 Token = " ,Token)
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+            // 'userCompanyID': userID,
             Authorization: 'Bearer ' + Token,
         }
     }

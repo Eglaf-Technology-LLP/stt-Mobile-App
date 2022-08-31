@@ -25,6 +25,7 @@ import {
   LeftIconButton,
   TextButton,
   RoundIconButton,
+  Share,
 } from '../../components/Button';
 import { Qrcodeitem } from '../../components/Items';
 // iconsList
@@ -107,6 +108,7 @@ const MyQRCode = ({ route }) => {
   const [OwnerName, setOwnerName] = useState('');
   const [CategoryId, setCategoryId] = useState('');
   const [subcategoryId, setsubcategoryId] = useState('');
+  const [sharehidePass, setshareHidePass] = useState(true);
 
   const [ProductDetalis, setProductDetalis] = useState(null)
   useEffect(() => {
@@ -227,48 +229,65 @@ const MyQRCode = ({ route }) => {
     }
 
   };
-
   const EditQrcode = (items) => {
     if (items !== null && items !== undefined && items !== "") {
       setModalVisible(false);
       items.qrCodeType = items?.qrCodeType.toLowerCase()
 
       if (items?.qrCodeType === "url") {
-        navigation.navigate('Url', {items})
+        navigation.navigate('Url', { items })
       }
       else if (items?.qrCodeType === "text") {
-        navigation.navigate('TextPage', {items})
+        navigation.navigate('TextPage', { items })
       }
       else if (items?.qrCodeType === "contacts") {
-        navigation.navigate('contacts', {items})
+        navigation.navigate('contacts', { items })
       }
       else if (items?.qrCodeType === "email") {
-        navigation.navigate('Email', {items})
+        navigation.navigate('Email', { items })
       }
       else if (items?.qrCodeType === "sms") {
-        navigation.navigate('Sms', {items})
+        navigation.navigate('Sms', { items })
       }
       else if (items?.qrCodeType === "calendar") {
-        navigation.navigate('Calendar', {items})
+        navigation.navigate('Calendar', { items })
       }
       else if (items?.qrCodeType === "Geo") {
-        navigation.navigate('Geo', {items})
+        navigation.navigate('Geo', { items })
       }
       else if (items?.qrCodeType === "SmartApp") {
-        navigation.navigate('SmartApp', {items})
+        navigation.navigate('SmartApp', { items })
       }
       else if (items?.qrCodeType === "wifi") {
-        navigation.navigate('Wifi', {items})
+        navigation.navigate('Wifi', { items })
       }
       else if (items?.qrCodeType === "phone") {
-        navigation.navigate('Phone', {items})
+        navigation.navigate('Phone', { items })
       }
       else if (items?.qrCodeType === "myqr") {
-        navigation.navigate('MyQr', {items})
+        navigation.navigate('MyQr', { items })
       }
     }
 
   }
+  const onShare = async () => {
+    try {
+      const result = await Share.share({
+        message: 'Share STT App ',
+      });
+      if (result.action === Share.sharedAction) {
+        if (result.activityType) {
+          // shared with activity type of result.activityType
+        } else {
+          // shared
+        }
+      } else if (result.action === Share.dismissedAction) {
+        // dismissed
+      }
+    } catch (error) {
+      alert(error.message);
+    }
+  };
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
       <ScrollView>
@@ -380,9 +399,12 @@ const MyQRCode = ({ route }) => {
               keyboardDismissMode={'on-drag'}
               data={ProductData}
               renderItem={({ item, index }) => (
-                <Qrcodeitem onPressQRcode={onPressQRcode} item={item} index={index} />
+                // item.qrCodeTypeDetail.map((Itembj) => {
+                //   console.log("Itembj=>400", Itembj)
+                // }),
+                < Qrcodeitem onPressQRcode={onPressQRcode} item={item} index={index} />
               )}
-              keyExtractor={({ item }, index) => index.toString()}
+            keyExtractor={({ item }, index) => index.toString()}
             />
           </View>
 
@@ -448,10 +470,11 @@ const MyQRCode = ({ route }) => {
                   <View style={styles.buttonContainer3}>
                     <LeftIconButton
                       title={'share'}
-                      icon={'sharealt'}
-                      color={Color.white}
-                      backgroundColor={Color.greybtn}
+                      onPress={onShare}
                       showLoader={false}
+                      icon={sharehidePass ? 'sharealt' : 'sharealt'}
+                      backgroundColor={sharehidePass ? Color.greybtn : Color.greybtn}
+                      color={sharehidePass ? Color.white : Color.white}
                     />
                   </View>
 

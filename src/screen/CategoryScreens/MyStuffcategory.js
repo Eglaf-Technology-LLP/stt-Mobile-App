@@ -9,6 +9,7 @@ import {
     TouchableOpacity,
     SafeAreaView,
     SearchBar,
+    RefreshControl
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import CheckBox from '@react-native-community/checkbox';
@@ -149,11 +150,22 @@ const MyStuffcategory = ({ route }) => {
     const CategorycheckBoxupdate = (CItem, Subitem) => {
         navigation.navigate('AddNew', { CItem, Subitem });
     }
+    const onRefresh = React.useCallback(() => {
+        SetIsRefresh(true)
+        GetCategoryList()
+    }, []);
     return (
         <SafeAreaView style={MainStyle.safeAreaView}>
             <Loader visible={viewLoading} />
             <Provider>
-                <ScrollView>
+                <ScrollView
+                refreshControl={
+                    <RefreshControl
+                        // enabled={true}
+                        refreshing={isRefresh}
+                        onRefresh={onRefresh}
+                    />
+                }>
                     <View>
                         <View style={styles.header}>
                             <Ripple

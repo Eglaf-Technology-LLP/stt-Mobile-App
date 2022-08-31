@@ -7,24 +7,105 @@ import {
   Image,
   TouchableOpacity,
   TextInput,
+  Alert,
 } from 'react-native';
 import { Color, SIZES } from '../constants/Constants';
 import { ScrollView } from 'react-native-gesture-handler';
 import Ripple from 'react-native-material-ripple';
 import AntDesign from 'react-native-vector-icons/AntDesign';
+import { useNavigation } from '@react-navigation/native';
 import { LeftIconButton } from '../components/Button';
+import { useSelector } from 'react-redux'
 import config from '../../config';
+import Loader from '../components/Loader';
+import { createchat, getroomid } from '../app/Api/ChatApi/api';
 const ComplainProduct = ({ route, navigation }) => {
-  console.log("ComplainProduct", route?.params)
+  // console.log("ComplainProduct", route?.params)
+  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const { ProductDetails } = route?.params
+  const [viewLoading, setViewLoading] = useState(false);
+  const [description, setdescription] = useState('')
+  const [descriptionError, setdescriptionError] = useState('')
+  const [roominfo, setroominfo] = useState(null)
   const backButtonClick = () => {
     navigation.goBack()
+  }
+  useEffect(() => {
+    Getroominfo();
+  }, [])
+
+
+  const Getroominfo = async () => {
+    if (user !== null && user !== "" && user !== undefined) {
+      setViewLoading(true);
+      console.log("user?.id", user?.id)
+      console.log("ProductDetails?.userCompanyID", ProductDetails?.userCompanyID)
+      console.log("ProductDetails?._id", ProductDetails?._id)
+      await getroomid(user?.id, ProductDetails?.userCompanyID, ProductDetails?._id, "ArticleProductChat", "", auth0Tokeninfo?.accessToken)
+        .then((res) => {
+          console.log("res", res.data)
+          if (res.data?.roomID !== null) {
+            setViewLoading(false);
+            setroominfo(res.data?.roomID)
+          }
+          else {
+
+            // Alert.alert("your complain is not submit ")
+            navigation.goBack()
+          }
+        })
+        .catch((err) => {
+          console.log("res", err)
+          setViewLoading(false);
+          setroominfo(null)
+        })
+    }
   }
   const Complaintheproduct = () => {
     navigation.navigate('ComplainProduct');
   };
+
+  const sendComplain = () => {
+    if (description === null || description === "" || description === undefined) {
+      setdescriptionError('Please Fill description')
+      return;
+    }
+    if (user !== null && user !== "" && user !== undefined) {
+      setViewLoading(true)
+      let complainmodel = {
+        "userCompanyID": user?.id,
+        // "isPublishedLogo": true,
+        "targetID": ProductDetails?._id,
+        "targetType": "ArticleProductChat",
+        "fromUserCompanyId": user?.id,
+        "toUserCompanyId": ProductDetails?.userCompanyID,
+        "description": description,
+        "isRead": false,
+        "createdBy": user?.id,
+        "updatedBy": user?.id,
+        "createdDate": new Date(),
+        "updatedDate": new Date(),
+        "isDeleted": false,
+        "roomID": roominfo,
+      }
+      console.log("complainmodel ->", JSON.stringify(complainmodel))
+      createchat(user?.id, JSON.stringify(complainmodel), auth0Tokeninfo?.accessToken)
+        .then((res) => {
+          setViewLoading(false)
+          console.log("chates=>", res.data)
+          Alert.alert("your complain is submit ")
+          navigation.navigate('Notification')
+        })
+        .catch((err) => {
+          console.log("100=>", err)
+          setViewLoading(false)
+          Alert.alert('Error' + "please contact administrator");
+        })
+    }
+  }
   return (
     <View style={styles.mainWrapper}>
+      <Loader visible={viewLoading} />
       <ScrollView>
         <View style={styles.dealsListWrapper}>
 
@@ -71,8 +152,14 @@ const ComplainProduct = ({ route, navigation }) => {
                 underlineColorAndroid="transparent"
                 placeholder="Type something"
                 placeholderTextColor="grey"
+                value={description}
+                onChange={(e) => {
+                  setdescription(e.nativeEvent.text)
+                  setdescriptionError('')
+                }}
               />
             </View>
+            {descriptionError.length > 0 ? <Text style={{ color: 'red', marginLeft: 15, marginVertical: 4, fontSize: SIZES.font15 }}>{descriptionError}</Text> : <></>}
           </View>
           <View style={styles.alignSpace2}>
             <View style={styles.buttonContainer}>
@@ -81,7 +168,7 @@ const ComplainProduct = ({ route, navigation }) => {
                 title={'Send '}
                 color={Color.white}
                 backgroundColor={Color.themeColor}
-                onPress={Complaintheproduct}
+                onPress={sendComplain}
               />
             </View>
           </View>

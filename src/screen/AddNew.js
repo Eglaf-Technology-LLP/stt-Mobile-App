@@ -438,10 +438,10 @@ const AddNew = ({ route }) => {
             setStuffNameError('Please Enter Your Name')
             retval = false;
         }
-        if (StuffCurrencyID === null || StuffCurrencyID === undefined || StuffCurrencyID === "") {
-            setStuffCurrencyIDError('Please Select Currency')
-            retval = false;
-        }
+        // if (StuffCurrencyID === null || StuffCurrencyID === undefined || StuffCurrencyID === "") {
+        //     setStuffCurrencyIDError('Please Select Currency')
+        //     retval = false;
+        // }
         // if (StuffPrice === null || StuffPrice === undefined || StuffPrice === '') {
         //     setStuffPriceError('Please Enter Price')
         //     retval = false;
@@ -613,10 +613,10 @@ const AddNew = ({ route }) => {
     const Update = (ProductObj) => {
         if (ProductObj != null && ProductObj != "" && ProductObj != "undefined")
             setViewLoading(true)
-        if (StuffImage.length <= 0) {
-            setStuffImageError('Please Select Image')
-            retval = false;
-        }
+        // if (StuffImage.length <= 0) {
+        //     setStuffImageError('Please Select Image')
+        //     retval = false;
+        // }
         if (user !== null && user !== "" && user !== undefined) {
             var Articlemodel = {
                 '_id': ProductObj,
@@ -639,6 +639,8 @@ const AddNew = ({ route }) => {
                         fileUploadLablePost(res.data?._id)
                         GetAllArticleSegmentList(res.data?._id);
                         setViewLoading(false)
+                           navigation.navigate('MyStuff');
+                            cleremodel();
                     }
                     else {
                         setViewLoading(false);

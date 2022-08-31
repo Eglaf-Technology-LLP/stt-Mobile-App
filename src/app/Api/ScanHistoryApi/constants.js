@@ -5,3 +5,5 @@ export const GetallQrCodeScanHistory = 'api/QRCodeScanHistory/AppGetAllScanHisto
 export const GetByIDQrCodeScanHistory = 'api/QRCodeScanHistory/AppbyID?id='
 export const UpdateQrCodeScanHistoryIsWishList = 'api/QRCodeScanHistory/AppUpdateQrCodeScanHistoryIsWishList?id='
 export const UpdateQrCodeScanHistoryHistoryName = 'api/QRCodeScanHistory/AppUpdateQrCodeScanHistoryName?id='
+export const GetQrcodestring ="api/QrCodeResourceController/AppByIdWithOutUserID?id="
+export const GetProductarticleCombination ="api/AttributeValueMap/AppByIdWithOutUserID?id="

@@ -17,3 +17,6 @@ export const DeleteUploadedFile = 'api/FileUpload/AppDelete?id='
 //Registration App
 
 export const RegistrationApp = 'api/UserCompany/AppCreate'
+
+//Complaint Chat
+

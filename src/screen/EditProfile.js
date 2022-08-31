@@ -172,7 +172,7 @@ const EditProfile = ({ route, navigation }) => {
       compressImageQuality: 0.7,
       includeBase64: true,
     }).then(image => {
-      console.log(image);
+      // console.log(image);
       setProfileImage(image);
       setVisible(false)
       // this.bs.current.snapTo(1);
@@ -224,10 +224,10 @@ const EditProfile = ({ route, navigation }) => {
         'FilePathList': []
       }
       let jsonStrigyfimodel = JSON.stringify(UploadModel)
-      console.log('datafg', jsonStrigyfimodel)
+      // console.log('datafg', jsonStrigyfimodel)
       uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
-          console.log('UploadProfileSrver', res?.data)
+          // console.log('UploadProfileSrver', res?.data)
           if (res?.data.responseType === 'Success') {
             GetUserDetails();
             // navigation.navigate('Profile');

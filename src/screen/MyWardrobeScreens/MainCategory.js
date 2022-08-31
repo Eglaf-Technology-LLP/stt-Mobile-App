@@ -43,6 +43,10 @@ const MainCategory = ({ route }) => {
   const backButtonClick = () => {
     navigation.goBack()
   }
+  const OnClickMystuff_Detail = (ProductID) => {
+    // console.log("StuffDetails=>", ProductID)
+    navigation.navigate('Mystuff_Detail', { ProductID });
+  }
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const [WalletId, setWalletId] = useState(route.params.WalletProductDetails);
   // const [WalletProduct, setWalletProduct] = useState(WalletProductDetails?.articleProductList);
@@ -203,6 +207,8 @@ const MainCategory = ({ route }) => {
     // SetIsRefresh(true)
     setselectedSubCategoryList([]);
     GetProductList(WalletId?._id);
+    SubCategoryModel()
+    DiscardCategory()
   }, []);
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
@@ -286,11 +292,12 @@ const MainCategory = ({ route }) => {
               numColumns={2} // set number of columns
               columnWrapperStyle={styles.row} // space them out evenly
               renderItem={({ item }) => (
-                <SavedProductItem
+               <SavedProductItem
                   item={item}
-                  onProductClick={() => {
-                    navigation.navigate('QrCode_Detail', {});
-                  }}
+                  // OnClickMystuff_Detail={() => {
+                  //   navigation.navigate('QrCode_Detail', {});
+                  // }}
+                  onProductClick={OnClickMystuff_Detail} 
                   onAlarmClick={(Productid) => {
                     console.log("Productidzdfsfgd", Productid)
                     navigation.navigate('AddMyReminders', { Productid });
@@ -338,7 +345,7 @@ const styles = StyleSheet.create({
   },
   row: {
     flex: 1,
-    justifyContent: 'space-around',
+    // justifyContent: 'space-around',
   },
   alignSpace3: {
     marginHorizontal: 15,

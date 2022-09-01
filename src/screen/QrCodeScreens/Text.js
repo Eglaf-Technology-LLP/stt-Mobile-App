@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   StyleSheet,
   View,
@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   TextInput,
   SafeAreaView,
+  Share,
 } from 'react-native';
 // styles
 import MainStyle from '../../Style/Styles';
@@ -25,10 +26,11 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
-import { getQrcodestring, qrcodeTypesave, updateqrcodeTypestring } from '../../app/Api/QrCodeApi/api';
+import { getQrcodestring, qrcodeTypesave, updateqrcodeTypestring, qrcodeTypeUpdate } from '../../app/Api/QrCodeApi/api';
 import { baseURL } from '../../../config';
+import QRCode from 'react-native-qrcode-svg';
 const TextPage = ({ route }) => {
-
+  const { items } = route.params;
   const navigation = useNavigation();
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const backButtonClick = () => {
@@ -44,6 +46,14 @@ const TextPage = ({ route }) => {
   const [viewLoading, setViewLoading] = useState(false);
   const [Qrcodetypedata, setQrcodetypedata] = useState(null);
 
+
+  useEffect(() => {
+    QrcodeDetalis();
+    const unsubscribe = navigation.addListener('focus', () => {
+      QrcodeDetalis();
+    });
+    return unsubscribe;
+  }, []);
   const toggleModal = () => {
     setModalVisible(!isModalVisible);
   };
@@ -99,7 +109,7 @@ const TextPage = ({ route }) => {
       }
       console.log("qrcodeTypeModel ,", qrcodeTypeModel)
       setViewLoading(true)
-      qrcodeTypesave(qrcodeTypeModel,auth0Tokeninfo?.accessToken)
+      qrcodeTypesave(qrcodeTypeModel, user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log("qrcodeType=>", res.data)
           if (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "") {
@@ -119,7 +129,8 @@ const TextPage = ({ route }) => {
   };
   const Qrcodestringadd = (PID) => {
 
-    let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID;
+    // let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID;
+    let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID + '&render=details&maptarget=personal';
     let Qrcodestring = {
       _id: PID,
       UserCompanyID: user?.id,
@@ -162,6 +173,97 @@ const TextPage = ({ route }) => {
     }
 
   }
+
+  const handleSupdatePress = () => {
+    if (user !== null && user !== "" && user !== undefined) {
+
+      if (!QRcodeName) {
+        setQRcodeNameError("Please fill Qrcode Name")
+        return;
+      }
+      if (!desctiption) {
+        setdesctiptionError("Please fill desctiption")
+        return;
+      }
+      let id = "";
+      if (Qrcodetypedata?._id !== null && Qrcodetypedata?._id !== "" && Qrcodetypedata?._id !== undefined) {
+        id = Qrcodetypedata?._id;
+      }
+      else {
+        id = items?._id;
+      }
+      console.log("Qrcode id =", id)
+      let qrcodeTypeModelUpdate = {
+        "_id": id,
+        "UserCompanyID": user?.id,
+        "QrCodeType": "Text",
+        "TargetType": "personalqrcode",
+        "Name": QRcodeName,
+        "Website": "",
+        "Desctiption": desctiption,
+        "Subject": "",
+        "CategoryID": "",
+        "SubCategoryID": "",
+        "IsCategoryStatic": false,
+        "PhoneNo": "",
+        "TargetID": "0",
+        "StartDate": new Date(),
+        "EndDate": new Date(),
+        "Location": "",
+        "isStatic": false,
+        "Password": "",
+        "WifiType": "",
+        "Organization": "",
+        "Address": "",
+        "Email": "",
+        "IsMobileApp": true
+      }
+      console.log("qrcodeTypeModel ,", JSON.stringify(qrcodeTypeModelUpdate))
+      setViewLoading(true)
+      qrcodeTypeUpdate(qrcodeTypeModelUpdate, user?.id, id, auth0Tokeninfo?.accessToken)
+        .then((res) => {
+          console.log("qrcodeTypeUpdate=>", res.data)
+          setViewLoading(false)
+        })
+        .catch((err) => {
+          console.log("qrcodeTypUpdateeerr=>", err)
+          setViewLoading(false)
+          console.log(err)
+        })
+    }
+
+  };
+  const QrcodeDetalis = () => {
+    if (items !== null && items !== undefined && items !== "") {
+      console.log("items=", items)
+      setQRcodeName(items?.name)
+      setdesctiption(items?.desctiption)
+    }
+  }
+
+  const onShare = async (Url) => {
+    console.log("onshere", Url)
+    try {
+      const result = await Share.share({
+        message: Url,
+      });
+      console.log(result)
+      if (result.action === Share.sharedAction) {
+        if (result.activityType) {
+          console.log(250)
+          // shared with activity type of result.activityType
+        } else {
+          // shared
+          console.log(254)
+        }
+      } else if (result.action === Share.dismissedAction) {
+        // dismissed
+        console.log(258)
+      }
+    } catch (error) {
+      alert(error.message);
+    }
+  };
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
       <ScrollView>
@@ -211,7 +313,7 @@ const TextPage = ({ route }) => {
             </View>
           </View>
           <View style={styles.ColInput1}>
-            <View style={styles.buttonContainer}>
+            {/* <View style={styles.buttonContainer}>
               <LeftIconButton
                 title={'Create QR Code'}
                 color={Color.white}
@@ -220,21 +322,54 @@ const TextPage = ({ route }) => {
                 showLoader={false}
 
               />
-            </View>
+            </View> */}
+
+            {(Qrcodetypedata?._id !== null && Qrcodetypedata?._id !== undefined) || (items?._id !== null && items?._id !== undefined && items?._id !== "") ?
+              <View style={styles.buttonContainer}>
+                <LeftIconButton
+                  title={'Update QR Code'}
+                  color={Color.white}
+                  backgroundColor={Color.themeColor}
+                  onPress={handleSupdatePress}
+                  showLoader={viewLoading}
+                />
+              </View>
+
+              : <View style={styles.buttonContainer}>
+                <LeftIconButton
+                  title={'Create QR Code'}
+                  color={Color.white}
+                  backgroundColor={Color.themeColor}
+                  onPress={handleSubmitPress}
+                  showLoader={viewLoading}
+                />
+              </View>
+            }
           </View>
           {
-            Qrcodetypedata !== null && Qrcodetypedata !== undefined ?
+               (Qrcodetypedata !== null && Qrcodetypedata !== undefined) || (items !== null && items !== undefined && items !== "") ?
               <View style={styles.bgModal}>
                 <View style={styles.ModalBody}>
                   <View style={styles.qrbackground}>
-                    <Image
+                    {/* <Image
                       source={require('../../assets/Images/QRcode.png')}
                       style={styles.QRCodeImage}
-                    />
+                    /> */}
+
+                    {Qrcodetypedata !== null && Qrcodetypedata !== undefined ?
+                      <QRCode
+                        value={Qrcodetypedata?.codeString}
+                        size={160}
+                      />
+                      : <QRCode
+                        value={items?.codeString}
+                        size={160}
+                      />
+                    }
                   </View>
                 </View>
                 <View style={styles.btnrow}>
-                  <View style={styles.buttonContainer3}>
+                  {/* <View style={styles.buttonContainer3}>
                     <LeftIconButton
                       title={'Download'}
                       icon={'download'}
@@ -251,7 +386,51 @@ const TextPage = ({ route }) => {
                       backgroundColor={Color.greybtn}
                       showLoader={false}
                     />
-                  </View>
+                  </View> */}
+                  {Qrcodetypedata !== null && Qrcodetypedata !== undefined ?
+                    <>
+                      <View style={styles.buttonContainer3}>
+                        <LeftIconButton
+                          title={'Download'}
+                          icon={'download'}
+                          color={Color.white}
+                          backgroundColor={Color.themepink}
+                          showLoader={false}
+                        />
+                      </View>
+                      <View style={styles.buttonContainer3}>
+                        <LeftIconButton
+                          title={'Share'}
+                          icon={'sharealt'}
+                          color={Color.white}
+                          backgroundColor={Color.greybtn}
+                          showLoader={false}
+                          onPress={(e) => { onShare(Qrcodetypedata?.codeString) }}
+                        />
+                      </View>
+                    </>
+                    : <>
+                      <View style={styles.buttonContainer3}>
+                        <LeftIconButton
+                          title={'Download'}
+                          icon={'download'}
+                          color={Color.white}
+                          backgroundColor={Color.themepink}
+                          showLoader={false}
+                        />
+                      </View>
+                      <View style={styles.buttonContainer3}>
+                        <LeftIconButton
+                          title={'Share'}
+                          icon={'sharealt'}
+                          color={Color.white}
+                          backgroundColor={Color.greybtn}
+                          showLoader={false}
+                          onPress={(e) => { onShare(items?.codeString) }}
+                        />
+                      </View>
+                    </>
+                  }
                 </View>
               </View>
               : <></>}

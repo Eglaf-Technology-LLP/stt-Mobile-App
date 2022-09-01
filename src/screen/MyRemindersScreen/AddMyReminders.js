@@ -54,6 +54,7 @@ const AddMyReminders = ({ navigation, route }) => {
   const [ProductID, setProductID] = useState(route.params.Productid);
   // console.log('ProductIdddgfh', ProductID);
   const [ReminderID, setReminderID] = useState(route.params.ReminderId);
+  // console.log('ProductIdddgfh', ReminderID);
   const [ReminderDetails, setReminderDetails] = useState('');
   console.log('ReminderId=>', ReminderID)
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
@@ -61,15 +62,15 @@ const AddMyReminders = ({ navigation, route }) => {
   // console.log('value', value)
   const [isFocus, setIsFocus] = useState(false);
   const [RemindertypeList, setRemindertypeList] = useState([]);
-  const [viewLoading, setViewLoading] = useState(false);
+ const [viewLoading, setViewLoading] = useState(false);
   const [isRefresh, SetIsRefresh] = useState(false)
   const [name, setName] = useState('');
-  console.log('setName',name)
+  console.log('setName', name)
   const [category, setCategory] = useState(ReminderDetails?.articleProductDetail?.categorydetail)
   const [ReminderTypeID, setReminderTypeID] = useState('');
   const [subcategory, setsubcategory] = useState(ReminderDetails?.articleProductDetail?.subCategoryDetail);
   const [alerm, setAlerm] = useState('')
-  console.log('alerm',alerm)
+  console.log('alerm', alerm)
   const [ProductImage, setProductImage] = useState('')
   // console.log('ProductImage',ProductImage)
   useEffect(() => {
@@ -133,10 +134,10 @@ const AddMyReminders = ({ navigation, route }) => {
       .then((res) => {
         if (res.data !== null && res.data !== undefined && res.data !== "") {
           setRemindertypeList(res.data);
-          if(ReminderID===null||ReminderID===undefined||ReminderID===""){
-             setAlerm(res.data[0])
+          if (ReminderID === null || ReminderID === undefined || ReminderID === "") {
+            setAlerm(res.data[0])
           }
-         }
+        }
         else {
           setRemindertypeList([]);
         }
@@ -150,8 +151,7 @@ const AddMyReminders = ({ navigation, route }) => {
   const OnReminderClick = (ItemObj) => {
     // console.log('itemObg', ItemObj)
     setAlerm(ItemObj)
-    console.log('Alerm', alerm)
-    let AllRemindertypeList = [...RemindertypeList];
+   let AllRemindertypeList = [...RemindertypeList];
     AllRemindertypeList.map((items) => {
       if (items._id === ItemObj._id) {
         if (items.isDefault === false) {
@@ -168,7 +168,7 @@ const AddMyReminders = ({ navigation, route }) => {
   const GetProductList = () => {
     setProductList([]);
     if (user !== null && user !== "" && user !== undefined) {
-      if (ReminderID === null || ReminderID=== undefined || ReminderID === '') {
+      if (ReminderID === null || ReminderID === undefined || ReminderID === '') {
         // cleremodel()
         setViewLoading(true);
         getProductList(user?.id, auth0Tokeninfo?.accessToken)
@@ -186,7 +186,7 @@ const AddMyReminders = ({ navigation, route }) => {
                   subCategory: element.subCategoryDetail,
                   articlePics: element.articlePics
                 }
-               if(tep?.value===value){
+                if (tep?.value === value) {
                   setProductImage(tep?.articlePics)
                   setName(tep?.label)
                   setCategory(tep?.category)
@@ -242,7 +242,7 @@ const AddMyReminders = ({ navigation, route }) => {
           if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
             setViewLoading(false)
             cleremodel();
-            gotoAddNew();
+            backButtonClick();
           }
           else {
             setViewLoading(false);
@@ -264,11 +264,11 @@ const AddMyReminders = ({ navigation, route }) => {
       if (user !== null && user !== "" && user !== undefined) {
 
         var Articlemodel = {
-          "_id": ReminderID?._id,
+          "_id": ReminderID,
           "UserCompanyID": user?.id,
           "name": name,
           'alarmDate': dateFinal,
-          "targetID": ReminderID?.targetID,
+          "targetID": ReminderDetails?.targetID,
           "targetType": 'ArticleProductAlarm',
           "alarmTime": TimeObj,
           "repeatOptionDetail": alerm,
@@ -277,12 +277,12 @@ const AddMyReminders = ({ navigation, route }) => {
         }
         // console.log("407=>", Articlemodel)
       }
-      updateReminder(Articlemodel, user?.id, ReminderID?._id, auth0Tokeninfo?.accessToken)
+      updateReminder(Articlemodel, user?.id, ReminderID, auth0Tokeninfo?.accessToken)
         .then((res) => {
           // console.log("updatemy res.data", res.data)
           if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
             setViewLoading(false)
-            gotoAddNew();
+            backButtonClick();
           }
           else {
             setViewLoading(false);
@@ -294,26 +294,27 @@ const AddMyReminders = ({ navigation, route }) => {
     }
 
   }
-  const GetAlermDetails = () =>{
-    if(user?.id!==null&&user?.id!==undefined&&user?.id!==""){
-      if(ReminderID!==null&&ReminderID!==undefined&&ReminderID!==""){
-      getAlermDetails(user?.id,ReminderID,auth0Tokeninfo?.accessToken)
-      .then((res)=>{
-        console.log('res=>gfdh=>',res?.data)
-        setReminderDetails(res?.data)
-        setName(res?.data?.name)
-        setCategory(res?.data?.articleProductDetail?.categorydetail)
-        setsubcategory(res?.data?.articleProductDetail?.subCategoryDetail)
-        setTime(res?.data?.alarmTime)
-        setDate(moment(res?.data?.alarmDate).format('DD-MM-YYYY'))
-        setAlerm(res?.data?.repeatOptionDetail)
-      })
-      .catch((error)=>{
-        console.log('error=>',error?.data)
-      })
+  const GetAlermDetails = () => {
+    if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
+      if (ReminderID !== null && ReminderID !== undefined && ReminderID !== "") {
+        getAlermDetails(user?.id, ReminderID, auth0Tokeninfo?.accessToken)
+          .then((res) => {
+            console.log('res=>gfdh=>', res?.data)
+            setReminderDetails(res?.data)
+            setName(res?.data?.name)
+            setCategory(res?.data?.articleProductDetail?.categorydetail)
+            setsubcategory(res?.data?.articleProductDetail?.subCategoryDetail)
+            setTime(res?.data?.alarmTime)
+            setDate(moment(res?.data?.alarmDate).format('DD-MM-YYYY'))
+            setdateFinal(res?.data?.alarmDate)
+            setAlerm(res?.data?.repeatOptionDetail)
+          })
+          .catch((error) => {
+            console.log('error=>', error?.data)
+          })
+      }
+
     }
-      
-  }
   }
   const onRefresh = React.useCallback(() => {
     GetProductList();
@@ -340,7 +341,7 @@ const AddMyReminders = ({ navigation, route }) => {
               <AntDesign name="arrowleft" size={21} color="black" />
             </Ripple>
             <View>
-              {ReminderID !== null && ReminderID!== undefined && ReminderID!== "" ?
+              {ReminderID !== null && ReminderID !== undefined && ReminderID !== "" ?
                 <Text style={styles.icontext}> Edit Reminder</Text>
                 :
                 <Text style={styles.icontext}> Add Reminder</Text>
@@ -351,7 +352,7 @@ const AddMyReminders = ({ navigation, route }) => {
             </View>
           </View>
           <View style={styles.container}>
-            {ReminderID === null || ReminderID === undefined || ReminderID=== "" ?
+            {ReminderID === null || ReminderID === undefined || ReminderID === "" ?
               <View style={{ alignItems: 'center' }} >
                 {/* <View > */}
                 <View style={styles.dealImagecontainer}>
@@ -378,7 +379,7 @@ const AddMyReminders = ({ navigation, route }) => {
 
               // </View>
             }
-            {ReminderID === null || ReminderID=== undefined || ReminderID === "" ?
+            {ReminderID === null || ReminderID === undefined || ReminderID === "" ?
               <View styles={styles.ColInput}>
                 <Text style={styles.labelInput}>Select Product</Text>
                 <Dropdown
@@ -520,7 +521,14 @@ const AddMyReminders = ({ navigation, route }) => {
                 {
                   RemindertypeList.length > 0 ?
                     RemindertypeList.map((itemsObj1) => {
-                      // setAlerm(itemsObj1)
+                      if (alerm?._id === itemsObj1?._id) {
+                        if (itemsObj1.isDefault === false) {
+                          itemsObj1.isDefault = true;
+                        }
+                      }
+                      else {
+                        itemsObj1.isDefault = false;
+                      }
                       return <View style={itemsObj1.isDefault === true ? styles.ActiveBackground : ''}>
                         <TouchableOpacity
                           disabled={itemsObj1.isDefault === true}
@@ -528,18 +536,17 @@ const AddMyReminders = ({ navigation, route }) => {
                           onPress={() => { OnReminderClick(itemsObj1) }}>
                           <Text style={[styles.sizeLabelText_active, itemsObj1.isDefault === true ? styles.activetext : '']}>{itemsObj1.name}</Text>
                         </TouchableOpacity>
-                      </View> 
+                      </View>
                     })
                     : <></>
                 }
               </View>
             </View>
             <View style={styles.btnrow}>
-              {ReminderID?._id !== null && ReminderID?._id !== undefined && ReminderID?._id !== "" ?
-
+              {ReminderID !== null && ReminderID !== undefined && ReminderID !== "" ?
                 <View style={styles.buttonContainer}>
                   <LeftIconButton
-                    showLoader={false}
+                    showLoader={viewLoading}
                     onPress={UpdateReminder}
                     title={'Update'}
                     color={Color.white}
@@ -549,7 +556,7 @@ const AddMyReminders = ({ navigation, route }) => {
                 :
                 < View style={styles.buttonContainer}>
                   <LeftIconButton
-                    showLoader={false}
+                    showLoader={viewLoading}
                     onPress={(e) => { CreateAlerm(e) }}
                     // onPress={CreateAlerm}
                     title={'Save'}
@@ -562,9 +569,10 @@ const AddMyReminders = ({ navigation, route }) => {
                 <LeftIconButton
                   showLoader={false}
                   title={'Discard'}
-                  onPress={() => {
-                    navigation.navigate('AddNew', {});
-                  }}
+                  // onPress={() => {
+                  //   navigation.navigate('AddNew', {});
+                  // }}
+                  onPress={backButtonClick}
                   color={Color.themeColor}
                   backgroundColor={Color.white}
                 />

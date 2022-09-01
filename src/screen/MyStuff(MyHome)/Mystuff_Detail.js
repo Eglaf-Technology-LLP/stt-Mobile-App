@@ -46,11 +46,17 @@ import Loader from '../../components/Loader';
 
 import moment from "moment";
 import { deletemystuff, getMystuffByID } from '../../app/Api/MyStuffApi/api';
+import { Snackbar } from 'react-native-paper';
 
 const Mystuff_Detail = ({ route }) => {
     const [ProductID, setProductID] = useState(route.params.ProductID);
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
-    console.log("auth0Tokeninfo",auth0Tokeninfo)
+    console.log("auth0Tokeninfo", auth0Tokeninfo)
+    const [snackbar, setsnackbar] = React.useState(false);
+
+    const onToggleSnackBar = () => setsnackbar(!snackbar);
+    const onDismissSnackBar = () => setsnackbar(false)
+    const [SnackbarMessage, setSnackbarMessage] = useState('');
     const [isRefresh, SetIsRefresh] = useState(false)
     const {
         openPopover,
@@ -136,25 +142,41 @@ const Mystuff_Detail = ({ route }) => {
     };
 
     const DeleteMyStuff = () => {
-        setViewLoading(true);
+        // setViewLoading(true);
         if (ProductID != null && ProductID != "") {
-            setViewLoading(true);
+            // setViewLoading(true);
             if (user !== null && user !== "" && user !== undefined) {
                 console.log("user=>", user?.id)
-                deletemystuff(user?.id, ProductID, "")
-                    .then((res) => {
-                        console.log("res.data=>", res.data)
-                        setViewLoading(false);
-                        if (res?.data?.responseType === "Success") {
-                            backButtonClick()
-                        }
+                console.log("user=>", user?.id)
+                Alert.alert(
+                    "Delete" + ' ' + ProductDetails?.name,
+                    "Are You Sure Delete" + ' ' + ProductDetails?.name,
+                    [
+                        {
+                            text: "Cancel",
+                            onPress: () => console.log("Cancel Pressed"),
+                            style: "cancel"
+                        },
+                        {
+                            text: "OK", onPress: () =>
+                                deletemystuff(user?.id, ProductID, auth0Tokeninfo?.accessToken)
+                                    .then((res) => {
+                                        console.log("res.data=>", res.data)
+                                        setViewLoading(false);
+                                        if (res?.data?.responseType === "Success") {
+                                            setSnackbarMessage("Your Product is Delete ");
+                                            backButtonClick()
+                                        }
 
-                    })
-                    .catch((err) => {
-                        setViewLoading(false);
-                        Alert.alert(err)
-                        console.log(err)
-                    })
+                                    })
+                                    .catch((err) => {
+                                        setViewLoading(false);
+                                        Alert.alert(err)
+                                        console.log(err)
+                                    })
+                        }
+                    ]
+                );
             }
 
         }
@@ -263,7 +285,7 @@ const Mystuff_Detail = ({ route }) => {
                             </View>
                             <View style={styles.editiconbtn}>
                                 <TouchableOpacity onPress={() => {
-                                    DeleteMyStuff();
+                                    DeleteMyStuff(closePopover());
                                 }}>
                                     <FontAwesome name="trash" size={20} color={Color.red} />
                                 </TouchableOpacity>
@@ -355,20 +377,26 @@ const Mystuff_Detail = ({ route }) => {
 
                                         ProductDetails?.aarticleProductSegment[0]?.articleDocumentList != null ?
                                             ProductDetails?.aarticleProductSegment[0]?.articleDocumentList.map((itemsObj1) => {
-                                                console.log("itemsObj1",itemsObj1)
+                                                console.log("itemsObj1=>", itemsObj1)
                                                 return <View style={styles.slide1}>
                                                     {/* {itemsObj1?.type !== "application/pdf" ? */}
+                                                    {itemsObj1.fileExtension === ".pdf" ?
                                                         <Image
+                                                            source={require('../../assets/Images/pdf.png')}
+                                                            style={styles.docimage}
+                                                        />
+                                                        : <Image
                                                             //source={require('../assets/Images/Product/prod-1.png')}
                                                             source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
                                                             style={styles.docimage}
                                                         />
-                                                        {/* :
-                                                        <Image
+                                                    }
+
+                                                    {/* <Image
                                                             source={require('../assets/Images/pdf.png')}
                                                             style={styles.docimage}
-                                                        /> */}
-                                                    {/* } */}
+                                                        />
+                                                     } */}
                                                 </View>
                                             })
                                             : <>
@@ -518,6 +546,17 @@ const Mystuff_Detail = ({ route }) => {
                     </View>
                 </View>
             </Modal>
+            <Snackbar
+                visible={snackbar}
+                onDismiss={onDismissSnackBar}
+                action={{
+                    label: 'Undo',
+                    onPress: () => {
+                        // Do something
+                    },
+                }}>
+                {SnackbarMessage}
+            </Snackbar>
         </SafeAreaView >
     );
 };

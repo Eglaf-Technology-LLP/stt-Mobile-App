@@ -60,38 +60,22 @@ const MainCategory = ({ route }) => {
   const [searchString, setsearchString] = useState('');
   const [isRefresh, SetIsRefresh] = useState(false)
   const searchHeaderRef = React.useRef(null);
+  const [SnackbarMessage, setSnackbarMessage] = useState('');
   const OnClickMyStuff_Edit = (ProductId) => {
     console.log('OnClickMyStuff_Edit', ProductId)
     // navigation.navigate('SaveProduct', { ProductId })
     navigation.navigate('AddNew', { ProductId })
   }
   const [searchStringProduct, setsearchStringProduct] = useState("");
- const [selectedSubCategoryList, setselectedSubCategoryList] = useState([]);
+  const [selectedSubCategoryList, setselectedSubCategoryList] = useState([]);
   // const [subCategoryList, setSubCategoryList] = useState(WalletId?.subCategoryModelList);
   const [subCategoryList, setSubCategoryList] = useState([]);
-  const SubCategoryModel = () => {
-   if(WalletId?.subCategoryModelList.length>0){
-    let temp = []
-    for(index=0;index<WalletId?.subCategoryModelList.length;index++){
-      let element = WalletId?.subCategoryModelList[index]
-      console.log("element",element)
-      let tep ={
-        _id:element?._id,
-        name:element?.name,
-        ProductList:WalletId?.articleProductList
-      }
-      temp.push(tep)
-    }
-    setSubCategoryList(temp)
-   }
-  }
   const [ProductData, setProductData] = useState([]);
+  const [ProductSubCategory, setProductSubCategory] = useState([]);
   useEffect(() => {
-    GetProductList(WalletId?._id);
-    SubCategoryModel();
+    GetProductList();
     const unsubscribe = navigation.addListener('focus', () => {
-      GetProductList(WalletId?._id);
-      SubCategoryModel();
+      GetProductList();
     });
     return unsubscribe;
   }, []);
@@ -99,6 +83,9 @@ const MainCategory = ({ route }) => {
     GetProductList(WalletId?._id);
 
   }, [selectedSubCategoryList]);
+  // useEffect(() => {
+  //   SubCategoryModel();
+  // }, [ProductData]);
   const handellsubcategory = (item) => {
     // console.log("Item=>", item)
     let subCategoryIds = [...selectedSubCategoryList];
@@ -118,7 +105,7 @@ const MainCategory = ({ route }) => {
     setselectedSubCategoryList(subCategoryIds);
     setSubCategoryList(AllSubCategorylist);
     // console.log('dfygsfdf', AllSubCategorylist)
-    GetProductList();
+    GetProductList(WalletId?._id);
   }
   const DiscardCategory = (item) => {
     // console.log("index=>", item)
@@ -133,21 +120,23 @@ const MainCategory = ({ route }) => {
     });
     setselectedSubCategoryList(subCategoryIds)
     setSubCategoryList(AllCategorylist);
-    GetProductList();
+    GetProductList(WalletId?._id);
   }
-  const GetProductList = async (ID) => {
-    console.log("id", ID)
+  const GetProductList = async () => {
+    // console.log()
     setProductData();
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
       // console.log("user=>", user?.id)
       // console.log("selectedSubCategoryList", selectedSubCategoryList)
-      walletproductdetails(searchStringProduct, user?.id, ID, auth0Tokeninfo?.accessToken, selectedSubCategoryList)
+      walletproductdetails(searchStringProduct, user?.id, WalletId?._id, auth0Tokeninfo?.accessToken, selectedSubCategoryList)
         .then((res) => {
           SetIsRefresh(false)
           setViewLoading(false);
           // console.log("MyWalletres.dataDetails", res.data)
-          setProductData(res.data?.articleProductList);
+          setProductData(res?.data?.articleProductList);
+          setProductSubCategory(res?.data?.subCategoryModelList)
+          SubCategoryModel(res?.data)
           // setSubCategoryList(res.data?.subCategoryModelList)
         })
         .catch((err) => {
@@ -163,12 +152,28 @@ const MainCategory = ({ route }) => {
     }
 
   }
+  const SubCategoryModel = (Item) => {
+    if (Item?.subCategoryModelList?.length > 0) {
+      let temp = []
+      for (index = 0; index < Item?.subCategoryModelList?.length; index++) {
+        let element = Item?.subCategoryModelList[index]
+        console.log("element", element)
+        let tep = {
+          _id: element?._id,
+          name: element?.name,
+          ProductList: Item?.articleProductList
+        }
+        temp.push(tep)
+      }
+      setSubCategoryList(temp)
+    }
+  }
   const DeleteMyStuff = (ProductID) => {
     console.log("PraveenProductDetails", ProductID)
-    setViewLoading(true);
+    // setViewLoading(true);
     if (ProductID?._id != null && ProductID?._id != "") {
-      setViewLoading(true);
       if (user !== null && user !== "" && user !== undefined) {
+        // setViewLoading(true)
         console.log("user=>", user?.id)
         Alert.alert(
           "Delete " + ' ' + ProductID?.articleName,
@@ -187,8 +192,9 @@ const MainCategory = ({ route }) => {
                     setViewLoading(false);
                     if (res?.data?.responseType === "Success") {
                       GetProductList();
+                      // SubCategoryModel()
                       setSnackbarMessage("Your Product is Delete ");
-                      setIssnackbar(true);
+                      setsnackbar(true);
                     }
 
                   })
@@ -201,6 +207,9 @@ const MainCategory = ({ route }) => {
           ]
         );
       }
+    }
+    else {
+      setViewLoading(false)
     }
   }
   const onRefresh = React.useCallback(() => {
@@ -261,7 +270,8 @@ const MainCategory = ({ route }) => {
           </View>
           <View style={styles.alignSpace2}>
             <Ripple style={styles.complainbtn}>
-              <Badge style={styles.bggrey}>{WalletId?.articleProductList?.length}</Badge>
+              {/* <Badge style={styles.bggrey}>{WalletId?.articleProductList?.length}</Badge> */}
+              <Badge style={styles.bggrey}>{ProductData?.length}</Badge>
               <Text style={styles.complaintitletext}>{WalletId?.name}</Text>
             </Ripple>
           </View>
@@ -292,12 +302,12 @@ const MainCategory = ({ route }) => {
               numColumns={2} // set number of columns
               columnWrapperStyle={styles.row} // space them out evenly
               renderItem={({ item }) => (
-               <SavedProductItem
+                <SavedProductItem
                   item={item}
                   // OnClickMystuff_Detail={() => {
                   //   navigation.navigate('QrCode_Detail', {});
                   // }}
-                  onProductClick={OnClickMystuff_Detail} 
+                  onProductClick={OnClickMystuff_Detail}
                   onAlarmClick={(Productid) => {
                     console.log("Productidzdfsfgd", Productid)
                     navigation.navigate('AddMyReminders', { Productid });
@@ -330,7 +340,7 @@ const MainCategory = ({ route }) => {
             // Do something
           },
         }}>
-        Delete Product
+        {SnackbarMessage}
       </Snackbar>
     </SafeAreaView>
   );

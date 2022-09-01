@@ -61,7 +61,7 @@ const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const AddNew = ({ route }) => {
     const [ProductID, setProductID] = useState(route.params.ProductId);
-    console.log("ProductId=>",ProductID)
+    console.log("ProductId=>", ProductID)
     const [OnScanProductDetail, setOnScanProductDetail] = useState(route.params.ProductDetail);
     const navigation = useNavigation();
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
@@ -494,7 +494,7 @@ const AddNew = ({ route }) => {
                     // console.log(err)
                 })
         }
-        else{
+        else {
             setViewLoading(false)
         }
 
@@ -644,8 +644,9 @@ const AddNew = ({ route }) => {
                         fileUploadLablePost(res.data?._id)
                         GetAllArticleSegmentList(res.data?._id);
                         setViewLoading(false)
-                           navigation.navigate('MyStuff');
-                            cleremodel();
+                        //    navigation.navigate('MyStuff');
+                        backButtonClick();
+                        cleremodel();
                     }
                     else {
                         setViewLoading(false);
@@ -723,8 +724,8 @@ const AddNew = ({ route }) => {
             let temp1 = []
             if (StuffFileUploadImage.length > 0) {
                 StuffFileUploadImage?.forEach((item, i) => {
-                    // console.log('item=>', item)
-                    if (item.data !== null && item.data !== undefined && item.data !== "") {
+                    // console.log('item=>', item.data)
+                    if (item.data !== null && item?.data !== undefined && item.data !== "") {
                         let tep = {
                             'path': item.path,
                             'sourceURL': item.path,
@@ -1153,6 +1154,7 @@ const AddNew = ({ route }) => {
                                             }}>
                                             {
                                                 StuffFileUploadImage.map((item, i) => (
+                                                    console.log("Item456=>", item),
                                                     <View style={styles.docslide1} key={i}>
                                                         {ProductID !== null && ProductID !== undefined && ProductID !== "" ?
                                                             <Ripple rippleContainerBorderRadius={100} onPress={() => { DeleteFileUplodImage(item, i) }} style={styles.docslide1deletebtn}>
@@ -1162,8 +1164,12 @@ const AddNew = ({ route }) => {
                                                                 <FontAwesome name="trash" size={20} color={Color.red} />
                                                             </Ripple>}
                                                         {
-                                                            item.type !== "application/pdf" ?
-                                                                item.filePath !== null && item.filePath !== undefined && item.filePath !== "" ?
+                                                            (item.type === "application/pdf" || item.fileExtension === ".pdf") ?
+                                                                <Image
+                                                                    source={require('../assets/Images/pdf.png')}
+                                                                    style={styles.ProductImage}
+                                                                />
+                                                                : item.filePath !== null && item.filePath !== undefined && item.filePath !== "" ?
                                                                     <Image
                                                                         source={{ uri: config.contentUrl.concat("", item.filePath) }}
                                                                         style={styles.dealImage}
@@ -1172,10 +1178,6 @@ const AddNew = ({ route }) => {
                                                                         source={{ uri: Platform.OS === 'ios' ? item.sourceURL : item.path }}
                                                                         style={styles.dealImage}
                                                                     />
-                                                                : <Image
-                                                                    source={require('../assets/Images/pdf.png')}
-                                                                    style={styles.ProductImage}
-                                                                />
                                                         }
                                                         {/* <Image
                                                             source={{ uri: Platform.OS === 'ios' ? item.sourceURL : item.path }}
@@ -1257,11 +1259,12 @@ const AddNew = ({ route }) => {
                                 }
                                 <View style={styles.buttonContainer3}>
                                     <LeftIconButton
-                                        showLoader={viewLoading}
+                                        showLoader={false}
                                         title={'Discard'}
-                                        onPress={() => {
-                                            navigation.navigate('MyStuff', {});
-                                        }}
+                                        // onPress={() => {
+                                        //     navigation.navigate('MyStuff', {});
+                                        // }}
+                                        onPress={backButtonClick}
                                         color={Color.themeColor}
                                         backgroundColor={Color.white}
                                     />
@@ -1705,7 +1708,7 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         marginTop: 0,
         borderRadius: 5,
-        resizeMode:'contain'
+        resizeMode: 'contain'
     },
 
     labelInput: {

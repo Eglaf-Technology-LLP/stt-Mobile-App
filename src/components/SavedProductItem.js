@@ -287,7 +287,7 @@ export const MyReminderItem = props => {
         <View style={{ width: "75%",marginLeft:10 }}>
           <Text style={styles.title}>{item?.name}</Text>
           <Text style={styles.subtitle1}>
-            Birthday Gift : <Text style={styles.subtitletext}>{moment(item.alarmDate).format('DD-MM-YYYY')}</Text>
+             <Text style={styles.subtitletext}>{moment(item.alarmDate).format('DD-MM-YYYY')}</Text>
           </Text>
           <Text style={styles.subtitle1}>
             Category : <Text style={styles.subtitletext}>{item?.articleProductDetail.categorydetail.name}/{item?.articleProductDetail.subCategoryDetail.name}</Text>

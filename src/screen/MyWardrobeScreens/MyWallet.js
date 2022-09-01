@@ -31,11 +31,17 @@ import config from '../../../config';
 // import { set } from 'lodash';
 import { useSelector } from 'react-redux';
 import Loader from '../../components/Loader';
+import { Badge, Snackbar } from 'react-native-paper';
 
 const MyWallet = ({ navigation }) => {
   const backButtonClick = () => {
     navigation.goBack()
   }
+  const [snackbar, setsnackbar] = React.useState(false);
+
+  const onToggleSnackBar = () => setsnackbar(!snackbar);
+  const onDismissSnackBar = () => setsnackbar(false)
+  const [SnackbarMessage, setSnackbarMessage] = useState('');
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const [isRefresh, SetIsRefresh] = useState(false)
   const [viewLoading, setViewLoading] = useState(false);
@@ -83,7 +89,7 @@ const MyWallet = ({ navigation }) => {
     }
     else if (value === "Date") {
       if (ProductDataobj.length > 0) {
-        let Data = ProductDataobj?.sort((a, b) => a?.updatedDate.localeCompare(b?.updatedDate)).reverse() 
+        let Data = ProductDataobj?.sort((a, b) => a?.updatedDate.localeCompare(b?.updatedDate)).reverse()
         setProductList(Data)
       }
     }
@@ -143,7 +149,8 @@ const MyWallet = ({ navigation }) => {
                     setViewLoading(false);
                     if (res?.data?.responseType === "Success") {
                       GetProductList();
-                      setSnackbarMessage("Your Product is Delete ");
+                     setSnackbarMessage("Your Product is Delete ");
+                      setsnackbar(true);
                     }
                   })
                   .catch((err) => {
@@ -300,6 +307,17 @@ const MyWallet = ({ navigation }) => {
           </View>
         </View>
       </Modal>
+      <Snackbar
+        visible={snackbar}
+        onDismiss={onDismissSnackBar}
+        action={{
+          label: 'Undo',
+          onPress: () => {
+            // Do something
+          },
+        }}>
+       { SnackbarMessage}
+      </Snackbar>
     </SafeAreaView>
   );
 };

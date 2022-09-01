@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect , useRef} from 'react';
 import {
   StyleSheet,
   View,
@@ -36,6 +36,8 @@ import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { deleteQrcode, getallQrCodeType, getMyQrcode } from '../../app/Api/QrCodeApi/api';
+
+import QRCode from 'react-native-qrcode-svg';
 const MyQRCode = ({ route }) => {
   const navigation = useNavigation();
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
@@ -59,46 +61,6 @@ const MyQRCode = ({ route }) => {
   const [viewLoadingDelete, setViewLoadingDelete] = useState(false);
   const [ProductData, setProductData] = useState([])
   const [ProductDataTemp, setProductDataTemp] = useState([])
-
-  // const [ProductData1, setProductData1] = useState([
-  //   {
-  //     id: '1',
-  //     SrNo: '1',
-  //     Name: 'My web',
-  //     Type: 'URL',
-  //     Date: '12.02.2021',
-  //     Qrcode: require('../../assets/Images/QRcode.png'),
-  //     onPressQRcode: '',
-  //   },
-  //   {
-  //     id: '2',
-  //     SrNo: '2',
-  //     Name: 'Call to friend',
-  //     Type: 'Call',
-  //     Date: '12.02.2021',
-  //     Qrcode: require('../../assets/Images/QRcode.png'),
-  //   },
-  //   {
-  //     id: '3',
-  //     SrNo: '3',
-  //     Name: 'My web',
-  //     Type: 'URL',
-  //     Date: '12.02.2021',
-  //     Qrcode: require('../../assets/Images/QRcode.png'),
-  //     onPressQRcode: '',
-  //   },
-  //   {
-  //     id: '4',
-  //     SrNo: '4',
-  //     Name: 'My web',
-  //     Type: 'URL',
-  //     Date: '12.02.2021',
-  //     Qrcode: require('../../assets/Images/QRcode.png'),
-  //     onPressQRcode: '',
-  //   },
-  // ]);
-
-
   const [PerPageCount, setPerPageCount] = useState(20);
   const [TotalCount, setTotalCount] = useState(0);
   const [SortColumnType, setSortColumnType] = useState('Desc');
@@ -111,6 +73,7 @@ const MyQRCode = ({ route }) => {
   const [sharehidePass, setshareHidePass] = useState(true);
 
   const [ProductDetalis, setProductDetalis] = useState(null)
+  let svg = useRef(null)
   useEffect(() => {
     GetMyQrcode();
     const unsubscribe = navigation.addListener('focus', () => {
@@ -212,16 +175,6 @@ const MyQRCode = ({ route }) => {
           }
         ]
       );
-      // deleteQrcode(user?.id, PID, "")
-      //   .then((res) => {
-      //     setModalVisible(false);
-      //     console.log("Deleteres=", res.data)
-      //     GetMyQrcode()
-      //   })
-      //   .catch((err) => {
-      //     setViewLoadingDelete(false)
-      //     console.log("My Delete=>", err)
-      //   })
     }
     else {
       setViewLoadingDelete(false);
@@ -270,22 +223,30 @@ const MyQRCode = ({ route }) => {
     }
 
   }
-  const onShare = async () => {
+ 
+
+  const onShare = async (Url) => {
+    console.log("onshere", Url)
     try {
       const result = await Share.share({
-        message: 'Share STT App ',
+        message: Url,
       });
+      console.log(result)
       if (result.action === Share.sharedAction) {
         if (result.activityType) {
+          console.log(250)
           // shared with activity type of result.activityType
         } else {
           // shared
+          console.log(254)
         }
       } else if (result.action === Share.dismissedAction) {
         // dismissed
+        console.log(258)
       }
     } catch (error) {
       alert(error.message);
+      console.log("error", error)
     }
   };
   return (
@@ -402,9 +363,9 @@ const MyQRCode = ({ route }) => {
                 // item.qrCodeTypeDetail.map((Itembj) => {
                 //   console.log("Itembj=>400", Itembj)
                 // }),
-                < Qrcodeitem onPressQRcode={onPressQRcode} item={item} index={index} />
+                <Qrcodeitem onPressQRcode={onPressQRcode} item={item} index={index} />
               )}
-            keyExtractor={({ item }, index) => index.toString()}
+              keyExtractor={({ item }, index) => index.toString()}
             />
           </View>
 
@@ -426,10 +387,25 @@ const MyQRCode = ({ route }) => {
               <View style={styles.modalcontant}>
                 <Text style={styles.linktext}>{ProductDetalis?.name}</Text>
                 <View style={styles.qrimg}>
-                  <Image
+                  {/* <Image
                     source={require('../../assets/Images/QRcode.png')}
                     style={styles.QRCodeImage}
+                  /> */}
+                  <QRCode
+                    value={ProductDetalis?.codeString}
+                    size={160}
+                    getRef={(ref) => (svg = ref)}
                   />
+                  {/* {Qrcodetypedata !== null && Qrcodetypedata !== undefined ?
+                    <QRCode
+                      value={Qrcodetypedata?.codeString}
+                      size={160}
+                    />
+                    : <QRCode
+                      value={items?.codeString}
+                      size={160}
+                    />
+                  } */}
                 </View>
                 <View style={styles.iconbtnposition}>
                   <View style={styles.editdeletecontainer}>
@@ -470,7 +446,8 @@ const MyQRCode = ({ route }) => {
                   <View style={styles.buttonContainer3}>
                     <LeftIconButton
                       title={'share'}
-                      onPress={onShare}
+                      // onPress={onShare}
+                      onPress={(e) => {onShare(ProductDetalis?.codeString) }}
                       showLoader={false}
                       icon={sharehidePass ? 'sharealt' : 'sharealt'}
                       backgroundColor={sharehidePass ? Color.greybtn : Color.greybtn}

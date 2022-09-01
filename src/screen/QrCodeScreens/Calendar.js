@@ -1,4 +1,4 @@
-import React, { useState,useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   StyleSheet,
   View,
@@ -33,8 +33,9 @@ import FontAwesome from 'react-native-vector-icons/FontAwesome';
 // import {set} from 'react-native-reanimated';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
-import { getQrcodestring, qrcodeTypesave, updateqrcodeTypestring ,qrcodeTypeUpdate} from '../../app/Api/QrCodeApi/api';
+import { getQrcodestring, qrcodeTypesave, updateqrcodeTypestring, qrcodeTypeUpdate } from '../../app/Api/QrCodeApi/api';
 import { baseURL } from '../../../config';
+import QRCode from 'react-native-qrcode-svg';
 const Calendar = ({ route }) => {
   const { items } = route.params;
   const navigation = useNavigation();
@@ -73,7 +74,7 @@ const Calendar = ({ route }) => {
   const toggleModal = () => {
     setModalVisible(!isModalVisible);
   };
-useEffect(() => {
+  useEffect(() => {
     QrcodeDetalis();
     const unsubscribe = navigation.addListener('focus', () => {
       QrcodeDetalis();
@@ -177,13 +178,13 @@ useEffect(() => {
         "Organization": "",
         "Address": "",
         "Email": "",
-        "isAllDays":toggleCheckBox,
+        "isAllDays": toggleCheckBox,
         "IsMobileApp": true
 
       }
       console.log("qrcodeTypeModel ,", JSON.stringify(qrcodeTypeModel))
       setViewLoading(true)
-      qrcodeTypesave(qrcodeTypeModel, user?.id,auth0Tokeninfo?.accessToken)
+      qrcodeTypesave(qrcodeTypeModel, user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log("qrcodeType=>", res.data)
           if (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "") {
@@ -204,7 +205,8 @@ useEffect(() => {
 
   const Qrcodestringadd = (PID) => {
 
-    let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID;
+    // let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID;
+    let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID + '&render=details&maptarget=personal';
     let Qrcodestring = {
       _id: PID,
       UserCompanyID: user?.id,
@@ -268,7 +270,7 @@ useEffect(() => {
       }
 
       let qrcodeTypeModel = {
-        "_id":items?._id,
+        "_id": items?._id,
         "UserCompanyID": user?.id,
         "QrCodeType": "Calendar",
         "TargetType": "personalqrcode",
@@ -290,13 +292,13 @@ useEffect(() => {
         "Organization": "",
         "Address": "",
         "Email": "",
-        "isAllDays":toggleCheckBox,
+        "isAllDays": toggleCheckBox,
         "IsMobileApp": true
 
       }
       console.log("qrcodeTypeModel ,", JSON.stringify(qrcodeTypeModel))
       setViewLoading(true)
-      qrcodeTypeUpdate(qrcodeTypeModel, user?.id ,items?._id,auth0Tokeninfo?.accessToken)
+      qrcodeTypeUpdate(qrcodeTypeModel, user?.id, items?._id, auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log("qrcodeType=>", res.data)
           if (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "") {
@@ -436,7 +438,7 @@ useEffect(() => {
             </View>
           </View>
           <View style={styles.ColInput1}>
-          {items?._id !== null && items?._id !== undefined && items?._id !== "" ?
+            {items?._id !== null && items?._id !== undefined && items?._id !== "" ?
               <View style={styles.buttonContainer}>
                 <LeftIconButton
                   title={'Update QR Code'}
@@ -459,14 +461,24 @@ useEffect(() => {
             }
           </View>
           {
-            (Qrcodetypedata !== null && Qrcodetypedata !== undefined) || (items !== null && items !== undefined && items !== "")?
+            (Qrcodetypedata !== null && Qrcodetypedata !== undefined) || (items !== null && items !== undefined && items !== "") ?
               <View style={styles.bgModal}>
                 <View style={styles.ModalBody}>
                   <View style={styles.qrbackground}>
-                    <Image
+                    {/* <Image
                       source={require('../../assets/Images/QRcode.png')}
                       style={styles.QRCodeImage}
-                    />
+                    /> */}
+                    {Qrcodetypedata !== null && Qrcodetypedata !== undefined ?
+                      <QRCode
+                        value={Qrcodetypedata?.codeString}
+                        size={160}
+                      />
+                      : <QRCode
+                        value={items?.codeString}
+                        size={160}
+                      />
+                    }
                   </View>
                 </View>
                 <View style={styles.btnrow}>

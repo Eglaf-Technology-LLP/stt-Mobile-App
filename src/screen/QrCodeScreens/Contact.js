@@ -23,7 +23,7 @@ import Entypo from 'react-native-vector-icons/Entypo';
 import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
-
+import QRCode from 'react-native-qrcode-svg';
 const Contact = ({ navigation }) => {
   const backButtonClick = () => {
     navigation.goBack()
@@ -111,6 +111,16 @@ const Contact = ({ navigation }) => {
                   source={require('../../assets/Images/QRcode.png')}
                   style={styles.QRCodeImage}
                 />
+                {/* {Qrcodetypedata !== null && Qrcodetypedata !== undefined ?
+                      <QRCode
+                        value={Qrcodetypedata?.codeString}
+                        size={160}
+                      />
+                      : <QRCode
+                        value={items?.codeString}
+                        size={160}
+                      />
+                    } */}
               </View>
             </View>
             <View style={styles.btnrow}>

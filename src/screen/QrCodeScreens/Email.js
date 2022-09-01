@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   TextInput,
   SafeAreaView,
+  Share,
 } from 'react-native';
 // styles
 import MainStyle from '../../Style/Styles';
@@ -28,6 +29,7 @@ import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { getQrcodestring, qrcodeTypesave, qrcodeTypeUpdate, updateqrcodeTypestring } from '../../app/Api/QrCodeApi/api';
 import { baseURL } from '../../../config';
+import QRCode from 'react-native-qrcode-svg';
 const Email = ({ route }) => {
 
   const { items } = route.params;
@@ -124,7 +126,7 @@ const Email = ({ route }) => {
       }
       console.log("qrcodeTypeModel ,", JSON.stringify(qrcodeTypeModel))
       setViewLoading(true)
-      qrcodeTypesave(qrcodeTypeModel, user?.id,auth0Tokeninfo?.accessToken)
+      qrcodeTypesave(qrcodeTypeModel, user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log("qrcodeType=>", res.data)
           if (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "") {
@@ -141,7 +143,8 @@ const Email = ({ route }) => {
   };
   const Qrcodestringadd = (PID) => {
 
-    let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID;
+    // let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID;
+    let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID + '&render=details&maptarget=personal';
     let Qrcodestring = {
       _id: PID,
       UserCompanyID: user?.id,
@@ -196,9 +199,15 @@ const Email = ({ route }) => {
         setMyEmail("Please fill Email address")
         return;
       }
-
+      let id = "";
+      if (Qrcodetypedata?._id !== null && Qrcodetypedata?._id !== "" && Qrcodetypedata?._id !== undefined) {
+        id = Qrcodetypedata?._id;
+      }
+      else {
+        id = items?._id;
+      }
       let qrcodeTypeModelUpdate = {
-        "_id": items?._id,
+        "_id": id,
         "UserCompanyID": user?.id,
         "QrCodeType": "Email",
         "TargetType": "personalqrcode",
@@ -225,7 +234,7 @@ const Email = ({ route }) => {
       }
       console.log("qrcodeTypeModel ,", JSON.stringify(qrcodeTypeModelUpdate))
       setViewLoading(true)
-      qrcodeTypeUpdate(qrcodeTypeModelUpdate, user?.id, items._id, auth0Tokeninfo?.accessToken)
+      qrcodeTypeUpdate(qrcodeTypeModelUpdate, user?.id, id, auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log("qrcodeTypeUpdate=>", res.data)
           setViewLoading(false)
@@ -246,6 +255,29 @@ const Email = ({ route }) => {
     }
 
   }
+  const onShare = async (Url) => {
+    console.log("onshere", Url)
+    try {
+      const result = await Share.share({
+        message: Url,
+      });
+      console.log(result)
+      if (result.action === Share.sharedAction) {
+        if (result.activityType) {
+          console.log(250)
+          // shared with activity type of result.activityType
+        } else {
+          // shared
+          console.log(254)
+        }
+      } else if (result.action === Share.dismissedAction) {
+        // dismissed
+        console.log(258)
+      }
+    } catch (error) {
+      alert(error.message);
+    }
+  };
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
       <ScrollView>
@@ -306,7 +338,7 @@ const Email = ({ route }) => {
           <View style={styles.ColInput1}>
             <View style={styles.buttonContainer}>
               {
-                (items !== null && items !== undefined && items !== "") ?
+                (Qrcodetypedata?._id !== null && Qrcodetypedata?._id !== undefined) || (items?._id !== null && items?._id !== undefined && items?._id !== "") ?
                   <LeftIconButton
                     title={'Update QR Code'}
                     color={Color.white}
@@ -331,10 +363,21 @@ const Email = ({ route }) => {
               <View style={styles.bgModal}>
                 <View style={styles.ModalBody}>
                   <View style={styles.qrbackground}>
-                    <Image
+                    {/* <Image
                       source={require('../../assets/Images/QRcode.png')}
                       style={styles.QRCodeImage}
-                    />
+                    /> */}
+
+                    {Qrcodetypedata !== null && Qrcodetypedata !== undefined ?
+                      <QRCode
+                        value={Qrcodetypedata?.codeString}
+                        size={160}
+                      />
+                      : <QRCode
+                        value={items?.codeString}
+                        size={160}
+                      />
+                    }
                   </View>
                 </View>
                 <View style={styles.btnrow}>

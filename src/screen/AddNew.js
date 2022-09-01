@@ -61,6 +61,7 @@ const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const AddNew = ({ route }) => {
     const [ProductID, setProductID] = useState(route.params.ProductId);
+    console.log("ProductId=>",ProductID)
     const [OnScanProductDetail, setOnScanProductDetail] = useState(route.params.ProductDetail);
     const navigation = useNavigation();
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
@@ -78,8 +79,8 @@ const AddNew = ({ route }) => {
     const [CategoryError, setCategory] = useState('');
     const [StuffRemark, setStuffRemark] = useState('');
     const [StuffRemarkError, setStuffRemarkError] = useState('');
-    const [StuffPrice, setStuffPrice] = useState('');
-    const [StuffPriceError, setStuffPriceError] = useState(0);
+    const [StuffPrice, setStuffPrice] = useState('0');
+    const [StuffPriceError, setStuffPriceError] = useState('');
     const [StuffPurchaseDate, setStuffPurchaseDate] = useState(moment(new Date()).format('DD-MM-YYYY'));
     const [StuffExpiryDate, setStuffExpiryDate] = useState(moment(new Date()).format('DD-MM-YYYY'));
     const [finalStuffPurchaseDate, setFinalStuffPurchaseDate] = useState(moment(new Date()));
@@ -114,9 +115,12 @@ const AddNew = ({ route }) => {
     });
     useEffect(() => {
         GetCurrencyList();
-        GetProductDetlis(ProductID);
+        // GetProductDetlis(ProductID);
         OnScanProduct()
     }, []);
+    useEffect(() => {
+        GetProductDetlis(ProductID);
+    }, [ProductID]);
     const GoAddMyReminder = (Productid) => {
         navigation.navigate('AddMyReminders', { Productid });
     }
@@ -360,10 +364,10 @@ const AddNew = ({ route }) => {
     }
     const fileUploadLablePost = (LabelIDObj) => {
         let retval = true;
-        if (StuffImage === null || StuffImage === undefined || StuffImage === "") {
-            setStuffImageError('Please Select Image')
-            retval = false;
-        }
+        // if (StuffImage === null || StuffImage === undefined || StuffImage === "") {
+        //     setStuffImageError('Please Select Image')
+        //     retval = false;
+        // }
         if (retval === true) {
             let temp = []
             let temp1 = []
@@ -479,6 +483,7 @@ const AddNew = ({ route }) => {
                         // DocumentImageUploadPost(res.data?._id)
                         // cleremodel()
                         setViewLoading(false)
+                        setProductID(res.data?._id)
                     }
                     else {
                         setViewLoading(false);
@@ -1233,7 +1238,7 @@ const AddNew = ({ route }) => {
                                 {ProductID !== null && ProductID !== undefined && ProductID !== '' ?
                                     <View style={styles.buttonContainer3}>
                                         <LeftIconButton
-                                            showLoader={false}
+                                            showLoader={viewLoading}
                                             title={'Update'}
                                             color={Color.white}
                                             backgroundColor={Color.themeColor}
@@ -1242,7 +1247,7 @@ const AddNew = ({ route }) => {
                                     </View>
                                     : <><View style={styles.buttonContainer3}>
                                         <LeftIconButton
-                                            showLoader={false}
+                                            showLoader={viewLoading}
                                             title={'SAVE'}
                                             color={Color.white}
                                             backgroundColor={Color.themeColor}
@@ -1252,7 +1257,7 @@ const AddNew = ({ route }) => {
                                 }
                                 <View style={styles.buttonContainer3}>
                                     <LeftIconButton
-                                        showLoader={false}
+                                        showLoader={viewLoading}
                                         title={'Discard'}
                                         onPress={() => {
                                             navigation.navigate('MyStuff', {});

@@ -25,8 +25,10 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
-import { getQrcodestring, qrcodeTypesave, updateqrcodeTypestring ,qrcodeTypeUpdate} from '../../app/Api/QrCodeApi/api';
+import { getQrcodestring, qrcodeTypesave, updateqrcodeTypestring, qrcodeTypeUpdate } from '../../app/Api/QrCodeApi/api';
 import { baseURL } from '../../../config';
+
+import QRCode from 'react-native-qrcode-svg';
 const Url = ({ route }) => {
   const { items } = route.params;
   console.log('items', items)
@@ -106,7 +108,7 @@ const Url = ({ route }) => {
       }
       console.log("qrcodeTypeModel ,", JSON.stringify(qrcodeTypeModel))
       setViewLoading(true)
-      qrcodeTypesave(qrcodeTypeModel, user?.id,auth0Tokeninfo?.accessToken)
+      qrcodeTypesave(qrcodeTypeModel, user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log("qrcodeType=>", res.data)
           if (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "") {
@@ -296,15 +298,25 @@ const Url = ({ route }) => {
             }
           </View>
           {
-            (Qrcodetypedata !== null && Qrcodetypedata !== undefined) || (items !== null && items !== undefined && items !== "")?
+            (Qrcodetypedata !== null && Qrcodetypedata !== undefined) || (items !== null && items !== undefined && items !== "") ?
 
               <View style={styles.bgModal}>
                 <View style={styles.ModalBody}>
                   <View style={styles.qrbackground}>
-                    <Image
+                    {/* <Image
                       source={require('../../assets/Images/QRcode.png')}
                       style={styles.QRCodeImage}
-                    />
+                    /> */}
+
+                    {Qrcodetypedata !== null && Qrcodetypedata !== undefined ?
+                      <QRCode
+                        value={Qrcodetypedata?.codeString}
+                      />
+                      : <QRCode
+                        value={items?.codeString}
+                      />
+                    }
+
                   </View>
                 </View>
                 <View style={styles.btnrow}>

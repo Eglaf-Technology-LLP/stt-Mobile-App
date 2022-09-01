@@ -6,6 +6,7 @@ import {
   SafeAreaView,
   Text,
   TouchableOpacity,
+  RefreshControl
 } from 'react-native';
 import {ScrollView} from 'react-native-gesture-handler';
 // Styles
@@ -25,17 +26,64 @@ import Ripple from 'react-native-material-ripple';
 import {LeftIconButton} from '../components/Button';
 
 import {Provider} from 'react-native-paper';
+import { useSelector } from 'react-redux';
+import { getDataSequrity } from '../app/Api/Setting/api';
+import RNFetchBlob from 'rn-fetch-blob';
+import RenderHtml from 'react-native-render-html';
 const DataSecurity = ({route, navigation}) => {
+  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
+  console.log("kjxkjgxlcvb=>", auth0Tokeninfo)
+  const [viewLoading, setViewLoading] = useState(false);
+  const [isRefresh, SetIsRefresh] = useState(false)
+  const [DataSequrityDetail, setDataSequrityDetail] = useState('');
 
   const backButtonClick = () => {
-
-    navigation.goBack()
+ navigation.goBack()
+  }
+  useEffect(() => {
+    let isMounted = true;
+    GetSequrity();
+    const unsubscribe = navigation.addListener('focus', () => {
+      GetSequrity();
+    });
+    return () => {
+      unsubscribe;
+      isMounted = false;
+    }
+  }, []);
+  const GetSequrity = () => {
+    if (user !== null && user !== "" && user !== undefined) {
+      setViewLoading(true);
+      getDataSequrity(user?.id, 'DataSecurity', auth0Tokeninfo?.accessToken)
+        .then((res) => {
+          console.log("Aboutus=>",res?.data)
+          setDataSequrityDetail(res?.data);
+          SetIsRefresh(false)
+          setViewLoading(false);
+        })
+        .catch((err) => {
+          setViewLoading(false);
+          SetIsRefresh(false)
+          setDataSequrityDetail('');
+          console.log("Aboutus=>", err.data)
+        })
+    }
 
   }
+  const onRefresh = React.useCallback(() => {
+    GetSequrity();
+  }, []);
   return (
     <Provider>
       <SafeAreaView style={MainStyle.safeAreaView}>
-        <ScrollView>
+        <ScrollView
+        refreshControl={
+          <RefreshControl
+            // enabled={true}
+            refreshing={isRefresh}
+            onRefresh={onRefresh}
+          />
+        }>
           <View style={styles.header}>
             <Ripple
               style={styles.backarrow}
@@ -52,22 +100,29 @@ const DataSecurity = ({route, navigation}) => {
           <View style={styles.contentView}>
             <View style={styles.TitleView}>
               <View>
-                <Text style={styles.MainHeading}>Be Safe. Be Vilgilant</Text>
+                {/* <Text style={styles.MainHeading}>Be Safe. Be Vilgilant</Text>
                 <Text style={styles.MainSubHeading}>
                   Please do not share your Wallet password, Credit/Debit card
                   pin, other confidential information with anyone even if he/she
                   claims to be from STTAPP. We advise our customers to
                   completely ignore such communications & report to us at
                   <Text style={styles.MainHeading}> cybercell@STTAPP.com</Text>
-                </Text>
+                </Text> */}
+                {DataSequrityDetail?._id !== null || DataSequrityDetail?._id !== undefined || DataSequrityDetail?._id !== "" ?
+            <View>
+              <RenderHtml
+               source={{ html: DataSequrityDetail?.fullDescription }}
+              />
+             </View>
+            : <></>}
               </View>
               <View>
-                <Text style={styles.MainHeading}>Disclaimers</Text>
+                {/* <Text style={styles.MainHeading}>Disclaimers</Text>
                 <Text style={styles.MainSubHeading}>
                   STTApp is a transparent and ethical application & expects that
                   its ethics and values are intentionally upheld all across.
                   STTApp is bound by the relevant law of the land.
-                </Text>
+                </Text> */}
               </View>
             </View>
 

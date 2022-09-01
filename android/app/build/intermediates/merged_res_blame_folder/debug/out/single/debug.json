@@ -200,6 +200,10 @@
         "source": "D:\\github\\SttNew\\stt-Mobile-App\\android\\app\\src\\main\\res\\drawable-mdpi\\src_assets_images_sttlogo.png"
     },
     {
+        "merged": "D:\\github\\SttNew\\stt-Mobile-App\\android\\app\\build\\intermediates\\res\\merged\\debug\\drawable-mdpi_src_assets_images_noimages.png.flat",
+        "source": "D:\\github\\SttNew\\stt-Mobile-App\\android\\app\\src\\main\\res\\drawable-mdpi\\src_assets_images_noimages.png"
+    },
+    {
         "merged": "D:\\github\\SttNew\\stt-Mobile-App\\android\\app\\build\\intermediates\\res\\merged\\debug\\drawable-mdpi_src_assets_images_c2.png.flat",
         "source": "D:\\github\\SttNew\\stt-Mobile-App\\android\\app\\src\\main\\res\\drawable-mdpi\\src_assets_images_c2.png"
     },

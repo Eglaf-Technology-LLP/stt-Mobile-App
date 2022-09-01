@@ -1534,6 +1534,7 @@ drawable src_assets_images_know3
 drawable src_assets_images_login
 drawable src_assets_images_login1
 drawable src_assets_images_mastercard
+drawable src_assets_images_noimages
 drawable src_assets_images_noproduct
 drawable src_assets_images_pdf
 drawable src_assets_images_planeimg

@@ -50,7 +50,7 @@ const MainCategory = ({ route }) => {
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const [WalletId, setWalletId] = useState(route.params.WalletProductDetails);
   // const [WalletProduct, setWalletProduct] = useState(WalletProductDetails?.articleProductList);
-  // console.log('ReminderId=>', WalletId)
+  console.log('ReminderId=>', WalletId)
   const [snackbar, setsnackbar] = React.useState(false);
 
   const onToggleSnackBar = () => setsnackbar(!snackbar);
@@ -261,7 +261,7 @@ const MainCategory = ({ route }) => {
           </View>
           <View style={styles.alignSpace2}>
             <Ripple style={styles.complainbtn}>
-              <Badge style={styles.bggrey}>{ProductData?.length}</Badge>
+              <Badge style={styles.bggrey}>{WalletId?.articleProductList?.length}</Badge>
               <Text style={styles.complaintitletext}>{WalletId?.name}</Text>
             </Ripple>
           </View>

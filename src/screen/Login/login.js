@@ -231,7 +231,7 @@ const login = ({ route }) => {
                                     }}
                                 />
                             </View>
-                            <View style={styles.SectionStyle}>
+                            {/* <View style={styles.SectionStyle}>
                                 <TextInput
                                     editable={false}
                                     value={userEmail}
@@ -275,14 +275,14 @@ const login = ({ route }) => {
                                 <Text style={styles.errorTextStyle}>
                                     {errortext}
                                 </Text>
-                            ) : null}
+                            ) : null} */}
                             <TouchableOpacity
                                 style={styles.buttonStyle}
                                 activeOpacity={0.5}
                                 //onPress={handleSubmitPress}
                                 onPress={AuthoLogin}
                             >
-                                <Text style={styles.buttonTextStyle}>LOGIN</Text>
+                                <Text style={styles.buttonTextStyle}>Auth LOGIN</Text>
                             </TouchableOpacity>
                             {/* <TouchableOpacity
                                 style={styles.buttonStyle}
@@ -293,12 +293,12 @@ const login = ({ route }) => {
                                 <Text style={styles.buttonTextStyle}>Logout</Text>
                             </TouchableOpacity> */}
 
-                            <Text
+                            {/* <Text
                                 style={styles.registerTextStyle}
-                            // onPress={() => navigation.navigate('RegisterScreen')}
+                             onPress={() => navigation.navigate('RegisterScreen')}
                             >
                                 New Here ? Register
-                            </Text>
+                            </Text> */}
                         </KeyboardAvoidingView>
                     </View>
                 </ScrollView>

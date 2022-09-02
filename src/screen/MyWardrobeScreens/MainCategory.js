@@ -215,7 +215,7 @@ const MainCategory = ({ route }) => {
   const onRefresh = React.useCallback(() => {
     // SetIsRefresh(true)
     setselectedSubCategoryList([]);
-    GetProductList(WalletId?._id);
+    GetProductList();
     SubCategoryModel()
     DiscardCategory()
   }, []);

@@ -89,7 +89,9 @@ const MyWallet = ({ navigation }) => {
     }
     else if (value === "Date") {
       if (ProductDataobj.length > 0) {
+        console.log("ProductDataobj=>,",ProductDataobj)
         let Data = ProductDataobj?.sort((a, b) => a?.updatedDate.localeCompare(b?.updatedDate)).reverse()
+        console.log("ProductDataobj2=>,",Data)
         setProductList(Data)
       }
     }

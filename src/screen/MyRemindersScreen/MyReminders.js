@@ -50,6 +50,11 @@ const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const MyReminders = ({ navigation }) => {
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
+  const [snackbar, setsnackbar] = React.useState(false);
+
+  const onToggleSnackBar = () => setsnackbar(!snackbar);
+  const onDismissSnackBar = () => setsnackbar(false)
+  const [SnackbarMessage, setSnackbarMessage] = useState('');
   const backButtonClick = () => {
     navigation.goBack()
   }
@@ -102,6 +107,7 @@ const MyReminders = ({ navigation }) => {
   const searchHeaderRef = React.useRef(null);
   //   List
   const [ReminderList, setReminderList] = useState([]);
+  const [ReminderListTemp, setReminderListTemp] = useState([]);
   const GoAddReminder = (ReminderId) => {
     navigation.navigate('AddMyReminders', { ReminderId });
   }
@@ -161,7 +167,7 @@ const MyReminders = ({ navigation }) => {
       setSelectedAllCategory(true);
       let AllCategorylist = [...CategoryList];
       AllCategorylist.map((items) => {
-        CategoryIds.push(items.id);
+        CategoryIds.push(items._id);
         items.isDeleted = true;
       });
       setselectedCategoryList(CategoryIds);
@@ -180,6 +186,14 @@ const MyReminders = ({ navigation }) => {
   const ApplyCategory = () => {
     GetReminderList();
     setVisible(false);
+  }
+  const FilterByDate = () => {
+    let ProductDataobj = [...ReminderList]
+    console.log("ProductDataobj", ProductDataobj)
+    if (ProductDataobj.length > 0) {
+      let Data = ProductDataobj?.sort((a, b) => a?.alarmDate.localeCompare(b?.alarmDate)).reverse()
+      setReminderList(Data)
+    }
   }
   const DiscardCategory = () => {
     let EmptyArray = [];
@@ -203,6 +217,7 @@ const MyReminders = ({ navigation }) => {
           setViewLoading(false);
           console.log("My Stuff res.data-", res.data)
           setReminderList(res.data);
+          setReminderListTemp(res.data)
         })
         .catch((err) => {
           setViewLoading(false);
@@ -243,6 +258,7 @@ const MyReminders = ({ navigation }) => {
                     if (res?.data?.responseType === "Success") {
                       GetReminderList();
                       setSnackbarMessage("Your Product is Delete ");
+                      setsnackbar(true);
                     }
                   })
                   .catch((err) => {
@@ -279,6 +295,9 @@ const MyReminders = ({ navigation }) => {
         // ]}
         onClear={() => {
           console.log(`Clearing input!`);
+          // setsearchStringProduct("");
+          let ProductDataobj = [...ReminderListTemp]
+          setReminderList(ProductDataobj)
         }}
         // onGetAutocompletions={async text => {
         //   if (text) {
@@ -295,14 +314,30 @@ const MyReminders = ({ navigation }) => {
         //   }
         // }}
 
+        // onGetAutocompletions={async text => {
+        //   if (text) {
+        //     setsearchStringProduct(text);
+        //    return ;
+        //   } else {
+        //     let AllProductList = [...ReminderList]
+        //     setProductList(AllProductList)
+        //   }
+        // }}
         onGetAutocompletions={async text => {
-          setReminderList([]);
           if (text) {
-            setsearchStringProduct(text);
-            // await GetReminderList();
-            return ReminderList[1];
+            let ProductDataobj = [...ReminderList]
+            const results = ProductDataobj.filter((user) => {
+              console.log("user=>", user)
+              return user.name.toLowerCase().startsWith(text.toLowerCase());
+            });
+            setReminderList(results)
+            return;
           } else {
-            return [];
+            console.log("text", text)
+            let ProductDataobj = [...ReminderListTemp]
+            setReminderList(ProductDataobj)
+            return;
+
           }
         }}
       />
@@ -360,7 +395,7 @@ const MyReminders = ({ navigation }) => {
                   onClose={closePopover}
                   fromRect={popoverAnchorRect}
                   supportedOrientations={['portrait', 'landscape']}>
-                  <TouchableOpacity style={styles.alignItems}>
+                  <TouchableOpacity style={styles.alignItems} onPress={() => { FilterByDate(); closePopover(); }}>
                     <MaterialCommunityIcons
                       name="sort"
                       size={20}
@@ -495,6 +530,17 @@ const MyReminders = ({ navigation }) => {
           </View>
         </View>
       </Modal> */}
+      <Snackbar
+        visible={snackbar}
+        onDismiss={onDismissSnackBar}
+        action={{
+          label: 'Undo',
+          onPress: () => {
+            // Do something
+          },
+        }}>
+        {SnackbarMessage}
+      </Snackbar>
     </SafeAreaView>
   );
 };

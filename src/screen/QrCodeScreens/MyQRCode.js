@@ -1,4 +1,4 @@
-import React, { useState, useEffect , useRef} from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   StyleSheet,
   View,
@@ -8,15 +8,21 @@ import {
   TextInput,
   SafeAreaView,
   FlatList,
-  Alert
+  Alert,
+  Share,
+  Clipboard,
+  Platform,
+  PermissionsAndroid,
+  ToastAndroid
 } from 'react-native';
+
 // styles
 import MainStyle from '../../Style/Styles';
 import { ScrollView } from 'react-native-gesture-handler';
 import { Button, RadioButton } from 'react-native-paper';
 import Modal from 'react-native-modal';
 import Ripple from 'react-native-material-ripple';
-import ReactBasicTable from 'react-basic-table';
+
 import { Popover, usePopover } from 'react-native-modal-popover';
 // Constants
 import { Color, SIZES } from '../../constants/Constants';
@@ -25,7 +31,7 @@ import {
   LeftIconButton,
   TextButton,
   RoundIconButton,
-  Share,
+  // Share,
 } from '../../components/Button';
 import { Qrcodeitem } from '../../components/Items';
 // iconsList
@@ -36,8 +42,13 @@ import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { deleteQrcode, getallQrCodeType, getMyQrcode } from '../../app/Api/QrCodeApi/api';
-
+// import Clipboard from '@react-native-clipboard/clipboard';
+// import Clipboard from '@react-native-community/clipboard'
 import QRCode from 'react-native-qrcode-svg';
+import RNFetchBlob from 'rn-fetch-blob';
+import moment from 'moment';
+// import {useClipboard} from '@react-native-community/clipboard';
+
 const MyQRCode = ({ route }) => {
   const navigation = useNavigation();
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
@@ -45,7 +56,7 @@ const MyQRCode = ({ route }) => {
     navigation.goBack()
   }
   const [isModalVisible, setModalVisible] = useState(false);
-
+  // const [data, setString] = useClipboard();
   const {
     openPopover,
     closePopover,
@@ -73,6 +84,7 @@ const MyQRCode = ({ route }) => {
   const [sharehidePass, setshareHidePass] = useState(true);
 
   const [ProductDetalis, setProductDetalis] = useState(null)
+
   let svg = useRef(null)
   useEffect(() => {
     GetMyQrcode();
@@ -223,8 +235,52 @@ const MyQRCode = ({ route }) => {
     }
 
   }
- 
 
+  const onitemDownload = async () => {
+    try {
+
+      // if (Platform.OS === "android" &&
+      //   !(await hasAndroidPermission())) {
+      //   return;
+      // }
+      const { config, fs } = RNFetchBlob;
+      let PictureDir = fs.dirs.DownloadDir;
+      // console.log("PictureDir", fs.dirs)
+      const file_path = PictureDir + `/URL${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
+      svg.toDataURL((data) => {
+        // console.log("data ", data)
+        fs.createFile(file_path, data, 'base64')
+          .then((rep) => {
+            console.log("rep", rep)
+            // let savestring = 'QRCode saved to ' + rep ;
+            // CameraRoll.save(file_path, 'photo')
+            ToastAndroid.show("QRCode saved ", ToastAndroid.LONG);
+            // alert(JSON.stringify(rep));
+          })
+          .catch((error) => {
+            console.log("error-303", JSON.stringify(error))
+            alert(JSON.stringify(error));
+          });
+      });
+
+    } catch (error) {
+      console.log("error=", error)
+    }
+
+  }
+  const hasAndroidPermission = async () => {
+    const permission =
+      PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE;
+
+    const hasPermission =
+      await PermissionsAndroid.check(permission);
+    if (hasPermission) {
+      return true;
+    }
+
+    const status = await PermissionsAndroid.request(permission);
+    return status === 'granted';
+  }
   const onShare = async (Url) => {
     console.log("onshere", Url)
     try {
@@ -248,6 +304,15 @@ const MyQRCode = ({ route }) => {
       alert(error.message);
       console.log("error", error)
     }
+  };
+
+  const writeToClipboard = (url) => {
+    //To copy the text to clipboard
+    console.log("rajnai", url)
+    Clipboard.setString(url);
+    ToastAndroid.show("QRCode Url Copied to Clipboard", ToastAndroid.LONG);
+    // Clipboard.setString('')
+    
   };
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
@@ -396,16 +461,6 @@ const MyQRCode = ({ route }) => {
                     size={160}
                     getRef={(ref) => (svg = ref)}
                   />
-                  {/* {Qrcodetypedata !== null && Qrcodetypedata !== undefined ?
-                    <QRCode
-                      value={Qrcodetypedata?.codeString}
-                      size={160}
-                    />
-                    : <QRCode
-                      value={items?.codeString}
-                      size={160}
-                    />
-                  } */}
                 </View>
                 <View style={styles.iconbtnposition}>
                   <View style={styles.editdeletecontainer}>
@@ -432,6 +487,8 @@ const MyQRCode = ({ route }) => {
                       color={Color.white}
                       backgroundColor={Color.themeColor}
                       showLoader={false}
+                      // onPress={(e) => { writeToClipboard(ProductDetalis?.codeString) }}
+                      onPress={(e) => { (writeToClipboard(ProductDetalis?.codeString)) }}
                     />
                   </View>
                   <View style={styles.buttonContainer3}>
@@ -441,13 +498,14 @@ const MyQRCode = ({ route }) => {
                       color={Color.white}
                       backgroundColor={Color.themepink}
                       showLoader={false}
+                      onPress={(e) => { onitemDownload(ProductDetalis?.codeString) }}
                     />
                   </View>
                   <View style={styles.buttonContainer3}>
                     <LeftIconButton
                       title={'share'}
                       // onPress={onShare}
-                      onPress={(e) => {onShare(ProductDetalis?.codeString) }}
+                      onPress={(e) => { onShare(ProductDetalis?.codeString) }}
                       showLoader={false}
                       icon={sharehidePass ? 'sharealt' : 'sharealt'}
                       backgroundColor={sharehidePass ? Color.greybtn : Color.greybtn}

@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
   SafeAreaView,
   TextInput,
+  Alert,
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 // styles
@@ -55,7 +56,7 @@ const CreateQrCode = ({ navigation }) => {
               </View>
               <Text style={styles.SubTitle}>Text</Text>
             </Ripple>
-            <Ripple
+            {/* <Ripple
               style={styles.WhiteBox}
               onPress={() => {
                 navigation.navigate('Contact', {items});
@@ -64,7 +65,7 @@ const CreateQrCode = ({ navigation }) => {
                 <AntDesign name="contacts" size={30} color="#512D6D" />
               </View>
               <Text style={styles.SubTitle}>Contact</Text>
-            </Ripple>
+            </Ripple> */}
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {

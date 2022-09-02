@@ -82,6 +82,8 @@ const MyStuff = ({ route }) => {
   // end CheckBox
   const searchHeaderRef = React.useRef(null);
   const [ProductList, setProductList] = useState([]);
+  console.log("ProductList", ProductList.length)
+  const [ProductListData, setProductListData] = useState([]);
   const [CategoryList, setCategoryList] = useState([]);
   const [viewLoading, setViewLoading] = useState(false);
   const [searchStringProduct, setsearchStringProduct] = useState("");
@@ -127,6 +129,7 @@ const MyStuff = ({ route }) => {
           SetIsRefresh(false)
           // console.log("My Stuff res.data-", res.data)
           setProductList(res.data);
+          setProductListData(res.data)
           setViewLoading(false);
         })
         .catch((err) => {
@@ -211,6 +214,7 @@ const MyStuff = ({ route }) => {
   };
 
   const CategorycheckBoxupdate = (item) => {
+    // console.log("CategoryIds=>",CategoryIds)
     let CategoryIds = [...selectedCategoryList];
     let AllCategorylist = [...CategoryList];
     AllCategorylist.map((items) => {
@@ -240,7 +244,7 @@ const MyStuff = ({ route }) => {
       setSelectedAllCategory(true);
       let AllCategorylist = [...CategoryList];
       AllCategorylist.map((items) => {
-        CategoryIds.push(items.id);
+        CategoryIds.push(items._id);
         items.isDeleted = true;
       });
       setselectedCategoryList(CategoryIds);
@@ -260,6 +264,14 @@ const MyStuff = ({ route }) => {
   const ApplyCategory = () => {
     GetProductList();
     setVisible(false);
+  }
+  const FilterByDate = () => {
+    let ProductDataobj = [...ProductList]
+    console.log("ProductDataobj", ProductDataobj)
+    if (ProductDataobj.length > 0) {
+      let Data = ProductDataobj?.sort((a, b) => a?.updatedDate.localeCompare(b?.updatedDate)).reverse()
+      setProductList(Data)
+    }
   }
   const DiscardCategory = () => {
     let EmptyArray = [];
@@ -346,7 +358,8 @@ const MyStuff = ({ route }) => {
         // ]}
         onClear={() => {
           console.log(`Clearing input!`);
-          setProductList([]);
+          setsearchStringProduct('')
+
         }}
         // onGetAutocompletions={async text => {
         //   if (text) {
@@ -362,15 +375,33 @@ const MyStuff = ({ route }) => {
         //     return [];
         //   }
         // }}
+        // onGetAutocompletions={async text => {
+        //   if (text) {
+        //     let ProductDataobj = [...ProductList]
+
+        //     const results = ProductDataobj.filter((user) => {
+        //       console.log("user=>", user.length)
+        //       return user.name.toLowerCase().startsWith(text.toLowerCase());
+        //     });
+        //     setProductList(results)
+        //     return;
+        //   } else {
+        //     console.log("text", text)
+        //     let ProductDataobj = [...ProductListData]
+        //     setProductList(ProductDataobj)
+        //     return;
+
+        //   }
+        // }}
 
         onGetAutocompletions={async text => {
-          setProductList([]);
           if (text) {
             setsearchStringProduct(text);
-            return ProductList[0];
-          } else {
-            return [];
-          }
+            return ;
+           } else {
+            let AllProductList = [...ProductList]
+            setProductList(AllProductList)
+           }
         }}
       />
       <ScrollView
@@ -413,7 +444,7 @@ const MyStuff = ({ route }) => {
                   onClose={closePopover}
                   fromRect={popoverAnchorRect}
                   supportedOrientations={['portrait', 'landscape']}>
-                  <TouchableOpacity style={styles.alignItems}>
+                  <TouchableOpacity style={styles.alignItems} onPress={() => { FilterByDate(); closePopover(); }}>
                     <MaterialCommunityIcons
                       name="sort"
                       size={20}

@@ -13,7 +13,8 @@ import {
   Share,
   Clipboard,
   AppRegistry,
-  useWindowDimensions
+  useWindowDimensions,
+  ToastAndroid
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -59,10 +60,11 @@ import ImageView from "react-native-image-viewing";
 import { updateQrCodeScanHistoryIsWishList } from '../../app/Api/ScanHistoryApi/api';
 const Product_Detail = ({ navigation, route }) => {
   const { width } = useWindowDimensions();
+  const [copiedText, setCopiedText] = useState('')
   const [ProductID, setProductID] = useState(route.params.ProductID);
   const [CombinationID, setCombinationID] = useState(route.params.combinationID);
-  console.log("CombinationID=>", CombinationID)
-  console.log('ProductID', ProductID)
+  // console.log("CombinationID=>", CombinationID)
+  // console.log('ProductID', ProductID)
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const [isRefresh, SetIsRefresh] = useState(false)
   const [iscertificate, setcertificate] = useState(false);
@@ -91,6 +93,10 @@ const Product_Detail = ({ navigation, route }) => {
   const opencertificate = () => {
     setcertificate(!iscertificate);
   };
+  const copyToClipboard = (item) => {
+    Clipboard.setString(item)
+    ToastAndroid.show("Link Copied", ToastAndroid.LONG);
+  }
   useEffect(() => {
     GetProductDetlis(ProductID);
     GetProductByCombination(CombinationID)
@@ -262,8 +268,8 @@ const Product_Detail = ({ navigation, route }) => {
                 setAttributeValue(res?.data.articleAttribute)
               })
             }
-            else{
-            setAttributeValue(res?.data.articleAttribute)
+            else {
+              setAttributeValue(res?.data.articleAttribute)
             }
           })
           .catch((err) => {
@@ -299,12 +305,14 @@ const Product_Detail = ({ navigation, route }) => {
         description: url.originalFileName,
       },
     };
-    config(options)
+    ToastAndroid.show("Download Successfully", ToastAndroid.LONG);
+    config( options )
       .fetch('GET', Url)
       .then((res) => {
         //Showing alert after successful downloading
         console.log('res -> ', JSON.stringify(res));
-        alert('Report Downloaded Successfully.');
+        // alert('Report Downloaded Successfully.');
+        ToastAndroid.show("Download Successfully", ToastAndroid.LONG);
       });
   }
   const GetProductByCombination = (CombinationID) => {
@@ -335,8 +343,8 @@ const Product_Detail = ({ navigation, route }) => {
     // else { setViewLoading(false); }
 
   }
- const onRefresh = React.useCallback(() => {
-    SetIsRefresh(true)
+  const onRefresh = React.useCallback(() => {
+    // SetIsRefresh(true)
     GetProductDetlis(ProductID)
   }, []);
   // const OnHeartClick = () => {
@@ -671,7 +679,7 @@ const Product_Detail = ({ navigation, route }) => {
                         backgroundColor={Wishlist ? Color.pink : Color.white}
                         color={Wishlist ? Color.white : Color.pink}
                         onPress={(e) => {
-                          //  OnHeartClickMyStuffItem(ProductDetails), 
+                          //  OnHeartClickMyStuffItem(ProductDetails),
                           setWishlist(!Wishlist)
                         }}
                       />
@@ -884,7 +892,7 @@ const Product_Detail = ({ navigation, route }) => {
                                                           color="#FF0000"
                                                         />
                                                       </TouchableOpacity>
-                                                      {/* 
+                                                      {/*
                                                 <VideoPlayerModal
                                                   visible={isGreenWashesModal}
                                                   onPressclose={GreenWashesModal}
@@ -962,7 +970,9 @@ const Product_Detail = ({ navigation, route }) => {
                                                       </Text>
                                                     </Pressable>
                                                     <TouchableOpacity
-                                                      onPress={Clipboard.setString(accordionLinklist.linkURL)}
+                                                      // onPress={Clipboard.setString(accordionLinklist.linkURL)}
+                                                      // onPress={(e) => {copyToClipboard(accordionLinklist.linkURL),fetchCopiedText()}}
+                                                      onPress={(e) => copyToClipboard(accordionLinklist.linkURL)}
                                                       style={styles.CopiedIcon}>
                                                       <MaterialIcons
                                                         name="content-copy"

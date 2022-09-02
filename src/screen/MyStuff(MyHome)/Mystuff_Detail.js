@@ -16,6 +16,8 @@ import {
     RefreshControl,
     Platform,
     Alert,
+    ToastAndroid
+
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
@@ -47,13 +49,20 @@ import Loader from '../../components/Loader';
 import moment from "moment";
 import { deletemystuff, getMystuffByID } from '../../app/Api/MyStuffApi/api';
 import { Snackbar } from 'react-native-paper';
-
+import RNFetchBlob from 'rn-fetch-blob';
+import ImageView from "react-native-image-viewing";
+import { baseURL } from "../../../config";
 const Mystuff_Detail = ({ route }) => {
     const [ProductID, setProductID] = useState(route.params.ProductID);
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
     console.log("auth0Tokeninfo", auth0Tokeninfo)
     const [snackbar, setsnackbar] = React.useState(false);
-
+    const [isVisible, setIsVisible] = useState(false);
+    const onRequestClose = () => setIsVisible(false);
+    const [isVisible1, setIsVisible1] = useState(false);
+    const onRequestClose1 = () => setIsVisible1(false);
+    const [images, setImages] = useState([]);
+    const [imagesWithDoc, setImagesWithDoc] = useState([]);
     const onToggleSnackBar = () => setsnackbar(!snackbar);
     const onDismissSnackBar = () => setsnackbar(false)
     const [SnackbarMessage, setSnackbarMessage] = useState('');
@@ -181,6 +190,67 @@ const Mystuff_Detail = ({ route }) => {
 
         }
     }
+    const OpenFullImage = (img) => {
+        let Images = []
+        if (img !== null) {
+            for (let index = 0; index < img.length; index++) {
+                const element = img[index];
+                let Image = { uri: config.contentUrl.concat("", element.filePath) }
+                Images.push(Image)
+            }
+        }
+        console.log('imageUrl', Images)
+        // setImageIndex(index);
+        setImages(Images);
+        setIsVisible(true);
+    }
+    const OpenFullImage1 = (img) => {
+        let Images = []
+        if (img !== null) {
+            for (let index = 0; index < img.length; index++) {
+                if (img[index]?.fileExtension === ".jpg") {
+                    const element = img[index];
+                    console.log('imageUrl=>1', element)
+                    let Image = { uri: baseURL + element?.filePath }
+                    Images.push(Image)
+                }
+            }
+        }
+        console.log('imageUrl', Images)
+        setImagesWithDoc(Images);
+        setIsVisible1(true);
+    }
+    const downloadHistory = (url) => {
+        // console.log('fgbdhgUrl', url)
+        let Url = baseURL + url.filePath
+        // console.log("hdgfdskghf", Url)
+        const { config, fs } = RNFetchBlob;
+        let PictureDir = fs.dirs.DownloadDir;
+        let date = new Date();
+        let options = {
+            fileCache: true,
+            addAndroidDownloads: {
+                useDownloadManager: true,
+                notification: true,
+                mediaScannable: true,
+                path: PictureDir + '/' + url.originalFileName,
+                // + Math.floor(date.getTime() + date.getSeconds() / 2),
+                description: url.originalFileName,
+            },
+        };
+        ToastAndroid.show("Downloading", ToastAndroid.LONG);
+        config(options)
+            .fetch('GET', Url)
+            .then((res) => {
+                console.log('res -> ', res);
+                // alert('Report Downloaded Successfully.');
+                // res.path();
+                if (Platform.OS === 'android') {
+                    RNFetchBlob.android.addCompleteDownload(res.path,'application/pdf');
+                  }
+                ToastAndroid.show("DownLoad SuccessFully", ToastAndroid.LONG);
+            });
+    }
     const onRefresh = React.useCallback(() => {
         SetIsRefresh(true)
         GetProductDetlis(ProductID)
@@ -231,14 +301,25 @@ const Mystuff_Detail = ({ route }) => {
                             }}>
                             {
                                 ProductDetails != null ?
-                                    ProductDetails?.articleImage.map((itemsObj1) => {
-                                        return <View style={styles.slide1}>
-                                            <Image
-                                                source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
-                                                style={styles.dealImage}
+                                    ProductDetails?.articleImage.map((itemsObj1) => (
+                                        <View>
+                                            <TouchableOpacity onPress={() => { OpenFullImage(ProductDetails?.articleImage) }}>
+                                                <View style={styles.slide1}>
+                                                    <Image
+                                                        source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
+                                                        style={styles.dealImage}
+                                                    />
+                                                </View>
+                                            </TouchableOpacity>
+                                            <ImageView
+                                                images={images}
+                                                imageIndex={0}
+                                                presentationStyle="overFullScreen"
+                                                visible={isVisible}
+                                                onRequestClose={onRequestClose}
                                             />
                                         </View>
-                                    })
+                                    ))
                                     : <>
                                         <Image
                                             //source={require('../assets/Images/Product/prod-1.png')}
@@ -374,37 +455,42 @@ const Mystuff_Detail = ({ route }) => {
                                     }}>
 
                                     {
-
                                         ProductDetails?.aarticleProductSegment[0]?.articleDocumentList != null ?
-                                            ProductDetails?.aarticleProductSegment[0]?.articleDocumentList.map((itemsObj1) => {
-                                                console.log("itemsObj1=>", itemsObj1)
-                                                return <View style={styles.slide1}>
-                                                    {/* {itemsObj1?.type !== "application/pdf" ? */}
+                                            ProductDetails?.aarticleProductSegment[0]?.articleDocumentList.map((itemsObj1) => (
+                                                <View>
                                                     {itemsObj1.fileExtension === ".pdf" ?
-                                                        <Image
-                                                            source={require('../../assets/Images/pdf.png')}
-                                                            style={styles.docimage}
-                                                        />
-                                                        : <Image
-                                                            //source={require('../assets/Images/Product/prod-1.png')}
-                                                            source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
-                                                            style={styles.docimage}
-                                                        />
+                                                        <TouchableOpacity onPress={() => { downloadHistory(itemsObj1) }}>
+                                                            <View style={styles.slide1}>
+                                                                <Image
+                                                                    source={require('../../assets/Images/pdf.png')}
+                                                                    style={styles.docimage}
+                                                                />
+                                                            </View>
+                                                        </TouchableOpacity>
+                                                        :
+                                                        <View>
+                                                            <TouchableOpacity onPress={() => { OpenFullImage1(ProductDetails?.aarticleProductSegment[0]?.articleDocumentList) }}>
+                                                                <View style={styles.slide1}>
+                                                                    <Image
+                                                                        source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
+                                                                        style={styles.docimage}
+                                                                    />
+                                                                </View>
+                                                            </TouchableOpacity>
+                                                            <ImageView
+                                                                images={imagesWithDoc}
+                                                                imageIndex={0}
+                                                                presentationStyle="overFullScreen"
+                                                                visible={isVisible1}
+                                                                onRequestClose={onRequestClose1}
+                                                            />
+                                                        </View>
                                                     }
-
-                                                    {/* <Image
-                                                            source={require('../assets/Images/pdf.png')}
-                                                            style={styles.docimage}
-                                                        />
-                                                     } */}
                                                 </View>
-                                            })
+                                            ))
                                             : <>
                                                 <Image
-                                                    //source={require('../assets/Images/Product/prod-1.png')}
                                                     source={require("../../assets/Images/noproduct.jpg")}
-                                                    //source={{ uri: config.contentUrl.concat("",itemsObj1.filePath) }}
-
                                                     style={styles.dealImage} />
                                             </>
                                     }
@@ -439,7 +525,7 @@ const Mystuff_Detail = ({ route }) => {
                                 {
                                     ProductDetails?.alarmReminderList != null ?
                                         ProductDetails?.alarmReminderList.map((itemsObj1) => {
-                                            console.log('Praveen Upadhyay =>', itemsObj1)
+                                            // console.log('Praveen Upadhyay =>', itemsObj1)
                                             return < View style={styles.alarmbox} >
                                                 < View style={styles.flex} >
                                                     <Text style={styles.remarktext}>{ProductDetails.articleName} / {itemsObj1?.name !== null ? itemsObj1?.name : <>N/A</>} - {moment(itemsObj1?.alarmDate).format('DD-MM-YYYY')}</Text>
@@ -461,8 +547,8 @@ const Mystuff_Detail = ({ route }) => {
 
 
                         </View>
-                    </View>
-                </View>
+                    </View >
+                </View >
             </ScrollView >
             <Modal isVisible={isModalVisible}>
                 <View style={styles.containerStyle}>
@@ -904,7 +990,7 @@ const styles = StyleSheet.create({
     },
     doccontainer: {
         marginTop: 4,
-        height: 140,
+        height: 145,
     },
     rows: {
         flexDirection: "row",

@@ -57,6 +57,8 @@ import { useNavigation } from '@react-navigation/native';
 import { articleProductcreate, getGenericListing, uploadFiles, createSegmentList, getAllArticleSegmentList, deleteUploadedFile } from '../app/Api/OtherApi/api';
 import { getMystuffByID, updateMyStuff } from '../app/Api/MyStuffApi/api';
 import AddMyReminders from './MyRemindersScreen/AddMyReminders';
+import { frontURL } from "../../config"
+import { creatercodeTypestring, getQrcodestring } from "../app/Api/QrCodeApi/api"
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const AddNew = ({ route }) => {
@@ -431,6 +433,52 @@ const AddNew = ({ route }) => {
         setStuffPurchaseDate(new (Date))
         setStuffExpiryDate(new (Date))
     }
+    const QrCodeGenerate = (PID) => {
+        // let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID;
+        let url = frontURL + 'productdetails?mapId=' + PID + '&render=details&maptarget=article';
+        let Qrcodestring = {
+            UserCompanyID: user?.id,
+            TargetType: "ArticleQrCode",
+            TargetID: PID,
+            CodeString: url,
+            IsDeleted: false,
+        }
+        creatercodeTypestring(Qrcodestring, user?.id, auth0Tokeninfo?.accessToken)
+            .then((res) => {
+                console.log("stuff=>412", res.data)
+                if (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "") {
+                    GetQrcodestring(PID)
+                    // setProductID(PID)
+                }
+            })
+            .catch((err) => {
+                if (err?.data?.status === 404) {
+
+                }
+                setViewLoading(false)
+                console.log(err.data)
+            })
+
+    }
+    const GetQrcodestring = (PID) => {
+
+        if (user !== null && user !== "" && user !== undefined) {
+            setViewLoading(true);
+            console.log("user=>", user?.id)
+            getQrcodestring(user?.id, PID, auth0Tokeninfo?.accessToken,)
+                .then((res) => {
+                    setViewLoading(false)
+                    console.log("My Qrcoddestring-", res.data)
+                    setProductID(PID)
+                    //   setQrcodetypedata(res.data)
+                })
+                .catch((err) => {
+                    setViewLoading(false);
+                    SetIsRefresh(false)
+                    console.log("My Stuff=>", err)
+                })
+        }
+    }
     const Submit = () => {
         setViewLoading(true)
         let retval = true;
@@ -480,10 +528,11 @@ const AddNew = ({ route }) => {
                     if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
                         fileUploadLablePost(res.data?._id);
                         CreateSegmentList(res.data?._id)
+                        QrCodeGenerate(res.data?._id)
                         // DocumentImageUploadPost(res.data?._id)
                         // cleremodel()
                         setViewLoading(false)
-                        setProductID(res.data?._id)
+                        // setProductID(res.data?._id)
                     }
                     else {
                         setViewLoading(false);
@@ -587,7 +636,7 @@ const AddNew = ({ route }) => {
                 setViewLoading(true);
                 getMystuffByID(user?.id, ProductIDObj, auth0Tokeninfo?.accessToken)
                     .then((res) => {
-                        console.log("Praveen Upadhyay =>", res.data)
+                        // console.log("Praveen Upadhyay =>", res.data)
                         // setViewLoading(true);
                         setProductDetails(res.data)
                         setStuffName(res.data?.articleName)
@@ -821,7 +870,7 @@ const AddNew = ({ route }) => {
     //     }
     // }
     const OpenFullImage = (img) => {
-        console.log("PraveenUpadhyayImage=>", img)
+        // console.log("PraveenUpadhyayImage=>", img)
         let Images = []
         if (img !== null) {
             for (let index = 0; index < img.length; index++) {
@@ -842,6 +891,7 @@ const AddNew = ({ route }) => {
         setImages(Images);
         setIsVisible(true);
     }
+
     return (
         <SafeAreaView style={MainStyle.safeAreaView}>
             <Loader visible={viewLoading} />
@@ -938,24 +988,35 @@ const AddNew = ({ route }) => {
                             <View style={styles.ColInput}>
                                 <Text style={styles.labelInput}>Name</Text>
                                 <View style={styles.center}>
-                                    <View style={styles.rowtextinput}>
+                                    {/* <View style={styles.rowtextinput}> */}
+                                    {ProductID !== null && ProductID !== undefined && ProductID !== '' ?
+                                        <View style={styles.rowtextinput}>
+                                            <TextInput
+                                                value={StuffName}
+                                                onChangeText={(e) => { OnchangStuffName(e) }}
+                                                placeholder="Plus Yellow Printed Shirt"
+                                                style={styles.categorytextbox}
+                                            />
+                                            <TouchableOpacity style={styles.qrcodeIcon}
+                                                onPress={() => {
+                                                    showModal();
+                                                }}
+                                            >
+                                                <Image
+                                                    source={require('../assets/Images/qr.png')}
+                                                    style={styles.qrimage}
+                                                />
+                                            </TouchableOpacity>
+                                        </View>
+                                        :
                                         <TextInput
                                             value={StuffName}
                                             onChangeText={(e) => { OnchangStuffName(e) }}
                                             placeholder="Plus Yellow Printed Shirt"
-                                            style={styles.categorytextbox}
+                                            style={styles.categorytextbox1}
                                         />
-                                        <TouchableOpacity style={styles.qrcodeIcon}
-                                            onPress={() => {
-                                                showModal();
-                                            }}
-                                        >
-                                            <Image
-                                                source={require('../assets/Images/qr.png')}
-                                                style={styles.qrimage}
-                                            />
-                                        </TouchableOpacity>
-                                    </View>
+                                    }
+                                    {/* </View> */}
                                 </View>
                             </View>
                             {StuffNameError.length > 0 && <Text style={styles.errorText}>{StuffNameError}</Text>}
@@ -1512,6 +1573,27 @@ const styles = StyleSheet.create({
         lineHeight: 17,
 
         width: '85%',
+        height: 46,
+        color: Color.black,
+    },
+    categorytextbox1: {
+
+        shadowColor: Color.black,
+        shadowOffset: { height: 0, width: 0 },
+        shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+        shadowRadius: Platform.OS === 'android' ? 4 : 4,
+        elevation: Platform.OS === 'android' ? 3 : 3,
+        paddingHorizontal: 10,
+        backgroundColor: 'white',
+        // borderTopLeftRadius: 10,
+        // borderBottomLeftRadius: 10,
+        borderRadius: 10,
+
+        fontSize: 14,
+        fontFamily: 'Poppins-Medium',
+        lineHeight: 17,
+
+        width: '95%',
         height: 46,
         color: Color.black,
     },

@@ -45,7 +45,7 @@ const MyWallet = ({ navigation }) => {
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const [isRefresh, SetIsRefresh] = useState(false)
   const [viewLoading, setViewLoading] = useState(false);
-    const [SortColumnType, setSortColumnType] = useState('Desc');
+  const [SortColumnType, setSortColumnType] = useState('Desc');
   const [SortColumn, setSortColumn] = useState('addeddate');
 
   useEffect(() => {
@@ -89,9 +89,9 @@ const MyWallet = ({ navigation }) => {
     }
     else if (value === "Date") {
       if (ProductDataobj.length > 0) {
-        console.log("ProductDataobj=>,",ProductDataobj)
+        console.log("ProductDataobj=>,", ProductDataobj)
         let Data = ProductDataobj?.sort((a, b) => a?.updatedDate.localeCompare(b?.updatedDate)).reverse()
-        console.log("ProductDataobj2=>,",Data)
+        console.log("ProductDataobj2=>,", Data)
         setProductList(Data)
       }
     }
@@ -129,9 +129,7 @@ const MyWallet = ({ navigation }) => {
   const DeleteWalletProduct = (walletCategoryId) => {
     hideModal()
     // console.log('ReminderIDdfkjgn', walletCategoryId)
-    setViewLoading(false);
     if (walletCategoryId?._id != null && walletCategoryId?._id != "") {
-      setViewLoading(false);
       if (user !== null && user !== "" && user !== undefined) {
         console.log("user=>", user?.id)
         Alert.alert(
@@ -144,14 +142,15 @@ const MyWallet = ({ navigation }) => {
               style: "cancel"
             },
             {
-              text: "OK", onPress: () =>
+              text: "OK", onPress: () => {
+                setViewLoading(true);
                 deleteWalletProduct(user?.id, walletCategoryId?._id, auth0Tokeninfo?.accessToken)
                   .then((res) => {
                     console.log("res.data=>", res.data)
                     setViewLoading(false);
                     if (res?.data?.responseType === "Success") {
                       GetProductList();
-                     setSnackbarMessage("Your Product is Delete ");
+                      setSnackbarMessage("Your Product is Delete ");
                       setsnackbar(true);
                     }
                   })
@@ -160,6 +159,7 @@ const MyWallet = ({ navigation }) => {
                     // Alert.alert(err.data.status)
                     console.log(err)
                   })
+              }
             }
           ]
         );
@@ -318,7 +318,7 @@ const MyWallet = ({ navigation }) => {
             // Do something
           },
         }}>
-       { SnackbarMessage}
+        {SnackbarMessage}
       </Snackbar>
     </SafeAreaView>
   );

@@ -7,3 +7,4 @@ export const UpdateQrCodeScanHistoryIsWishList = 'api/QRCodeScanHistory/AppUpdat
 export const UpdateQrCodeScanHistoryHistoryName = 'api/QRCodeScanHistory/AppUpdateQrCodeScanHistoryName?id='
 export const GetQrcodestring ="api/QrCodeResourceController/AppByIdWithOutUserID?id="
 export const GetProductarticleCombination ="api/AttributeValueMap/AppByIdWithOutUserID?id="
+export const DeleteQrCodeScanHistory ='api/QRCodeScanHistory/AppDelete?id='

@@ -53,7 +53,7 @@ const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const MyWishList = ({ }) => {
     const navigation = useNavigation();
-    const { user , auth0Tokeninfo} = useSelector(state => state.userReducer);
+    const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
     const [Issnackbar, setIssnackbar] = React.useState(false);
     const onToggleSnackBar = () => setIssnackbar(!Issnackbar);
     const onDismissSnackBar = () => setIssnackbar(false);
@@ -183,7 +183,6 @@ const MyWishList = ({ }) => {
         try {
             console.log("ItemObj =", ItemObj)
             if (ItemObj != null) {
-                setViewLoading(false);
                 if (user !== null && user !== "" && user !== undefined) {
                     console.log("user=>", user?.id)
                     let wishlistmodel = {
@@ -202,26 +201,28 @@ const MyWishList = ({ }) => {
                                 style: "cancel"
                             },
                             {
-                                text: "OK", onPress: () =>
-                                    myWishlistRemoved(user?.id, wishlistmodel, ItemObj._id, auth0Tokeninfo?.accessToken)
-                                        .then((res) => {
-                                            console.log("updatemy res.data", res.data)
-                                            if (res.data?.responseType === "Success") {
-                                                GetProductList();
-                                                setSnackbarMessage("update wishlist");
-                                                setIssnackbar(true);
-                                                setViewLoading(false);
-                                            }
-                                            else {
-                                                setSnackbarMessage(" not update wishlist");
-                                                setIssnackbar(true);
-                                                setViewLoading(false);
-                                            }
+                                text: "OK", onPress: () => {
+                                    setViewLoading(true),
+                                        myWishlistRemoved(user?.id, wishlistmodel, ItemObj._id, auth0Tokeninfo?.accessToken)
+                                            .then((res) => {
+                                                console.log("updatemy res.data", res.data)
+                                                if (res.data?.responseType === "Success") {
+                                                    GetProductList();
+                                                    setSnackbarMessage("update wishlist");
+                                                    setIssnackbar(true);
+                                                    setViewLoading(false);
+                                                }
+                                                else {
+                                                    setSnackbarMessage(" not update wishlist");
+                                                    setIssnackbar(true);
+                                                    setViewLoading(false);
+                                                }
 
-                                        })
-                                        .catch((err) => {
-                                            console.log(err)
-                                        })
+                                            })
+                                            .catch((err) => {
+                                                console.log(err)
+                                            })
+                                }
                             }
                         ]
                     );

@@ -216,6 +216,7 @@ const AddMyReminders = ({ navigation, route }) => {
     }
   }
   const CreateAlerm = () => {
+    setViewLoading(true)
     // console.log("364")
     let retval = true;
     if (name === '' || name === undefined || name === undefined) {
@@ -256,6 +257,7 @@ const AddMyReminders = ({ navigation, route }) => {
   }
   const UpdateReminder = () => {
     // console.log("364")
+    setViewLoading(true)
     let retval = true;
     if (name === '' || name === undefined || name === undefined) {
       retval = false;

@@ -175,12 +175,12 @@ const ScanHistory = ({ navigation }) => {
             console.log("updatemy res.data", res.data)
             if (res.data?.responseType === 'Success') {
               GetallQrCodeScanhistory()
-
             }
 
           })
           .catch((err) => {
             console.log("156", err)
+            hideModalDelete()
           })
       }
       else {
@@ -232,8 +232,9 @@ const ScanHistory = ({ navigation }) => {
     console.log("items-", items)
 
     let Url = items?.url;
-    let SID =  items?._id;
-    navigation.navigate('ScanDetail', {SID:SID , Url:Url});
+    let SID = items?._id;
+    let UrlName = items?.historyName
+    navigation.navigate('ScanDetail', { SID: SID, Url: Url, UrlName: UrlName });
   }
 
   const showModalEdit = (items) => {

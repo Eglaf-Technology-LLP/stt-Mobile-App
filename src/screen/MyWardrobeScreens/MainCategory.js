@@ -71,6 +71,7 @@ const MainCategory = ({ route }) => {
   // const [subCategoryList, setSubCategoryList] = useState(WalletId?.subCategoryModelList);
   const [subCategoryList, setSubCategoryList] = useState([]);
   const [ProductData, setProductData] = useState([]);
+  const [SearchProductDate, setSearchProductDate] = useState([]);
   const [ProductSubCategory, setProductSubCategory] = useState([]);
   useEffect(() => {
     GetProductList();
@@ -135,6 +136,7 @@ const MainCategory = ({ route }) => {
           setViewLoading(false);
           // console.log("MyWalletres.dataDetails", res.data)
           setProductData(res?.data?.articleProductList);
+          setSearchProductDate(res?.data?.articleProductList)
           setProductSubCategory(res?.data?.subCategoryModelList)
           SubCategoryModel(res?.data)
           // setSubCategoryList(res.data?.subCategoryModelList)
@@ -170,10 +172,8 @@ const MainCategory = ({ route }) => {
   }
   const DeleteMyStuff = (ProductID) => {
     console.log("PraveenProductDetails", ProductID)
-    // setViewLoading(true);
     if (ProductID?._id != null && ProductID?._id != "") {
       if (user !== null && user !== "" && user !== undefined) {
-        // setViewLoading(true)
         console.log("user=>", user?.id)
         Alert.alert(
           "Delete " + ' ' + ProductID?.articleName,
@@ -185,24 +185,26 @@ const MainCategory = ({ route }) => {
               style: "cancel"
             },
             {
-              text: "OK", onPress: () =>
-                deletemystuff(user?.id, ProductID?._id, auth0Tokeninfo?.accessToken)
-                  .then((res) => {
-                    console.log("res.data=>", res.data)
-                    setViewLoading(false);
-                    if (res?.data?.responseType === "Success") {
-                      GetProductList();
-                      // SubCategoryModel()
-                      setSnackbarMessage("Your Product is Delete ");
-                      setsnackbar(true);
-                    }
+              text: "OK", onPress: () => {
+                setViewLoading(true),
+                  deletemystuff(user?.id, ProductID?._id, auth0Tokeninfo?.accessToken)
+                    .then((res) => {
+                      console.log("res.data=>", res.data)
+                      setViewLoading(false);
+                      if (res?.data?.responseType === "Success") {
+                        GetProductList();
+                        // SubCategoryModel()
+                        setSnackbarMessage("Your Product is Delete ");
+                        setsnackbar(true);
+                      }
 
-                  })
-                  .catch((err) => {
-                    setViewLoading(false);
-                    Alert.alert(err.data.status)
-                    console.log(err)
-                  })
+                    })
+                    .catch((err) => {
+                      setViewLoading(false);
+                      Alert.alert(err.data.status)
+                      console.log(err)
+                    })
+              }
             }
           ]
         );
@@ -234,15 +236,36 @@ const MainCategory = ({ route }) => {
         // ]}
         onClear={() => {
           console.log(`Clearing input!`);
-          setProductData([]);
+          // setProductData([]);
+          // setsearchStringProduct("")
+          // GetProductList();
+          let ProductDataobj = [...SearchProductDate]
+          setProductData(ProductDataobj)
         }}
+        // onGetAutocompletions={async text => {
+        //   // setProductData([]);
+        //   if (text) {
+        //     setsearchStringProduct(text);
+        //     return ProductData[0];
+        //   } else {
+        //     return [];
+        //   }
+        // }}
         onGetAutocompletions={async text => {
-          setProductData([]);
           if (text) {
-            setsearchStringProduct(text);
-            return ProductData[0];
+            let ProductDataobj = [...ProductData]
+            const results = ProductDataobj.filter((user) => {
+              console.log("user=>", user)
+              return user.articleName.toLowerCase().startsWith(text.toLowerCase());
+            });
+            setProductData(results)
+            return;
           } else {
-            return [];
+            console.log("text", text)
+            let ProductDataobj = [...SearchProductDate]
+            setProductData(ProductDataobj)
+            return;
+
           }
         }}
       />
@@ -271,7 +294,7 @@ const MainCategory = ({ route }) => {
           <View style={styles.alignSpace2}>
             <Ripple style={styles.complainbtn}>
               {/* <Badge style={styles.bggrey}>{WalletId?.articleProductList?.length}</Badge> */}
-              <Badge style={styles.bggrey}>{ProductData?.length}</Badge>
+              <Badge style={styles.bggrey}>{SearchProductDate?.length}</Badge>
               <Text style={styles.complaintitletext}>{WalletId?.name}</Text>
             </Ripple>
           </View>

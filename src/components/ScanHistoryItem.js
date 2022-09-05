@@ -39,7 +39,8 @@ export const ScanHistoryItem = props => {
     // };
 
     const navigation = useNavigation();
-    const { item, onPressdelete, onscanClick, onPressedit, onPressShare, onPressSave, onClose , OnHeartClick } = props;
+    const { item, onPressdelete, onscanClick, onPressedit, onPressShare, onPressSave, onClose, OnHeartClick } = props;
+    // console.log("Iten45=>", item)
     const {
         openPopover,
         closePopover,
@@ -51,28 +52,29 @@ export const ScanHistoryItem = props => {
 
     return (
         <Pressable
-        android_ripple={{ color: Color.gray }}
-        onPress={onscanClick}
+            android_ripple={{ color: Color.gray }}
+            onPress={onscanClick}
 
-        style={styles.qrcodemaincontainer}>
+            style={styles.qrcodemaincontainer}>
 
             <View style={[styles.qricon]}>
                 <MaterialCommunityIcons name="qrcode" size={20} color="black" />
             </View>
 
             <View style={styles.name}>
-                <Text style={styles.title}>{item?.name}</Text>
+                <Text style={styles.title}>{item?.historyName}</Text>
                 <Text style={styles.subtext}>{moment(item?.scanDate).format('DD-MM-YYYY')} {moment(item?.scanDate).format('hh:mm A')} {item.url}</Text>
             </View>
             <View style={styles.heartcontainer}>
                 <View style={styles.hearticon}>
                     {item?.isMyWishList === true ? (
                         <TouchableOpacity onPress={OnHeartClick}>
-                            <AntDesign name="hearto" size={20} color={Color.pink} />
+                            <AntDesign name="heart" size={20} color={Color.pink} />
                         </TouchableOpacity>
                     ) : (
+
                         <TouchableOpacity onPress={OnHeartClick}>
-                            <AntDesign name="heart" size={20} color={Color.pink} />
+                            <AntDesign name="hearto" size={20} color={Color.pink} />
                         </TouchableOpacity>
                     )}
                 </View>
@@ -208,7 +210,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         paddingVertical: 10,
-        borderRadius:20,
+        borderRadius: 20,
     },
 
 

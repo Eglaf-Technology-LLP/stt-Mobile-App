@@ -270,9 +270,9 @@ const EditCategory = ({ route }) => {
     let CategoryID = CategoryItem?._id;
     console.log('CategoryItem', CategoryItem)
     if (CategoryID !== null && CategoryID !== "", CategoryID !== undefined) {
-      setViewLoading(false);
+      // setViewLoading(false);
       if (user !== null && user !== "" && user !== undefined) {
-        setViewLoading(false);
+        // setViewLoading(false);
         console.log("user=>", user?.id)
         Alert.alert(
           "Delete" + ' ' + CategoryItem?.name,
@@ -284,8 +284,9 @@ const EditCategory = ({ route }) => {
               style: "cancel"
             },
             {
-              text: "OK", onPress: () =>
-                deleteCategory(user?.id, CategoryID, "")
+              text: "OK", onPress: () =>{
+              setViewLoading(true),
+                deleteCategory(user?.id, CategoryID, auth0Tokeninfo?.accessToken)
                   .then((res) => {
                     setViewLoading(false);
                     console.log("res.data Delete Category =", res.data)
@@ -299,6 +300,7 @@ const EditCategory = ({ route }) => {
                     setViewLoading(false);
                   })
             }
+          }
           ]
         );
       }
@@ -410,7 +412,7 @@ const EditCategory = ({ route }) => {
           <View style={styles.buttonContainer}>
             <LeftIconButton
               showLoader={false}
-              title={'Save'}
+              title={'Update'}
               color={Color.white}
               backgroundColor={Color.themeColor}
               onPress={(e) => { UpdateCategory() }}

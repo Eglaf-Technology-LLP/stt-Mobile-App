@@ -285,10 +285,7 @@ const MyStuff = ({ route }) => {
     setVisible(false);
   }
   const DeleteMyStuff = (ProductID) => {
-    // console.log("PraveenProductDetails", ProductID)
-    setViewLoading(false);
     if (ProductID?._id != null && ProductID?._id != "") {
-      setViewLoading(false);
       if (user !== null && user !== "" && user !== undefined) {
         // console.log("user=>", user?.id)
         Alert.alert(
@@ -301,7 +298,8 @@ const MyStuff = ({ route }) => {
               style: "cancel"
             },
             {
-              text: "OK", onPress: () =>
+              text: "OK", onPress: () => {
+                setViewLoading(true)
                 deletemystuff(user?.id, ProductID?._id, auth0Tokeninfo?.accessToken)
                   .then((res) => {
                     // console.log("res.data=>", res.data)
@@ -318,6 +316,7 @@ const MyStuff = ({ route }) => {
                     Alert.alert(err.data.status)
                     console.log(err)
                   })
+              }
             }
           ]
         );
@@ -361,47 +360,15 @@ const MyStuff = ({ route }) => {
           setsearchStringProduct('')
 
         }}
-        // onGetAutocompletions={async text => {
-        //   if (text) {
-        //     const response = await fetch(
-        //       `http://suggestqueries.google.com/complete/search?client=firefox&q=${text}`,
-        //       {
-        //         method: `get`,
-        //       },
-        //     );
-        //     const data = await response.json();
-        //     return data[1];
-        //   } else {
-        //     return [];
-        //   }
-        // }}
-        // onGetAutocompletions={async text => {
-        //   if (text) {
-        //     let ProductDataobj = [...ProductList]
-
-        //     const results = ProductDataobj.filter((user) => {
-        //       console.log("user=>", user.length)
-        //       return user.name.toLowerCase().startsWith(text.toLowerCase());
-        //     });
-        //     setProductList(results)
-        //     return;
-        //   } else {
-        //     console.log("text", text)
-        //     let ProductDataobj = [...ProductListData]
-        //     setProductList(ProductDataobj)
-        //     return;
-
-        //   }
-        // }}
-
         onGetAutocompletions={async text => {
+
           if (text) {
             setsearchStringProduct(text);
-            return ;
-           } else {
+            return;
+          } else {
             let AllProductList = [...ProductList]
             setProductList(AllProductList)
-           }
+          }
         }}
       />
       <ScrollView
@@ -577,7 +544,7 @@ const MyStuff = ({ route }) => {
       </ScrollView >
       <Fabbutton />
       <Snackbar
-        duration={300}
+        duration={500}
         visible={Issnackbar}
         onDismiss={onDismissSnackBar}
         action={{
@@ -676,6 +643,7 @@ const styles = StyleSheet.create({
   rows: {
     flexDirection: "row",
     alignItems: "center",
+    // height:80
   },
   background: {
     backgroundColor: 'rgba(0, 0, 0, 0.41)',

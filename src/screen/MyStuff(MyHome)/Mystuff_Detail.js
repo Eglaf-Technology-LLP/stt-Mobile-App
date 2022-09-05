@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
     StyleSheet,
@@ -16,7 +16,10 @@ import {
     RefreshControl,
     Platform,
     Alert,
-    ToastAndroid
+    ToastAndroid,
+    PermissionsAndroid,
+    Linking,
+    Clipboard
 
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
@@ -52,6 +55,9 @@ import { Snackbar } from 'react-native-paper';
 import RNFetchBlob from 'rn-fetch-blob';
 import ImageView from "react-native-image-viewing";
 import { baseURL } from "../../../config";
+import QRCode from 'react-native-qrcode-svg';
+// import RNFetchBlob from 'rn-fetch-blob';
+import { getQrcodestring } from "../../app/Api/QrCodeApi/api"
 const Mystuff_Detail = ({ route }) => {
     const [ProductID, setProductID] = useState(route.params.ProductID);
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
@@ -67,6 +73,13 @@ const Mystuff_Detail = ({ route }) => {
     const onDismissSnackBar = () => setsnackbar(false)
     const [SnackbarMessage, setSnackbarMessage] = useState('');
     const [isRefresh, SetIsRefresh] = useState(false)
+    const [Qrcodetypedata, setQrcodetypedata] = useState([]);
+    console.log("setQrcodetypedata", Qrcodetypedata)
+    const [ProductDetails, setProductDetails] = useState(null)
+    const [viewLoading, setViewLoading] = useState(false);
+    const [hidePass, setHidePass] = useState(true);
+    const navigation = useNavigation();
+    let svg = useRef(null)
     const {
         openPopover,
         closePopover,
@@ -80,14 +93,12 @@ const Mystuff_Detail = ({ route }) => {
         console.log('OnClickMyStuff_Edit', ProductId)
         navigation.navigate('AddNew', { ProductId })
     }
-
-    const [ProductDetails, setProductDetails] = useState(null)
-    const [viewLoading, setViewLoading] = useState(false);
-
     useEffect(() => {
         GetProductDetlis(ProductID);
+        GetQrcodestring(ProductID)
         const unsubscribe = navigation.addListener('focus', () => {
             GetProductDetlis(ProductID);
+            GetQrcodestring(ProductID)
         });
         //
         return unsubscribe;
@@ -95,9 +106,6 @@ const Mystuff_Detail = ({ route }) => {
     const toggleModal = () => {
         setModalVisible(!isModalVisible);
     };
-
-    const [hidePass, setHidePass] = useState(true);
-    const navigation = useNavigation();
     const backButtonClick = () => {
         navigation.goBack()
     }
@@ -105,7 +113,29 @@ const Mystuff_Detail = ({ route }) => {
         navigation.navigate('AddMyReminders', { ReminderId });
     }
 
-
+    const GetQrcodestring = (PID) => {
+        if (user !== null && user !== "" && user !== undefined) {
+            if (PID !== null && PID !== undefined && PID !== "") {
+                setViewLoading(true);
+                console.log("user=>", user?.id)
+                getQrcodestring(user?.id, PID, auth0Tokeninfo?.accessToken,)
+                    .then((res) => {
+                        // setViewLoading(false)
+                        console.log("My Qrcoddestring-", res.data)
+                        setProductID(PID)
+                        setQrcodetypedata(res.data)
+                    })
+                    .catch((err) => {
+                        setViewLoading(false);
+                        SetIsRefresh(false)
+                        console.log("My Stuff=>", err)
+                    })
+            }
+            else {
+                setViewLoading(false)
+            }
+        }
+    }
     const GetProductDetlis = (ProductIDObj) => {
         console.log("ProductIDObj", ProductIDObj)
         if (ProductIDObj != null && ProductIDObj != "" && ProductIDObj != "undefined") {
@@ -115,9 +145,9 @@ const Mystuff_Detail = ({ route }) => {
                 getMystuffByID(user?.id, ProductIDObj, auth0Tokeninfo?.accessToken)
                     .then((res) => {
                         console.log("resStuffDetalis=>", res.data)
-                        setViewLoading(false);
                         setProductDetails(res.data)
                         SetIsRefresh(false)
+                        setViewLoading(false);
                     })
                     .catch((err) => {
                         console.log(err)
@@ -149,11 +179,8 @@ const Mystuff_Detail = ({ route }) => {
             alert(error.message);
         }
     };
-
     const DeleteMyStuff = () => {
-        // setViewLoading(true);
         if (ProductID != null && ProductID != "") {
-            // setViewLoading(true);
             if (user !== null && user !== "" && user !== undefined) {
                 console.log("user=>", user?.id)
                 console.log("user=>", user?.id)
@@ -167,22 +194,24 @@ const Mystuff_Detail = ({ route }) => {
                             style: "cancel"
                         },
                         {
-                            text: "OK", onPress: () =>
-                                deletemystuff(user?.id, ProductID, auth0Tokeninfo?.accessToken)
-                                    .then((res) => {
-                                        console.log("res.data=>", res.data)
-                                        setViewLoading(false);
-                                        if (res?.data?.responseType === "Success") {
-                                            setSnackbarMessage("Your Product is Delete ");
-                                            backButtonClick()
-                                        }
+                            text: "OK", onPress: () => {
+                                setViewLoading(true),
+                                    deletemystuff(user?.id, ProductID, auth0Tokeninfo?.accessToken)
+                                        .then((res) => {
+                                            console.log("res.data=>", res.data)
+                                            setViewLoading(false);
+                                            if (res?.data?.responseType === "Success") {
+                                                setSnackbarMessage("Your Product is Delete ");
+                                                backButtonClick()
+                                            }
 
-                                    })
-                                    .catch((err) => {
-                                        setViewLoading(false);
-                                        Alert.alert(err)
-                                        console.log(err)
-                                    })
+                                        })
+                                        .catch((err) => {
+                                            setViewLoading(false);
+                                            Alert.alert(err)
+                                            console.log(err)
+                                        })
+                            }
                         }
                     ]
                 );
@@ -246,10 +275,90 @@ const Mystuff_Detail = ({ route }) => {
                 // alert('Report Downloaded Successfully.');
                 // res.path();
                 if (Platform.OS === 'android') {
-                    RNFetchBlob.android.addCompleteDownload(res.path,'application/pdf');
-                  }
+                    RNFetchBlob.android.addCompleteDownload(res.path, 'application/pdf');
+                }
                 ToastAndroid.show("DownLoad SuccessFully", ToastAndroid.LONG);
             });
+    }
+    const onOpen = (item) => {
+        if (item.slice(0, 4) === 'http') {
+            Linking.openURL(item);
+        }
+        else {
+            Linking.openURL("https://" + item)
+        }
+    }
+    const copyToClipboard = (item) => {
+        Clipboard.setString(item)
+        ToastAndroid.show("Link Copied", ToastAndroid.LONG);
+    }
+    const onShareUrl = async (Url) => {
+        console.log("onshere", Url)
+        try {
+            const result = await Share.share({
+                message: Url,
+            });
+            console.log(result)
+            if (result.action === Share.sharedAction) {
+                if (result.activityType) {
+                    console.log(250)
+                    // shared with activity type of result.activityType
+                } else {
+                    // shared
+                    console.log(254)
+                }
+            } else if (result.action === Share.dismissedAction) {
+                // dismissed
+                console.log(258)
+            }
+        } catch (error) {
+            alert(error.message);
+        }
+    };
+    const onDownload = async () => {
+        try {
+
+            // if (Platform.OS === "android" &&
+            //   !(await hasAndroidPermission())) {
+            //   return;
+            // }
+            const { config, fs } = RNFetchBlob;
+            let PictureDir = fs.dirs.DownloadDir;
+            // console.log("PictureDir", fs.dirs)
+            const file_path = PictureDir + `/URL${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
+            svg.toDataURL((data) => {
+                // console.log("data ", data)
+                fs.createFile(file_path, data, 'base64')
+                    .then((rep) => {
+                        console.log("rep", rep)
+                        // let savestring = 'QRCode saved to ' + rep ;
+                        // CameraRoll.save(file_path, 'photo')
+                        ToastAndroid.show("QRCode saved", ToastAndroid.LONG);
+                        // alert(JSON.stringify(rep));
+                    })
+                    .catch((error) => {
+                        console.log("error-303", JSON.stringify(error))
+                        alert(JSON.stringify(error));
+                    });
+            });
+
+        } catch (error) {
+            console.log("error=", error)
+        }
+
+    }
+    const hasAndroidPermission = async () => {
+        const permission =
+            PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE;
+
+        const hasPermission =
+            await PermissionsAndroid.check(permission);
+        if (hasPermission) {
+            return true;
+        }
+
+        const status = await PermissionsAndroid.request(permission);
+        return status === 'granted';
     }
     const onRefresh = React.useCallback(() => {
         SetIsRefresh(true)
@@ -350,7 +459,9 @@ const Mystuff_Detail = ({ route }) => {
 
                             <View style={styles.editiconbtn}>
                                 <TouchableOpacity
-                                    onPress={onShare}>
+                                    // onPress={onShare}
+                                    onPress={() => { onShareUrl(Qrcodetypedata?.codeString), closePopover() }}
+                                >
                                     <MaterialCommunityIcons name="share-variant" size={20} color={Color.black} />
                                 </TouchableOpacity>
                             </View>
@@ -365,9 +476,9 @@ const Mystuff_Detail = ({ route }) => {
                                 </TouchableOpacity>
                             </View>
                             <View style={styles.editiconbtn}>
-                                <TouchableOpacity onPress={() => {
-                                    DeleteMyStuff(closePopover());
-                                }}>
+                                <TouchableOpacity
+                                    onPress={() => { DeleteMyStuff(closePopover()) }}
+                                >
                                     <FontAwesome name="trash" size={20} color={Color.red} />
                                 </TouchableOpacity>
                             </View>
@@ -568,67 +679,85 @@ const Mystuff_Detail = ({ route }) => {
                     <View style={styles.modalcontant}>
                         {/* <Text style={styles.linktext}>www.abc.com</Text> */}
                         <View style={styles.qrimg}>
-                            <Image
+                            {/* <Image
                                 source={require('../../assets/Images/QRcode.png')}
                                 style={styles.QRCodeImage}
-                            />
+                            /> */}
+                            {Qrcodetypedata?.codeString !== null && Qrcodetypedata?.codeString !== undefined && Qrcodetypedata?.codeString !== "" ?
+                                <QRCode
+                                    value={Qrcodetypedata?.codeString}
+                                    size={160}
+                                    getRef={(ref) => (svg = ref)}
+                                />
+                                : <Text style={styles.NoQrCode}>No/QrCode</Text>
+                            }
                         </View>
                         <View style={styles.iconbtnposition}>
 
                             <View style={styles.editiconbtn}>
                                 <TouchableOpacity
+                                    onPress={() => { onEditClick(ProductDetails._id); }}
                                 >
                                     <MaterialIcons name="mode-edit" size={20} color={Color.themeblue} />
                                 </TouchableOpacity>
                             </View>
                             <View style={styles.editiconbtn}>
                                 <TouchableOpacity
+                                    onPress={() => { DeleteMyStuff(closePopover()) }}
                                 >
                                     <FontAwesome name="trash" size={20} color={Color.red} />
                                 </TouchableOpacity>
                             </View>
                         </View>
-                        <View style={styles.btnrow}>
-                            <View style={styles.buttonContainer3}>
-                                <LeftIconButton
-                                    showLoader={false}
-                                    title={'Open'}
-                                    icon={'folderopen'}
-                                    color={Color.white}
-                                    backgroundColor={Color.themeblue}
-                                />
-                            </View>
-                            <View style={styles.buttonContainer3}>
-                                <LeftIconButton
-                                    showLoader={false}
-                                    title={'Download'}
-                                    icon={'download'}
-                                    color={Color.white}
-                                    backgroundColor={Color.themepink}
-                                />
-                            </View>
-                            <View style={styles.buttonContainer3}>
-                                <LeftIconButton
-                                    showLoader={false}
-                                    title={'share'}
-                                    icon={'sharealt'}
-                                    color={Color.white}
-                                    backgroundColor={Color.greybtn}
-                                />
-                            </View>
+                        {Qrcodetypedata?.codeString !== null && Qrcodetypedata?.codeString !== undefined && Qrcodetypedata?.codeString !== "" ?
+                            <View>
+                                <View style={styles.btnrow}>
+                                    <View style={styles.buttonContainer3}>
+                                        <LeftIconButton
+                                            onPress={() => { onOpen(Qrcodetypedata?.codeString) }}
+                                            showLoader={false}
+                                            title={'Open'}
+                                            icon={'folderopen'}
+                                            color={Color.white}
+                                            backgroundColor={Color.themeblue}
+                                        />
+                                    </View>
+                                    <View style={styles.buttonContainer3}>
+                                        <LeftIconButton
+                                            onPress={() => { onDownload(Qrcodetypedata?.codeString) }}
+                                            showLoader={false}
+                                            title={'Download'}
+                                            icon={'download'}
+                                            color={Color.white}
+                                            backgroundColor={Color.themepink}
+                                        />
+                                    </View>
+                                    <View style={styles.buttonContainer3}>
+                                        <LeftIconButton
+                                            onPress={() => { onShareUrl(Qrcodetypedata?.codeString) }}
+                                            showLoader={false}
+                                            title={'share'}
+                                            icon={'sharealt'}
+                                            color={Color.white}
+                                            backgroundColor={Color.greybtn}
+                                        />
+                                    </View>
 
-                        </View>
-                        <View style={styles.btnrow2}>
-                            <View style={styles.buttonContainer3}>
-                                <LeftIconButton
-                                    showLoader={false}
-                                    title={'Copy'}
-                                    icon={'copy1'}
-                                    color={Color.white}
-                                    backgroundColor={Color.themeColor}
-                                />
+                                </View>
+                                <View style={styles.btnrow2}>
+                                    <View style={styles.buttonContainer3}>
+                                        <LeftIconButton
+                                            onPress={() => { copyToClipboard(Qrcodetypedata?.codeString) }}
+                                            showLoader={false}
+                                            title={'Copy'}
+                                            icon={'copy1'}
+                                            color={Color.white}
+                                            backgroundColor={Color.themeColor}
+                                        />
+                                    </View>
+                                </View>
                             </View>
-                        </View>
+                            : <></>}
                     </View>
                 </View>
             </Modal>
@@ -691,6 +820,7 @@ const styles = StyleSheet.create({
     },
     modalcontant: {
         alignItems: 'center',
+
     },
     buttonContainer3: {
         marginHorizontal: 3,
@@ -864,7 +994,7 @@ const styles = StyleSheet.create({
         fontSize: SIZES.font14,
         fontFamily: 'Poppins-Regular',
         lineHeight: 20,
-        width: '75%',
+        width: '69%',
 
     },
     categorylabelInput: {
@@ -874,7 +1004,7 @@ const styles = StyleSheet.create({
         lineHeight: 20,
         marginRight: 8,
 
-        width: '27%',
+        width: '31%',
     },
     namelabelInput: {
         color: Color.black,
@@ -882,14 +1012,14 @@ const styles = StyleSheet.create({
         fontFamily: 'Poppins-Bold',
         lineHeight: 20,
         marginRight: 8,
-        width: '20%',
+        width: '22%',
     },
     remarktext: {
         color: Color.black,
         fontSize: SIZES.font14,
         fontFamily: 'Poppins-Regular',
         lineHeight: 20,
-        width: '80%',
+        width: '78%',
     },
     labelInput: {
         color: Color.black,
@@ -1028,6 +1158,14 @@ const styles = StyleSheet.create({
         paddingHorizontal: 10,
         marginTop: 6,
     },
+    NoQrCode: {
+        textAlign: 'center',
+        fontSize: 25,
+        justifyContent: 'center',
+        height: 120,
+        opacity: 0.5
+
+    }
 });
 
 export default Mystuff_Detail;

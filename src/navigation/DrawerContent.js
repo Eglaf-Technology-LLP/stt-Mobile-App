@@ -161,14 +161,14 @@ const DrawerContent = ({ props, route }) => {
               style={styles.sidebarItem}
             />
           </List.Section>
-          <List.Section style={styles.ml10}>
+          {/* <List.Section style={styles.ml10}>
             <List.Item
               title="My Chat"
               titleStyle={styles.NewTitle}
               left={props => (
                 <View>
                   <List.Icon {...props} icon="email" color="#0085F8" />
-                  {/* <Badge style={styles.badge} size={16}>3</Badge> */}
+                  <Badge style={styles.badge} size={16}>3</Badge>
                 </View>
               )}
               onPress={() => {
@@ -176,7 +176,7 @@ const DrawerContent = ({ props, route }) => {
               }}
               style={styles.sidebarItem}
             />
-          </List.Section>
+          </List.Section> */}
           <Divider />
           <List.Section>
             <List.Accordion

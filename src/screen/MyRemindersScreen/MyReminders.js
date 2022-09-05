@@ -235,9 +235,7 @@ const MyReminders = ({ navigation }) => {
   const Deletereminder = (RememberID) => {
     hideModal()
     console.log('ReminderIDdfkjgn', RememberID)
-    setViewLoading(false);
     if (RememberID?._id != null && RememberID?._id != "") {
-      setViewLoading(false);
       if (user !== null && user !== "" && user !== undefined) {
         console.log("user=>", user?.id)
         Alert.alert(
@@ -250,7 +248,8 @@ const MyReminders = ({ navigation }) => {
               style: "cancel"
             },
             {
-              text: "OK", onPress: () =>
+              text: "OK", onPress: () =>{
+              setViewLoading(true),
                 deletereminder(user?.id, RememberID?._id, auth0Tokeninfo?.accessToken)
                   .then((res) => {
                     console.log("res.data=>", res.data)
@@ -267,6 +266,7 @@ const MyReminders = ({ navigation }) => {
                     console.log(err)
                   })
             }
+          }
           ]
         );
 

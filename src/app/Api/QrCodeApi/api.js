@@ -1,6 +1,6 @@
 import Axios from "axios";
 import { baseURL } from "../../../../config";
-import { GetallQrCodeType, GetallWifiType, GetMyQrcode, GetQrcodestring, QrCodeDelete, QrCodeTypesave, QrCodeTypesavUpdate, UpdateQrcodestring } from "./constants";
+import { GetallQrCodeType, GetallWifiType, GetMyQrcode, GetQrcodestring, QrCodeDelete, QrCodeTypesave, QrCodeTypesavUpdate, UpdateQrcodestring ,CreateQrcodestring} from "./constants";
 
 
 export const getMyQrcode = async (userID, Token, SortColumn, SortColumnType, CurrentPageNo, PageSize, QrCodeName, CategoryId, OwnerName, subcategoryId) => {
@@ -73,7 +73,23 @@ export const updateqrcodeTypestring = async (body, userID, PID, Token) => {
         throw e.response
     }
 }
+export const creatercodeTypestring = async (body, userID,Token) => {
+    var url = baseURL + CreateQrcodestring;
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+            'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
+        }
+    }
+    try {
+        const res = await Axios.post(url, body, config);
+        return res;
 
+    } catch (e) {
+        throw e.response
+    }
+}
 export const getQrcodestring = async (userID, PID, Token) => {
     var url = baseURL + GetQrcodestring + PID;
     const config = {

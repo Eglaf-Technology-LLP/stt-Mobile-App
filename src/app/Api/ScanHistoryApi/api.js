@@ -1,6 +1,6 @@
 import Axios from "axios";
 import { baseURL } from "../../../../config";
-import { CreateQrCodeScanHistory, GetallQrCodeScanHistory, GetByIDQrCodeScanHistory, GetProductarticleCombination, GetQrcodestring, UpdateQrCodeScanHistory, UpdateQrCodeScanHistoryHistoryName, UpdateQrCodeScanHistoryIsWishList } from "./constants";
+import { CreateQrCodeScanHistory, GetallQrCodeScanHistory, GetByIDQrCodeScanHistory, GetProductarticleCombination, GetQrcodestring, UpdateQrCodeScanHistory, UpdateQrCodeScanHistoryHistoryName, UpdateQrCodeScanHistoryIsWishList, DeleteQrCodeScanHistory } from "./constants";
 
 export const createQrCodeScanhistory = async (userID, body, Token) => {
     var url = baseURL + CreateQrCodeScanHistory;
@@ -107,10 +107,10 @@ export const updateQrCodeScanHistoryhistoryName = async (userID, SID, historyNam
     }
 }
 
-export const getQrcodestring = async (targetId , Token) => {
+export const getQrcodestring = async (targetId, Token) => {
     var url = baseURL + GetQrcodestring + targetId;
-    console.log("targetId , " , targetId)
-    console.log("Token , " , Token)
+    console.log("targetId , ", targetId)
+    console.log("Token , ", Token)
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -126,14 +126,31 @@ export const getQrcodestring = async (targetId , Token) => {
     }
 }
 
-export const getProductarticleCombination = async (targetId , Token) => {
+export const getProductarticleCombination = async (targetId, Token) => {
     var url = baseURL + GetProductarticleCombination + targetId;
-    console.log("targetId , " , targetId)
-    console.log("Token , " , Token)
+    console.log("targetId , ", targetId)
+    console.log("Token , ", Token)
     const config = {
         headers: {
             'Content-Type': 'application/json',
             // 'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
+        }
+    }
+    try {
+        const res = await Axios.get(url, config);
+        return res;
+    } catch (e) {
+        throw e.response
+    }
+}
+export const deleteQrCodeScanHistory = async (userID, PID, Token) => {
+    var url = baseURL + DeleteQrCodeScanHistory + PID;
+    console.log("Token , ", url)
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+            'userCompanyID': userID,
             Authorization: 'Bearer ' + Token,
         }
     }

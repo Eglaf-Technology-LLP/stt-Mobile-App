@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
     StyleSheet,
@@ -14,7 +14,10 @@ import {
     Share,
     Platform,
     Pressable,
-    unstable_batchedUpdates
+    Linking,
+    unstable_batchedUpdates,
+    PermissionsAndroid,
+    ToastAndroid
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import moment from 'moment';
@@ -59,6 +62,8 @@ import { getMystuffByID, updateMyStuff } from '../app/Api/MyStuffApi/api';
 import AddMyReminders from './MyRemindersScreen/AddMyReminders';
 import { frontURL } from "../../config"
 import { creatercodeTypestring, getQrcodestring } from "../app/Api/QrCodeApi/api"
+import QRCode from 'react-native-qrcode-svg';
+import RNFetchBlob from 'rn-fetch-blob';
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const AddNew = ({ route }) => {
@@ -81,7 +86,7 @@ const AddNew = ({ route }) => {
     const [CategoryError, setCategory] = useState('');
     const [StuffRemark, setStuffRemark] = useState('');
     const [StuffRemarkError, setStuffRemarkError] = useState('');
-    const [StuffPrice, setStuffPrice] = useState('0');
+    const [StuffPrice, setStuffPrice] = useState(0);
     const [StuffPriceError, setStuffPriceError] = useState('');
     const [StuffPurchaseDate, setStuffPurchaseDate] = useState(moment(new Date()).format('DD-MM-YYYY'));
     const [StuffExpiryDate, setStuffExpiryDate] = useState(moment(new Date()).format('DD-MM-YYYY'));
@@ -93,6 +98,7 @@ const AddNew = ({ route }) => {
     const [StuffCurrencyID, setStuffCurrencyID] = useState('');
     const [StuffCurrencyError, setStuffCurrencyIDError] = useState('');
     const [StuffImage, setStuffImage] = useState([]);
+    const [Qrcodetypedata, setQrcodetypedata] = useState([]);
     const [StuffImage1, setStuffImage1] = useState([]);
     const [StuffFileUploadImage, setStuffFileUploadImage] = useState([]);
     const [StuffFileUploadPdf, setStuffFileUploadPdf] = useState([]);
@@ -112,6 +118,7 @@ const AddNew = ({ route }) => {
     const [isVisible, setIsVisible] = useState(false);
     const onRequestClose = () => setIsVisible(false);
     let RNFS = require("react-native-fs");
+    let svg = useRef(null)
     useEffect(() => {
         GetpropsRenderdata();
     });
@@ -119,6 +126,7 @@ const AddNew = ({ route }) => {
         GetCurrencyList();
         // GetProductDetlis(ProductID);
         OnScanProduct()
+        GetQrcodestring(ProductID)
     }, []);
     useEffect(() => {
         GetProductDetlis(ProductID);
@@ -157,6 +165,14 @@ const AddNew = ({ route }) => {
             alert(error.message);
         }
     };
+    const onOpen = (item) => {
+        if (item.slice(0, 4) === 'http') {
+            Linking.openURL(item);
+        }
+        else {
+            Linking.openURL("https://" + item)
+        }
+    }
     const containerStyle = {
         backgroundColor: 'white',
         marginHorizontal: 10,
@@ -461,22 +477,26 @@ const AddNew = ({ route }) => {
 
     }
     const GetQrcodestring = (PID) => {
-
         if (user !== null && user !== "" && user !== undefined) {
-            setViewLoading(true);
-            console.log("user=>", user?.id)
-            getQrcodestring(user?.id, PID, auth0Tokeninfo?.accessToken,)
-                .then((res) => {
-                    setViewLoading(false)
-                    console.log("My Qrcoddestring-", res.data)
-                    setProductID(PID)
-                    //   setQrcodetypedata(res.data)
-                })
-                .catch((err) => {
-                    setViewLoading(false);
-                    SetIsRefresh(false)
-                    console.log("My Stuff=>", err)
-                })
+            if (PID !== null && PID !== undefined && PID !== "") {
+                setViewLoading(true);
+                console.log("user=>", user?.id)
+                getQrcodestring(user?.id, PID, auth0Tokeninfo?.accessToken,)
+                    .then((res) => {
+                       console.log("My Qrcoddestring-", res.data)
+                        setProductID(PID)
+                        setQrcodetypedata(res.data)
+                        setViewLoading(false)
+                    })
+                    .catch((err) => {
+                        setViewLoading(false);
+                        SetIsRefresh(false)
+                        console.log("My Stuff=>", err)
+                    })
+            }
+            else {
+                setViewLoading(false)
+            }
         }
     }
     const Submit = () => {
@@ -655,6 +675,7 @@ const AddNew = ({ route }) => {
                         setViewLoading(false);
                     })
                     .catch((err) => {
+                        setViewLoading(false);
                         SetIsRefresh(false)
                     })
             }
@@ -725,7 +746,7 @@ const AddNew = ({ route }) => {
     }
     //segment List And document Upload
     const CreateSegmentList = (ArticleproductId) => {
-        console.log('ArticleproductId', ArticleproductId)
+        // console.log('ArticleproductId', ArticleproductId)
         let retval = true;
         if (ArticleproductId === null || ArticleproductId === undefined || ArticleproductId === "") {
             retval = false;
@@ -735,7 +756,7 @@ const AddNew = ({ route }) => {
                 let ArticleSegment = ['Product Detail', 'Material', 'Sustainability']
                 createSegmentList(ArticleSegment, user?.id, ArticleproductId, auth0Tokeninfo?.accessToken)
                     .then((res) => {
-                        console.log('SegmentList', res.data)
+                        // console.log('SegmentList', res.data)
                         if (StuffFileUploadPdf.length > 0 || StuffFileUploadImage.length > 0)
                             GetAllArticleSegmentList(ArticleproductId);
                     })
@@ -891,7 +912,74 @@ const AddNew = ({ route }) => {
         setImages(Images);
         setIsVisible(true);
     }
+    const onShareUrl = async (Url) => {
+        console.log("onshere", Url)
+        try {
+            const result = await Share.share({
+                message: Url,
+            });
+            console.log(result)
+            if (result.action === Share.sharedAction) {
+                if (result.activityType) {
+                    console.log(250)
+                    // shared with activity type of result.activityType
+                } else {
+                    // shared
+                    console.log(254)
+                }
+            } else if (result.action === Share.dismissedAction) {
+                // dismissed
+                console.log(258)
+            }
+        } catch (error) {
+            alert(error.message);
+        }
+    };
+    const onDownload = async () => {
+        try {
 
+            // if (Platform.OS === "android" &&
+            //   !(await hasAndroidPermission())) {
+            //   return;
+            // }
+            const { config, fs } = RNFetchBlob;
+            let PictureDir = fs.dirs.DownloadDir;
+            // console.log("PictureDir", fs.dirs)
+            const file_path = PictureDir + `/URL${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
+            svg.toDataURL((data) => {
+                // console.log("data ", data)
+                fs.createFile(file_path, data, 'base64')
+                    .then((rep) => {
+                        console.log("rep", rep)
+                        // let savestring = 'QRCode saved to ' + rep ;
+                        // CameraRoll.save(file_path, 'photo')
+                        ToastAndroid.show("QRCode saved", ToastAndroid.LONG);
+                        // alert(JSON.stringify(rep));
+                    })
+                    .catch((error) => {
+                        console.log("error-303", JSON.stringify(error))
+                        alert(JSON.stringify(error));
+                    });
+            });
+
+        } catch (error) {
+            console.log("error=", error)
+        }
+
+    }
+    const hasAndroidPermission = async () => {
+        const permission =
+            PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE;
+
+        const hasPermission =
+            await PermissionsAndroid.check(permission);
+        if (hasPermission) {
+            return true;
+        }
+
+        const status = await PermissionsAndroid.request(permission);
+        return status === 'granted';
+    }
     return (
         <SafeAreaView style={MainStyle.safeAreaView}>
             <Loader visible={viewLoading} />
@@ -1133,7 +1221,7 @@ const AddNew = ({ route }) => {
                                                     mode={'single'}
                                                     onCancel={onCancel}
                                                     format="YYYY-MM-DD"
-                                                    maximumDate={new Date()}
+                                                    // maximumDate={new Date()}
                                                     //minimumDate={new Date()}
                                                     onConfirm={onConfirmStuffPurchase}
                                                 />
@@ -1158,7 +1246,7 @@ const AddNew = ({ route }) => {
                                                     mode={'single'}
                                                     onCancel={onCancel1}
                                                     format="YYYY-MM-DD"
-                                                    maximumDate={new Date()}
+                                                    // maximumDate={new Date()}
                                                     //minimumDate={new Date()}
                                                     onConfirm={onConfirmExpiryDate}
                                                 />
@@ -1215,7 +1303,7 @@ const AddNew = ({ route }) => {
                                             }}>
                                             {
                                                 StuffFileUploadImage.map((item, i) => (
-                                                    console.log("Item456=>", item),
+                                                    // console.log("Item456=>", item),
                                                     <View style={styles.docslide1} key={i}>
                                                         {ProductID !== null && ProductID !== undefined && ProductID !== "" ?
                                                             <Ripple rippleContainerBorderRadius={100} onPress={() => { DeleteFileUplodImage(item, i) }} style={styles.docslide1deletebtn}>
@@ -1350,35 +1438,46 @@ const AddNew = ({ route }) => {
                     <AntDesign name="close" size={19} color={Color.white} />
                 </Ripple>
                 <View style={{ alignItems: 'center', paddingVertical: 20, }}>
-                    <Image
+                    {/* <Image
                         source={require('../assets/Images/qr.png')}
                         style={styles.qrcode}
+                    /> */}
+                    <QRCode
+                        value={Qrcodetypedata?.codeString}
+                        size={160}
+                        getRef={(ref) => (svg = ref)}
                     />
 
                     <View style={styles.btnrow}>
                         <View style={styles.modalbtn}>
                             <LeftIconButton
+                                onPress={() => { onOpen(Qrcodetypedata?.codeString) }}
                                 title={'Open'}
                                 icon={'folderopen'}
                                 color={Color.white}
                                 backgroundColor={Color.themeblue}
+                                showLoader={viewLoading}
                             />
                         </View>
                         <View style={styles.modalbtn}>
                             <LeftIconButton
+                                onPress={() => { onDownload(Qrcodetypedata?.codeString) }}
                                 title={'Download'}
                                 icon={'download'}
                                 color={Color.white}
                                 backgroundColor={Color.themepink}
+                                showLoader={viewLoading}
                             />
                         </View>
                         <View style={styles.modalbtn}>
                             <LeftIconButton
+                                onPress={() => { onShareUrl(Qrcodetypedata?.codeString) }}
                                 title={'Share'}
                                 icon={'sharealt'}
                                 color={Color.white}
                                 backgroundColor={Color.themeColor}
-                                onPress={onShare}
+                                showLoader={viewLoading}
+                            // onPress={onShare}
                             />
                         </View>
                     </View>

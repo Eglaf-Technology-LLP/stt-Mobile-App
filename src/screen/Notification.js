@@ -56,11 +56,13 @@ const Notification = ({ route }) => {
         setVisible1(true);
     }
     const hideModal = () => setVisible1(false);
-
     const [refreshing, setRefreshing] = React.useState(false);
     const [viewLoading, setViewLoading] = useState(false);
+    const backButtonClick = () => {
+        navigation.goBack()
+    }
     useEffect(() => {
-        console.log("auth0Tokeninfo =" ,auth0Tokeninfo?.accessToken)
+        console.log("auth0Tokeninfo =", auth0Tokeninfo?.accessToken)
         Getproductchat();
     }, [])
     const onRefresh = React.useCallback(() => {
@@ -69,12 +71,12 @@ const Notification = ({ route }) => {
         // wait(1500).then(() => setRefreshing(false));
     }, []);
     const GotoMessage = (item) => {
-        console.log("roomitem=" , item)
+        console.log("roomitem=", item)
         let roomId = item?.roomID;
         let targetID = item?.chatMessageRoomDetail?.targetID;
         console.log("roomId", roomId)
         if (roomId !== null) {
-            navigation.navigate('Message', { roomId:roomId,targetID:targetID  });
+            navigation.navigate('Message', { roomId: roomId, targetID: targetID });
         }
         else {
             Alert.alert("please contact administrator");
@@ -119,6 +121,7 @@ const Notification = ({ route }) => {
                     <View style={styles.header}>
                         <Ripple
                             style={styles.backarrow}
+                            onPress={backButtonClick}
                         >
                             <AntDesign name="arrowleft" size={21} color="black" />
                         </Ripple>
@@ -169,7 +172,7 @@ const Notification = ({ route }) => {
                             <Button style={styles.canclebtn} onPress={hideModal}>
                                 <Text style={styles.textcolor}>Cancel</Text>
                             </Button>
-                            <Button style={styles.okbtn} onPress={hideModal} onPress={Deletechat()}>
+                            <Button style={styles.okbtn} onPress={() => { hideModal, Deletechat() }} >
                                 <Text style={styles.textcolor}>OK</Text>
                             </Button>
                         </View>

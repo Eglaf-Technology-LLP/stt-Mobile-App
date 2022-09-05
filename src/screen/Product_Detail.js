@@ -63,8 +63,10 @@ const Product_Detail = ({ navigation, route }) => {
   const [copiedText, setCopiedText] = useState('')
   const [ProductID, setProductID] = useState(route.params.ProductID);
   const [CombinationID, setCombinationID] = useState(route.params.combinationID);
+  const Url = (route.params.url);
+    console.log("Url=>",Url)
   // console.log("CombinationID=>", CombinationID)
-  // console.log('ProductID', ProductID)
+  console.log('ProductID', ProductID)
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const [isRefresh, SetIsRefresh] = useState(false)
   const [iscertificate, setcertificate] = useState(false);
@@ -134,23 +136,44 @@ const Product_Detail = ({ navigation, route }) => {
   const GreenWashesModal = () => {
     setGreenWashesModal(!isGreenWashesModal);
   };
-  const onShare = async () => {
+  const onShare = async (Url) => {
+    console.log("onshere", Url)
     try {
-      const result = await Share.share({
-        message: 'Share STT App ',
-      });
-      if (result.action === Share.sharedAction) {
-        if (result.activityType) {
-          // shared with activity type of result.activityType
-        } else {
-          // shared
+        const result = await Share.share({
+            message: Url,
+        });
+        console.log(result)
+        if (result.action === Share.sharedAction) {
+            if (result.activityType) {
+                console.log(250)
+                // shared with activity type of result.activityType
+            } else {
+                // shared
+                console.log(254)
+            }
+        } else if (result.action === Share.dismissedAction) {
+            // dismissed
+            console.log(258)
         }
-      } else if (result.action === Share.dismissedAction) {
-        // dismissed
-      }
     } catch (error) {
-      alert(error.message);
+        alert(error.message);
     }
+    // try {
+    //   const result = await Share.share({
+    //     message: 'Share STT App ',
+    //   });
+    //   if (result.action === Share.sharedAction) {
+    //     if (result.activityType) {
+    //       // shared with activity type of result.activityType
+    //     } else {
+    //       // shared
+    //     }
+    //   } else if (result.action === Share.dismissedAction) {
+    //     // dismissed
+    //   }
+    // } catch (error) {
+    //   alert(error.message);
+    // }
   };
   const toggleModal = () => {
     setsizeModalVisible(!sizeModalVisible);
@@ -479,7 +502,7 @@ const Product_Detail = ({ navigation, route }) => {
 
                       <View style={styles.editiconbtn}>
                         <TouchableOpacity
-                          onPress={onShare}>
+                          onPress={()=>{onShare(Url)}}>
                           <MaterialCommunityIcons name="share-variant" size={20} color={Color.black} />
                         </TouchableOpacity>
                       </View>
@@ -722,7 +745,7 @@ const Product_Detail = ({ navigation, route }) => {
                       icon={sharehidePass ? 'share-variant' : 'share-variant'}
                       backgroundColor={sharehidePass ? Color.white : Color.greybtn}
                       color={sharehidePass ? Color.greybtn : Color.white}
-                      onPress={onShare}
+                      onPress={()=>{onShare(Url)}}
                     />
                   </View>
                   <View style={styles.btncontainer}>

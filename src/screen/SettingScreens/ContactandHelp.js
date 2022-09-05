@@ -56,33 +56,18 @@ const ContactandHelp = ({ navigation }) => {
   const toggle = () => {
     setVisible(visible => !visible);
   }
-  // const setDataPress = async (status, data) => {
-  //   // setStuffCurrencyIDError('')
-  //   let tempdata = [];
-  //   let StuffImageTemp = [...HelpImage];
-  //   if (status != 'error') {
-  //     if (StuffImageTemp.length > 0) {
-  //       // setStuffImageError('')
-  //       for (let index = 0; index < StuffImageTemp.length; index++) {
-  //         tempdata.push(StuffImageTemp[index]);
-  //       }
-  //     }
-  //     if (data.length > 0) {
-  //       // setStuffImageError('')
-  //       for (let index = 0; index < data.length; index++) {
-  //         tempdata.push(data[index]);
-  //       }
-  //     }
-
-  //   } else {
-  //     if (data.message != 'User cancelled image selection') {
-  //       setVisible(false);
-  //     }
-  //   }
-  //   setHelpImage(tempdata);
-  //   setVisible(false);
-  //   //setStuffImage(StuffImageTemp);
-  // };
+  const OnchangName = (e) => {
+    setName(e);
+}
+const OnchangEmail = (e) => {
+  setEmail(e);
+}
+const OnchangSubject = (e) => {
+  setSubject(e);
+}
+const OnchangComment = (e) => {
+  setComment(e);
+}
   const setDataPress = async (status, data) => {
     let TempData = []
     let HelpFileTemp = [...HelpImage];
@@ -123,28 +108,6 @@ const ContactandHelp = ({ navigation }) => {
       setDataPress('error', error);
     });
   };
-  // const choosePhotoFromLibrary = () => {
-  //   ImagePicker.openPicker({
-  //     multiple: true,
-  //     compressImageQuality: 0.5,
-  //     mediaType: 'photo',
-  //     includeBase64: true,
-  //   }).then(async images => {
-  //     const result = [];
-  //     // for await (const image of images) {
-  //     //     const img = await ImagePicker.openCropper({
-  //     //         mediaType: 'photo',
-  //     //         path: image.path,
-  //     //         width: 300,
-  //     //         height: 300,
-  //     //     });
-  //     //     result.push(img);
-  //     // }
-  //     setDataPress('image', images);
-  //   }).catch(error => {
-  //     // console.log("error:-", error)
-  //   });
-  // };
   const choosePhotoFromLibrary = async () => {
     setVisible(false);
     try {
@@ -193,6 +156,20 @@ const ContactandHelp = ({ navigation }) => {
   const CreateContactAndHelp = () => {
     if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
       console.log("user?.id=>", user?.id)
+      let temp = []
+      if (HelpImage.length > 0) {
+        HelpImage?.forEach((item, i) => {
+          if (item.data !== null && item.data !== undefined && item.data !== "") {
+            // console.log('item=>', item)
+            let tep = {
+              'path': item.path,
+              'sourceURL': item.path,
+              'data': item.data
+            }
+            temp.push(tep)
+          }
+        })
+      }
       setViewLoading(true)
       var ContactHelpModel = {
         "UserCompanyID": user?.id,
@@ -200,15 +177,17 @@ const ContactandHelp = ({ navigation }) => {
         "email": email,
         "subject": subject,
         "body": comment,
+        // 'TargetID': user?.id,
+        // 'TargerType': 'articleimage',
+        'attachFileList': temp,
+        // 'FilePathList': temp1
       }
       contactAndHelp(user?.id, ContactHelpModel, auth0Tokeninfo?.accessToken)
         .then((res) => {
-          // if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
-          //   }
-          // else {
-          //     setViewLoading(false);
-          // }
           console.log("res?.data=>45", res?.data)
+          if(res?.data?.responseType==="Success"){
+            backButtonClick()
+          }
         })
         .catch((err) => {
           console.log("Error=>", err)
@@ -286,6 +265,7 @@ const ContactandHelp = ({ navigation }) => {
             <Text style={styles.labelInput}>Name</Text>
             <TextInput
               placeholder="Enter Name"
+              onChangeText={(e) => { OnchangName(e) }}
               value={name}
               style={styles.Textbox}
             />
@@ -294,6 +274,7 @@ const ContactandHelp = ({ navigation }) => {
             <Text style={styles.labelInput}>Email</Text>
             <TextInput
               placeholder="Enter Email"
+              onChangeText={(e) => { OnchangEmail(e) }}
               value={email}
               style={styles.Textbox} />
           </View>
@@ -301,6 +282,7 @@ const ContactandHelp = ({ navigation }) => {
             <Text style={styles.labelInput}>Subject</Text>
             <TextInput
               placeholder="Enter Subject"
+              onChangeText={(e) => { OnchangSubject(e) }}
               value={subject}
               style={styles.Textbox} />
           </View>
@@ -310,6 +292,7 @@ const ContactandHelp = ({ navigation }) => {
               <TextInput
                 multiline={true}
                 value={comment}
+                onChangeText={(e) => { OnchangComment(e) }}
                 numberOfLines={6}
                 style={styles.textArea}
                 underlineColorAndroid="transparent"
@@ -356,24 +339,13 @@ const ContactandHelp = ({ navigation }) => {
                   }}>
                   {
                     HelpImage.map((item, i) => (
-                      // console.log("item=>34",item),
+                      // console.log("item=>34", item),
                       <View style={styles.docslide1} key={i}>
-                        {/* {ProductID !== null && ProductID !== undefined && ProductID !== "" ?
-                                                            <Ripple rippleContainerBorderRadius={100} onPress={() => { DeleteFileUplodImage(item, i) }} style={styles.docslide1deletebtn}>
-                                                                <FontAwesome name="trash" size={20} color={Color.red} />
-                                                            </Ripple>
-                                                            :  */}
                         <Ripple rippleContainerBorderRadius={100} onPress={() => { RemoveHelpImage(i) }} style={styles.docslide1deletebtn}>
                           <FontAwesome name="trash" size={20} color={Color.red} />
                         </Ripple>
-                        {/* } */}
                         {
                           item.type !== "application/pdf" ?
-                            // item.filePath !== null && item.filePath !== undefined && item.filePath !== "" ?
-                            //     <Image
-                            //         source={{ uri: config.contentUrl.concat("", item.filePath) }}
-                            //         style={styles.dealImage}
-                            //     />
                             <Image
                               source={{ uri: Platform.OS === 'ios' ? item.sourceURL : item.path }}
                               style={styles.dealImage}
@@ -383,10 +355,6 @@ const ContactandHelp = ({ navigation }) => {
                               style={styles.dealImage}
                             />
                         }
-                        {/* <Image
-                                                            source={{ uri: Platform.OS === 'ios' ? item.sourceURL : item.path }}
-                                                            style={styles.ProductImage}
-                                                        /> */}
                       </View>
 
                     ))
@@ -603,59 +571,59 @@ const styles = StyleSheet.create({
   wrapper: {
     marginTop: 4,
     height: 230,
-},
-filestextbox: {
-  width: '90%',
-  paddingHorizontal: 10,
-  marginVertical: 5,
-  backgroundColor: 'white',
-  borderRadius: 10,
-  alignSelf: 'center',
-  justifyContent: 'space-around',
-  elevation: 3,
-  fontSize: 14,
-  fontFamily: 'Poppins-Medium',
-  paddingTop: 10,
-  paddingBottom: 10,
-},
-docslide1: {
-  height: 180,
-  width: 150,
-  alignSelf: 'center',
-  justifyContent: 'center',
-  backgroundColor: '#fafafa',
-  borderRadius: 10,
-},
-subcontainer: {
-  alignItems: "center",
-},
-docslide1deletebtn: {
-  position: 'absolute',
-  height: 35,
-  width: 35,
-  right: 3,
-  top: 3,
-  zIndex: 1,
-  alignItems: 'center',
-  backgroundColor: Color.white,
-  justifyContent: 'center',
-  borderRadius: 100,
-  shadowColor: Color.black,
-  shadowOffset: { height: 0, width: 0 },
-  shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-  shadowRadius: Platform.OS === 'android' ? 4 : 4,
-  elevation: Platform.OS === 'android' ? 3 : 3,
-},
-dealImage: {
-  // height: 150,
-  // width: 150,
-  height: 170,
-  width: 200,
-  alignSelf: 'center',
-  marginTop: 0,
-  borderRadius: 5,
-  resizeMode:'contain'
-},
+  },
+  filestextbox: {
+    width: '90%',
+    paddingHorizontal: 10,
+    marginVertical: 5,
+    backgroundColor: 'white',
+    borderRadius: 10,
+    alignSelf: 'center',
+    justifyContent: 'space-around',
+    elevation: 3,
+    fontSize: 14,
+    fontFamily: 'Poppins-Medium',
+    paddingTop: 10,
+    paddingBottom: 10,
+  },
+  docslide1: {
+    height: 180,
+    width: 150,
+    alignSelf: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#fafafa',
+    borderRadius: 10,
+  },
+  subcontainer: {
+    alignItems: "center",
+  },
+  docslide1deletebtn: {
+    position: 'absolute',
+    height: 35,
+    width: 35,
+    right: 3,
+    top: 3,
+    zIndex: 1,
+    alignItems: 'center',
+    backgroundColor: Color.white,
+    justifyContent: 'center',
+    borderRadius: 100,
+    shadowColor: Color.black,
+    shadowOffset: { height: 0, width: 0 },
+    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    elevation: Platform.OS === 'android' ? 3 : 3,
+  },
+  dealImage: {
+    // height: 150,
+    // width: 150,
+    height: 170,
+    width: 200,
+    alignSelf: 'center',
+    marginTop: 0,
+    borderRadius: 5,
+    resizeMode: 'contain'
+  },
 });
 
 export default ContactandHelp;

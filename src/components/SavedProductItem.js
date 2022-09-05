@@ -34,7 +34,7 @@ import { Item } from 'react-native-paper/lib/typescript/components/List/List';
 
 export const SavedProductItem = props => {
   const { item, onDeleteClick, onEditClick, onAlarmClick, onProductClick } = props;
-  console.log('articaleProductlist',item)
+  console.log('articaleProductlist', item)
 
   const [HeartActive, setHeartActive] = useState(true);
   const {
@@ -53,23 +53,23 @@ export const SavedProductItem = props => {
   };
 
   return (
-    <Pressable style={styles.dataripple} onPress={()=>{onProductClick(item?._id)}}>
-       <View style={styles.similarSubBox}>
+    <Pressable style={styles.dataripple} onPress={() => { onProductClick(item?._id) }}>
+      <View style={styles.similarSubBox}>
         <Image
           // source={item.image}
-          source={{ uri: config.contentUrl.concat("", item.articlePics)}}
+          source={{ uri: config.contentUrl.concat("", item.articlePics) }}
           resizeMode="contain"
           style={styles.similarmainimg}
         />
         <Text style={styles.similarItemText}>
-          {item?.name}
+          {item?.articleName}
         </Text>
         <Text style={styles.subcategorytext}>
           {item?.categorydetail?.name}/{item?.subCategoryDetail?.name} : {item?.prodcolor}
         </Text>
         <View style={styles.remarkbox}>
           <Text style={styles.remarkTitle}>Remark Text</Text>
-          <Text style={styles.remarksubtitle}>{item.remarks}</Text>
+          <Text numberOfLines={2} style={styles.remarksubtitle}>{item.remarks}</Text>
         </View>
         <View style={styles.alarmicon}>
           <TouchableOpacity
@@ -125,15 +125,8 @@ export const SavedProductItem = props => {
 };
 export const MyStuffItem = props => {
   const { item, onDeleteClick, onimage1Press, onproEditClick, onqrEditClick, onimagePress, onAlarmClick, OnHeartClickMyStuffItem } = props;
-
   const [HeartActive, setHeartActive] = useState(true);
-
-
-  // const OnHeartClickMyStuffItem = (ItemID) =>{
-  //   debugger;
-
-  // }
-
+  console.log("IyemsArticalePics=>",item)
   const {
     openPopover,
     closePopover,
@@ -141,9 +134,7 @@ export const MyStuffItem = props => {
     touchableRef,
     popoverAnchorRect,
   } = usePopover();
-
   let FullPath = `${config.contentUrl + item.articlePics}`;
-
   return (
     <View style={styles.dataripple}>
       <View style={styles.similarSubBox}>
@@ -152,7 +143,7 @@ export const MyStuffItem = props => {
           resizeMode="contain"
           style={styles.similarmainimg}
         /> */}
-        {(item.articlePics != null && item.articlePics != "") ? (
+        {(item.articlePics !== null && item.articlePics !== "" && item.articlePics !== undefined) ? (
           <Ripple onPress={() => { onimagePress(item._id) }}>
             <View>
               <Image
@@ -196,7 +187,7 @@ export const MyStuffItem = props => {
         </Text>
         <View style={styles.remarkbox}>
           <Text style={styles.remarkTitle}>Remark Text</Text>
-          <Text style={styles.remarksubtitle}>{item.remarks}</Text>
+          <Text numberOfLines={2} ellipsizeMode='tail' style={styles.remarksubtitle}>{item.remarks}</Text>
         </View>
         <View style={styles.alarmicon}>
           <TouchableOpacity
@@ -284,10 +275,10 @@ export const MyReminderItem = props => {
             style={styles.dealImage}
           />
         </View>
-        <View style={{ width: "75%",marginLeft:10 }}>
+        <View style={{ width: "75%", marginLeft: 10 }}>
           <Text style={styles.title}>{item?.name}</Text>
           <Text style={styles.subtitle1}>
-             <Text style={styles.subtitletext}>{moment(item.alarmDate).format('DD-MM-YYYY')}</Text>
+            <Text style={styles.subtitletext}>{moment(item.alarmDate).format('DD-MM-YYYY')}</Text>
           </Text>
           <Text style={styles.subtitle1}>
             Category : <Text style={styles.subtitletext}>{item?.articleProductDetail.categorydetail.name}/{item?.articleProductDetail.subCategoryDetail.name}</Text>
@@ -451,6 +442,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     marginBottom: 0,
     marginTop: 4,
+    numberOfLines: 2
   },
   remarkbox: {
     backgroundColor: 'white',
@@ -542,6 +534,7 @@ const styles = StyleSheet.create({
     // elevation: 1,
     borderColor: '#CACACA',
     borderWidth: 0.5,
+    height: 310
 
   },
   similarSubBox: {

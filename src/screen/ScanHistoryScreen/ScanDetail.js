@@ -63,14 +63,14 @@ const ScanDetail = ({ route }) => {
 
   const navigation = useNavigation();
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
-  const { Url, SID } = route.params
+  const { Url, SID, UrlName } = route.params
   console.log(" route.params", route.params)
   const [TodayDate, setTodayDate] = useState(moment(new Date()).format('DD-MM-YYYY'))
   const [TodayTime, setTodayTime] = useState(moment(new Date()).format('hh:mm'))
   const backButtonClick = () => {
     navigation.goBack();
   };
-  const [Histroyname, setHistroyname] = useState('URL')
+  const [Histroyname, setHistroyname] = useState(UrlName!==null&&UrlName!==undefined&&UrlName!==""?UrlName:"URL")
   const [HistroynameError, setHistroynameError] = useState('')
   const [editnamevisible, seteditvisible] = React.useState(false);
   const [Qrcodescannerdetails, setQrcodescannerdetails] = React.useState(null);
@@ -319,14 +319,16 @@ const ScanDetail = ({ route }) => {
     if (productID !== null && productID !== "" && productID !== undefined) {
       let ProductID = productID;
       let combinationID = CombinationID;
+      let url = Url
       console.log("ProductID=>302", ProductID)
       console.log("combinationID=>325", combinationID)
-      navigation.navigate('Product_Detail', { ProductID , combinationID})
+      navigation.navigate('Product_Detail', { ProductID , combinationID,url})
     }
     else {
       let ProductID = null;
+      let url = Url
       let combinationID = CombinationID;
-      navigation.navigate('Product_Detail', { ProductID , combinationID })
+      navigation.navigate('Product_Detail', { ProductID , combinationID ,url})
     }
   }
   const GetProductDetlis = (ProductIDObj) => {

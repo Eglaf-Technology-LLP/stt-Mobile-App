@@ -174,7 +174,6 @@ const QRCodeScannerScreen = ({ route }) => {
                 <MaterialIcons name='qr-code-scanner' size={35} color='black' />
               </View>
             }
-            showMarker
           />
           {/* <CameraModel
             isError={isError}

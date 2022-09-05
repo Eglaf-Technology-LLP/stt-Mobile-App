@@ -150,15 +150,15 @@ export const MyWalletitem = props => {
   } = usePopover();
   return (
     item?.articleProductList.length > 0 ?
-      <Pressable
-        style={({ pressed }) => [
-          {
-            backgroundColor: pressed
-              ? 'rgba(0, 0, 0,0.2)'
-              : 'white'
-          },
-          styles.qrcodemaincontainer
-        ]} onPress={onPresswalletitem}>
+      // <Pressable
+      //   style={({ pressed }) => [
+      //     {
+      //       backgroundColor: pressed
+      //         ? 'rgba(0, 0, 0,0.2)'
+      //         : 'white'
+      //     },
+      //     styles.qrcodemaincontainer
+      //   ]} onPress={onPresswalletitem}>
         <View style={styles.row}>
           <View style={styles.row1}>
             <View style={[styles.Wbg2, { backgroundColor: item.backgroundColor ? item.backgroundColor : '#89CA00' }]}>
@@ -256,7 +256,7 @@ export const MyWalletitem = props => {
             </View>
           </View>
         </View>
-      </Pressable >
+      // </Pressable >
       : <></>
   );
 };
@@ -440,6 +440,7 @@ const styles = StyleSheet.create({
   },
   row: {
     padding: 10,
+    paddingHorizontal:15,
     flexDirection: 'row',
     alignItems: 'center',
     borderBottomColor: Color.gray,

@@ -265,6 +265,7 @@ export const MyWalletitem = props => {
 export const Subcategory = props => {
   const [hidePass, setHidePass] = useState(true);
   const { item, SubCategoryOnPress, SubCategoryOnPress1 } = props;
+  console.log("item35=>",item)
   let lucky = item?.ProductList.filter(data => data?.subCategoryID == item?._id);
   return (
     <Ripple

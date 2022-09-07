@@ -33,7 +33,7 @@ import { Item } from 'react-native-paper/lib/typescript/components/List/List';
 // create a component
 
 export const SavedProductItem = props => {
-  const { item, onDeleteClick, onEditClick, onAlarmClick, onProductClick } = props;
+  const { item, onDeleteClick, onEditClick, onAlarmClick, onProductClick,OnHeartClick } = props;
   console.log('articaleProductlist', item)
 
   const [HeartActive, setHeartActive] = useState(true);
@@ -44,23 +44,29 @@ export const SavedProductItem = props => {
     touchableRef,
     popoverAnchorRect,
   } = usePopover();
-  const OnHeartClick = () => {
-    if (HeartActive === true) {
-      setHeartActive(false);
-    } else {
-      setHeartActive(true);
-    }
-  };
+  // const OnHeartClick = () => {
+  //   if (HeartActive === true) {
+  //     setHeartActive(false);
+  //   } else {
+  //     setHeartActive(true);
+  //   }
+  // };
 
   return (
     <Pressable style={styles.dataripple} onPress={() => { onProductClick(item?._id) }}>
       <View style={styles.similarSubBox}>
-        <Image
-          // source={item.image}
-          source={{ uri: config.contentUrl.concat("", item.articlePics) }}
-          resizeMode="contain"
-          style={styles.similarmainimg}
-        />
+        {item.articlePics !== null && item.articlePics !== undefined && item.articlePics !== "" ?
+          <Image
+            // source={item.image}
+            source={{ uri: config.contentUrl.concat("", item.articlePics) }}
+            resizeMode="contain"
+            style={styles.similarmainimg}
+          />
+          : <Image
+            source={require("../assets/Images/noproduct.jpg")}
+            resizeMode="contain"
+            style={styles.similarmainimg}
+          />}
         <Text style={styles.similarItemText}>
           {item?.articleName}
         </Text>
@@ -109,12 +115,12 @@ export const SavedProductItem = props => {
           </View>
         </Popover>
         <View style={styles.hearticon}>
-          {HeartActive === true ? (
-            <TouchableOpacity onPress={OnHeartClick}>
+        {item.isMyWishList === false? (
+            <TouchableOpacity onPress={()=>{OnHeartClick(item)}}>
               <AntDesign name="hearto" size={20} color={Color.pink} />
             </TouchableOpacity>
           ) : (
-            <TouchableOpacity onPress={OnHeartClick}>
+            <TouchableOpacity  onPress={()=>{OnHeartClick(item)}}>
               <AntDesign name="heart" size={20} color={Color.pink} />
             </TouchableOpacity>
           )}
@@ -126,7 +132,7 @@ export const SavedProductItem = props => {
 export const MyStuffItem = props => {
   const { item, onDeleteClick, onimage1Press, onproEditClick, onqrEditClick, onimagePress, onAlarmClick, OnHeartClickMyStuffItem } = props;
   const [HeartActive, setHeartActive] = useState(true);
-  console.log("IyemsArticalePics=>",item)
+  // console.log("IyemsArticalePics=>",item)
   const {
     openPopover,
     closePopover,

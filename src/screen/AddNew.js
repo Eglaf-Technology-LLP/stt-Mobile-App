@@ -68,7 +68,6 @@ const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const AddNew = ({ route }) => {
     const [ProductID, setProductID] = useState(route.params.ProductId);
-    console.log("ProductId=>", ProductID)
     const [OnScanProductDetail, setOnScanProductDetail] = useState(route.params.ProductDetail);
     const navigation = useNavigation();
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
@@ -124,7 +123,6 @@ const AddNew = ({ route }) => {
     });
     useEffect(() => {
         GetCurrencyList();
-        // GetProductDetlis(ProductID);
         OnScanProduct()
         GetQrcodestring(ProductID)
     }, []);
@@ -147,24 +145,6 @@ const AddNew = ({ route }) => {
     const backButtonClick = () => {
         navigation.goBack()
     }
-    const onShare = async () => {
-        try {
-            const result = await Share.share({
-                message: 'Share STT App ',
-            });
-            if (result.action === Share.sharedAction) {
-                if (result.activityType) {
-                    // shared with activity type of result.activityType
-                } else {
-                    // shared
-                }
-            } else if (result.action === Share.dismissedAction) {
-                // dismissed
-            }
-        } catch (error) {
-            alert(error.message);
-        }
-    };
     const onOpen = (item) => {
         if (item.slice(0, 4) === 'http') {
             Linking.openURL(item);
@@ -296,7 +276,6 @@ const AddNew = ({ route }) => {
             // console.log("error:-", error)
         });
     };
-    //File upload start
     const setDataPressFileUploadImage = async (status, data) => {
         let TempData = []
         let StuffFileUploadImageTemp = [...StuffFileUploadImage];
@@ -347,7 +326,7 @@ const AddNew = ({ route }) => {
                 let StuffFileTemp = [];
                 for (let index = 0; index < file.length; index++) {
                     const element = file[index];
-                    console.log('élement', element)
+                    // console.log('élement', element)
                     const bitvalue = await RNFS.readFile(element.uri, "base64");
                     let dataModel = {
                         type: element.type,
@@ -461,7 +440,7 @@ const AddNew = ({ route }) => {
         }
         creatercodeTypestring(Qrcodestring, user?.id, auth0Tokeninfo?.accessToken)
             .then((res) => {
-                console.log("stuff=>412", res.data)
+                // console.log("stuff=>412", res.data)
                 if (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "") {
                     GetQrcodestring(PID)
                     // setProductID(PID)
@@ -472,7 +451,7 @@ const AddNew = ({ route }) => {
 
                 }
                 setViewLoading(false)
-                console.log(err.data)
+                // console.log(err.data)
             })
 
     }
@@ -480,10 +459,10 @@ const AddNew = ({ route }) => {
         if (user !== null && user !== "" && user !== undefined) {
             if (PID !== null && PID !== undefined && PID !== "") {
                 setViewLoading(true);
-                console.log("user=>", user?.id)
+                // console.log("user=>", user?.id)
                 getQrcodestring(user?.id, PID, auth0Tokeninfo?.accessToken,)
                     .then((res) => {
-                       console.log("My Qrcoddestring-", res.data)
+                        //    console.log("My Qrcoddestring-", res.data)
                         setProductID(PID)
                         setQrcodetypedata(res.data)
                         setViewLoading(false)
@@ -491,7 +470,7 @@ const AddNew = ({ route }) => {
                     .catch((err) => {
                         setViewLoading(false);
                         SetIsRefresh(false)
-                        console.log("My Stuff=>", err)
+                        // console.log("My Stuff=>", err)
                     })
             }
             else {
@@ -578,13 +557,11 @@ const AddNew = ({ route }) => {
         }
     }
     const DeleteStuffImage = (itemobj, i) => {
-        console.log('itemobjDelete', itemobj)
         if (itemobj.filePath !== null && itemobj.filePath !== undefined && itemobj.filePath !== "") {
             setViewLoading(false);
             if (user !== null && user !== "" && user !== undefined) {
                 deleteUploadedFile(user?.id, itemobj?._id, auth0Tokeninfo?.accessToken)
                     .then((res) => {
-                        console.log('DeleteRes.data=>', res.data)
                         setViewLoading(false);
                         if (res.data.responseType === "Success") {
                             RemoveStuffImage(i)
@@ -630,13 +607,11 @@ const AddNew = ({ route }) => {
         }
     }
     const DeleteFileUplodImage = (itemobj, i) => {
-        console.log('itemobjDelete', itemobj)
         if (itemobj.filePath !== null && itemobj.filePath !== undefined && itemobj.filePath !== "") {
             setViewLoading(false);
             if (user !== null && user !== "" && user !== undefined) {
                 deleteUploadedFile(user?.id, itemobj?._id, auth0Tokeninfo?.accessToken)
                     .then((res) => {
-                        console.log('DeleteRes.data=>', res.data)
                         setViewLoading(false);
                         if (res.data.responseType === "Success") {
                             RemoveFileUplodImage(i)
@@ -648,7 +623,6 @@ const AddNew = ({ route }) => {
             RemoveFileUplodImage(i)
         }
     }
-    //StuffDetails
     const GetProductDetlis = (ProductIDObj) => {
         if (ProductIDObj !== null && ProductIDObj !== "" && ProductIDObj !== undefined) {
             setViewLoading(true);
@@ -707,6 +681,30 @@ const AddNew = ({ route }) => {
                 "remarks": StuffRemark,
                 "purchaseDate": finalStuffPurchaseDate,
                 "warrantyExpiryDate": finalStuffExpiryDate,
+                "isAlarmSet": false,
+                "isArticleChatDisplay": true,
+                "isArticleDescriptionDisplay": true,
+                "isArticleDistanceDisplay": true,
+                "isArticleDocumentDisplay": true,
+                "isArticleImageDisplay": true,
+                "isArticleTypeDisplay": true,
+                "isArticleVideoDisplay": true,
+                "isArticleWebLinkDisplay": true,
+                "isCertificateDisplay": true,
+                "isCustomerWallet": true,
+                "isDeleted": false,
+                "isEnableMadeIndisplay": true,
+                'isLabelDisplay': true,
+                "isMyWishList": true,
+                "isNameAndCatDisplay": true,
+                "isPriceDisplay": true,
+                "isProduct": true,
+                "isPublished": true,
+                "isRelatedProductDisplay": true,
+                "isSKUDisplay": true,
+                "isShortDescriptionDisplay": true,
+                "isSizeTabelDisplay": true,
+                "isTravelDistanceEnable": true,
             }
             updateMyStuff(user?.id, Articlemodel, ProductObj, auth0Tokeninfo?.accessToken)
                 .then((res) => {
@@ -764,21 +762,20 @@ const AddNew = ({ route }) => {
         }
     }
     const GetAllArticleSegmentList = (ProductObj) => {
-        console.log('ProductObj', ProductObj)
         if (ProductObj === null || ProductObj === undefined || ProductObj === "") {
             setViewLoading(true);
         }
         if (user !== null && user !== "" && user !== undefined) {
             getAllArticleSegmentList(user?.id, ProductObj, auth0Tokeninfo?.accessToken)
                 .then((res) => {
-                    console.log('allSegmentList', res.data)
+                    // console.log('allSegmentList', res.data)
                     if (res.data.length > 0) {
                         // setarticleSegmentList(res.data);
                         var first = res.data[0];
                         if (first != null && first !== undefined) {
                             SegmentDocumentUpload(first._id);
                             // SegmentImageUpload(first._id);
-                            console.log('First', first?._id)
+                            // console.log('First', first?._id)
                         }
                     }
                 })
@@ -818,7 +815,7 @@ const AddNew = ({ route }) => {
                     // console.log('temp1',temp1)
                 })
             }
-            console.log('tempfb', temp)
+            // console.log('tempfb', temp)
             let UploadModel = {
                 'TargetID': LabelIDObj,
                 'TargerType': 'ArticleSegmentDocument',
@@ -826,10 +823,10 @@ const AddNew = ({ route }) => {
                 'FilePathList': temp1
             }
             let jsonStrigyfimodel = JSON.stringify(UploadModel)
-            console.log('datafgvxbcvxb', jsonStrigyfimodel)
+            // console.log('datafgvxbcvxb', jsonStrigyfimodel)
             uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
                 .then((res) => {
-                    console.log('DocumentUploadfileSrver', res?.data)
+                    // console.log('DocumentUploadfileSrver', res?.data)
                     if (res?.data.responseType === 'Success') {
                         // navigation.navigate('MyStuff');
                         // cleremodel();
@@ -891,7 +888,6 @@ const AddNew = ({ route }) => {
     //     }
     // }
     const OpenFullImage = (img) => {
-        // console.log("PraveenUpadhyayImage=>", img)
         let Images = []
         if (img !== null) {
             for (let index = 0; index < img.length; index++) {
@@ -907,29 +903,28 @@ const AddNew = ({ route }) => {
                 Images.push(Image)
             }
         }
-        console.log('imageUrl', Images)
         // setImageIndex(index);
         setImages(Images);
         setIsVisible(true);
     }
     const onShareUrl = async (Url) => {
-        console.log("onshere", Url)
+        // console.log("onshere", Url)
         try {
             const result = await Share.share({
                 message: Url,
             });
-            console.log(result)
+            // console.log(result)
             if (result.action === Share.sharedAction) {
                 if (result.activityType) {
-                    console.log(250)
+                    // console.log(250)
                     // shared with activity type of result.activityType
                 } else {
                     // shared
-                    console.log(254)
+                    // console.log(254)
                 }
             } else if (result.action === Share.dismissedAction) {
                 // dismissed
-                console.log(258)
+                // console.log(258)
             }
         } catch (error) {
             alert(error.message);
@@ -950,20 +945,20 @@ const AddNew = ({ route }) => {
                 // console.log("data ", data)
                 fs.createFile(file_path, data, 'base64')
                     .then((rep) => {
-                        console.log("rep", rep)
+                        // console.log("rep", rep)
                         // let savestring = 'QRCode saved to ' + rep ;
                         // CameraRoll.save(file_path, 'photo')
                         ToastAndroid.show("QRCode saved", ToastAndroid.LONG);
                         // alert(JSON.stringify(rep));
                     })
                     .catch((error) => {
-                        console.log("error-303", JSON.stringify(error))
+                        // console.log("error-303", JSON.stringify(error))
                         alert(JSON.stringify(error));
                     });
             });
 
         } catch (error) {
-            console.log("error=", error)
+            // console.log("error=", error)
         }
 
     }
@@ -1477,7 +1472,6 @@ const AddNew = ({ route }) => {
                                 color={Color.white}
                                 backgroundColor={Color.themeColor}
                                 showLoader={viewLoading}
-                            // onPress={onShare}
                             />
                         </View>
                     </View>

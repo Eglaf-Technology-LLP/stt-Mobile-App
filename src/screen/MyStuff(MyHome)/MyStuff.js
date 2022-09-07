@@ -57,8 +57,9 @@ const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const MyStuff = ({ route }) => {
   const navigation = useNavigation();
-  // const { user } = useSelector(state => state.userReducer);
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
+  console.log("User54=>",user?.id)
+  console.log("auth0Tokeninfo=>",auth0Tokeninfo?.accessToken)
   const [Issnackbar, setIssnackbar] = React.useState(false);
   const onToggleSnackBar = () => setIssnackbar(!Issnackbar);
   const onDismissSnackBar = () => setIssnackbar(false);
@@ -267,7 +268,7 @@ const MyStuff = ({ route }) => {
   }
   const FilterByDate = () => {
     let ProductDataobj = [...ProductList]
-    console.log("ProductDataobj", ProductDataobj)
+    // console.log("ProductDataobj", ProductDataobj)
     if (ProductDataobj.length > 0) {
       let Data = ProductDataobj?.sort((a, b) => a?.updatedDate.localeCompare(b?.updatedDate)).reverse()
       setProductList(Data)
@@ -294,7 +295,7 @@ const MyStuff = ({ route }) => {
           [
             {
               text: "Cancel",
-              onPress: () => console.log("Cancel Pressed"),
+              // onPress: () => console.log("Cancel Pressed"),
               style: "cancel"
             },
             {
@@ -355,19 +356,28 @@ const MyStuff = ({ route }) => {
         //   `react-native`,
         //   `javascript`,
         // ]}
+        pinnedSuggestions={[]}
         onClear={() => {
           console.log(`Clearing input!`);
-          setsearchStringProduct('')
+          let ProductDataobj = [...ProductListData]
+          setProductList(ProductDataobj)
 
         }}
         onGetAutocompletions={async text => {
-
           if (text) {
-            setsearchStringProduct(text);
+            let ProductDataobj = [...ProductList]
+            const results = ProductDataobj.filter((user) => {
+              // console.log("user=>", user)
+              return user.articleName.toLowerCase().startsWith(text.toLowerCase());
+            });
+            setProductList(results)
             return;
           } else {
-            let AllProductList = [...ProductList]
-            setProductList(AllProductList)
+            // console.log("text", text)
+            let ProductDataobj = [...ProductListData]
+            setProductList(ProductDataobj)
+            return;
+
           }
         }}
       />

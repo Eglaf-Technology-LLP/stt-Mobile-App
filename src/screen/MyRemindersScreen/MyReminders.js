@@ -117,10 +117,10 @@ const MyReminders = ({ navigation }) => {
     setSelectedAllCategory(false);
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
-      console.log("user=>", user?.id)
+      // console.log("user=>", user?.id)
       getallCategory(user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
-          console.log('PanditJi', res.data)
+          // console.log('PanditJi', res.data)
           setViewLoading(false);
           setCategoryList(res.data);
           SetIsRefresh(false)
@@ -153,7 +153,7 @@ const MyReminders = ({ navigation }) => {
     });
     setselectedCategoryList(CategoryIds);
     setCategoryList(AllCategorylist);
-    console.log('dfygsfdf', AllCategorylist)
+    // console.log('dfygsfdf', AllCategorylist)
     if (AllCategorylist.length === CategoryIds.length) {
       setSelectedAllCategory(true);
     } else {
@@ -189,7 +189,7 @@ const MyReminders = ({ navigation }) => {
   }
   const FilterByDate = () => {
     let ProductDataobj = [...ReminderList]
-    console.log("ProductDataobj", ProductDataobj)
+    // console.log("ProductDataobj", ProductDataobj)
     if (ProductDataobj.length > 0) {
       let Data = ProductDataobj?.sort((a, b) => a?.alarmDate.localeCompare(b?.alarmDate)).reverse()
       setReminderList(Data)
@@ -210,12 +210,12 @@ const MyReminders = ({ navigation }) => {
     setReminderList([]);
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
-      console.log("user=>", user?.id)
+      // console.log("user=>", user?.id)
       getallmyReminder(searchStringProduct, user?.id, auth0Tokeninfo?.accessToken, selectedCategoryList)
         .then((res) => {
           SetIsRefresh(false)
           setViewLoading(false);
-          console.log("My Stuff res.data-", res.data)
+          // console.log("My Stuff res.data-", res.data)
           setReminderList(res.data);
           setReminderListTemp(res.data)
         })
@@ -234,10 +234,10 @@ const MyReminders = ({ navigation }) => {
   }
   const Deletereminder = (RememberID) => {
     hideModal()
-    console.log('ReminderIDdfkjgn', RememberID)
+    // console.log('ReminderIDdfkjgn', RememberID)
     if (RememberID?._id != null && RememberID?._id != "") {
       if (user !== null && user !== "" && user !== undefined) {
-        console.log("user=>", user?.id)
+        // console.log("user=>", user?.id)
         Alert.alert(
           "Delete" + ' ' + RememberID?.name,
           "Are You Sure Delete" + ' ' + RememberID?.name,
@@ -252,7 +252,7 @@ const MyReminders = ({ navigation }) => {
               setViewLoading(true),
                 deletereminder(user?.id, RememberID?._id, auth0Tokeninfo?.accessToken)
                   .then((res) => {
-                    console.log("res.data=>", res.data)
+                    // console.log("res.data=>", res.data)
                     setViewLoading(false);
                     if (res?.data?.responseType === "Success") {
                       GetReminderList();
@@ -327,13 +327,13 @@ const MyReminders = ({ navigation }) => {
           if (text) {
             let ProductDataobj = [...ReminderList]
             const results = ProductDataobj.filter((user) => {
-              console.log("user=>", user)
+              // console.log("user=>", user)
               return user.name.toLowerCase().startsWith(text.toLowerCase());
             });
             setReminderList(results)
             return;
           } else {
-            console.log("text", text)
+            // console.log("text", text)
             let ProductDataobj = [...ReminderListTemp]
             setReminderList(ProductDataobj)
             return;

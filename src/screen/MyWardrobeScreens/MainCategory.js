@@ -35,7 +35,7 @@ import SearchHeader from 'react-native-search-header';
 // Constants
 import { Color, SIZES } from '../../constants/Constants';
 import { useSelector } from 'react-redux';
-import { deletemystuff } from '../../app/Api/MyStuffApi/api';
+import { deletemystuff,updatemyMyWishList } from '../../app/Api/MyStuffApi/api';
 import { walletproductdetails } from '../../app/Api/MyWardrobApi/api';
 import Loader from '../../components/Loader';
 const MainCategory = ({ route }) => {
@@ -88,7 +88,7 @@ const MainCategory = ({ route }) => {
   //   SubCategoryModel();
   // }, [ProductData]);
   const handellsubcategory = (item) => {
-    // console.log("Item=>", item)
+    console.log("Item=>", item)
     let subCategoryIds = [...selectedSubCategoryList];
     let AllSubCategorylist = [...subCategoryList];
     AllSubCategorylist.map((items) => {
@@ -132,14 +132,13 @@ const MainCategory = ({ route }) => {
       // console.log("selectedSubCategoryList", selectedSubCategoryList)
       walletproductdetails(searchStringProduct, user?.id, WalletId?._id, auth0Tokeninfo?.accessToken, selectedSubCategoryList)
         .then((res) => {
-          SetIsRefresh(false)
-          setViewLoading(false);
-          // console.log("MyWalletres.dataDetails", res.data)
           setProductData(res?.data?.articleProductList);
           setSearchProductDate(res?.data?.articleProductList)
           setProductSubCategory(res?.data?.subCategoryModelList)
           SubCategoryModel(res?.data)
           // setSubCategoryList(res.data?.subCategoryModelList)
+          SetIsRefresh(false)
+          setViewLoading(false);
         })
         .catch((err) => {
           setViewLoading(false);
@@ -154,6 +153,46 @@ const MainCategory = ({ route }) => {
     }
 
   }
+  const OnHeartClickMyStuffItem = (ItemObj) => {
+    try {
+      // console.log("ItemObj =", ItemObj)
+      if (ItemObj != null) {
+        setViewLoading(true);
+        if (user !== null && user !== "" && user !== undefined) {
+          // console.log("user=>", user?.id)
+          let wishlistmodel = {
+            "_id": ItemObj._id,
+            "UserCompanyID": user?.id,
+            "IsMyWishList": ItemObj?.isMyWishList === false ? true : false
+          }
+          // console.log("wishlistmodel =", wishlistmodel)
+          updatemyMyWishList(user?.id, wishlistmodel, ItemObj._id, auth0Tokeninfo?.accessToken)
+            .then((res) => {
+              // console.log("updatemy res.data", res.data)
+              if (res.data?.responseType === "Success") {
+                GetProductList();
+                setSnackbarMessage("update wishlist");
+                setsnackbar(true);
+                // setViewLoading(false);
+              }
+              else {
+                setSnackbarMessage(" not update wishlist");
+                setsnackbar(true);
+                setViewLoading(false);
+              }
+
+            })
+            .catch((err) => {
+              console.log(err)
+            })
+        }
+
+      }
+    } catch (error) {
+      setViewLoading(false);
+    }
+
+  };
   const SubCategoryModel = (Item) => {
     if (Item?.subCategoryModelList?.length > 0) {
       let temp = []
@@ -336,6 +375,9 @@ const MainCategory = ({ route }) => {
                     navigation.navigate('AddMyReminders', { Productid });
                   }}
                   onEditClick={OnClickMyStuff_Edit}
+                  OnHeartClick={
+                    OnHeartClickMyStuffItem
+                  }
                   //   () => {
                   //   navigation.navigate('SaveProduct', {});
                   // }

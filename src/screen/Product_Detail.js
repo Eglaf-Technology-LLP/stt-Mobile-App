@@ -64,7 +64,7 @@ const Product_Detail = ({ navigation, route }) => {
   const [ProductID, setProductID] = useState(route.params.ProductID);
   const [CombinationID, setCombinationID] = useState(route.params.combinationID);
   const Url = (route.params.url);
-    console.log("Url=>",Url)
+  console.log("Url=>", Url)
   // console.log("CombinationID=>", CombinationID)
   console.log('ProductID', ProductID)
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
@@ -84,6 +84,7 @@ const Product_Detail = ({ navigation, route }) => {
   const [Combinationdetails, setCombinationdetails] = useState(null);
   const [currentImageIndex, setImageIndex] = useState(0);
   const [images, setImages] = useState([]);
+  const [AttributeValue, setAttributeValue] = useState([])
   const [isVisible, setIsVisible] = useState(false);
   const [imagesSegment, setImagesSegment] = useState([]);
   const [isVisibleSegment, setIsVisibleSegment] = useState(false);
@@ -139,24 +140,24 @@ const Product_Detail = ({ navigation, route }) => {
   const onShare = async (Url) => {
     console.log("onshere", Url)
     try {
-        const result = await Share.share({
-            message: Url,
-        });
-        console.log(result)
-        if (result.action === Share.sharedAction) {
-            if (result.activityType) {
-                console.log(250)
-                // shared with activity type of result.activityType
-            } else {
-                // shared
-                console.log(254)
-            }
-        } else if (result.action === Share.dismissedAction) {
-            // dismissed
-            console.log(258)
+      const result = await Share.share({
+        message: Url,
+      });
+      console.log(result)
+      if (result.action === Share.sharedAction) {
+        if (result.activityType) {
+          console.log(250)
+          // shared with activity type of result.activityType
+        } else {
+          // shared
+          console.log(254)
         }
+      } else if (result.action === Share.dismissedAction) {
+        // dismissed
+        console.log(258)
+      }
     } catch (error) {
-        alert(error.message);
+      alert(error.message);
     }
     // try {
     //   const result = await Share.share({
@@ -329,7 +330,7 @@ const Product_Detail = ({ navigation, route }) => {
       },
     };
     ToastAndroid.show("Download Successfully", ToastAndroid.LONG);
-    config( options )
+    config(options)
       .fetch('GET', Url)
       .then((res) => {
         //Showing alert after successful downloading
@@ -502,7 +503,7 @@ const Product_Detail = ({ navigation, route }) => {
 
                       <View style={styles.editiconbtn}>
                         <TouchableOpacity
-                          onPress={()=>{onShare(Url)}}>
+                          onPress={() => { onShare(Url) }}>
                           <MaterialCommunityIcons name="share-variant" size={20} color={Color.black} />
                         </TouchableOpacity>
                       </View>
@@ -597,7 +598,8 @@ const Product_Detail = ({ navigation, route }) => {
                             inputSearchStyle={styles.inputSearchStyle}
                             iconStyle={styles.iconStyle}
                             selectedTextProps={false}
-                            data={Attribute?.articleAttributeValue}
+                            // data={Attribute?.articleAttributeValue}
+                            data={AttributeValue}
                             search={false}
                             maxHeight={200}
                             labelField="value"
@@ -745,7 +747,7 @@ const Product_Detail = ({ navigation, route }) => {
                       icon={sharehidePass ? 'share-variant' : 'share-variant'}
                       backgroundColor={sharehidePass ? Color.white : Color.greybtn}
                       color={sharehidePass ? Color.greybtn : Color.white}
-                      onPress={()=>{onShare(Url)}}
+                      onPress={() => { onShare(Url) }}
                     />
                   </View>
                   <View style={styles.btncontainer}>

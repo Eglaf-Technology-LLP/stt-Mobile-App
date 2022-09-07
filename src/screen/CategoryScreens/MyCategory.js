@@ -110,6 +110,7 @@ const MyCategory = ({ route }) => {
       console.log("user=>", user?.id)
       getallCategorywithsubCategory(user?.id, searchString, auth0Tokeninfo?.accessToken)
         .then((res) => {
+          // console.log("responsew>546=>",res?.data)
           setViewLoading(false);
           setCategoryList(res.data);
           setCategoryListtemp(res.data)

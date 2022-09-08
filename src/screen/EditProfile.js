@@ -142,7 +142,8 @@ const EditProfile = ({ route, navigation }) => {
           "contactNo": ContactNumber,
           "dob": Datefinal,
           "gender": value,
-          'UUID': '123'
+          'UUID': '123',
+          "isPublishedLogo": true,
         }
         console.log("407=>", EditProfileModel)
       }

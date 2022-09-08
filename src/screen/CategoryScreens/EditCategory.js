@@ -292,6 +292,12 @@ const EditCategory = ({ route }) => {
                     console.log("res.data Delete Category =", res.data)
                     if (res.data) {
                       onCancelCategory()
+                      setSnackbarMessage('Deleted Successfilly')
+                      setIssnackbar(true);
+                    }
+                    else{
+                      setSnackbarMessage('File Not Deleted')
+                      setIssnackbar(true);
                     }
 
                   })

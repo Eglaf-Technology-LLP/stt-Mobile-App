@@ -36,6 +36,7 @@ import { deleteallCategory, getallCategory, getallCategorywithsubCategory } from
 const MyCategory = ({ route }) => {
   const navigation = useNavigation();
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
+  // console.log("auth0Tokeninfo",auth0Tokeninfo)
   const [isRefresh, SetIsRefresh] = useState(false)
   const [visible1, setVisible1] = React.useState(false);
   const [CategoryList, setCategoryList] = useState([]);
@@ -134,10 +135,19 @@ const MyCategory = ({ route }) => {
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
       console.log("user=>", user?.id)
-      deleteallCategory(user?.id, "")
+      deleteallCategory(user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
+          // console.log("respoanse",res.data)
+          if (res?.data?.responseType === "Success") {
           setViewLoading(false);
           GetCategoryList();
+          setSnackbarMessage("Deleted Successfully")
+          setIssnackbar(true);
+          }
+          else{
+            setSnackbarMessage('File Not Deleted')
+            setIssnackbar(true);
+          }
         })
         .catch((err) => {
           console.log(err)
@@ -351,7 +361,7 @@ const MyCategory = ({ route }) => {
                 <Button style={styles.canclebtn} onPress={hideModal}>
                   <Text style={styles.textcolor}>Cancel</Text>
                 </Button>
-                <Button style={styles.okbtn} onPress={(e) => { onDeleteCategory() }}>
+                <Button style={styles.okbtn} onPress={(e) => { hideModal(),onDeleteCategory() }}>
                   <Text style={styles.textcolor}>OK</Text>
                 </Button>
               </View>

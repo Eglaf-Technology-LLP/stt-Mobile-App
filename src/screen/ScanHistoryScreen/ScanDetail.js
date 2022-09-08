@@ -476,25 +476,25 @@ const ScanDetail = ({ route }) => {
                 style={styles.qrimage}
               /> */}
             </View>
-            //   :
-            //   <View style={styles.qrcontainer}>
-            //   <Image
-            //     source={require('../../assets/Images/qr.png')}
-            //     style={styles.qrimage}
-            //   />
+              :
+              <View style={styles.qrcontainer}>
+              <Image
+                source={require('../../assets/Images/qr.png')}
+                style={styles.qrimage}
+              />
 
-            //   {/* <Image
-            //     source={{ uri: Platform.OS === 'ios' ? ScanImage : ScanImage }}
-            //     style={styles.qrimage}
-            //   /> */}
+               {/* <Image
+                 source={{ uri: Platform.OS === 'ios' ? ScanImage : ScanImage }}
+                 style={styles.qrimage}
+               /> */}
 
-            //   {/* <QRCode
-            //     value={Url}
-            //     logoSize={120}
-            //     style={styles.qrimage}
-            //   /> */}
-            // </View>
-           : <></>}
+               {/* <QRCode
+                value={Url}
+                 logoSize={120}
+                 style={styles.qrimage}
+              /> */}
+             </View>}
+            {/* : <></>} */}
           </View>
         </View>
       </ScrollView>

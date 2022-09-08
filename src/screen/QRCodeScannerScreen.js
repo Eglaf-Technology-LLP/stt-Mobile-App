@@ -8,7 +8,7 @@ import CameraModel from '../components/CameraModel';
 import { Color } from '../constants/Constants';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { useSelector } from 'react-redux';
-// import { RNCamera } from 'react-native-camera';
+import { RNCamera } from 'react-native-camera';
 // iconsList
 
 import QRCodeScanner from 'react-native-qrcode-scanner';
@@ -21,7 +21,7 @@ const QRCodeScannerScreen = ({ route }) => {
   const [openCamera, SetopenCamera] = useState(true)
   let scanner = useRef(null);
   const [isError, SetError] = useState(false)
-  const [viewFocused, setViewFocused] = useState(true);
+  const [viewFocused, setViewFocused] = useState(false);
   const [ScanImage, setScanImage] = useState('')
   const [viewLoading, setViewLoading] = useState(false);
 
@@ -71,6 +71,7 @@ const QRCodeScannerScreen = ({ route }) => {
       CreateQrCodeScanhistory(ProductID, Qrcodetype, QrcodeCombinationORdetails, Url)
     }
     else {
+      setViewLoading(false)
       Alert.alert("please repeat qrcode again!")
       navigation.navigate('SideDrower')
     }
@@ -127,7 +128,7 @@ const QRCodeScannerScreen = ({ route }) => {
       console.log("auth0Tokeninfo => ", auth0Tokeninfo)
       createQrCodeScanhistory(user?.id, ScanhistoryModel, auth0Tokeninfo?.accessToken)
         .then((res) => {
-          // setViewLoading(false)
+          setViewLoading(false)
           console.log("updatemy res.data", res.data)
           if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
             let SID = res.data?._id
@@ -152,46 +153,47 @@ const QRCodeScannerScreen = ({ route }) => {
   }
   // const setQrData = (Id) => {
   // }
-  // const cameraRef = useRef();
-  // const takePicture = async () => {
-  //   const options = { quality: 0.5, base64: true };
-  //   const data = await cameraRef.current.takePictureAsync(options);
-  //   setScanImage(data?.uri);
-  //   console.log("data.uri=>45", data?.uri);
-  //   SetopenCamera(false)
-  // };
-  // const barcodeRecognized = ({ barcodes }) => {
-  //   console.log("barcodes=>", barcodes[0])
-  //   // barcodes.forEach((barcode) => {
-  //   if (barcodes[0] !== null && barcodes[0] !== "" && barcodes[0] !== undefined) {
-  //     var regex = /[?&]([^=#]+)=([^&#]*)/g,
-  //       // console.log("regex",regex)
-  //       params = {},
-  //       match;
-  //     while ((match = regex.exec(barcodes[0]?.data))) {
-  //       params[match[1]] = match[2]
-  //       console.log("match[1], match[2]", match[1], match[2])
-  //     }
-  //     // barcodes.forEach(barcode => console.log(barcode.data))
-  //     const { mapId, render, maptarget } = params
-  //     console.log("mapId", mapId)
-  //     let ProductID = mapId;
-  //     let Qrcodetype = maptarget;
-  //     let QrcodeCombinationORdetails = render
-  //     let Url = barcodes[0]?.data;
-  //     console.log("ProductID=>", ProductID)
-  //     console.log("Qrcodetype=>", Qrcodetype)
-  //     console.log("QrcodeCombinationORdetails=>", QrcodeCombinationORdetails)
-  //     console.log("Url=>", Url)
-  //     // navigation.navigate('ScanDetail', { Url,ProductID,Qrcodetype,QrcodeCombinationORdetails})
-  //     CreateQrCodeScanhistory(ProductID, Qrcodetype, QrcodeCombinationORdetails, Url)
-  //   }
-  //   else {
-  //     Alert.alert("please repeat qrcode again!")
-  //     navigation.navigate('SideDrower')
-  //   }
-  //   // })
-  // };
+  const cameraRef = useRef();
+  const takePicture = async () => {
+    const options = { quality: 0.5, base64: true };
+    const data = await cameraRef.current.takePictureAsync(options);
+    setScanImage(data?.uri);
+    console.log("data.uri=>45", data?.uri);
+    // SetopenCamera(false)
+  };
+  const onBarCodeRead = ( barcodes ) => {
+    // takePicture();
+    console.log("barcodes=>", barcodes.data)
+    // barcodes.forEach((barcode) => {
+    if (barcodes !== null && barcodes !== "" && barcodes !== undefined) {
+      var regex = /[?&]([^=#]+)=([^&#]*)/g,
+        // console.log("regex",regex)
+        params = {},
+        match;
+      while ((match = regex.exec(barcodes?.data))) {
+        params[match[1]] = match[2]
+        console.log("match[1], match[2]", match[1], match[2])
+      }
+      // barcodes.forEach(barcode => console.log(barcode.data))
+      const { mapId, render, maptarget } = params
+      console.log("mapId", mapId)
+      let ProductID = mapId;
+      let Qrcodetype = maptarget;
+      let QrcodeCombinationORdetails = render
+      let Url = barcodes?.data;
+      console.log("ProductID=>", ProductID)
+      console.log("Qrcodetype=>", Qrcodetype)
+      console.log("QrcodeCombinationORdetails=>", QrcodeCombinationORdetails)
+      console.log("Url=>", Url)
+      // navigation.navigate('ScanDetail', { Url,ProductID,Qrcodetype,QrcodeCombinationORdetails})
+      CreateQrCodeScanhistory(ProductID, Qrcodetype, QrcodeCombinationORdetails, Url)
+    }
+    else {
+      Alert.alert("please repeat qrcode again!")
+      navigation.navigate('SideDrower')
+    }
+    // })
+  };
 
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
@@ -208,7 +210,7 @@ const QRCodeScannerScreen = ({ route }) => {
             reactivate={viewFocused}
             showMarker={viewFocused}
             reactivateTimeout={5}
-            reactivate={false}
+            // reactivate={false}
             // ref={cameraRef}
             // ref={(node) => { this.scanner = node }}
             // ref={(node) => { console.log("node", node); scanner = node }}
@@ -235,7 +237,9 @@ const QRCodeScannerScreen = ({ route }) => {
               width: '100%',
               height: '100%', marginTop: 60
             }}
-            onGoogleVisionBarcodesDetected={(e) => { barcodeRecognized(e), takePicture() }}
+            // onGoogleVisionBarcodesDetected={(e) => { barcodeRecognized(e), takePicture() }}
+            // onBarCodeRead={(e)=>{barcodeRecognized.bind(e)}}
+            onBarCodeRead={onBarCodeRead.bind()}
             reactivate={false}
           >
           </RNCamera> */}

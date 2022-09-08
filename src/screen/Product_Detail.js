@@ -82,6 +82,7 @@ const Product_Detail = ({ navigation, route }) => {
   const [Wishlist, setWishlist] = useState('');
   const [ProductDetails, setProductDetails] = useState(null);
   const [Combinationdetails, setCombinationdetails] = useState(null);
+  console.log("ProductDetails", ProductDetails)
   const [currentImageIndex, setImageIndex] = useState(0);
   const [images, setImages] = useState([]);
   const [AttributeValue, setAttributeValue] = useState([])
@@ -182,7 +183,7 @@ const Product_Detail = ({ navigation, route }) => {
   const backButtonClick = () => {
     navigation.goBack()
   }
-  const OpenFullImage = (img) => {
+  const OpenFullImage = (img, index) => {
     let Images = []
     if (img !== null) {
       for (let index = 0; index < img.length; index++) {
@@ -191,8 +192,8 @@ const Product_Detail = ({ navigation, route }) => {
         Images.push(Image)
       }
     }
-    console.log('imageUrl', Images)
-    // setImageIndex(index);
+    // console.log('imageUrl', Images)
+    setImageIndex(index);
     setImages(Images);
     setIsVisible(true);
   }
@@ -201,6 +202,7 @@ const Product_Detail = ({ navigation, route }) => {
     console.log('imageUrl', Images)
     setImages(Images);
     setIsVisible(true);
+    // setImageIndex(index)
   }
   const OpenFullImageSegment = (img) => {
     console.log("SegmentImageList", img)
@@ -416,11 +418,11 @@ const Product_Detail = ({ navigation, route }) => {
                   style={styles.backarrow}>
                   <AntDesign name="arrowleft" size={21} color={Color.black} />
                 </Ripple>
-                <View>
+                {/* <View>
                   <View style={styles.icontext}>
                     <Text style={styles.text}> Product information</Text>
                   </View>
-                </View>
+                </View> */}
                 <View style={styles.searchicons}>
                   <TouchableOpacity></TouchableOpacity>
                 </View>
@@ -444,9 +446,9 @@ const Product_Detail = ({ navigation, route }) => {
                       {
                         Combinationdetails === null || Combinationdetails === undefined || Combinationdetails === "" ?
                           ProductDetails != null ?
-                            ProductDetails?.articleImage.map((itemsObj1) => (
+                            ProductDetails?.articleImage.map((itemsObj1, index) => (
                               <View>
-                                <TouchableOpacity onPress={() => { OpenFullImage(ProductDetails?.articleImage) }}>
+                                <TouchableOpacity onPress={() => { OpenFullImage(ProductDetails?.articleImage, index) }}>
                                   <View style={styles.slide1}>
                                     <Image
                                       source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
@@ -456,7 +458,7 @@ const Product_Detail = ({ navigation, route }) => {
                                 </TouchableOpacity>
                                 <ImageView
                                   images={images}
-                                  imageIndex={0}
+                                  imageIndex={currentImageIndex}
                                   presentationStyle="overFullScreen"
                                   visible={isVisible}
                                   onRequestClose={onRequestClose}
@@ -507,7 +509,7 @@ const Product_Detail = ({ navigation, route }) => {
                           <MaterialCommunityIcons name="share-variant" size={20} color={Color.black} />
                         </TouchableOpacity>
                       </View>
-                      <View style={styles.editiconbtn}>
+                      {/* <View style={styles.editiconbtn}>
                         {ProductDetails?.isMyWishList !== true ?
                           <TouchableOpacity
                             onPress={() => {
@@ -530,7 +532,7 @@ const Product_Detail = ({ navigation, route }) => {
                               color={Color.pink} />
                           </TouchableOpacity>
                         }
-                      </View>
+                      </View> */}
                       <View style={styles.editiconbtn}>
                         <TouchableOpacity
                           // onPress={() => {
@@ -565,11 +567,16 @@ const Product_Detail = ({ navigation, route }) => {
                 <View style={styles.TopContent}>
                   <View style={styles.row}>
                     <View style={styles.maintitlecontainer}>
+
                       {ProductDetails?.isNameAndCatDisplay === true ?
                         <Text style={styles.maintitle}>{ProductDetails?.articleName}</Text>
                         : <></>}
+
                       {ProductDetails?.isPriceDisplay === true ?
-                        <Text style={styles.pricevalue}> {ProductDetails?.currencyDetail?.otherName} {ProductDetails?.regularPrice}</Text>
+                        <View style={styles.row}>
+                          <Text style={styles.pricevalue}> {ProductDetails?.currencyDetail?.otherName} {ProductDetails?.regularPrice}</Text>
+                          <Text style={styles.pricevalueSell}> {ProductDetails?.currencyDetail?.otherName} {ProductDetails?.sellPrice}</Text>
+                        </View>
                         : <></>}
                     </View>
                     {ProductDetails?.userDetail.isPublishedLogo === true ?
@@ -577,7 +584,8 @@ const Product_Detail = ({ navigation, route }) => {
                         <View style={styles.logoWrapper}>
                           <Image
                             // source={require('../assets/Images/complogo.jpg')}
-                            source={{ uri: config.contentUrl + ProductDetails?.productLogoPath }}
+                            // source={{ uri: config.contentUrl + ProductDetails?.productLogoPath }}
+                            source={{ uri: baseURL + ProductDetails?.productLogoPath }}
                             style={styles.compLogoImg}
                           />
                         </View>
@@ -598,8 +606,8 @@ const Product_Detail = ({ navigation, route }) => {
                             inputSearchStyle={styles.inputSearchStyle}
                             iconStyle={styles.iconStyle}
                             selectedTextProps={false}
-                            // data={Attribute?.articleAttributeValue}
-                            data={AttributeValue}
+                            data={Attribute?.articleAttributeValue}
+                            // data={AttributeValue}
                             search={false}
                             maxHeight={200}
                             labelField="value"
@@ -695,7 +703,7 @@ const Product_Detail = ({ navigation, route }) => {
 
                 </View>
                 <View style={styles.btnMaincontainer}>
-                  <View style={styles.btncontainer}>
+                  {/* <View style={styles.btncontainer}>
                     {ProductDetails?.isMyWishList !== true ?
                       <HorizontalButton
                         title={'Wishlist'}
@@ -721,16 +729,8 @@ const Product_Detail = ({ navigation, route }) => {
                       />
 
                     }
-                  </View>
+                  </View> */}
                   <View style={styles.btncontainer}>
-                    {/* <HorizontalButton
-                  title={'Add to Wardrobe'}
-                  height={85}
-                  icon={wallethidePass ? 'wallet' : 'wallet'}
-                  backgroundColor={wallethidePass ? Color.white : Color.themeColor}
-                  color={wallethidePass ? Color.themeColor : Color.white}
-                  onPress={() => setwalletHidePass(!wallethidePass)}
-                /> */}
                     <HorizontalButton
                       title={'Add to Wardrobe'}
                       height={85}
@@ -742,7 +742,7 @@ const Product_Detail = ({ navigation, route }) => {
                   </View>
                   <View style={styles.btncontainer}>
                     <HorizontalButton
-                      title={'Share'}
+                      title={'Share To anyOne'}
                       height={85}
                       icon={sharehidePass ? 'share-variant' : 'share-variant'}
                       backgroundColor={sharehidePass ? Color.white : Color.greybtn}
@@ -752,16 +752,22 @@ const Product_Detail = ({ navigation, route }) => {
                   </View>
                   <View style={styles.btncontainer}>
                     <HorizontalButton
-                      title={'Visit to website'}
+                      title={'Qr Code'}
                       height={85}
-                      icon={'web'}
+                      icon={'qrcode'}
                       backgroundColor={Color.white}
-                      color={Color.themeblue}
+                      color={Color.black}
                       onPress={() => { GotoWebsite(), {} }}
                     />
                   </View>
                 </View>
-
+                <View style={styles.shortDescriptionContainer}>
+                  {ProductDetails?.shortDescription !== null && ProductDetails?.shortDescription !== undefined && ProductDetails?.shortDescription !== "" ?
+                    <RenderHtml
+                      source={{ html: ProductDetails?.shortDescription}}
+                    />
+                    : <Text style={styles.DetailParagraph}></Text>}
+                </View>
                 <View>
                   <Surface style={styles.surface}>
                     <List.Section style={styles.bgExpandBox}>
@@ -1710,7 +1716,7 @@ const styles = StyleSheet.create({
   },
   btnMaincontainer: {
     flexDirection: 'row',
-    justifyContent: 'center',
+    justifyContent: 'space-between',
     marginHorizontal: 10,
     marginBottom: 10,
   },
@@ -1742,16 +1748,25 @@ const styles = StyleSheet.create({
   maintitlecontainer: {
     width: '75%',
   },
+  pricevalueSell: {
+    color: Color.black,
+    // fontSize: SIZES.font20,
+    fontSize: 15,
+    fontFamily: 'Poppins-Medium',
+  },
   pricevalue: {
     color: '#BE0000',
-    fontSize: SIZES.font20,
-    fontFamily: 'Poppins-Bold',
+    // fontSize: SIZES.font20,
+    fontSize: 15,
+    fontFamily: 'Poppins-Medium',
+    textDecorationLine: 'line-through',
   },
   maintitle: {
     color: Color.black,
     fontSize: 16,
     width: '95%',
-    fontFamily: 'Poppins-Medium',
+    fontWeight: "500",
+    fontFamily: 'Poppins-Bold',
   },
   TopContent: {
     marginTop: SIZES.namemargin,
@@ -2087,5 +2102,8 @@ const styles = StyleSheet.create({
     marginVertical: 4,
     alignContent: 'center',
   },
+  shortDescriptionContainer:{
+    marginHorizontal:15
+  }
 });
 export default Product_Detail;

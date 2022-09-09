@@ -34,7 +34,16 @@ const ComplainProduct = ({ route, navigation }) => {
     Getroominfo();
   }, [])
 
-
+  const OnChangeDescription = (item) => {
+    setdescriptionError('')
+    if (item.nativeEvent.text.length > 300) {
+      // setdescription(item.nativeEvent.text)
+      setdescriptionError('Can not write more than 30 words')
+    }
+    else {
+      setdescription(item.nativeEvent.text)
+    }
+  }
   const Getroominfo = async () => {
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
@@ -117,7 +126,7 @@ const ComplainProduct = ({ route, navigation }) => {
             </Ripple>
             <View>
               <View style={styles.icontext}>
-                <Text style={styles.text}>Right about the product</Text>
+                <Text style={styles.text}>Write about the product</Text>
               </View>
             </View>
             <View style={styles.searchicons}>
@@ -144,20 +153,20 @@ const ComplainProduct = ({ route, navigation }) => {
             </View>
           </View>
           <View>
-            <View style={styles.textAreaContainer}>
+            <View style={styles.textArea}>
               <TextInput
                 multiline={true}
                 numberOfLines={15}
-                style={styles.textArea}
+                style={{textAlignVertical:'top'}}
                 underlineColorAndroid="transparent"
                 placeholder="Type something"
                 placeholderTextColor="grey"
                 value={description}
                 onChange={(e) => {
-                  setdescription(e.nativeEvent.text)
-                  setdescriptionError('')
+                  OnChangeDescription(e)
                 }}
               />
+              <Text style={{ textAlign: "right", margin: 10, color: Color.red, fontSize: 18 }}>{description.length}/300</Text>
             </View>
             {descriptionError.length > 0 ? <Text style={{ color: 'red', marginLeft: 15, marginVertical: 4, fontSize: SIZES.font15 }}>{descriptionError}</Text> : <></>}
           </View>
@@ -260,8 +269,8 @@ const styles = StyleSheet.create({
     marginHorizontal: 17,
     paddingHorizontal: 10,
     fontSize: SIZES.h4,
-    alignItems: 'flex-start',
-    textAlignVertical: 'top',
+    // alignItems: 'flex-start',
+    // textAlignVertical: 'ottom',
     shadowColor: Color.black,
     shadowOffset: { height: 0, width: 0 },
     shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
@@ -276,6 +285,7 @@ const styles = StyleSheet.create({
     width: '65%',
     textAlign: 'left',
     color: Color.black,
+    resizeMode: 'contain'
   },
   dealImage: {
     height: 110,

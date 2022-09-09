@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { StyleSheet, View, StatusBar, Text, Image, SafeAreaView, Platform, Alert } from 'react-native';
+import { StyleSheet, View, StatusBar, Text, Image, SafeAreaView, Platform, Alert ,PermissionsAndroid} from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { ScrollView } from 'react-native-gesture-handler';
 // styles
@@ -135,6 +135,7 @@ const QRCodeScannerScreen = ({ route }) => {
             navigation.navigate('ScanDetail', { Url, SID, ScanImage })
           }
           else {
+            setViewLoading(false)
             Alert.alert("please repeat qrcode again!")
             navigation.navigate('SideDrower')
           }
@@ -142,6 +143,7 @@ const QRCodeScannerScreen = ({ route }) => {
         })
         .catch((err) => {
           console.log(err)
+          setViewLoading(false)
           Alert.alert("please repeat qrcode again!")
           navigation.navigate('SideDrower')
         })

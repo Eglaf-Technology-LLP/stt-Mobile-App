@@ -357,7 +357,13 @@ const AddNew = ({ route }) => {
         setStuffPriceError('')
     }
     const onchangeStuffRemark = (e) => {
-        setStuffRemark(e);
+        console.log('evenet,', e)
+        if (e.length > 300) {
+            alert("Can not write more than 300 words")
+        }
+        else {
+            setStuffRemark(e);
+        }
     }
     const fileUploadLablePost = (LabelIDObj) => {
         let retval = true;
@@ -1079,6 +1085,7 @@ const AddNew = ({ route }) => {
                                                 onChangeText={(e) => { OnchangStuffName(e) }}
                                                 placeholder="Plus Yellow Printed Shirt"
                                                 style={styles.categorytextbox}
+                                                maxLength={15}
                                             />
                                             <TouchableOpacity style={styles.qrcodeIcon}
                                                 onPress={() => {
@@ -1135,17 +1142,18 @@ const AddNew = ({ route }) => {
                             <View style={styles.ColInput}>
                                 <Text style={styles.labelInput}>Remark</Text>
 
-                                <View style={styles.center}>
+                                <View style={styles.textArea}>
                                     <TextInput
                                         multiline={true}
                                         numberOfLines={4}
                                         value={StuffRemark}
                                         onChangeText={(e) => { onchangeStuffRemark(e) }}
-                                        style={styles.textArea}
+                                        style={{ textAlignVertical: 'top' }}
                                         underlineColorAndroid="transparent"
                                         placeholder="Enter Text Here..."
                                         placeholderTextColor="grey"
                                     />
+                                    <Text style={{ textAlign: "right", margin: 10, color: Color.red, fontSize: 18 }}>{StuffRemark.length}/300</Text>
                                 </View>
                             </View>
                             <View style={styles.ColInput}>
@@ -1212,12 +1220,11 @@ const AddNew = ({ route }) => {
                                                     </View>
                                                 </Pressable>
                                                 <DateTimePickerModal
+                                                    // date={StuffPurchaseDate}
                                                     isVisible={showDatePicker}
                                                     mode={'single'}
                                                     onCancel={onCancel}
                                                     format="YYYY-MM-DD"
-                                                    // maximumDate={new Date()}
-                                                    //minimumDate={new Date()}
                                                     onConfirm={onConfirmStuffPurchase}
                                                 />
                                             </View>
@@ -1239,6 +1246,7 @@ const AddNew = ({ route }) => {
                                                 <DateTimePickerModal
                                                     isVisible={showDatePicker1}
                                                     mode={'single'}
+                                                    // date={StuffExpiryDate}
                                                     onCancel={onCancel1}
                                                     format="YYYY-MM-DD"
                                                     // maximumDate={new Date()}
@@ -1863,7 +1871,8 @@ const styles = StyleSheet.create({
         fontFamily: 'Poppins-Medium',
         borderRadius: 10,
         paddingHorizontal: 10,
-        alignItems: 'flex-start',
+        // alignItems: 'flex-start',
+        alignSelf: 'center',
         textAlignVertical: 'top',
         shadowColor: Color.black,
         shadowOffset: { height: 0, width: 0 },

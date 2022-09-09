@@ -28,13 +28,22 @@ export const VideoPlayerModal = props => {
             videoId={videoId}
             onChangeState={onChangeState}
           /> */}
-          <VideoPlayer
+
+          <Video
+            source={{uri:'https://youtu.be/cZKOF-YuX-E'}}
+            style={{ width: 300, height: "98%" }}
+            controls={true}
+            audioOnly={true}
+            poster="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/English_Cocker_Spaniel_4.jpg/800px-English_Cocker_Spaniel_4.jpg"
+            // ref={onChangeState}
+            />
+          {/* <VideoPlayer
             video={VedioUrl}
             videoWidth={1600}
             videoHeight={900}
             autoplay={true}
-         />
-         </View>
+          /> */}
+        </View>
       </Modal>
     </View>
   );

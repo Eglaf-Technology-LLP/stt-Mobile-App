@@ -123,7 +123,6 @@ export const uploadFiles = async (body , userID, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
-            'userCompanyID': userID,
             Authorization: 'Bearer ' + Token,
         }
     }

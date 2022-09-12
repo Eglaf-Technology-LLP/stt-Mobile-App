@@ -149,7 +149,7 @@ const ScanHistory = ({ navigation }) => {
         updateQrCodeScanHistoryIsWishList(user?.id, items?._id, iswislist, auth0Tokeninfo?.accessToken)
           .then((res) => {
             console.log("updatemy res.data", res.data)
-            if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
+            if (res.data?.responseType === "Success") {
               GetallQrCodeScanhistory()
 
             }

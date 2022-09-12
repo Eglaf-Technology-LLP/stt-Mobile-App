@@ -61,14 +61,17 @@ import { articleProductcreate, getGenericListing, uploadFiles, createSegmentList
 import { getMystuffByID, updateMyStuff } from '../app/Api/MyStuffApi/api';
 import AddMyReminders from './MyRemindersScreen/AddMyReminders';
 import { frontURL } from "../../config"
-import { creatercodeTypestring, getQrcodestring } from "../app/Api/QrCodeApi/api"
+import { creatercodeTypestring, getQrcodestring, updateqrcodescanhistoryissavedtoSTTwallet } from "../app/Api/QrCodeApi/api"
 import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
+import { updateQrCodeScanHistoryIsWishList } from '../app/Api/ScanHistoryApi/api';
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const AddNew = ({ route }) => {
     const [ProductID, setProductID] = useState(route.params.ProductId);
     const [OnScanProductDetail, setOnScanProductDetail] = useState(route.params.ProductDetail);
+    const { SID } = route.params;
+    console.log("ScanHistoryID",SID)
     const navigation = useNavigation();
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
     const [CItem, setCItem] = useState('');
@@ -377,11 +380,12 @@ const AddNew = ({ route }) => {
             if (StuffImage.length > 0) {
                 StuffImage?.forEach((item, i) => {
                     if (item.data !== null && item.data !== undefined && item.data !== "") {
-                        // console.log('item=>', item)
+
                         let tep = {
                             'path': item.path,
                             'sourceURL': item.path,
-                            'data': item.data
+                            'data': item.data,
+                            'size ': item?.size
                         }
                         temp.push(tep)
                     }
@@ -407,10 +411,10 @@ const AddNew = ({ route }) => {
                 'FilePathList': temp1
             }
             let jsonStrigyfimodel = JSON.stringify(UploadModel)
-            // console.log('datafg', jsonStrigyfimodel)
+            console.log('fileupload', jsonStrigyfimodel)
             uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
                 .then((res) => {
-                    // console.log('UploadfileSrver', res?.data)
+                    console.log('UploadfileSrver', res?.data)
                     if (res?.data.responseType === 'Success') {
                         // navigation.navigate('MyStuff');
                         // cleremodel();
@@ -434,9 +438,31 @@ const AddNew = ({ route }) => {
         setStuffPurchaseDate(new (Date))
         setStuffExpiryDate(new (Date))
     }
+
+    const UpdateQrCodeScanHistoryIsSavedToSTTWallet = () => {
+        if (user !== null && user !== "" && user !== undefined) {
+            if (SID !== null && SID !== undefined && SID !== "") {
+                setViewLoading(true);
+                updateqrcodescanhistoryissavedtoSTTwallet(user?.id, SID, true, auth0Tokeninfo?.accessToken,)
+                    .then((res) => {
+                        console.log("ScanHistory=>", res.data)
+                        setViewLoading(false)
+                    })
+                    .catch((err) => {
+                        setViewLoading(false);
+                        SetIsRefresh(false)
+                        console.log("ScanHistory errro=>", err)
+                    })
+            }
+            else {
+                setViewLoading(false)
+            }
+        }
+    }
     const QrCodeGenerate = (PID) => {
         // let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID;
         let url = frontURL + 'productdetails?mapId=' + PID + '&render=details&maptarget=article';
+        console.log("qrcose string url = ", url)
         let Qrcodestring = {
             UserCompanyID: user?.id,
             TargetType: "ArticleQrCode",
@@ -531,6 +557,9 @@ const AddNew = ({ route }) => {
                 .then((res) => {
                     setViewLoading(true)
                     if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
+                        if (SID !== null && SID !== undefined && SID !== "") {
+                            UpdateQrCodeScanHistoryIsSavedToSTTWallet()
+                        }
                         fileUploadLablePost(res.data?._id);
                         CreateSegmentList(res.data?._id)
                         QrCodeGenerate(res.data?._id)
@@ -701,7 +730,6 @@ const AddNew = ({ route }) => {
                 "isDeleted": false,
                 "isEnableMadeIndisplay": true,
                 'isLabelDisplay': true,
-                "isMyWishList": true,
                 "isNameAndCatDisplay": true,
                 "isPriceDisplay": true,
                 "isProduct": true,
@@ -799,10 +827,13 @@ const AddNew = ({ route }) => {
                 StuffFileUploadImage?.forEach((item, i) => {
                     // console.log('item=>', item.data)
                     if (item.data !== null && item?.data !== undefined && item.data !== "") {
+                        console.log("item?.size", item?.size)
                         let tep = {
                             'path': item.path,
                             'sourceURL': item.path,
-                            'data': item.data
+                            'data': item.data,
+                            'size ': item?.size
+
                         }
                         temp.push(tep)
                         // console.log('tep',tep)
@@ -1104,10 +1135,13 @@ const AddNew = ({ route }) => {
                                             onChangeText={(e) => { OnchangStuffName(e) }}
                                             placeholder="Plus Yellow Printed Shirt"
                                             style={styles.categorytextbox1}
+                                            maxLength={15}
                                         />
                                     }
+
                                     {/* </View> */}
                                 </View>
+                                <Text style={{ textAlign: "right", marginRight: 10, color: Color.red, fontSize: 18 }}>{StuffName.length}/15</Text>
                             </View>
                             {StuffNameError.length > 0 && <Text style={styles.errorText}>{StuffNameError}</Text>}
                             <View style={styles.ColInput}>

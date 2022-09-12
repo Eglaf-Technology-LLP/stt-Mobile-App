@@ -31,6 +31,7 @@
     <exclude-output />
     <content url="file://$MODULE_DIR$/../../../app">
       <sourceFolder url="file://$MODULE_DIR$/../../../app/build/generated/ap_generated_sources/debug/out" isTestSource="false" generated="true" />
+      <sourceFolder url="file://$MODULE_DIR$/../../../app/build/generated/ap_generated_sources/debug/out" isTestSource="false" generated="true" />
       <sourceFolder url="file://$MODULE_DIR$/../../../app/build/generated/res/resValues/debug" type="java-resource" />
       <sourceFolder url="file://$MODULE_DIR$/../../../app/build/generated/rncli/src/main/java" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/../../../app/build/generated/source/buildConfig/debug" isTestSource="false" generated="true" />
@@ -148,7 +149,6 @@
     <orderEntry type="module" module-name="STT.react-native-image-crop-picker" />
     <orderEntry type="module" module-name="STT.react-native-permissions" />
     <orderEntry type="module" module-name="STT.react-native-safe-area-context" />
-    <orderEntry type="module" module-name="STT.react-native-svg" />
     <orderEntry type="module" module-name="STT.react-native-vector-icons" />
     <orderEntry type="module" module-name="STT.react-native-youtube" />
     <orderEntry type="module" module-name="STT.rn-fetch-blob" />

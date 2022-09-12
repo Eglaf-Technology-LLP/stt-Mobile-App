@@ -11,10 +11,8 @@ MERGED from [com.facebook.flipper:flipper-fresco-plugin:0.99.0] C:\Users\pande\.
 MERGED from [:react-native-webview] D:\github\SttNew\stt-Mobile-App\node_modules\react-native-webview\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-21:12
 MERGED from [:react-native-fs] D:\github\SttNew\stt-Mobile-App\node_modules\react-native-fs\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-11:12
 MERGED from [:react-native-async-storage_async-storage] D:\github\SttNew\stt-Mobile-App\node_modules\@react-native-async-storage\async-storage\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-9:12
-MERGED from [:react-native-clipboard_clipboard] D:\github\SttNew\stt-Mobile-App\node_modules\@react-native-clipboard\clipboard\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-9:12
 MERGED from [:react-native-community_cameraroll] D:\github\SttNew\stt-Mobile-App\node_modules\@react-native-community\cameraroll\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-9:12
 MERGED from [:react-native-community_checkbox] D:\github\SttNew\stt-Mobile-App\node_modules\@react-native-community\checkbox\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-9:12
-MERGED from [:react-native-community_clipboard] D:\github\SttNew\stt-Mobile-App\node_modules\@react-native-community\clipboard\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-9:12
 MERGED from [:react-native-community_datetimepicker] D:\github\SttNew\stt-Mobile-App\node_modules\@react-native-community\datetimepicker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-11:12
 MERGED from [:react-native-auth0] D:\github\SttNew\stt-Mobile-App\node_modules\react-native-auth0\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:4:1-49:12
 MERGED from [:react-native-camera] D:\github\SttNew\stt-Mobile-App\node_modules\react-native-camera\android\build\intermediates\merged_manifest\generalDebug\AndroidManifest.xml:2:1-18:12
@@ -24,7 +22,6 @@ MERGED from [:react-native-image-crop-picker] D:\github\SttNew\stt-Mobile-App\no
 MERGED from [:react-native-permissions] D:\github\SttNew\stt-Mobile-App\node_modules\react-native-permissions\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-9:12
 MERGED from [:react-native-safe-area-context] D:\github\SttNew\stt-Mobile-App\node_modules\react-native-safe-area-context\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-9:12
 MERGED from [:react-native-screens] D:\github\SttNew\stt-Mobile-App\node_modules\react-native-screens\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-9:12
-MERGED from [:react-native-svg] D:\github\SttNew\stt-Mobile-App\node_modules\react-native-svg\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-9:12
 MERGED from [:react-native-vector-icons] D:\github\SttNew\stt-Mobile-App\node_modules\react-native-vector-icons\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-9:12
 MERGED from [:react-native-youtube] D:\github\SttNew\stt-Mobile-App\node_modules\react-native-youtube\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-9:12
 MERGED from [:rn-fetch-blob] D:\github\SttNew\stt-Mobile-App\node_modules\rn-fetch-blob\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-45:12
@@ -297,14 +294,10 @@ MERGED from [:react-native-fs] D:\github\SttNew\stt-Mobile-App\node_modules\reac
 MERGED from [:react-native-fs] D:\github\SttNew\stt-Mobile-App\node_modules\react-native-fs\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
 MERGED from [:react-native-async-storage_async-storage] D:\github\SttNew\stt-Mobile-App\node_modules\@react-native-async-storage\async-storage\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
 MERGED from [:react-native-async-storage_async-storage] D:\github\SttNew\stt-Mobile-App\node_modules\@react-native-async-storage\async-storage\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
-MERGED from [:react-native-clipboard_clipboard] D:\github\SttNew\stt-Mobile-App\node_modules\@react-native-clipboard\clipboard\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
-MERGED from [:react-native-clipboard_clipboard] D:\github\SttNew\stt-Mobile-App\node_modules\@react-native-clipboard\clipboard\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
 MERGED from [:react-native-community_cameraroll] D:\github\SttNew\stt-Mobile-App\node_modules\@react-native-community\cameraroll\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
 MERGED from [:react-native-community_cameraroll] D:\github\SttNew\stt-Mobile-App\node_modules\@react-native-community\cameraroll\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
 MERGED from [:react-native-community_checkbox] D:\github\SttNew\stt-Mobile-App\node_modules\@react-native-community\checkbox\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
 MERGED from [:react-native-community_checkbox] D:\github\SttNew\stt-Mobile-App\node_modules\@react-native-community\checkbox\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
-MERGED from [:react-native-community_clipboard] D:\github\SttNew\stt-Mobile-App\node_modules\@react-native-community\clipboard\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
-MERGED from [:react-native-community_clipboard] D:\github\SttNew\stt-Mobile-App\node_modules\@react-native-community\clipboard\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
 MERGED from [:react-native-community_datetimepicker] D:\github\SttNew\stt-Mobile-App\node_modules\@react-native-community\datetimepicker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
 MERGED from [:react-native-community_datetimepicker] D:\github\SttNew\stt-Mobile-App\node_modules\@react-native-community\datetimepicker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
 MERGED from [:react-native-auth0] D:\github\SttNew\stt-Mobile-App\node_modules\react-native-auth0\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:8:5-10:41
@@ -323,8 +316,6 @@ MERGED from [:react-native-safe-area-context] D:\github\SttNew\stt-Mobile-App\no
 MERGED from [:react-native-safe-area-context] D:\github\SttNew\stt-Mobile-App\node_modules\react-native-safe-area-context\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
 MERGED from [:react-native-screens] D:\github\SttNew\stt-Mobile-App\node_modules\react-native-screens\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
 MERGED from [:react-native-screens] D:\github\SttNew\stt-Mobile-App\node_modules\react-native-screens\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
-MERGED from [:react-native-svg] D:\github\SttNew\stt-Mobile-App\node_modules\react-native-svg\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
-MERGED from [:react-native-svg] D:\github\SttNew\stt-Mobile-App\node_modules\react-native-svg\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
 MERGED from [:react-native-vector-icons] D:\github\SttNew\stt-Mobile-App\node_modules\react-native-vector-icons\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
 MERGED from [:react-native-vector-icons] D:\github\SttNew\stt-Mobile-App\node_modules\react-native-vector-icons\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
 MERGED from [:react-native-youtube] D:\github\SttNew\stt-Mobile-App\node_modules\react-native-youtube\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41

@@ -64,12 +64,14 @@ const Product_Detail = ({ navigation, route }) => {
   const [copiedText, setCopiedText] = useState('')
   const [ProductID, setProductID] = useState(route.params.ProductID);
   const [CombinationID, setCombinationID] = useState(route.params.combinationID);
+  const { SID } = route.params;
+  // console.log("ScanHistoryID Product_Detail page", SID)
   const Url = (route.params.url);
-  console.log("Url=>", Url)
+  // console.log("Url=>", Url)
   // console.log("CombinationID=>", CombinationID)
-  console.log('ProductID', ProductID)
+  // console.log('ProductID', ProductID)
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
-  console.log("user?.id",user)
+  // console.log("user?.id",user)
   const [isRefresh, SetIsRefresh] = useState(false)
   const [iscertificate, setcertificate] = useState(false);
   const [sharehidePass, setshareHidePass] = useState(true);
@@ -84,10 +86,14 @@ const Product_Detail = ({ navigation, route }) => {
   const [Wishlist, setWishlist] = useState('');
   const [ProductDetails, setProductDetails] = useState(null);
   const [Combinationdetails, setCombinationdetails] = useState(null);
-  console.log("setCombinationdetails", Combinationdetails)
+  // console.log("setCombinationdetails", Combinationdetails)
   const [currentImageIndex, setImageIndex] = useState(0);
   const [images, setImages] = useState([]);
   const [AttributeValue, setAttributeValue] = useState([])
+  const [AttributeCombination, setAttributeCombination] = useState([])
+  const [articleImage, setarticleImage] = useState([])
+  const [articleImagetemp, setarticleImagetemp] = useState([])
+  const [selectCombinationID, setselectCombinationID] = useState('');
   const [isVisible, setIsVisible] = useState(false);
   const [imagesSegment, setImagesSegment] = useState([]);
   const [isVisibleSegment, setIsVisibleSegment] = useState(false);
@@ -141,23 +147,23 @@ const Product_Detail = ({ navigation, route }) => {
     setGreenWashesModal(!isGreenWashesModal);
   };
   const onShare = async (Url) => {
-    console.log("onshere", Url)
+    // console.log("onshere", Url)
     try {
       const result = await Share.share({
         message: Url,
       });
-      console.log(result)
+      // console.log(result)
       if (result.action === Share.sharedAction) {
         if (result.activityType) {
-          console.log(250)
+          // console.log(250)
           // shared with activity type of result.activityType
         } else {
           // shared
-          console.log(254)
+          // console.log(254)
         }
       } else if (result.action === Share.dismissedAction) {
         // dismissed
-        console.log(258)
+        // console.log(258)
       }
     } catch (error) {
       alert(error.message);
@@ -201,13 +207,13 @@ const Product_Detail = ({ navigation, route }) => {
   }
   const OpenFullImage1 = (img) => {
     let Images = [{ uri: config.contentUrl.concat("", img) }]
-    console.log('imageUrl', Images)
+    // console.log('imageUrl', Images)
     setImages(Images);
     setIsVisible(true);
     // setImageIndex(index)
   }
   const OpenFullImageSegment = (img) => {
-    console.log("SegmentImageList", img)
+    // console.log("SegmentImageList", img)
     let Images = []
     if (img !== null) {
       for (let index = 0; index < img.length; index++) {
@@ -216,7 +222,7 @@ const Product_Detail = ({ navigation, route }) => {
         Images.push(Image)
       }
     }
-    console.log('imageUrl', Images)
+    // console.log('imageUrl', Images)
     // setImageIndex(index);
     setImagesSegment(Images);
     setIsVisibleSegment(true);
@@ -224,7 +230,7 @@ const Product_Detail = ({ navigation, route }) => {
   const renderItem = (item) => {
     return (
       <View style={styles.item}>
-        <Text style={styles.textItem}>{item.value}</Text>
+        <Text style={styles.textItem}>{item.label}</Text>
       </View>
     );
   };
@@ -232,13 +238,13 @@ const Product_Detail = ({ navigation, route }) => {
     Linking.openURL('https://stt-temp.eagletechsolutions.uk/dashboard/home',)
   }
   const GotoSaveProduct = (ProductDetail) => {
-    console.log("ProductDetailvcxbvx", ProductDetail)
-    navigation.navigate('AddNew', { ProductDetail });
+    // console.log("ProductDetailvcxbvx", ProductDetail)
+    navigation.navigate('AddNew', { ProductDetail, SID });
   }
   const Complaintheproduct = () => {
     navigation.navigate('ComplainProduct', { ProductDetails });
   };
-  const ComplaintheproductError =()=>{
+  const ComplaintheproductError = () => {
     alert("This is your product")
   }
   const handelurl = (item) => {
@@ -250,11 +256,11 @@ const Product_Detail = ({ navigation, route }) => {
     }
   }
   const GetProductDetlis = (ProductIDObj) => {
-    console.log("ProductIDObjdgdfgd=>", ProductIDObj)
+    // console.log("ProductIDObjdgdfgd=>", ProductIDObj)
     if (ProductIDObj != null && ProductIDObj != "" && ProductIDObj != "undefined") {
       setViewLoading(true);
       if (user !== null && user !== "" && user !== undefined) {
-        console.log("user=>", user?.id)
+        // console.log("user=>", user?.id)
         getMystuffByID(user?.id, ProductIDObj, auth0Tokeninfo?.accessToken)
           .then((res) => {
             console.log("resStuffDetalis=>", res.data)
@@ -262,40 +268,85 @@ const Product_Detail = ({ navigation, route }) => {
             setProductDetails(res?.data)
             setispublis(res?.data?.isPublished)
             SetIsRefresh(false)
-            console.log('ProductDetails', ProductDetails)
+            setarticleImage(res?.data?.articleImage);
+            setarticleImagetemp(res?.data?.articleImage)
+            if (res?.data?.attributeValueMappingList?.length > 0) {
+              let Combinationdata = [];
+
+              res?.data?.attributeValueMappingList.map((item) => {
+                let lablename = "";
+                let value = ""
+                if (item.attributeValue1 != '' && item.attributeValue2 != '' && item.attributeValue3 != '' && item.attributeValue4 != '' && item.attributeValue5 != '') {
+                  lablename = item.attributeValue1 + ' / ' + item.attributeValue2 + ' / ' + item.attributeValue3 + ' / ' + item.attributeValue4 + ' / ' + item.attributeValue5;
+                  value = item._id;
+                }
+                else if (item.attributeValue1 != '' && item.attributeValue2 != '' && item.attributeValue3 != '' && item.attributeValue4 != '' && item.attributeValue5 === '') {
+                  value = item._id;
+                  lablename = item.attributeValue1 + ' / ' + item.attributeValue2 + ' / ' + item.attributeValue3 + ' / ' + item.attributeValue4;
+                }
+                else if (item.attributeValue1 != '' && item.attributeValue2 != '' && item.attributeValue3 != '' && item.attributeValue4 === '' && item.attributeValue5 === '') {
+                  value = item._id;
+                  lablename = item.attributeValue1 + ' / ' + item.attributeValue2 + ' / ' + item.attributeValue3;
+                }
+                else if (item.attributeValue1 != '' && item.attributeValue2 != '' && item.attributeValue3 === '' && item.attributeValue4 === '' && item.attributeValue5 === '') {
+                  value = item._id;
+                  lablename = item.attributeValue1 + ' / ' + item.attributeValue2;
+                }
+                else if (item.attributeValue1 != '' && item.attributeValue2 === '' && item.attributeValue3 === '' && item.attributeValue4 === '' && item.attributeValue5 === '') {
+                  value = item._id;
+                  lablename = item.attributeValue1;
+                }
+                let MappingModel = {
+                  "value": value,
+                  "label": lablename
+                }
+                Combinationdata.push(MappingModel)
+              })
+              let MappingModel = {
+                "value": "0",
+                "label": "Select Combination"
+              }
+              Combinationdata.push(MappingModel)
+              setAttributeCombination(Combinationdata)
+            }
+            else {
+              setAttributeCombination([])
+            }
+            // setAttributeCombination()
+            // console.log('ProductDetails', ProductDetails)
             if (CombinationID !== null && CombinationID !== undefined && CombinationID !== '') {
               res?.data.articleAttribute.map((variantItem, i) => {
-                if (variantItem.articleAttributeValue.length > 0) {
-                  variantItem.articleAttributeValue.map((variantsubItem) => {
-                    if (i === 0) {
-                      if (variantsubItem.value === Combinationdetails.attributeValue1) {
-                        variantsubItem.isDeleted = true;
-                      }
+                // if (variantItem.articleAttributeValue.length > 0) {
+                //   variantItem.articleAttributeValue.map((variantsubItem) => {
+                //     if (i === 0) {
+                //       if (variantsubItem.value === Combinationdetails.attributeValue1) {
+                //         variantsubItem.isDeleted = true;
+                //       }
 
-                    }
-                    else if (i === 1) {
-                      if (variantsubItem.value === Combinationdetails.attributeValue2) {
-                        variantsubItem.isDeleted = true;
-                      }
-                    }
-                    else if (i === 2) {
-                      if (variantsubItem.value === Combinationdetails.attributeValue3) {
-                        variantsubItem.isDeleted = true;
-                      }
-                    }
-                    else if (i === 3) {
-                      if (variantsubItem === Combinationdetails.attributeValue4) {
-                        variantsubItem.isDeleted = true;
-                      }
-                    }
-                    else if (i === 4) {
-                      if (variantsubItem.value === Combinationdetails.attributeValue5) {
-                        variantsubItem.isDeleted = true;
-                      }
-                    }
-                  })
+                //     }
+                //     else if (i === 1) {
+                //       if (variantsubItem.value === Combinationdetails.attributeValue2) {
+                //         variantsubItem.isDeleted = true;
+                //       }
+                //     }
+                //     else if (i === 2) {
+                //       if (variantsubItem.value === Combinationdetails.attributeValue3) {
+                //         variantsubItem.isDeleted = true;
+                //       }
+                //     }
+                //     else if (i === 3) {
+                //       if (variantsubItem === Combinationdetails.attributeValue4) {
+                //         variantsubItem.isDeleted = true;
+                //       }
+                //     }
+                //     else if (i === 4) {
+                //       if (variantsubItem.value === Combinationdetails.attributeValue5) {
+                //         variantsubItem.isDeleted = true;
+                //       }
+                //     }
+                //   })
 
-                }
+                // }
                 setAttributeValue(res?.data.articleAttribute)
               })
             }
@@ -318,9 +369,9 @@ const Product_Detail = ({ navigation, route }) => {
 
   }
   const downloadHistory = (url) => {
-    console.log('fgbdhgUrl', url)
+    // console.log('fgbdhgUrl', url)
     let Url = baseURL + url.filePath
-    console.log("hdgfdskghf", Url)
+    // console.log("hdgfdskghf", Url)
     const { config, fs } = RNFetchBlob;
     let PictureDir = fs.dirs.DownloadDir;
     let date = new Date();
@@ -341,21 +392,22 @@ const Product_Detail = ({ navigation, route }) => {
       .fetch('GET', Url)
       .then((res) => {
         //Showing alert after successful downloading
-        console.log('res -> ', JSON.stringify(res));
+        // console.log('res -> ', JSON.stringify(res));
         // alert('Report Downloaded Successfully.');
         ToastAndroid.show("Download Successfully", ToastAndroid.LONG);
       });
   }
   const GetProductByCombination = (CombinationID) => {
     if (CombinationID != null && CombinationID != "" && CombinationID != "undefined") {
-      console.log("ProductIDObj=>", CombinationID)
+      // console.log("ProductIDObj=>", CombinationID)
       setViewLoading(true);
       // if (user !== null && user !== "" && user !== undefined) {
       //   console.log("user=>", user?.id)
       getMystuffWithoutByID(CombinationID, auth0Tokeninfo?.accessToken)
         .then((res) => {
-          console.log("GetProductByCombination=>", res.data)
+          // console.log("GetProductByCombination=>", res.data)
           // setViewLoading(false);
+          setselectCombinationID(CombinationID)
           setCombinationdetails(res?.data)
           setispublis(res?.data?.isPublished)
           SetIsRefresh(false)
@@ -403,6 +455,43 @@ const Product_Detail = ({ navigation, route }) => {
   //     console.log("usernotFound")
   //   }
   // }
+
+  const _onselecttext = () => {
+    let retval = "Select Combination";
+    ProductDetails?.articleAttribute.map((variantItem, i) => {
+      if (i === 0) {
+        retval = retval + " " + variantItem.attributeName
+      }
+      else {
+        retval = retval + " / " + variantItem.attributeName
+      }
+
+    })
+    return retval;
+
+  }
+  const selectvariant = (event) => {
+    console.log(event)
+    if (event.value !== "0") {
+      let variantvaluemapping = ProductDetails?.attributeValueMappingList.find(x => x._id === event.value);
+      if (variantvaluemapping !== undefined && variantvaluemapping !== null && variantvaluemapping !== "") {
+        let temp = [];
+        let variant = {
+          "filePath": variantvaluemapping?.attributeImagePath
+        }
+        temp.push(variant)
+        setarticleImage(temp)
+        setselectCombinationID(event.value)
+        console.log("filepath-==" , temp)
+      }
+
+    }
+    else {
+      setarticleImage(articleImagetemp);
+      setselectCombinationID("")
+    }
+
+  }
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
       <Loader visible={viewLoading} />
@@ -450,27 +539,25 @@ const Product_Detail = ({ navigation, route }) => {
                       }}>
                       {
                         Combinationdetails === null || Combinationdetails === undefined || Combinationdetails === "" ?
-                          ProductDetails != null ?
-                            ProductDetails?.articleImage.map((itemsObj1, index) => (
-                              <View>
-                                <TouchableOpacity onPress={() => { OpenFullImage(ProductDetails?.articleImage, index) }}>
-                                  <View style={styles.slide1}>
-                                    <Image
-                                      source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
-                                      style={styles.dealImage}
-                                    />
-                                  </View>
-                                </TouchableOpacity>
-                                <ImageView
-                                  images={images}
-                                  imageIndex={currentImageIndex}
-                                  presentationStyle="overFullScreen"
-                                  visible={isVisible}
-                                  onRequestClose={onRequestClose}
-                                />
-                              </View>
-                            ))
-                            : <></>
+                          articleImage?.map((itemsObj1, index) => (
+                            <View>
+                              <TouchableOpacity onPress={() => { OpenFullImage(articleImage, index) }}>
+                                <View style={styles.slide1}>
+                                  <Image
+                                    source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
+                                    style={styles.dealImage}
+                                  />
+                                </View>
+                              </TouchableOpacity>
+                              <ImageView
+                                images={images}
+                                imageIndex={currentImageIndex}
+                                presentationStyle="overFullScreen"
+                                visible={isVisible}
+                                onRequestClose={onRequestClose}
+                              />
+                            </View>
+                          ))
                           :
                           <View>
                             <TouchableOpacity onPress={() => { OpenFullImage1(Combinationdetails.attributeImagePath) }}>
@@ -593,7 +680,7 @@ const Product_Detail = ({ navigation, route }) => {
                       </TouchableOpacity>
                       : <></>}
                   </View>
-                  {ProductDetails?.isArticleTypeDisplay === true ?
+                  {/* {ProductDetails?.isArticleTypeDisplay === true ?
                     <View style={styles.textboxvontainer}>
                       {ProductDetails?.articleAttribute !== null ? ProductDetails?.articleAttribute.map((Attribute, i) => (
                         <View style={{ width: '48%' }}>
@@ -628,8 +715,40 @@ const Product_Detail = ({ navigation, route }) => {
 
                         </View>
                       )) : <></>}
+
+
                     </View>
+                    : <></>} */}
+                  {ProductDetails?.isArticleTypeDisplay === true ?
+                    <>
+                      <Text style={styles.sizeText}>{_onselecttext()}</Text>
+                      <Dropdown
+                        disable={Combinationdetails !== null ? true : false}
+                        style={styles.Textbox}
+                        containerStyle={styles.containerStyle}
+                        placeholderStyle={styles.placeholderStyle}
+                        selectedTextStyle={styles.selectedTextStyle}
+                        inputSearchStyle={styles.inputSearchStyle}
+                        iconStyle={styles.iconStyle}
+                        selectedTextProps={false}
+                        data={AttributeCombination}
+                        search={false}
+                        maxHeight={200}
+                        labelField="label"
+                        valueField="value"
+                        placeholder={!isColor ? 'Select item' : '...'}
+                        searchPlaceholder="Search..."
+                        value={selectCombinationID}
+                        renderItem={renderItem}
+                        onChange={item => {
+                          // setCombinationID(item.value)
+                          selectvariant(item)
+                        }}
+
+                      />
+                    </>
                     : <></>}
+
                   <View style={styles.flex1}>
                     <Modal isVisible={sizeModalVisible}>
                       <View style={styles.bgModal}>
@@ -854,7 +973,7 @@ const Product_Detail = ({ navigation, route }) => {
                                               {
                                                 ListDetails.articleVideoList !== null ?
                                                   ListDetails.articleVideoList.map((accordionVideotlist) => (
-                                                    console.log('accordionlistimageurl', accordionVideotlist),
+                                                    // console.log('accordionlistimageurl', accordionVideotlist),
                                                     <View style={styles.width50}>
                                                       <Image
                                                         // source={{ uri: config.contentUrl.concat("", accordionVideotlist.filePath) }}
@@ -906,7 +1025,7 @@ const Product_Detail = ({ navigation, route }) => {
                                               {
                                                 ListDetails.articleDocumentList !== null ?
                                                   ListDetails.articleDocumentList.map((accordionDocumentlist) => (
-                                                    console.log('accordionlistimagegfhjg', accordionDocumentlist),
+                                                    // console.log('accordionlistimagegfhjg', accordionDocumentlist),
                                                     <TouchableOpacity onPress={() => { downloadHistory(accordionDocumentlist) }} style={styles.width50}>
                                                       {accordionDocumentlist?.fileExtension === '.pdf' ?
                                                         <View style={styles.DocumentContainer}>
@@ -942,7 +1061,7 @@ const Product_Detail = ({ navigation, route }) => {
                                             {
                                               ListDetails.articleExternalLinkList !== null ?
                                                 ListDetails.articleExternalLinkList.map((accordionLinklist) => (
-                                                  console.log('accordionlistimage', accordionLinklist),
+                                                  // console.log('accordionlistimage', accordionLinklist),
                                                   <View style={styles.LinkContainer}>
                                                     <Text style={{ marginHorizontal: 10, color: Color.black, marginBottom: 15 }}>{accordionLinklist?.name}</Text>
                                                     <View style={styles.Link}>
@@ -1314,6 +1433,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     marginVertical: 12,
     paddingHorizontal: 10,
+    color:'black'
   },
 
   selectedTextStyle: {

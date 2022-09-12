@@ -215,7 +215,8 @@ const EditProfile = ({ route, navigation }) => {
       let tep = {
         'path': ProfileImage.path,
         'sourceURL': ProfileImage.path,
-        'data': ProfileImage.data
+        'data': ProfileImage.data,
+        'size ': ProfileImage?.size
       }
       temp.push(tep)
       let UploadModel = {

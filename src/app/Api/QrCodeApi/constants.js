@@ -6,5 +6,5 @@ export const GetQrcodestring = "api/QrCodeResourceController/GetQrcodestring?tar
 export const GetallWifiType = "api/GenericListing/DropdownList?categoryName=WifiType"
 export const QrCodeTypesavUpdate = "api/QrCodeResourceController/UpdatePersonalQrcode?id="
 export const CreateQrcodestring = "api/QrCodeResourceController/CreateQrcodestring"
-
+export const UpdateQrCodeScanHistoryIsSavedToSTTWallet = "api/QRCodeScanHistory/AppUpdateQrCodeScanHistoryIsSavedToSTTWallet?id="
 export const QrCodeDelete = "api/QrCodeResourceController/Delete?id="

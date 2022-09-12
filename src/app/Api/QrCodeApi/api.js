@@ -1,6 +1,6 @@
 import Axios from "axios";
 import { baseURL } from "../../../../config";
-import { GetallQrCodeType, GetallWifiType, GetMyQrcode, GetQrcodestring, QrCodeDelete, QrCodeTypesave, QrCodeTypesavUpdate, UpdateQrcodestring ,CreateQrcodestring} from "./constants";
+import { GetallQrCodeType, GetallWifiType, GetMyQrcode, GetQrcodestring, QrCodeDelete, QrCodeTypesave, QrCodeTypesavUpdate, UpdateQrcodestring ,CreateQrcodestring, UpdateQrCodeScanHistoryIsSavedToSTTWallet} from "./constants";
 
 
 export const getMyQrcode = async (userID, Token, SortColumn, SortColumnType, CurrentPageNo, PageSize, QrCodeName, CategoryId, OwnerName, subcategoryId) => {
@@ -10,7 +10,7 @@ export const getMyQrcode = async (userID, Token, SortColumn, SortColumnType, Cur
             'Content-Type': 'application/json',
             'userCompanyID': userID,
             Authorization: 'Bearer ' + Token,
-            
+
         }
     }
     try {
@@ -92,6 +92,23 @@ export const creatercodeTypestring = async (body, userID,Token) => {
 }
 export const getQrcodestring = async (userID, PID, Token) => {
     var url = baseURL + GetQrcodestring + PID;
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+            'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
+        }
+    }
+    try {
+        const res = await Axios.get(url, config);
+        return res;
+    } catch (e) {
+        throw e.response
+    }
+}
+
+export const updateqrcodescanhistoryissavedtoSTTwallet = async (userID, SID, isSavedToSTTWallet ,Token) => {
+    var url = baseURL + UpdateQrCodeScanHistoryIsSavedToSTTWallet + SID +"&isSavedToSTTWallet="+isSavedToSTTWallet;
     const config = {
         headers: {
             'Content-Type': 'application/json',

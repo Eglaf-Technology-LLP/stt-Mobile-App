@@ -75,6 +75,7 @@ export const getByIDQrCodeScanhistory = async (userID, SID, Token) => {
 export const updateQrCodeScanHistoryIsWishList = async (userID, SID, isMywishlist, Token) => {
     var url = baseURL + UpdateQrCodeScanHistoryIsWishList + SID + "&isMywishlist=" + isMywishlist;
     console.log("Url =>", url)
+    console.log("Token =>", Token)
     const config = {
         headers: {
             'Content-Type': 'application/json',

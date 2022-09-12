@@ -1,0 +1,580 @@
+import React, { useState, useEffect } from 'react';
+import {
+  StyleSheet,
+  View,
+  Text,
+  Image,
+  FlatList,
+  TouchableOpacity,
+  SafeAreaView,
+  SearchBar,
+  Dimensions,
+  Button,
+  Alert,
+  RefreshControl
+} from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
+import { useNavigation } from '@react-navigation/native';
+
+// styles
+import MainStyle from '../../Style/Styles';
+// iconsList
+import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import Entypo from 'react-native-vector-icons/Entypo';
+import Feather from 'react-native-vector-icons/Feather';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+
+import { SavedProductItem } from '../../components/SavedProductItem';
+import { Subcategory } from '../../components/Items';
+import Fabbutton from '../../components/Fabbutton';
+
+import { Badge, Snackbar } from 'react-native-paper';
+import Ripple from 'react-native-material-ripple';
+import { Popover, usePopover } from 'react-native-modal-popover';
+import SearchHeader from 'react-native-search-header';
+// Constants
+import { Color, SIZES } from '../../constants/Constants';
+import { useSelector } from 'react-redux';
+import { deletemystuff,updatemyMyWishList } from '../../app/Api/MyStuffApi/api';
+import { walletproductdetails } from '../../app/Api/MyWardrobApi/api';
+import Loader from '../../components/Loader';
+const MainCategory = ({ route }) => {
+  const navigation = useNavigation();
+  const backButtonClick = () => {
+    navigation.goBack()
+  }
+  const OnClickMystuff_Detail = (ProductID) => {
+    // console.log("StuffDetails=>", ProductID)
+    navigation.navigate('Mystuff_Detail', { ProductID });
+  }
+  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
+  const [WalletId, setWalletId] = useState(route.params.WalletProductDetails);
+  // const [WalletProduct, setWalletProduct] = useState(WalletProductDetails?.articleProductList);
+  console.log('ReminderId=>', WalletId)
+  const [snackbar, setsnackbar] = React.useState(false);
+
+  const onToggleSnackBar = () => setsnackbar(!snackbar);
+  const [hidePass, setHidePass] = useState(true);
+  const onDismissSnackBar = () => setsnackbar(false)
+  const [viewLoading, setViewLoading] = useState(false);
+  const [searchString, setsearchString] = useState('');
+  const [isRefresh, SetIsRefresh] = useState(false)
+  const searchHeaderRef = React.useRef(null);
+  const [SnackbarMessage, setSnackbarMessage] = useState('');
+  const OnClickMyStuff_Edit = (ProductId) => {
+    console.log('OnClickMyStuff_Edit', ProductId)
+    // navigation.navigate('SaveProduct', { ProductId })
+    navigation.navigate('AddNew', { ProductId })
+  }
+  const [searchStringProduct, setsearchStringProduct] = useState("");
+  const [selectedSubCategoryList, setselectedSubCategoryList] = useState([]);
+  // const [subCategoryList, setSubCategoryList] = useState(WalletId?.subCategoryModelList);
+  const [subCategoryList, setSubCategoryList] = useState([]);
+  const [ProductData, setProductData] = useState([]);
+  const [SearchProductDate, setSearchProductDate] = useState([]);
+  const [ProductSubCategory, setProductSubCategory] = useState([]);
+  useEffect(() => {
+    GetProductList();
+    const unsubscribe = navigation.addListener('focus', () => {
+      GetProductList();
+    });
+    return unsubscribe;
+  }, []);
+  useEffect(() => {
+    GetProductList(WalletId?._id);
+
+  }, [selectedSubCategoryList]);
+  // useEffect(() => {
+  //   SubCategoryModel();
+  // }, [ProductData]);
+  const handellsubcategory = (item) => {
+    console.log("Item=>", item)
+    let subCategoryIds = [...selectedSubCategoryList];
+    let AllSubCategorylist = [...subCategoryList];
+    AllSubCategorylist.map((items) => {
+      // console.log('Items.id', items._id)
+      if (items._id === item) {
+        if (items.isDeleted === true) {
+          subCategoryIds.pop(items._id);
+          items.isDeleted = false;
+        } else {
+          subCategoryIds.push(items._id);
+          items.isDeleted = false;
+        }
+      }
+    });
+    setselectedSubCategoryList(subCategoryIds);
+    setSubCategoryList(AllSubCategorylist);
+    // console.log('dfygsfdf', AllSubCategorylist)
+    GetProductList(WalletId?._id);
+  }
+  const DiscardCategory = (item) => {
+    // console.log("index=>", item)
+    let subCategoryIds = [...selectedSubCategoryList];
+    let AllCategorylist = [...subCategoryList]
+    AllCategorylist.map((items) => {
+      // console.log('Items.id', items._id)
+      if (items._id === item) {
+        subCategoryIds.pop(items._id);
+        items.isDeleted = false;
+      }
+    });
+    setselectedSubCategoryList(subCategoryIds)
+    setSubCategoryList(AllCategorylist);
+    GetProductList(WalletId?._id);
+  }
+  const GetProductList = async () => {
+    // console.log()
+    setProductData();
+    if (user !== null && user !== "" && user !== undefined) {
+      setViewLoading(true);
+      // console.log("user=>", user?.id)
+      // console.log("selectedSubCategoryList", selectedSubCategoryList)
+      walletproductdetails(searchStringProduct, user?.id, WalletId?._id, auth0Tokeninfo?.accessToken, selectedSubCategoryList)
+        .then((res) => {
+          setProductData(res?.data?.articleProductList);
+          setSearchProductDate(res?.data?.articleProductList)
+          setProductSubCategory(res?.data?.subCategoryModelList)
+          SubCategoryModel(res?.data)
+          // setSubCategoryList(res.data?.subCategoryModelList)
+          SetIsRefresh(false)
+          setViewLoading(false);
+        })
+        .catch((err) => {
+          setViewLoading(false);
+          SetIsRefresh(false)
+          setProductData();
+          console.log("My Wallet=>", err.data)
+        })
+    }
+    else {
+      setViewLoading(false);
+      SetIsRefresh(false)
+    }
+
+  }
+  const OnHeartClickMyStuffItem = (ItemObj) => {
+    try {
+      // console.log("ItemObj =", ItemObj)
+      if (ItemObj != null) {
+        setViewLoading(true);
+        if (user !== null && user !== "" && user !== undefined) {
+          // console.log("user=>", user?.id)
+          let wishlistmodel = {
+            "_id": ItemObj._id,
+            "UserCompanyID": user?.id,
+            "IsMyWishList": ItemObj?.isMyWishList === false ? true : false
+          }
+          // console.log("wishlistmodel =", wishlistmodel)
+          updatemyMyWishList(user?.id, wishlistmodel, ItemObj._id, auth0Tokeninfo?.accessToken)
+            .then((res) => {
+              // console.log("updatemy res.data", res.data)
+              if (res.data?.responseType === "Success") {
+                GetProductList();
+                setSnackbarMessage("update wishlist");
+                setsnackbar(true);
+                // setViewLoading(false);
+              }
+              else {
+                setSnackbarMessage(" not update wishlist");
+                setsnackbar(true);
+                setViewLoading(false);
+              }
+
+            })
+            .catch((err) => {
+              console.log(err)
+            })
+        }
+
+      }
+    } catch (error) {
+      setViewLoading(false);
+    }
+
+  };
+  const SubCategoryModel = (Item) => {
+    if (Item?.subCategoryModelList?.length > 0) {
+      let temp = []
+      for (index = 0; index < Item?.subCategoryModelList?.length; index++) {
+        let element = Item?.subCategoryModelList[index]
+        console.log("element", element)
+        let tep = {
+          _id: element?._id,
+          name: element?.name,
+          ProductList: Item?.articleProductList
+        }
+        temp.push(tep)
+      }
+      setSubCategoryList(temp)
+    }
+  }
+  const DeleteMyStuff = (ProductID) => {
+    console.log("PraveenProductDetails", ProductID)
+    if (ProductID?._id != null && ProductID?._id != "") {
+      if (user !== null && user !== "" && user !== undefined) {
+        console.log("user=>", user?.id)
+        Alert.alert(
+          "Delete " + ' ' + ProductID?.articleName,
+          "Are You Sure Delete " + ' ' + ProductID?.articleName,
+          [
+            {
+              text: "Cancel",
+              onPress: () => console.log("Cancel Pressed"),
+              style: "cancel"
+            },
+            {
+              text: "OK", onPress: () => {
+                setViewLoading(true),
+                  deletemystuff(user?.id, ProductID?._id, auth0Tokeninfo?.accessToken)
+                    .then((res) => {
+                      console.log("res.data=>", res.data)
+                      setViewLoading(false);
+                      if (res?.data?.responseType === "Success") {
+                        GetProductList();
+                        // SubCategoryModel()
+                        setSnackbarMessage("Your Product is Delete ");
+                        setsnackbar(true);
+                      }
+
+                    })
+                    .catch((err) => {
+                      setViewLoading(false);
+                      Alert.alert(err.data.status)
+                      console.log(err)
+                    })
+              }
+            }
+          ]
+        );
+      }
+    }
+    else {
+      setViewLoading(false)
+    }
+  }
+  const onRefresh = React.useCallback(() => {
+    // SetIsRefresh(true)
+    setselectedSubCategoryList([]);
+    GetProductList();
+    SubCategoryModel()
+    DiscardCategory()
+  }, []);
+  return (
+    <SafeAreaView style={MainStyle.safeAreaView}>
+      <Loader visible={viewLoading} />
+      <SearchHeader
+        ref={searchHeaderRef}
+        placeholder="Search..."
+        placeholderColor="gray"
+        // iconImageComponents={}
+        // pinnedSuggestions={[
+        //   `react-native-search-header`,
+        //   `react-native`,
+        //   `javascript`,
+        // ]}
+        onClear={() => {
+          console.log(`Clearing input!`);
+          // setProductData([]);
+          // setsearchStringProduct("")
+          // GetProductList();
+          let ProductDataobj = [...SearchProductDate]
+          setProductData(ProductDataobj)
+        }}
+        // onGetAutocompletions={async text => {
+        //   // setProductData([]);
+        //   if (text) {
+        //     setsearchStringProduct(text);
+        //     return ProductData[0];
+        //   } else {
+        //     return [];
+        //   }
+        // }}
+        onGetAutocompletions={async text => {
+          if (text) {
+            let ProductDataobj = [...ProductData]
+            const results = ProductDataobj.filter((user) => {
+              console.log("user=>", user)
+              return user.articleName.toLowerCase().startsWith(text.toLowerCase());
+            });
+            setProductData(results)
+            return;
+          } else {
+            console.log("text", text)
+            let ProductDataobj = [...SearchProductDate]
+            setProductData(ProductDataobj)
+            return;
+
+          }
+        }}
+      />
+      <ScrollView
+        refreshControl={
+          <RefreshControl
+            // enabled={true}
+            refreshing={isRefresh}
+            onRefresh={onRefresh}
+          />
+        }>
+        <View>
+          <View style={styles.header}>
+            <Ripple
+              style={styles.backarrow}
+              onPress={backButtonClick}>
+              <AntDesign name="arrowleft" size={21} color={Color.black} />
+            </Ripple>
+            <View style={styles.icontext}>
+              <Text style={styles.headertext}>My Wallet</Text>
+            </View>
+            <TouchableOpacity onPress={() => searchHeaderRef.current.show()}>
+              <AntDesign name="search1" size={22} color={Color.black} />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.alignSpace2}>
+            <Ripple style={styles.complainbtn}>
+              {/* <Badge style={styles.bggrey}>{WalletId?.articleProductList?.length}</Badge> */}
+              <Badge style={styles.bggrey}>{SearchProductDate?.length}</Badge>
+              <Text style={styles.complaintitletext}>{WalletId?.name}</Text>
+            </Ripple>
+          </View>
+          <View style={styles.alignSpace3}>
+            <FlatList
+              keyboardDismissMode={'on-drag'}
+              horizontal={true}
+              showsVerticalScrollIndicator={false}
+              showsHorizontalScrollIndicator={false}
+              data={subCategoryList}
+              renderItem={({ item }) => (
+                // console.log("item=+>", item),
+                <Subcategory
+                  item={item}
+                  SubCategoryOnPress={(e) => { handellsubcategory(e) }}
+                  SubCategoryOnPress1={(e) => { DiscardCategory(e) }}
+                />)}
+              keyExtractor={({ item }, index) => index.toString()}
+            />
+          </View>
+          <View style={styles.SimilarData}>
+            <FlatList
+              keyboardDismissMode={'on-drag'}
+              horizontal={false}
+              showsVerticalScrollIndicator={false}
+              showsHorizontalScrollIndicator={false}
+              data={ProductData}
+              numColumns={2} // set number of columns
+              columnWrapperStyle={styles.row} // space them out evenly
+              renderItem={({ item }) => (
+                <SavedProductItem
+                  item={item}
+                  // OnClickMystuff_Detail={() => {
+                  //   navigation.navigate('QrCode_Detail', {});
+                  // }}
+                  onProductClick={OnClickMystuff_Detail}
+                  onAlarmClick={(Productid) => {
+                    console.log("Productidzdfsfgd", Productid)
+                    navigation.navigate('AddMyReminders', { Productid });
+                  }}
+                  onEditClick={OnClickMyStuff_Edit}
+                  OnHeartClick={
+                    OnHeartClickMyStuffItem
+                  }
+                  //   () => {
+                  //   navigation.navigate('SaveProduct', {});
+                  // }
+
+
+                  // QR Screen
+                  // onEditClick={() => {
+                  //   navigation.navigate('SaveQrCode', {});
+                  // }}
+                  onDeleteClick={(ProductID) => DeleteMyStuff(ProductID)}
+                />
+              )}
+              keyExtractor={({ item }, index) => index.toString()}
+            />
+          </View>
+        </View>
+      </ScrollView>
+      <Fabbutton />
+      <Snackbar
+        visible={snackbar}
+        onDismiss={onDismissSnackBar}
+        action={{
+          label: 'Undo',
+          onPress: () => {
+            // Do something
+          },
+        }}>
+        {SnackbarMessage}
+      </Snackbar>
+    </SafeAreaView>
+  );
+};
+const styles = StyleSheet.create({
+  complaintitletext: {
+    marginLeft: 5,
+    fontSize: 15,
+  },
+  bgwhite: {
+    backgroundColor: 'white',
+  },
+  row: {
+    flex: 1,
+    // justifyContent: 'space-around',
+  },
+  alignSpace3: {
+    marginHorizontal: 15,
+    marginBottom: 4,
+    overflow: 'hidden',
+    borderRadius: 8,
+  },
+  complainbtn: {
+    backgroundColor: Color.white,
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    marginRight: 5,
+    marginLeft: 2,
+    borderRadius: 8,
+    flexDirection: 'row',
+
+    alignItems: 'center',
+    shadowColor: 'black',
+    shadowOffset: {
+      width: 0,
+      height: 0,
+    },
+    shadowOpacity: 0.23,
+    shadowRadius: 1.1,
+    elevation: 2,
+    marginBottom: 15,
+    // marginTop: 20,
+  },
+  alignSpace2: {
+    marginHorizontal: 10,
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    flexDirection: 'row',
+    marginBottom: 0,
+  },
+  complaintext: {
+    color: '#fff',
+    fontSize: SIZES.font14,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 18,
+  },
+  complainbtn2: {
+    backgroundColor: Color.redbtn,
+    paddingVertical: 9,
+    paddingHorizontal: 5,
+    marginRight: 5,
+    marginLeft: 2,
+    borderRadius: 8,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    shadowColor: 'black',
+    shadowOffset: {
+      width: 0,
+      height: 0,
+    },
+    shadowOpacity: 0.23,
+    shadowRadius: 1.1,
+    elevation: 2,
+    marginBottom: 5,
+  },
+  complainbtn4: {
+    backgroundColor: Color.greybtn,
+    paddingVertical: 9,
+    paddingHorizontal: 5,
+    marginRight: 5,
+    marginLeft: 2,
+    borderRadius: 8,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    shadowColor: 'black',
+    shadowOffset: {
+      width: 0,
+      height: 0,
+    },
+    shadowOpacity: 0.23,
+    shadowRadius: 1.1,
+    elevation: 2,
+    marginBottom: 5,
+  },
+  complainbtn3: {
+    backgroundColor: Color.greenbtn,
+    paddingVertical: 9,
+    paddingHorizontal: 5,
+    marginRight: 5,
+    marginLeft: 2,
+    borderRadius: 8,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    shadowColor: 'black',
+    shadowOffset: {
+      width: 0,
+      height: 0,
+    },
+    shadowOpacity: 0.23,
+    shadowRadius: 1.1,
+    elevation: 2,
+    marginBottom: 5,
+  },
+  complainbtn1: {
+    backgroundColor: Color.yellowbtn,
+
+    paddingVertical: 9,
+    paddingHorizontal: 5,
+    marginRight: 5,
+    marginLeft: 2,
+    borderRadius: 8,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    shadowColor: 'black',
+    shadowOffset: {
+      width: 0,
+      height: 0,
+    },
+    shadowOpacity: 0.23,
+    shadowRadius: 1.1,
+    elevation: 2,
+    marginBottom: 5,
+  },
+  headertext: {
+    fontSize: 18,
+    fontFamily: 'Poppins-Medium',
+    color: Color.black,
+  },
+
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingLeft: 16,
+    paddingVertical: 10,
+    paddingRight: 15,
+  },
+  backarrow: {
+    backgroundColor: 'white',
+    alignItems: 'center',
+    justifyContent: 'center',
+    elevation: 6,
+    paddingLeft: 10,
+    paddingRight: 10,
+    paddingVertical: 10,
+    borderRadius: 8,
+  },
+  icontext: {
+    justifyContent: 'center',
+    flexDirection: 'row',
+  },
+  SimilarData: {
+    paddingHorizontal: 10,
+    marginTop: 6,
+  },
+});
+
+export default MainCategory;

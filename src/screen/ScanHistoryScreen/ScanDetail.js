@@ -70,7 +70,7 @@ const ScanDetail = ({ route }) => {
   const backButtonClick = () => {
     navigation.goBack();
   };
-  const [Histroyname, setHistroyname] = useState(UrlName !== null && UrlName !== undefined && UrlName !== "" ? UrlName : "URL")
+  const [Histroyname, setHistroyname] = useState(UrlName !== null && UrlName !== undefined && UrlName !== "" ? UrlName : UrlName)
   const [HistroynameError, setHistroynameError] = useState('')
   const [editnamevisible, seteditvisible] = React.useState(false);
   const [Qrcodescannerdetails, setQrcodescannerdetails] = React.useState(null);
@@ -100,7 +100,8 @@ const ScanDetail = ({ route }) => {
   }, []);
   const GotoSaveProduct = (ProductDetail) => {
     console.log("ProductDetailvcxbvx", ProductDetail)
-    navigation.navigate('AddNew', { ProductDetail });
+
+    navigation.navigate('AddNew', { ProductDetail, SID });
   }
 
 
@@ -114,7 +115,7 @@ const ScanDetail = ({ route }) => {
             console.log("ScenData", res.data)
             if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
               setQrcodescannerdetails(res.data)
-
+              setHistroyname(res.data?.historyName)
             }
             setViewLoading(false)
 
@@ -265,9 +266,8 @@ const ScanDetail = ({ route }) => {
         updateQrCodeScanHistoryIsWishList(user?.id, SID, iswislist, auth0Tokeninfo?.accessToken)
           .then((res) => {
             console.log("updatemy res.data", res.data)
-            if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
+            if (res.data?.responseType === "Success") {
               GetQrCodeScanhistory()
-
             }
 
           })
@@ -322,7 +322,7 @@ const ScanDetail = ({ route }) => {
       let url = Url
       console.log("ProductID=>302", ProductID)
       console.log("combinationID=>325", combinationID)
-      navigation.navigate('Product_Detail', { ProductID, combinationID, url })
+      navigation.navigate('Product_Detail', { ProductID, combinationID, url, SID })
     }
     else {
       let ProductID = null;
@@ -383,8 +383,8 @@ const ScanDetail = ({ route }) => {
             </View>
 
             <View style={styles.name}>
-              <Text style={styles.textname}>{Histroyname}</Text>
-              <Text style={styles.textdatetime}>{TodayDate} {TodayTime}</Text>
+              <Text style={styles.textname}>{Qrcodescannerdetails?.historyName}</Text>
+              <Text style={styles.textdatetime}>{moment(Qrcodescannerdetails?.createdDate).format('DD-MM-YYYY')} {moment(Qrcodescannerdetails?.createdDate).format('hh:mm')}</Text>
             </View>
             <View style={styles.editcontainer}>
               <View style={styles.hearticon}>
@@ -458,42 +458,42 @@ const ScanDetail = ({ route }) => {
             </View>
           </View>
           <View style={styles.imgcontainer}>
-          {ScanImage!==null&&ScanImage!==""&&ScanImage!==undefined?
-            <View style={styles.qrcontainer}>
-              {/* <Image
+            {ScanImage !== null && ScanImage !== "" && ScanImage !== undefined ?
+              <View style={styles.qrcontainer}>
+                {/* <Image
                 source={require('../../assets/Images/qr.png')}
                 style={styles.qrimage}
               /> */}
 
-              <Image
-                source={{ uri: Platform.OS === 'ios' ? ScanImage : ScanImage }}
-                style={styles.qrimage}
-              />
+                <Image
+                  source={{ uri: Platform.OS === 'ios' ? ScanImage : ScanImage }}
+                  style={styles.qrimage}
+                />
 
-              {/* <QRCode
+                {/* <QRCode
                 value={Url}
                 logoSize={120}
                 style={styles.qrimage}
               /> */}
-            </View>
+              </View>
               :
               <View style={styles.qrcontainer}>
-              <Image
-                source={require('../../assets/Images/qr.png')}
-                style={styles.qrimage}
-              />
+                <Image
+                  source={require('../../assets/Images/qr.png')}
+                  style={styles.qrimage}
+                />
 
-               {/* <Image
+                {/* <Image
                  source={{ uri: Platform.OS === 'ios' ? ScanImage : ScanImage }}
                  style={styles.qrimage}
                /> */}
 
-               {/* <QRCode
+                {/* <QRCode
                 value={Url}
                  logoSize={120}
                  style={styles.qrimage}
               /> */}
-             </View>}
+              </View>}
             {/* : <></>} */}
           </View>
         </View>
@@ -514,7 +514,7 @@ const ScanDetail = ({ route }) => {
             <View style={styles.flexbutton}>
               <Button style={styles.canclebtn} onPress={() => {
                 setHistroynameError('');
-                setHistroyname("URL");
+                // setHistroyname("URL");
                 editnamehideModal();
               }}>
                 <Text style={styles.canceltext}>Cancel</Text>

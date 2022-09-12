@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { StyleSheet, View, StatusBar, Text, Image, SafeAreaView, Platform, Alert ,PermissionsAndroid} from 'react-native';
+import { StyleSheet, View, StatusBar, Text, Image, SafeAreaView, Platform, Alert, PermissionsAndroid } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { ScrollView } from 'react-native-gesture-handler';
 // styles
@@ -8,7 +8,7 @@ import CameraModel from '../components/CameraModel';
 import { Color } from '../constants/Constants';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { useSelector } from 'react-redux';
-import { RNCamera } from 'react-native-camera';
+// import { RNCamera } from 'react-native-camera';
 // iconsList
 
 import QRCodeScanner from 'react-native-qrcode-scanner';
@@ -29,21 +29,38 @@ const QRCodeScannerScreen = ({ route }) => {
     //navigation.navigate('SideDrower');
     navigation.navigate('MyStuff');
   }
-  // useEffect(() => {
-  //   // try {
-  //   //   scanner.reactivate();
-  //   //   console.log("30,=>", "call Done")
-  //   //   const unsubscribe = navigation.addListener('focus', () => {
-  //   //     scanner.reactivate()
-  //   //     console.log("32,=>", "call Done")
-  //   //   });
+  useEffect(() => {
+    // try {
+    //   scanner.reactivate();
+    //   console.log("30,=>", "call Done")
+    //   const unsubscribe = navigation.addListener('focus', () => {
+    //     scanner.reactivate()
+    //     console.log("32,=>", "call Done")
+    //   });
 
-  //   //   return unsubscribe;
-  //   // } catch (error) {
-  //   //   console.log("36,=>", error)
-  //   // }
+    //   return unsubscribe;
+    // } catch (error) {
+    //   console.log("36,=>", error)
+    // }
+    // hasAndroidPermission()
+  }, []);
 
-  // }, []);
+  // const hasAndroidPermission = async () => {
+  //   console.log("call")
+  //   const permission =
+  //     PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION;
+
+  //   const hasPermission =
+  //     await PermissionsAndroid.check(permission);
+  //   if (hasPermission) {
+  //     return true;
+  //   }
+
+  //   const status = await PermissionsAndroid.request(permission);
+  //   console.log("status", status)
+  //   return status === 'granted';
+
+  // }
   const onSuccess = ({ data }) => {
     console.log("Data =", data)
     console.log("auth0Tokeninfo 30 =>", auth0Tokeninfo)
@@ -110,7 +127,7 @@ const QRCodeScannerScreen = ({ route }) => {
         "County": "county123",
         "Country": "country13",
         'Postcode': "PostCode123",
-        'DeviceOS': Platform.OS === "ios" ? 'android' : 'ios',
+        'DeviceOS': Platform.OS === "ios" ? 'ios' : 'android',
         'IsSavedToSTT': false,
         'scanDate': new Date(),
         'TargetID': ProductID,
@@ -155,47 +172,47 @@ const QRCodeScannerScreen = ({ route }) => {
   }
   // const setQrData = (Id) => {
   // }
-  const cameraRef = useRef();
-  const takePicture = async () => {
-    const options = { quality: 0.5, base64: true };
-    const data = await cameraRef.current.takePictureAsync(options);
-    setScanImage(data?.uri);
-    console.log("data.uri=>45", data?.uri);
-    // SetopenCamera(false)
-  };
-  const onBarCodeRead = ( barcodes ) => {
-    // takePicture();
-    console.log("barcodes=>", barcodes.data)
-    // barcodes.forEach((barcode) => {
-    if (barcodes !== null && barcodes !== "" && barcodes !== undefined) {
-      var regex = /[?&]([^=#]+)=([^&#]*)/g,
-        // console.log("regex",regex)
-        params = {},
-        match;
-      while ((match = regex.exec(barcodes?.data))) {
-        params[match[1]] = match[2]
-        console.log("match[1], match[2]", match[1], match[2])
-      }
-      // barcodes.forEach(barcode => console.log(barcode.data))
-      const { mapId, render, maptarget } = params
-      console.log("mapId", mapId)
-      let ProductID = mapId;
-      let Qrcodetype = maptarget;
-      let QrcodeCombinationORdetails = render
-      let Url = barcodes?.data;
-      console.log("ProductID=>", ProductID)
-      console.log("Qrcodetype=>", Qrcodetype)
-      console.log("QrcodeCombinationORdetails=>", QrcodeCombinationORdetails)
-      console.log("Url=>", Url)
-      // navigation.navigate('ScanDetail', { Url,ProductID,Qrcodetype,QrcodeCombinationORdetails})
-      CreateQrCodeScanhistory(ProductID, Qrcodetype, QrcodeCombinationORdetails, Url)
-    }
-    else {
-      Alert.alert("please repeat qrcode again!")
-      navigation.navigate('SideDrower')
-    }
-    // })
-  };
+  // const cameraRef = useRef();
+  // const takePicture = async () => {
+  // const options = { quality: 0.5, base64: true };
+  // const data = await cameraRef.current.takePictureAsync(options);
+  // setScanImage(data?.uri);
+  // console.log("data.uri=>45", data?.uri);
+  // // SetopenCamera(false)
+  // };
+  // const onBarCodeRead = ( barcodes ) => {
+  // // takePicture();
+  // console.log("barcodes=>", barcodes.data)
+  // // barcodes.forEach((barcode) => {
+  // if (barcodes !== null && barcodes !== "" && barcodes !== undefined) {
+  // var regex = /[?&]([^=#]+)=([^&#]*)/g,
+  // // console.log("regex",regex)
+  // params = {},
+  // match;
+  // while ((match = regex.exec(barcodes?.data))) {
+  // params[match[1]] = match[2]
+  // console.log("match[1], match[2]", match[1], match[2])
+  // }
+  // // barcodes.forEach(barcode => console.log(barcode.data))
+  // const { mapId, render, maptarget } = params
+  // console.log("mapId", mapId)
+  // let ProductID = mapId;
+  // let Qrcodetype = maptarget;
+  // let QrcodeCombinationORdetails = render
+  // let Url = barcodes?.data;
+  // console.log("ProductID=>", ProductID)
+  // console.log("Qrcodetype=>", Qrcodetype)
+  // console.log("QrcodeCombinationORdetails=>", QrcodeCombinationORdetails)
+  // console.log("Url=>", Url)
+  // // navigation.navigate('ScanDetail', { Url,ProductID,Qrcodetype,QrcodeCombinationORdetails})
+  // CreateQrCodeScanhistory(ProductID, Qrcodetype, QrcodeCombinationORdetails, Url)
+  // }
+  // else {
+  // Alert.alert("please repeat qrcode again!")
+  // navigation.navigate('SideDrower')
+  // }
+  // // })
+  // };
 
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>

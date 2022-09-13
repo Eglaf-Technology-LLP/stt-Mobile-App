@@ -993,20 +993,20 @@ const Product_Detail = ({ navigation, route }) => {
                                                         />
                                                       </TouchableOpacity>
 
-                                                      {/* <VideoPlayerModal
+                                                      <VideoPlayerModal
                                                         visible={isGreenWashesModal}
                                                         onPressclose={GreenWashesModal}
                                                         videoId={'iee2TATGMyI'}
                                                         play={playing}
                                                         onChangeState={onStateChange}
-                                                      /> */}
-                                                      <VideoPlayerModal
+                                                      />
+                                                      {/* <VideoPlayerModal
                                                         visible={isGreenWashesModal}
                                                         onPressclose={GreenWashesModal}
                                                         VedioUrl={{ uri: baseURL + accordionVideotlist?.filePath }}
                                                       // play={playing}
                                                       // onChangeState={onStateChange}
-                                                      />
+                                                      /> */}
                                                     </View>
                                                   )) : <></>}
                                             </View>

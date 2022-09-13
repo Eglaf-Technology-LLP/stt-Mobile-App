@@ -1856,6 +1856,11 @@
   "resolved" "https://registry.npmjs.org/@react-native-community/eslint-plugin/-/eslint-plugin-1.1.0.tgz"
   "version" "1.1.0"
 
+"@react-native-community/geolocation@^2.1.0":
+  "integrity" "sha512-xDAl5S85cRVGeUxpjX/+5lyVFNHHArXN18NQnfzCLxxiVxtC2sKENuLE4J0kjAlD5lEp+IXVqfd3iGQfo99tkA=="
+  "resolved" "https://registry.npmjs.org/@react-native-community/geolocation/-/geolocation-2.1.0.tgz"
+  "version" "2.1.0"
+
 "@react-native-windows/cli@0.69.2":
   "integrity" "sha512-n30jdY2/I+qync4ofAdI5IirNZQ4OQNj+jvBw8eG5or+XH+1ePrPtUG56aJ5OpSFZpe8/qnFQXx1fc2CaUhqTA=="
   "resolved" "https://registry.npmjs.org/@react-native-windows/cli/-/cli-0.69.2.tgz"

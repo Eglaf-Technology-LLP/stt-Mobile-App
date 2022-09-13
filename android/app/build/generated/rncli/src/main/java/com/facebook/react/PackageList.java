@@ -19,6 +19,8 @@ import com.reactnativecommunity.cameraroll.CameraRollPackage;
 import com.reactnativecommunity.checkbox.ReactCheckBoxPackage;
 // @react-native-community/datetimepicker
 import com.reactcommunity.rndatetimepicker.RNDateTimePickerPackage;
+// @react-native-community/geolocation
+import com.reactnativecommunity.geolocation.GeolocationPackage;
 // react-native-auth0
 import com.auth0.react.A0Auth0Package;
 // react-native-camera
@@ -96,6 +98,7 @@ public class PackageList {
       new CameraRollPackage(),
       new ReactCheckBoxPackage(),
       new RNDateTimePickerPackage(),
+      new GeolocationPackage(),
       new A0Auth0Package(),
       new RNCameraPackage(),
       new DocumentPickerPackage(),

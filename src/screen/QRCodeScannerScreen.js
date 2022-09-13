@@ -42,25 +42,25 @@ const QRCodeScannerScreen = ({ route }) => {
     // } catch (error) {
     //   console.log("36,=>", error)
     // }
-    // hasAndroidPermission()
+    hasAndroidPermission()
   }, []);
 
-  // const hasAndroidPermission = async () => {
-  //   console.log("call")
-  //   const permission =
-  //     PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION;
+  const hasAndroidPermission = async () => {
+    console.log("call")
+    const permission =
+      PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION;
 
-  //   const hasPermission =
-  //     await PermissionsAndroid.check(permission);
-  //   if (hasPermission) {
-  //     return true;
-  //   }
+    const hasPermission =
+      await PermissionsAndroid.check(permission);
+    if (hasPermission) {
+      return true;
+    }
 
-  //   const status = await PermissionsAndroid.request(permission);
-  //   console.log("status", status)
-  //   return status === 'granted';
+    const status = await PermissionsAndroid.request(permission);
+    console.log("status", status)
+    return status === 'granted';
 
-  // }
+  }
   const onSuccess = ({ data }) => {
     console.log("Data =", data)
     console.log("auth0Tokeninfo 30 =>", auth0Tokeninfo)

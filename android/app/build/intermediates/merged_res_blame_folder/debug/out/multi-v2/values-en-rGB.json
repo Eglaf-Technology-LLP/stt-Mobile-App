@@ -4,7 +4,7 @@
             "outputFile": "D:\\github\\SttNew\\stt-Mobile-App\\android\\app\\build\\intermediates\\incremental\\mergeDebugResources\\merged.dir\\values-en-rGB\\values-en-rGB.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\pande\\.gradle\\caches\\transforms-3\\78d25717367f7afda2d3cc06a91f95cb\\transformed\\jetified-play-services-basement-16.1.0\\res\\values-en-rGB\\values.xml",
+                    "source": "C:\\Users\\pande\\.gradle\\caches\\transforms-3\\b0526a1dc337b9c7a190ce38007e5e31\\transformed\\jetified-play-services-basement-17.0.0\\res\\values-en-rGB\\values.xml",
                     "from": {
                         "startLines": "4",
                         "startColumns": "0",
@@ -21,7 +21,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\pande\\.gradle\\caches\\transforms-3\\4823338223a82e3c81f155beaf637ca8\\transformed\\jetified-play-services-base-16.0.1\\res\\values-en-rGB\\values.xml",
+                    "source": "C:\\Users\\pande\\.gradle\\caches\\transforms-3\\f9416fc8ef0abf24a2b460f401d0051a\\transformed\\jetified-play-services-base-17.0.0\\res\\values-en-rGB\\values.xml",
                     "from": {
                         "startLines": "4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20",
                         "startColumns": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",

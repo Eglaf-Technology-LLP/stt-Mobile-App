@@ -38,24 +38,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\pande\\.gradle\\caches\\transforms-3\\5efa136d6b7a2c594211658eacead3c1\\transformed\\core-1.6.0\\res\\values-gu\\values-gu.xml",
-                    "from": {
-                        "startLines": "2",
-                        "startColumns": "4",
-                        "startOffsets": "55",
-                        "endColumns": "100",
-                        "endOffsets": "151"
-                    },
-                    "to": {
-                        "startLines": "52",
-                        "startColumns": "4",
-                        "startOffsets": "5945",
-                        "endColumns": "100",
-                        "endOffsets": "6041"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\pande\\.gradle\\caches\\transforms-3\\4823338223a82e3c81f155beaf637ca8\\transformed\\jetified-play-services-base-16.0.1\\res\\values-gu\\values.xml",
+                    "source": "C:\\Users\\pande\\.gradle\\caches\\transforms-3\\f9416fc8ef0abf24a2b460f401d0051a\\transformed\\jetified-play-services-base-17.0.0\\res\\values-gu\\values.xml",
                     "from": {
                         "startLines": "4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20",
                         "startColumns": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
@@ -72,7 +55,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\pande\\.gradle\\caches\\transforms-3\\78d25717367f7afda2d3cc06a91f95cb\\transformed\\jetified-play-services-basement-16.1.0\\res\\values-gu\\values.xml",
+                    "source": "C:\\Users\\pande\\.gradle\\caches\\transforms-3\\b0526a1dc337b9c7a190ce38007e5e31\\transformed\\jetified-play-services-basement-17.0.0\\res\\values-gu\\values.xml",
                     "from": {
                         "startLines": "4",
                         "startColumns": "0",
@@ -86,6 +69,23 @@
                         "startOffsets": "3928",
                         "endColumns": "205",
                         "endOffsets": "4129"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\pande\\.gradle\\caches\\transforms-3\\5efa136d6b7a2c594211658eacead3c1\\transformed\\core-1.6.0\\res\\values-gu\\values-gu.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "100",
+                        "endOffsets": "151"
+                    },
+                    "to": {
+                        "startLines": "52",
+                        "startColumns": "4",
+                        "startOffsets": "5945",
+                        "endColumns": "100",
+                        "endOffsets": "6041"
                     }
                 }
             ]

@@ -8,12 +8,14 @@ import CameraModel from '../components/CameraModel';
 import { Color } from '../constants/Constants';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { useSelector } from 'react-redux';
-// import { RNCamera } from 'react-native-camera';
+import { RNCamera } from 'react-native-camera';
 // iconsList
 
 import QRCodeScanner from 'react-native-qrcode-scanner';
 import { createQrCodeScanhistory } from '../app/Api/ScanHistoryApi/api';
 import Loader from '../components/Loader';
+import Geolocation from '@react-native-community/geolocation';
+import RNAndroidLocationEnabler from 'react-native-android-location-enabler';
 const QRCodeScannerScreen = ({ route }) => {
 
   const navigation = useNavigation();
@@ -22,51 +24,171 @@ const QRCodeScannerScreen = ({ route }) => {
   let scanner = useRef(null);
   const [isError, SetError] = useState(false)
   const [viewFocused, setViewFocused] = useState(false);
-  const [ScanImage, setScanImage] = useState('')
+  // const [ScanImage, setScanImage] = useState(null)
   const [viewLoading, setViewLoading] = useState(false);
-
+  const [showLoading, SetshowLoading] = useState(false)
+  const cameraRef = useRef();
   const backButtonClick = () => {
     //navigation.navigate('SideDrower');
     navigation.navigate('MyStuff');
   }
-  useEffect(() => {
-    // try {
-    //   scanner.reactivate();
-    //   console.log("30,=>", "call Done")
-    //   const unsubscribe = navigation.addListener('focus', () => {
-    //     scanner.reactivate()
-    //     console.log("32,=>", "call Done")
-    //   });
+  // useEffect(() => {
+  //   // try {
+  //   //   scanner.reactivate();
+  //   //   console.log("30,=>", "call Done")
+  //   //   const unsubscribe = navigation.addListener('focus', () => {
+  //   //     scanner.reactivate()
+  //   //     console.log("32,=>", "call Done")
+  //   //   });
 
-    //   return unsubscribe;
-    // } catch (error) {
-    //   console.log("36,=>", error)
-    // }
-    hasAndroidPermission()
+  //   //   return unsubscribe;
+  //   // } catch (error) {
+  //   //   console.log("36,=>", error)
+  //   // }
+  //   // hasAndroidPermission()
+  //   // requestLocationPermission()
+  // }, []);
+
+  useEffect(() => {
+    requestLocationPermission()
+    const unsubscribe = navigation.addListener('focus', () => {
+      requestLocationPermission()
+    });
+
+    return unsubscribe;
   }, []);
 
+  const getOneTimeLocation = async (ProductID, Qrcodetype, QrcodeCombinationORdetails, Url, ScanImage) => {
+    Geolocation.getCurrentPosition(
+      //Will give you the current location
+      position => {
+        console.log('getOneTimeLocation position', position);
+        //getting the Longitude from the location json
+        const currentLongitude = JSON.stringify(position.coords.longitude);
+        //getting the Latitude from the location json
+        const currentLatitude = JSON.stringify(position.coords.latitude);
+        // getNearBySpot(currentLatitude, currentLongitude);
+        CreateQrCodeScanhistory(ProductID, Qrcodetype, QrcodeCombinationORdetails, Url, currentLatitude, currentLongitude, ScanImage)
+      },
+      error => {
+        SetopenCamera(true)
+        setViewLoading(false)
+        alert(error.message);
+        // console.log('getOneTimeLocation error', error.message?.toLowerCase());
+        // if (error.message?.toLowerCase() === "location permission was not granted.") {
+        //   console.log('getOneTimeLocation 67');
+        //   setViewLoading(false)
+        //   // requestLocationPermission();
+        // }
+        // else {
+        //   alert(error.message);
+        //   setViewLoading(false)
+        // }
+
+      },
+      {
+        enableHighAccuracy: false,
+        timeout: 30000,
+        maximumAge: 1000,
+      },
+    );
+    // setViewLoading(false)
+  };
+
   const hasAndroidPermission = async () => {
-    console.log("call")
-    const permission =
-      PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION;
-
-    const hasPermission =
-      await PermissionsAndroid.check(permission);
-    if (hasPermission) {
-      return true;
-    }
-
-    const status = await PermissionsAndroid.request(permission);
-    console.log("status", status)
-    return status === 'granted';
-
+    const granted = await PermissionsAndroid.request(
+      PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
+      {
+        title: 'Location Access Required',
+        message: 'This App needs to Access your location',
+        buttonPositive: 'OK',
+      },
+    );
+    return granted;
   }
-  const onSuccess = ({ data }) => {
-    console.log("Data =", data)
+  const requestLocationPermission = async () => {
+    // SetshowLoading(true);
+    if (Platform.OS === 'ios') {
+      //getOneTimeLocation();
+    } else {
+      try {
+        const granted = await hasAndroidPermission()
+        // const granted = await PermissionsAndroid.request(
+        //   PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
+        //   // {
+        //   //   title: 'Location Access Required',
+        //   //   message: 'This App needs to Access your location',
+        //   // },
+        // );
+
+        if (granted === PermissionsAndroid.RESULTS.GRANTED) {
+          //To Check, If Permission is granted
+          RNAndroidLocationEnabler.promptForEnableLocationIfNeeded({
+            interval: 10000,
+            fastInterval: 5000,
+          })
+            .then(data => {
+              console.log('Permission data', data);
+              // setTimeout(() => {
+              //   getOneTimeLocation();
+              // }, 1000);
+            })
+            .catch(err => {
+              SetshowLoading(false);
+              alert('Error ' + err.message + ', Code : ' + err.code);
+            });
+        }
+        else {
+          Alert.alert("Permission :" + granted)
+          // const result = await PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION)
+          // console.log("result",result)
+          // if (result === false) {
+          //   const status = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION)
+          //   console.log("134",status)
+          //   if (status === 'never_ask_again') {
+          //     // Your code
+          //     requestLocationPermission()
+          //   }
+          //   else if (status === 'denied') {
+          //     requestLocationPermission()
+          //   }
+          //   else if (status === 'granted') {
+          //     // Your code
+          //   }
+          // }
+
+          // if (granted === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN) {
+
+
+          //   let test = await hasAndroidPermission()
+          // }
+          // else if (granted === PermissionsAndroid.RESULTS.DENIED) {
+          //   console.log("granted", 136)
+          //   let test = await hasAndroidPermission()
+          // }
+
+          SetshowLoading(false);
+          // backButtonClick()
+        }
+      } catch (err) {
+        // SetshowLoading(false);
+        console.warn(err);
+        console.log("err 111", err)
+        // backButtonClick()
+      }
+    }
+  };
+
+  const onSuccess = async ({ data }) => {
+    // SetopenCamera(false)
+    const options = { quality: 0.5, base64: true };
+    const data1 = await cameraRef.current.takePictureAsync(options);
+
     console.log("auth0Tokeninfo 30 =>", auth0Tokeninfo)
 
     if (data !== null && data !== "" && data !== undefined) {
       setViewLoading(true)
+      SetopenCamera(false)
       var regex = /[?&]([^=#]+)=([^&#]*)/g,
         params = {},
         match;
@@ -85,44 +207,32 @@ const QRCodeScannerScreen = ({ route }) => {
       console.log("QrcodeCombinationORdetails=>", QrcodeCombinationORdetails)
       console.log("Url=>", Url)
       // navigation.navigate('ScanDetail', { Url,ProductID,Qrcodetype,QrcodeCombinationORdetails})
-      CreateQrCodeScanhistory(ProductID, Qrcodetype, QrcodeCombinationORdetails, Url)
+      // CreateQrCodeScanhistory(ProductID, Qrcodetype, QrcodeCombinationORdetails, Url)
+      getOneTimeLocation(ProductID, Qrcodetype, QrcodeCombinationORdetails, Url, data1?.uri)
     }
     else {
+      SetopenCamera(true)
       setViewLoading(false)
       Alert.alert("please repeat qrcode again!")
       navigation.navigate('SideDrower')
     }
-    // "https://stt-temp.eagletechsolutions.uk/productdetails?mapId=62ea0c668162c79d6bc3e55c&render=details&maptarget=article"
-    // var regex = /[?&]([^=#]+)=([^&#]*)/g,
-    //   params = {},
-    //   match;
-    // while ((match = regex.exec(data))) {
-    //   params[match[1]] = match[2]
-    //   console.log(match[1], match[2])
-    // }
-    // const { mapId } = params
-    // console.log("mapId", mapId)
-    // let ProductID = mapId
-    // if (mapId !== null && mapId !== "" && mapId !== "") {
-    //   navigation.navigate('Product_Detail', { ProductID })
-    // }
-    // else {
-    //   navigation.navigate('SideDrower')
-    // }
-
-    // console.log("call")
-    // console.log("Data=" ,data)
-
   }
-  const CreateQrCodeScanhistory = (ProductID, Qrcodetype, QrcodeCombinationORdetails, Url) => {
+
+  const CreateQrCodeScanhistory = async (ProductID, Qrcodetype, QrcodeCombinationORdetails, Url, LatitudeObj, LongitudeObj, ScanImage) => {
+    // getOneTimeLocation()
+    console.log("LatitudeObj", LatitudeObj)
+    console.log("LongitudeObj", LongitudeObj)
     if (user !== null && user !== "" && user !== undefined) {
+      // const options = { quality: 0.5, base64: true };
+      // const data = await cameraRef.current.takePictureAsync(options);
+      // setScanImage(data?.uri);
       setViewLoading(true)
       console.log('user=>', user?.id)
       var ScanhistoryModel = {
         "UserCompanyID": user?.id,
         "QrCodeID": "",
-        "Latitude": "Lat123",
-        "Longitude": 'Log123',
+        "Latitude": LatitudeObj,
+        "Longitude": LongitudeObj,
         "City": "City123",
         "County": "county123",
         "Country": "country13",
@@ -146,19 +256,24 @@ const QRCodeScannerScreen = ({ route }) => {
       createQrCodeScanhistory(user?.id, ScanhistoryModel, auth0Tokeninfo?.accessToken)
         .then((res) => {
           setViewLoading(false)
+          SetopenCamera(true)
           console.log("updatemy res.data", res.data)
           if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
-            let SID = res.data?._id
+            let SID = res.data?._id;
+            // console.log("ScanImage", ScanImage)
+            // let ScanImage = data?.uri;
             navigation.navigate('ScanDetail', { Url, SID, ScanImage })
           }
           else {
             setViewLoading(false)
+            SetopenCamera(true)
             Alert.alert("please repeat qrcode again!")
             navigation.navigate('SideDrower')
           }
 
         })
         .catch((err) => {
+          SetopenCamera(true)
           console.log(err)
           setViewLoading(false)
           Alert.alert("please repeat qrcode again!")
@@ -166,52 +281,58 @@ const QRCodeScannerScreen = ({ route }) => {
         })
     }
     else {
+      SetopenCamera(true)
+      setViewLoading(false)
       console.log("usernotFound")
       navigation.navigate('SideDrower')
     }
   }
   // const setQrData = (Id) => {
   // }
-  // const cameraRef = useRef();
+
   // const takePicture = async () => {
-  // const options = { quality: 0.5, base64: true };
-  // const data = await cameraRef.current.takePictureAsync(options);
-  // setScanImage(data?.uri);
-  // console.log("data.uri=>45", data?.uri);
-  // // SetopenCamera(false)
+  //   const options = { quality: 0.5, base64: true };
+  //   const data = await cameraRef.current.takePictureAsync(options);
+  //   setScanImage(data?.uri);
+  //   console.log("data.uri=>45", data?.uri);
+  //   // SetopenCamera(false)
   // };
-  // const onBarCodeRead = ( barcodes ) => {
-  // // takePicture();
-  // console.log("barcodes=>", barcodes.data)
-  // // barcodes.forEach((barcode) => {
-  // if (barcodes !== null && barcodes !== "" && barcodes !== undefined) {
-  // var regex = /[?&]([^=#]+)=([^&#]*)/g,
-  // // console.log("regex",regex)
-  // params = {},
-  // match;
-  // while ((match = regex.exec(barcodes?.data))) {
-  // params[match[1]] = match[2]
-  // console.log("match[1], match[2]", match[1], match[2])
-  // }
-  // // barcodes.forEach(barcode => console.log(barcode.data))
-  // const { mapId, render, maptarget } = params
-  // console.log("mapId", mapId)
-  // let ProductID = mapId;
-  // let Qrcodetype = maptarget;
-  // let QrcodeCombinationORdetails = render
-  // let Url = barcodes?.data;
-  // console.log("ProductID=>", ProductID)
-  // console.log("Qrcodetype=>", Qrcodetype)
-  // console.log("QrcodeCombinationORdetails=>", QrcodeCombinationORdetails)
-  // console.log("Url=>", Url)
-  // // navigation.navigate('ScanDetail', { Url,ProductID,Qrcodetype,QrcodeCombinationORdetails})
-  // CreateQrCodeScanhistory(ProductID, Qrcodetype, QrcodeCombinationORdetails, Url)
-  // }
-  // else {
-  // Alert.alert("please repeat qrcode again!")
-  // navigation.navigate('SideDrower')
-  // }
-  // // })
+  // const onBarCodeRead = async (barcodes) => {
+  //   // takePicture();
+  //   const options = { quality: 0.5, base64: true };
+  //   const data = await cameraRef.current.takePictureAsync(options);
+  //   setScanImage(data?.uri);
+  //   console.log("data.uri=>45", data?.uri);
+  //   console.log("barcodes=>", barcodes.data)
+  //   // barcodes.forEach((barcode) => {
+  //   if (barcodes !== null && barcodes !== "" && barcodes !== undefined) {
+  //     var regex = /[?&]([^=#]+)=([^&#]*)/g,
+  //       // console.log("regex",regex)
+  //       params = {},
+  //       match;
+  //     while ((match = regex.exec(barcodes?.data))) {
+  //       params[match[1]] = match[2]
+  //       console.log("match[1], match[2]", match[1], match[2])
+  //     }
+  //     // barcodes.forEach(barcode => console.log(barcode.data))
+  //     const { mapId, render, maptarget } = params
+  //     console.log("mapId", mapId)
+  //     let ProductID = mapId;
+  //     let Qrcodetype = maptarget;
+  //     let QrcodeCombinationORdetails = render
+  //     let Url = barcodes?.data;
+  //     console.log("ProductID=>", ProductID)
+  //     console.log("Qrcodetype=>", Qrcodetype)
+  //     console.log("QrcodeCombinationORdetails=>", QrcodeCombinationORdetails)
+  //     console.log("Url=>", Url)
+  //     // navigation.navigate('ScanDetail', { Url,ProductID,Qrcodetype,QrcodeCombinationORdetails})
+  //     // CreateQrCodeScanhistory(ProductID, Qrcodetype, QrcodeCombinationORdetails, Url)
+  //   }
+  //   else {
+  //     Alert.alert("please repeat qrcode again!")
+  //     navigation.navigate('SideDrower')
+  //   }
+  //   // })
   // };
 
   return (
@@ -225,7 +346,7 @@ const QRCodeScannerScreen = ({ route }) => {
             position: 'absolute',
             zIndex: 1000,
           }}>
-          <QRCodeScanner
+          {/* <QRCodeScanner
             reactivate={viewFocused}
             showMarker={viewFocused}
             reactivateTimeout={5}
@@ -242,26 +363,27 @@ const QRCodeScannerScreen = ({ route }) => {
                 <MaterialIcons name='qr-code-scanner' size={35} color='black' />
               </View>
             }
-          />
+          /> */}
           {/* <CameraModel
             isError={isError}
             setQrData={qrdata => setQrData(qrdata)}
             visible={openCamera}
             close={backButtonClick}
           /> */}
-          {/* <RNCamera
+          <RNCamera
             ref={cameraRef}
             style={{
               flex: 1,
               width: '100%',
               height: '100%', marginTop: 60
             }}
+            barCodeTypes={[RNCamera.Constants.BarCodeType.qr]}
             // onGoogleVisionBarcodesDetected={(e) => { barcodeRecognized(e), takePicture() }}
             // onBarCodeRead={(e)=>{barcodeRecognized.bind(e)}}
-            onBarCodeRead={onBarCodeRead.bind()}
+            onBarCodeRead={(e) => { onSuccess(e) }}
             reactivate={false}
           >
-          </RNCamera> */}
+          </RNCamera>
         </View>
       ) : (
         <></>

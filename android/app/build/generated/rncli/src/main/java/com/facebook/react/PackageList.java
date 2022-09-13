@@ -21,6 +21,8 @@ import com.reactnativecommunity.checkbox.ReactCheckBoxPackage;
 import com.reactcommunity.rndatetimepicker.RNDateTimePickerPackage;
 // @react-native-community/geolocation
 import com.reactnativecommunity.geolocation.GeolocationPackage;
+// react-native-android-location-enabler
+import com.heanoria.library.reactnative.locationenabler.RNAndroidLocationEnablerPackage;
 // react-native-auth0
 import com.auth0.react.A0Auth0Package;
 // react-native-camera
@@ -30,7 +32,7 @@ import com.reactnativedocumentpicker.DocumentPickerPackage;
 // react-native-fs
 import com.rnfs.RNFSPackage;
 // react-native-gesture-handler
-import com.swmansion.gesturehandler.react.RNGestureHandlerPackage;
+import com.swmansion.gesturehandler.RNGestureHandlerPackage;
 // react-native-image-crop-picker
 import com.reactnative.ivpusic.imagepicker.PickerPackage;
 // react-native-permissions
@@ -99,6 +101,7 @@ public class PackageList {
       new ReactCheckBoxPackage(),
       new RNDateTimePickerPackage(),
       new GeolocationPackage(),
+      new RNAndroidLocationEnablerPackage(),
       new A0Auth0Package(),
       new RNCameraPackage(),
       new DocumentPickerPackage(),

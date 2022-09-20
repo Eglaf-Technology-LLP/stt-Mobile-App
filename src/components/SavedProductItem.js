@@ -33,7 +33,7 @@ import { Item } from 'react-native-paper/lib/typescript/components/List/List';
 // create a component
 
 export const SavedProductItem = props => {
-  const { item, onDeleteClick, onEditClick, onAlarmClick, onProductClick,OnHeartClick } = props;
+  const { item, onDeleteClick, onEditClick, onAlarmClick, onProductClick, OnHeartClick } = props;
   console.log('articaleProductlist', item)
 
   const [HeartActive, setHeartActive] = useState(true);
@@ -67,15 +67,15 @@ export const SavedProductItem = props => {
             resizeMode="contain"
             style={styles.similarmainimg}
           />}
-        <Text style={styles.similarItemText}>
+        <Text numberOfLines={2} style={styles.similarItemText}>
           {item?.articleName}
         </Text>
-        <Text style={styles.subcategorytext}>
-          {item?.categorydetail?.name}/{item?.subCategoryDetail?.name} : {item?.prodcolor}
+        <Text numberOfLines={1} style={styles.subcategorytext}>
+          {item?.categorydetail?.name}/{item?.subCategoryDetail?.name}
         </Text>
         <View style={styles.remarkbox}>
-          <Text style={styles.remarkTitle}>Remark Text</Text>
-          <Text numberOfLines={2} style={styles.remarksubtitle}>{item.remarks}</Text>
+          {/* <Text style={styles.remarkTitle}>Remark Text</Text> */}
+          <Text numberOfLines={3} style={styles.remarksubtitle}>{item.remarks}</Text>
         </View>
         <View style={styles.alarmicon}>
           <TouchableOpacity
@@ -114,17 +114,17 @@ export const SavedProductItem = props => {
             </TouchableOpacity>
           </View>
         </Popover>
-        <View style={styles.hearticon}>
-        {item.isMyWishList === false? (
-            <TouchableOpacity onPress={()=>{OnHeartClick(item)}}>
+        {/* <View style={styles.hearticon}>
+          {item.isMyWishList === false ? (
+            <TouchableOpacity onPress={() => { OnHeartClick(item) }}>
               <AntDesign name="hearto" size={20} color={Color.pink} />
             </TouchableOpacity>
           ) : (
-            <TouchableOpacity  onPress={()=>{OnHeartClick(item)}}>
+            <TouchableOpacity onPress={() => { OnHeartClick(item) }}>
               <AntDesign name="heart" size={20} color={Color.pink} />
             </TouchableOpacity>
           )}
-        </View>
+        </View> */}
       </View>
     </Pressable>
   );
@@ -184,16 +184,16 @@ export const MyStuffItem = props => {
           //   </View>
           // </Ripple>
         )}
-        <Text style={styles.similarItemText}>
+        <Text numberOfLines={2} style={styles.similarItemText}>
           {item.articleName}
         </Text>
-        <Text style={styles.subcategorytext}>
+        <Text numberOfLines={1} style={styles.subcategorytext}>
           {/* {item.category}/{item.subcategory} : {item.prodcolor} */}
           {item.categorydetail.name}/{item.subCategoryDetail.name}
         </Text>
         <View style={styles.remarkbox}>
-          <Text style={styles.remarkTitle}>Remark Text</Text>
-          <Text numberOfLines={2} ellipsizeMode='tail' style={styles.remarksubtitle}>{item.remarks}</Text>
+          {/* <Text style={styles.remarkTitle}>Remark Text</Text> */}
+          <Text numberOfLines={3} ellipsizeMode='tail' style={styles.remarksubtitle}>{item.remarks}</Text>
         </View>
         <View style={styles.alarmicon}>
           <TouchableOpacity
@@ -249,7 +249,7 @@ export const MyStuffItem = props => {
             </TouchableOpacity>
           </View>
         </Popover>
-        <View style={styles.hearticon}>
+        {/* <View style={styles.hearticon}>
           {item.isMyWishList === false ? (
             <TouchableOpacity onPress={(e) => { OnHeartClickMyStuffItem(item) }}>
               <AntDesign name="hearto" size={20} color={Color.pink} />
@@ -259,7 +259,7 @@ export const MyStuffItem = props => {
               <AntDesign name="heart" size={20} color={Color.pink} />
             </TouchableOpacity>
           )}
-        </View>
+        </View> */}
 
 
       </View>
@@ -457,7 +457,7 @@ const styles = StyleSheet.create({
     borderRadius: 7,
     borderWidth: 1,
     borderColor: '#cacaca',
-    // height: 60,
+    height: 70,
     width: 160,
     marginBottom: 6,
     marginTop: 5,
@@ -540,7 +540,7 @@ const styles = StyleSheet.create({
     // elevation: 1,
     borderColor: '#CACACA',
     borderWidth: 0.5,
-    height: 310
+    height: 320
 
   },
   similarSubBox: {

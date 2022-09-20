@@ -71,7 +71,7 @@ const AddNew = ({ route }) => {
     const [ProductID, setProductID] = useState(route.params.ProductId);
     const [OnScanProductDetail, setOnScanProductDetail] = useState(route.params.ProductDetail);
     const { SID } = route.params;
-    console.log("ScanHistoryID",SID)
+    console.log("ScanHistoryID", SID)
     const navigation = useNavigation();
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
     const [CItem, setCItem] = useState('');
@@ -1097,7 +1097,11 @@ const AddNew = ({ route }) => {
                                                     </View>
                                                 })
                                                 : <>
-                                                    <Text style={styles.addimgtext}>Add Image</Text>
+                                                    <Image
+                                                        source={require("../assets/Images/noproduct.jpg")}
+                                                        style={styles.dealImage}
+                                                    />
+                                                    {/* <Text style={styles.addimgtext}>Add Image</Text> */}
                                                 </>
                                         }
                                     </Swiper>
@@ -1254,11 +1258,12 @@ const AddNew = ({ route }) => {
                                                     </View>
                                                 </Pressable>
                                                 <DateTimePickerModal
-                                                    // date={StuffPurchaseDate}
+                                                    date={finalStuffPurchaseDate}
                                                     isVisible={showDatePicker}
+                                                    maximumDate={new Date()}
                                                     mode={'single'}
                                                     onCancel={onCancel}
-                                                    format="YYYY-MM-DD"
+                                                    format="DD-MM-YYYY"
                                                     onConfirm={onConfirmStuffPurchase}
                                                 />
                                             </View>
@@ -1278,13 +1283,12 @@ const AddNew = ({ route }) => {
                                                     </View>
                                                 </Pressable>
                                                 <DateTimePickerModal
+                                                    date={finalStuffExpiryDate}
                                                     isVisible={showDatePicker1}
+                                                    minimumDate={finalStuffPurchaseDate}
                                                     mode={'single'}
-                                                    // date={StuffExpiryDate}
                                                     onCancel={onCancel1}
-                                                    format="YYYY-MM-DD"
-                                                    // maximumDate={new Date()}
-                                                    //minimumDate={new Date()}
+                                                    format="DD-MM-YYYY"
                                                     onConfirm={onConfirmExpiryDate}
                                                 />
                                             </View>

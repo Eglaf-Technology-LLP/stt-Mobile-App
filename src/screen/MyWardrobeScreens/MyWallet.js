@@ -43,6 +43,7 @@ const MyWallet = ({ navigation }) => {
   const onDismissSnackBar = () => setsnackbar(false)
   const [SnackbarMessage, setSnackbarMessage] = useState('');
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
+  console.log("user=>", auth0Tokeninfo?.accessToken)
   const [isRefresh, SetIsRefresh] = useState(false)
   const [viewLoading, setViewLoading] = useState(false);
   const [SortColumnType, setSortColumnType] = useState('Desc');
@@ -104,8 +105,7 @@ const MyWallet = ({ navigation }) => {
     setProductList([]);
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
-      // console.log("user=>", user?.id)
-      getWalletProductList(user?.id, auth0Tokeninfo?.accessToken,)
+     getWalletProductList(user?.id, auth0Tokeninfo?.accessToken,)
         .then((res) => {
           SetIsRefresh(false)
           setViewLoading(false);

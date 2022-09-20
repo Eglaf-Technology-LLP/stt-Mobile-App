@@ -219,7 +219,8 @@ const Mystuff_Detail = ({ route }) => {
 
         }
     }
-    const OpenFullImage = (img) => {
+    const [ImageIndex, setImageIndex] = useState('')
+    const OpenFullImage = (img, index) => {
         let Images = []
         if (img !== null) {
             for (let index = 0; index < img.length; index++) {
@@ -229,7 +230,7 @@ const Mystuff_Detail = ({ route }) => {
             }
         }
         console.log('imageUrl', Images)
-        // setImageIndex(index);
+        setImageIndex(index);
         setImages(Images);
         setIsVisible(true);
     }
@@ -383,7 +384,7 @@ const Mystuff_Detail = ({ route }) => {
                             <AntDesign name="arrowleft" size={21} color={Color.black} />
                         </Ripple>
                         <View style={styles.icontext}>
-                            <Text style={styles.headertext}>Product Details</Text>
+                            <Text style={styles.headertext}>Product details</Text>
                         </View>
                         <View style={styles.rows}>
 
@@ -409,10 +410,10 @@ const Mystuff_Detail = ({ route }) => {
                                 margin: 0,
                             }}>
                             {
-                                ProductDetails != null ?
-                                    ProductDetails?.articleImage.map((itemsObj1) => (
+                                ProductDetails?.articleImage.length > 0 ?
+                                    ProductDetails?.articleImage.map((itemsObj1, index) => (
                                         <View>
-                                            <TouchableOpacity onPress={() => { OpenFullImage(ProductDetails?.articleImage) }}>
+                                            <TouchableOpacity onPress={() => { OpenFullImage(ProductDetails?.articleImage, index) }}>
                                                 <View style={styles.slide1}>
                                                     <Image
                                                         source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
@@ -422,7 +423,7 @@ const Mystuff_Detail = ({ route }) => {
                                             </TouchableOpacity>
                                             <ImageView
                                                 images={images}
-                                                imageIndex={0}
+                                                imageIndex={ImageIndex}
                                                 presentationStyle="overFullScreen"
                                                 visible={isVisible}
                                                 onRequestClose={onRequestClose}
@@ -431,10 +432,7 @@ const Mystuff_Detail = ({ route }) => {
                                     ))
                                     : <>
                                         <Image
-                                            //source={require('../assets/Images/Product/prod-1.png')}
                                             source={require("../../assets/Images/noproduct.jpg")}
-                                            //source={{ uri: config.contentUrl.concat("",itemsObj1.filePath) }}
-
                                             style={styles.dealImage}
                                         /></>
                             }
@@ -492,11 +490,11 @@ const Mystuff_Detail = ({ route }) => {
                             <View style={styles.maintitlecontainer}>
                                 <View style={styles.Textbox}>
                                     <Text style={styles.namelabelInput}>Name :</Text>
-                                    <Text style={styles.namelabeltext}>{ProductDetails?.articleName ? ProductDetails?.articleName : "N/A"}</Text>
+                                    <Text numberOfLines={2} style={styles.namelabeltext}>{ProductDetails?.articleName ? ProductDetails?.articleName : "N/A"}</Text>
                                 </View>
                                 <View style={styles.Textbox}>
                                     <Text style={styles.categorylabelInput}>Category :</Text>
-                                    <Text style={styles.categorylabeltext}>{ProductDetails?.categoryID ? ProductDetails?.categorydetail?.name + "/" + ProductDetails?.subCategoryDetail?.name : "N/A"}</Text>
+                                    <Text numberOfLines={2} style={styles.categorylabeltext}>{ProductDetails?.categoryID ? ProductDetails?.categorydetail?.name + "/" + ProductDetails?.subCategoryDetail?.name : "N/A"}</Text>
                                 </View>
                             </View>
 
@@ -515,13 +513,13 @@ const Mystuff_Detail = ({ route }) => {
                                 </Text>
                             </View>
                         </View>
-                        <View style={styles.textboxcontainer}>
+                        {/* <View style={styles.textboxcontainer}>
                             <View style={styles.Textbox2}>
                                 <Text style={styles.labelInput}>Regular Price :</Text>
                                 <Text style={styles.remarktext}>{ProductDetails?.regularPrice ? ProductDetails?.regularPrice : "N/A"}
                                     {ProductDetails?.currencyID ? ProductDetails?.currencyDetail?.otherName : "N/A"}</Text>
                             </View>
-                        </View>
+                        </View> */}
                         <View style={styles.textboxcontainer}>
                             <View style={styles.Textbox2}>
                                 <Text style={styles.labelInput}>Sell Price :</Text>
@@ -548,25 +546,26 @@ const Mystuff_Detail = ({ route }) => {
                                 }
                             </View>
                         </View>
-                        <View style={styles.textboxcontainer}>
-                            <View style={styles.filestextbox}>
-                                <Text style={styles.labelInput}>Files</Text>
-                                <Swiper
-                                    style={styles.doccontainer}
-                                    index={0}
-                                    showsPagination={true}
-                                    activeDotColor="#FFC833"
-                                    automaticallyAdjustContentInsets={true}
-                                    scrollsToTop={true}
-                                    dotStyle={{
-                                        borderRadius: 15,
-                                        marginHorizontal: 15,
-                                        padding: 0,
-                                        margin: 0,
-                                    }}>
+                        {ProductDetails?.aarticleProductSegment[0]?.articleDocumentList.length > 0 ?
+                            <View style={styles.textboxcontainer}>
+                                <View style={styles.filestextbox}>
+                                    <Text style={styles.labelInput}>Files</Text>
+                                    <Swiper
+                                        style={styles.doccontainer}
+                                        index={0}
+                                        showsPagination={true}
+                                        activeDotColor="#FFC833"
+                                        automaticallyAdjustContentInsets={true}
+                                        scrollsToTop={true}
+                                        dotStyle={{
+                                            borderRadius: 15,
+                                            marginHorizontal: 15,
+                                            padding: 0,
+                                            margin: 0,
+                                        }}>
 
-                                    {
-                                        ProductDetails?.aarticleProductSegment[0]?.articleDocumentList != null ?
+                                        {
+                                            // ProductDetails?.aarticleProductSegment[0]?.articleDocumentList > 0 ?
                                             ProductDetails?.aarticleProductSegment[0]?.articleDocumentList.map((itemsObj1) => (
                                                 <View>
                                                     {itemsObj1.fileExtension === ".pdf" ?
@@ -599,14 +598,14 @@ const Mystuff_Detail = ({ route }) => {
                                                     }
                                                 </View>
                                             ))
-                                            : <>
-                                                <Image
-                                                    source={require("../../assets/Images/noproduct.jpg")}
-                                                    style={styles.dealImage} />
-                                            </>
-                                    }
+                                            // : <>
+                                            //     <Image
+                                            //         source={require("../../assets/Images/noproduct.jpg")}
+                                            //         style={styles.dealImage} />
+                                            // </>
+                                        }
 
-                                    {/* <View style={styles.slide1}>
+                                        {/* <View style={styles.slide1}>
                                         <Image
                                             source={require('../assets/Images/Product/prod-1.png')}
                                             style={styles.docimage}
@@ -625,16 +624,16 @@ const Mystuff_Detail = ({ route }) => {
                                             style={styles.docimage}
                                         />
                                     </View> */}
-                                </Swiper>
+                                    </Swiper>
+                                </View>
+
                             </View>
-
-                        </View>
-
-                        <View style={styles.textboxcontainer}>
-                            <View style={styles.alarmcontainer}>
-                                <Text style={styles.labelInput}>Reminder :</Text>
-                                {
-                                    ProductDetails?.alarmReminderList != null ?
+                            : <></>}
+                        {ProductDetails?.alarmReminderList.length > 0 ?
+                            <View style={styles.textboxcontainer}>
+                                <View style={styles.alarmcontainer}>
+                                    <Text style={styles.labelInput}>Reminder :</Text>
+                                    {
                                         ProductDetails?.alarmReminderList.map((itemsObj1) => {
                                             // console.log('Praveen Upadhyay =>', itemsObj1)
                                             return < View style={styles.alarmbox} >
@@ -652,12 +651,12 @@ const Mystuff_Detail = ({ route }) => {
                                                 </View>
                                             </View>
                                         })
-                                        : <></>
-                                }
+                                    }
+                                </View>
+
+
                             </View>
-
-
-                        </View>
+                            : <></>}
                     </View >
                 </View >
             </ScrollView >

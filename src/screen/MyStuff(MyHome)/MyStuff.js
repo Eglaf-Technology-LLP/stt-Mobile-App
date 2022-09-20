@@ -540,9 +540,9 @@ const MyStuff = ({ route }) => {
                     // console.log('OnClickMyStuff_Edit', ProductId)
                     navigation.navigate('SaveQrCode', { ProductId });
                   }}
-                  OnHeartClickMyStuffItem={
-                    OnHeartClickMyStuffItem
-                  }
+                  // OnHeartClickMyStuffItem={
+                  //   OnHeartClickMyStuffItem
+                  // }
                   onDeleteClick={DeleteMyStuff}
                 />
               )}

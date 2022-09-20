@@ -35,7 +35,7 @@ import SearchHeader from 'react-native-search-header';
 // Constants
 import { Color, SIZES } from '../../constants/Constants';
 import { useSelector } from 'react-redux';
-import { deletemystuff,updatemyMyWishList } from '../../app/Api/MyStuffApi/api';
+import { deletemystuff, updatemyMyWishList } from '../../app/Api/MyStuffApi/api';
 import { walletproductdetails } from '../../app/Api/MyWardrobApi/api';
 import Loader from '../../components/Loader';
 const MainCategory = ({ route }) => {
@@ -49,10 +49,9 @@ const MainCategory = ({ route }) => {
   }
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const [WalletId, setWalletId] = useState(route.params.WalletProductDetails);
-  // const [WalletProduct, setWalletProduct] = useState(WalletProductDetails?.articleProductList);
-  console.log('ReminderId=>', WalletId)
+  const [WalletProduct, setWalletProduct] = useState(WalletId?.articleProductList);
+  console.log('ReminderId=>', WalletId?._id)
   const [snackbar, setsnackbar] = React.useState(false);
-
   const onToggleSnackBar = () => setsnackbar(!snackbar);
   const [hidePass, setHidePass] = useState(true);
   const onDismissSnackBar = () => setsnackbar(false)
@@ -72,71 +71,63 @@ const MainCategory = ({ route }) => {
   const [subCategoryList, setSubCategoryList] = useState([]);
   const [ProductData, setProductData] = useState([]);
   const [SearchProductDate, setSearchProductDate] = useState([]);
-  const [ProductSubCategory, setProductSubCategory] = useState([]);
+  const [allProductData, setAllProductData] = useState([]);
+
   useEffect(() => {
-    GetProductList();
+    GetProductList(selectedSubCategoryList);
     const unsubscribe = navigation.addListener('focus', () => {
-      GetProductList();
+      GetProductList(selectedSubCategoryList);
     });
     return unsubscribe;
-  }, []);
-  useEffect(() => {
-    GetProductList(WalletId?._id);
-
   }, [selectedSubCategoryList]);
-  // useEffect(() => {
-  //   SubCategoryModel();
-  // }, [ProductData]);
+
+
   const handellsubcategory = (item) => {
     console.log("Item=>", item)
     let subCategoryIds = [...selectedSubCategoryList];
     let AllSubCategorylist = [...subCategoryList];
     AllSubCategorylist.map((items) => {
-      // console.log('Items.id', items._id)
+      // console.log("articleProductList=>",items)
       if (items._id === item) {
         if (items.isDeleted === true) {
           subCategoryIds.pop(items._id);
           items.isDeleted = false;
+          // setProductData(items.articleProductList);
         } else {
           subCategoryIds.push(items._id);
           items.isDeleted = false;
+          setProductData(items.articleProductList);
+          console.log("articleProductList=>", items?.ProductList)
         }
       }
     });
-    setselectedSubCategoryList(subCategoryIds);
-    setSubCategoryList(AllSubCategorylist);
-    // console.log('dfygsfdf', AllSubCategorylist)
-    GetProductList(WalletId?._id);
+
+    // setselectedSubCategoryList(subCategoryIds);
+    GetProductList(subCategoryIds);
   }
   const DiscardCategory = (item) => {
-    // console.log("index=>", item)
     let subCategoryIds = [...selectedSubCategoryList];
     let AllCategorylist = [...subCategoryList]
     AllCategorylist.map((items) => {
-      // console.log('Items.id', items._id)
       if (items._id === item) {
-        subCategoryIds.pop(items._id);
+        let proj = subCategoryIds.pop(items._id);
         items.isDeleted = false;
+        console.log("Projectobj=>", proj)
       }
     });
-    setselectedSubCategoryList(subCategoryIds)
-    setSubCategoryList(AllCategorylist);
-    GetProductList(WalletId?._id);
+    // setselectedSubCategoryList(subCategoryIds)
+    // GetProductList(subCategoryIds);
   }
-  const GetProductList = async () => {
-    // console.log()
+  const GetProductList = (selectedSubCategoryList) => {
     setProductData();
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
-      // console.log("user=>", user?.id)
-      // console.log("selectedSubCategoryList", selectedSubCategoryList)
       walletproductdetails(searchStringProduct, user?.id, WalletId?._id, auth0Tokeninfo?.accessToken, selectedSubCategoryList)
         .then((res) => {
           setProductData(res?.data?.articleProductList);
           setSearchProductDate(res?.data?.articleProductList)
-          setProductSubCategory(res?.data?.subCategoryModelList)
+          setAllProductData(res?.data)
           SubCategoryModel(res?.data)
-          // setSubCategoryList(res.data?.subCategoryModelList)
           SetIsRefresh(false)
           setViewLoading(false);
         })
@@ -203,6 +194,7 @@ const MainCategory = ({ route }) => {
           _id: element?._id,
           name: element?.name,
           ProductList: Item?.articleProductList
+          // ProductList: WalletProduct
         }
         temp.push(tep)
       }
@@ -256,7 +248,7 @@ const MainCategory = ({ route }) => {
   const onRefresh = React.useCallback(() => {
     // SetIsRefresh(true)
     setselectedSubCategoryList([]);
-    GetProductList();
+    GetProductList(selectedSubCategoryList);
     SubCategoryModel()
     DiscardCategory()
   }, []);
@@ -330,13 +322,15 @@ const MainCategory = ({ route }) => {
               <AntDesign name="search1" size={22} color={Color.black} />
             </TouchableOpacity>
           </View>
-          <View style={styles.alignSpace2}>
-            <Ripple style={styles.complainbtn}>
-              {/* <Badge style={styles.bggrey}>{WalletId?.articleProductList?.length}</Badge> */}
-              <Badge style={styles.bggrey}>{SearchProductDate?.length}</Badge>
-              <Text style={styles.complaintitletext}>{WalletId?.name}</Text>
-            </Ripple>
-          </View>
+          {allProductData !== null && allProductData !== undefined && allProductData !== "" ?
+            <View style={styles.alignSpace2}>
+              <Ripple style={styles.complainbtn}>
+                {/* <Badge style={styles.bggrey}>{WalletProduct.length}</Badge> */}
+                <Badge style={styles.bggrey}>{SearchProductDate?.length}</Badge>
+                <Text style={styles.complaintitletext}>{allProductData?.name}</Text>
+              </Ripple>
+            </View>
+            : <></>}
           <View style={styles.alignSpace3}>
             <FlatList
               keyboardDismissMode={'on-drag'}

@@ -233,7 +233,8 @@ const AddMyReminders = ({ navigation, route }) => {
           "targetType": 'ArticleProductAlarm',
           "alarmTime": TimeObj,
           "repeatOptionDetail": alerm,
-          "repeatOptionID": alerm?._id
+          "repeatOptionID": alerm?._id,
+          "isAlarmSet":true
         }
         console.log("407=>", Articlemodel)
       }
@@ -275,7 +276,8 @@ const AddMyReminders = ({ navigation, route }) => {
           "alarmTime": TimeObj,
           "repeatOptionDetail": alerm,
           "repeatOptionID": alerm?._id,
-          'UUID': '123'
+          'UUID': '123',
+          "isAlarmSet":true
         }
         // console.log("407=>", Articlemodel)
       }

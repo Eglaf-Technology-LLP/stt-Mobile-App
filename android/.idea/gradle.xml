@@ -16,6 +16,8 @@
             <option value="$PROJECT_DIR$/../node_modules/@react-native-community/cameraroll/android" />
             <option value="$PROJECT_DIR$/../node_modules/@react-native-community/checkbox/android" />
             <option value="$PROJECT_DIR$/../node_modules/@react-native-community/datetimepicker/android" />
+            <option value="$PROJECT_DIR$/../node_modules/@react-native-community/geolocation/android" />
+            <option value="$PROJECT_DIR$/../node_modules/react-native-android-location-enabler/android" />
             <option value="$PROJECT_DIR$/../node_modules/react-native-auth0/android" />
             <option value="$PROJECT_DIR$/../node_modules/react-native-camera/android" />
             <option value="$PROJECT_DIR$/../node_modules/react-native-document-picker/android" />

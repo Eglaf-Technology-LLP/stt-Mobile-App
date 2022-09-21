@@ -37,22 +37,39 @@ export const deleteWalletProduct = async (userID, PID, Token) => {
         throw e.response
     }
 }
-export const walletproductdetails = async (searchString, userID, PID, Token, SubCategoryIds) => {
-    console.log("SubCategoryIds",SubCategoryIds)
-    var url = baseURL + WalletProductdetails + PID + "&searchString=" + searchString;
+// export const walletproductdetails = async (searchString, userID, PID, Token, SubCategoryIds) => {
+//     console.log("SubCategoryIds",SubCategoryIds)
+//     var url = baseURL + WalletProductdetails + PID + "&searchString=" + searchString;
+//     console.log("Url =>", url)
+//     // let SubcategoryId = JSON.stringify(SubCategoryIds)
+//     const config = {
+//         headers: {
+//             'Content-Type': 'application/json; charset=utf-8',
+//             'Accept': 'application/json',
+//             'userCompanyID': userID,
+//             'userCompanyID': userID,
+//             Authorization: 'Bearer ' + Token,
+//         }
+//     }
+//     try {
+//         const res = await Axios.post(url, SubCategoryIds, config);
+//         return res;
+//     } catch (e) {
+//         throw e.response
+//     }
+// }
+export const walletproductdetails = async (userID, PID, Token) => {
+    var url = baseURL + WalletProductdetails + PID
     console.log("Url =>", url)
-    // let SubcategoryId = JSON.stringify(SubCategoryIds)
     const config = {
         headers: {
-            'Content-Type': 'application/json; charset=utf-8',
-            'Accept': 'application/json',
-            'userCompanyID': userID,
+            'Content-Type': 'application/json',
             'userCompanyID': userID,
             Authorization: 'Bearer ' + Token,
         }
     }
     try {
-        const res = await Axios.post(url, SubCategoryIds, config);
+        const res = await Axios.get(url,config);
         return res;
     } catch (e) {
         throw e.response

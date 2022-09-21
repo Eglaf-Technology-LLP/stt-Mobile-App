@@ -65,6 +65,7 @@ import { creatercodeTypestring, getQrcodestring, updateqrcodescanhistoryissavedt
 import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
 import { updateQrCodeScanHistoryIsWishList } from '../app/Api/ScanHistoryApi/api';
+import { set } from 'react-native-reanimated';
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const AddNew = ({ route }) => {
@@ -360,13 +361,14 @@ const AddNew = ({ route }) => {
         setStuffPriceError('')
     }
     const onchangeStuffRemark = (e) => {
-        console.log('evenet,', e)
-        if (e.length > 300) {
-            alert("Can not write more than 300 words")
-        }
-        else {
+        // console.log('evenet,', e)
+        // if (e.length >= 300) {
+        //     alert("Can not write more than 300 words")
+        // }
+        // else {
             setStuffRemark(e);
-        }
+            setStuffRemarkError('')
+        // }
     }
     const fileUploadLablePost = (LabelIDObj) => {
         let retval = true;
@@ -382,10 +384,10 @@ const AddNew = ({ route }) => {
                     if (item.data !== null && item.data !== undefined && item.data !== "") {
 
                         let tep = {
-                            'path': item.path,
-                            'sourceURL': item.path,
-                            'data': item.data,
-                            'size ': item?.size
+                                'path': item.path,
+                                'sourceURL': item.path,
+                                'data': item.data,
+                                'size ': item?.size
                         }
                         temp.push(tep)
                     }

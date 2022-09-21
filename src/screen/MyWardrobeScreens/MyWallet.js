@@ -43,7 +43,7 @@ const MyWallet = ({ navigation }) => {
   const onDismissSnackBar = () => setsnackbar(false)
   const [SnackbarMessage, setSnackbarMessage] = useState('');
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
-  console.log("user=>", auth0Tokeninfo?.accessToken)
+  // console.log("user=>", auth0Tokeninfo?.accessToken)
   const [isRefresh, SetIsRefresh] = useState(false)
   const [viewLoading, setViewLoading] = useState(false);
   const [SortColumnType, setSortColumnType] = useState('Desc');
@@ -131,7 +131,7 @@ const MyWallet = ({ navigation }) => {
     // console.log('ReminderIDdfkjgn', walletCategoryId)
     if (walletCategoryId?._id != null && walletCategoryId?._id != "") {
       if (user !== null && user !== "" && user !== undefined) {
-        console.log("user=>", user?.id)
+        // console.log("user=>", user?.id)
         Alert.alert(
           "Delete" + ' ' + walletCategoryId?.name,
           "Are You Sure Delete" + ' ' + walletCategoryId?.name,

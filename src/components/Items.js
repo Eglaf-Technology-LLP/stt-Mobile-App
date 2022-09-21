@@ -159,7 +159,7 @@ export const MyWalletitem = props => {
         //   },
         //   styles.qrcodemaincontainer
         // ]} 
-        onPress={() => { onarrowiconPress(item); }}>
+        onPress={() => { onarrowiconPress(item?._id); }}>
         <View style={styles.row}>
           <View style={styles.row1}>
             <View style={[styles.Wbg2, { backgroundColor: item.backgroundColor ? item.backgroundColor : '#89CA00' }]}>
@@ -209,7 +209,7 @@ export const MyWalletitem = props => {
                   <TouchableOpacity style={styles.iconcontainer}
                     onPress={() => {
                       closePopover();
-                      onarrowiconPress(item);
+                      onarrowiconPress(item._id);
                     }}>
                     <Entypo name="forward" size={18} color={Color.themeblue} />
 
@@ -239,14 +239,12 @@ export const MyWalletitem = props => {
 export const Subcategory = props => {
   const [hidePass, setHidePass] = useState(true);
   const { item, SubCategoryOnPress, SubCategoryOnPress1 } = props;
-  console.log("item35=>", item)
-  let lucky = item?.ProductList.filter(data => data?.subCategoryID == item?._id);
   return (
     <Ripple
       style={[styles.complainbtn1, { backgroundColor: item.backgroundColor ? item.backgroundColor : 'lightblue' }, { opacity: hidePass ? item.activeopacity ? item.activeopacity : 1 : item.opacity ? item.opacity : 0.5 }]}
       onPress={() => hidePass ? (setHidePass(!hidePass), SubCategoryOnPress(item?._id)) : (setHidePass(!hidePass), SubCategoryOnPress1(item?._id))}>
       <Text style={[styles.complaintext, { color: hidePass ? item.textstyle : item.activetext }]}>{item.name}</Text>
-      <Badge style={styles.bgwhite}>{lucky.length}</Badge>
+      <Badge style={styles.bgwhite}>{item.subCategoryProductTotalCount}</Badge>
     </Ripple>
   );
 };

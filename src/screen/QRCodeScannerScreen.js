@@ -16,6 +16,7 @@ import { createQrCodeScanhistory } from '../app/Api/ScanHistoryApi/api';
 import Loader from '../components/Loader';
 import Geolocation from '@react-native-community/geolocation';
 import RNAndroidLocationEnabler from 'react-native-android-location-enabler';
+import { uploadFiles } from '../app/Api/OtherApi/api'
 const QRCodeScannerScreen = ({ route }) => {
 
   const navigation = useNavigation();
@@ -58,7 +59,7 @@ const QRCodeScannerScreen = ({ route }) => {
     return unsubscribe;
   }, []);
 
-  const getOneTimeLocation = async (ProductID, Qrcodetype, QrcodeCombinationORdetails, Url, ScanImage) => {
+  const getOneTimeLocation = async (ProductID, Qrcodetype, QrcodeCombinationORdetails, Url, data1) => {
     Geolocation.getCurrentPosition(
       //Will give you the current location
       position => {
@@ -68,7 +69,7 @@ const QRCodeScannerScreen = ({ route }) => {
         //getting the Latitude from the location json
         const currentLatitude = JSON.stringify(position.coords.latitude);
         // getNearBySpot(currentLatitude, currentLongitude);
-        CreateQrCodeScanhistory(ProductID, Qrcodetype, QrcodeCombinationORdetails, Url, currentLatitude, currentLongitude, ScanImage)
+        CreateQrCodeScanhistory(ProductID, Qrcodetype, QrcodeCombinationORdetails, Url, currentLatitude, currentLongitude, data1)
       },
       error => {
         SetopenCamera(true)
@@ -98,11 +99,11 @@ const QRCodeScannerScreen = ({ route }) => {
   const hasAndroidPermission = async () => {
     const granted = await PermissionsAndroid.request(
       PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
-      {
-        title: 'Location Access Required',
-        message: 'This App needs to Access your location',
-        buttonPositive: 'OK',
-      },
+      // {
+      //   title: 'Location Access Required',
+      //   message: 'This App needs to Access your location',
+      //   buttonPositive: 'OK',
+      // },
     );
     return granted;
   }
@@ -129,16 +130,26 @@ const QRCodeScannerScreen = ({ route }) => {
           })
             .then(data => {
               console.log('Permission data', data);
+              SetshowLoading(false);
+              setViewLoading(false);
+              SetopenCamera(true)
               // setTimeout(() => {
               //   getOneTimeLocation();
               // }, 1000);
             })
             .catch(err => {
+              SetopenCamera(true)
               SetshowLoading(false);
+              setViewLoading(false)
               alert('Error ' + err.message + ', Code : ' + err.code);
             });
         }
         else {
+          SetopenCamera(true)
+          SetshowLoading(false);
+          setViewLoading(false)
+          console.log("call")
+
           Alert.alert("Permission :" + granted)
           // const result = await PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION)
           // console.log("result",result)
@@ -167,25 +178,26 @@ const QRCodeScannerScreen = ({ route }) => {
           //   let test = await hasAndroidPermission()
           // }
 
-          SetshowLoading(false);
+
           // backButtonClick()
         }
       } catch (err) {
         // SetshowLoading(false);
+        SetopenCamera(true)
         console.warn(err);
         console.log("err 111", err)
         // backButtonClick()
       }
     }
-  };
+  }
 
   const onSuccess = async ({ data }) => {
     // SetopenCamera(false)
+    setViewLoading(true)
     const options = { quality: 0.5, base64: true };
     const data1 = await cameraRef.current.takePictureAsync(options);
-
-    console.log("auth0Tokeninfo 30 =>", auth0Tokeninfo)
-
+    // console.log("data1kjfkd=>",data1)
+    SetopenCamera(false)
     if (data !== null && data !== "" && data !== undefined) {
       setViewLoading(true)
       SetopenCamera(false)
@@ -208,24 +220,23 @@ const QRCodeScannerScreen = ({ route }) => {
       console.log("Url=>", Url)
       // navigation.navigate('ScanDetail', { Url,ProductID,Qrcodetype,QrcodeCombinationORdetails})
       // CreateQrCodeScanhistory(ProductID, Qrcodetype, QrcodeCombinationORdetails, Url)
-      getOneTimeLocation(ProductID, Qrcodetype, QrcodeCombinationORdetails, Url, data1?.uri)
+      getOneTimeLocation(ProductID, Qrcodetype, QrcodeCombinationORdetails, Url, data1)
     }
     else {
       SetopenCamera(true)
       setViewLoading(false)
       Alert.alert("please repeat qrcode again!")
-      navigation.navigate('SideDrower')
+      navigation.navigate('MyHomes')
     }
   }
 
-  const CreateQrCodeScanhistory = async (ProductID, Qrcodetype, QrcodeCombinationORdetails, Url, LatitudeObj, LongitudeObj, ScanImage) => {
+  const CreateQrCodeScanhistory = async (ProductID, Qrcodetype, QrcodeCombinationORdetails, Url, LatitudeObj, LongitudeObj, data1) => {
     // getOneTimeLocation()
-    console.log("LatitudeObj", LatitudeObj)
-    console.log("LongitudeObj", LongitudeObj)
     if (user !== null && user !== "" && user !== undefined) {
+      // console.log("usersfbjd=>",user.id)
       // const options = { quality: 0.5, base64: true };
-      // const data = await cameraRef.current.takePictureAsync(options);
-      // setScanImage(data?.uri);
+      // const data1 = await cameraRef.current.takePictureAsync(options);
+      // console.log("data1", data1)
       setViewLoading(true)
       console.log('user=>', user?.id)
       var ScanhistoryModel = {
@@ -251,8 +262,10 @@ const QRCodeScannerScreen = ({ route }) => {
         'HistoryName': "URL",
         'URL': Url
       }
-      console.log("ScanhistoryModel=>", ScanhistoryModel)
-      console.log("auth0Tokeninfo => ", auth0Tokeninfo)
+      // console.log("ScanImagesize", ScanImageObj.base64)
+      // console.log("ScanImageurl", ScanImageObj.pictureSize)
+
+      setViewLoading(false)
       createQrCodeScanhistory(user?.id, ScanhistoryModel, auth0Tokeninfo?.accessToken)
         .then((res) => {
           setViewLoading(false)
@@ -260,9 +273,17 @@ const QRCodeScannerScreen = ({ route }) => {
           console.log("updatemy res.data", res.data)
           if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
             let SID = res.data?._id;
-            // console.log("ScanImage", ScanImage)
-            // let ScanImage = data?.uri;
-            navigation.navigate('ScanDetail', { Url, SID, ScanImage })
+            console.log("ScanImageObj?.uri", data1?.uri)
+            let ScanImage = data1?.uri;
+            if (data1 !== null && data1 !== "" &&
+              data1 !== undefined && res.data?._id !== null &&
+              res.data?._id !== undefined && res.data?._id !== "") {
+              fileUploadScanPost(SID, data1)
+            }
+            else {
+              navigation.navigate('ScanDetail', { Url, SID, ScanImage })
+            }
+
           }
           else {
             setViewLoading(false)
@@ -286,6 +307,34 @@ const QRCodeScannerScreen = ({ route }) => {
       console.log("usernotFound")
       navigation.navigate('SideDrower')
     }
+  }
+
+  const fileUploadScanPost = (SID, ScanImageObj) => {
+    let temp = []
+    // console.log("File", ScanImageObj.options)
+    let tep = {
+      'path': ScanImageObj.uri,
+      'sourceURL': ScanImageObj.uri,
+      'data': ScanImageObj.data,
+      'size ': 11235
+    }
+    temp.push(tep)
+    let UploadModel = {
+      'TargetID': SID,
+      'TargerType': 'scanImage',
+      'FileList': temp,
+      'FilePathList': []
+    }
+    let jsonStrigyfimodel = JSON.stringify(UploadModel)
+    console.log('datafg', jsonStrigyfimodel)
+    uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
+      .then((res) => {
+        console.log("res 332", res.data)
+        if (res?.data.responseType === 'Success') {
+          let ScanImage = ScanImageObj?.uri;
+          navigation.navigate('ScanDetail', { Url, SID, ScanImage })
+        }
+      });
   }
   // const setQrData = (Id) => {
   // }
@@ -382,6 +431,7 @@ const QRCodeScannerScreen = ({ route }) => {
             // onBarCodeRead={(e)=>{barcodeRecognized.bind(e)}}
             onBarCodeRead={(e) => { onSuccess(e) }}
             reactivate={false}
+            captureAudio={false}
           >
           </RNCamera>
         </View>

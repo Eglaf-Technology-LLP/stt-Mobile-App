@@ -11,6 +11,9 @@ import {
   TextInput,
   Dimensions,
   Share,
+  ToastAndroid,
+  Clipboard,
+  Linking,
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 
@@ -77,6 +80,7 @@ const ScanDetail = ({ route }) => {
   const [Qrcodestringdetails, setQrcodestringdetails] = React.useState(null);
   const [CombinationID, setCombinationID] = React.useState('');
   const [productID, setproductID] = React.useState('');
+  const [mapID, setMapId] = useState('')
   const [viewLoading, setViewLoading] = useState(false);
   const editnameshowModal = () => seteditvisible(true);
   const editnamehideModal = () => seteditvisible(false);
@@ -104,7 +108,10 @@ const ScanDetail = ({ route }) => {
     navigation.navigate('AddNew', { ProductDetail, SID });
   }
 
-
+  const copyToClipboard = (item) => {
+    Clipboard.setString(item)
+    ToastAndroid.show("Link Copied", ToastAndroid.LONG);
+  }
 
   const GetQrCodeScanhistory = () => {
     if (user !== null && user !== "" && user !== undefined) {
@@ -153,7 +160,7 @@ const ScanDetail = ({ route }) => {
       if (render === "details") {
         console.log("146")
         setproductID(mapId)
-
+        setMapId(mapId)
       }
       else if (render === "Combination") {
         console.log("150")
@@ -292,6 +299,7 @@ const ScanDetail = ({ route }) => {
       return;
     }
     if (SID !== null && SID !== "" && SID !== undefined) {
+      console.log("sid=>", SID)
       if (user !== null && user !== "" && user !== undefined) {
         if (Qrcodescannerdetails !== null && Qrcodescannerdetails !== undefined && Qrcodescannerdetails !== "") {
           updateQrCodeScanHistoryhistoryName(user?.id, SID, Histroyname, auth0Tokeninfo?.accessToken)
@@ -316,31 +324,42 @@ const ScanDetail = ({ route }) => {
     }
   }
   const onOpen = () => {
-    if (productID !== null && productID !== "" && productID !== undefined) {
-      let ProductID = productID;
-      let combinationID = CombinationID;
-      let url = Url
-      console.log("ProductID=>302", ProductID)
-      console.log("combinationID=>325", combinationID)
-      navigation.navigate('Product_Detail', { ProductID, combinationID, url, SID })
+    if (mapID !== null && mapID !== undefined && mapID !== "") {
+      if (productID !== null && productID !== "" && productID !== undefined) {
+        let ProductID = productID;
+        let combinationID = CombinationID;
+        let url = Url
+        console.log("ProductID=>302", ProductID)
+        console.log("combinationID=>325", combinationID)
+        navigation.navigate('Product_Detail', { ProductID, combinationID, url, SID })
+      }
+      else {
+        let ProductID = null;
+        let url = Url
+        let combinationID = CombinationID;
+        navigation.navigate('Product_Detail', { ProductID, combinationID, url })
+      }
     }
     else {
-      let ProductID = null;
-      let url = Url
-      let combinationID = CombinationID;
-      navigation.navigate('Product_Detail', { ProductID, combinationID, url })
+      if (Url.slice(0, 4) === 'http') {
+        Linking.openURL(Url);
+      }
+      else {
+        Linking.openURL("https://" + Url)
+      }
     }
   }
+
   const GetProductDetlis = (ProductIDObj) => {
     console.log("ProductIDObj=>", ProductIDObj)
     if (ProductIDObj != null && ProductIDObj != "" && ProductIDObj != "undefined") {
-      // setViewLoading(true);
+      setViewLoading(true);
       if (user !== null && user !== "" && user !== undefined) {
         console.log("user=>", user?.id)
         getMystuffByID(user?.id, ProductIDObj, auth0Tokeninfo?.accessToken)
           .then((res) => {
             console.log("resStuffDetalis=>", res.data)
-            // setViewLoading(false);
+            setViewLoading(false);
             GotoSaveProduct(res?.data)
             SetIsRefresh(false)
           })
@@ -444,6 +463,7 @@ const ScanDetail = ({ route }) => {
                 color={Color.black}
                 backgroundColor={Color.white}
                 icon={'content-copy'}
+                onPress={(e) => copyToClipboard(Url)}
               />
             </View>
             <View style={styles.btncontainer}>

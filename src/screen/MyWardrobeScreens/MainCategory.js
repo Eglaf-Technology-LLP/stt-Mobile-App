@@ -49,8 +49,8 @@ const MainCategory = ({ route }) => {
   }
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const [WalletId, setWalletId] = useState(route.params.WalletProductDetails);
-  const [WalletProduct, setWalletProduct] = useState(WalletId?.articleProductList);
-  console.log('ReminderId=>', WalletId?._id)
+  // const [WalletProduct, setWalletProduct] = useState(WalletId?.articleProductList);
+  console.log('ReminderId=>', WalletId)
   const [snackbar, setsnackbar] = React.useState(false);
   const onToggleSnackBar = () => setsnackbar(!snackbar);
   const [hidePass, setHidePass] = useState(true);
@@ -70,16 +70,17 @@ const MainCategory = ({ route }) => {
   // const [subCategoryList, setSubCategoryList] = useState(WalletId?.subCategoryModelList);
   const [subCategoryList, setSubCategoryList] = useState([]);
   const [ProductData, setProductData] = useState([]);
+  console.log("ProductData=>", ProductData)
   const [SearchProductDate, setSearchProductDate] = useState([]);
   const [allProductData, setAllProductData] = useState([]);
 
   useEffect(() => {
-    GetProductList(selectedSubCategoryList);
+    GetProductList();
     const unsubscribe = navigation.addListener('focus', () => {
-      GetProductList(selectedSubCategoryList);
+      GetProductList();
     });
     return unsubscribe;
-  }, [selectedSubCategoryList]);
+  }, []);
 
 
   const handellsubcategory = (item) => {
@@ -87,7 +88,6 @@ const MainCategory = ({ route }) => {
     let subCategoryIds = [...selectedSubCategoryList];
     let AllSubCategorylist = [...subCategoryList];
     AllSubCategorylist.map((items) => {
-      // console.log("articleProductList=>",items)
       if (items._id === item) {
         if (items.isDeleted === true) {
           subCategoryIds.pop(items._id);
@@ -95,15 +95,27 @@ const MainCategory = ({ route }) => {
           // setProductData(items.articleProductList);
         } else {
           subCategoryIds.push(items._id);
-          items.isDeleted = false;
-          setProductData(items.articleProductList);
+          items.isDeleted = true;
+          // setProductData(items.articleProductList);
           console.log("articleProductList=>", items?.ProductList)
         }
       }
-    });
 
-    // setselectedSubCategoryList(subCategoryIds);
-    GetProductList(subCategoryIds);
+    });
+    let temp = AllSubCategorylist.filter(x => x.isDeleted === true);
+
+
+    let allproduct = [];
+    temp.forEach(tempitem => {
+      for (let index = 0; index < tempitem?.articleProductList.length; index++) {
+        const element = tempitem?.articleProductList[index];
+        allproduct.push(element)
+      }
+    });
+    console.log("allproduct=>", allproduct)
+    setProductData(allproduct)
+    setSubCategoryList(AllSubCategorylist)
+    // GetProductList();
   }
   const DiscardCategory = (item) => {
     let subCategoryIds = [...selectedSubCategoryList];
@@ -116,26 +128,44 @@ const MainCategory = ({ route }) => {
       }
     });
     // setselectedSubCategoryList(subCategoryIds)
-    // GetProductList(subCategoryIds);
+    // GetProductList();
   }
-  const GetProductList = (selectedSubCategoryList) => {
+  const GetProductList = () => {
     setProductData();
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
-      walletproductdetails(searchStringProduct, user?.id, WalletId?._id, auth0Tokeninfo?.accessToken, selectedSubCategoryList)
+      walletproductdetails(user?.id, WalletId, auth0Tokeninfo?.accessToken)
         .then((res) => {
-          setProductData(res?.data?.articleProductList);
-          setSearchProductDate(res?.data?.articleProductList)
-          setAllProductData(res?.data)
-          SubCategoryModel(res?.data)
-          SetIsRefresh(false)
-          setViewLoading(false);
+          console.log("walletproductdetails=>", res?.data)
+          if (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "") {
+            if (res?.data?.subCategoriesList) {
+              // var temp = res?.data?.subCategoriesList.filter((item) => { item.articleProductList });
+              let temp = res?.data?.subCategoriesList;
+              let allproduct = [];
+              temp.forEach(tempitem => {
+                for (let index = 0; index < tempitem?.articleProductList.length; index++) {
+                  const element = tempitem?.articleProductList[index];
+                  allproduct.push(element)
+                }
+              });
+              console.log("allproduct=>", allproduct)
+              setProductData(allproduct)
+            }
+            setSearchProductDate(res?.data)
+            setSubCategoryList(res?.data?.subCategoriesList)
+            SetIsRefresh(false)
+            setViewLoading(false);
+          }
+          else {
+            SetIsRefresh(false)
+            setViewLoading(false);
+          }
         })
         .catch((err) => {
           setViewLoading(false);
           SetIsRefresh(false)
           setProductData();
-          console.log("My Wallet=>", err.data)
+          console.log("My Wallet=>", err)
         })
     }
     else {
@@ -144,68 +174,66 @@ const MainCategory = ({ route }) => {
     }
 
   }
-  const OnHeartClickMyStuffItem = (ItemObj) => {
-    try {
-      // console.log("ItemObj =", ItemObj)
-      if (ItemObj != null) {
-        setViewLoading(true);
-        if (user !== null && user !== "" && user !== undefined) {
-          // console.log("user=>", user?.id)
-          let wishlistmodel = {
-            "_id": ItemObj._id,
-            "UserCompanyID": user?.id,
-            "IsMyWishList": ItemObj?.isMyWishList === false ? true : false
-          }
-          // console.log("wishlistmodel =", wishlistmodel)
-          updatemyMyWishList(user?.id, wishlistmodel, ItemObj._id, auth0Tokeninfo?.accessToken)
-            .then((res) => {
-              // console.log("updatemy res.data", res.data)
-              if (res.data?.responseType === "Success") {
-                GetProductList();
-                setSnackbarMessage("update wishlist");
-                setsnackbar(true);
-                // setViewLoading(false);
-              }
-              else {
-                setSnackbarMessage(" not update wishlist");
-                setsnackbar(true);
-                setViewLoading(false);
-              }
+  // const OnHeartClickMyStuffItem = (ItemObj) => {
+  //   try {
+  //     // console.log("ItemObj =", ItemObj)
+  //     if (ItemObj != null) {
+  //       setViewLoading(true);
+  //       if (user !== null && user !== "" && user !== undefined) {
+  //         // console.log("user=>", user?.id)
+  //         let wishlistmodel = {
+  //           "_id": ItemObj._id,
+  //           "UserCompanyID": user?.id,
+  //           "IsMyWishList": ItemObj?.isMyWishList === false ? true : false
+  //         }
+  //         // console.log("wishlistmodel =", wishlistmodel)
+  //         updatemyMyWishList(user?.id, wishlistmodel, ItemObj._id, auth0Tokeninfo?.accessToken)
+  //           .then((res) => {
+  //            if (res.data?.responseType === "Success") {
+  //               GetProductList();
+  //               setSnackbarMessage("update wishlist");
+  //               setsnackbar(true);
+  //             }
+  //             else {
+  //               setSnackbarMessage(" not update wishlist");
+  //               setsnackbar(true);
+  //               setViewLoading(false);
+  //             }
 
-            })
-            .catch((err) => {
-              console.log(err)
-            })
-        }
+  //           })
+  //           .catch((err) => {
+  //             console.log(err)
+  //           })
+  //       }
 
-      }
-    } catch (error) {
-      setViewLoading(false);
-    }
+  //     }
+  //   } catch (error) {
+  //     setViewLoading(false);
+  //   }
 
-  };
-  const SubCategoryModel = (Item) => {
-    if (Item?.subCategoryModelList?.length > 0) {
-      let temp = []
-      for (index = 0; index < Item?.subCategoryModelList?.length; index++) {
-        let element = Item?.subCategoryModelList[index]
-        console.log("element", element)
-        let tep = {
-          _id: element?._id,
-          name: element?.name,
-          ProductList: Item?.articleProductList
-          // ProductList: WalletProduct
-        }
-        temp.push(tep)
-      }
-      setSubCategoryList(temp)
-    }
-  }
+  // };
+  // const SubCategoryModel = (Item) => {
+  //   if (Item?.subCategoryModelList?.length > 0) {
+  //     let temp = []
+  //     for (index = 0; index < Item?.subCategoryModelList?.length; index++) {
+  //       let element = Item?.subCategoryModelList[index]
+  //       console.log("element", element)
+  //       let tep = {
+  //         _id: element?._id,
+  //         name: element?.name,
+  //         ProductList: Item?.articleProductList
+  //         // ProductList: WalletProduct
+  //       }
+  //       temp.push(tep)
+  //     }
+  //     setSubCategoryList(temp)
+  //   }
+  // }
   const DeleteMyStuff = (ProductID) => {
     console.log("PraveenProductDetails", ProductID)
     if (ProductID?._id != null && ProductID?._id != "") {
       if (user !== null && user !== "" && user !== undefined) {
-        console.log("user=>", user?.id)
+        // console.log("user=>", user?.id)
         Alert.alert(
           "Delete " + ' ' + ProductID?.articleName,
           "Are You Sure Delete " + ' ' + ProductID?.articleName,
@@ -246,10 +274,8 @@ const MainCategory = ({ route }) => {
     }
   }
   const onRefresh = React.useCallback(() => {
-    // SetIsRefresh(true)
     setselectedSubCategoryList([]);
-    GetProductList(selectedSubCategoryList);
-    SubCategoryModel()
+    GetProductList();
     DiscardCategory()
   }, []);
   return (
@@ -286,7 +312,7 @@ const MainCategory = ({ route }) => {
           if (text) {
             let ProductDataobj = [...ProductData]
             const results = ProductDataobj.filter((user) => {
-              console.log("user=>", user)
+              // console.log("user=>", user)
               return user.articleName.toLowerCase().startsWith(text.toLowerCase());
             });
             setProductData(results)
@@ -322,12 +348,11 @@ const MainCategory = ({ route }) => {
               <AntDesign name="search1" size={22} color={Color.black} />
             </TouchableOpacity>
           </View>
-          {allProductData !== null && allProductData !== undefined && allProductData !== "" ?
+          {SearchProductDate !== null && SearchProductDate !== undefined && SearchProductDate !== "" ?
             <View style={styles.alignSpace2}>
               <Ripple style={styles.complainbtn}>
-                {/* <Badge style={styles.bggrey}>{WalletProduct.length}</Badge> */}
-                <Badge style={styles.bggrey}>{SearchProductDate?.length}</Badge>
-                <Text style={styles.complaintitletext}>{allProductData?.name}</Text>
+                <Badge style={styles.bggrey}>{SearchProductDate?.categoryProductTotalCount}</Badge>
+                <Text style={styles.complaintitletext}>{SearchProductDate?.name}</Text>
               </Ripple>
             </View>
             : <></>}
@@ -339,7 +364,6 @@ const MainCategory = ({ route }) => {
               showsHorizontalScrollIndicator={false}
               data={subCategoryList}
               renderItem={({ item }) => (
-                // console.log("item=+>", item),
                 <Subcategory
                   item={item}
                   SubCategoryOnPress={(e) => { handellsubcategory(e) }}
@@ -360,27 +384,15 @@ const MainCategory = ({ route }) => {
               renderItem={({ item }) => (
                 <SavedProductItem
                   item={item}
-                  // OnClickMystuff_Detail={() => {
-                  //   navigation.navigate('QrCode_Detail', {});
-                  // }}
                   onProductClick={OnClickMystuff_Detail}
                   onAlarmClick={(Productid) => {
                     console.log("Productidzdfsfgd", Productid)
                     navigation.navigate('AddMyReminders', { Productid });
                   }}
                   onEditClick={OnClickMyStuff_Edit}
-                  OnHeartClick={
-                    OnHeartClickMyStuffItem
-                  }
-                  //   () => {
-                  //   navigation.navigate('SaveProduct', {});
+                  // OnHeartClick={
+                  //   OnHeartClickMyStuffItem
                   // }
-
-
-                  // QR Screen
-                  // onEditClick={() => {
-                  //   navigation.navigate('SaveQrCode', {});
-                  // }}
                   onDeleteClick={(ProductID) => DeleteMyStuff(ProductID)}
                 />
               )}

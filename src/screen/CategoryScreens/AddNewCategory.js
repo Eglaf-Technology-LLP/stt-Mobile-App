@@ -47,8 +47,14 @@ const AddNewCategory = ({ route }) => {
   const [isRefresh, SetIsRefresh] = useState(false)
 
   const onChangeMaincategory = (event) => {
-    setMainCategoryError('');
-    setMainCategory(event.nativeEvent.text);
+    console.log('evenet,', event.length)
+    if (event.length >= 30) {
+      setMainCategoryError('Can not write more than 30 words');
+    }
+    else {
+      setMainCategoryError('');
+      setMainCategory(event);
+    }
   }
   const SubCategoryremoveClick = (i) => {
     let subcategorylistnewTemp = [...subcategorylistnew];
@@ -56,16 +62,22 @@ const AddNewCategory = ({ route }) => {
     setsubcategorylistnew(subcategorylistnewTemp);
   }
   const SubCategoryhandleChange = i => event => {
-    setSubCategoryAddtimeError('');
-    let subcategorylistnewTemp = [...subcategorylistnew];
-    subcategorylistnewTemp[i] = event.nativeEvent.text;
-    setsubcategorylistnew(subcategorylistnewTemp);
-    const unique = [...new Set(subcategorylistnewTemp)];
-    if (subcategorylistnewTemp.length === unique.length) {
-      setisSubcategoryMaltiple(false);
+    console.log("subcategoryEvent=>", event.nativeEvent.text)
+    if (event.nativeEvent.text.length >= 30) {
+      setSubCategoryAddtimeError('Can not write more than 30 words');
     }
     else {
-      setisSubcategoryMaltiple(true);
+      setSubCategoryAddtimeError('');
+      let subcategorylistnewTemp = [...subcategorylistnew];
+      subcategorylistnewTemp[i] = event.nativeEvent.text;
+      setsubcategorylistnew(subcategorylistnewTemp);
+      const unique = [...new Set(subcategorylistnewTemp)];
+      if (subcategorylistnewTemp.length === unique.length) {
+        setisSubcategoryMaltiple(false);
+      }
+      else {
+        setisSubcategoryMaltiple(true);
+      }
     }
   }
   const createSubCategoryUI = () => {
@@ -73,6 +85,7 @@ const AddNewCategory = ({ route }) => {
       <View style={styles.row1}>
         <View style={styles.inputwidth}>
           <TextInput
+            maxLength={30}
             placeholder="Sub Category"
             value={el || ''}
             style={styles.categorytextbox}
@@ -279,11 +292,12 @@ const AddNewCategory = ({ route }) => {
 
               <View style={styles.rowtextinput}>
                 <TextInput
+                  maxLength={30}
                   placeholder="Main Category"
                   style={styles.categorytextbox}
                   placeholderTextColor={Color.gray}
                   value={MainCategory}
-                  onChange={(e) => { onChangeMaincategory(e) }}
+                  onChangeText={(e) => { onChangeMaincategory(e) }}
                   onPress={MainCategoryError => setMainCategoryError("")}
                 />
                 {MainCategoryError.length > 0 &&

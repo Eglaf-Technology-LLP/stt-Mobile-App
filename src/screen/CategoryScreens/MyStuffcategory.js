@@ -35,7 +35,7 @@ import { useSelector } from 'react-redux';
 import { deleteallCategory, getallCategory, getallCategorywithsubCategory } from '../../app/Api/CategoryApi/api';
 const MyStuffcategory = ({ route }) => {
     const navigation = useNavigation();
-
+    // console.log("route.props",route)
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
     const searchHeaderRef = React.useRef(null);
     const backButtonClick = () => {
@@ -150,6 +150,9 @@ const MyStuffcategory = ({ route }) => {
     const CategorycheckBoxupdate = (CItem, Subitem) => {
         navigation.navigate('AddNew', { CItem, Subitem });
     }
+    const AddMyReminderCategory = (CItem, Subitem) => {
+        navigation.navigate('AddMyReminders', { CItem, Subitem });
+    }
     const onRefresh = React.useCallback(() => {
         SetIsRefresh(true)
         GetCategoryList()
@@ -159,13 +162,13 @@ const MyStuffcategory = ({ route }) => {
             <Loader visible={viewLoading} />
             <Provider>
                 <ScrollView
-                refreshControl={
-                    <RefreshControl
-                        // enabled={true}
-                        refreshing={isRefresh}
-                        onRefresh={onRefresh}
-                    />
-                }>
+                    refreshControl={
+                        <RefreshControl
+                            // enabled={true}
+                            refreshing={isRefresh}
+                            onRefresh={onRefresh}
+                        />
+                    }>
                     <View>
                         <View style={styles.header}>
                             <Ripple
@@ -209,8 +212,8 @@ const MyStuffcategory = ({ route }) => {
                                                         <Text style={styles.Wtext}>{item.name.charAt(0).toUpperCase()}</Text>
                                                     </View>
                                                 )}>
-                                                {item.subCategoryModelList.map((subCategory ,subindex) => (
-                                                    <View style={styles.checkboxcontainer} key={"subindex"+ subindex }>
+                                                {item.subCategoryModelList.map((subCategory, subindex) => (
+                                                    <View style={styles.checkboxcontainer} key={"subindex" + subindex}>
                                                         {/* <View>
                                                             <CheckBox
                                                                 disabled={false}
@@ -219,12 +222,20 @@ const MyStuffcategory = ({ route }) => {
                                                             />
                                                         </View> */}
                                                         {/* <Text style={styles.liststyle}>{subCategory.name}</Text> */}
-                                                        <View>
-                                                            <TouchableOpacity onPress={(e) => { CategorycheckBoxupdate(item, subCategory) }}>
-                                                                <Text style={styles.liststyle}>{subCategory.name}</Text>
+                                                        {
+                                                            route.params.pageName==="AddNew" ?
+                                                                <View>
+                                                                    <TouchableOpacity onPress={(e) => { CategorycheckBoxupdate(item, subCategory) }}>
+                                                                        <Text style={styles.liststyle}>{subCategory.name}</Text>
 
-                                                            </TouchableOpacity>
-                                                        </View>
+                                                                    </TouchableOpacity>
+                                                                </View>
+                                                                : <View>
+                                                                    <TouchableOpacity onPress={(e) => { AddMyReminderCategory(item, subCategory) }}>
+                                                                        <Text style={styles.liststyle}>{subCategory.name}</Text>
+
+                                                                    </TouchableOpacity>
+                                                                </View>}
                                                     </View>
                                                 ))}
                                             </List.Accordion>

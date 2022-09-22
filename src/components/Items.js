@@ -242,7 +242,7 @@ export const Subcategory = props => {
   return (
     <Ripple
       style={[styles.complainbtn1, { backgroundColor: item.backgroundColor ? item.backgroundColor : 'lightblue' }, { opacity: hidePass ? item.activeopacity ? item.activeopacity : 1 : item.opacity ? item.opacity : 0.5 }]}
-      onPress={() => hidePass ? (setHidePass(!hidePass), SubCategoryOnPress(item?._id)) : (setHidePass(!hidePass), SubCategoryOnPress1(item?._id))}>
+      onPress={() => hidePass ? (setHidePass(!hidePass), SubCategoryOnPress(item?._id)) : (setHidePass(!hidePass), SubCategoryOnPress(item?._id))}>
       <Text style={[styles.complaintext, { color: hidePass ? item.textstyle : item.activetext }]}>{item.name}</Text>
       <Badge style={styles.bgwhite}>{item.subCategoryProductTotalCount}</Badge>
     </Ripple>

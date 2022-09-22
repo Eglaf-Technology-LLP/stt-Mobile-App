@@ -156,6 +156,7 @@
     <orderEntry type="module" module-name="STT.react-native-image-crop-picker" />
     <orderEntry type="module" module-name="STT.react-native-permissions" />
     <orderEntry type="module" module-name="STT.react-native-safe-area-context" />
+    <orderEntry type="module" module-name="STT.react-native-svg" />
     <orderEntry type="module" module-name="STT.react-native-vector-icons" />
     <orderEntry type="module" module-name="STT.react-native-youtube" />
     <orderEntry type="module" module-name="STT.rn-fetch-blob" />

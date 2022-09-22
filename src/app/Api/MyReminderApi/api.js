@@ -1,6 +1,6 @@
 import Axios from "axios";
 import { baseURL } from "../../../../config";
-import { CreateReminder, GetAllProductList, GetAllReminderList, DeleteReminder, UpdateReminder ,GetAlermDetails,GetReminderTypeList} from "./constants";
+import { CreateReminder, GetAllProductList, GetAllReminderList, DeleteReminder, UpdateReminder ,GetAlermDetails,GetReminderTypeList,GetProductListByCategory} from "./constants";
 
 export const createReminder = async (body, userID, Token) => {
     var url = baseURL + CreateReminder;
@@ -119,4 +119,20 @@ export const getRemindertupeList = async (Token) => {
         throw e.response
     }
 }
+export const getProductListByCategory = async (userID,PID,Token) => {
+    var url = baseURL + GetProductListByCategory + PID;
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+            'userCompanyID': userID,
+             Authorization: 'Bearer ' + Token,
+         }
+    }
+    try {
+        const res = await Axios.get(url, config);
+        return res;
 
+    } catch (e) {
+        throw e.response
+    }
+}

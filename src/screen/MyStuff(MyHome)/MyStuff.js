@@ -116,9 +116,9 @@ const MyStuff = ({ route }) => {
   const backButtonClick = () => {
     navigation.goBack()
   }
-  const GoAddMyReminder = (Productid) => {
-    navigation.navigate('AddMyReminders', { Productid });
-    // navigation.navigate('AddMyReminders', { ReminderId });
+  const GoAddMyReminder = (Productid,CItem,Subitem) => {
+    console.log("CItem=>",CItem)
+    navigation.navigate('AddMyReminders', { Productid,CItem,Subitem});
   }
   const GetProductList = async () => {
     setProductList([]);

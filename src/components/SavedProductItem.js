@@ -34,7 +34,7 @@ import { Item } from 'react-native-paper/lib/typescript/components/List/List';
 
 export const SavedProductItem = props => {
   const { item, onDeleteClick, onEditClick, onAlarmClick, onProductClick, OnHeartClick } = props;
-  console.log('articaleProductlist', item)
+  // console.log('articaleProductlist', item)
   const [HeartActive, setHeartActive] = useState(true);
   const {
     openPopover,
@@ -52,7 +52,7 @@ export const SavedProductItem = props => {
   // };
 
   return (
-    <Pressable style={styles.dataripple} onPress={() => { onProductClick(item?._id) }}>
+    <Pressable style={styles.dataripple} onPress={() => { onProductClick(item?.articleProductID) }}>
       <View style={styles.similarSubBox}>
         {item.imagePath !== null && item.imagePath !== undefined && item.imagePath !== "" ?
           <Image
@@ -67,10 +67,10 @@ export const SavedProductItem = props => {
             style={styles.similarmainimg}
           />}
         <Text numberOfLines={2} style={styles.similarItemText}>
-          {item?.articleName}
+          {item?.name}
         </Text>
         <Text numberOfLines={1} style={styles.subcategorytext}>
-          {item?.categorydetail?.name}/{item?.subCategoryDetail?.name}
+          {item?.categoryName}/{item?.subCategoryName}
         </Text>
         <View style={styles.remarkbox}>
           {/* <Text style={styles.remarkTitle}>Remark Text</Text> */}
@@ -99,7 +99,7 @@ export const SavedProductItem = props => {
             </TouchableOpacity>
           </View>
           <View>
-            <TouchableOpacity onPress={() => { onEditClick(item?._id); closePopover(); }} style={styles.edit}>
+            <TouchableOpacity onPress={() => { onEditClick(item?.articleProductID); closePopover(); }} style={styles.edit}>
               <MaterialIcons name="edit" size={19} color={Color.themeblue} />
               <Text style={styles.textfontsize}>Edit</Text>
             </TouchableOpacity>
@@ -258,7 +258,7 @@ export const MyStuffItem = props => {
           {item?.isAlarmSet===true ?
           <View>
             <TouchableOpacity
-              onPress={() => { onAlarmClick(item?._id); closePopover(); }}
+              onPress={() => { onAlarmClick(item?._id,item.categorydetail,item.subCategoryDetail); closePopover(); }}
               style={styles.alarm}>
               <Ionicons name="alarm" size={19} color={Color.themeColor} />
               <Text style={styles.textfontsize}>Alarm</Text>

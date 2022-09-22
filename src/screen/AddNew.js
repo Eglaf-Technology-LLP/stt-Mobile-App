@@ -133,8 +133,8 @@ const AddNew = ({ route }) => {
     useEffect(() => {
         GetProductDetlis(ProductID);
     }, [ProductID]);
-    const GoAddMyReminder = (Productid) => {
-        navigation.navigate('AddMyReminders', { Productid });
+    const GoAddMyReminder = (Productid, CItem, Subitem) => {
+        navigation.navigate('AddMyReminders', { Productid, CItem, Subitem });
     }
     const GetpropsRenderdata = () => {
         if (route.params.CItem != null && route.params.CItem != undefined && route.params.CItem != "" || route.params.Subitem != null && route.params.Subitem != undefined && route.params.Subitem != "") {
@@ -366,8 +366,8 @@ const AddNew = ({ route }) => {
         //     alert("Can not write more than 300 words")
         // }
         // else {
-            setStuffRemark(e);
-            setStuffRemarkError('')
+        setStuffRemark(e);
+        setStuffRemarkError('')
         // }
     }
     const fileUploadLablePost = (LabelIDObj) => {
@@ -384,10 +384,10 @@ const AddNew = ({ route }) => {
                     if (item.data !== null && item.data !== undefined && item.data !== "") {
 
                         let tep = {
-                                'path': item.path,
-                                'sourceURL': item.path,
-                                'data': item.data,
-                                'size ': item?.size
+                            'path': item.path,
+                            'sourceURL': item.path,
+                            'data': item.data,
+                            'size ': item?.size
                         }
                         temp.push(tep)
                     }
@@ -1170,7 +1170,7 @@ const AddNew = ({ route }) => {
                                         }
                                         <TouchableOpacity style={styles.categoryIcon}
                                             onPress={() => {
-                                                navigation.navigate('MyStuffcategory', {});
+                                                navigation.navigate('MyStuffcategory', { "pageName": "AddNew" });
                                             }}
                                         >
                                             <AntDesign name="copy1" size={20} color="white" />
@@ -1330,7 +1330,6 @@ const AddNew = ({ route }) => {
                             {StuffFileUploadImage.length > 0 ?
                                 <View style={styles.filestextbox}>
                                     <View style={styles.subcontainer}>
-
                                         <Swiper
                                             style={styles.wrapper2}
                                             index={0}
@@ -1422,7 +1421,7 @@ const AddNew = ({ route }) => {
                                             color={Color.white}
                                             backgroundColor={Color.themepink}
                                             icon={'clockcircle'}
-                                            onPress={() => { GoAddMyReminder(ProductID) }}
+                                            onPress={() => { GoAddMyReminder(ProductID, CItem, Subitem) }}
                                         />
                                     </View>
                                     : <></>

@@ -7987,10 +7987,10 @@
     "react-native-animatable" "^1.3.2"
     "semver" "^6.3.0"
 
-"react-native-svg@^12.1.0":
-  "integrity" "sha512-drYa+0piaQ27xFEp1MxRBSu6eHbR37qQITKTHNOmPv1NhPUyZ5tH4ICWe7aTLlB2u6KEhpSHl63HJi3jpZFtvw=="
-  "resolved" "https://registry.npmjs.org/react-native-svg/-/react-native-svg-13.1.0.tgz"
-  "version" "13.1.0"
+"react-native-svg@^12.1.0", "react-native-svg@^13.2.0":
+  "integrity" "sha512-bDvMeFReA3F9pVp0EhACPrEerRcITzTu9N2m2lAPinhIMVvwzGzVXyFsXI8fCMSoeOIh+77hKvukoCedh06tLw=="
+  "resolved" "https://registry.npmjs.org/react-native-svg/-/react-native-svg-13.2.0.tgz"
+  "version" "13.2.0"
   dependencies:
     "css-select" "^5.1.0"
     "css-tree" "^1.1.3"

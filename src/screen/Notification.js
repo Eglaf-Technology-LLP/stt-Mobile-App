@@ -64,6 +64,10 @@ const Notification = ({ route }) => {
     useEffect(() => {
         console.log("auth0Tokeninfo =", auth0Tokeninfo?.accessToken)
         Getproductchat();
+        const unsubscribe = navigation.addListener('focus', () => {
+        Getproductchat();
+        });
+        return unsubscribe;
     }, [])
     const onRefresh = React.useCallback(() => {
         setRefreshing(true);
@@ -126,15 +130,12 @@ const Notification = ({ route }) => {
                             <AntDesign name="arrowleft" size={21} color="black" />
                         </Ripple>
                         <View>
-                            <Text style={styles.icontext}>My Notification</Text>
+                            <Text style={styles.icontext}>Inbox</Text>
                         </View>
                         <View style={styles.searchicons}>
                             <TouchableOpacity></TouchableOpacity>
                         </View>
                     </View>
-
-
-
                     <View style={styles.SimilarData}>
                         <FlatList
                             keyboardDismissMode={'on-drag'}
@@ -152,8 +153,6 @@ const Notification = ({ route }) => {
                             keyExtractor={({ item }, index) => index.toString()}
                         />
                     </View>
-
-
                 </View>
             </ScrollView>
             <Modal

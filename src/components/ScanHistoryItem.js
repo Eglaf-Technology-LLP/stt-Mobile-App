@@ -66,7 +66,7 @@ export const ScanHistoryItem = props => {
                 <Text style={styles.subtext}>{moment(item?.scanDate).format('DD-MM-YYYY')} {moment(item?.scanDate).format('hh:mm A')} {item.url}</Text>
             </View>
             <View style={styles.heartcontainer}>
-                <View style={styles.hearticon}>
+                {/* <View style={styles.hearticon}>
                     {item?.isMyWishList === true ? (
                         <TouchableOpacity onPress={OnHeartClick}>
                             <AntDesign name="heart" size={20} color={Color.pink} />
@@ -77,7 +77,7 @@ export const ScanHistoryItem = props => {
                             <AntDesign name="hearto" size={20} color={Color.pink} />
                         </TouchableOpacity>
                     )}
-                </View>
+                </View> */}
             </View>
             <TouchableOpacity
                 style={styles.Width2}
@@ -124,7 +124,7 @@ export const ScanHistoryItem = props => {
                             <Text style={styles.text}>Share</Text>
                         </TouchableOpacity>
                         <Divider />
-                        <TouchableOpacity style={styles.iconcontainer}
+                        {/* <TouchableOpacity style={styles.iconcontainer}
                             onPress={() => {
                                 onPressSave();
                                 closePopover();
@@ -132,7 +132,7 @@ export const ScanHistoryItem = props => {
                         >
                             <FontAwesome name="save" size={18} color={Color.themeColor} />
                             <Text style={styles.text}>Save</Text>
-                        </TouchableOpacity>
+                        </TouchableOpacity> */}
                         <Divider />
                     </View>
                 </Popover>

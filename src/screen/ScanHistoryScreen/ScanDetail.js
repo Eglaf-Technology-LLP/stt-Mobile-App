@@ -81,6 +81,7 @@ const ScanDetail = ({ route }) => {
   const [CombinationID, setCombinationID] = React.useState('');
   const [productID, setproductID] = React.useState('');
   const [mapID, setMapId] = useState('')
+  console.log("setMapId=>",mapID)
   const [viewLoading, setViewLoading] = useState(false);
   const editnameshowModal = () => seteditvisible(true);
   const editnamehideModal = () => seteditvisible(false);
@@ -163,11 +164,13 @@ const ScanDetail = ({ route }) => {
         setMapId(mapId)
       }
       else if (render === "Combination") {
+        setMapId(mapId)
         console.log("150")
         GetProductarticleCombination(mapId)
       }
     }
     else if (maptarget === "product") {
+      setMapId(mapId)
       console.log("155")
       getProductid(mapId)
     }
@@ -177,6 +180,7 @@ const ScanDetail = ({ route }) => {
     // }
     else {
       console.log("158")
+      setMapId(mapId)
       setproductID('')
       setViewLoading(false)
     }
@@ -405,6 +409,19 @@ const ScanDetail = ({ route }) => {
               <Text style={styles.textname}>{Qrcodescannerdetails?.historyName}</Text>
               <Text style={styles.textdatetime}>{moment(Qrcodescannerdetails?.createdDate).format('DD-MM-YYYY')} {moment(Qrcodescannerdetails?.createdDate).format('hh:mm')}</Text>
             </View>
+            <View style={styles.heartcontainer}>
+              {/* <View style={styles.hearticon}>
+                {Qrcodescannerdetails?.isMyWishList === false ? (
+                  <TouchableOpacity onPress={OnHeartClick}>
+                    <AntDesign name="hearto" size={20} color={Color.pink} />
+                  </TouchableOpacity>
+                ) : (
+                  <TouchableOpacity onPress={OnHeartClick}>
+                    <AntDesign name="heart" size={20} color={Color.pink} />
+                  </TouchableOpacity>
+                )}
+              </View> */}
+            </View>
             <View style={styles.editcontainer}>
               <View style={styles.hearticon}>
                 <TouchableOpacity onPress={editnameshowModal}>
@@ -416,19 +433,7 @@ const ScanDetail = ({ route }) => {
                 </TouchableOpacity>
               </View>
             </View>
-            <View style={styles.heartcontainer}>
-              <View style={styles.hearticon}>
-                {Qrcodescannerdetails?.isMyWishList === false ? (
-                  <TouchableOpacity onPress={OnHeartClick}>
-                    <AntDesign name="hearto" size={20} color={Color.pink} />
-                  </TouchableOpacity>
-                ) : (
-                  <TouchableOpacity onPress={OnHeartClick}>
-                    <AntDesign name="heart" size={20} color={Color.pink} />
-                  </TouchableOpacity>
-                )}
-              </View>
-            </View>
+           
           </View>
           <View style={styles.linkcontainer}>
             <Text style={styles.linktext}>

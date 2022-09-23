@@ -101,10 +101,14 @@ const Product_Detail = ({ navigation, route }) => {
   const onRequestClose = () => setIsVisible(false);
   const onRequestCloseSegment = () => setIsVisibleSegment(false);
   const [isColor, setIsColor] = useState(false);
-  const [color, setColor] = useState(null);
+  const [Expanded, setExpanded] = useState(true);
   const opencertificate = () => {
     setcertificate(!iscertificate);
   };
+  const ExploreAccordian =(data)=>{
+    console.log('data=>',data)
+    setExpanded(!Expanded)
+  }
   const copyToClipboard = (item) => {
     Clipboard.setString(item)
     ToastAndroid.show("Link Copied", ToastAndroid.LONG);
@@ -312,41 +316,8 @@ const Product_Detail = ({ navigation, route }) => {
             else {
               setAttributeCombination([])
             }
-            // setAttributeCombination()
-            // console.log('ProductDetails', ProductDetails)
             if (CombinationID !== null && CombinationID !== undefined && CombinationID !== '') {
               res?.data.articleAttribute.map((variantItem, i) => {
-                // if (variantItem.articleAttributeValue.length > 0) {
-                //   variantItem.articleAttributeValue.map((variantsubItem) => {
-                //     if (i === 0) {
-                //       if (variantsubItem.value === Combinationdetails.attributeValue1) {
-                //         variantsubItem.isDeleted = true;
-                //       }
-
-                //     }
-                //     else if (i === 1) {
-                //       if (variantsubItem.value === Combinationdetails.attributeValue2) {
-                //         variantsubItem.isDeleted = true;
-                //       }
-                //     }
-                //     else if (i === 2) {
-                //       if (variantsubItem.value === Combinationdetails.attributeValue3) {
-                //         variantsubItem.isDeleted = true;
-                //       }
-                //     }
-                //     else if (i === 3) {
-                //       if (variantsubItem === Combinationdetails.attributeValue4) {
-                //         variantsubItem.isDeleted = true;
-                //       }
-                //     }
-                //     else if (i === 4) {
-                //       if (variantsubItem.value === Combinationdetails.attributeValue5) {
-                //         variantsubItem.isDeleted = true;
-                //       }
-                //     }
-                //   })
-
-                // }
                 setAttributeValue(res?.data.articleAttribute)
               })
             }
@@ -482,7 +453,7 @@ const Product_Detail = ({ navigation, route }) => {
         temp.push(variant)
         setarticleImage(temp)
         setselectCombinationID(event.value)
-        console.log("filepath-==" , temp)
+        console.log("filepath-==", temp)
       }
 
     }
@@ -899,7 +870,10 @@ const Product_Detail = ({ navigation, route }) => {
                                 <List.Accordion
                                   title={ListDetails.title}
                                   style={[styles.ExpandBox, styles.mb10]}
-                                  titleStyle={styles.ExpandTitle}>
+                                  titleStyle={styles.ExpandTitle}
+                                  // expanded={Expanded}
+                                  // onPress={()=>ExploreAccordian(ListDetails)}
+                                  >
                                   {ListDetails.isArticleSegmentImageDisplay === true ?
                                     <View style={styles.center1}>
                                       <Swiper
@@ -944,22 +918,13 @@ const Product_Detail = ({ navigation, route }) => {
                                     </View>
                                     : <></>}
                                   {ListDetails.isArticleSegmentDescriptionDisplay === true ?
-
                                     <View style={styles.DescWrapper}>
-                                      {/* <ScrollView
-                                    horizontal={true}
-                                    showsVerticalScrollIndicator={false}
-                                    showsHorizontalScrollIndicator={false}
-                                    style={styles.DescWrapper}
-                                  > */}
                                       {ListDetails.description !== null && ListDetails.description !== undefined && ListDetails.description !== "" ?
                                         <RenderHtml
                                           source={{ html: ListDetails?.description }}
                                         />
                                         : <Text style={styles.DetailParagraph}></Text>}
-                                      {/* </ScrollView> */}
                                     </View>
-
                                     : <></>}
                                   <View style={{ paddingBottom: 10 }}>
                                     {ListDetails.isArticleSegmentVideoDisplay === true ?
@@ -1120,7 +1085,6 @@ const Product_Detail = ({ navigation, route }) => {
                               ))
                               : <></>
                             : <></>
-
                         }
                       </View>
                       <View>
@@ -1192,7 +1156,6 @@ const Product_Detail = ({ navigation, route }) => {
                                 </View>
                               </Modal>
                             </List.Accordion>
-
                           </View>
                           : <></>}
                         {/* <View style={styles.mb10}>
@@ -1433,7 +1396,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     marginVertical: 12,
     paddingHorizontal: 10,
-    color:'black'
+    color: 'black'
   },
 
   selectedTextStyle: {

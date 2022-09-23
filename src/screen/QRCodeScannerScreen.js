@@ -192,12 +192,8 @@ const QRCodeScannerScreen = ({ route }) => {
   }
 
   const onSuccess = async ({ data }) => {
-    // SetopenCamera(false)
-    setViewLoading(true)
     const options = { quality: 0.5, base64: true };
     const data1 = await cameraRef.current.takePictureAsync(options);
-    // console.log("data1kjfkd=>",data1)
-    SetopenCamera(false)
     if (data !== null && data !== "" && data !== undefined) {
       setViewLoading(true)
       SetopenCamera(false)
@@ -206,18 +202,26 @@ const QRCodeScannerScreen = ({ route }) => {
         match;
       while ((match = regex.exec(data))) {
         params[match[1]] = match[2]
-        // console.log(match[1], match[2])
       }
       const { mapId, render, maptarget } = params
       console.log("mapId", mapId)
-      let ProductID = mapId;
-      let Qrcodetype = maptarget;
-      let QrcodeCombinationORdetails = render
+      let ProductID = "";
+      let Qrcodetype = "";
+      let QrcodeCombinationORdetails ="";
       let Url = data;
       console.log("ProductID=>", ProductID)
       console.log("Qrcodetype=>", Qrcodetype)
       console.log("QrcodeCombinationORdetails=>", QrcodeCombinationORdetails)
       console.log("Url=>", Url)
+      if(mapId!==null&&mapId!==undefined&&mapId!==""){
+        ProductID=mapId;
+      }
+      if(maptarget!==null&&maptarget!==undefined&&maptarget!==""){
+        Qrcodetype=maptarget;
+      }
+      if(render!==null&&render!==undefined&&render!==""){
+        QrcodeCombinationORdetails=render;
+      }
       // navigation.navigate('ScanDetail', { Url,ProductID,Qrcodetype,QrcodeCombinationORdetails})
       // CreateQrCodeScanhistory(ProductID, Qrcodetype, QrcodeCombinationORdetails, Url)
       getOneTimeLocation(ProductID, Qrcodetype, QrcodeCombinationORdetails, Url, data1)
@@ -237,7 +241,7 @@ const QRCodeScannerScreen = ({ route }) => {
       // const options = { quality: 0.5, base64: true };
       // const data1 = await cameraRef.current.takePictureAsync(options);
       // console.log("data1", data1)
-      setViewLoading(true)
+      // setViewLoading(true)
       console.log('user=>', user?.id)
       var ScanhistoryModel = {
         "UserCompanyID": user?.id,
@@ -263,13 +267,13 @@ const QRCodeScannerScreen = ({ route }) => {
         'URL': Url
       }
       // console.log("ScanImagesize", ScanImageObj.base64)
-      // console.log("ScanImageurl", ScanImageObj.pictureSize)
+      console.log("ScanImageurl", ScanhistoryModel)
 
-      setViewLoading(false)
+      // setViewLoading(false)
       createQrCodeScanhistory(user?.id, ScanhistoryModel, auth0Tokeninfo?.accessToken)
         .then((res) => {
-          setViewLoading(false)
-          SetopenCamera(true)
+          // setViewLoading(false)
+          // SetopenCamera(false)
           console.log("updatemy res.data", res.data)
           if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
             let SID = res.data?._id;
@@ -278,12 +282,13 @@ const QRCodeScannerScreen = ({ route }) => {
             if (data1 !== null && data1 !== "" &&
               data1 !== undefined && res.data?._id !== null &&
               res.data?._id !== undefined && res.data?._id !== "") {
-              fileUploadScanPost(SID, data1)
+              fileUploadScanPost(SID, data1, Url)
             }
             else {
+              setViewLoading(false)
+              SetopenCamera(true)
               navigation.navigate('ScanDetail', { Url, SID, ScanImage })
             }
-
           }
           else {
             setViewLoading(false)
@@ -309,13 +314,13 @@ const QRCodeScannerScreen = ({ route }) => {
     }
   }
 
-  const fileUploadScanPost = (SID, ScanImageObj) => {
+  const fileUploadScanPost = (SID, ScanImageObj, Url) => {
     let temp = []
-    // console.log("File", ScanImageObj.options)
+    console.log("File", ScanImageObj.data)
     let tep = {
       'path': ScanImageObj.uri,
       'sourceURL': ScanImageObj.uri,
-      'data': ScanImageObj.data,
+      'data': ScanImageObj.base64,
       'size ': 11235
     }
     temp.push(tep)
@@ -326,12 +331,15 @@ const QRCodeScannerScreen = ({ route }) => {
       'FilePathList': []
     }
     let jsonStrigyfimodel = JSON.stringify(UploadModel)
-    console.log('datafg', jsonStrigyfimodel)
+    // console.log('datafg', jsonStrigyfimodel)
     uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
       .then((res) => {
+        SetopenCamera(true)
+        setViewLoading(false)
         console.log("res 332", res.data)
         if (res?.data.responseType === 'Success') {
           let ScanImage = ScanImageObj?.uri;
+          // console.log("ScanImage=>",ScanImage)
           navigation.navigate('ScanDetail', { Url, SID, ScanImage })
         }
       });

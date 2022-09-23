@@ -32,7 +32,7 @@ export const Notificationitem = props => {
 
     return (
         <Pressable
-            onPress={()=>{onPressMessage(item)}}
+            onPress={() => { onPressMessage(item) }}
             style={styles.Notifi_Main_View}>
             <View style={styles.Notifi_Content}>
                 <View style={styles.Left_View}>
@@ -112,9 +112,10 @@ export const Notificationitem = props => {
             </View>
             <View style={styles.Notifi_Content}>
                 <View style={styles.Center_View}>
-                    <Text style={styles.TimeText}>
+                    {/* <Text style={styles.TimeText}>
                         {moment(item.createdDate).format('DD-MM-YYYY')} {moment(item.createdDate).format('hh:mm A')}
-                    </Text>
+                    </Text> */}
+                    <Text style={styles.LabelText}>{(moment(item?.chatMessageDetail?.createdDate).calendar()).split("Today at")}</Text>
                 </View>
             </View>
         </Pressable>

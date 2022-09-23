@@ -1,5 +1,5 @@
 /* eslint-disable react-native/no-inline-styles */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import {
     StyleSheet,
     View,
@@ -60,6 +60,7 @@ const Message = ({ route }) => {
     const [viewLoading, setViewLoading] = useState(false);
     const [description, setdescription] = useState('')
     const [descriptionError, setdescriptionError] = useState('')
+    const scrollViewRef = useRef();
 
     const backButtonClick = () => {
 
@@ -161,35 +162,34 @@ const Message = ({ route }) => {
                 <Loader visible={viewLoading} />
 
                 <View style={styles.header}>
-                    <View style={styles.Left_View}>
-                        <Ripple
-                            onPress={backButtonClick}
-                            rippleContainerBorderRadius={50}
-                            style={styles.backarrow}
-                        >
-                            <AntDesign name="arrowleft" size={21} color="black" />
-                        </Ripple>
-                        {
-                            Productchat?.toUserCompanyDetail?.profilePicture ?
-                                <Image
-                                    source={{ uri: baseURL + Productchat?.toUserCompanyDetail?.profilePicture }}
-                                    style={styles.ProfileImg}
-                                />
-                                : <Image
-                                    source={require('../assets/Images/Profile.png')}
-                                    style={styles.ProfileImg}
-                                />
-                        }
-
-                        <View>
-                            <Text style={styles.ContentTitle}>
-                                {Productchat?.toUserCompanyDetail?.name}
-                            </Text>
-                            <Text style={styles.onlinetext}>
-                            </Text>
+                    <View style={{ width: "90%" }}>
+                        <View style={styles.Left_View}>
+                            <Ripple
+                                onPress={backButtonClick}
+                                rippleContainerBorderRadius={50}
+                                style={styles.backarrow}
+                            >
+                                <AntDesign name="arrowleft" size={21} color="black" />
+                            </Ripple>
+                            {
+                                Productchat?.toUserCompanyDetail?.profilePicture ?
+                                    <Image
+                                        source={{ uri: baseURL + Productchat?.toUserCompanyDetail?.profilePicture }}
+                                        style={styles.ProfileImg}
+                                    />
+                                    : <Image
+                                        source={require('../assets/Images/Profile.png')}
+                                        style={styles.ProfileImg}
+                                    />
+                            }
+                            <View>
+                                <Text style={styles.ContentTitle}>
+                                    {Productchat?.toUserCompanyDetail?.name}
+                                </Text>
+                                {/* <Text style={styles.onlinetext}>
+                            </Text> */}
+                            </View>
                         </View>
-
-
                     </View>
                     <View style={styles.Right_View}>
                         <Ripple
@@ -227,7 +227,8 @@ const Message = ({ route }) => {
                         </Popover>
                     </View>
                 </View>
-                <ScrollView>
+                <ScrollView ref={scrollViewRef}
+                    onContentSizeChange={() => scrollViewRef.current.scrollToEnd({ animated: true })}>
                     {Allchatmessage.length > 0 && !viewLoading ?
                         Allchatmessage.map((item, i) => (
                             <View key={i}>
@@ -318,6 +319,9 @@ const styles = StyleSheet.create({
 
         borderRadius: 50,
     },
+    Right_View: {
+        width: "10%"
+    },
     backarrow: {
         marginRight: 5,
         height: 35,
@@ -329,10 +333,11 @@ const styles = StyleSheet.create({
         marginLeft: 6,
         marginRight: 6,
         width: '95%',
+        maxHeight: 150
     },
     sendmsgcontainer: {
         flexDirection: 'row',
-        alignItems: 'center',
+        alignItems: 'flex-end',
         marginBottom: 20,
         backgroundColor: 'transparent'
     },

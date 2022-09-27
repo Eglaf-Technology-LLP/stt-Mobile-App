@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   StyleSheet,
@@ -59,6 +59,10 @@ import RNFetchBlob from 'rn-fetch-blob';
 import { baseURL } from "../../config";
 import ImageView from "react-native-image-viewing";
 import { updateQrCodeScanHistoryIsWishList } from '../../app/Api/ScanHistoryApi/api';
+import Video from 'react-native-video';
+import
+MediaControls, { PLAYER_STATES }
+  from 'react-native-media-controls';
 const Product_Detail = ({ navigation, route }) => {
   const { width } = useWindowDimensions();
   const [copiedText, setCopiedText] = useState('')
@@ -105,8 +109,8 @@ const Product_Detail = ({ navigation, route }) => {
   const opencertificate = () => {
     setcertificate(!iscertificate);
   };
-  const ExploreAccordian =(data)=>{
-    console.log('data=>',data)
+  const ExploreAccordian = (data) => {
+    console.log('data=>', data)
     setExpanded(!Expanded)
   }
   const copyToClipboard = (item) => {
@@ -125,6 +129,73 @@ const Product_Detail = ({ navigation, route }) => {
   const onCardClick = (ProductID) => {
     navigation.navigate('Product_Detail', { ProductID });
   };
+  //VideoPlayer Section Start
+  const videoPlayer = useRef(null);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [isFullScreen, setIsFullScreen] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [paused, setPaused] = useState(false);
+  const [
+    playerState, setPlayerState
+  ] = useState(PLAYER_STATES.PLAYING);
+  const [screenType, setScreenType] = useState('content');
+
+  const onSeek = (seek) => {
+    //Handler for change in seekbar
+    videoPlayer.current.seek(seek);
+  };
+
+  const onPaused = (playerState) => {
+    //Handler for Video Pause
+    setPaused(!paused);
+    setPlayerState(playerState);
+  };
+
+  const onReplay = () => {
+    //Handler for Replay
+    setPlayerState(PLAYER_STATES.PLAYING);
+    videoPlayer.current.seek(0);
+  };
+
+  const onProgress = (data) => {
+    // Video Player will progress continue even if it ends
+    if (!isLoading && playerState !== PLAYER_STATES.ENDED) {
+      setCurrentTime(data.currentTime);
+    }
+  };
+
+  const onLoad = (data) => {
+    setDuration(data.duration);
+    setIsLoading(false);
+  };
+
+  const onLoadStart = (data) => setIsLoading(true);
+
+  const onEnd = () => setPlayerState(PLAYER_STATES.ENDED);
+
+  const onError = () => alert('Oh! ', error);
+
+  const exitFullScreen = () => {
+    alert('Exit full screen');
+  };
+
+  const enterFullScreen = () => { };
+
+  const onFullScreen = () => {
+    setIsFullScreen(isFullScreen);
+    if (screenType == 'content') setScreenType('cover');
+    else setScreenType('content');
+  };
+
+  const renderToolbar = () => (
+    <View>
+      <Text style={styles.toolbar}> toolbar </Text>
+    </View>
+  );
+
+  const onSeeking = (currentTime) => setCurrentTime(currentTime);
+  //Video Player Section End
   const {
     openPopover,
     closePopover,
@@ -150,6 +221,8 @@ const Product_Detail = ({ navigation, route }) => {
   const GreenWashesModal = () => {
     setGreenWashesModal(!isGreenWashesModal);
   };
+  const [isMuted, setIsMuted] = React.useState(false);
+  const [isPlaying, setIsPlaying] = React.useState(false);
   const onShare = async (Url) => {
     // console.log("onshere", Url)
     try {
@@ -871,9 +944,9 @@ const Product_Detail = ({ navigation, route }) => {
                                   title={ListDetails.title}
                                   style={[styles.ExpandBox, styles.mb10]}
                                   titleStyle={styles.ExpandTitle}
-                                  // expanded={Expanded}
-                                  // onPress={()=>ExploreAccordian(ListDetails)}
-                                  >
+                                // expanded={Expanded}
+                                // onPress={()=>ExploreAccordian(ListDetails)}
+                                >
                                   {ListDetails.isArticleSegmentImageDisplay === true ?
                                     <View style={styles.center1}>
                                       <Swiper
@@ -938,12 +1011,17 @@ const Product_Detail = ({ navigation, route }) => {
                                               {
                                                 ListDetails.articleVideoList !== null ?
                                                   ListDetails.articleVideoList.map((accordionVideotlist) => (
-                                                    // console.log('accordionlistimageurl', accordionVideotlist),
+                                                    console.log('accordionlistimageurl', accordionVideotlist),
                                                     <View style={styles.width50}>
-                                                      <Image
+                                                      {/* <Image
                                                         // source={{ uri: config.contentUrl.concat("", accordionVideotlist.filePath) }}
-                                                        source={require('../assets/Images/Know1.png')}
+                                                        // source={require('../assets/Images/Know1.png')}
                                                         style={styles.KnowMoreImg}
+                                                      /> */}
+                                                      <Video
+                                                        source={{ uri: baseURL + accordionVideotlist?.filePath }}
+                                                        style={styles.KnowMoreImg}
+                                                        volume={10}
                                                       />
                                                       <Text style={styles.KnowMoreTitleVideo}>
                                                         {accordionVideotlist.originalFileName}
@@ -958,21 +1036,50 @@ const Product_Detail = ({ navigation, route }) => {
                                                         />
                                                       </TouchableOpacity>
 
+                                                      {/* <VideoPlayerModal
+                                                    //     visible={isGreenWashesModal}
+                                                    //     onPressclose={GreenWashesModal}
+                                                    //     videoId={'iee2TATGMyI'}
+                                                    //     play={playing}
+                                                    //     onChangeState={onStateChange}
+                                                    //   /> */}
                                                       <VideoPlayerModal
                                                         visible={isGreenWashesModal}
                                                         onPressclose={GreenWashesModal}
-                                                        videoId={'iee2TATGMyI'}
-                                                        play={playing}
-                                                        onChangeState={onStateChange}
-                                                      />
-                                                      {/* <VideoPlayerModal
-                                                        visible={isGreenWashesModal}
-                                                        onPressclose={GreenWashesModal}
                                                         VedioUrl={{ uri: baseURL + accordionVideotlist?.filePath }}
-                                                      // play={playing}
-                                                      // onChangeState={onStateChange}
-                                                      /> */}
+                                                      />
                                                     </View>
+                                                    //   <View style={styles.width50}>
+                                                    //   <Video
+                                                    //     onEnd={onEnd}
+                                                    //     onLoad={onLoad}
+                                                    //     onLoadStart={onLoadStart}
+                                                    //     onProgress={onProgress}
+                                                    //     paused={paused}
+                                                    //     ref={videoPlayer}
+                                                    //     resizeMode={screenType}
+                                                    //     onFullScreen={isFullScreen}
+                                                    //     source={{
+                                                    //       uri:
+                                                    //         'https://assets.mixkit.co/videos/download/mixkit-countryside-meadow-4075.mp4',
+                                                    //     }}
+                                                    //     style={{width:'100%',height:200}}
+                                                    //     volume={10}
+                                                    //   />
+                                                    //   <MediaControls
+                                                    //     duration={duration}
+                                                    //     isLoading={isLoading}
+                                                    //     mainColor="#333"
+                                                    //     onFullScreen={onFullScreen}
+                                                    //     onPaused={onPaused}
+                                                    //     onReplay={onReplay}
+                                                    //     onSeek={onSeek}
+                                                    //     onSeeking={onSeeking}
+                                                    //     playerState={playerState}
+                                                    //     progress={currentTime}
+                                                    //     toolbar={renderToolbar()}
+                                                    //   />
+                                                    // </View>
                                                   )) : <></>}
                                             </View>
                                           </View>
@@ -1698,8 +1805,12 @@ const styles = StyleSheet.create({
   },
   YoutubeModal: {
     position: 'absolute',
-    top: 50,
-    left: '38%',
+    alignContent:'center',
+    justifyContent:'center',
+    textAlign:'center',
+    alignSelf:'center',
+    // top: 50,
+    // left: '38%',
   },
   AllLinksWrapper: {
     marginHorizontal: 20,

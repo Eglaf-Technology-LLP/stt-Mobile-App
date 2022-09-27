@@ -47,6 +47,8 @@ import com.swmansion.rnscreens.RNScreensPackage;
 import com.horcrux.svg.SvgPackage;
 // react-native-vector-icons
 import com.oblador.vectoricons.VectorIconsPackage;
+// react-native-video
+import com.brentvatne.react.ReactVideoPackage;
 // react-native-webview
 import com.reactnativecommunity.webview.RNCWebViewPackage;
 // react-native-youtube
@@ -116,6 +118,7 @@ public class PackageList {
       new RNScreensPackage(),
       new SvgPackage(),
       new VectorIconsPackage(),
+      new ReactVideoPackage(),
       new RNCWebViewPackage(),
       new ReactNativeYouTube(),
       new RNFetchBlobPackage()

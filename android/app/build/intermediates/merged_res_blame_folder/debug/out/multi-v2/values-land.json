@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "D:\\github\\SttNew\\stt-Mobile-App\\android\\app\\build\\intermediates\\incremental\\mergeDebugResources\\merged.dir\\values-land\\values-land.xml",
+            "outputFile": "D:\\github\\SttLatest\\stt-Mobile-App\\android\\app\\build\\intermediates\\incremental\\mergeDebugResources\\merged.dir\\values-land\\values-land.xml",
             "map": [
                 {
                     "source": "C:\\Users\\pande\\.gradle\\caches\\transforms-3\\94ecee73d302f93903038c0fd7a3667d\\transformed\\material-1.1.0\\res\\values-land\\values-land.xml",

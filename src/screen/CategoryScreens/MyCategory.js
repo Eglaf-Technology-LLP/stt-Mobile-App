@@ -270,7 +270,7 @@ const MyCategory = ({ route }) => {
                         style={styles.sidebarItem}>
 
 
-                        <ScrollView style={{ height: 400, zIndex: 1 }} >
+                        <ScrollView style={{ height: 60, zIndex: 1,flex:1 }} >
                           {
                             CategoryList.length > 0 ?
                               CategoryList.map((item, i) => (

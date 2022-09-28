@@ -13,7 +13,6 @@ MediaControls, { PLAYER_STATES }
 
 export const VideoPlayerModal = props => {
   const { visible, onPressclose, videoId, play, onChangeState, VedioUrl } = props;
-  console.log("VedioUrl", VedioUrl)
   const videoPlayer = useRef(null);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -38,42 +37,17 @@ export const VideoPlayerModal = props => {
     setPlayerState(PLAYER_STATES.PLAYING);
     videoPlayer.current.seek(0);
   };
-
   const onProgress = (data) => {
     if (!isLoading && playerState !== PLAYER_STATES.ENDED) {
       setCurrentTime(data.currentTime);
     }
   };
-
   const onLoad = (data) => {
     setDuration(data.duration);
     setIsLoading(false);
   };
-
   const onLoadStart = (data) => setIsLoading(true);
-
   const onEnd = () => setPlayerState(PLAYER_STATES.ENDED);
-
-  // const onError = () => alert('Oh! ', error);
-
-  // const exitFullScreen = () => {
-  //   alert('Exit full screen');
-  // };
-
-  // const enterFullScreen = () => { };
-
-  // const onFullScreen = () => {
-  //   setIsFullScreen(isFullScreen);
-  //   if (screenType == 'cover') setScreenType('cover');
-  //   else setScreenType('cover');
-  // };
-
-  // const renderToolbar = () => (
-  //   <View>
-  //     <Text style={styles.toolbar}> toolbar </Text>
-  //   </View>
-  // );
-
   const onSeeking = (currentTime) => setCurrentTime(currentTime);
   //Video Player Section End
   return (
@@ -101,7 +75,6 @@ export const VideoPlayerModal = props => {
             paused={paused}
             ref={videoPlayer}
             resizeMode={screenType}
-            // onFullScreen={isFullScreen}
             source={VedioUrl}
             style={{ height: 200, width: '100%' }}
           />
@@ -109,14 +82,12 @@ export const VideoPlayerModal = props => {
             duration={duration}
             isLoading={isLoading}
             mainColor="#333"
-            // onFullScreen={onFullScreen}
             onPaused={onPaused}
             onReplay={onReplay}
             onSeek={onSeek}
             onSeeking={onSeeking}
             playerState={playerState}
             progress={currentTime}
-          // toolbar={renderToolbar()}
           />
         </View>
       </Modal>

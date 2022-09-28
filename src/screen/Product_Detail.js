@@ -106,10 +106,47 @@ const Product_Detail = ({ navigation, route }) => {
   const onRequestCloseSegment = () => setIsVisibleSegment(false);
   const [isColor, setIsColor] = useState(false);
   const [Expanded, setExpanded] = useState(true);
+  const [expanded, setexpanded] = useState(false);
+  const [expanded0, setexpanded0] = useState(true);
+  const handlePress = (index) => {
+    if (index === 0) {
+      setexpanded0(!expanded0),
+        setPaused(false)
+    }
+    else {
+      setexpanded(!expanded),
+        setPaused(false)
+    }
+  };
+  const [expandedDocument, setexpandedDocument] = useState(false);
+  const [expandedDocument0, setexpandedDocument0] = useState(true);
+  const handlePressDocument = (index) => {
+    if (index === 0) {
+      setexpandedDocument0(!expandedDocument0)
+    }
+    else {
+      setexpandedDocument(!expandedDocument)
+    }
+  };
+  const [expandedLink, setexpandedLink] = useState(false);
+  const [expandedLink0, setexpandedLink0] = useState(true);
+  const handlePressLink = (index) => {
+    if (index === 0) {
+      setexpandedLink0(!expandedLink0)
+    }
+    else {
+      setexpandedLink(!expandedLink)
+    }
+  };
+  const [VideoUrl, setVideoUrl] = useState('')
+  const videoPlay = useRef(null);
+  // const onPaused = () => {
+  //   setPaused(ispaused);
+  // };
   const opencertificate = () => {
     setcertificate(!iscertificate);
   };
-  const ExploreAccordian = (data) => {
+  const ExploreAccordian = (list, data) => {
     console.log('data=>', data)
     setExpanded(!Expanded)
   }
@@ -129,73 +166,7 @@ const Product_Detail = ({ navigation, route }) => {
   const onCardClick = (ProductID) => {
     navigation.navigate('Product_Detail', { ProductID });
   };
-  //VideoPlayer Section Start
-  const videoPlayer = useRef(null);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(0);
-  const [isFullScreen, setIsFullScreen] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
-  const [paused, setPaused] = useState(false);
-  const [
-    playerState, setPlayerState
-  ] = useState(PLAYER_STATES.PLAYING);
-  const [screenType, setScreenType] = useState('content');
-
-  const onSeek = (seek) => {
-    //Handler for change in seekbar
-    videoPlayer.current.seek(seek);
-  };
-
-  const onPaused = (playerState) => {
-    //Handler for Video Pause
-    setPaused(!paused);
-    setPlayerState(playerState);
-  };
-
-  const onReplay = () => {
-    //Handler for Replay
-    setPlayerState(PLAYER_STATES.PLAYING);
-    videoPlayer.current.seek(0);
-  };
-
-  const onProgress = (data) => {
-    // Video Player will progress continue even if it ends
-    if (!isLoading && playerState !== PLAYER_STATES.ENDED) {
-      setCurrentTime(data.currentTime);
-    }
-  };
-
-  const onLoad = (data) => {
-    setDuration(data.duration);
-    setIsLoading(false);
-  };
-
-  const onLoadStart = (data) => setIsLoading(true);
-
-  const onEnd = () => setPlayerState(PLAYER_STATES.ENDED);
-
-  const onError = () => alert('Oh! ', error);
-
-  const exitFullScreen = () => {
-    alert('Exit full screen');
-  };
-
-  const enterFullScreen = () => { };
-
-  const onFullScreen = () => {
-    setIsFullScreen(isFullScreen);
-    if (screenType == 'content') setScreenType('cover');
-    else setScreenType('content');
-  };
-
-  const renderToolbar = () => (
-    <View>
-      <Text style={styles.toolbar}> toolbar </Text>
-    </View>
-  );
-
-  const onSeeking = (currentTime) => setCurrentTime(currentTime);
-  //Video Player Section End
+  const [ispaused, setPaused] = useState(false);
   const {
     openPopover,
     closePopover,
@@ -333,6 +304,7 @@ const Product_Detail = ({ navigation, route }) => {
     }
   }
   const GetProductDetlis = (ProductIDObj) => {
+    setPaused(false)
     // console.log("ProductIDObjdgdfgd=>", ProductIDObj)
     if (ProductIDObj != null && ProductIDObj != "" && ProductIDObj != "undefined") {
       setViewLoading(true);
@@ -347,6 +319,11 @@ const Product_Detail = ({ navigation, route }) => {
             SetIsRefresh(false)
             setarticleImage(res?.data?.articleImage);
             setarticleImagetemp(res?.data?.articleImage)
+            // if (res?.data?.aarticleProductSegment > 0) {
+            //   res?.data?.aarticleProductSegment.map((item, index) => {
+            //     console.log("aarticleProductSegment=>sdhgf", item)
+            //   })
+            // }
             if (res?.data?.attributeValueMappingList?.length > 0) {
               let Combinationdata = [];
 
@@ -584,11 +561,13 @@ const Product_Detail = ({ navigation, route }) => {
                       {
                         Combinationdetails === null || Combinationdetails === undefined || Combinationdetails === "" ?
                           articleImage?.map((itemsObj1, index) => (
+                            console.log("itemsObj1=>", itemsObj1.filePath),
                             <View>
                               <TouchableOpacity onPress={() => { OpenFullImage(articleImage, index) }}>
                                 <View style={styles.slide1}>
                                   <Image
-                                    source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
+                                    // source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
+                                    source={{ uri: baseURL + itemsObj1.filePath }}
                                     style={styles.dealImage}
                                   />
                                 </View>
@@ -939,13 +918,13 @@ const Product_Detail = ({ navigation, route }) => {
                         {
                           ProductDetails?.isArticleDescriptionDisplay ?
                             ProductDetails?.aarticleProductSegment !== null ?
-                              ProductDetails?.aarticleProductSegment.map((ListDetails) => (
+                              ProductDetails?.aarticleProductSegment.map((ListDetails, index) => (
                                 <List.Accordion
                                   title={ListDetails.title}
                                   style={[styles.ExpandBox, styles.mb10]}
                                   titleStyle={styles.ExpandTitle}
                                 // expanded={Expanded}
-                                // onPress={()=>ExploreAccordian(ListDetails)}
+                                // onPress={() => ExploreAccordian("", index)}
                                 >
                                   {ListDetails.isArticleSegmentImageDisplay === true ?
                                     <View style={styles.center1}>
@@ -1005,6 +984,8 @@ const Product_Detail = ({ navigation, route }) => {
                                         <List.Accordion
                                           title="Know more"
                                           style={styles.ExpandSubBox}
+                                          expanded={index === 0 ? expanded0 : expanded}
+                                          onPress={() => handlePress(index)}
                                           titleStyle={styles.ExpandSubTitle}>
                                           <View style={styles.KnowMoreWraper}>
                                             <View style={styles.KnowMoreRow}>
@@ -1019,16 +1000,21 @@ const Product_Detail = ({ navigation, route }) => {
                                                         style={styles.KnowMoreImg}
                                                       /> */}
                                                       <Video
+                                                        ref={videoPlay}
                                                         source={{ uri: baseURL + accordionVideotlist?.filePath }}
                                                         style={styles.KnowMoreImg}
-                                                        volume={10}
+                                                        resizeMode={'cover'}
+                                                        muted={true}
+                                                        onLoad={() => { setPaused(true) }}
+                                                        paused={ispaused}
                                                       />
-                                                      <Text style={styles.KnowMoreTitleVideo}>
+
+                                                      <Text numberOfLines={2} style={styles.KnowMoreTitleVideo}>
                                                         {accordionVideotlist.originalFileName}
                                                       </Text>
                                                       <TouchableOpacity
                                                         style={styles.YoutubeModal}
-                                                        onPress={GreenWashesModal}>
+                                                        onPress={() => { GreenWashesModal(), setVideoUrl(accordionVideotlist) }}>
                                                         <Ionicons
                                                           name="ios-logo-youtube"
                                                           size={35}
@@ -1046,40 +1032,9 @@ const Product_Detail = ({ navigation, route }) => {
                                                       <VideoPlayerModal
                                                         visible={isGreenWashesModal}
                                                         onPressclose={GreenWashesModal}
-                                                        VedioUrl={{ uri: baseURL + accordionVideotlist?.filePath }}
+                                                        VedioUrl={{ uri: baseURL + VideoUrl?.filePath }}
                                                       />
                                                     </View>
-                                                    //   <View style={styles.width50}>
-                                                    //   <Video
-                                                    //     onEnd={onEnd}
-                                                    //     onLoad={onLoad}
-                                                    //     onLoadStart={onLoadStart}
-                                                    //     onProgress={onProgress}
-                                                    //     paused={paused}
-                                                    //     ref={videoPlayer}
-                                                    //     resizeMode={screenType}
-                                                    //     onFullScreen={isFullScreen}
-                                                    //     source={{
-                                                    //       uri:
-                                                    //         'https://assets.mixkit.co/videos/download/mixkit-countryside-meadow-4075.mp4',
-                                                    //     }}
-                                                    //     style={{width:'100%',height:200}}
-                                                    //     volume={10}
-                                                    //   />
-                                                    //   <MediaControls
-                                                    //     duration={duration}
-                                                    //     isLoading={isLoading}
-                                                    //     mainColor="#333"
-                                                    //     onFullScreen={onFullScreen}
-                                                    //     onPaused={onPaused}
-                                                    //     onReplay={onReplay}
-                                                    //     onSeek={onSeek}
-                                                    //     onSeeking={onSeeking}
-                                                    //     playerState={playerState}
-                                                    //     progress={currentTime}
-                                                    //     toolbar={renderToolbar()}
-                                                    //   />
-                                                    // </View>
                                                   )) : <></>}
                                             </View>
                                           </View>
@@ -1091,6 +1046,8 @@ const Product_Detail = ({ navigation, route }) => {
                                         <List.Accordion
                                           title="Read further"
                                           style={styles.ExpandSubBox}
+                                          expanded={index === 0 ? expandedDocument0 : expandedDocument}
+                                          onPress={() => handlePressDocument(index)}
                                           titleStyle={styles.ExpandSubTitle}>
                                           <View style={styles.ExploreWraper}>
                                             <View style={[styles.KnowMoreRow, { justifyContent: 'space-between' }]}>
@@ -1128,6 +1085,8 @@ const Product_Detail = ({ navigation, route }) => {
                                         <List.Accordion
                                           title="Explore further"
                                           style={styles.ExpandSubBox}
+                                          expanded={index === 0 ? expandedLink0 : expandedLink}
+                                          onPress={() => handlePressLink(index)}
                                           titleStyle={styles.ExpandSubTitle}>
                                           <View style={styles.AllLinksWrapper}>
                                             {
@@ -1777,8 +1736,8 @@ const styles = StyleSheet.create({
   },
   width50: {
     width: '46%',
-    alignItems: 'center',
-    justifyContent: 'center',
+    // alignItems: 'center',
+    // justifyContent: 'center',
     marginHorizontal: 5,
     // backgroundColor:'blue'
   },
@@ -1786,10 +1745,8 @@ const styles = StyleSheet.create({
     height: 130,
     borderRadius: 5,
     width: 160,
-    marginTop: 3,
-    resizeMode: 'contain',
-    marginRight: 5,
-    marginBottom: 0,
+    marginTop: 5,
+    marginBottom: 5,
   },
   KnowMoreTitleVideo: {
     fontSize: SIZES.font14,
@@ -1805,12 +1762,8 @@ const styles = StyleSheet.create({
   },
   YoutubeModal: {
     position: 'absolute',
-    alignContent:'center',
-    justifyContent:'center',
-    textAlign:'center',
-    alignSelf:'center',
-    // top: 50,
-    // left: '38%',
+    top: 50,
+    left: '38%',
   },
   AllLinksWrapper: {
     marginHorizontal: 20,

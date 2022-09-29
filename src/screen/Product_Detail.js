@@ -304,6 +304,7 @@ const Product_Detail = ({ navigation, route }) => {
     }
   }
   const GetProductDetlis = (ProductIDObj) => {
+    setselectCombinationID("")
     setPaused(false)
     // console.log("ProductIDObjdgdfgd=>", ProductIDObj)
     if (ProductIDObj != null && ProductIDObj != "" && ProductIDObj != "undefined") {
@@ -447,10 +448,6 @@ const Product_Detail = ({ navigation, route }) => {
     // else { setViewLoading(false); }
 
   }
-  const onRefresh = React.useCallback(() => {
-    // SetIsRefresh(true)
-    GetProductDetlis(ProductID)
-  }, []);
   // const OnHeartClick = () => {
   //   if (user !== null && user !== "" && user !== undefined) {
   //     if (Qrcodescannerdetails !== null && Qrcodescannerdetails !== undefined && Qrcodescannerdetails !== "") {
@@ -513,6 +510,9 @@ const Product_Detail = ({ navigation, route }) => {
     }
 
   }
+  const onRefresh = React.useCallback(() => {
+    GetProductDetlis(ProductID)
+  }, []);
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
       <Loader visible={viewLoading} />
@@ -566,7 +566,6 @@ const Product_Detail = ({ navigation, route }) => {
                               <TouchableOpacity onPress={() => { OpenFullImage(articleImage, index) }}>
                                 <View style={styles.slide1}>
                                   <Image
-                                    // source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
                                     source={{ uri: baseURL + itemsObj1.filePath }}
                                     style={styles.dealImage}
                                   />
@@ -1729,10 +1728,10 @@ const styles = StyleSheet.create({
     // width: 275,
   },
   KnowMoreWraper: {
-    marginRight: 10,
-    marginLeft: 15,
+    // marginRight: 10,
+    marginLeft: 20,
     marginTop: 0,
-    marginBottom: 10,
+    paddingVertical: 15
   },
   width50: {
     width: '46%',

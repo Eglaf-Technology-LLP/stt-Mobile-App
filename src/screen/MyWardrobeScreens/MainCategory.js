@@ -95,8 +95,8 @@ const MainCategory = ({ route }) => {
       }
     });
     let temp = AllSubCategorylist.filter(x => x.isDeleted === true);
-    if (temp !== null && temp !== undefined && temp !== []) {
-      console.log("temp=>", temp)
+    console.log("temp=>", temp)
+    if (temp.length>0) {
       let allproduct = [];
       temp.forEach(tempitem => {
         for (let index = 0; index < tempitem?.articleProductList.length; index++) {

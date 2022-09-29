@@ -94,7 +94,9 @@ const AddNew = ({ route }) => {
     const [StuffPurchaseDate, setStuffPurchaseDate] = useState(moment(new Date()).format('DD-MM-YYYY'));
     const [StuffExpiryDate, setStuffExpiryDate] = useState(moment(new Date()).format('DD-MM-YYYY'));
     const [finalStuffPurchaseDate, setFinalStuffPurchaseDate] = useState(moment(new Date()));
+    console.log("finalStuffPurchaseDate=>",finalStuffPurchaseDate)
     const [finalStuffExpiryDate, setFinalStuffExpiryDate] = useState(moment(new Date()));
+    console.log("finalStuffExpiryDate=>",finalStuffExpiryDate)
     const [StuffPurchaseDateError, setStuffPurchaseDateError] = useState('');
     const [StuffExpiryDateError, setStuffExpiryDateError] = useState('');
     const [StuffCurrencyList, setStuffCurrencyList] = useState([]);
@@ -774,8 +776,6 @@ const AddNew = ({ route }) => {
             setStuffExpiryDate(moment(OnScanProductDetail?.warrantyExpiryDate).format("DD-MM-YYYY"))
             setFinalStuffPurchaseDate(OnScanProductDetail?.purchaseDate)
             setFinalStuffExpiryDate(OnScanProductDetail?.warrantyExpiryDate)
-            // setFinalStuffPurchaseDate(res.data?.purchaseDate)
-            // setFinalStuffExpiryDate(res.data?.warrantyExpiryDate)
         }
     }
     //segment List And document Upload
@@ -1247,7 +1247,6 @@ const AddNew = ({ route }) => {
                                                 <Text style={styles.textboxlabel}>Purchase Date</Text>
                                                 <Pressable onPress={openDatePicker}>
                                                     <View style={styles.listtextbox}>
-
                                                         <TextInput editable={false} value={StuffPurchaseDate} />
                                                         <Ripple
                                                             rippleColor={Color.gray}

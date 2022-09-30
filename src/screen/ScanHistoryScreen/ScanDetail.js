@@ -81,7 +81,7 @@ const ScanDetail = ({ route }) => {
   const [CombinationID, setCombinationID] = React.useState('');
   const [productID, setproductID] = React.useState('');
   const [mapID, setMapId] = useState('')
-  console.log("setMapId=>",mapID)
+  console.log("setMapId=>", mapID)
   const [viewLoading, setViewLoading] = useState(false);
   const editnameshowModal = () => seteditvisible(true);
   const editnamehideModal = () => seteditvisible(false);
@@ -365,16 +365,10 @@ const ScanDetail = ({ route }) => {
             console.log("resStuffDetalis=>", res.data)
             setViewLoading(false);
             GotoSaveProduct(res?.data)
-            SetIsRefresh(false)
           })
           .catch((err) => {
             console.log(err)
-            SetIsRefresh(false)
           })
-      }
-      else {
-        // setViewLoading(false);
-        SetIsRefresh(false)
       }
     }
 
@@ -433,7 +427,7 @@ const ScanDetail = ({ route }) => {
                 </TouchableOpacity>
               </View>
             </View>
-           
+
           </View>
           <View style={styles.linkcontainer}>
             <Text style={styles.linktext}>

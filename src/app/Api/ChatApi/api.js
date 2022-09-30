@@ -1,6 +1,6 @@
 import Axios from "axios";
 import { baseURL } from "../../../../config";
-import { Createproductchat, Getallchatmessage, Getallproductbychat, Getroomid } from "./constants";
+import { Createproductchat, Getallchatmessage, Getallproductbychat, Getroomid ,DeleteChat} from "./constants";
 
 export const createchat = async (userID, body, Token) => {
     var url = baseURL + Createproductchat;
@@ -86,6 +86,22 @@ export const getallchatmessage = async (userID, roomid, Token) => {
     }
     try {
         const res = await Axios.get(url, config);
+        return res;
+    } catch (e) {
+        throw e.response
+    }
+}
+export const deleteChat = async(userID,PID,Token)=>{
+    var url = baseURL + DeleteChat + PID;
+ const config = {
+        headers: {
+            'Content-Type': 'application/json',
+            'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
+        }
+    }
+    try {
+        const res = await Axios.delete(url, config);
         return res;
     } catch (e) {
         throw e.response

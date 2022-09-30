@@ -88,16 +88,16 @@ export const MainTabScreen = ({ navigation }) => {
           <Icon name="camera" color={color} size={26} />
         ),
       }}
-      // listeners={({ navigation, route }) => ({
-      //   blur: () => {
-      //     navigation.dispatch(
-      //       CommonActions.reset({
-      //         index: 1,
-      //         routes: [{ name: "QRCodeScannerScreen" }],
-      //       })
-      //     );
-      //   },
-      // })}
+      listeners={({ navigation, route }) => ({
+        blur: () => {
+          navigation.dispatch(
+            CommonActions.reset({
+              index: 1,
+              routes: [{ name: "QRCodeScannerScreen" }],
+            })
+          );
+        },
+      })}
     />
   </Tab.Navigator>
   );

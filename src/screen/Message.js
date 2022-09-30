@@ -36,9 +36,10 @@ import { Provider } from 'react-native-paper';
 // import { LogBox , AppState } from "react-native";
 const Message = ({ route }) => {
     const { roomId, targetID } = route.params;
+    console.log("trgetId=>", targetID)
     const navigation = useNavigation();
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
-
+    const [interval, setintervalobj] = React.useState(null);
     // useEffect(() => {
     //     const subscription = AppState.addEvenListener('change', ()=>{})
     //     return () => {
@@ -49,10 +50,13 @@ const Message = ({ route }) => {
         Getchatlistbyroomid();
         console.log("roomId", roomId)
         console.log("targetID", targetID)
-        const interval = setInterval(() => {
-            Getchatlistbyroomid();
-        }, 10000);
-        return () => clearInterval(interval);
+        const unsubscribe = navigation.addListener('focus', () => {
+            const interval1 = setInterval(() => {
+                Getchatlistbyroomid();
+            }, 10000);
+            setintervalobj(interval1)
+        });
+        return () => clearInterval(interval1);
     }, [])
     const [Productchat, setProductchat] = useState([]);
     const [Allchatmessage, setAllchatmessage] = useState([]);
@@ -60,15 +64,18 @@ const Message = ({ route }) => {
     const [viewLoading, setViewLoading] = useState(false);
     const [description, setdescription] = useState('')
     const [descriptionError, setdescriptionError] = useState('')
+
+
     const scrollViewRef = useRef();
 
     const backButtonClick = () => {
-
+        clearInterval(interval);
         navigation.goBack()
 
     }
-    const infopage = () => {
-        navigation.navigate('Mystuff_Detail', {});
+    const infopage = (ProductID) => {
+        clearInterval(interval);
+        navigation.navigate('Mystuff_Detail', { ProductID });
     }
     const {
         openPopover,
@@ -162,7 +169,7 @@ const Message = ({ route }) => {
                 <Loader visible={viewLoading} />
 
                 <View style={styles.header}>
-                    <View style={{ width: "90%" }}>
+                    <View style={{ flex: 1 }}>
                         <View style={styles.Left_View}>
                             <Ripple
                                 onPress={backButtonClick}
@@ -182,8 +189,8 @@ const Message = ({ route }) => {
                                         style={styles.ProfileImg}
                                     />
                             }
-                            <View>
-                                <Text style={styles.ContentTitle}>
+                            <View style={{ flex: 1 }}>
+                                <Text numberOfLines={2} style={styles.ContentTitle}>
                                     {Productchat?.toUserCompanyDetail?.name}
                                 </Text>
                                 {/* <Text style={styles.onlinetext}>
@@ -215,7 +222,7 @@ const Message = ({ route }) => {
                                 <TouchableOpacity style={styles.iconcontainer}
                                     onPress={() => {
                                         closePopover();
-                                        infopage();
+                                        infopage(targetID);
                                     }}>
                                     <AntDesign name="infocirlce" size={18} color={Color.black} />
                                     <Text style={[styles.text, { color: Color.black },]}>Info</Text>
@@ -237,7 +244,7 @@ const Message = ({ route }) => {
                                 {
                                     item.fromUserCompanyId !== user?.id ?
                                         <View style={styles.alignstart}>
-                                            <View style={styles.leftMessage}>
+                                            <View style={styles.leftMessage} selectable>
                                                 <Text style={styles.msgfontsize}>
                                                     {item.description}
                                                 </Text>
@@ -247,7 +254,7 @@ const Message = ({ route }) => {
                                         :
                                         <View style={styles.alignend}>
                                             <View style={styles.rightMessage}>
-                                                <Text style={styles.msgfontsizeright}>
+                                                <Text style={styles.msgfontsizeright} selectable>
                                                     {item.description}
                                                 </Text>
                                             </View>
@@ -320,7 +327,9 @@ const styles = StyleSheet.create({
         borderRadius: 50,
     },
     Right_View: {
-        width: "10%"
+        width: 45,
+        alignItems: 'center',
+        justifyContent: 'center'
     },
     backarrow: {
         marginRight: 5,
@@ -435,6 +444,7 @@ const styles = StyleSheet.create({
         fontFamily: 'Poppins-SemiBold',
         color: Color.themeblack,
         lineHeight: 24,
+        flexWrap: 'nowrap'
     },
     Left_View: {
         flexDirection: 'row',

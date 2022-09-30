@@ -93,10 +93,8 @@ const AddNew = ({ route }) => {
     const [StuffPriceError, setStuffPriceError] = useState('');
     const [StuffPurchaseDate, setStuffPurchaseDate] = useState(moment(new Date()).format('DD-MM-YYYY'));
     const [StuffExpiryDate, setStuffExpiryDate] = useState(moment(new Date()).format('DD-MM-YYYY'));
-    const [finalStuffPurchaseDate, setFinalStuffPurchaseDate] = useState(moment(new Date()));
-    console.log("finalStuffPurchaseDate=>",finalStuffPurchaseDate)
-    const [finalStuffExpiryDate, setFinalStuffExpiryDate] = useState(moment(new Date()));
-    console.log("finalStuffExpiryDate=>",finalStuffExpiryDate)
+    const [finalStuffPurchaseDate, setFinalStuffPurchaseDate] = useState((new Date()));
+    const [finalStuffExpiryDate, setFinalStuffExpiryDate] = useState((new Date()));
     const [StuffPurchaseDateError, setStuffPurchaseDateError] = useState('');
     const [StuffExpiryDateError, setStuffExpiryDateError] = useState('');
     const [StuffCurrencyList, setStuffCurrencyList] = useState([]);
@@ -131,6 +129,7 @@ const AddNew = ({ route }) => {
         GetCurrencyList();
         OnScanProduct()
         GetQrcodestring(ProductID)
+        // console.log("newDate=>",new Date())
     }, []);
     useEffect(() => {
         GetProductDetlis(ProductID);
@@ -186,28 +185,29 @@ const AddNew = ({ route }) => {
         setShowDatePicker(false);
     };
     const onConfirmExpiryDate = date1 => {
+        console.log("Date1=>", date1)
         setStuffExpiryDate(moment(date1).format('DD-MM-YYYY'));
         setFinalStuffExpiryDate(date1)
         setShowDatePicker1(false);
     };
     const GetCurrencyList = () => {
-        setViewLoading(true);
+        // setViewLoading(true);
         if (user !== null && user !== "" && user !== undefined) {
-            setViewLoading(true);
+            // setViewLoading(true);
             getGenericListing(user?.id, "Currency", auth0Tokeninfo?.accessToken)
                 .then((res) => {
                     SetIsRefresh(false)
-                    setViewLoading(false);
+                    // setViewLoading(false);
                     setStuffCurrencyList(res.data);
                 })
                 .catch((err) => {
-                    setViewLoading(false);
+                    // setViewLoading(false);
                     SetIsRefresh(false)
                     setStuffCurrencyList([]);
                 })
         }
         else {
-            setViewLoading(false);
+            // setViewLoading(false);
             SetIsRefresh(false)
         }
     }
@@ -494,23 +494,23 @@ const AddNew = ({ route }) => {
     const GetQrcodestring = (PID) => {
         if (user !== null && user !== "" && user !== undefined) {
             if (PID !== null && PID !== undefined && PID !== "") {
-                setViewLoading(true);
+                // setViewLoading(true);
                 // console.log("user=>", user?.id)
                 getQrcodestring(user?.id, PID, auth0Tokeninfo?.accessToken,)
                     .then((res) => {
                         //    console.log("My Qrcoddestring-", res.data)
                         setProductID(PID)
                         setQrcodetypedata(res.data)
-                        setViewLoading(false)
+                        // setViewLoading(false)
                     })
                     .catch((err) => {
-                        setViewLoading(false);
+                        // setViewLoading(false);
                         SetIsRefresh(false)
                         // console.log("My Stuff=>", err)
                     })
             }
             else {
-                setViewLoading(false)
+                // setViewLoading(false)
             }
         }
     }
@@ -669,8 +669,6 @@ const AddNew = ({ route }) => {
                 setViewLoading(true);
                 getMystuffByID(user?.id, ProductIDObj, auth0Tokeninfo?.accessToken)
                     .then((res) => {
-                        // console.log("Praveen Upadhyay =>", res.data)
-                        // setViewLoading(true);
                         setProductDetails(res.data)
                         setStuffName(res.data?.articleName)
                         setCItem1(res.data?.categorydetail)
@@ -765,6 +763,7 @@ const AddNew = ({ route }) => {
     }
     const OnScanProduct = () => {
         if (OnScanProductDetail !== null && OnScanProductDetail !== undefined && OnScanProductDetail !== "") {
+            console.log("OnScanProductDetail=>", OnScanProductDetail)
             setStuffName(OnScanProductDetail?.articleName)
             // setCItem1(OnScanProductDetail?.categorydetail)
             // setSubitem1(OnScanProductDetail?.subCategoryDetail)
@@ -1259,12 +1258,12 @@ const AddNew = ({ route }) => {
                                                     </View>
                                                 </Pressable>
                                                 <DateTimePickerModal
-                                                    date={finalStuffPurchaseDate}
+                                                    date={new Date(finalStuffPurchaseDate)}
                                                     isVisible={showDatePicker}
                                                     maximumDate={new Date()}
-                                                    mode={'single'}
+                                                    mode="date"
                                                     onCancel={onCancel}
-                                                    format="DD-MM-YYYY"
+                                                    // format="DD-MM-YYYY"
                                                     onConfirm={onConfirmStuffPurchase}
                                                 />
                                             </View>
@@ -1284,12 +1283,12 @@ const AddNew = ({ route }) => {
                                                     </View>
                                                 </Pressable>
                                                 <DateTimePickerModal
-                                                    date={finalStuffExpiryDate}
+                                                    date={new Date(finalStuffExpiryDate)}
                                                     isVisible={showDatePicker1}
-                                                    minimumDate={finalStuffPurchaseDate}
-                                                    mode={'single'}
+                                                    minimumDate={new Date(finalStuffExpiryDate)}
+                                                    mode="date"
                                                     onCancel={onCancel1}
-                                                    format="DD-MM-YYYY"
+                                                    // format="DD-MM-YYYY"
                                                     onConfirm={onConfirmExpiryDate}
                                                 />
                                             </View>

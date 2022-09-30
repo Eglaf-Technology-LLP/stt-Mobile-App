@@ -9,9 +9,10 @@ import {
   TouchableOpacity,
   SafeAreaView,
   SearchBar,
-  TextInput
+  TextInput,
+  ScrollView
 } from 'react-native';
-import { ScrollView } from 'react-native-gesture-handler';
+// import { ScrollView } from 'react-native-gesture-handler';
 
 // styles
 import MainStyle from '../../Style/Styles';
@@ -139,12 +140,12 @@ const MyCategory = ({ route }) => {
         .then((res) => {
           // console.log("respoanse",res.data)
           if (res?.data?.responseType === "Success") {
-          setViewLoading(false);
-          GetCategoryList();
-          setSnackbarMessage("Deleted Successfully")
-          setIssnackbar(true);
+            setViewLoading(false);
+            GetCategoryList();
+            setSnackbarMessage("Deleted Successfully")
+            setIssnackbar(true);
           }
-          else{
+          else {
             setSnackbarMessage('File Not Deleted')
             setIssnackbar(true);
           }
@@ -196,7 +197,7 @@ const MyCategory = ({ route }) => {
 
           }
         }}
-     />
+      />
       <Provider>
         <ScrollView>
           <View>
@@ -261,57 +262,36 @@ const MyCategory = ({ route }) => {
                       }}>
                       <Text style={styles.MainTitle}>Delete All</Text>
                     </TouchableOpacity>
-
                     <List.Section style={{ flex: 1 }}>
-
                       <List.Accordion
                         title="Edit"
-                        // titleStyle={styles.MainTitle}
                         style={styles.sidebarItem}>
-
-
-                        <ScrollView style={{ height: 60, zIndex: 1,flex:1 }} >
-                          {
-                            CategoryList.length > 0 ?
-                              CategoryList.map((item, i) => (
-
-                                <List.Item
-                                  key={i}
-                                  title={item.name}
-                                  onPress={() => {
-                                    closePopover();
-                                    handlePressEditCategory(item);
-                                  }}
-                                />
-
-                              ))
-                              : <></>
-                          }
-                        </ScrollView>
-
-
-                        {/* <List.Item
-                          onPress={handlePressTShirt}
-                          title="My self"
-
-                        />
-                        <List.Item onPress={handlePressTShirt} title="House" />
-                        <List.Item
-                          onPress={handlePressTShirt}
-                          title="Children"
-                        />
-                        <List.Item onPress={handlePressTShirt} title="Mama" /> */}
+                        <View style={{ flex: 1 }}>
+                          <ScrollView style={{ maxHeight: 300, zIndex: 1 }} >
+                            {
+                              CategoryList.length > 0 ?
+                                CategoryList.map((item, i) => (
+                                  <List.Item
+                                    key={i}
+                                    title={item.name}
+                                    onPress={() => {
+                                      closePopover();
+                                      handlePressEditCategory(item);
+                                    }}
+                                  />
+                                ))
+                                : <></>
+                            }
+                          </ScrollView >
+                        </View>
                       </List.Accordion>
-
                     </List.Section>
-
                   </Popover>
 
                 </View>
               </View>
             </View>
             <View>
-
               <List.Section style={styles.color1}>
                 {
                   CategoryList.length > 0 ?
@@ -342,8 +322,6 @@ const MyCategory = ({ route }) => {
               </List.Section>
             </View>
           </View>
-
-
         </ScrollView>
         <Modal
           visible={visible1}
@@ -361,7 +339,7 @@ const MyCategory = ({ route }) => {
                 <Button style={styles.canclebtn} onPress={hideModal}>
                   <Text style={styles.textcolor}>Cancel</Text>
                 </Button>
-                <Button style={styles.okbtn} onPress={(e) => { hideModal(),onDeleteCategory() }}>
+                <Button style={styles.okbtn} onPress={(e) => { hideModal(), onDeleteCategory() }}>
                   <Text style={styles.textcolor}>OK</Text>
                 </Button>
               </View>

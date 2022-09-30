@@ -508,7 +508,7 @@ const Mystuff_Detail = ({ route }) => {
                         <View style={styles.textboxcontainer}>
                             <View style={styles.Textbox2}>
                                 <Text style={styles.labelInput}>Remark :</Text>
-                                <Text style={styles.remarktext}>
+                                <Text style={styles.remarktext} selectable>
                                     {ProductDetails?.remarks ? ProductDetails?.remarks : "N/A"}
                                 </Text>
                             </View>

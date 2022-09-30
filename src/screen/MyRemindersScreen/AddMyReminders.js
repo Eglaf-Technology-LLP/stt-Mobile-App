@@ -113,6 +113,7 @@ const AddMyReminders = ({ navigation, route }) => {
   const [DateObj, setDate] = React.useState(moment(new Date()).format('DD-MM-YYYY'));
   const [dateFinal, setdateFinal] = useState(moment(new Date()));
   const [TimeObj, setTime] = React.useState(moment(new Date()).format('hh:mm'));
+  const [timeFinal,setTimeFinal] = useState((new Date()))
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
   const [isTimePickerVisible, setTimePickerVisibility] = useState(false);
   const showDatePicker = () => {
@@ -134,6 +135,7 @@ const AddMyReminders = ({ navigation, route }) => {
   };
   const handleTimeConfirm = Time => {
     setTime(moment(Time).format('hh:mm'));
+    setTimeFinal(Time)
     hideTimePicker();
   };
   const cleremodel = () => {
@@ -194,7 +196,7 @@ const AddMyReminders = ({ navigation, route }) => {
                   value: element?.articleProductId,
                   articlePics: element.imagePath
                 }
-                if(value===tep.value){
+                if (value === tep.value) {
                   setName(element.articleProductName)
                   setProductImage(element.imagePath)
                 }
@@ -237,7 +239,7 @@ const AddMyReminders = ({ navigation, route }) => {
           'alarmDate': dateFinal,
           "targetID": value,
           "targetType": 'ArticleProductAlarm',
-          "alarmTime": TimeObj,
+          "alarmTime": timeFinal,
           "repeatOptionDetail": alerm,
           "repeatOptionID": alerm?._id,
           "isAlarmSet": true
@@ -279,7 +281,7 @@ const AddMyReminders = ({ navigation, route }) => {
           'alarmDate': dateFinal,
           "targetID": ReminderDetails?.targetID,
           "targetType": 'ArticleProductAlarm',
-          "alarmTime": TimeObj,
+          "alarmTime": timeFinal,
           "repeatOptionDetail": alerm,
           "repeatOptionID": alerm?._id,
           'UUID': '123',
@@ -315,9 +317,10 @@ const AddMyReminders = ({ navigation, route }) => {
             setName(res?.data?.name)
             setCategory(res?.data?.articleProductDetail?.categorydetail)
             setsubcategory(res?.data?.articleProductDetail?.subCategoryDetail)
-            setTime(res?.data?.alarmTime)
+            setTime(moment(res?.data?.alarmTime).format('hh:mm'))
             setDate(moment(res?.data?.alarmDate).format('DD-MM-YYYY'))
             setdateFinal(res?.data?.alarmDate)
+            setTimeFinal(res?.data?.alarmTime)
             setAlerm(res?.data?.repeatOptionDetail)
             setCItem1(res?.data?.articleProductDetail?.categorydetail)
             setSubitem1(res?.data?.articleProductDetail?.subCategoryDetail)
@@ -476,7 +479,7 @@ const AddMyReminders = ({ navigation, route }) => {
                 </View>
               </Pressable>
               <DateTimePickerModal
-                // date={dateFinal}
+                date={new Date(dateFinal)}
                 isVisible={isDatePickerVisible}
                 mode="date"
                 locale="en_GB"
@@ -500,6 +503,7 @@ const AddMyReminders = ({ navigation, route }) => {
                 </View>
               </Pressable>
               <DateTimePickerModal
+                date={new Date(timeFinal)}
                 isVisible={isTimePickerVisible}
                 mode="time"
                 onConfirm={handleTimeConfirm}

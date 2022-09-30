@@ -33,7 +33,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Loader from '../components/Loader';
 // styles
 import MainStyle from '../Style/Styles';
-import { getallchatlist } from '../app/Api/ChatApi/api';
+import { getallchatlist, deleteChat } from '../app/Api/ChatApi/api';
 const wait = timeout => {
     return new Promise(resolve => setTimeout(resolve, timeout));
 };
@@ -42,6 +42,7 @@ const Notification = ({ route }) => {
     //   List
     const navigation = useNavigation();
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
+    const [chatId, setChatId] = useState('')
 
     const {
         openPopover,
@@ -52,7 +53,8 @@ const Notification = ({ route }) => {
     } = usePopover();
     const [Productchat, setProductchat] = useState([]);
     const [visible1, setVisible1] = React.useState(false);
-    const showModal = () => {
+    const showModal = (item) => {
+        setChatId(item)
         setVisible1(true);
     }
     const hideModal = () => setVisible1(false);
@@ -65,7 +67,7 @@ const Notification = ({ route }) => {
         console.log("auth0Tokeninfo =", auth0Tokeninfo?.accessToken)
         Getproductchat();
         const unsubscribe = navigation.addListener('focus', () => {
-        Getproductchat();
+            Getproductchat();
         });
         return unsubscribe;
     }, [])
@@ -110,8 +112,31 @@ const Notification = ({ route }) => {
                 })
         }
     }
-    const Deletechat = () => {
-
+    const Deletechat = async (ChatId) => {
+        setVisible1(false)
+        console.log('chatId=>', ChatId)
+        if (ChatId !== null && ChatId !== undefined && ChatId !== "") {
+            setViewLoading(true);
+            await deleteChat(user?.id, ChatId, auth0Tokeninfo?.accessToken)
+                .then((res) => {
+                    console.log("resProductchatDelete", res.data)
+                    if (responseType === 'Success') {
+                        Getproductchat();
+                    }
+                    else {
+                        setRefreshing(false)
+                        setViewLoading(false);
+                    }
+                })
+                .catch((err) => {
+                    setViewLoading(false);
+                    setRefreshing(false)
+                })
+        }
+        else {
+            setViewLoading(false);
+            setRefreshing(false)
+        }
     }
     return (
         <SafeAreaView style={MainStyle.safeAreaView}>
@@ -148,6 +173,7 @@ const Notification = ({ route }) => {
                                     }}
                                     ondeletepress={(item) => {
                                         showModal(item);
+                                        console.log("item=>", item)
                                     }} />
                             )}
                             keyExtractor={({ item }, index) => index.toString()}
@@ -161,17 +187,17 @@ const Notification = ({ route }) => {
                 contentContainerStyle={containerStyle}>
                 <View>
                     <View style={styles.modalheader}>
-                        <Text style={styles.modalheadertext}>Delete ?</Text>
+                        <Text style={styles.modalheadertext}>Delete {chatId?.name} ?</Text>
                     </View>
                     <View style={styles.modaltext}>
                         <Text style={styles.modaltexttext}>
-                            Do you want to delete?
+                            Do you want to delete {chatId?.name} ?
                         </Text>
                         <View style={styles.flexbutton}>
                             <Button style={styles.canclebtn} onPress={hideModal}>
                                 <Text style={styles.textcolor}>Cancel</Text>
                             </Button>
-                            <Button style={styles.okbtn} onPress={() => { hideModal, Deletechat() }} >
+                            <Button style={styles.okbtn} onPress={() => { hideModal, Deletechat(chatId._id) }} >
                                 <Text style={styles.textcolor}>OK</Text>
                             </Button>
                         </View>

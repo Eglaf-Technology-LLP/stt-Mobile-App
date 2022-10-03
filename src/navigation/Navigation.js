@@ -42,10 +42,10 @@ const Navigation = () => {
           <Stack.Screen name="InAppRegistration" component={InAppRegistration} />
           {/* <Stack.Screen name="ScanScreen" component={ScanScreen} /> */}
           {/* <Stack.Screen name="Message" component={Message} /> */}
-          <Stack.Screen
+          {/* <Stack.Screen
             name="QRCodeScannerScreen"
             component={QRCodeScannerScreen}
-          />
+          /> */}
           <Stack.Screen name="Login" component={Login} />
           <Stack.Screen name="LogOut" component={Logout} />
           <Stack.Screen name="SideDrower" component={SideDrower} />

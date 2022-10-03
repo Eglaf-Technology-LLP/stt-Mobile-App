@@ -42,7 +42,7 @@ import { Provider } from 'react-native-paper';
 import { getUserDetail } from '../app/Api/Setting/api'
 
 const Profile = ({ route, navigation }) => {
-  const { user , auth0Tokeninfo} = useSelector(state => state.userReducer);
+  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const [isRefresh, SetIsRefresh] = useState(false)
   const [viewLoading, setViewLoading] = useState(false);
   const [userDetails, setUserDetails] = useState('')
@@ -59,10 +59,10 @@ const Profile = ({ route, navigation }) => {
   //   return unsubscribe;
   //   //GetProductList();
   // }, []);
-const UpdateProfile = (UserId) =>{
-  console.log('UserId')
-  navigation.navigate('EditProfile', {UserId})
-}
+  const UpdateProfile = (UserId) => {
+    console.log('UserId')
+    navigation.navigate('EditProfile', { UserId })
+  }
   // const GetUserDetails = () => {
   //   setUserDetails('');
   //   if (user !== null && user !== "" && user !== undefined) {
@@ -116,35 +116,35 @@ const UpdateProfile = (UserId) =>{
               icon={'account-edit'}
               color={Color.themeColor}
               onPress={(userDetails) => UpdateProfile(userDetails._id)
-              //   {
-              //   navigation.navigate((userId) =>{'EditProfile', {userId}});
-              // }
-            }
+                //   {
+                //   navigation.navigate((userId) =>{'EditProfile', {userId}});
+                // }
+              }
             />
           </View>
         </View>
         <View>
           <View style={styles.ColInput1}>
-            <View style={{width:'40%',}} >
-            <View style={styles.Textbox1}>
-              <Image
-                // source={require('../assets/Images/profile-2.jpg')}
-                source={{ uri: baseURL + user?.profilePicture }}
-                style={styles.mainimg}
-              />
+            <View style={{ width: '40%', }} >
+              <View style={styles.Textbox1}>
+                <Image
+                  // source={require('../assets/Images/profile-2.jpg')}
+                  source={{ uri: baseURL + user?.profilePicture }}
+                  style={styles.mainimg}
+                />
+              </View>
             </View>
+            <View style={{ width: '50%', justifyContent: 'center' }}>
+              {/* <Text style={styles.labelInput1}>Martha Ebni</Text> */}
+              <Text style={styles.labelInput1}>{user?.name} {user?.lastName}</Text>
             </View>
-            <View style={{width:'50%', justifyContent:'center'}}>
-            {/* <Text style={styles.labelInput1}>Martha Ebni</Text> */}
-            <Text style={styles.labelInput1}>{user?.name}</Text>
-          </View>
           </View>
           <View style={styles.ColInput}>
             <Text style={styles.labelInput}>Email</Text>
 
             <View style={styles.Textbox}>
               {/* <Text>martha@gmail.com</Text> */}
-              <Text>{user?.email}</Text>
+              <Text numberOfLines={2}>{user?.email}</Text>
             </View>
           </View>
           <View style={styles.ColInput}>
@@ -152,11 +152,11 @@ const UpdateProfile = (UserId) =>{
 
             <View style={styles.Textbox}>
               {/* <Text>ZhfpoH OIHJP</Text> */}
-              <Text>{user?.password}</Text>
+              <Text numberOfLines={2}>{user?.password}</Text>
             </View>
           </View>
           <View style={styles.ColInput}>
-            <Text style={styles.labelInput}>Phone number</Text>
+            <Text numberOfLines={1} style={styles.labelInput}>Phone number</Text>
 
             <View style={styles.Textbox}>
               {/* <Text>+49 151 8619 954</Text> */}
@@ -190,8 +190,8 @@ const styles = StyleSheet.create({
     color: Color.black,
     fontSize: 18,
     fontFamily: 'Poppins-Medium',
-    marginLeft: 20,
-    flexWrap:'wrap'
+    // marginLeft: 10,
+    flexWrap: 'wrap'
   },
   ColInput1: {
     alignItems: 'center',
@@ -201,7 +201,7 @@ const styles = StyleSheet.create({
   },
   Textbox1: {
     backgroundColor: 'white',
-     alignItems: 'center',
+    alignItems: 'center',
     justifyContent: 'center',
     elevation: 2,
     marginBottom: 10,
@@ -242,21 +242,19 @@ const styles = StyleSheet.create({
     marginBottom: 0,
     marginHorizontal: 15,
     alignContent: 'center',
-    width: '25%',
+    width: '30%',
   },
   Textbox: {
-    marginHorizontal: 17,
+    marginRight: 15,
     marginVertical: 5,
     paddingHorizontal: 10,
     alignContent: 'center',
     backgroundColor: 'white',
     borderRadius: 6,
     elevation: 2,
-    paddingHorizontal: 20,
     fontSize: 14,
     fontFamily: 'Poppins-Medium',
-    paddingTop: 15,
-    paddingBottom: 15,
+    paddingVertical: 12,
     width: '55%',
     color: Color.black,
   },

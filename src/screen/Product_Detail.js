@@ -63,19 +63,15 @@ import Video from 'react-native-video';
 import
 MediaControls, { PLAYER_STATES }
   from 'react-native-media-controls';
+import RelatedProduct from './RelatedProduct';
 const Product_Detail = ({ navigation, route }) => {
   const { width } = useWindowDimensions();
   const [copiedText, setCopiedText] = useState('')
   const [ProductID, setProductID] = useState(route.params.ProductID);
   const [CombinationID, setCombinationID] = useState(route.params.combinationID);
   const { SID } = route.params;
-  // console.log("ScanHistoryID Product_Detail page", SID)
   const Url = (route.params.url);
-  // console.log("Url=>", Url)
-  // console.log("CombinationID=>", CombinationID)
-  // console.log('ProductID', ProductID)
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
-  // console.log("user?.id",user)
   const [isRefresh, SetIsRefresh] = useState(false)
   const [iscertificate, setcertificate] = useState(false);
   const [sharehidePass, setshareHidePass] = useState(true);
@@ -90,7 +86,6 @@ const Product_Detail = ({ navigation, route }) => {
   const [Wishlist, setWishlist] = useState('');
   const [ProductDetails, setProductDetails] = useState(null);
   const [Combinationdetails, setCombinationdetails] = useState(null);
-  // console.log("setCombinationdetails", Combinationdetails)
   const [currentImageIndex, setImageIndex] = useState(0);
   const [images, setImages] = useState([]);
   const [AttributeValue, setAttributeValue] = useState([])
@@ -140,9 +135,6 @@ const Product_Detail = ({ navigation, route }) => {
   };
   const [VideoUrl, setVideoUrl] = useState('')
   const videoPlay = useRef(null);
-  // const onPaused = () => {
-  //   setPaused(ispaused);
-  // };
   const opencertificate = () => {
     setcertificate(!iscertificate);
   };
@@ -154,6 +146,11 @@ const Product_Detail = ({ navigation, route }) => {
     Clipboard.setString(item)
     ToastAndroid.show("Link Copied", ToastAndroid.LONG);
   }
+  const RelatedProduct = (RelatedProductID) => {
+    // setProductID('')
+    //   setProductDetails('')
+    navigation.navigate('RelatedProduct', { RelatedProductID });
+  }
   useEffect(() => {
     GetProductDetlis(ProductID);
     GetProductByCombination(CombinationID)
@@ -164,7 +161,9 @@ const Product_Detail = ({ navigation, route }) => {
     return unsubscribe;
   }, []);
   const onCardClick = (ProductID) => {
-    navigation.navigate('Product_Detail', { ProductID });
+    GetProductDetlis(ProductID)
+    // setProductID(Id);
+    // navigation.navigate('Mystuff_Detail', { ProductID });
   };
   const [ispaused, setPaused] = useState(false);
   const {
@@ -195,43 +194,19 @@ const Product_Detail = ({ navigation, route }) => {
   const [isMuted, setIsMuted] = React.useState(false);
   const [isPlaying, setIsPlaying] = React.useState(false);
   const onShare = async (Url) => {
-    // console.log("onshere", Url)
     try {
       const result = await Share.share({
         message: Url,
       });
-      // console.log(result)
       if (result.action === Share.sharedAction) {
         if (result.activityType) {
-          // console.log(250)
-          // shared with activity type of result.activityType
         } else {
-          // shared
-          // console.log(254)
         }
       } else if (result.action === Share.dismissedAction) {
-        // dismissed
-        // console.log(258)
       }
     } catch (error) {
       alert(error.message);
     }
-    // try {
-    //   const result = await Share.share({
-    //     message: 'Share STT App ',
-    //   });
-    //   if (result.action === Share.sharedAction) {
-    //     if (result.activityType) {
-    //       // shared with activity type of result.activityType
-    //     } else {
-    //       // shared
-    //     }
-    //   } else if (result.action === Share.dismissedAction) {
-    //     // dismissed
-    //   }
-    // } catch (error) {
-    //   alert(error.message);
-    // }
   };
   const toggleModal = () => {
     setsizeModalVisible(!sizeModalVisible);
@@ -248,20 +223,16 @@ const Product_Detail = ({ navigation, route }) => {
         Images.push(Image)
       }
     }
-    // console.log('imageUrl', Images)
     setImageIndex(index);
     setImages(Images);
     setIsVisible(true);
   }
   const OpenFullImage1 = (img) => {
     let Images = [{ uri: config.contentUrl.concat("", img) }]
-    // console.log('imageUrl', Images)
     setImages(Images);
     setIsVisible(true);
-    // setImageIndex(index)
   }
   const OpenFullImageSegment = (img) => {
-    // console.log("SegmentImageList", img)
     let Images = []
     if (img !== null) {
       for (let index = 0; index < img.length; index++) {
@@ -270,8 +241,6 @@ const Product_Detail = ({ navigation, route }) => {
         Images.push(Image)
       }
     }
-    // console.log('imageUrl', Images)
-    // setImageIndex(index);
     setImagesSegment(Images);
     setIsVisibleSegment(true);
   }
@@ -283,10 +252,9 @@ const Product_Detail = ({ navigation, route }) => {
     );
   };
   const GotoWebsite = () => {
-    Linking.openURL('https://stt-temp.eagletechsolutions.uk/dashboard/home',)
+    Linking.openURL('https://stt-temp.eagletechsolutions.uk/',)
   }
   const GotoSaveProduct = (ProductDetail) => {
-    // console.log("ProductDetailvcxbvx", ProductDetail)
     navigation.navigate('AddNew', { ProductDetail, SID });
   }
   const Complaintheproduct = () => {
@@ -306,11 +274,9 @@ const Product_Detail = ({ navigation, route }) => {
   const GetProductDetlis = (ProductIDObj) => {
     setselectCombinationID("")
     setPaused(false)
-    // console.log("ProductIDObjdgdfgd=>", ProductIDObj)
     if (ProductIDObj != null && ProductIDObj != "" && ProductIDObj != "undefined") {
       setViewLoading(true);
       if (user !== null && user !== "" && user !== undefined) {
-        // console.log("user=>", user?.id)
         getMystuffByID(user?.id, ProductIDObj, auth0Tokeninfo?.accessToken)
           .then((res) => {
             console.log("resStuffDetalis=>", res.data)
@@ -320,11 +286,6 @@ const Product_Detail = ({ navigation, route }) => {
             SetIsRefresh(false)
             setarticleImage(res?.data?.articleImage);
             setarticleImagetemp(res?.data?.articleImage)
-            // if (res?.data?.aarticleProductSegment > 0) {
-            //   res?.data?.aarticleProductSegment.map((item, index) => {
-            //     console.log("aarticleProductSegment=>sdhgf", item)
-            //   })
-            // }
             if (res?.data?.attributeValueMappingList?.length > 0) {
               let Combinationdata = [];
 
@@ -741,35 +702,38 @@ const Product_Detail = ({ navigation, route }) => {
 
                     </View>
                     : <></>} */}
-                  {ProductDetails?.isArticleTypeDisplay === true ?
-                    <>
-                      <Text style={styles.sizeText}>{_onselecttext()}</Text>
-                      <Dropdown
-                        disable={Combinationdetails !== null ? true : false}
-                        style={styles.Textbox}
-                        containerStyle={styles.containerStyle}
-                        placeholderStyle={styles.placeholderStyle}
-                        selectedTextStyle={styles.selectedTextStyle}
-                        inputSearchStyle={styles.inputSearchStyle}
-                        iconStyle={styles.iconStyle}
-                        selectedTextProps={false}
-                        data={AttributeCombination}
-                        search={false}
-                        maxHeight={200}
-                        labelField="label"
-                        valueField="value"
-                        placeholder={!isColor ? 'Select item' : '...'}
-                        searchPlaceholder="Search..."
-                        value={selectCombinationID}
-                        renderItem={renderItem}
-                        onChange={item => {
-                          // setCombinationID(item.value)
-                          selectvariant(item)
-                        }}
+                  {
+                    ProductDetails?.isArticleTypeDisplay === true ?
+                      AttributeCombination.length > 0 ?
+                        <>
+                          <Text style={styles.sizeText}>{_onselecttext()}</Text>
+                          <Dropdown
+                            disable={Combinationdetails !== null ? true : false}
+                            style={styles.Textbox}
+                            containerStyle={styles.containerStyle}
+                            placeholderStyle={styles.placeholderStyle}
+                            selectedTextStyle={styles.selectedTextStyle}
+                            inputSearchStyle={styles.inputSearchStyle}
+                            iconStyle={styles.iconStyle}
+                            selectedTextProps={false}
+                            data={AttributeCombination}
+                            search={false}
+                            maxHeight={200}
+                            labelField="label"
+                            valueField="value"
+                            placeholder={!isColor ? 'Select item' : '...'}
+                            searchPlaceholder="Search..."
+                            value={selectCombinationID}
+                            renderItem={renderItem}
+                            onChange={item => {
+                              // setCombinationID(item.value)
+                              selectvariant(item)
+                            }}
 
-                      />
-                    </>
-                    : <></>}
+                          />
+                        </>
+                        : <></>
+                      : <></>}
 
                   <View style={styles.flex1}>
                     <Modal isVisible={sizeModalVisible}>
@@ -800,45 +764,6 @@ const Product_Detail = ({ navigation, route }) => {
                           :
                           <Text style={styles.errorText}>Size Table Is Not Published</Text>
                         }
-                        {/* // <View>
-                      //   <View style={styles.TableRow}>
-                      //     <Text style={styles.HeadTitle}>SIZE</Text>
-                      //     <Text style={styles.HeadTitle1}>SHOULDER</Text>
-                      //     <Text style={styles.HeadTitle}>CHEST</Text>
-                      //     <Text style={styles.HeadTitle}>LENGTH</Text>
-                      //   </View>
-                      //   <View style={styles.TableBody}>
-                      //     <Text style={styles.BodyTitle}>S</Text>
-                      //     <Text style={styles.BodyTitle1}>18”</Text>
-                      //     <Text style={styles.BodyTitle}>38” </Text>
-                      //     <Text style={styles.BodyTitle}>27” </Text>
-                      //   </View>
-                      //   <View style={[styles.TableBody, styles.bgTable]}>
-                      //     <Text style={styles.BodyTitle}>M</Text>
-                      //     <Text style={styles.BodyTitle1}>20”</Text>
-                      //     <Text style={styles.BodyTitle}>25” </Text>
-                      //     <Text style={styles.BodyTitle}>35” </Text>
-                      //   </View>
-                      //   <View style={styles.TableBody}>
-                      //     <Text style={styles.BodyTitle}>L</Text>
-                      //     <Text style={styles.BodyTitle1}>11”</Text>
-                      //     <Text style={styles.BodyTitle}>25” </Text>
-                      //     <Text style={styles.BodyTitle}>11” </Text>
-                      //   </View>
-                      //   <View style={[styles.TableBody, styles.bgTable]}>
-                      //     <Text style={styles.BodyTitle}>XL</Text>
-                      //     <Text style={styles.BodyTitle1}>20”</Text>
-                      //     <Text style={styles.BodyTitle}>28” </Text>
-                      //     <Text style={styles.BodyTitle}>21” </Text>
-                      //   </View>
-                      //   <View style={styles.TableBody}>
-                      //     <Text style={styles.BodyTitle}>XXL</Text>
-                      //     <Text style={styles.BodyTitle1}>15”</Text>
-                      //     <Text style={styles.BodyTitle}>17” </Text>
-                      //     <Text style={styles.BodyTitle}>05” </Text>
-                      //   </View>
-                      // </View> */}
-
                       </View>
                     </Modal>
                   </View>
@@ -922,8 +847,6 @@ const Product_Detail = ({ navigation, route }) => {
                                   title={ListDetails.title}
                                   style={[styles.ExpandBox, styles.mb10]}
                                   titleStyle={styles.ExpandTitle}
-                                // expanded={Expanded}
-                                // onPress={() => ExploreAccordian("", index)}
                                 >
                                   {ListDetails.isArticleSegmentImageDisplay === true ?
                                     <View style={styles.center1}>
@@ -993,11 +916,6 @@ const Product_Detail = ({ navigation, route }) => {
                                                   ListDetails.articleVideoList.map((accordionVideotlist) => (
                                                     console.log('accordionlistimageurl', accordionVideotlist),
                                                     <View style={styles.width50}>
-                                                      {/* <Image
-                                                        // source={{ uri: config.contentUrl.concat("", accordionVideotlist.filePath) }}
-                                                        // source={require('../assets/Images/Know1.png')}
-                                                        style={styles.KnowMoreImg}
-                                                      /> */}
                                                       <Video
                                                         ref={videoPlay}
                                                         source={{ uri: baseURL + accordionVideotlist?.filePath }}
@@ -1053,7 +971,6 @@ const Product_Detail = ({ navigation, route }) => {
                                               {
                                                 ListDetails.articleDocumentList !== null ?
                                                   ListDetails.articleDocumentList.map((accordionDocumentlist) => (
-                                                    // console.log('accordionlistimagegfhjg', accordionDocumentlist),
                                                     <TouchableOpacity onPress={() => { downloadHistory(accordionDocumentlist) }} style={styles.width50}>
                                                       {accordionDocumentlist?.fileExtension === '.pdf' ?
                                                         <View style={styles.DocumentContainer}>
@@ -1091,14 +1008,10 @@ const Product_Detail = ({ navigation, route }) => {
                                             {
                                               ListDetails.articleExternalLinkList !== null ?
                                                 ListDetails.articleExternalLinkList.map((accordionLinklist) => (
-                                                  // console.log('accordionlistimage', accordionLinklist),
                                                   <View style={styles.LinkContainer}>
                                                     <Text style={{ marginHorizontal: 10, color: Color.black, marginBottom: 15 }}>{accordionLinklist?.name}</Text>
                                                     <View style={styles.Link}>
                                                       <Pressable
-                                                        // onPress={() =>
-                                                        //   Linking.openURL(accordionLinklist.linkURL)
-                                                        // }
                                                         onPress={() => { handelurl(accordionLinklist.linkURL) }}
                                                         style={{ width: "85%" }}
                                                       >
@@ -1107,8 +1020,6 @@ const Product_Detail = ({ navigation, route }) => {
                                                         </Text>
                                                       </Pressable>
                                                       <TouchableOpacity
-                                                        // onPress={Clipboard.setString(accordionLinklist.linkURL)}
-                                                        // onPress={(e) => {copyToClipboard(accordionLinklist.linkURL),fetchCopiedText()}}
                                                         onPress={(e) => copyToClipboard(accordionLinklist.linkURL)}
                                                         style={styles.CopiedIcon}>
                                                         <MaterialIcons
@@ -1120,27 +1031,6 @@ const Product_Detail = ({ navigation, route }) => {
                                                     </View>
                                                   </View>
                                                 )) : <></>}
-                                            {/* <View style={styles.Link}>
-                                      <Pressable
-                                        onPress={() =>
-                                          Linking.openURL(
-                                            'https://www.oeko-tex.com/en/',
-                                          )
-                                        }>
-                                        <Text style={styles.LinkCopy}>
-                                          www.okotex.com
-                                        </Text>
-                                      </Pressable>
-                                      <Card
-                                        onPress={onToggleSnackBar}
-                                        style={styles.CopiedIcon}>
-                                        <MaterialIcons
-                                          name="content-copy"
-                                          size={22}
-                                          color={Color.white}
-                                        />
-                                      </Card>
-                                    </View> */}
                                           </View>
                                         </List.Accordion>
                                       </View>
@@ -1302,7 +1192,7 @@ const Product_Detail = ({ navigation, route }) => {
                   <View style={styles.similarItemWrapper}>
                     <View style={styles.alignSpace}>
                       <Text style={styles.sizeText}>Related Products</Text>
-                      <TouchableOpacity>
+                      <TouchableOpacity onPress={() => { RelatedProduct(ProductDetails?.relatedproduct) }}>
                         <Text style={styles.linkText}>See More</Text>
                       </TouchableOpacity>
                     </View>

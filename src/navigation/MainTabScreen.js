@@ -23,83 +23,91 @@ export const MainTabScreen = ({ navigation }) => {
   const { user, auth0Tokeninfo, openFirstPage } = useSelector(state => state.userReducer);
   console.log("openFirstPage", openFirstPage)
   return (
-  <Tab.Navigator
-    initialRouteName="MyHomes"
-    activeColor={Color.pink}
-    inactiveColor={Color.gray}
-    barStyle={{ backgroundColor: Color.white }}>
-    <Tab.Screen
-      name="MyHomes"
-      component={MyHomeStackScreen}
-      options={{
-        tabBarLabel: '',
-        tabBarIcon: ({ color }) => (
-          <Icon name="ios-home" color={color} size={26} />
-        ),
-      }}
-      listeners={({ navigation, route }) => ({
-        blur: () => {
-          navigation.dispatch(
-            CommonActions.reset({
-              index: 1,
-              routes: [{
-                name:
-                  openFirstPage === "touch" ?
-                    "ScanScreen"
-                    : openFirstPage === "camera" ?
-                      "QRCodeScannerScreen"
-                      : openFirstPage === "myhome" ?
-                        "MyStuff"
-                        : <></>
-              }],
-            })
-          );
-        },
-      })}
-    />
-    <Tab.Screen
-      name="MyWalletallScreens"
-      component={MyWalletStackScreen}
-      options={{
-        tabBarLabel: '',
-        tabBarColor: 'red',
-        tabBarIcon: ({ color }) => (
-          <Icon name="ios-wallet" color={color} size={26} />
-        ),
-      }}
-      listeners={({ navigation, route }) => ({
-        blur: () => {
-          navigation.dispatch(
-            CommonActions.reset({
-              index: 1,
-              routes: [{ name: "MyWallet" }],
-            })
-          );
-        },
-      })}
-    />
-    <Tab.Screen
-      name="Cameras"
-      component={CameraStackScreen}
-      options={{
-        tabBarLabel: '',
-        tabBarColor: 'red',
-        tabBarIcon: ({ color }) => (
-          <Icon name="camera" color={color} size={26} />
-        ),
-      }}
-      listeners={({ navigation, route }) => ({
-        blur: () => {
-          navigation.dispatch(
-            CommonActions.reset({
-              index: 1,
-              routes: [{ name: "QRCodeScannerScreen" }],
-            })
-          );
-        },
-      })}
-    />
-  </Tab.Navigator>
+    <Tab.Navigator
+      initialRouteName={
+        openFirstPage === "touch" ?
+          "MyHomes"
+          :openFirstPage === "myhome" ?
+          "MyHomes"
+          : openFirstPage === "camera" ?
+          "Cameras"
+          : <></>
+    }
+      activeColor={Color.pink}
+      inactiveColor={Color.gray}
+      barStyle={{ backgroundColor: Color.white }}>
+      <Tab.Screen
+        name="MyHomes"
+        component={MyHomeStackScreen}
+        options={{
+          tabBarLabel: '',
+          tabBarIcon: ({ color }) => (
+            <Icon name="ios-home" color={color} size={26} />
+          ),
+        }}
+        listeners={({ navigation, route }) => ({
+          blur: () => {
+            navigation.dispatch(
+              CommonActions.reset({
+                index: 1,
+                routes: [{
+                  name:
+                    openFirstPage === "touch" ?
+                      "ScanScreen"
+                      // : openFirstPage === "camera" ?
+                      //   "QRCodeScannerScreen"
+                        : openFirstPage === "myhome" ?
+                          "MyStuff"
+                          : <></>
+                }],
+              })
+            );
+          },
+        })}
+      />
+      <Tab.Screen
+        name="MyWalletallScreens"
+        component={MyWalletStackScreen}
+        options={{
+          tabBarLabel: '',
+          tabBarColor: 'red',
+          tabBarIcon: ({ color }) => (
+            <Icon name="ios-wallet" color={color} size={26} />
+          ),
+        }}
+        listeners={({ navigation, route }) => ({
+          blur: () => {
+            navigation.dispatch(
+              CommonActions.reset({
+                index: 1,
+                routes: [{ name: "MyWallet" }],
+              })
+            );
+          },
+        })}
+      />
+      <Tab.Screen
+        name="Cameras"
+        component={CameraStackScreen}
+        options={{
+          tabBarLabel: '',
+          tabBarColor: 'red',
+          tabBarIcon: ({ color }) => (
+            <Icon name="camera" color={color} size={26} />
+          ),
+        }}
+        listeners={({ navigation, route }) => ({
+          blur: () => {
+            navigation.dispatch(
+              CommonActions.reset({
+                index: 1,
+                routes: [{ name: "QRCodeScannerScreen" }],
+              })
+            );
+          },
+        })}
+      />
+    </Tab.Navigator>
   );
 };
 export default MainTabScreen

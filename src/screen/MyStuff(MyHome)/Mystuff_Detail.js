@@ -365,7 +365,7 @@ const Mystuff_Detail = ({ route }) => {
         SetIsRefresh(true)
         GetProductDetlis(ProductID)
     }, []);
-    return (
+   return (
         <SafeAreaView style={MainStyle.safeAreaView}>
             <Loader visible={viewLoading} />
             <ScrollView
@@ -711,16 +711,17 @@ const Mystuff_Detail = ({ route }) => {
                         {Qrcodetypedata?.codeString !== null && Qrcodetypedata?.codeString !== undefined && Qrcodetypedata?.codeString !== "" ?
                             <View>
                                 <View style={styles.btnrow}>
-                                    <View style={styles.buttonContainer3}>
+                                    {/* <View style={styles.buttonContainer3}>
                                         <LeftIconButton
-                                            onPress={() => { onOpen(Qrcodetypedata?.codeString) }}
+                                            // onPress={() => { onOpen(Qrcodetypedata?.codeString) }}
+                                            onPress={() => navigation.navigate('Mystuff_Detail',{Qrcodetypedata})}
                                             showLoader={false}
                                             title={'Open'}
                                             icon={'folderopen'}
                                             color={Color.white}
                                             backgroundColor={Color.themeblue}
                                         />
-                                    </View>
+                                    </View> */}
                                     <View style={styles.buttonContainer3}>
                                         <LeftIconButton
                                             onPress={() => { onDownload(Qrcodetypedata?.codeString) }}

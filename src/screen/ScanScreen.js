@@ -26,7 +26,7 @@ const ScanScreen = ({ navigation }) => {
   //   });
   // }, [navigation]);
   const Scan = () => {
-    navigation.navigate('QRCodeScannerScreen');
+    navigation.navigate('Cameras');
   };
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>

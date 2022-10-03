@@ -589,7 +589,7 @@ const styles = StyleSheet.create({
     fontSize: SIZES.font15,
     fontFamily: 'Poppins-Medium',
     lineHeight: 18,
-    marginLeft: 15,
+    marginLeft: 18,
     marginVertical: 4,
     alignContent: 'center',
   },
@@ -651,6 +651,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins-Medium',
     color: Color.black,
     lineHeight: 28,
+    marginRight:20
   },
 });
 export default EditProfile;

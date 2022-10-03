@@ -149,12 +149,14 @@ const AddMyReminders = ({ navigation, route }) => {
       .then((res) => {
         if (res.data !== null && res.data !== undefined && res.data !== "") {
           setRemindertypeList(res.data);
+          SetIsRefresh(false)
           if (ReminderID === null || ReminderID === undefined || ReminderID === "") {
             setAlerm(res.data[0])
           }
         }
         else {
           setRemindertypeList([]);
+          SetIsRefresh(false)
         }
       })
       .catch((err) => {
@@ -184,6 +186,7 @@ const AddMyReminders = ({ navigation, route }) => {
     if (user !== null && user !== "" && user !== undefined) {
       if (route.params.CItem != null && route.params.CItem != undefined && route.params.CItem != "") {
         setViewLoading(true);
+        SetIsRefresh(true)
         getProductListByCategory(user?.id, ID._id, auth0Tokeninfo?.accessToken)
           .then((res) => {
             console.log("res.data=>", res.data)
@@ -311,22 +314,28 @@ const AddMyReminders = ({ navigation, route }) => {
     cleremodel();
     if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
       if (ReminderID !== null && ReminderID !== undefined && ReminderID !== "") {
+        setViewLoading(true);
+        SetIsRefresh(true)
         getAlermDetails(user?.id, ReminderID, auth0Tokeninfo?.accessToken)
           .then((res) => {
-            setReminderDetails(res?.data)
-            setName(res?.data?.name)
-            setCategory(res?.data?.articleProductDetail?.categorydetail)
-            setsubcategory(res?.data?.articleProductDetail?.subCategoryDetail)
-            setTime(moment(res?.data?.alarmTime).format('hh:mm'))
-            setDate(moment(res?.data?.alarmDate).format('DD-MM-YYYY'))
-            setdateFinal(res?.data?.alarmDate)
-            setTimeFinal(res?.data?.alarmTime)
-            setAlerm(res?.data?.repeatOptionDetail)
-            setCItem1(res?.data?.articleProductDetail?.categorydetail)
-            setSubitem1(res?.data?.articleProductDetail?.subCategoryDetail)
+            setReminderDetails(res?.data);
+            setName(res?.data?.name);
+            setCategory(res?.data?.articleProductDetail?.categorydetail);
+            setsubcategory(res?.data?.articleProductDetail?.subCategoryDetail);
+            setTime(moment(res?.data?.alarmTime).format('hh:mm'));
+            setDate(moment(res?.data?.alarmDate).format('DD-MM-YYYY'));
+            setdateFinal(res?.data?.alarmDate);
+            setTimeFinal(res?.data?.alarmTime);
+            setAlerm(res?.data?.repeatOptionDetail);
+            setCItem1(res?.data?.articleProductDetail?.categorydetail);
+            setSubitem1(res?.data?.articleProductDetail?.subCategoryDetail);
+            setViewLoading(false);
+            SetIsRefresh(false)
           })
           .catch((error) => {
-            console.log('error=>', error?.data)
+            console.log('error=>', error?.data);
+            setViewLoading(false);
+            SetIsRefresh(false)
           })
       }
 
@@ -799,6 +808,7 @@ const styles = StyleSheet.create({
   dealImage: {
     height: 100,
     width: 100,
+    borderRadius: 10,
   },
   margin4: {
     margin: 10,

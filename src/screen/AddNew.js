@@ -72,7 +72,7 @@ const AddNew = ({ route }) => {
     const [ProductID, setProductID] = useState(route.params.ProductId);
     const [OnScanProductDetail, setOnScanProductDetail] = useState(route.params.ProductDetail);
     const { SID } = route.params;
-    console.log("ScanHistoryID", SID)
+    // console.log("ScanHistoryID", SID)
     const navigation = useNavigation();
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
     const [CItem, setCItem] = useState('');
@@ -185,7 +185,7 @@ const AddNew = ({ route }) => {
         setShowDatePicker(false);
     };
     const onConfirmExpiryDate = date1 => {
-        console.log("Date1=>", date1)
+        // console.log("Date1=>", date1)
         setStuffExpiryDate(moment(date1).format('DD-MM-YYYY'));
         setFinalStuffExpiryDate(date1)
         setShowDatePicker1(false);
@@ -415,10 +415,10 @@ const AddNew = ({ route }) => {
                 'FilePathList': temp1
             }
             let jsonStrigyfimodel = JSON.stringify(UploadModel)
-            console.log('fileupload', jsonStrigyfimodel)
+            // console.log('fileupload', jsonStrigyfimodel)
             uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
                 .then((res) => {
-                    console.log('UploadfileSrver', res?.data)
+                    // console.log('UploadfileSrver', res?.data)
                     if (res?.data.responseType === 'Success') {
                         // navigation.navigate('MyStuff');
                         // cleremodel();
@@ -567,10 +567,7 @@ const AddNew = ({ route }) => {
                         fileUploadLablePost(res.data?._id);
                         CreateSegmentList(res.data?._id)
                         QrCodeGenerate(res.data?._id)
-                        // DocumentImageUploadPost(res.data?._id)
-                        // cleremodel()
                         setViewLoading(false)
-                        // setProductID(res.data?._id)
                     }
                     else {
                         setViewLoading(false);

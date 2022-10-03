@@ -39,8 +39,8 @@ const DrawerContent = ({ props, route }) => {
               source={{ uri: baseURL + user?.profilePicture }}
             />
             <View style={styles.rightSectionProfile}>
-              <Title>{user?.name}</Title>
-              <Caption>{user?.email}</Caption>
+              <Title numberOfLines={1}>{user?.name}{user?.lastName}</Title>
+              <Caption numberOfLines={1}>{user?.email}</Caption>
             </View>
           </View>
 
@@ -428,7 +428,8 @@ const styles = StyleSheet.create({
   rightSectionProfile: {
     textAlign: 'center',
     marginHorizontal: 15,
-    marginTop: 0,
+    justifyContent: 'center',
+    marginTop: -6,
   },
   userInfoSection: {
     marginHorizontal: 15,

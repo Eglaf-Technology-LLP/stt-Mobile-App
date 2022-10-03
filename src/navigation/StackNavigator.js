@@ -61,6 +61,7 @@ import ScanDetail from '../screen/ScanHistoryScreen/ScanDetail';
 import AddCard from '../screen/SettingScreens/AddCard';
 import InAppRegistration from '../screen/InAppRegistration';
 import MyWishList from '../screen/MyWishList';
+import RelatedProduct from '../screen/RelatedProduct';
 import { useSelector } from 'react-redux';
 import { getCoustomerSetting } from '../app/Api/Setting/api';
 // Constants
@@ -105,21 +106,19 @@ export const MyHomeStackScreen = ({ navigation }) => {
   const { user, auth0Tokeninfo, openFirstPage } = useSelector(state => state.userReducer);
   console.log("openFirstPage", openFirstPage)
   React.useEffect(
-     () => {
-       navigation.addListener('beforeRemove', (e) => {
-         e.preventDefault();
-       })
-     })
+    () => {
+      navigation.addListener('beforeRemove', (e) => {
+        e.preventDefault();
+      })
+    })
   return (
     <MyHomeStack.Navigator
       initialRouteName={
         openFirstPage === "touch" ?
           "ScanScreen"
-          : openFirstPage === "camera" ?
-            "QRCodeScannerScreen"
-            : openFirstPage === "myhome" ?
-              "MyStuff"
-              : <></>
+          : openFirstPage === "myhome" ?
+            "MyStuff"
+            : <></>
       }
       screenOptions={{
         headerStyle: {
@@ -133,56 +132,32 @@ export const MyHomeStackScreen = ({ navigation }) => {
         },
       }}>
       <MyHomeStack.Screen
-        name="ScanScreen"
-        component={ScanScreen}
-        options={{
-          title: '',
-          headerLeft: () => (
-            <NavigationDrawerStructure navigationProps={navigation} />
-          ),
-          headerRight: () => (
-            <View style={{ flexDirection: 'row', marginRight: 10 }}>
-              <TouchableOpacity
-                style={{ paddingHorizontal: 13, marginTop: 5 }}
-                onPress={() => {
-                  navigation.navigate('MyHome');
-                }}>
-                <Image
-                  source={require('../assets/Images/Sttlogo.png')}
-                  style={styles.logoimg}
-                />
-              </TouchableOpacity>
-            </View>
-          ),
-        }}
-      />
-      <MyHomeStack.Screen
-        name="QRCodeScannerScreen"
-        component={QRCodeScannerScreen}
-        options={{
-          title: '',
-          headerLeft: () => (
-            <NavigationDrawerStructure navigationProps={navigation} />
-          ),
-          headerRight: () => (
-            <View style={{ flexDirection: 'row', marginRight: 10 }}>
-              <TouchableOpacity
-                style={{ paddingHorizontal: 13, marginTop: 5 }}
-                onPress={() => {
-                  navigation.navigate('MyHome');
-                }}>
-                <Image
-                  source={require('../assets/Images/Sttlogo.png')}
-                  style={styles.logoimg}
-                />
-              </TouchableOpacity>
-            </View>
-          ),
-        }}
-      />
-      <MyHomeStack.Screen
         name="MyStuff"
         component={MyStuff}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="ScanScreen"
+        component={ScanScreen}
         options={{
           title: '',
           headerLeft: () => (
@@ -1241,6 +1216,30 @@ export const MyHomeStackScreen = ({ navigation }) => {
       <MyHomeStack.Screen
         name="MyWishList"
         component={MyWishList}
+        options={{
+          title: '',
+          headerLeft: () => (
+            <NavigationDrawerStructure navigationProps={navigation} />
+          ),
+          headerRight: () => (
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
+              <TouchableOpacity
+                style={{ paddingHorizontal: 13, marginTop: 5 }}
+                onPress={() => {
+                  navigation.navigate('MyHome');
+                }}>
+                <Image
+                  source={require('../assets/Images/Sttlogo.png')}
+                  style={styles.logoimg}
+                />
+              </TouchableOpacity>
+            </View>
+          ),
+        }}
+      />
+      <MyHomeStack.Screen
+        name="RelatedProduct"
+        component={RelatedProduct}
         options={{
           title: '',
           headerLeft: () => (

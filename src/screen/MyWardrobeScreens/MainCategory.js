@@ -335,9 +335,9 @@ const MainCategory = ({ route }) => {
                 <SavedProductItem
                   item={item}
                   onProductClick={OnClickMystuff_Detail}
-                  onAlarmClick={(Productid) => {
+                  onAlarmClick={(Productid,CItem,Subitem) => {
                     console.log("Productidzdfsfgd", Productid)
-                    navigation.navigate('AddMyReminders', { Productid });
+                    navigation.navigate('AddMyReminders', { Productid,CItem,Subitem});
                   }}
                   onEditClick={OnClickMyStuff_Edit}
                   // OnHeartClick={

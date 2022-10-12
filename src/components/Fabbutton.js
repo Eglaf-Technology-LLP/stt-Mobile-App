@@ -54,7 +54,7 @@ const Fabbutton = ({ }) => {
                 source={require('../assets/Images/stuff.png')}
                 style={{ height: 25, width: 25, }}
               /></View>,
-              label: 'My Stuff',
+              label: 'My Home',
               labelTextColor: Color.black,
               onPress: () => navigation.navigate("MyStuff"),
             },

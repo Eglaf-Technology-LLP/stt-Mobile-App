@@ -1309,10 +1309,6 @@ const styles = StyleSheet.create({
     shadowRadius: Platform.OS === 'android' ? 4 : 4,
     elevation: Platform.OS === 'android' ? 3 : 3,
   },
-  btncontainer: {
-    marginBottom: 6,
-    marginTop: 6,
-  },
   arrow: {
     borderTopColor: 'transparent',
   },
@@ -1733,13 +1729,13 @@ const styles = StyleSheet.create({
   },
   btnMaincontainer: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justifyContent: 'space-evenly',
     marginHorizontal: 10,
     marginBottom: 10,
   },
   btncontainer: {
     width: '21%',
-    marginHorizontal: 8,
+    marginHorizontal: -12,
   },
   compLogoImg: {
     height: 80,

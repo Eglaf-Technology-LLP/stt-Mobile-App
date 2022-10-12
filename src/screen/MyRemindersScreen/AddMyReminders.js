@@ -52,6 +52,7 @@ const AddMyReminders = ({ navigation, route }) => {
 
   const [ProductList, setProductList] = useState([]);
   const [ProductID, setProductID] = useState(route.params.Productid);
+  console.log('pRODUCTiD=>',route.params)
   const [ReminderID, setReminderID] = useState(route.params.ReminderId);
   const [ReminderDetails, setReminderDetails] = useState('');
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);

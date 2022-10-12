@@ -34,7 +34,7 @@ import { Item } from 'react-native-paper/lib/typescript/components/List/List';
 
 export const SavedProductItem = props => {
   const { item, onDeleteClick, onEditClick, onAlarmClick, onProductClick, OnHeartClick } = props;
-  // console.log('articaleProductlist', item)
+  console.log('articaleProductlist', item)
   const [HeartActive, setHeartActive] = useState(true);
   const {
     openPopover,
@@ -115,7 +115,7 @@ export const SavedProductItem = props => {
           {item?.isAlarmSet===true ?
           <View>
             <TouchableOpacity
-              onPress={() => { onAlarmClick(item?._id); closePopover(); }}
+              onPress={() => { onAlarmClick(item?.articleProductID,{"name":item.categoryName ,"_id":item.categoryID},{"name":item.subCategoryName ,"_id":item.subCategoryID}); closePopover(); }}
               style={styles.alarm}>
               <Ionicons name="alarm" size={19} color={Color.themeColor} />
               <Text style={styles.textfontsize}>Alarm</Text>
@@ -123,7 +123,7 @@ export const SavedProductItem = props => {
           </View>
           :<View>
           <TouchableOpacity
-            onPress={() => { onAlarmClick(item?._id); closePopover(); }}
+            onPress={() => { onAlarmClick(item?.articleProductID,{"name":item.categoryName ,"_id":item.categoryID},{"name":item.subCategoryName ,"_id":item.subCategoryID}); closePopover(); }}
             style={styles.alarm}>
             <Ionicons name="alarm" size={19} color={"gray"} />
             <Text style={styles.textfontsize}>Alarm</Text>
@@ -266,7 +266,7 @@ export const MyStuffItem = props => {
           </View>
           :<View>
           <TouchableOpacity
-            onPress={() => { onAlarmClick(item?._id); closePopover(); }}
+            onPress={() => { onAlarmClick(item?._id,item.categorydetail,item.subCategoryDetail); closePopover(); }}
             style={styles.alarm}>
             <Ionicons name="alarm" size={19} color={"gray"} />
             <Text style={styles.textfontsize}>Alarm</Text>

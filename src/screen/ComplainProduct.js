@@ -102,8 +102,10 @@ const ComplainProduct = ({ route, navigation }) => {
         .then((res) => {
           setViewLoading(false)
           console.log("chates=>", res.data)
-          Alert.alert("your complain is submit ")
-          navigation.navigate('Notification')
+          Alert.alert("Your messsge has been send")
+          // navigation.navigate('Notification')
+          navigation.goBack()
+          // backButtonClick
         })
         .catch((err) => {
           console.log("100=>", err)
@@ -157,9 +159,9 @@ const ComplainProduct = ({ route, navigation }) => {
               <TextInput
                 multiline={true}
                 numberOfLines={15}
-                style={{textAlignVertical:'top'}}
+                style={{textAlignVertical:'top',fontSize:18}}
                 underlineColorAndroid="transparent"
-                placeholder="Type something"
+                placeholder="Write about the product"
                 placeholderTextColor="grey"
                 value={description}
                 onChange={(e) => {

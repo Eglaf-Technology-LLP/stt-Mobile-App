@@ -199,6 +199,7 @@ const AddNew = ({ route }) => {
                     SetIsRefresh(false)
                     // setViewLoading(false);
                     setStuffCurrencyList(res.data);
+                    console.log("res.data=>dfshof",res.data)
                 })
                 .catch((err) => {
                     // setViewLoading(false);
@@ -1137,13 +1138,13 @@ const AddNew = ({ route }) => {
                                             onChangeText={(e) => { OnchangStuffName(e) }}
                                             placeholder="Plus Yellow Printed Shirt"
                                             style={styles.categorytextbox1}
-                                            maxLength={15}
+                                            maxLength={30}
                                         />
                                     }
 
                                     {/* </View> */}
                                 </View>
-                                <Text style={{ textAlign: "right", marginRight: 10, color: Color.red, fontSize: 18 }}>{StuffName.length}/15</Text>
+                                <Text style={{ textAlign: "right", marginRight: 10, color: Color.red, fontSize: 18 }}>{StuffName.length}/30</Text>
                             </View>
                             {StuffNameError.length > 0 && <Text style={styles.errorText}>{StuffNameError}</Text>}
                             <View style={styles.ColInput}>
@@ -1188,8 +1189,9 @@ const AddNew = ({ route }) => {
                                         underlineColorAndroid="transparent"
                                         placeholder="Enter Text Here..."
                                         placeholderTextColor="grey"
+                                        maxLength={600}
                                     />
-                                    <Text style={{ textAlign: "right", margin: 10, color: Color.red, fontSize: 18 }}>{StuffRemark.length}/300</Text>
+                                    <Text style={{ textAlign: "right", marginBottom: 10, color: Color.red, fontSize: 18 }}>{StuffRemark.length}/600</Text>
                                 </View>
                             </View>
                             <View style={styles.ColInput}>

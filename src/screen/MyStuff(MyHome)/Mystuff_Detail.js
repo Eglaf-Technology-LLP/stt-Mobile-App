@@ -365,7 +365,7 @@ const Mystuff_Detail = ({ route }) => {
         SetIsRefresh(true)
         GetProductDetlis(ProductID)
     }, []);
-   return (
+    return (
         <SafeAreaView style={MainStyle.safeAreaView}>
             <Loader visible={viewLoading} />
             <ScrollView
@@ -523,8 +523,8 @@ const Mystuff_Detail = ({ route }) => {
                         <View style={styles.textboxcontainer}>
                             <View style={styles.Textbox2}>
                                 <Text style={styles.labelInput}>Sell Price :</Text>
-                                <Text style={styles.remarktext}>{ProductDetails?.sellPrice ? ProductDetails?.sellPrice : "N/A"}
-                                    {ProductDetails?.currencyID ? ProductDetails?.currencyDetail?.otherName : "N/A"} </Text>
+                                <Text style={styles.remarktext}>{ProductDetails?.sellPrice ? ProductDetails?.sellPrice : "N/A"} {ProductDetails?.currencyID ? ProductDetails?.currencyDetail?.otherName : "N/A"}
+                                </Text>
                             </View>
                         </View>
                         <View style={styles.row}>

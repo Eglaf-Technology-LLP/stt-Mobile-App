@@ -237,17 +237,32 @@ export const MyWalletitem = props => {
   );
 };
 export const Subcategory = props => {
-  const [hidePass, setHidePass] = useState(true);
   const { item, SubCategoryOnPress, SubCategoryOnPress1 } = props;
+  const [hidePass, setHidePass] = useState(item.isDeleted);
+  console.log("PandiItem=>", item)
+
   return (
-    <Ripple
-      style={[styles.complainbtn1, { backgroundColor: item.backgroundColor ? item.backgroundColor : 'lightblue' }, { opacity: hidePass ? item.activeopacity ? item.activeopacity : 1 : item.opacity ? item.opacity : 0.5 }]}
-      onPress={() => hidePass ? (setHidePass(!hidePass), SubCategoryOnPress(item?._id)) : (setHidePass(!hidePass), SubCategoryOnPress(item?._id))}>
-      <Text style={[styles.complaintext, { color: hidePass ? item.textstyle : item.activetext }]}>{item.name}</Text>
-      <Badge style={styles.bgwhite}>{item.subCategoryProductTotalCount}</Badge>
-    </Ripple>
+    <View>
+      {
+        item?.articleProductList.length > 0 ?
+          // <Ripple
+          //   style={[styles.complainbtn1, { backgroundColor: item.backgroundColor ? item.backgroundColor : 'lightblue' }, { opacity: hidePass === false ? item.activeopacity ? item.activeopacity : 1 : item.opacity ? item.opacity : 0.5 }]}
+          //   onPress={() => hidePass === false ? (setHidePass(true), SubCategoryOnPress(item?._id)) : (setHidePass(false), SubCategoryOnPress(item?._id))}>
+          //   <Text style={[styles.complaintext, { color: hidePass === false ? item.textstyle : item.activetext }]}>{item.name}</Text>
+          //   <Badge style={styles.bgwhite}>{item.subCategoryProductTotalCount}</Badge>
+          // </Ripple>
+          <Ripple
+            style={[styles.complainbtn1, { backgroundColor: 'lightblue' }, { opacity: item.isDeleted === false ? 1 : 0.5 }]}
+            onPress={() => (SubCategoryOnPress(item?._id))}>
+            <Text style={[styles.complaintext, { color: item.isDeleted === false ? item.textstyle : item.activetext }]}>{item.name}</Text>
+            <Badge style={styles.bgwhite}>{item.subCategoryProductTotalCount}</Badge>
+          </Ripple>
+          : <></>
+      }
+    </View>
   );
 };
+
 // define your styles
 const styles = StyleSheet.create({
   bgwhite: {

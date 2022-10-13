@@ -83,18 +83,21 @@ const MyWallet = ({ navigation }) => {
     let ProductDataobj = [...ProductList]
     console.log("value", value)
     if (value === "Alphabet") {
-      if (ProductDataobj.length > 0) {
-        let Data = ProductDataobj?.sort((a, b) => a?.name.localeCompare(b?.name))
+      if (ProductDataTempobj.length > 0) {
+        let Data = ProductDataTempobj?.sort((a, b) => a?.name.localeCompare(b?.name))
         setProductList(Data)
       }
     }
     else if (value === "Date") {
-      if (ProductDataobj.length > 0) {
-        console.log("ProductDataobj=>,", ProductDataobj)
-        let Data = ProductDataobj?.sort((a, b) => a?.updatedDate.localeCompare(b?.updatedDate)).reverse()
+      if (ProductDataTempobj.length > 0) {
+        console.log("ProductDataobj=>,", ProductDataTempobj)
+        let Data = ProductDataTempobj?.sort((a, b) => a?.updatedDate.localeCompare(b?.updatedDate)).reverse()
         console.log("ProductDataobj2=>,", Data)
         setProductList(Data)
-      }
+       }
+    }
+    else{
+      setProductList(ProductDataobj)
     }
     closePopover()
     return;

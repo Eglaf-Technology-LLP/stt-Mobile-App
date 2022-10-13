@@ -48,13 +48,13 @@ const AddNewCategory = ({ route }) => {
 
   const onChangeMaincategory = (event) => {
     console.log('evenet,', event.length)
-    if (event.length >= 30) {
-      setMainCategoryError('Can not write more than 30 words');
-    }
-    else {
+    // if (event.length >= 30) {
+    //   setMainCategoryError('Can not write more than 30 words');
+    // }
+    // else {
       setMainCategoryError('');
       setMainCategory(event);
-    }
+    // }
   }
   const SubCategoryremoveClick = (i) => {
     let subcategorylistnewTemp = [...subcategorylistnew];
@@ -62,11 +62,11 @@ const AddNewCategory = ({ route }) => {
     setsubcategorylistnew(subcategorylistnewTemp);
   }
   const SubCategoryhandleChange = i => event => {
-    console.log("subcategoryEvent=>", event.nativeEvent.text)
-    if (event.nativeEvent.text.length >= 30) {
-      setSubCategoryAddtimeError('Can not write more than 30 words');
-    }
-    else {
+    // console.log("subcategoryEvent=>", event.nativeEvent.text)
+    // if (event.nativeEvent.text.length >= 30) {
+    //   setSubCategoryAddtimeError('Can not write more than 30 words');
+    // }
+    // else {
       setSubCategoryAddtimeError('');
       let subcategorylistnewTemp = [...subcategorylistnew];
       subcategorylistnewTemp[i] = event.nativeEvent.text;
@@ -78,7 +78,7 @@ const AddNewCategory = ({ route }) => {
       else {
         setisSubcategoryMaltiple(true);
       }
-    }
+    // }
   }
   const createSubCategoryUI = () => {
     return subcategorylistnew.map((el, i) =>
@@ -92,6 +92,7 @@ const AddNewCategory = ({ route }) => {
             placeholderTextColor={Color.gray}
             onChange={SubCategoryhandleChange(i)}
           />
+         <Text style={{ textAlign: "right", marginRight: 10, color: Color.red, fontSize: 18 }}>{el.length}/30</Text>
         </View>
         {
           i > 0 ?
@@ -300,6 +301,7 @@ const AddNewCategory = ({ route }) => {
                   onChangeText={(e) => { onChangeMaincategory(e) }}
                   onPress={MainCategoryError => setMainCategoryError("")}
                 />
+                <Text style={{ textAlign: "right", marginRight: 10, color: Color.red, fontSize: 18 }}>{MainCategory.length}/30</Text>
                 {MainCategoryError.length > 0 &&
                   <Text style={{ color: 'red', marginLeft: 6 }}>{MainCategoryError}</Text>}
               </View>

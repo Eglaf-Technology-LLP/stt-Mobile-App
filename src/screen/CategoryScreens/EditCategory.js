@@ -37,10 +37,12 @@ const EditCategory = ({ route }) => {
 
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const [CategoryItem, setCategoryItem] = useState(route.params.CategoryItem);
+  const [subCategoriesList, setSubCategoryList] = useState(route.params.CategoryItem.subCategoryModelList)
   const [isSubcategoryMaltiple, setisSubcategoryMaltiple] = useState(false);
   const [subcategorylistnew, setsubcategorylistnew] = useState([]);
   const [viewLoading, setViewLoading] = useState(false);
   const [SubCategoryAddtimeError, setSubCategoryAddtimeError] = useState('');
+  const [categoryName, setScategoryName] = useState(CategoryItem?.name)
 
   const [Issnackbar, setIssnackbar] = React.useState(false);
   const onToggleSnackBar = () => setIssnackbar(!Issnackbar);
@@ -64,7 +66,21 @@ const EditCategory = ({ route }) => {
   const backButtonClick = () => {
     navigation.goBack()
   }
-
+  const onChangeMaincategory = (event) => {
+    setScategoryName(event);
+  }
+  const onChangeSubcategory = (event, id) => {
+    console.log("event=>", event)
+    console.log("event=>", id)
+    let subcategorylistListUpdate = [...subCategoriesList];
+    subcategorylistListUpdate.map((item, index) => {
+      console.log("item=>dif", item)
+      if (item._id === id) {
+        item.name = event
+      }
+      setSubCategoryList(subcategorylistListUpdate)
+    })
+  }
   const RemovedSubCategory = (i) => {
     let CategoryItemObj = CategoryItem;
     if (CategoryItemObj != null) {
@@ -179,7 +195,7 @@ const EditCategory = ({ route }) => {
 
         let CategoryModel = {
           "_id": CategoryItem._id,
-          "Name": CategoryItem.name,
+          "Name": categoryName,
           "subCategoryModelList": SubCategoryListtemp,
           "UserCompanyID": user?.id,
           "ParentID": '0',
@@ -284,29 +300,29 @@ const EditCategory = ({ route }) => {
               style: "cancel"
             },
             {
-              text: "OK", onPress: () =>{
-              setViewLoading(true),
-                deleteCategory(user?.id, CategoryID, auth0Tokeninfo?.accessToken)
-                  .then((res) => {
-                    setViewLoading(false);
-                    console.log("res.data Delete Category =", res.data)
-                    if (res.data) {
-                      onCancelCategory()
-                      setSnackbarMessage('Deleted Successfilly')
-                      setIssnackbar(true);
-                    }
-                    else{
-                      setSnackbarMessage('File Not Deleted')
-                      setIssnackbar(true);
-                    }
+              text: "OK", onPress: () => {
+                setViewLoading(true),
+                  deleteCategory(user?.id, CategoryID, auth0Tokeninfo?.accessToken)
+                    .then((res) => {
+                      setViewLoading(false);
+                      console.log("res.data Delete Category =", res.data)
+                      if (res.data) {
+                        onCancelCategory()
+                        setSnackbarMessage('Deleted Successfilly')
+                        setIssnackbar(true);
+                      }
+                      else {
+                        setSnackbarMessage('File Not Deleted')
+                        setIssnackbar(true);
+                      }
 
-                  })
-                  .catch((err) => {
-                    console.log(err)
-                    setViewLoading(false);
-                  })
+                    })
+                    .catch((err) => {
+                      console.log(err)
+                      setViewLoading(false);
+                    })
+              }
             }
-          }
           ]
         );
       }
@@ -379,20 +395,26 @@ const EditCategory = ({ route }) => {
           <View style={styles.row}>
             <View style={styles.row1}>
               <View style={styles.Wbg}>
-                <Text style={styles.Wtext}>{CategoryItem.name.charAt(0).toUpperCase()}</Text>
+                <Text style={styles.Wtext}>{categoryName.charAt(0).toUpperCase()}</Text>
               </View>
-              <Text style={styles.Wifetext}>{CategoryItem.name}</Text>
+              <TextInput style={styles.Wifetext}
+                value={categoryName}
+                onChangeText={(e) => { onChangeMaincategory(e) }}
+              />
             </View>
             <TouchableOpacity style={styles.addmancategory} onPress={(e) => { SubCategoryaddClick(e) }}>
               <AntDesign name="pluscircle" size={21} color="green" />
             </TouchableOpacity>
           </View>
           {
-            CategoryItem.subCategoryModelList != null ?
-              CategoryItem.subCategoryModelList.map((item, index) => (
+            subCategoriesList != null ?
+              subCategoriesList.map((item, index) => (
                 <View style={styles.row3} key={item._id}>
                   <View style={styles.row1}>
-                    <Text style={styles.WifeSubtext}>{item.name}</Text>
+                    <TextInput style={styles.WifeSubtext}
+                      value={item.name}
+                      onChangeText={(e) => { onChangeSubcategory(e, item._id) }} />
+                    {/* {item.name}</Text> */}
                   </View>
                   <TouchableOpacity style={styles.addmancategory} onPress={(e) => { RemovedSubCategory(index) }}>
                     <AntDesign name="minuscircle" size={21} color="red" />
@@ -606,7 +628,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   row: {
-    padding: 15,
+    paddingHorizontal: 15,
+    paddingVertical: 5,
     flexDirection: 'row',
     alignItems: 'center',
     borderBottomColor: Color.black,

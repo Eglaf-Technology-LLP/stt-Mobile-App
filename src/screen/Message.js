@@ -56,7 +56,7 @@ const Message = ({ route }) => {
             }, 10000);
             setintervalobj(interval1)
         });
-        return () => clearInterval(interval1);
+        return () => clearInterval(interval);
     }, [])
     const [Productchat, setProductchat] = useState([]);
     const [Allchatmessage, setAllchatmessage] = useState([]);
@@ -67,6 +67,7 @@ const Message = ({ route }) => {
 
 
     const scrollViewRef = useRef();
+    const [contentChange, setcontentChange] = useState('')
 
     const backButtonClick = () => {
         clearInterval(interval);
@@ -85,6 +86,7 @@ const Message = ({ route }) => {
         popoverAnchorRect,
     } = usePopover();
     const Getchatlistbyroomid = async () => {
+        setcontentChange('')
         if (user !== null && user !== "" && user !== undefined) {
             setViewLoading(true);
             await getallchatmessage(user?.id, roomId, auth0Tokeninfo?.accessToken)
@@ -163,6 +165,9 @@ const Message = ({ route }) => {
                 })
         }
     }
+    const ScrollViewChanges = () => {
+        setcontentChange(() => scrollViewRef.current.scrollToEnd({ animated: true }))
+    }
     return (
         <Provider>
             <SafeAreaView style={MainStyle.safeAreaView}>
@@ -234,8 +239,12 @@ const Message = ({ route }) => {
                         </Popover>
                     </View>
                 </View>
-                <ScrollView ref={scrollViewRef}
-                    onContentSizeChange={() => scrollViewRef.current.scrollToEnd({ animated: true })}>
+                <ScrollView
+
+                    ref={scrollViewRef}
+                    onContentSizeChange={contentChange}
+                // onContentSizeChange={() => scrollViewRef.current.scrollToEnd({ animated: true })}
+                >
                     {Allchatmessage.length > 0 && !viewLoading ?
                         Allchatmessage.map((item, i) => (
                             <View key={i}>
@@ -278,6 +287,7 @@ const Message = ({ route }) => {
                             onChange={(e) => {
                                 setdescription(e.nativeEvent.text)
                                 setdescriptionError('')
+                                setcontentChange(() => scrollViewRef.current.scrollToEnd({ animated: true }))
                             }}
                         />
                     </View>

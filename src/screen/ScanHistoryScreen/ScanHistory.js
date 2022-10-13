@@ -117,6 +117,32 @@ const ScanHistory = ({ navigation }) => {
     }
   };
 
+  const onPressShare = async (items) => {
+    console.log("items =", items)
+    let temp =[]
+    { items.map((item)=>{
+       temp.push(item.url)
+    })}
+    try {
+    //  { items.map((item)=>{
+      const result = await Share.share({
+        message: temp,
+      });
+  // })}
+      if (result.action === Share.sharedAction) {
+        if (result.activityType) {
+          // shared with activity type of result.activityType
+        } else {
+          // shared
+        }
+      } else if (result.action === Share.dismissedAction) {
+        // dismissed
+      }
+    } catch (error) {
+      alert(error.message);
+    }
+  };
+
   //   search
   const searchHeaderRef = React.useRef(null);
   const [ProductData, setProductData] = useState([]);
@@ -257,7 +283,24 @@ const ScanHistory = ({ navigation }) => {
     setscandata(null)
     setdeletevisible(false)
   }
+  const [selected, setSelected] = React.useState(new Map());
+  const [SelectedElement, setSelectedElement] = React.useState([]);
+  console.log("SelectedElement", SelectedElement)
+  console.log("selected", selected)
+  const MultipleSelection = React.useCallback(
+    id => {
+      const newSelected = new Map(selected);
+      newSelected.set(id, !selected.get(id));
 
+      setSelected(newSelected);
+    },
+    [selected],
+  );
+  const selectedElement = (item) => {
+    let temp = [...SelectedElement]
+    temp.push(item)
+    setSelectedElement(temp)
+  }
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
       <Loader visible={viewLoading} />
@@ -309,8 +352,17 @@ const ScanHistory = ({ navigation }) => {
                 <>
                   {items?.qrCodeScanHistoryList.length && items?.qrCodeScanHistoryList !== null ?
                     <>
-                      <View style={styles.HeaderTitle} key={"Date" + i}>
-                        <Text style={styles.LabelText}>{(moment(items?.currentDate).calendar()).split("at")[0]}</Text>
+                      <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
+                        <View style={styles.HeaderTitle} key={"Date" + i}>
+                          <Text style={styles.LabelText}>{(moment(items?.currentDate).calendar()).split("at")[0]}</Text>
+                        </View>
+                        <View>
+                          <TouchableOpacity style={styles.iconcontainer}
+                            onPress={() => { onPressShare(SelectedElement); }}>
+                            <FontAwesome name="share-alt" size={18} color={Color.greybtn} />
+                            <Text style={styles.text}>Share</Text>
+                          </TouchableOpacity>
+                        </View>
                       </View>
 
                       <View style={styles.SimilarData} key={"item" + i}>
@@ -339,6 +391,9 @@ const ScanHistory = ({ navigation }) => {
                                 navigation.navigate('AddNew', { CItem, Subitem });
                               }}
                               OnHeartClick={() => { OnHeartClick(item); }}
+                              selected={!!selected.get(item._id)}
+                              selection={(id) => { MultipleSelection(id) }}
+                              selectedelement={selectedElement}
                             />
                           )}
                           keyExtractor={({ item }, index) => index.toString()}
@@ -751,6 +806,22 @@ const styles = StyleSheet.create({
     marginHorizontal: 15,
     elevation: 3,
     borderRadius: 10,
+  },
+  text: {
+    fontSize: 15,
+    fontFamily: 'Poppins-Regular',
+    color: Color.themeblack,
+    lineHeight: 20,
+    marginLeft: 15,
+  },
+  iconcontainer: {
+    flexDirection: 'row',
+    alignItems: "center",
+    marginHorizontal: 15,
+    padding: 8,
+    marginBottom: 8,
+    backgroundColor: Color.gray,
+    borderRadius: 10
   },
 });
 

@@ -79,39 +79,49 @@ const MainCategory = ({ route }) => {
     });
     return unsubscribe;
   }, []);
+  const UnselectAllSubCtegory = () => {
+    let AllSubCategorylist = [...subCategoryList];
+     AllSubCategorylist.map((items) => {
+      items.isDeleted = false;
+      setSubCategoryList(AllSubCategorylist)
+    });
+    setProductData(allProductData)
+  }
   const handellsubcategory = (item) => {
     console.log("Item=>", item)
-    let subCategoryIds = [...selectedSubCategoryList];
-    let AllSubCategorylist = [...subCategoryList];
-    AllSubCategorylist.map((items) => {
-      if (items._id === item) {
-        if (items.isDeleted === true) {
-          subCategoryIds.pop(items._id);
-          items.isDeleted = false;
-        } else {
-          subCategoryIds.push(items._id);
-          items.isDeleted = true;
-        }
-      }
-    });
-    let temp = AllSubCategorylist.filter(x => x.isDeleted === true);
-    console.log("temp=>", temp)
-    if (temp.length>0) {
-      let allproduct = [];
-      temp.forEach(tempitem => {
-        for (let index = 0; index < tempitem?.articleProductList.length; index++) {
-          const element = tempitem?.articleProductList[index];
-          allproduct.push(element)
+    if (item !== null && item !== undefined && item !== "") {
+      let subCategoryIds = [...selectedSubCategoryList];
+      let AllSubCategorylist = [...subCategoryList];
+      AllSubCategorylist.map((items) => {
+        if (items._id === item) {
+          if (items.isDeleted === true) {
+            subCategoryIds.pop(items._id);
+            items.isDeleted = false;
+          } else {
+            subCategoryIds.push(items._id);
+            items.isDeleted = true;
+          }
         }
       });
-      console.log("allproduct=>", allproduct)
-      setProductData(allproduct)
-      setSubCategoryList(AllSubCategorylist)
+      let temp = AllSubCategorylist.filter(x => x.isDeleted === true);
+      console.log("temp=>", temp)
+      if (temp.length > 0) {
+        let allproduct = [];
+        temp.forEach(tempitem => {
+          for (let index = 0; index < tempitem?.articleProductList.length; index++) {
+            const element = tempitem?.articleProductList[index];
+            allproduct.push(element)
+          }
+        });
+        console.log("allproduct=>", allproduct)
+        setProductData(allproduct)
+        setSubCategoryList(AllSubCategorylist)
+      }
+      else {
+        setProductData(allProductData)
+      }
     }
-    else {
-      setProductData(allProductData)
     }
-  }
 
   const GetProductList = () => {
     setProductData();
@@ -301,7 +311,7 @@ const MainCategory = ({ route }) => {
           </View>
           {SearchProductDate !== null && SearchProductDate !== undefined && SearchProductDate !== "" ?
             <View style={styles.alignSpace2}>
-              <Ripple style={styles.complainbtn}>
+              <Ripple style={styles.complainbtn} onPress={() => UnselectAllSubCtegory()}>
                 <Badge style={styles.bggrey}>{SearchProductDate?.categoryProductTotalCount}</Badge>
                 <Text style={styles.complaintitletext}>{SearchProductDate?.name}</Text>
               </Ripple>
@@ -335,9 +345,9 @@ const MainCategory = ({ route }) => {
                 <SavedProductItem
                   item={item}
                   onProductClick={OnClickMystuff_Detail}
-                  onAlarmClick={(Productid,CItem,Subitem) => {
+                  onAlarmClick={(Productid, CItem, Subitem) => {
                     console.log("Productidzdfsfgd", Productid)
-                    navigation.navigate('AddMyReminders', { Productid,CItem,Subitem});
+                    navigation.navigate('AddMyReminders', { Productid, CItem, Subitem });
                   }}
                   onEditClick={OnClickMyStuff_Edit}
                   // OnHeartClick={

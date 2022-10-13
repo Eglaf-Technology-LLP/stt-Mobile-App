@@ -147,7 +147,7 @@ const DrawerContent = ({ props, route }) => {
           <Divider />
           <List.Section style={styles.ml10}>
             <List.Item
-              title="My Notifications"
+              title="My Inbox"
               titleStyle={styles.NewTitle}
               left={props => (
                 <View>

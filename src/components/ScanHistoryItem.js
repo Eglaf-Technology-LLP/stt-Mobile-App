@@ -39,7 +39,7 @@ export const ScanHistoryItem = props => {
     // };
 
     const navigation = useNavigation();
-    const { item, onPressdelete, onscanClick, onPressedit, onPressShare, onPressSave, onClose, OnHeartClick } = props;
+    const { item, onPressdelete, onscanClick, onPressedit, onPressShare, onPressSave, onClose, OnHeartClick, selection,selected ,selectedelement} = props;
     // console.log("Iten45=>", item)
     const {
         openPopover,
@@ -54,8 +54,13 @@ export const ScanHistoryItem = props => {
         <Pressable
             android_ripple={{ color: Color.gray }}
             onPress={onscanClick}
-
-            style={styles.qrcodemaincontainer}>
+            onLongPress={()=>{selection(item._id),selectedelement(item)}}
+            style={[styles.qrcodemaincontainer,{ backgroundColor: selected ? 'lightblue' : 'white'}]}
+            // style={[
+            //     styles.item,
+            //     { backgroundColor: selected ? '#6e3b6e' : '#f9c2ff' },
+            //   ]}
+            >
 
             <View style={[styles.qricon]}>
                 <MaterialCommunityIcons name="qrcode" size={20} color="black" />
@@ -209,8 +214,9 @@ const styles = StyleSheet.create({
     qrcodemaincontainer: {
         flexDirection: 'row',
         alignItems: 'center',
-        paddingVertical: 10,
-        borderRadius: 20,
+        marginVertical: 5,
+        paddingVertical:5,
+        borderRadius: 10,
     },
 
 

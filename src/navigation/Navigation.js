@@ -16,6 +16,7 @@ import QRCodeScannerScreen from '../screen/QRCodeScannerScreen';
 import Message from '../screen/Message';
 import Login from '../screen/Login/login'
 import Logout from '../screen/Login/Logout'
+// import MyCategory from '../screen/CategoryScreens/MyCategory';
 const Stack = createStackNavigator();
 const Drawer = createDrawerNavigator();
 
@@ -40,7 +41,7 @@ const Navigation = () => {
           <Stack.Screen name="Registration" component={Registration} />
           <Stack.Screen name="Registration2" component={Registration2} />
           <Stack.Screen name="InAppRegistration" component={InAppRegistration} />
-          {/* <Stack.Screen name="ScanScreen" component={ScanScreen} /> */}
+          {/* <Stack.Screen name="MyCategory" component={MyCategory} /> */}
           {/* <Stack.Screen name="Message" component={Message} /> */}
           {/* <Stack.Screen
             name="QRCodeScannerScreen"

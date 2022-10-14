@@ -48,6 +48,7 @@ import { Color, SIZES } from '../../constants/Constants';
 import { deleteQrCodeScanHistory, getallQrCodeScanhistory, updateQrCodeScanHistoryIsWishList, updateQrCodeScanHistoryhistoryName } from '../../app/Api/ScanHistoryApi/api';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
+import { baseURL } from '../../../config';
 import moment from 'moment';
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
@@ -119,28 +120,45 @@ const ScanHistory = ({ navigation }) => {
 
   const onPressShare = async (items) => {
     console.log("items =", items)
-    let temp =[]
-    { items.map((item)=>{
-       temp.push(item.url)
-    })}
-    try {
-    //  { items.map((item)=>{
-      const result = await Share.share({
-        message: temp,
-      });
-  // })}
-      if (result.action === Share.sharedAction) {
-        if (result.activityType) {
-          // shared with activity type of result.activityType
-        } else {
-          // shared
-        }
-      } else if (result.action === Share.dismissedAction) {
-        // dismissed
-      }
-    } catch (error) {
-      alert(error.message);
+    let temp = []
+    {
+      items.map((item) => {
+        temp.push(item.url)
+      })
     }
+    const shareOptions = {
+      title: 'Share multiple files example',
+      urls: temp,
+      failOnCancel: false,
+    };
+    try {
+      // const ShareResponse = await 
+      Share.open(shareOptions);
+      // setResult(JSON.stringify(ShareResponse, null, 2));
+    } catch (error) {
+      console.log('Error =>', error);
+      // setResult('error: '.concat(getErrorString(error)));
+    }
+    // try {
+    //   {
+    //     items.map(async (item) => {
+    //       const result = await Share.share({
+    //         message: item.url,
+    //       });
+    //     })
+    //   }
+    //   if (result.action === Share.sharedAction) {
+    //     if (result.activityType) {
+    //       // shared with activity type of result.activityType
+    //     } else {
+    //       // shared
+    //     }
+    //   } else if (result.action === Share.dismissedAction) {
+    //     // dismissed
+    //   }
+    // } catch (error) {
+    //   alert(error.message);
+    // }
   };
 
   //   search
@@ -157,7 +175,6 @@ const ScanHistory = ({ navigation }) => {
           setViewLoading(false);
           if (res.data !== null) {
             let Data = res.data?.sort((a, b) => Date.parse(a?.currentDate) - Date.parse(b?.currentDate)).reverse()
-
             setProductData(Data)
           }
 
@@ -260,7 +277,8 @@ const ScanHistory = ({ navigation }) => {
     let Url = items?.url;
     let SID = items?._id;
     let UrlName = items?.historyName
-    navigation.navigate('ScanDetail', { SID: SID, Url: Url, UrlName: UrlName });
+    let ScanImage = baseURL + items?.scanImage
+    navigation.navigate('ScanDetail', { SID: SID, Url: Url, UrlName: UrlName, ScanImage: ScanImage });
   }
 
   const showModalEdit = (items) => {
@@ -284,7 +302,7 @@ const ScanHistory = ({ navigation }) => {
     setdeletevisible(false)
   }
   const [selected, setSelected] = React.useState(new Map());
-  const [SelectedElement, setSelectedElement] = React.useState([]);
+  const [SelectedElement, setSelectedElement] = React.useState('');
   console.log("SelectedElement", SelectedElement)
   console.log("selected", selected)
   const MultipleSelection = React.useCallback(
@@ -297,9 +315,26 @@ const ScanHistory = ({ navigation }) => {
     [selected],
   );
   const selectedElement = (item) => {
+    console.log("itemobj=>", item)
     let temp = [...SelectedElement]
-    temp.push(item)
-    setSelectedElement(temp)
+    if (temp.length <= 0) {
+      temp.push(item)
+      setSelectedElement(temp)
+
+    }
+    else {
+      temp.map((itemobj) => {
+        console.log("itemobjobj=>", itemobj)
+        if (itemobj?._id !== item._id) {
+          temp.push(item)
+          setSelectedElement(temp)
+        }
+        else {
+          temp.pop(itemobj)
+          setSelectedElement(temp)
+        }
+      })
+    }
   }
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
@@ -314,7 +349,7 @@ const ScanHistory = ({ navigation }) => {
               <Text style={styles.headertext}>Scan History</Text>
             </View>
             <View>
-              <TouchableOpacity
+              {/* <TouchableOpacity
                 style={styles.filterbtn}
                 ref={touchableRef}
                 onPress={openPopover}>
@@ -343,7 +378,7 @@ const ScanHistory = ({ navigation }) => {
                   <Feather name="wifi" size={18} color={Color.themepink} />
                   <Text style={styles.filter1}>Wifi</Text>
                 </TouchableOpacity>
-              </Popover>
+              </Popover> */}
             </View>
           </View>
           <View>

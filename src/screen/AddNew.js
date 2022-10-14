@@ -667,6 +667,7 @@ const AddNew = ({ route }) => {
                 setViewLoading(true);
                 getMystuffByID(user?.id, ProductIDObj, auth0Tokeninfo?.accessToken)
                     .then((res) => {
+                        console.log("res.data",res?.data)
                         setProductDetails(res.data)
                         setStuffName(res.data?.articleName)
                         setCItem1(res.data?.categorydetail)
@@ -716,29 +717,29 @@ const AddNew = ({ route }) => {
                 "remarks": StuffRemark,
                 "purchaseDate": finalStuffPurchaseDate,
                 "warrantyExpiryDate": finalStuffExpiryDate,
-                "isAlarmSet": false,
-                "isArticleChatDisplay": true,
-                "isArticleDescriptionDisplay": true,
-                "isArticleDistanceDisplay": true,
-                "isArticleDocumentDisplay": true,
-                "isArticleImageDisplay": true,
-                "isArticleTypeDisplay": true,
-                "isArticleVideoDisplay": true,
-                "isArticleWebLinkDisplay": true,
-                "isCertificateDisplay": true,
-                "isCustomerWallet": true,
-                "isDeleted": false,
-                "isEnableMadeIndisplay": true,
-                'isLabelDisplay': true,
-                "isNameAndCatDisplay": true,
-                "isPriceDisplay": true,
-                "isProduct": true,
-                "isPublished": true,
-                "isRelatedProductDisplay": true,
-                "isSKUDisplay": true,
-                "isShortDescriptionDisplay": true,
-                "isSizeTabelDisplay": true,
-                "isTravelDistanceEnable": true,
+                "isAlarmSet": ProductDetails.isAlarmSet,
+                // "isArticleChatDisplay": true,
+                // "isArticleDescriptionDisplay": true,
+                // "isArticleDistanceDisplay": true,
+                // "isArticleDocumentDisplay": true,
+                // "isArticleImageDisplay": true,
+                // "isArticleTypeDisplay": true,
+                // "isArticleVideoDisplay": true,
+                // "isArticleWebLinkDisplay": true,
+                // "isCertificateDisplay": true,
+                // "isCustomerWallet": true,
+                // "isDeleted": false,
+                // "isEnableMadeIndisplay": true,
+                // 'isLabelDisplay': true,
+                // "isNameAndCatDisplay": true,
+                // "isPriceDisplay": true,
+                // "isProduct": true,
+                // "isPublished": true,
+                // "isRelatedProductDisplay": true,
+                // "isSKUDisplay": true,
+                // "isShortDescriptionDisplay": true,
+                // "isSizeTabelDisplay": true,
+                // "isTravelDistanceEnable": true,
             }
             updateMyStuff(user?.id, Articlemodel, ProductObj, auth0Tokeninfo?.accessToken)
                 .then((res) => {
@@ -1119,7 +1120,7 @@ const AddNew = ({ route }) => {
                                                 onChangeText={(e) => { OnchangStuffName(e) }}
                                                 placeholder="Plus Yellow Printed Shirt"
                                                 style={styles.categorytextbox}
-                                                maxLength={15}
+                                                maxLength={30}
                                             />
                                             <TouchableOpacity style={styles.qrcodeIcon}
                                                 onPress={() => {

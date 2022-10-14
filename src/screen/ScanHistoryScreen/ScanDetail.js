@@ -58,6 +58,7 @@ import { getMystuffByID, updatemyMyWishList } from '../../app/Api/MyStuffApi/api
 import { Color, SIZES } from '../../constants/Constants';
 // import { createQrCodeScanhistory } from '../app/Api/ScanHistoryApi/api';
 import { createQrCodeScanhistory, getByIDQrCodeScanhistory, getQrcodestring, updateQrCodeScanhistory, updateQrCodeScanHistoryhistoryName, updateQrCodeScanHistoryIsWishList, getProductarticleCombination } from '../../app/Api/ScanHistoryApi/api';
+import { baseURL } from '../../../config';
 
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
@@ -371,6 +372,10 @@ const ScanDetail = ({ route }) => {
           })
       }
     }
+    else{
+      ToastAndroid.show("This QrCode ThirdParty QrCode", ToastAndroid.LONG);
+      navigation.navigate('AddNew', { });
+    }
 
   }
 
@@ -489,29 +494,14 @@ const ScanDetail = ({ route }) => {
                   style={styles.qrimage}
                 />
 
-                {/* <QRCode
-                value={Url}
-                logoSize={120}
-                style={styles.qrimage}
-              /> */}
               </View>
               :
               <View style={styles.qrcontainer}>
                 <Image
                   source={require('../../assets/Images/qr.png')}
+                  // source={{ uri: baseURL + Qrcodescannerdetails?.scanImage }}
                   style={styles.qrimage}
                 />
-
-                {/* <Image
-                 source={{ uri: Platform.OS === 'ios' ? ScanImage : ScanImage }}
-                 style={styles.qrimage}
-               /> */}
-
-                {/* <QRCode
-                value={Url}
-                 logoSize={120}
-                 style={styles.qrimage}
-              /> */}
               </View>}
             {/* : <></>} */}
           </View>

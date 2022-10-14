@@ -75,6 +75,7 @@ const Message = ({ route }) => {
 
     }
     const infopage = (ProductID) => {
+        console.log('ProductId=>',ProductID)
         clearInterval(interval);
         navigation.navigate('Mystuff_Detail', { ProductID });
     }

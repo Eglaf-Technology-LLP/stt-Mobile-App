@@ -112,12 +112,12 @@ const Notification = ({ route }) => {
                 })
         }
     }
-    const Deletechat = async (ChatId) => {
+    const Deletechat = async (FormId, ToId) => {
         setVisible1(false)
-        console.log('chatId=>', ChatId)
-        if (ChatId !== null && ChatId !== undefined && ChatId !== "") {
+        console.log('chatId=>', FormId)
+        if ((FormId !== null && FormId !== undefined && FormId !== "") && (ToId !== null && ToId !== undefined && ToId !== "")) {
             setViewLoading(true);
-            await deleteChat(user?.id, ChatId, auth0Tokeninfo?.accessToken)
+            await deleteChat(user?.id, FormId, ToId, auth0Tokeninfo?.accessToken)
                 .then((res) => {
                     console.log("resProductchatDelete", res.data)
                     if (responseType === 'Success') {
@@ -172,7 +172,7 @@ const Notification = ({ route }) => {
                                         GotoMessage(item);
                                     }}
                                     ondeletepress={(item) => {
-                                        showModal(item);
+                                        showModal(item?.chatMessageDetail);
                                         console.log("item=>", item)
                                     }} />
                             )}
@@ -197,7 +197,7 @@ const Notification = ({ route }) => {
                             <Button style={styles.canclebtn} onPress={hideModal}>
                                 <Text style={styles.textcolor}>Cancel</Text>
                             </Button>
-                            <Button style={styles.okbtn} onPress={() => { hideModal, Deletechat(chatId._id) }} >
+                            <Button style={styles.okbtn} onPress={() => { hideModal, Deletechat(chatId?.fromUserCompanyId, chatId?.toUserCompanyId) }} >
                                 <Text style={styles.textcolor}>OK</Text>
                             </Button>
                         </View>

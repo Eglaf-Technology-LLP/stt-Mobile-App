@@ -64,6 +64,7 @@ import
 MediaControls, { PLAYER_STATES }
   from 'react-native-media-controls';
 import RelatedProduct from './RelatedProduct';
+import { color } from 'react-native-reanimated';
 const Product_Detail = ({ navigation, route }) => {
   const { width } = useWindowDimensions();
   const [copiedText, setCopiedText] = useState('')
@@ -103,6 +104,7 @@ const Product_Detail = ({ navigation, route }) => {
   const [Expanded, setExpanded] = useState(true);
   const [expanded, setexpanded] = useState(false);
   const [expanded0, setexpanded0] = useState(true);
+  const [CertificateExpanded, setCertificateExpanded] = useState(false)
   const handlePress = (index) => {
     if (index === 0) {
       setexpanded0(!expanded0),
@@ -122,6 +124,15 @@ const Product_Detail = ({ navigation, route }) => {
     else {
       setexpandedDocument(!expandedDocument)
     }
+  };
+  const handlePressCertificate = () => {
+    setCertificateExpanded(!CertificateExpanded)
+  };
+  const [toggleValue, setToggleValue] = useState(-1);
+  const toggleHandler = (index) => {
+
+    index === toggleValue ? setToggleValue(-1) :
+      setToggleValue(index);
   };
   const [expandedLink, setexpandedLink] = useState(false);
   const [expandedLink0, setexpandedLink0] = useState(true);
@@ -844,9 +855,12 @@ const Product_Detail = ({ navigation, route }) => {
                             ProductDetails?.aarticleProductSegment !== null ?
                               ProductDetails?.aarticleProductSegment.map((ListDetails, index) => (
                                 <List.Accordion
+                                  eventKey={index}
                                   title={ListDetails.title}
-                                  style={[styles.ExpandBox, styles.mb10]}
-                                  titleStyle={styles.ExpandTitle}
+                                  style={[styles.ExpandBox, styles.mb10,{borderColor: toggleValue===index?'#00acac':Color.black},{borderWidth: toggleValue===index?2:0}]}
+                                  titleStyle={[styles.ExpandTitle,{color:toggleValue===index?'#00acac':Color.black}]}
+                                  expanded={toggleValue !== index ? false : true}
+                                  onPress={() => toggleHandler(index)}
                                 >
                                   {ListDetails.isArticleSegmentImageDisplay === true ?
                                     <View style={styles.center1}>
@@ -905,10 +919,12 @@ const Product_Detail = ({ navigation, route }) => {
                                       <View style={styles.mb10}>
                                         <List.Accordion
                                           title="Know more"
-                                          style={styles.ExpandSubBox}
+                                          // style={styles.ExpandSubBox}
+                                          style={[styles.ExpandSubBox, { borderColor: index === 0 ? expanded0 === true ? '#888' : Color.black : expanded === true ? '#888' : Color.black }, { borderWidth: index === 0 ? expanded0 === true ? 2 : 0 : expanded === true ? 2 : 0 }]}
                                           expanded={index === 0 ? expanded0 : expanded}
                                           onPress={() => handlePress(index)}
-                                          titleStyle={styles.ExpandSubTitle}>
+                                          // titleStyle={styles.ExpandSubTitle}>
+                                          titleStyle={[styles.ExpandSubTitle, { color: index === 0 ? expanded0 === true ? '#888' : Color.black : expanded === true ? '#888' : Color.black }]}>
                                           <View style={styles.KnowMoreWraper}>
                                             <View style={styles.KnowMoreRow}>
                                               {
@@ -962,10 +978,12 @@ const Product_Detail = ({ navigation, route }) => {
                                       <View style={styles.mb10}>
                                         <List.Accordion
                                           title="Read further"
-                                          style={styles.ExpandSubBox}
+                                          // style={styles.ExpandSubBox}
+                                          style={[styles.ExpandSubBox, { borderColor: index === 0 ? expandedDocument0 === true ? '#888' : Color.black : expandedDocument === true ? '#888' : Color.black }, { borderWidth: index === 0 ? expandedDocument0 === true ? 2 : 0 : expandedDocument === true ? 2 : 0 }]}
                                           expanded={index === 0 ? expandedDocument0 : expandedDocument}
                                           onPress={() => handlePressDocument(index)}
-                                          titleStyle={styles.ExpandSubTitle}>
+                                          // titleStyle={styles.ExpandSubTitle}>
+                                          titleStyle={[styles.ExpandSubTitle, { color: index === 0 ? expandedDocument0 === true ? '#888' : Color.black : expandedDocument === true ? '#888' : Color.black }]}>
                                           <View style={styles.ExploreWraper}>
                                             <View style={[styles.KnowMoreRow, { justifyContent: 'space-between' }]}>
                                               {
@@ -1000,10 +1018,10 @@ const Product_Detail = ({ navigation, route }) => {
                                       <View style={styles.mb10}>
                                         <List.Accordion
                                           title="Explore further"
-                                          style={styles.ExpandSubBox}
+                                          style={[styles.ExpandSubBox, { borderColor: index === 0 ? expandedLink0 === true ? '#888' : Color.black : expandedLink === true ? '#888' : Color.black }, { borderWidth: index === 0 ? expandedLink0 === true ? 2 : 0 : expandedLink === true ? 2 : 0 }]}
                                           expanded={index === 0 ? expandedLink0 : expandedLink}
                                           onPress={() => handlePressLink(index)}
-                                          titleStyle={styles.ExpandSubTitle}>
+                                          titleStyle={[styles.ExpandSubTitle, { color: index === 0 ? expandedLink0 === true ? '#888' : Color.black : expandedLink === true ? '#888' : Color.black }]}>
                                           <View style={styles.AllLinksWrapper}>
                                             {
                                               ListDetails.articleExternalLinkList !== null ?
@@ -1047,9 +1065,10 @@ const Product_Detail = ({ navigation, route }) => {
                           <View style={styles.mb10}>
                             <List.Accordion
                               title="Certificates"
-                              style={styles.ExpandBox}
-                              titleStyle={styles.ExpandTitle}>
-
+                              style={[styles.ExpandBox, { borderColor: CertificateExpanded === true ? '#00acac' : 'white' }, { borderWidth: CertificateExpanded === true ? 2 : 0 }]}
+                              expanded={CertificateExpanded}
+                              onPress={() => { handlePressCertificate() }}
+                              titleStyle={[styles.ExpandTitle, { color: CertificateExpanded === true ? '#00acac' : Color.black }]}>
                               <View style={styles.CertyWraper}>
 
                                 <View style={styles.CertyRow}>

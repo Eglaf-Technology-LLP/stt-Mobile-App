@@ -10,10 +10,10 @@ import {
   SearchBar,
   TextInput,
   Dimensions,
-  Share,
+  // Share,
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
-
+import Share from 'react-native-share';
 // styles
 import MainStyle from '../../Style/Styles';
 // iconsList
@@ -101,8 +101,8 @@ const ScanHistory = ({ navigation }) => {
   const onShare = async (items) => {
     console.log("items =", items)
     try {
-      const result = await Share.share({
-        message: items,
+      const result = await Share.open({
+        url: items,
       });
       if (result.action === Share.sharedAction) {
         if (result.activityType) {
@@ -126,39 +126,20 @@ const ScanHistory = ({ navigation }) => {
         temp.push(item.url)
       })
     }
-    const shareOptions = {
-      title: 'Share multiple files example',
-      urls: temp,
-      failOnCancel: false,
-    };
+    console.log("temp=>",temp)
     try {
-      // const ShareResponse = await 
-      Share.open(shareOptions);
-      // setResult(JSON.stringify(ShareResponse, null, 2));
+      const result = await Share.open({
+        urls: temp,
+      });
+      if (result.action === Share.sharedAction) {
+        if (result.activityType) {
+        } else {
+        }
+      } else if (result.action === Share.dismissedAction) {
+      }
     } catch (error) {
-      console.log('Error =>', error);
-      // setResult('error: '.concat(getErrorString(error)));
+      alert(error.message);
     }
-    // try {
-    //   {
-    //     items.map(async (item) => {
-    //       const result = await Share.share({
-    //         message: item.url,
-    //       });
-    //     })
-    //   }
-    //   if (result.action === Share.sharedAction) {
-    //     if (result.activityType) {
-    //       // shared with activity type of result.activityType
-    //     } else {
-    //       // shared
-    //     }
-    //   } else if (result.action === Share.dismissedAction) {
-    //     // dismissed
-    //   }
-    // } catch (error) {
-    //   alert(error.message);
-    // }
   };
 
   //   search
@@ -392,11 +373,13 @@ const ScanHistory = ({ navigation }) => {
                           <Text style={styles.LabelText}>{(moment(items?.currentDate).calendar()).split("at")[0]}</Text>
                         </View>
                         <View>
-                          <TouchableOpacity style={styles.iconcontainer}
-                            onPress={() => { onPressShare(SelectedElement); }}>
-                            <FontAwesome name="share-alt" size={18} color={Color.greybtn} />
-                            <Text style={styles.text}>Share</Text>
-                          </TouchableOpacity>
+                          {SelectedElement.length > 0 ?
+                            <TouchableOpacity style={styles.iconcontainer}
+                              onPress={() => { onPressShare(SelectedElement); }}>
+                              <FontAwesome name="share-alt" size={18} color={Color.greybtn} />
+                              <Text style={styles.text}>Share</Text>
+                            </TouchableOpacity>
+                            : <></>}
                         </View>
                       </View>
 

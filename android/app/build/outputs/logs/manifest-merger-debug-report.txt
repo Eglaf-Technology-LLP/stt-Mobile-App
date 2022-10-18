@@ -25,6 +25,7 @@ MERGED from [:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App
 MERGED from [:react-native-permissions] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-permissions\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-9:12
 MERGED from [:react-native-safe-area-context] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-safe-area-context\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-9:12
 MERGED from [:react-native-screens] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-screens\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-9:12
+MERGED from [:react-native-share] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-share\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-21:12
 MERGED from [:react-native-vector-icons] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-vector-icons\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-9:12
 MERGED from [:react-native-video] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-video\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-9:12
 MERGED from [:react-native-youtube] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-youtube\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:2:1-9:12
@@ -216,6 +217,8 @@ MERGED from [:react-native-auth0] D:\github\SttLatest\stt-Mobile-App\node_module
 MERGED from [:react-native-auth0] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-auth0\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:24:5-47:19
 MERGED from [:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:17:5-31:19
 MERGED from [:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:17:5-31:19
+MERGED from [:react-native-share] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-share\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:9:5-19:19
+MERGED from [:react-native-share] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-share\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:9:5-19:19
 MERGED from [:rn-fetch-blob] D:\github\SttLatest\stt-Mobile-App\node_modules\rn-fetch-blob\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:33:5-43:19
 MERGED from [:rn-fetch-blob] D:\github\SttLatest\stt-Mobile-App\node_modules\rn-fetch-blob\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:33:5-43:19
 MERGED from [com.facebook.react:react-native:0.66.4] C:\Users\pande\.gradle\caches\transforms-3\7403ebe5571a2ce5a6a5fc9876af4814\transformed\jetified-react-native-0.66.4\AndroidManifest.xml:9:5-20
@@ -345,6 +348,8 @@ MERGED from [:react-native-safe-area-context] D:\github\SttLatest\stt-Mobile-App
 MERGED from [:react-native-safe-area-context] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-safe-area-context\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
 MERGED from [:react-native-screens] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-screens\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
 MERGED from [:react-native-screens] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-screens\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
+MERGED from [:react-native-share] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-share\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
+MERGED from [:react-native-share] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-share\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
 MERGED from [:react-native-vector-icons] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-vector-icons\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
 MERGED from [:react-native-vector-icons] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-vector-icons\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
 MERGED from [:react-native-video] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-video\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:5:5-7:41
@@ -623,6 +628,16 @@ ADDED from [:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\
 		ADDED from [:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:30:13-69
 	android:name
 		ADDED from [:react-native-image-crop-picker] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-image-crop-picker\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:29:13-60
+provider#cl.json.RNShareFileProvider
+ADDED from [:react-native-share] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-share\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:10:9-18:20
+	android:grantUriPermissions
+		ADDED from [:react-native-share] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-share\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:14:13-47
+	android:authorities
+		ADDED from [:react-native-share] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-share\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:12:13-72
+	android:exported
+		ADDED from [:react-native-share] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-share\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:13:13-37
+	android:name
+		ADDED from [:react-native-share] D:\github\SttLatest\stt-Mobile-App\node_modules\react-native-share\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:11:13-55
 uses-permission#com.android.vending.CHECK_LICENSE
 ADDED from [:rn-fetch-blob] D:\github\SttLatest\stt-Mobile-App\node_modules\rn-fetch-blob\android\build\intermediates\merged_manifest\debug\AndroidManifest.xml:10:5-73
 	android:name

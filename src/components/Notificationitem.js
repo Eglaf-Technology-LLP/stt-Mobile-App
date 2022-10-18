@@ -22,6 +22,7 @@ import moment from 'moment';
 // create a component
 export const Notificationitem = props => {
     const { item, onPressMessage, onreplypress, onopenpress, ondeletepress } = props;
+    console.log('itemPraveen=>',item)
     const {
         openPopover,
         closePopover,
@@ -54,9 +55,11 @@ export const Notificationitem = props => {
                     <Text style={styles.ContentTitle}>
                         {item.name}
                     </Text>
+                    {item?.chatMessageDetail?.description!==null?
                     <Text style={styles.ContentText}>
                         {item?.chatMessageDetail?.description}
                     </Text>
+                    :<></>}
                 </View>
                 <View style={styles.Right_View}>
                     <Ripple
@@ -112,10 +115,9 @@ export const Notificationitem = props => {
             </View>
             <View style={styles.Notifi_Content}>
                 <View style={styles.Center_View}>
-                    {/* <Text style={styles.TimeText}>
-                        {moment(item.createdDate).format('DD-MM-YYYY')} {moment(item.createdDate).format('hh:mm A')}
-                    </Text> */}
+                   {item?.chatMessageDetail?.updatedDate!=='0001-01-01T00:00:00'?
                     <Text style={styles.LabelText}>{(moment(item?.chatMessageDetail?.createdDate).calendar()).split("Today at")}</Text>
+                    :<></>}
                 </View>
             </View>
         </Pressable>
@@ -218,6 +220,7 @@ const styles = StyleSheet.create({
         color: Color.black,
         fontFamily: 'Poppins-Medium',
         fontSize: 14,
+        marginTop:5
     },
     TimeText: {
         color: Color.black,
@@ -266,7 +269,7 @@ const styles = StyleSheet.create({
         width: '15%',
         marginRight: 5,
         alignItems: 'flex-start',
-        marginTop: 16,
+        marginTop: 10,
     },
     Center_View: {
         width: '75%',
@@ -276,7 +279,7 @@ const styles = StyleSheet.create({
         width: '10%',
         marginLeft: 5,
         alignItems: 'flex-end',
-        marginTop: 16,
+        marginTop: 10,
     },
 
     MainContainer: {

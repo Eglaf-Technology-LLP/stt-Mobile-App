@@ -124,6 +124,15 @@
             android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
 
         <provider
+            android:name="cl.json.RNShareFileProvider"
+            android:authorities="com.stt.rnshare.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true" >
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/share_download_paths" />
+        </provider>
+        <provider
             android:name="com.RNFetchBlob.Utils.FileProvider"
             android:authorities="com.stt.provider"
             android:exported="false"

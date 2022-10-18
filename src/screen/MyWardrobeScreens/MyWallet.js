@@ -60,7 +60,7 @@ const MyWallet = ({ navigation }) => {
   const toggleModal = () => {
     setModalVisible(!isModalVisible);
   };
-  const [value, setValue] = React.useState('first');
+  const [value, setValue] = React.useState('Alphabet');
   const {
     openPopover,
     closePopover,
@@ -82,21 +82,15 @@ const MyWallet = ({ navigation }) => {
     let ProductDataTempobj = [...filteredData]
     let ProductDataobj = [...ProductList]
     console.log("value", value)
-    if (value === "Alphabet") {
+    if (value === "Date") {
       if (ProductDataTempobj.length > 0) {
-        let Data = ProductDataTempobj?.sort((a, b) => a?.name.localeCompare(b?.name))
+        console.log("ProductDataobj=>,", ProductDataTempobj)
+        let Data = ProductDataTempobj?.sort((a, b) => { a?.updatedDate.localeCompare(b?.updatedDate) }).reverse()
+        console.log("ProductDataobj2=>,", Data)
         setProductList(Data)
       }
     }
-    else if (value === "Date") {
-      if (ProductDataTempobj.length > 0) {
-        console.log("ProductDataobj=>,", ProductDataTempobj)
-        let Data = ProductDataTempobj?.sort((a, b) => a?.updatedDate.localeCompare(b?.updatedDate)).reverse()
-        console.log("ProductDataobj2=>,", Data)
-        setProductList(Data)
-       }
-    }
-    else{
+    else {
       setProductList(ProductDataobj)
     }
     closePopover()
@@ -108,7 +102,7 @@ const MyWallet = ({ navigation }) => {
     setProductList([]);
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
-     getWalletProductList(user?.id, auth0Tokeninfo?.accessToken,)
+      getWalletProductList(user?.id, auth0Tokeninfo?.accessToken,)
         .then((res) => {
           SetIsRefresh(false)
           setViewLoading(false);
@@ -172,6 +166,7 @@ const MyWallet = ({ navigation }) => {
   }
   const onRefresh = React.useCallback(() => {
     // SetIsRefresh(true)
+    setValue('Alphabet')
     GetProductList();
   }, []);
   return (

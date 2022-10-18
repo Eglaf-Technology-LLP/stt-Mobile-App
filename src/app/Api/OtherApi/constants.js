@@ -5,7 +5,8 @@ export const UpdatemyMyWishList = 'api/ArticleProduct/AppUpdateIsWishList?id='
 export const GetByID = 'api/ArticleProduct/AppById?id='
 
 //Save my wallet
-export const GetGenericListing = 'api/GenericListing/DropdownList?categoryName='
+// export const GetGenericListing = 'api/GenericListing/DropdownList?categoryName='
+export const GetGenericListing = 'api/GenericListing/GetAllCurrencyList?categoryName='
 export const ArticleProductCreate = 'api/ArticleProduct/AppCreate'
 export const CreateSegmentList ='api/ArticleProductSegment/GenerateDefault?articleId='
 export const GetAllArticleSegmentList ='api/ArticleProductSegment?articleProductID='
@@ -13,6 +14,7 @@ export const GetAllArticleSegmentList ='api/ArticleProductSegment?articleProduct
 //Upoload file
 export const UploadFiles = 'api/FileUpload/AppCreate'
 export const DeleteUploadedFile = 'api/FileUpload/AppDelete?id='
+export const ScanImageUploadFile = 'api/FileUpload/AppCreateWithOutFileSize'
 
 //Registration App
 

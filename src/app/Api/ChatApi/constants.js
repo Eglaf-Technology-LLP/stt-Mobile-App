@@ -4,3 +4,4 @@ export const Getallchatmessage = "api/ChatMessage/AppGetChatMessageListByRoomId?
 export const Getroomid = "api/ChatMessage/GetChatMessageListByRoomId?fromUserCompanyId="
 // export const DeleteChat ="api/ChatMessage/Delete?id="
 export const DeleteChat = 'api/ChatMessage/AppDelete?fromUserCompanyId='
+export const ClearChat = 'api/ChatMessage/AppDelete?fromUserCompanyId='

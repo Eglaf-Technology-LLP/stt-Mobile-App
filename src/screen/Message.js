@@ -8,6 +8,7 @@ import {
     Text,
     Image,
     TouchableOpacity,
+    Linking
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 // Styles
@@ -26,7 +27,7 @@ import Ripple from 'react-native-material-ripple';
 import { Popover, usePopover } from 'react-native-modal-popover';
 import { useSelector } from 'react-redux'
 import { useNavigation } from '@react-navigation/native';
-import { getallchatlist, getallchatmessage, createchat } from '../app/Api/ChatApi/api';
+import { getallchatlist, getallchatmessage, createchat, clearChat } from '../app/Api/ChatApi/api';
 import { baseURL } from "../../config";
 import Loader from '../components/Loader';
 // components
@@ -60,6 +61,8 @@ const Message = ({ route }) => {
     }, [])
     const [Productchat, setProductchat] = useState([]);
     const [Allchatmessage, setAllchatmessage] = useState([]);
+    const [clearchat, setClearChat] = useState('');
+    console.log("Clearchat", clearchat)
     const [refreshing, setRefreshing] = React.useState(false);
     const [viewLoading, setViewLoading] = useState(false);
     const [description, setdescription] = useState('')
@@ -75,9 +78,17 @@ const Message = ({ route }) => {
 
     }
     const infopage = (ProductID) => {
-        console.log('ProductId=>',ProductID)
+        console.log('ProductId=>', ProductID)
         clearInterval(interval);
         navigation.navigate('Mystuff_Detail', { ProductID });
+    }
+    const handelurl = (item) => {
+        if (item.slice(0, 4) === 'http') {
+            Linking.openURL(item);
+        }
+        else {
+            Linking.openURL("https://" + item)
+        }
     }
     const {
         openPopover,
@@ -97,6 +108,12 @@ const Message = ({ route }) => {
                     setProductchat(res.data)
                     console.log("chat data =", Data)
                     setAllchatmessage(Data)
+                    if (Data.length > 0) {
+                        Data.map((item) => (
+                            console.log("item=>", item),
+                            setClearChat(item)
+                        ))
+                    }
                     console.log("resProductchat After date", Data)
                     setViewLoading(false);
                     setRefreshing(false)
@@ -169,6 +186,31 @@ const Message = ({ route }) => {
     const ScrollViewChanges = () => {
         setcontentChange(() => scrollViewRef.current.scrollToEnd({ animated: true }))
     }
+    const ClearChat = async (FormId, ToId) => {
+        console.log('chatId=>', FormId)
+        if ((FormId !== null && FormId !== undefined && FormId !== "") && (ToId !== null && ToId !== undefined && ToId !== "")) {
+            setViewLoading(true);
+            await clearChat(user?.id, FormId, ToId, auth0Tokeninfo?.accessToken)
+                .then((res) => {
+                    console.log("resProductchatDelete", res.data)
+                    if (responseType === 'Success') {
+                        Getchatlistbyroomid();
+                    }
+                    else {
+                        setRefreshing(false)
+                        setViewLoading(false);
+                    }
+                })
+                .catch((err) => {
+                    setViewLoading(false);
+                    setRefreshing(false)
+                })
+        }
+        else {
+            setViewLoading(false);
+            setRefreshing(false)
+        }
+    }
     return (
         <Provider>
             <SafeAreaView style={MainStyle.safeAreaView}>
@@ -233,9 +275,14 @@ const Message = ({ route }) => {
                                     <AntDesign name="infocirlce" size={18} color={Color.black} />
                                     <Text style={[styles.text, { color: Color.black },]}>Info</Text>
                                 </TouchableOpacity>
-
-
-
+                                <TouchableOpacity style={styles.iconcontainer}
+                                    onPress={() => {
+                                        closePopover();
+                                        ClearChat(clearchat.fromUserCompanyId, clearchat.toUserCompanyId);
+                                    }}>
+                                    <AntDesign name="message1" size={18} color={Color.black} />
+                                    <Text style={[styles.text, { color: Color.black },]}>Clear Chat</Text>
+                                </TouchableOpacity>
                             </View>
                         </Popover>
                     </View>
@@ -264,9 +311,17 @@ const Message = ({ route }) => {
                                         :
                                         <View style={styles.alignend}>
                                             <View style={styles.rightMessage}>
-                                                <Text style={styles.msgfontsizeright} selectable>
-                                                    {item.description}
-                                                </Text>
+                                                {(item.description.split('.').length - 1) === 0 ?
+                                                    <Text style={styles.msgfontsizeright} selectable>
+                                                        {item.description}
+                                                    </Text>
+                                                    : <View>
+                                                        <Text style={[styles.msgfontsizeright,{  }]}
+                                                            onPress={() => { handelurl(item.description) }}>
+                                                            {item.description}
+                                                        </Text>
+                                                    </View>
+                                                }
                                             </View>
                                             <Text style={styles.msgtime}>{moment(item.createdDate).format('hh:mm A')}</Text>
                                         </View>

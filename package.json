@@ -57,6 +57,7 @@
     "react-native-safe-area-context": "^3.3.2",
     "react-native-screens": "^3.10.1",
     "react-native-search-header": "^0.3.5",
+    "react-native-share": "^7.9.1",
     "react-native-slider": "^0.11.0",
     "react-native-svg": "^12.3.0",
     "react-native-swiper": "^1.6.0",

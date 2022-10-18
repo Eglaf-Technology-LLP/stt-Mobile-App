@@ -1,6 +1,6 @@
 import Axios from "axios";
 import { baseURL } from "../../../../config";
-import { ArticleProductCreate, DeletemyStuff, DeleteMywishlist, Getallmystuff, Getallwishlist, GetByID, GetGenericListing,UploadFiles, GetMystuffByID, UpdatemyMyWishList,CreateSegmentList,GetAllArticleSegmentList,DeleteUploadedFile,ComplaintChat } from "./constants";
+import { ArticleProductCreate, DeletemyStuff, DeleteMywishlist, Getallmystuff, Getallwishlist, GetByID, GetGenericListing, UploadFiles, GetMystuffByID, UpdatemyMyWishList, CreateSegmentList, GetAllArticleSegmentList, DeleteUploadedFile, ComplaintChat, ScanImageUploadFile } from "./constants";
 
 //My Wishlist screen
 
@@ -86,7 +86,6 @@ export const getGenericListing = async (userID, categoryName, Token) => {
         headers: {
             'Content-Type': 'application/json',
             'userCompanyID': userID,
-            'userCompanyID': userID,
             Authorization: 'Bearer ' + Token,
         }
     }
@@ -99,7 +98,7 @@ export const getGenericListing = async (userID, categoryName, Token) => {
 }
 //ArticleProduct Create
 
-export const articleProductcreate = async (body , userID, Token) => {
+export const articleProductcreate = async (body, userID, Token) => {
     var url = baseURL + ArticleProductCreate;
     const config = {
         headers: {
@@ -117,7 +116,7 @@ export const articleProductcreate = async (body , userID, Token) => {
         throw e.response
     }
 }
-export const uploadFiles = async (body , userID, Token) => {
+export const uploadFiles = async (body, userID, Token) => {
     var url = baseURL + UploadFiles;
     const config = {
         headers: {
@@ -134,8 +133,25 @@ export const uploadFiles = async (body , userID, Token) => {
         throw e.response
     }
 }
-export const createSegmentList = async (body,userID,PID,Token) => {
-    var url = baseURL + CreateSegmentList + PID ;
+export const scanImageUploadFile = async (body, userID, Token) => {
+    var url = baseURL + ScanImageUploadFile;
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+            'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
+        }
+    }
+    try {
+        const res = await Axios.post(url, body, config);
+        return res;
+
+    } catch (e) {
+        throw e.response
+    }
+}
+export const createSegmentList = async (body, userID, PID, Token) => {
+    var url = baseURL + CreateSegmentList + PID;
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -145,7 +161,7 @@ export const createSegmentList = async (body,userID,PID,Token) => {
         }
     }
     try {
-        const res = await Axios.post(url,body, config);
+        const res = await Axios.post(url, body, config);
         return res;
 
     } catch (e) {
@@ -189,7 +205,7 @@ export const deleteUploadedFile = async (userID, PID, Token) => {
 //Registration App
 
 
-export const registrationapp = async (body,Token) => {
+export const registrationapp = async (body, Token) => {
     var url = baseURL + RegistrationApp;
     const config = {
         headers: {

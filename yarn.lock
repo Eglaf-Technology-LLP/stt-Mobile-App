@@ -7981,6 +7981,11 @@
     "react-native-animatable" "^1.3.2"
     "semver" "^6.3.0"
 
+"react-native-share@^7.9.1":
+  "integrity" "sha512-v4b6lD4YsiCJB14kjXons+d5cvvxgLv8OdBF0aP58X8Qqbcj81QNv1icAxiNmhxFx5OFYsu/E6v+o8S0GSaneQ=="
+  "resolved" "https://registry.npmjs.org/react-native-share/-/react-native-share-7.9.1.tgz"
+  "version" "7.9.1"
+
 "react-native-slider@^0.11.0":
   "integrity" "sha512-jV9K87eu9uWr0uJIyrSpBLnCKvVlOySC2wynq9TFCdV9oGgjt7Niq8Q1A8R8v+5GHsuBw/s8vEj1AAkkUi+u+w=="
   "resolved" "https://registry.npmjs.org/react-native-slider/-/react-native-slider-0.11.0.tgz"

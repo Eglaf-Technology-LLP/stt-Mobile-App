@@ -198,8 +198,23 @@ const AddNew = ({ route }) => {
                 .then((res) => {
                     SetIsRefresh(false)
                     // setViewLoading(false);
-                    setStuffCurrencyList(res.data);
-                    console.log("res.data=>dfshof",res.data)
+                    if (res.data.length > 0) {
+                        let temp = [];
+                        for (let index = 0; index < res.data.length; index++) {
+                            const element = res.data[index];
+                            if (element?.isDefault === true) {
+                                setStuffCurrencyID(element._id)
+                            }
+                            let tep = {
+                                "text": element?.name,
+                                "value": element?._id
+                            }
+                            temp.push(tep)
+                        }
+                        setStuffCurrencyList(temp);
+                    }
+
+                    console.log("res.data=>dfshof", res.data)
                 })
                 .catch((err) => {
                     // setViewLoading(false);
@@ -667,7 +682,7 @@ const AddNew = ({ route }) => {
                 setViewLoading(true);
                 getMystuffByID(user?.id, ProductIDObj, auth0Tokeninfo?.accessToken)
                     .then((res) => {
-                        console.log("res.data",res?.data)
+                        console.log("res.data", res?.data)
                         setProductDetails(res.data)
                         setStuffName(res.data?.articleName)
                         setCItem1(res.data?.categorydetail)
@@ -1232,6 +1247,7 @@ const AddNew = ({ route }) => {
                                                     onFocus={() => setIsFocus(true)}
                                                     onBlur={() => setIsFocus(false)}
                                                     onChange={item => {
+                                                        console.log("valueitem=>", item)
                                                         setStuffCurrencyIDError('')
                                                         setStuffCurrencyID(item.value);
                                                         setIsFocus(false);

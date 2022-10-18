@@ -16,7 +16,7 @@ import { createQrCodeScanhistory } from '../app/Api/ScanHistoryApi/api';
 import Loader from '../components/Loader';
 import Geolocation from '@react-native-community/geolocation';
 import RNAndroidLocationEnabler from 'react-native-android-location-enabler';
-import { uploadFiles } from '../app/Api/OtherApi/api'
+import { scanImageUploadFile } from '../app/Api/OtherApi/api'
 const QRCodeScannerScreen = ({ route }) => {
 
   const navigation = useNavigation();
@@ -321,7 +321,7 @@ const QRCodeScannerScreen = ({ route }) => {
       'path': ScanImageObj.uri,
       'sourceURL': ScanImageObj.uri,
       'data': ScanImageObj.base64,
-      'size ': 11235
+      // 'size': 11235
     }
     temp.push(tep)
     let UploadModel = {
@@ -332,7 +332,7 @@ const QRCodeScannerScreen = ({ route }) => {
     }
     let jsonStrigyfimodel = JSON.stringify(UploadModel)
     // console.log('datafg', jsonStrigyfimodel)
-    uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
+    scanImageUploadFile(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
       .then((res) => {
         SetopenCamera(true)
         setViewLoading(false)

@@ -41,7 +41,7 @@ const MyCategory = ({ route }) => {
   const [isRefresh, SetIsRefresh] = useState(false)
   const [visible1, setVisible1] = React.useState(false);
   const [CategoryList, setCategoryList] = useState([]);
-  const [CategoryListtemp, setCategoryListtemp] = useState([]);
+  const [CategoryListtempSearch, setCategoryListtempSearch] = useState([]);
   const [viewLoading, setViewLoading] = useState(false);
   const [Issnackbar, setIssnackbar] = React.useState(false);
   const [searchString, setsearchString] = useState("");
@@ -115,12 +115,11 @@ const MyCategory = ({ route }) => {
           // console.log("responsew>546=>",res?.data)
           setViewLoading(false);
           setCategoryList(res.data);
-          setCategoryListtemp(res.data)
+          setCategoryListtempSearch(res.data)
           SetIsRefresh(false)
         })
         .catch((err) => {
-          setCategoryListtemp([])
-          setCategoryList([]);
+           setCategoryList([]);
           console.log(err)
           SetIsRefresh(false)
           setViewLoading(false);
@@ -166,22 +165,24 @@ const MyCategory = ({ route }) => {
         ref={searchHeaderRef}
         placeholder="Search..."
         placeholderColor="gray"
-
+        style={{
+          suggestion: {
+            display:'none'
+          },
+        }}
+        onHide={()=>{
+          // console.log(`Hide Search Header`);
+          let ProductDataobj = [...CategoryListtempSearch]
+          setCategoryList(ProductDataobj)
+        }}
         onClear={() => {
           console.log(`Clearing input!`);
-          let ProductDataobj = [...CategoryListtemp]
+          let ProductDataobj = [...CategoryListtempSearch]
           setCategoryList(ProductDataobj)
         }}
         onGetAutocompletions={async text => {
           if (text) {
-            // const response = await fetch(
-            //   `http://suggestqueries.google.com/complete/search?client=firefox&q=${text}`,
-            //   {
-            //     method: `get`,
-            //   },
-            // );
-            // const data = await response.json();
-            let ProductDataobj = [...CategoryListtemp]
+            let ProductDataobj = [...CategoryListtempSearch]
 
             const results = ProductDataobj.filter((user) => {
               console.log("user=>", user)
@@ -191,7 +192,7 @@ const MyCategory = ({ route }) => {
             return;
           } else {
             console.log("text", text)
-            let ProductDataobj = [...CategoryListtemp]
+            let ProductDataobj = [...CategoryListtempSearch]
             setCategoryList(ProductDataobj)
             return;
 

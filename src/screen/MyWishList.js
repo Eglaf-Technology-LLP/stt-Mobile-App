@@ -246,7 +246,15 @@ const MyWishList = ({ }) => {
                 ref={searchHeaderRef}
                 placeholder="Search..."
                 placeholderColor="gray"
-
+                style={{
+                    suggestion: {
+                      display:'none'
+                    },
+                  }}
+                  onHide={()=>{
+                    let ProductDataobj = [...ProductListTemp]
+                    setProductData(ProductDataobj)
+                  }}
                 onClear={() => {
                     console.log(`Clearing input!`);
                     let ProductDataobj = [...ProductListTemp]

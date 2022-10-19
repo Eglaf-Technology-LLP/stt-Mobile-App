@@ -248,25 +248,25 @@ const MyReminders = ({ navigation }) => {
               style: "cancel"
             },
             {
-              text: "OK", onPress: () =>{
-              setViewLoading(true),
-                deletereminder(user?.id, RememberID?._id, auth0Tokeninfo?.accessToken)
-                  .then((res) => {
-                    // console.log("res.data=>", res.data)
-                    setViewLoading(false);
-                    if (res?.data?.responseType === "Success") {
-                      GetReminderList();
-                      setSnackbarMessage("Your Product is Delete ");
-                      setsnackbar(true);
-                    }
-                  })
-                  .catch((err) => {
-                    setViewLoading(false);
-                    // Alert.alert(err.data.status)
-                    console.log(err)
-                  })
+              text: "OK", onPress: () => {
+                setViewLoading(true),
+                  deletereminder(user?.id, RememberID?._id, auth0Tokeninfo?.accessToken)
+                    .then((res) => {
+                      // console.log("res.data=>", res.data)
+                      setViewLoading(false);
+                      if (res?.data?.responseType === "Success") {
+                        GetReminderList();
+                        setSnackbarMessage("Your Product is Delete ");
+                        setsnackbar(true);
+                      }
+                    })
+                    .catch((err) => {
+                      setViewLoading(false);
+                      // Alert.alert(err.data.status)
+                      console.log(err)
+                    })
+              }
             }
-          }
           ]
         );
 
@@ -287,53 +287,36 @@ const MyReminders = ({ navigation }) => {
         ref={searchHeaderRef}
         placeholder="Search..."
         placeholderColor="gray"
+        style={{
+          suggestion: {
+            display: 'none'
+          },
+        }}
         // iconImageComponents={}
         // pinnedSuggestions={[
         //   `react-native-search-header`,
         //   `react-native`,
         //   `javascript`,
         // ]}
-        onClear={() => {
-          console.log(`Clearing input!`);
-          // setsearchStringProduct("");
+        onHide={() => {
           let ProductDataobj = [...ReminderListTemp]
           setReminderList(ProductDataobj)
         }}
-        // onGetAutocompletions={async text => {
-        //   if (text) {
-        //     const response = await fetch(
-        //       `http://suggestqueries.google.com/complete/search?client=firefox&q=${text}`,
-        //       {
-        //         method: `get`,
-        //       },
-        //     );
-        //     const data = await response.json();
-        //     return data[1];
-        //   } else {
-        //     return [];
-        //   }
-        // }}
-
-        // onGetAutocompletions={async text => {
-        //   if (text) {
-        //     setsearchStringProduct(text);
-        //    return ;
-        //   } else {
-        //     let AllProductList = [...ReminderList]
-        //     setProductList(AllProductList)
-        //   }
-        // }}
+        onClear={() => {
+          console.log(`Clearing input!`);
+          let ProductDataobj = [...ReminderListTemp]
+          setReminderList(ProductDataobj)
+        }}
         onGetAutocompletions={async text => {
+          console.log("Text.length",text.length)
           if (text) {
-            let ProductDataobj = [...ReminderList]
+            let ProductDataobj = [...ReminderListTemp]
             const results = ProductDataobj.filter((user) => {
-              // console.log("user=>", user)
               return user.name.toLowerCase().startsWith(text.toLowerCase());
             });
             setReminderList(results)
             return;
           } else {
-            // console.log("text", text)
             let ProductDataobj = [...ReminderListTemp]
             setReminderList(ProductDataobj)
             return;

@@ -77,15 +77,21 @@ const MyWallet = ({ navigation }) => {
     marginHorizontal: 30,
     borderRadius: 10,
   };
-  const [filteredData, setFilteredData] = useState(ProductList);
+  const [filteredData, setFilteredData] = useState([]);
   const handleClick = () => {
     let ProductDataTempobj = [...filteredData]
     let ProductDataobj = [...ProductList]
     console.log("value", value)
-    if (value === "Date") {
+    if (value === "Alphabet") {
+      if (ProductDataTempobj.length > 0) {
+        // let Data = ProductDataTempobj?.sort((a, b) => a?.name.localeCompare(b?.name))
+        setProductList(ProductDataTempobj)
+      }
+    }
+    else if (value === "Date") {
       if (ProductDataTempobj.length > 0) {
         console.log("ProductDataobj=>,", ProductDataTempobj)
-        let Data = ProductDataTempobj?.sort((a, b) => { a?.updatedDate.localeCompare(b?.updatedDate) }).reverse()
+        let Data = ProductDataTempobj?.sort((a, b) => a?.updatedDate.localeCompare(b?.updatedDate))
         console.log("ProductDataobj2=>,", Data)
         setProductList(Data)
       }
@@ -106,7 +112,6 @@ const MyWallet = ({ navigation }) => {
         .then((res) => {
           SetIsRefresh(false)
           setViewLoading(false);
-          // console.log("MyWalletres.data-", res.data)
           setProductList(res.data);
           setFilteredData(res.data)
         })

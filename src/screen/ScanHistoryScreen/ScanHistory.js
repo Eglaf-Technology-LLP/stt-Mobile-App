@@ -126,10 +126,10 @@ const ScanHistory = ({ navigation }) => {
         temp.push(item.url)
       })
     }
-    console.log("temp=>",temp)
+    console.log("temp=>", temp)
     try {
       const result = await Share.open({
-        urls: temp,
+        urls: ["Praveen", "Rajni"],
       });
       if (result.action === Share.sharedAction) {
         if (result.activityType) {
@@ -283,7 +283,7 @@ const ScanHistory = ({ navigation }) => {
     setdeletevisible(false)
   }
   const [selected, setSelected] = React.useState(new Map());
-  const [SelectedElement, setSelectedElement] = React.useState('');
+  const [SelectedElement, setSelectedElement] = React.useState([]);
   console.log("SelectedElement", SelectedElement)
   console.log("selected", selected)
   const MultipleSelection = React.useCallback(
@@ -298,12 +298,7 @@ const ScanHistory = ({ navigation }) => {
   const selectedElement = (item) => {
     console.log("itemobj=>", item)
     let temp = [...SelectedElement]
-    if (temp.length <= 0) {
-      temp.push(item)
-      setSelectedElement(temp)
-
-    }
-    else {
+    if (temp.length > 0) {
       temp.map((itemobj) => {
         console.log("itemobjobj=>", itemobj)
         if (itemobj?._id !== item._id) {
@@ -315,6 +310,10 @@ const ScanHistory = ({ navigation }) => {
           setSelectedElement(temp)
         }
       })
+    }
+    else {
+      temp.push(item)
+      setSelectedElement(temp)
     }
   }
   return (

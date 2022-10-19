@@ -81,7 +81,7 @@ const MainCategory = ({ route }) => {
   }, []);
   const UnselectAllSubCtegory = () => {
     let AllSubCategorylist = [...subCategoryList];
-     AllSubCategorylist.map((items) => {
+    AllSubCategorylist.map((items) => {
       items.isDeleted = false;
       setSubCategoryList(AllSubCategorylist)
     });
@@ -121,7 +121,7 @@ const MainCategory = ({ route }) => {
         setProductData(allProductData)
       }
     }
-    }
+  }
 
   const GetProductList = () => {
     setProductData();
@@ -258,20 +258,30 @@ const MainCategory = ({ route }) => {
         ref={searchHeaderRef}
         placeholder="Search..."
         placeholderColor="gray"
+        style={{
+          suggestion: {
+            display: 'none'
+          },
+        }}
         // iconImageComponents={}
         // pinnedSuggestions={[
         //   `react-native-search-header`,
         //   `react-native`,
         //   `javascript`,
         // ]}
+        onHide={() => {
+          // console.log(`Hide Search Header`);
+          let ProductDataobj = [...allProductData]
+          setProductData(ProductDataobj)
+        }}
         onClear={() => {
-          console.log(`Clearing input!`);
+          // console.log(`Clearing input!`);
           let ProductDataobj = [...allProductData]
           setProductData(ProductDataobj)
         }}
         onGetAutocompletions={async text => {
           if (text) {
-            let ProductDataobj = [...ProductData]
+            let ProductDataobj = [...allProductData]
             const results = ProductDataobj.filter((user) => {
               console.log("user=>", user)
               return user.name.toLowerCase().startsWith(text.toLowerCase());

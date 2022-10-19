@@ -58,8 +58,8 @@ const DEVICE_WIDTH = Dimensions.get(`window`).width;
 const MyStuff = ({ route }) => {
   const navigation = useNavigation();
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
-  console.log("User54=>",user?.id)
-  console.log("auth0Tokeninfo=>",auth0Tokeninfo?.accessToken)
+  console.log("User54=>", user?.id)
+  console.log("auth0Tokeninfo=>", auth0Tokeninfo?.accessToken)
   const [Issnackbar, setIssnackbar] = React.useState(false);
   const onToggleSnackBar = () => setIssnackbar(!Issnackbar);
   const onDismissSnackBar = () => setIssnackbar(false);
@@ -116,9 +116,9 @@ const MyStuff = ({ route }) => {
   const backButtonClick = () => {
     navigation.goBack()
   }
-  const GoAddMyReminder = (Productid,CItem,Subitem) => {
-    console.log("CItem=>",CItem)
-    navigation.navigate('AddMyReminders', { Productid,CItem,Subitem});
+  const GoAddMyReminder = (Productid, CItem, Subitem) => {
+    console.log("CItem=>", CItem)
+    navigation.navigate('AddMyReminders', { Productid, CItem, Subitem });
   }
   const GetProductList = async () => {
     setProductList([]);
@@ -350,26 +350,40 @@ const MyStuff = ({ route }) => {
         ref={searchHeaderRef}
         placeholder="Search..."
         placeholderColor="gray"
+        style={{
+          suggestion: {
+            display: 'none'
+          },
+        }}
         // iconImageComponents={}
         // pinnedSuggestions={[
         //   `react-native-search-header`,
         //   `react-native`,
         //   `javascript`,
         // ]}
-        pinnedSuggestions={[]}
+        onHide={()=>{
+          // setsearchStringProduct("")
+          // console.log(`Hide Search Header`);
+          let ProductDataobj = [...ProductListData]
+          setProductList(ProductDataobj)
+        }}
         onClear={() => {
+          // setsearchStringProduct('')
           console.log(`Clearing input!`);
           let ProductDataobj = [...ProductListData]
           setProductList(ProductDataobj)
 
         }}
         onGetAutocompletions={async text => {
+          // setsearchStringProduct(text)
+          console.log('texrt', text)
           if (text) {
-            let ProductDataobj = [...ProductList]
+            let ProductDataobj = [...ProductListData]
             const results = ProductDataobj.filter((user) => {
-              // console.log("user=>", user)
+              console.log("user=>", user)
               return user.articleName.toLowerCase().startsWith(text.toLowerCase());
             });
+            console.log("results=>", results)
             setProductList(results)
             return;
           } else {

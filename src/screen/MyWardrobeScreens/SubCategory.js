@@ -24,7 +24,7 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import { SavedProductItem } from '../../components/SavedProductItem';
 import Fabbutton from '../../components/Fabbutton';
 
-import { Badge,Snackbar } from 'react-native-paper';
+import { Badge, Snackbar } from 'react-native-paper';
 import Ripple from 'react-native-material-ripple';
 import { Popover, usePopover } from 'react-native-modal-popover';
 import SearchHeader from 'react-native-search-header';
@@ -45,7 +45,7 @@ const SubCategory = ({ navigation }) => {
   const [ProductData, setProductData] = useState([
     {
       id: '1',
-      image:require('../../assets/Images/Product/prod-1.png'),
+      image: require('../../assets/Images/Product/prod-1.png'),
       name: 'Fabricon',
       category: 'Wife',
       subcategory: 'T-Shirt',
@@ -54,7 +54,7 @@ const SubCategory = ({ navigation }) => {
     },
     {
       id: '2',
-      image:require('../../assets/Images/Product/prod-3.png'),
+      image: require('../../assets/Images/Product/prod-3.png'),
       name: 'Fabricon',
       category: 'Wife',
       subcategory: 'T-Shirt',
@@ -63,7 +63,7 @@ const SubCategory = ({ navigation }) => {
     },
     {
       id: '3',
-      image:require('../../assets/Images/Product/prod-2.png'),
+      image: require('../../assets/Images/Product/prod-2.png'),
       name: 'Fabricon',
       category: 'Wife',
       subcategory: 'T-Shirt',
@@ -72,7 +72,7 @@ const SubCategory = ({ navigation }) => {
     },
     {
       id: '4',
-      image:require('../../assets/Images/Product/prod-1.png'),
+      image: require('../../assets/Images/Product/prod-1.png'),
       name: 'Fabricon',
       category: 'Wife',
       subcategory: 'T-Shirt',
@@ -81,7 +81,7 @@ const SubCategory = ({ navigation }) => {
     },
     {
       id: '5',
-      image:require('../../assets/Images/Product/prod-3.png'),
+      image: require('../../assets/Images/Product/prod-3.png'),
       name: 'Fabricon',
       category: 'Wife',
       subcategory: 'T-Shirt',
@@ -90,7 +90,7 @@ const SubCategory = ({ navigation }) => {
     },
     {
       id: '6',
-      image:require('../../assets/Images/Product/prod-2.png'),
+      image: require('../../assets/Images/Product/prod-2.png'),
       name: 'Fabricon',
       category: 'Wife',
       subcategory: 'T-Shirt',
@@ -109,6 +109,16 @@ const SubCategory = ({ navigation }) => {
           `react-native`,
           `javascript`,
         ]}
+        style={{
+          suggestion: {
+            display: 'none'
+          },
+        }}
+        onHide={()=>{
+          console.log(`Hide Search Header`);
+          // let ProductDataobj = [...allProductData]
+          // setProductData(ProductDataobj)
+        }}
         onClear={() => {
           console.log(`Clearing input!`);
         }}

@@ -16,7 +16,7 @@ import QRCodeScannerScreen from '../screen/QRCodeScannerScreen';
 import Message from '../screen/Message';
 import Login from '../screen/Login/login'
 import Logout from '../screen/Login/Logout'
-// import MyCategory from '../screen/CategoryScreens/MyCategory';
+import MyCategory from '../screen/CategoryScreens/MyCategory';
 const Stack = createStackNavigator();
 const Drawer = createDrawerNavigator();
 
@@ -28,6 +28,7 @@ export const SideDrower = ({ navigation }) => (
     }}
     drawerContent={props => <DrawerContent {...props} />}>
     <Drawer.Screen name="MainTabScreen" component={MainTabScreen} />
+    <Drawer.Screen name="MyCategory" component={MyCategory} />
   </Drawer.Navigator>
 );
 

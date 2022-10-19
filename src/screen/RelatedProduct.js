@@ -105,7 +105,16 @@ const RelatedProduct = ({ route }) => {
                 //   `react-native`,
                 //   `javascript`,
                 // ]}
+                style={{
+                    suggestion: {
+                        display: 'none'
+                    },
+                }}
                 pinnedSuggestions={[]}
+                onHide={()=>{
+                    let ProductDataobj = [...ProductListData]
+                    setProductList(ProductDataobj)
+                  }}
                 onClear={() => {
                     console.log(`Clearing input!`);
                     let ProductDataobj = [...ProductListData]
@@ -114,9 +123,8 @@ const RelatedProduct = ({ route }) => {
                 }}
                 onGetAutocompletions={async text => {
                     if (text) {
-                        let ProductDataobj = [...ProductList]
+                        let ProductDataobj = [...ProductListData]
                         const results = ProductDataobj.filter((user) => {
-                            // console.log("user=>", user)
                             return user.articleName.toLowerCase().startsWith(text.toLowerCase());
                         });
                         setProductList(results)

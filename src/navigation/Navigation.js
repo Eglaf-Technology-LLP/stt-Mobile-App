@@ -28,7 +28,7 @@ export const SideDrower = ({ navigation }) => (
     }}
     drawerContent={props => <DrawerContent {...props} />}>
     <Drawer.Screen name="MainTabScreen" component={MainTabScreen} />
-    <Drawer.Screen name="MyCategory" component={MyCategory} />
+    {/* <Drawer.Screen name="MyCategory" component={MyCategory} /> */}
   </Drawer.Navigator>
 );
 

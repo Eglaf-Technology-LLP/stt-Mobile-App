@@ -70,7 +70,7 @@ const Message = ({ route }) => {
 
 
     const scrollViewRef = useRef();
-    const [contentChange, setcontentChange] = useState('')
+    // const [contentChange, setcontentChange] = useState('')
 
     const backButtonClick = () => {
         clearInterval(interval);
@@ -98,9 +98,9 @@ const Message = ({ route }) => {
         popoverAnchorRect,
     } = usePopover();
     const Getchatlistbyroomid = async () => {
-        setcontentChange('')
+        // setcontentChange('')
         if (user !== null && user !== "" && user !== undefined) {
-            setViewLoading(true);
+            // setViewLoading(true);
             await getallchatmessage(user?.id, roomId, auth0Tokeninfo?.accessToken)
                 .then((res) => {
                     console.log("resProductchat", res.data)
@@ -150,7 +150,7 @@ const Message = ({ route }) => {
             return;
         }
         if (user !== null && user !== "" && user !== undefined) {
-            setViewLoading(true)
+            // setViewLoading(true)
             let chatmodel = {
                 "userCompanyID": user?.id,
                 // "isPublishedLogo": true,
@@ -290,8 +290,8 @@ const Message = ({ route }) => {
                 <ScrollView
 
                     ref={scrollViewRef}
-                    onContentSizeChange={contentChange}
-                // onContentSizeChange={() => scrollViewRef.current.scrollToEnd({ animated: true })}
+                    // onContentSizeChange={contentChange}
+                onContentSizeChange={() => scrollViewRef.current.scrollToEnd({ animated: true })}
                 >
                     {Allchatmessage.length > 0 && !viewLoading ?
                         Allchatmessage.map((item, i) => (
@@ -302,9 +302,20 @@ const Message = ({ route }) => {
                                     item.fromUserCompanyId !== user?.id ?
                                         <View style={styles.alignstart}>
                                             <View style={styles.leftMessage} selectable>
-                                                <Text style={styles.msgfontsize}>
+                                                {/* <Text style={styles.msgfontsize}>
                                                     {item.description}
-                                                </Text>
+                                                </Text> */}
+                                                {(item.description.split('.').length - 1) === 0 ?
+                                                    <Text style={styles.msgfontsize} selectable>
+                                                        {item.description}
+                                                    </Text>
+                                                    :
+                                                    <Text style={styles.msgfontsize}
+                                                        onPress={() => { handelurl(item.description) }}>
+                                                        {item.description}
+                                                    </Text>
+
+                                                }
                                             </View>
                                             <Text style={styles.msgtime}> {moment(item.createdDate).format('hh:mm A')}</Text>
                                         </View>
@@ -315,12 +326,12 @@ const Message = ({ route }) => {
                                                     <Text style={styles.msgfontsizeright} selectable>
                                                         {item.description}
                                                     </Text>
-                                                    : <View>
-                                                        <Text style={[styles.msgfontsizeright,{  }]}
-                                                            onPress={() => { handelurl(item.description) }}>
-                                                            {item.description}
-                                                        </Text>
-                                                    </View>
+                                                    :
+                                                    <Text style={[styles.msgfontsizeright, {}]}
+                                                        onPress={() => { handelurl(item.description) }}>
+                                                        {item.description}
+                                                    </Text>
+
                                                 }
                                             </View>
                                             <Text style={styles.msgtime}>{moment(item.createdDate).format('hh:mm A')}</Text>
@@ -336,14 +347,14 @@ const Message = ({ route }) => {
                 <View style={styles.sendmsgcontainer}>
                     <View style={styles.Textbox}>
                         <TextInput
+                            // onTouchStart={() => scrollViewRef.current.scrollToEnd({ animated: true })}
                             multiline={true}
-                            placeholder="Enter"
+                            placeholder="Enter text here"
                             style={styles.textinput}
                             value={description}
                             onChange={(e) => {
                                 setdescription(e.nativeEvent.text)
                                 setdescriptionError('')
-                                setcontentChange(() => scrollViewRef.current.scrollToEnd({ animated: true }))
                             }}
                         />
                     </View>
@@ -408,12 +419,13 @@ const styles = StyleSheet.create({
         marginLeft: 6,
         marginRight: 6,
         width: '95%',
-        maxHeight: 150
+        maxHeight: 150,
+        backgroundColor: 'transparent'
     },
     sendmsgcontainer: {
         flexDirection: 'row',
         alignItems: 'flex-end',
-        marginBottom: 20,
+        marginVertical: 5,
         backgroundColor: 'transparent'
     },
     sendiconcontainer: {
@@ -425,21 +437,23 @@ const styles = StyleSheet.create({
         borderRadius: 10,
     },
     Textbox: {
-        marginHorizontal: 17,
+        marginHorizontal: 15,
         flexDirection: 'row',
         alignItems: 'center',
         paddingHorizontal: 10,
         alignContent: 'center',
-        backgroundColor: 'white',
+        backgroundColor: Color.white,
         borderRadius: 10,
         elevation: 0,
-        paddingHorizontal: 20,
+        paddingHorizontal: 15,
         fontSize: 14,
         fontFamily: 'Poppins-Medium',
+        // backgroundColor: 'transparent',
         // paddingTop: 10,
         // paddingBottom: 10,
         width: '75%',
         color: Color.black,
+        opacity:0.7
     },
     msgfontsize: {
         fontSize: 13,

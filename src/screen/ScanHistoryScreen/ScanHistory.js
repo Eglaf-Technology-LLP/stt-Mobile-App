@@ -123,13 +123,15 @@ const ScanHistory = ({ navigation }) => {
     let temp = []
     {
       items.map((item) => {
+        // temp.push("file://"+item.url)
+        // temp.push({url: "data:<data_type>/<file_extension>;base64,<base64_data>"})
         temp.push(item.url)
-      })
+      })  
     }
     console.log("temp=>", temp)
     try {
       const result = await Share.open({
-        urls: ["Praveen", "Rajni"],
+        urls: temp,
       });
       if (result.action === Share.sharedAction) {
         if (result.activityType) {
@@ -145,7 +147,7 @@ const ScanHistory = ({ navigation }) => {
   //   search
   const searchHeaderRef = React.useRef(null);
   const [ProductData, setProductData] = useState([]);
-
+  const [allHistoryDataList, setAllHistoryDataList] = useState([])
 
 
   const GetallQrCodeScanhistory = () => {
@@ -157,6 +159,7 @@ const ScanHistory = ({ navigation }) => {
           if (res.data !== null) {
             let Data = res.data?.sort((a, b) => Date.parse(a?.currentDate) - Date.parse(b?.currentDate)).reverse()
             setProductData(Data)
+
           }
 
         });
@@ -282,38 +285,28 @@ const ScanHistory = ({ navigation }) => {
     setscandata(null)
     setdeletevisible(false)
   }
-  const [selected, setSelected] = React.useState(new Map());
-  const [SelectedElement, setSelectedElement] = React.useState([]);
-  console.log("SelectedElement", SelectedElement)
-  console.log("selected", selected)
-  const MultipleSelection = React.useCallback(
-    id => {
-      const newSelected = new Map(selected);
-      newSelected.set(id, !selected.get(id));
-
-      setSelected(newSelected);
-    },
-    [selected],
-  );
+  const [SelectedElement, setSelectedElement] = React.useState('');
+  console.log("SelectedElement", SelectedElement.length)
   const selectedElement = (item) => {
     console.log("itemobj=>", item)
-    let temp = [...SelectedElement]
-    if (temp.length > 0) {
-      temp.map((itemobj) => {
-        console.log("itemobjobj=>", itemobj)
-        if (itemobj?._id !== item._id) {
-          temp.push(item)
-          setSelectedElement(temp)
-        }
-        else {
-          temp.pop(itemobj)
-          setSelectedElement(temp)
-        }
+    let CategoryIds = [...SelectedElement]
+    let AllProductData = [...ProductData]
+    if (AllProductData.length > 0) {
+      AllProductData.map((items, i) => {
+        items.qrCodeScanHistoryList.map((itemobj) => {
+          if (item._id === itemobj._id) {
+            if (itemobj.isDeleted === true) {
+              CategoryIds.pop(itemobj);
+              itemobj.isDeleted = false;
+            } else {
+              CategoryIds.push(itemobj);
+              itemobj.isDeleted = true;
+            }
+          }
+        })
       })
-    }
-    else {
-      temp.push(item)
-      setSelectedElement(temp)
+      setSelectedElement(CategoryIds)
+      setProductData(AllProductData)
     }
   }
   return (
@@ -359,6 +352,13 @@ const ScanHistory = ({ navigation }) => {
                   <Text style={styles.filter1}>Wifi</Text>
                 </TouchableOpacity>
               </Popover> */}
+              {SelectedElement.length > 0 ?
+                <TouchableOpacity style={styles.iconcontainer}
+                  onPress={() => { onPressShare(SelectedElement); }}>
+                  <FontAwesome name="share-alt" size={18} color={Color.greybtn} />
+                  <Text style={styles.text}>Share</Text>
+                </TouchableOpacity>
+                : <></>}
             </View>
           </View>
           <View>
@@ -366,20 +366,13 @@ const ScanHistory = ({ navigation }) => {
               ProductData.length > 0 && ProductData.map((items, i) => (
                 <>
                   {items?.qrCodeScanHistoryList.length && items?.qrCodeScanHistoryList !== null ?
+
                     <>
                       <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
                         <View style={styles.HeaderTitle} key={"Date" + i}>
                           <Text style={styles.LabelText}>{(moment(items?.currentDate).calendar()).split("at")[0]}</Text>
                         </View>
-                        <View>
-                          {SelectedElement.length > 0 ?
-                            <TouchableOpacity style={styles.iconcontainer}
-                              onPress={() => { onPressShare(SelectedElement); }}>
-                              <FontAwesome name="share-alt" size={18} color={Color.greybtn} />
-                              <Text style={styles.text}>Share</Text>
-                            </TouchableOpacity>
-                            : <></>}
-                        </View>
+
                       </View>
 
                       <View style={styles.SimilarData} key={"item" + i}>
@@ -408,8 +401,6 @@ const ScanHistory = ({ navigation }) => {
                                 navigation.navigate('AddNew', { CItem, Subitem });
                               }}
                               OnHeartClick={() => { OnHeartClick(item); }}
-                              selected={!!selected.get(item._id)}
-                              selection={(id) => { MultipleSelection(id) }}
                               selectedelement={selectedElement}
                             />
                           )}
@@ -829,16 +820,24 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins-Regular',
     color: Color.themeblack,
     lineHeight: 20,
-    marginLeft: 15,
+    marginLeft: 10,
   },
   iconcontainer: {
-    flexDirection: 'row',
-    alignItems: "center",
-    marginHorizontal: 15,
-    padding: 8,
-    marginBottom: 8,
+    // backgroundColor: Color.white,
+    flexDirection: "row",
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: Color.black,
+    shadowOffset: { height: 0, width: 0 },
+    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    elevation: Platform.OS === 'android' ? 3 : 3,
+    height: 40,
+    // width: 80,
+    borderRadius: 10,
     backgroundColor: Color.gray,
-    borderRadius: 10
+    borderRadius: 10,
+    paddingHorizontal: 7
   },
 });
 

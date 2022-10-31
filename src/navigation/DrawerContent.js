@@ -14,18 +14,42 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import { isReadMessegeCount } from '../app/Api/ChatApi/api';
 // Constants
 import { Color } from '../constants/Constants';
 import { useNavigation } from '@react-navigation/native';
 import { baseURL } from "../../config";
-const DrawerContent = ({ props, route }) => {
-
+const DrawerContent = ({ props, route, }) => {
   const navigation = useNavigation();
-  const { user } = useSelector(state => state.userReducer);
+  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   // const {CItem , Subitem} = props;
   // const {CItem , Subitem} = null;
   const [CItem, setCItem] = useState(null)
+  const [unreadMessege, setUnreadMessege] = useState(null)
   const [Subitem, setSubitem] = useState(null)
+  const [interval, setintervalobj] = React.useState(null);
+  useEffect(() => {
+    IsUnreadMessageCount()
+    const unsubscribe = navigation.addListener('focus', () => {
+      const interval1 = setInterval(() => {
+        IsUnreadMessageCount()
+      }, 1000);
+      setintervalobj(interval1)
+    });
+    return () => clearInterval(interval);
+    // return unsubscribe;
+  }, [navigation])
+  const IsUnreadMessageCount = async () => {
+    if (user !== null && user !== "" && user !== undefined) {
+      await isReadMessegeCount(user?.id, auth0Tokeninfo?.accessToken)
+        .then((res) => {
+          // console.log("resProductchatdataDrower", res.data)
+          setUnreadMessege(res.data?.unReadMessageCount)
+        })
+        .catch((err) => { })
+    }
+  }
+
   // Pageslink
 
   return (
@@ -152,7 +176,9 @@ const DrawerContent = ({ props, route }) => {
               left={props => (
                 <View>
                   <List.Icon {...props} icon="email" color="#0085F8" />
-                  <Badge style={styles.badge} size={16}>3</Badge>
+                  {unreadMessege !== 0 ?
+                    <Badge style={styles.badge} size={16}>{unreadMessege}</Badge>
+                    : <></>}
                 </View>
               )}
               onPress={() => {

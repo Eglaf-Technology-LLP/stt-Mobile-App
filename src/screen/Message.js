@@ -52,6 +52,7 @@ const Message = ({ route }) => {
         console.log("roomId", roomId)
         console.log("targetID", targetID)
         const unsubscribe = navigation.addListener('focus', () => {
+            setintervalobj(interval)
             const interval1 = setInterval(() => {
                 Getchatlistbyroomid();
             }, 10000);
@@ -186,14 +187,14 @@ const Message = ({ route }) => {
     const ScrollViewChanges = () => {
         setcontentChange(() => scrollViewRef.current.scrollToEnd({ animated: true }))
     }
-    const ClearChat = async (FormId, ToId) => {
-        console.log('chatId=>', FormId)
-        if ((FormId !== null && FormId !== undefined && FormId !== "") && (ToId !== null && ToId !== undefined && ToId !== "")) {
+    const ClearChat = async (roomID) => {
+        console.log('chatId=>', roomID)
+        if (roomID !== null && roomID !== undefined && roomID !== "") {
             setViewLoading(true);
-            await clearChat(user?.id, FormId, ToId, auth0Tokeninfo?.accessToken)
+            await clearChat(user?.id, roomID, auth0Tokeninfo?.accessToken)
                 .then((res) => {
                     console.log("resProductchatDelete", res.data)
-                    if (responseType === 'Success') {
+                    if (responseType === "Success") {
                         Getchatlistbyroomid();
                     }
                     else {
@@ -278,7 +279,7 @@ const Message = ({ route }) => {
                                 <TouchableOpacity style={styles.iconcontainer}
                                     onPress={() => {
                                         closePopover();
-                                        ClearChat(clearchat.fromUserCompanyId, clearchat.toUserCompanyId);
+                                        ClearChat(clearchat.roomID);
                                     }}>
                                     <AntDesign name="message1" size={18} color={Color.black} />
                                     <Text style={[styles.text, { color: Color.black },]}>Clear Chat</Text>
@@ -291,7 +292,7 @@ const Message = ({ route }) => {
 
                     ref={scrollViewRef}
                     // onContentSizeChange={contentChange}
-                onContentSizeChange={() => scrollViewRef.current.scrollToEnd({ animated: true })}
+                    onContentSizeChange={() => scrollViewRef.current.scrollToEnd({ animated: true })}
                 >
                     {Allchatmessage.length > 0 && !viewLoading ?
                         Allchatmessage.map((item, i) => (
@@ -301,7 +302,7 @@ const Message = ({ route }) => {
                                 {
                                     item.fromUserCompanyId !== user?.id ?
                                         <View style={styles.alignstart}>
-                                            <View style={styles.leftMessage} selectable>
+                                            <View style={styles.leftMessage} >
                                                 {/* <Text style={styles.msgfontsize}>
                                                     {item.description}
                                                 </Text> */}
@@ -311,7 +312,7 @@ const Message = ({ route }) => {
                                                     </Text>
                                                     :
                                                     <Text style={styles.msgfontsize}
-                                                        onPress={() => { handelurl(item.description) }}>
+                                                        onPress={() => { handelurl(item.description) }} >
                                                         {item.description}
                                                     </Text>
 
@@ -328,7 +329,7 @@ const Message = ({ route }) => {
                                                     </Text>
                                                     :
                                                     <Text style={[styles.msgfontsizeright, {}]}
-                                                        onPress={() => { handelurl(item.description) }}>
+                                                        onPress={() => { handelurl(item.description) }} >
                                                         {item.description}
                                                     </Text>
 
@@ -453,7 +454,7 @@ const styles = StyleSheet.create({
         // paddingBottom: 10,
         width: '75%',
         color: Color.black,
-        opacity:0.7
+        opacity: 0.7
     },
     msgfontsize: {
         fontSize: 13,

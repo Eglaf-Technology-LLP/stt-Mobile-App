@@ -3,5 +3,7 @@ export const Getallproductbychat = 'api/ChatMessage/AppChatUserListByUserCompany
 export const Getallchatmessage = "api/ChatMessage/AppGetChatMessageListByRoomId?roomId="
 export const Getroomid = "api/ChatMessage/GetChatMessageListByRoomId?fromUserCompanyId="
 // export const DeleteChat ="api/ChatMessage/Delete?id="
-export const DeleteChat = 'api/ChatMessage/AppDelete?fromUserCompanyId='
-export const ClearChat = 'api/ChatMessage/AppDelete?fromUserCompanyId='
+export const DeleteChat = 'api/ChatMessage/AppDelete?roomId='
+export const ClearChat = 'api/ChatMessage/AppClearChat?roomId='
+export const IsReadMessegeCount = 'api/ChatMessage/AppUnReadMessageCount'
+export const IsReadMessege = 'api/ChatMessage/AppIsReadMessage?roomId='

@@ -33,7 +33,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Loader from '../components/Loader';
 // styles
 import MainStyle from '../Style/Styles';
-import { getallchatlist, deleteChat } from '../app/Api/ChatApi/api';
+import { getallchatlist, deleteChat, isReadMessege } from '../app/Api/ChatApi/api';
 const wait = timeout => {
     return new Promise(resolve => setTimeout(resolve, timeout));
 };
@@ -76,7 +76,15 @@ const Notification = ({ route }) => {
         Getproductchat()
         // wait(1500).then(() => setRefreshing(false));
     }, []);
-    const GotoMessage = (item) => {
+    const GotoMessage = async (item) => {
+        if (user !== null && user !== "" && user !== undefined) {
+            setViewLoading(true);
+            await isReadMessege(user?.id, item?.roomID, auth0Tokeninfo?.accessToken)
+                .then((res) => {
+                    console.log("resProductchatdata", res.data)
+                })
+                .catch((err) => { })
+        }
         console.log("roomitem=", item)
         let roomId = item?.roomID;
         let targetID = item?.chatMessageRoomDetail?.targetID;
@@ -112,15 +120,15 @@ const Notification = ({ route }) => {
                 })
         }
     }
-    const Deletechat = async (FormId, ToId) => {
+    const Deletechat = async (roomID) => {
         setVisible1(false)
-        console.log('chatId=>', FormId)
-        if ((FormId !== null && FormId !== undefined && FormId !== "") && (ToId !== null && ToId !== undefined && ToId !== "")) {
+        console.log('chatId=>', roomID)
+        if (roomID !== null && roomID !== undefined && roomID !== "") {
             setViewLoading(true);
-            await deleteChat(user?.id, FormId, ToId, auth0Tokeninfo?.accessToken)
+            await deleteChat(user?.id, roomID, auth0Tokeninfo?.accessToken)
                 .then((res) => {
-                    console.log("resProductchatDelete", res.data)
-                    if (responseType === 'Success') {
+                    console.log("resProductchatDeletechat", res.data)
+                    if (responseType === "Success") {
                         Getproductchat();
                     }
                     else {
@@ -197,7 +205,7 @@ const Notification = ({ route }) => {
                             <Button style={styles.canclebtn} onPress={hideModal}>
                                 <Text style={styles.textcolor}>Cancel</Text>
                             </Button>
-                            <Button style={styles.okbtn} onPress={() => { hideModal, Deletechat(chatId?.fromUserCompanyId, chatId?.toUserCompanyId) }} >
+                            <Button style={styles.okbtn} onPress={() => { hideModal, Deletechat(chatId?.roomID) }} >
                                 <Text style={styles.textcolor}>OK</Text>
                             </Button>
                         </View>

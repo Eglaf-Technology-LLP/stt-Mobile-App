@@ -86,6 +86,7 @@ const Product_Detail = ({ navigation, route }) => {
   const [viewLoading, setViewLoading] = useState(false);
   const [Wishlist, setWishlist] = useState('');
   const [ProductDetails, setProductDetails] = useState(null);
+  console.log("description",ProductDetails?.shortDescription)
   const [Combinationdetails, setCombinationdetails] = useState(null);
   const [currentImageIndex, setImageIndex] = useState(0);
   const [images, setImages] = useState([]);
@@ -842,6 +843,7 @@ const Product_Detail = ({ navigation, route }) => {
                 <View style={styles.shortDescriptionContainer}>
                   {ProductDetails?.shortDescription !== null && ProductDetails?.shortDescription !== undefined && ProductDetails?.shortDescription !== "" ?
                     <RenderHtml
+                      // source={{ html: ProductDetails?.shortDescription }}
                       source={{ html: ProductDetails?.shortDescription }}
                     />
                     : <Text style={styles.DetailParagraph}></Text>}

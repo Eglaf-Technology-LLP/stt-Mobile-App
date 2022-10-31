@@ -1,6 +1,6 @@
 import Axios from "axios";
 import { baseURL } from "../../../../config";
-import { Createproductchat, Getallchatmessage, Getallproductbychat, Getroomid, DeleteChat,ClearChat } from "./constants";
+import { Createproductchat, Getallchatmessage, Getallproductbychat, Getroomid, DeleteChat, ClearChat, IsReadMessege, IsReadMessegeCount } from "./constants";
 
 export const createchat = async (userID, body, Token) => {
     var url = baseURL + Createproductchat;
@@ -91,8 +91,8 @@ export const getallchatmessage = async (userID, roomid, Token) => {
         throw e.response
     }
 }
-export const deleteChat = async (userID, PID, SID, Token) => {
-    var url = baseURL + DeleteChat + PID + "&toUserCompanyId=" + SID;
+export const deleteChat = async (userID, roomID, Token) => {
+    var url = baseURL + DeleteChat + roomID
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -107,8 +107,8 @@ export const deleteChat = async (userID, PID, SID, Token) => {
         throw e.response
     }
 }
-export const clearChat = async (userID, PID, SID, Token) => {
-    var url = baseURL + ClearChat + PID + "&toUserCompanyId=" + SID;
+export const clearChat = async (userID,roomID,Token) => {
+    var url = baseURL + ClearChat + roomID
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -118,6 +118,41 @@ export const clearChat = async (userID, PID, SID, Token) => {
     }
     try {
         const res = await Axios.delete(url, config);
+        return res;
+    } catch (e) {
+        throw e.response
+    }
+}
+export const isReadMessege = async (userID, roomid, Token) => {
+    var url = baseURL + IsReadMessege + roomid;
+    console.log("chatTokenUrl = ", url)
+    console.log("chatTokenRoomid = ", roomid)
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+            'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
+        }
+    }
+    try {
+        const res = await Axios.get(url, config);
+        return res;
+    } catch (e) {
+        throw e.response
+    }
+}
+export const isReadMessegeCount = async (userID, Token) => {
+    var url = baseURL + IsReadMessegeCount;
+    // console.log("chatTokenUrl = ", url)
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+            'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
+        }
+    }
+    try {
+        const res = await Axios.get(url, config);
         return res;
     } catch (e) {
         throw e.response

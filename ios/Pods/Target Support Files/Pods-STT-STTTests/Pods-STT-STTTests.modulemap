@@ -1,0 +1,6 @@
+module Pods_STT_STTTests {
+  umbrella header "Pods-STT-STTTests-umbrella.h"
+
+  export *
+  module * { export * }
+}

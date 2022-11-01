@@ -11,6 +11,7 @@ import {
     KeyboardAvoidingView,
     ActivityIndicator,
     Alert,
+    Platform,
 } from 'react-native';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -23,8 +24,13 @@ import { getCoustomerSetting } from '../../app/Api/Setting/api';
 // import SInfo from "react-native-sensitive-info";
 
 import Auth0 from 'react-native-auth0';
+
+
+
 var credentials = require('./auth0-configuration');
 const auth0 = new Auth0(credentials);
+var credentialsios = require('./auth0-configuration-ios');
+const auth0ios = new Auth0(credentialsios);
 
 import jwtDecode from "jwt-decode";
 const login = ({ route }) => {
@@ -77,7 +83,7 @@ const login = ({ route }) => {
                             res.data.id = res?.data?._id;
                         }
                         getCoustomerSetting(res.data?.id, Credentials?.accessToken)
-                            .then(async(resp) => {
+                            .then(async (resp) => {
                                 console.log("UpdateResponseUrlGetMethodError=>", resp?.data)
                                 console.log("auth0user 64->", auth0user)
                                 console.log("Credentials 65->", Credentials)
@@ -150,6 +156,32 @@ const login = ({ route }) => {
                     // console.log("accessToken", credentials?.accessToken)
                     // gettoken()
                     handleSubmitPress(credentials)
+                })
+                .catch(error => console.log(error));
+        } catch (error) {
+            console.log("error ", error)
+        }
+
+
+    }
+    const AuthoLoginios = async () => {
+        try {
+            auth0ios.webAuth
+                .authorize({
+                    scope: 'openid profile email',
+                    audience: 'https://stt-api-stage.eagletechsolutions.uk/weatherforecast',
+                    // device: DeviceInfo.getUniqueID(),
+                    prompt: "login"
+                })
+                .then(async credentialsios => {
+                    // console.log("credentials", credentials)
+                    // const user_data = await getUserData(credentials.idToken);
+                    // console.log("user_data", user_data)
+                    setAccessToken(credentialsios.accessToken);
+                    // mapDispatchToProps({ auth0User: user_data })
+                    // console.log("accessToken", credentials?.accessToken)
+                    // gettoken()
+                    handleSubmitPress(credentialsios)
                 })
                 .catch(error => console.log(error));
         } catch (error) {
@@ -276,14 +308,27 @@ const login = ({ route }) => {
                                     {errortext}
                                 </Text>
                             ) : null} */}
-                            <TouchableOpacity
-                                style={styles.buttonStyle}
-                                activeOpacity={0.5}
-                                //onPress={handleSubmitPress}
-                                onPress={AuthoLogin}
-                            >
-                                <Text style={styles.buttonTextStyle}>Auth LOGIN</Text>
-                            </TouchableOpacity>
+                            {
+                                Platform.OS === 'ios' ?
+                                    <TouchableOpacity
+                                        style={styles.buttonStyle}
+                                        activeOpacity={0.5}
+                                        //onPress={handleSubmitPress}
+                                        // onPress={AuthoLogin}
+                                        onPress={AuthoLoginios}
+                                    >
+                                        <Text style={styles.buttonTextStyle}>Auth LOGIN</Text>
+                                    </TouchableOpacity>
+                                    :
+                                    <TouchableOpacity
+                                        style={styles.buttonStyle}
+                                        activeOpacity={0.5}
+                                        //onPress={handleSubmitPress}
+                                        onPress={AuthoLogin}
+                                    >
+                                        <Text style={styles.buttonTextStyle}>Auth LOGIN</Text>
+                                    </TouchableOpacity>
+                            }
                             {/* <TouchableOpacity
                                 style={styles.buttonStyle}
                                 activeOpacity={0.5}

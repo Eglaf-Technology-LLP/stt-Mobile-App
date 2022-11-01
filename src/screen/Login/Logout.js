@@ -4,7 +4,7 @@ import {
     TextInput,
     View,
     Text,
-    ScrollView,
+    Platform,
     Image,
     Keyboard,
     TouchableOpacity,
@@ -21,6 +21,8 @@ import Loader from '../../components/Loader';
 import Auth0 from 'react-native-auth0';
 var credentials = require('./auth0-configuration');
 const auth0 = new Auth0(credentials);
+var credentialsios = require('./auth0-configuration-ios');
+const auth0ios = new Auth0(credentialsios);
 const Logout = ({ route }) => {
     const dispatch = useDispatch();
     let navigation = useNavigation()
@@ -28,11 +30,33 @@ const Logout = ({ route }) => {
 
 
     useEffect(() => {
-        onLogout()
-    }, [])
+        if(
+            Platform.Os === 'ios' 
+        ){
+            onLogoutios();
+        }
+        else{
+            onLogout();
+        }
+      }, [])
     const onLogout = async () => {
 
         auth0.webAuth
+            .clearSession({})
+            .then(async success => {
+                await mapDispatchToProps({ user: null })
+                await mapDispatchToProps({ auth0Tokeninfo: null })
+                await mapDispatchToProps({ auth0User: null })
+                navigation.navigate('Login')
+            })
+            .catch(error => {
+                console.log('Log out cancelled');
+            });
+
+    }
+    const onLogoutios = async () => {
+
+        auth0ios.webAuth
             .clearSession({})
             .then(async success => {
                 await mapDispatchToProps({ user: null })

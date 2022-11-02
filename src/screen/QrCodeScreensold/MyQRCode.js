@@ -134,7 +134,7 @@ const MyQRCode = ({ navigation }) => {
                 <Text style={styles.FilterBy}> Filter By</Text>
                 <View style={styles.radiobuttonitem}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', }}>
-                    <RadioButton value="Alphabet" />
+                    <RadioButton.Android value="Alphabet" />
                     <Text style={styles.subtext}>Alphabet</Text>
                   </View>
                   <View style={styles.flexrow}>
@@ -154,7 +154,7 @@ const MyQRCode = ({ navigation }) => {
                 </View>
                 <View style={styles.radiobuttonitem}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', }}>
-                    <RadioButton value="Date" />
+                    <RadioButton.Android value="Date" />
                     <Text style={styles.subtext}>Date</Text>
                   </View>
                   <View style={styles.flexrow}>

@@ -5,7 +5,7 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import { Color } from '../constants/Constants';
+import { Color, Shadow } from '../constants/Constants';
 import Ripple from 'react-native-material-ripple';
 
 export const LeftIconButton = props => {
@@ -63,11 +63,12 @@ const LeftIconButtonstyles = StyleSheet.create({
   buttonBody: {
     height: 40,
     marginVertical: 5,
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
+    ...Shadow,
+    // shadowColor: Color.black,
+    // shadowOffset: { height: 0, width: 0 },
+    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    // elevation: Platform.OS === 'android' ? 3 : 3,
     paddingHorizontal: 0,
     backgroundColor: Color.white,
     justifyContent: 'center',
@@ -200,11 +201,7 @@ const RoundIconButtonStyle = StyleSheet.create({
 
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
+    ...Shadow,
 
   },
 });
@@ -261,11 +258,12 @@ const HorizontalButtonStyle = StyleSheet.create({
     flexDirection: 'column',
     justifyContent: 'space-between',
     alignItems: 'center',
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
+    ...Shadow,
+    // shadowColor: Color.black,
+    // shadowOffset: { height: 0, width: 0 },
+    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    // elevation: Platform.OS === 'android' ? 3 : 3,
   },
   text: {
     color: Color.white,

@@ -55,7 +55,7 @@ import { BottomSheet } from 'react-native-btr';
 import CheckBox from '@react-native-community/checkbox';
 import { getMystuffByID, updatemyMyWishList } from '../../app/Api/MyStuffApi/api';
 // Constants
-import { Color, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES } from '../../constants/Constants';
 // import { createQrCodeScanhistory } from '../app/Api/ScanHistoryApi/api';
 import { createQrCodeScanhistory, getByIDQrCodeScanhistory, getQrcodestring, updateQrCodeScanhistory, updateQrCodeScanHistoryhistoryName, updateQrCodeScanHistoryIsWishList, getProductarticleCombination } from '../../app/Api/ScanHistoryApi/api';
 import { baseURL } from '../../../config';
@@ -649,11 +649,12 @@ const styles = StyleSheet.create({
     marginVertical: 3,
     borderRadius: 10,
     paddingHorizontal: 10,
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
+    ...Shadow,
+    // shadowColor: Color.black,
+    // shadowOffset: { height: 0, width: 0 },
+    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    // elevation: Platform.OS === 'android' ? 3 : 3,
   },
   textdatetime: {
     color: Color.darkgray,
@@ -692,7 +693,7 @@ const styles = StyleSheet.create({
   },
   hearticon: {
     backgroundColor: 'white',
-    elevation: 4,
+   ...Shadow,
     borderRadius: 50,
     height: 33,
     width: 33,

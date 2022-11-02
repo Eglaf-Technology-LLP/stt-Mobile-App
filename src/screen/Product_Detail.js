@@ -36,7 +36,7 @@ import YoutubePlayer from 'react-native-youtube-iframe';
 // Styles
 import MainStyle from '../Style/Styles';
 // Constants
-import { SIZES, Color } from '../constants/Constants';
+import { SIZES, Color, Shadow } from '../constants/Constants';
 import config from '../../config';
 // import Loader from '../../components/Loader';
 // components
@@ -1282,7 +1282,8 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
-    elevation: 6,
+    ...Shadow,
+    // elevation: 6,
     paddingLeft: 10,
     paddingRight: 10,
     paddingVertical: 10,
@@ -1324,11 +1325,12 @@ const styles = StyleSheet.create({
     marginVertical: 5,
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
+    ...Shadow,
+    // shadowColor: Color.black,
+    // shadowOffset: { height: 0, width: 0 },
+    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    // elevation: Platform.OS === 'android' ? 3 : 3,
   },
   arrow: {
     borderTopColor: 'transparent',
@@ -1343,11 +1345,12 @@ const styles = StyleSheet.create({
     top: 10,
     right: 20,
     backgroundColor: 'white',
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
+    ...Shadow,
+    // shadowColor: Color.black,
+    // shadowOffset: { height: 0, width: 0 },
+    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    // elevation: Platform.OS === 'android' ? 3 : 3,
     height: 40,
     width: 40,
     alignItems: 'center',

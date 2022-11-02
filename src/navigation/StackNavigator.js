@@ -65,7 +65,7 @@ import RelatedProduct from '../screen/RelatedProduct';
 import { useSelector } from 'react-redux';
 import { getCoustomerSetting } from '../app/Api/Setting/api';
 // Constants
-import { Color } from '../constants/Constants';
+import { Color, Shadow } from '../constants/Constants';
 const MyHomeStack = createStackNavigator();
 const MyWalletStack = createStackNavigator();
 const CameraStack = createStackNavigator();
@@ -123,8 +123,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
       screenOptions={{
         headerStyle: {
           backgroundColor: Color.white,
-          shadowColor: Color.black, // iOS
-          elevation: 2, // Android
+          ...Shadow,
 
         },
         headerTitleStyle: {

@@ -10,6 +10,7 @@ import {
   SafeAreaView,
   TextInput,
   Alert,
+  Platform,
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 // styles
@@ -25,7 +26,7 @@ import { Button, Menu, Divider, Provider, Modal, List, Snackbar } from 'react-na
 import Ripple from 'react-native-material-ripple';
 import { Popover, usePopover } from 'react-native-modal-popover';
 // Constants
-import { Color, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES } from '../../constants/Constants';
 import _ from 'lodash';
 import config from '../../../config';
 import Loader from '../../components/Loader';
@@ -398,6 +399,7 @@ const EditCategory = ({ route }) => {
                 <Text style={styles.Wtext}>{categoryName.charAt(0).toUpperCase()}</Text>
               </View>
               <TextInput style={styles.Wifetext}
+              multiline={true}
                 value={categoryName}
                 onChangeText={(e) => { onChangeMaincategory(e) }}
               />
@@ -411,7 +413,9 @@ const EditCategory = ({ route }) => {
               subCategoriesList.map((item, index) => (
                 <View style={styles.row3} key={item._id}>
                   <View style={styles.row1}>
-                    <TextInput style={styles.WifeSubtext}
+                    <TextInput
+                    multiline={true}
+                    style={styles.WifeSubtext}
                       value={item.name}
                       onChangeText={(e) => { onChangeSubcategory(e, item._id) }} />
                     {/* {item.name}</Text> */}
@@ -494,7 +498,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
-    elevation: 6,
+   ...Shadow,
     paddingLeft: 10,
     paddingRight: 10,
     paddingVertical: 10,
@@ -573,7 +577,8 @@ const styles = StyleSheet.create({
   },
   Textbox1: {
     borderBottomWidth: 0.5,
-    marginBottom: 20,
+    marginVertical: Platform.OS === 'android' ? 20 :0,
+    paddingVertical: Platform.OS === 'android' ? 5 :15,
   },
   addmancategory1: {
     width: '20%',
@@ -582,6 +587,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 15,
     width: '75%',
     fontSize: 15,
+    fontFamily: 'Poppins-Medium',
   },
   ColInput: {
     flexDirection: 'row',
@@ -592,11 +598,14 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     color: Color.themeblack,
     marginLeft: 20,
+    width:'80%',
   },
   Wifetext: {
     fontSize: SIZES.font20,
+    // paddingVertical: Platform.OS === 'android' ? 15 :15,
     color: Color.green,
     marginLeft: 10,
+    width:'65%',
   },
   addmancategory: {
     backgroundColor: '#C0C0C0',
@@ -604,11 +613,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     height: 35,
     width: 35,
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
+    ...Shadow,
     borderRadius: 4,
   },
   subContainer: {
@@ -619,13 +624,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 15,
-    paddingVertical: 7,
+    // paddingVertical: Platform.OS === 'android' ? 7 :15,
     borderBottomColor: Color.black,
     borderBottomWidth: 0.5,
   },
   row1: {
     flexDirection: 'row',
     alignItems: 'center',
+    paddingVertical: Platform.OS === 'android' ? 5 :20,
   },
   row: {
     paddingHorizontal: 15,

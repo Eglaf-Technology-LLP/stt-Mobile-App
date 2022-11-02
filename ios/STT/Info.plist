@@ -24,6 +24,9 @@
         </array>
     </dict>
 </array>
+<key>NSCameraUsageDescription</key>
+<string>Your own description of the purpose</string>
+
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>

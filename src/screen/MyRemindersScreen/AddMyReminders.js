@@ -41,7 +41,7 @@ import { Dropdown } from 'react-native-element-dropdown';
 // import DatePicker from 'react-native-neat-date-picker';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
 // Constants
-import { Color, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES } from '../../constants/Constants';
 import { useSelector } from 'react-redux';
 import Loader from '../../components/Loader';
 import { baseURL } from "../../../config";
@@ -52,7 +52,7 @@ const AddMyReminders = ({ navigation, route }) => {
 
   const [ProductList, setProductList] = useState([]);
   const [ProductID, setProductID] = useState(route.params.Productid);
-  console.log('pRODUCTiD=>',route.params)
+  console.log('pRODUCTiD=>', route.params)
   const [ReminderID, setReminderID] = useState(route.params.ReminderId);
   const [ReminderDetails, setReminderDetails] = useState('');
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
@@ -114,7 +114,7 @@ const AddMyReminders = ({ navigation, route }) => {
   const [DateObj, setDate] = React.useState(moment(new Date()).format('DD-MM-YYYY'));
   const [dateFinal, setdateFinal] = useState(moment(new Date()));
   const [TimeObj, setTime] = React.useState(moment(new Date()).format('hh:mm'));
-  const [timeFinal,setTimeFinal] = useState((new Date()))
+  const [timeFinal, setTimeFinal] = useState((new Date()))
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
   const [isTimePickerVisible, setTimePickerVisibility] = useState(false);
   const showDatePicker = () => {
@@ -609,7 +609,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   buttonContainer: {
-    width: '25%',
+    // width: '25%',
     marginHorizontal: 7,
   },
   sizeboxes: {
@@ -639,11 +639,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 15,
     borderRadius: 50,
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 2 : 2,
-    elevation: Platform.OS === 'android' ? 3 : 3,
+   ...Shadow,
     marginRight: 10,
     marginBottom: 20,
   },
@@ -653,11 +649,7 @@ const styles = StyleSheet.create({
     borderRadius: 50,
     backgroundColor: Color.themeColor,
     flexDirection: 'row',
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
+    ...Shadow,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -667,33 +659,25 @@ const styles = StyleSheet.create({
     borderRadius: 50,
     backgroundColor: Color.themepink,
     flexDirection: 'row',
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
+    ...Shadow,
     alignItems: 'center',
     justifyContent: 'center',
   },
   Textbox1: {
-    paddingHorizontal: 10,
-    alignContent: 'center',
-    backgroundColor: 'white',
-    borderRadius: 10,
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
-    paddingHorizontal: 10,
-    fontSize: 14,
-    alignItems: "center",
+     alignItems: "center",
     justifyContent: "space-between",
     flexDirection: "row",
-    fontFamily: 'Poppins-Medium',
-    alignSelf: 'center',
+     alignSelf: 'center',
     width: '95%',
-    color: Color.black,
+    marginVertical: 5,
+    backgroundColor:Color.white,
+    borderRadius:10,
+  ...Shadow,
+    paddingHorizontal: 10,
+    fontSize: 14,
+    lineHeight:20,
+    paddingVertical:Platform.OS === 'android' ? 10 : 10,
+    fontFamily: 'Poppins-Medium',
   },
   labelInput: {
     color: Color.black,
@@ -709,12 +693,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     alignContent: 'center',
     backgroundColor: 'white',
-    borderRadius: 6,
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
+    borderRadius: 10,
+    ...Shadow,
     paddingHorizontal: 20,
     fontSize: 14,
     fontFamily: 'Poppins-Medium',
@@ -722,49 +702,33 @@ const styles = StyleSheet.create({
     paddingBottom: 7,
     width: '95%',
     color: Color.black,
+    marginTop: 5
   },
   Textbox: {
-    paddingHorizontal: 10,
-    alignContent: 'center',
-    backgroundColor: 'white',
+    width: '95%',
+    alignSelf: 'center',
+    marginVertical: 5,
+    backgroundColor: Color.white,
     borderRadius: 10,
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
+    ...Shadow,
     paddingHorizontal: 10,
     fontSize: 14,
-    alignItems: "center",
-    alignSelf: 'center',
-    justifyContent: "space-between",
-    flexDirection: "row",
+    lineHeight: 20,
+    paddingVertical: Platform.OS === 'android' ? 10 : 15,
     fontFamily: 'Poppins-Medium',
-
-    width: '95%',
-    color: Color.black,
   },
   categorytextbox: {
-    paddingHorizontal: 10,
-    alignContent: 'center',
-    backgroundColor: 'white',
+    marginVertical: 5,
+    backgroundColor: Color.white,
     borderTopLeftRadius: 10,
     borderBottomLeftRadius: 10,
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
+    ...Shadow,
     paddingHorizontal: 10,
     fontSize: 14,
-    alignItems: "center",
-    alignSelf: 'center',
-    justifyContent: "space-between",
-    flexDirection: "row",
+    lineHeight: 20,
+    paddingVertical: Platform.OS === 'android' ? 10 : 15,
     fontFamily: 'Poppins-Medium',
-
     width: '85%',
-    color: Color.black,
   },
   ColInput: {
     marginTop: 0,
@@ -829,7 +793,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
-    elevation: 6,
+    ...Shadow,
     paddingLeft: 10,
     paddingRight: 10,
     paddingVertical: 10,

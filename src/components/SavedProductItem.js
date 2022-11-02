@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { Divider, Badge } from 'react-native-paper';
 import moment from 'moment';
-import { Color, SIZES } from '../constants/Constants';
+import { Color, Shadow, SIZES } from '../constants/Constants';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
@@ -388,11 +388,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
+    ...Shadow,
     height: 30,
     paddingHorizontal: 8,
     marginHorizontal: 5,
@@ -403,11 +399,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
+    ...Shadow,
     height: 30,
     paddingHorizontal: 8,
     marginHorizontal: 5,
@@ -458,18 +450,9 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     padding: 10,
     shadowColor: 'black',
-    shadowOffset: {
-      width: 1,
-      height: 1,
-    },
+   
     marginHorizontal: 2,
-    shadowOpacity: 0.8,
-    shadowRadius: 2.92,
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
+   ...Shadow,
   },
   // component
   remarksubtitle: {

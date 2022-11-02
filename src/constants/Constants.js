@@ -82,3 +82,26 @@ export const SIZES = {
   // app dimensions
 
 };
+export const Shadow = {
+    shadowColor: Platform.OS === 'android' ? Color.black : '#949494',
+    shadowOffset: {height: 0, width: 0},
+    shadowOpacity: Platform.OS === 'android' ? 1 : 0.5,
+    shadowRadius: Platform.OS === 'android' ? 10 : 4,
+    elevation: Platform.OS === 'android' ? 5 : 0,
+  
+};
+ export const numberoftext ={
+  textAlign: "right", marginRight: 10, color: Color.red, fontSize: 11,fontFamily:'Poppins-Medium' 
+ }
+
+ export const inputdesign ={
+  marginVertical: 5,
+  backgroundColor:Color.white,
+  borderRadius: 10,
+...Shadow,
+  paddingHorizontal: 10,
+  fontSize: 14,
+  lineHeight:20,
+  paddingVertical:Platform.OS === 'android' ? 10 : 15,
+  fontFamily: 'Poppins-Medium',
+ }

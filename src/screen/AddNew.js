@@ -54,7 +54,7 @@ import { BottomSheet } from 'react-native-btr';
 import CheckBox from '@react-native-community/checkbox';
 import ImageView from "react-native-image-viewing";
 // Constants
-import { Color, SIZES } from '../constants/Constants';
+import { Color, numberoftext, Shadow, SIZES } from '../constants/Constants';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { articleProductcreate, getGenericListing, uploadFiles, createSegmentList, getAllArticleSegmentList, deleteUploadedFile } from '../app/Api/OtherApi/api';
@@ -1160,7 +1160,7 @@ const AddNew = ({ route }) => {
 
                                     {/* </View> */}
                                 </View>
-                                <Text style={{ textAlign: "right", marginRight: 10, color: Color.red, fontSize: 18 }}>{StuffName.length}/30</Text>
+                                <Text style={{ ...numberoftext,right:60}}>{StuffName.length}/30</Text>
                             </View>
                             {StuffNameError.length > 0 && <Text style={styles.errorText}>{StuffNameError}</Text>}
                             <View style={styles.ColInput}>
@@ -1201,13 +1201,13 @@ const AddNew = ({ route }) => {
                                         numberOfLines={4}
                                         value={StuffRemark}
                                         onChangeText={(e) => { onchangeStuffRemark(e) }}
-                                        style={{ textAlignVertical: 'top' }}
+                                        style={[styles.iosheight,{ textAlignVertical: 'top' }]}
                                         underlineColorAndroid="transparent"
                                         placeholder="Enter Text Here..."
                                         placeholderTextColor="grey"
                                         maxLength={600}
                                     />
-                                    <Text style={{ textAlign: "right", marginBottom: 10, color: Color.red, fontSize: 18 }}>{StuffRemark.length}/600</Text>
+                                    <Text style={{...numberoftext}}>{StuffRemark.length}/600</Text>
                                 </View>
                             </View>
                             <View style={styles.ColInput}>
@@ -1583,6 +1583,8 @@ const AddNew = ({ route }) => {
     );
 };
 const styles = StyleSheet.create({
+    iosheight:{
+minHeight:Platform.OS === 'ios' ? 100 :100  },
     docslide1: {
         height: 180,
         width: 150,
@@ -1683,11 +1685,12 @@ const styles = StyleSheet.create({
         backgroundColor: Color.white,
         height: 250,
         width: "100%",
-        shadowColor: Color.black,
-        shadowOffset: { height: 0, width: 0 },
-        shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        elevation: Platform.OS === 'android' ? 3 : 3,
+        ...Shadow,
+        // shadowColor: Color.black,
+        // shadowOffset: { height: 0, width: 0 },
+        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+        // elevation: Platform.OS === 'android' ? 3 : 3,
         marginVertical: 10,
         borderRadius: 0,
         paddingVertical: 15,
@@ -1703,7 +1706,11 @@ const styles = StyleSheet.create({
         marginVertical: 5,
     },
     qrcodeIcon: {
-        width: '15%',
+        // width: '15%',
+        height: 60,
+        width: 60,
+        alignItems:'center',
+        justifyContent:'center',
         alignItems: 'flex-end',
     },
     qrimage: {
@@ -1711,12 +1718,12 @@ const styles = StyleSheet.create({
         width: 50,
     },
     categorytextbox: {
-
-        shadowColor: Color.black,
-        shadowOffset: { height: 0, width: 0 },
-        shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        elevation: Platform.OS === 'android' ? 3 : 3,
+        ...Shadow,
+        // shadowColor: Color.black,
+        // shadowOffset: { height: 0, width: 0 },
+        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+        // elevation: Platform.OS === 'android' ? 3 : 3,
         paddingHorizontal: 10,
         backgroundColor: 'white',
         borderTopLeftRadius: 10,
@@ -1724,7 +1731,7 @@ const styles = StyleSheet.create({
 
         fontSize: 14,
         fontFamily: 'Poppins-Medium',
-        lineHeight: 17,
+        lineHeight: 20,
 
         width: '85%',
         height: 46,
@@ -1860,11 +1867,12 @@ const styles = StyleSheet.create({
         zIndex: 1,
         alignItems: 'center',
         justifyContent: 'center',
-        shadowColor: Color.black,
-        shadowOffset: { height: 0, width: 0 },
-        shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        elevation: Platform.OS === 'android' ? 3 : 3,
+        ...Shadow,
+        // shadowColor: Color.black,
+        // shadowOffset: { height: 0, width: 0 },
+        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+        // elevation: Platform.OS === 'android' ? 3 : 3,
     },
     Textbox3: {
 
@@ -1872,11 +1880,12 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         backgroundColor: 'white',
         borderRadius: 10,
-        shadowColor: Color.black,
-        shadowOffset: { height: 0, width: 0 },
-        shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        elevation: Platform.OS === 'android' ? 3 : 3,
+        ...Shadow,
+        // shadowColor: Color.black,
+        // shadowOffset: { height: 0, width: 0 },
+        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+        // elevation: Platform.OS === 'android' ? 3 : 3,
         paddingHorizontal: 10,
         fontSize: 14,
         alignItems: "center",
@@ -1925,13 +1934,14 @@ const styles = StyleSheet.create({
         borderRadius: 10,
         paddingHorizontal: 10,
         // alignItems: 'flex-start',
+        ...Shadow,
         alignSelf: 'center',
         textAlignVertical: 'top',
-        shadowColor: Color.black,
-        shadowOffset: { height: 0, width: 0 },
-        shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        elevation: Platform.OS === 'android' ? 3 : 3,
+        // shadowColor: Color.black,
+        // shadowOffset: { height: 0, width: 0 },
+        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+        // elevation: Platform.OS === 'android' ? 3 : 3,
         width: '95%',
     },
     subcontainer: {

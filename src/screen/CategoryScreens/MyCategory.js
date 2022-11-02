@@ -10,7 +10,8 @@ import {
   SafeAreaView,
   SearchBar,
   TextInput,
-  ScrollView
+  ScrollView,
+  Pressable
 } from 'react-native';
 // import { ScrollView } from 'react-native-gesture-handler';
 
@@ -29,7 +30,7 @@ import SearchHeader from 'react-native-search-header';
 import { useNavigation } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
 // Constants
-import { Color, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES } from '../../constants/Constants';
 import Loader from '../../components/Loader';
 import config from '../../../config';
 import { deleteallCategory, getallCategory, getallCategorywithsubCategory } from '../../app/Api/CategoryApi/api';
@@ -119,7 +120,7 @@ const MyCategory = ({ route }) => {
           SetIsRefresh(false)
         })
         .catch((err) => {
-           setCategoryList([]);
+          setCategoryList([]);
           console.log(err)
           SetIsRefresh(false)
           setViewLoading(false);
@@ -166,11 +167,12 @@ const MyCategory = ({ route }) => {
         placeholder="Search..."
         placeholderColor="gray"
         style={{
+
           suggestion: {
-            display:'none'
+            display: 'none'
           },
         }}
-        onHide={()=>{
+        onHide={() => {
           // console.log(`Hide Search Header`);
           let ProductDataobj = [...CategoryListtempSearch]
           setCategoryList(ProductDataobj)
@@ -263,12 +265,12 @@ const MyCategory = ({ route }) => {
                       }}>
                       <Text style={styles.MainTitle}>Delete All</Text>
                     </TouchableOpacity>
-                    <List.Section style={{ flex: 1 }}>
+                    <List.Section >
                       <List.Accordion
                         title="Edit"
                         style={styles.sidebarItem}>
                         <View style={{ flex: 1 }}>
-                          <ScrollView style={{ maxHeight: 300, zIndex: 1 }} >
+                          <ScrollView style={{flex:1,flexGrow:1, height: 300, zIndex: 1 }} >
                             {
                               CategoryList.length > 0 ?
                                 CategoryList.map((item, i) => (
@@ -379,11 +381,12 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
-    elevation: 6,
+    // elevation: 6,
     paddingLeft: 10,
     paddingRight: 10,
     paddingVertical: 10,
     borderRadius: 8,
+    ...Shadow,
   },
   headertext: {
     fontSize: 20,

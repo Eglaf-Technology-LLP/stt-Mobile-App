@@ -10,7 +10,7 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import { Divider, Badge } from 'react-native-paper';
-import { Color, SIZES } from '../constants/Constants';
+import { Color, Shadow, SIZES } from '../constants/Constants';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Entypo from 'react-native-vector-icons/Entypo';
@@ -465,11 +465,7 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     height: 60,
     borderRadius: 4,
-    shadowColor: Color.blackO,
-    shadowOffset: { height: 4, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 1 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 10 : 4,
-    elevation: Platform.OS === 'android' ? 5 : 0,
+    ...Shadow,
     marginHorizontal: 20,
     flexDirection: 'row',
     alignItems: 'center',

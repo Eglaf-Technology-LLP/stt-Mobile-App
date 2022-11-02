@@ -44,7 +44,7 @@ import SearchHeader from 'react-native-search-header';
 import { BottomSheet } from 'react-native-btr';
 import CheckBox from '@react-native-community/checkbox';
 // Constants
-import { Color, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES } from '../../constants/Constants';
 import { deleteQrCodeScanHistory, getallQrCodeScanhistory, updateQrCodeScanHistoryIsWishList, updateQrCodeScanHistoryhistoryName } from '../../app/Api/ScanHistoryApi/api';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
@@ -368,7 +368,7 @@ const ScanHistory = ({ navigation }) => {
                   {items?.qrCodeScanHistoryList.length && items?.qrCodeScanHistoryList !== null ?
 
                     <>
-                      <View style={{ justifyContent: 'space-between', flexDirection: 'row' }}>
+                      <View style={{ justifyContent: 'space-between', flexDirection: 'row' }} key={'main'}>
                         <View style={styles.HeaderTitle} key={"Date" + i}>
                           <Text style={styles.LabelText}>{(moment(items?.currentDate).calendar()).split("at")[0]}</Text>
                         </View>
@@ -395,7 +395,7 @@ const ScanHistory = ({ navigation }) => {
                                 // navigation.navigate('ScanDetail', {});
                                 showModalEdit(item)
                               }}
-                              onPressShare={() => { onShare(item?.url) }}
+                              // onPressShare={() => { onShare(item?.url) }}
                               onPressSave={() => {
                                 // navigation.navigate('SaveQrCode', {});
                                 navigation.navigate('AddNew', { CItem, Subitem });
@@ -500,11 +500,12 @@ const styles = StyleSheet.create({
     alignContent: 'center',
     backgroundColor: 'white',
     borderRadius: 10,
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
+    ...Shadow,
+    // shadowColor: Color.black,
+    // shadowOffset: { height: 0, width: 0 },
+    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    // elevation: Platform.OS === 'android' ? 3 : 3,
     paddingHorizontal: 20,
     fontSize: 14,
     fontFamily: 'Poppins-Medium',
@@ -524,11 +525,12 @@ const styles = StyleSheet.create({
     marginHorizontal: 5,
     height: 35,
     paddingHorizontal: 10,
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
+    ...Shadow,
+    // shadowColor: Color.black,
+    // shadowOffset: { height: 0, width: 0 },
+    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    // elevation: Platform.OS === 'android' ? 3 : 3,
     borderRadius: 6,
     alignItems: 'center',
     justifyContent: 'center',
@@ -538,11 +540,12 @@ const styles = StyleSheet.create({
     marginHorizontal: 5,
     height: 35,
     paddingHorizontal: 10,
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
+    ...Shadow,
+    // shadowColor: Color.black,
+    // shadowOffset: { height: 0, width: 0 },
+    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    // elevation: Platform.OS === 'android' ? 3 : 3,
     borderRadius: 6,
     alignItems: 'center',
     justifyContent: 'center',
@@ -563,6 +566,7 @@ const styles = StyleSheet.create({
   flexbutton: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
+    marginTop:20,
   },
   modaltext: {
     padding: 15,
@@ -794,11 +798,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 4 : 3,
+    ...Shadow,
     paddingLeft: 10,
     paddingRight: 10,
     paddingVertical: 10,
@@ -812,7 +812,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
     backgroundColor: Color.white,
     marginHorizontal: 15,
-    elevation: 3,
+    ...Shadow,
     borderRadius: 10,
   },
   text: {

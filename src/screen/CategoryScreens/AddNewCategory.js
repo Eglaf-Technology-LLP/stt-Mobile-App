@@ -25,7 +25,7 @@ import { LeftIconButton } from '../../components/Button';
 import Ripple from 'react-native-material-ripple';
 
 // Constants
-import { Color, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES } from '../../constants/Constants';
 import config from '../../../config';
 import Loader from '../../components/Loader';
 import { useSelector } from 'react-redux';
@@ -92,7 +92,7 @@ const AddNewCategory = ({ route }) => {
             placeholderTextColor={Color.gray}
             onChange={SubCategoryhandleChange(i)}
           />
-         <Text style={{ textAlign: "right", marginRight: 10, color: Color.red, fontSize: 18 }}>{el.length}/30</Text>
+         <Text style={{ textAlign: "right", marginRight: 10, color: Color.red, fontSize: 11,fontFamily:'Poppins-Medium' }}>{el.length}/30</Text>
         </View>
         {
           i > 0 ?
@@ -301,9 +301,10 @@ const AddNewCategory = ({ route }) => {
                   onChangeText={(e) => { onChangeMaincategory(e) }}
                   onPress={MainCategoryError => setMainCategoryError("")}
                 />
-                <Text style={{ textAlign: "right", marginRight: 10, color: Color.red, fontSize: 18 }}>{MainCategory.length}/30</Text>
+                <Text style={{ textAlign: "right", marginRight: 10, color: Color.red, fontSize: 11,fontFamily:'Poppins-Medium'  }}>{MainCategory.length}/30</Text>
                 {MainCategoryError.length > 0 &&
-                  <Text style={{ color: 'red', marginLeft: 6 }}>{MainCategoryError}</Text>}
+                  <Text style={{ color: 'red', marginLeft: 6,fontSize:11,position:'absolute',bottom:2 }}>{MainCategoryError}</Text>}
+              
               </View>
             </View>
             <View styles={styles.ColInput}>
@@ -321,7 +322,7 @@ const AddNewCategory = ({ route }) => {
                     : <></>
                 }
                 {SubCategoryAddtimeError.length > 0 &&
-                  <Text style={{ color: 'red', marginLeft: 6 }}>{SubCategoryAddtimeError}</Text>}
+                  <Text style={{color: 'red', marginLeft: 6,fontSize:11,position:'absolute',bottom:2 }}>{SubCategoryAddtimeError}</Text>}
               </View>
 
             </View>
@@ -352,19 +353,18 @@ const AddNewCategory = ({ route }) => {
   );
 };
 const styles = StyleSheet.create({
+  erorcontainer:{
+  },
   categorytextbox: {
     marginVertical: 5,
-    backgroundColor: 'white',
+    backgroundColor:Color.white,
     borderRadius: 10,
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
+  ...Shadow,
     paddingHorizontal: 10,
     fontSize: 14,
+    lineHeight:20,
+    paddingVertical:Platform.OS === 'android' ? 10 : 15,
     fontFamily: 'Poppins-Medium',
-    lineHeight: 14,
   },
   btnrow: {
     flexDirection: 'row',
@@ -441,12 +441,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     height: 35,
     width: 35,
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
+    ...Shadow,
     borderRadius: 4,
+    marginBottom:20,
   },
 
   labelInput: {
@@ -475,6 +472,7 @@ const styles = StyleSheet.create({
     paddingRight: 10,
     paddingVertical: 10,
     borderRadius: 8,
+    ...Shadow,
   },
   icontext: {
     fontSize: 20,

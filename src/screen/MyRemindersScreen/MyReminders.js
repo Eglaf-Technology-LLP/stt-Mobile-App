@@ -41,7 +41,7 @@ import { BottomSheet } from 'react-native-btr';
 // import {Checkbox} from 'react-native-paper';
 import CheckBox from '@react-native-community/checkbox';
 // Constants
-import { Color, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES } from '../../constants/Constants';
 import { useSelector } from 'react-redux';
 import { getallCategory } from '../../app/Api/CategoryApi/api';
 import { getallmyReminder, deletereminder } from '../../app/Api/MyReminderApi/api'
@@ -586,11 +586,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
+    ...Shadow,
     height: 40,
     width: 80,
     borderRadius: 10,
@@ -614,11 +610,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
+    ...Shadow,
     height: 40,
     width: 80,
     borderRadius: 10,

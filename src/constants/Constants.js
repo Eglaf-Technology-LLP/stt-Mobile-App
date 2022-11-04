@@ -91,7 +91,9 @@ export const Shadow = {
   
 };
  export const numberoftext ={
-  textAlign: "right", marginRight: 10, color: Color.red, fontSize: 11,fontFamily:'Poppins-Medium' 
+  textAlign: "right", 
+  marginTop:5,
+  marginRight: 10, color: Color.red, fontSize: 11,fontFamily:'Poppins-Medium' 
  }
 
  export const inputdesign ={

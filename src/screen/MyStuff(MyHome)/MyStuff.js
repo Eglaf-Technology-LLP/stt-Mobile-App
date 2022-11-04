@@ -37,7 +37,7 @@ import SearchHeader from 'react-native-search-header';
 import { BottomSheet } from 'react-native-btr';
 import CheckBox from '@react-native-community/checkbox';
 // Constants
-import { Color, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES } from '../../constants/Constants';
 // components
 import {
   LeftIconButton,
@@ -842,11 +842,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
+   ...Shadow,
     height: 40,
     width: 80,
     borderRadius: 10,
@@ -931,7 +927,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
-    elevation: 6,
+  ...Shadow,
     paddingLeft: 10,
     paddingRight: 10,
     paddingVertical: 10,

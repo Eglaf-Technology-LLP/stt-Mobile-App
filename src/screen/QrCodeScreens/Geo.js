@@ -16,7 +16,7 @@ import Modal from 'react-native-modal';
 import Ripple from 'react-native-material-ripple';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 // Constants
-import { Color, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES } from '../../constants/Constants';
 // components
 import { LeftIconButton, TextButton } from '../../components/Button';
 // iconsList
@@ -151,7 +151,8 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
-    elevation: 6,
+    // elevation: 6,
+    ...Shadow,
     paddingLeft: 10,
     paddingRight: 10,
     paddingVertical: 10,
@@ -175,7 +176,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 8,
-    elevation: 1,
+    ...Shadow,
   },
   btnrow: {
     flexDirection: 'row',
@@ -215,24 +216,35 @@ const styles = StyleSheet.create({
     alignContent: 'center',
   },
   Textbox: {
-    alignSelf: 'center',
+    // alignSelf: 'center',
+    // marginVertical: 5,
+    // paddingHorizontal: 10,
+    // alignContent: 'center',
+    // backgroundColor: 'white',
+    // borderRadius: 10,
+    // shadowColor: Color.black,
+    // shadowOffset: { height: 0, width: 0 },
+    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    // elevation: Platform.OS === 'android' ? 3 : 3,
+    // paddingHorizontal: 20,
+    // fontSize: 14,
+    // fontFamily: 'Poppins-Medium',
+    // paddingTop: 10,
+    // paddingBottom: 10,
+    // width: '95%',
+    // color: Color.black,
+    marginHorizontal: 10,
     marginVertical: 5,
-    paddingHorizontal: 10,
-    alignContent: 'center',
-    backgroundColor: 'white',
+    backgroundColor:Color.white,
     borderRadius: 10,
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
-    paddingHorizontal: 20,
+  ...Shadow,
+    paddingHorizontal: 10,
     fontSize: 14,
+    lineHeight:20,
+    paddingVertical:Platform.OS === 'android' ? 10 : 15,
     fontFamily: 'Poppins-Medium',
-    paddingTop: 10,
-    paddingBottom: 10,
     width: '95%',
-    color: Color.black,
   },
 
   ModalBody: {

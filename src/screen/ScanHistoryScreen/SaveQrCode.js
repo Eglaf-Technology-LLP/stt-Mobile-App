@@ -43,7 +43,7 @@ import DatePicker from 'react-native-neat-date-picker';
 import { BottomSheet } from 'react-native-btr';
 import CheckBox from '@react-native-community/checkbox';
 // Constants
-import { Color, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES } from '../../constants/Constants';
 import config from '../../../config';
 import { useSelector } from 'react-redux'
 import Loader from '../../components/Loader';
@@ -627,7 +627,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'white',
         alignItems: 'center',
         justifyContent: 'center',
-        elevation: 6,
+       ...Shadow,
         paddingLeft: 10,
         paddingRight: 10,
         paddingVertical: 10,

@@ -10,7 +10,7 @@ import {
     TouchableOpacity,
 } from 'react-native';
 import { Divider, Badge, Modal, Button } from 'react-native-paper';
-import { Color, SIZES } from '../constants/Constants';
+import { Color, Shadow, SIZES } from '../constants/Constants';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Entypo from 'react-native-vector-icons/Entypo';
@@ -171,7 +171,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'white',
         alignItems: 'center',
         justifyContent: 'center',
-        elevation: 6,
+     ...Shadow,
         paddingLeft: 10,
         paddingRight: 10,
         paddingVertical: 10,

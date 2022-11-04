@@ -16,7 +16,7 @@ import { ScrollView } from 'react-native-gesture-handler';
 // Styles
 import MainStyle from '../Style/Styles';
 // Constants
-import { SIZES, Color } from '../constants/Constants';
+import { SIZES, Color, Shadow } from '../constants/Constants';
 // icon
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
@@ -203,7 +203,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
-    elevation: 2,
+    ...Shadow,
     marginBottom: 10,
     height: 140,
     width: 140,
@@ -251,7 +251,7 @@ const styles = StyleSheet.create({
     alignContent: 'center',
     backgroundColor: 'white',
     borderRadius: 6,
-    elevation: 2,
+    ...Shadow,
     fontSize: 14,
     fontFamily: 'Poppins-Medium',
     paddingVertical: 12,
@@ -275,7 +275,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
-    elevation: 6,
+   ...Shadow,
     paddingLeft: 10,
     paddingRight: 10,
     paddingVertical: 10,

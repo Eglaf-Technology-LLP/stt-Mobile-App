@@ -10,6 +10,9 @@
       <root url="file://$USER_HOME$/.gradle/caches/transforms-3/78d25717367f7afda2d3cc06a91f95cb/transformed/jetified-play-services-basement-16.1.0/AndroidManifest.xml" />
       <root url="file://$USER_HOME$/.gradle/caches/transforms-3/78d25717367f7afda2d3cc06a91f95cb/transformed/jetified-play-services-basement-16.1.0/res" />
       <root url="jar://$USER_HOME$/.gradle/caches/transforms-3/78d25717367f7afda2d3cc06a91f95cb/transformed/jetified-play-services-basement-16.1.0/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-3/dbeb37ed8ae3fcdb98b357e94e6dce73/transformed/jetified-play-services-basement-16.1.0/res" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-3/dbeb37ed8ae3fcdb98b357e94e6dce73/transformed/jetified-play-services-basement-16.1.0/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-3/dbeb37ed8ae3fcdb98b357e94e6dce73/transformed/jetified-play-services-basement-16.1.0/AndroidManifest.xml" />
     </CLASSES>
     <JAVADOC>
       <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.google.android.gms/play-services-basement/16.1.0/b17ac2a01a8f2f3e29192a283123d39200c64f1b/play-services-basement-16.1.0-javadoc.jar!/" />

@@ -8,7 +8,8 @@ import {
   TouchableOpacity,
   TextInput,
   Image,
-  RefreshControl
+  RefreshControl,
+  Platform
 } from 'react-native';
 import moment from 'moment';
 
@@ -16,7 +17,7 @@ import { ScrollView } from 'react-native-gesture-handler';
 // Styles
 import MainStyle from '../Style/Styles';
 // Constants
-import { SIZES, Color } from '../constants/Constants';
+import { SIZES, Color, Shadow } from '../constants/Constants';
 // icon
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
@@ -386,7 +387,7 @@ const EditProfile = ({ route, navigation }) => {
             <View style={styles.SelectBox}>
               <View style={styles.container}>
                 <Dropdown
-                  style={styles.Textbox}
+                  style={[styles.Textbox,{paddingVertical:8}]}
                   //   style={[styles.dropdown, isFocus && {borderColor: 'blue'}]}
                   placeholderStyle={styles.placeholderStyle}
                   selectedTextStyle={styles.selectedTextStyle}
@@ -536,16 +537,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
   },
-  Textbox1: {
-    backgroundColor: 'white',
-    alignItems: 'center',
-    justifyContent: 'center',
-    elevation: 2,
-    marginBottom: 10,
-    height: 140,
-    width: 140,
-    borderRadius: 100,
-  },
+  // Textbox1: {
+  //   backgroundColor: 'white',
+  //   alignItems: 'center',
+  //   justifyContent: 'center',
+  //   elevation: 2,
+  //   marginBottom: 10,
+  //   height: 140,
+  //   width: 140,
+  //   borderRadius: 100,
+  // },
   btnrow: {
     flexDirection: 'row',
     marginTop: 10,
@@ -561,7 +562,8 @@ const styles = StyleSheet.create({
     width: 35,
     borderRadius: 50,
     backgroundColor: Color.themeColor,
-    elevation: 1,
+    // elevation: 1,
+    ...Shadow,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -575,12 +577,11 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignContent: 'center',
     backgroundColor: 'white',
-    borderRadius: 6,
-    elevation: 2,
+    borderRadius: 10,
+    paddingVertical:Platform.OS === 'ios' ? 10 : 1,
+    ...Shadow,
     fontSize: 14,
     fontFamily: 'Poppins-Medium',
-    paddingTop: 1,
-    paddingBottom: 1,
     width: '90%',
     color: Color.black,
   },
@@ -603,24 +604,34 @@ const styles = StyleSheet.create({
     alignContent: 'center',
   },
   Textbox: {
-    marginHorizontal: 17,
-    marginVertical: 5,
-    paddingHorizontal: 10,
-    alignContent: 'center',
-    backgroundColor: 'white',
-    borderRadius: 10,
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
-    paddingHorizontal: 20,
-    fontSize: 14,
-    fontFamily: 'Poppins-Medium',
-    paddingTop: 10,
-    paddingBottom: 10,
+    // marginHorizontal: 17,
+    // marginVertical: 5,
+    // paddingHorizontal: 10,
+    // alignContent: 'center',
+    // backgroundColor: 'white',
+    // borderRadius: 10,
+    // shadowColor: Color.black,
+    // shadowOffset: { height: 0, width: 0 },
+    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    // elevation: Platform.OS === 'android' ? 3 : 3,
+    // paddingHorizontal: 20,
+    // fontSize: 14,
+    // fontFamily: 'Poppins-Medium',
+    // paddingTop: 10,
+    // paddingBottom: 10,
     width: '90%',
     color: Color.black,
+    marginVertical: 5,
+    alignSelf:'center',
+  backgroundColor:Color.white,
+  borderRadius: 10,
+...Shadow,
+  paddingHorizontal: 10,
+  fontSize: 14,
+  lineHeight:20,
+  paddingVertical:Platform.OS === 'android' ? 10 : 15,
+  fontFamily: 'Poppins-Medium',
   },
   ColInput: {
     marginTop: 0,
@@ -640,7 +651,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
-    elevation: 6,
+...Shadow,
     paddingLeft: 10,
     paddingRight: 10,
     paddingVertical: 10,

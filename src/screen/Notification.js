@@ -22,7 +22,7 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import Entypo from 'react-native-vector-icons/Entypo';
 import Ripple from 'react-native-material-ripple';
 import { SliderBox } from 'react-native-image-slider-box';
-import { Color, SIZES } from '../constants/Constants';
+import { Color, Shadow, SIZES } from '../constants/Constants';
 import { useSelector } from 'react-redux'
 import { ScrollView } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
@@ -291,7 +291,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'white',
         alignItems: 'center',
         justifyContent: 'center',
-        elevation: 6,
+        ...Shadow,
         paddingLeft: 10,
         paddingRight: 10,
         paddingVertical: 10,

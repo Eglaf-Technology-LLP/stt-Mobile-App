@@ -22,7 +22,7 @@ import Ripple from 'react-native-material-ripple';
 import { Dropdown } from 'react-native-element-dropdown';
 import CheckBox from '@react-native-community/checkbox';
 // Constants
-import { Color, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES } from '../../constants/Constants';
 // components
 import { LeftIconButton, TextButton } from '../../components/Button';
 
@@ -473,7 +473,7 @@ const Wifi = ({ route }) => {
               {WifiPasswordError.length > 0 && <Text style={{ color: "red" }}>{WifiPasswordError}</Text>}
               <View style={styles.container}>
                 <Dropdown
-                  style={styles.Textbox}
+                  style={[styles.Textbox,{paddingVertical:10}]}
                   // style={[styles.dropdown, isFocus && {borderColor: 'blue'}]}
                   placeholderStyle={styles.placeholderStyle}
                   selectedTextStyle={styles.selectedTextStyle}
@@ -652,7 +652,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
-    elevation: 6,
+   ...Shadow,
     paddingLeft: 10,
     paddingRight: 10,
     paddingVertical: 10,
@@ -716,20 +716,31 @@ const styles = StyleSheet.create({
     alignContent: 'center',
   },
   Textbox: {
-    alignSelf: 'center',
+    // alignSelf: 'center',
+    // marginVertical: 5,
+    // paddingHorizontal: 10,
+    // alignContent: 'center',
+    // backgroundColor: 'white',
+    // borderRadius: 6,
+    // elevation: 2,
+    // paddingHorizontal: 20,
+    // fontSize: 14,
+    // fontFamily: 'Poppins-Medium',
+    // paddingTop: 10,
+    // paddingBottom: 10,
+    // width: '95%',
+    // color: Color.black,
+    marginHorizontal: 10,
     marginVertical: 5,
+    backgroundColor:Color.white,
+    borderRadius: 10,
+  ...Shadow,
     paddingHorizontal: 10,
-    alignContent: 'center',
-    backgroundColor: 'white',
-    borderRadius: 6,
-    elevation: 2,
-    paddingHorizontal: 20,
     fontSize: 14,
+    lineHeight:20,
+    paddingVertical:Platform.OS === 'android' ? 10 : 15,
     fontFamily: 'Poppins-Medium',
-    paddingTop: 10,
-    paddingBottom: 10,
     width: '95%',
-    color: Color.black,
   },
 
   ModalBody: {

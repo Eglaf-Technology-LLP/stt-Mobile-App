@@ -37,7 +37,7 @@ import { BottomSheet } from 'react-native-btr';
 import CheckBox from '@react-native-community/checkbox';
 import { ProductItem } from '../components/Items';
 // Constants
-import { Color, SIZES } from '../constants/Constants';
+import { Color, Shadow, SIZES } from '../constants/Constants';
 // components
 import {
     LeftIconButton,
@@ -553,7 +553,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'white',
         alignItems: 'center',
         justifyContent: 'center',
-        elevation: 6,
+      ...Shadow,
         paddingLeft: 10,
         paddingRight: 10,
         paddingVertical: 10,

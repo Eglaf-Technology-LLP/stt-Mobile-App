@@ -10,6 +10,8 @@
       <root url="file://$PROJECT_DIR$/../node_modules/react-native-reanimated/android/build/.transforms/b8b0a71bd628f867a480a63206afe7a7/transformed/jetified-react-native-reanimated-66-jsc/AndroidManifest.xml" />
       <root url="file://$PROJECT_DIR$/../node_modules/react-native-reanimated/android/build/.transforms/b8b0a71bd628f867a480a63206afe7a7/transformed/jetified-react-native-reanimated-66-jsc/res" />
       <root url="jar://$PROJECT_DIR$/../node_modules/react-native-reanimated/android/build/.transforms/b8b0a71bd628f867a480a63206afe7a7/transformed/jetified-react-native-reanimated-66-jsc/jars/classes.jar!/" />
+      <root url="jar://$PROJECT_DIR$/../node_modules/react-native-reanimated/android/build/.transforms/15e9e3d2fdfa7d487e1685621ee47e67/transformed/jetified-react-native-reanimated-66-jsc/jars/classes.jar!/" />
+      <root url="file://$PROJECT_DIR$/../node_modules/react-native-reanimated/android/build/.transforms/15e9e3d2fdfa7d487e1685621ee47e67/transformed/jetified-react-native-reanimated-66-jsc/AndroidManifest.xml" />
     </CLASSES>
     <JAVADOC />
     <SOURCES />

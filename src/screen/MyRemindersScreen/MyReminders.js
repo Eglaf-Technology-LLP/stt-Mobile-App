@@ -761,7 +761,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
-    elevation: 6,
+  ...Shadow,
     paddingLeft: 10,
     paddingRight: 10,
     paddingVertical: 10,

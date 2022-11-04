@@ -1,0 +1,9 @@
+com/stt/MainActivity.java
+ com.stt.MainActivity
+com/stt/MainApplication.java
+ com.stt.MainApplication
+ com.stt.MainApplication$1
+com/stt/BuildConfig.java
+ com.stt.BuildConfig
+com/facebook/react/PackageList.java
+ com.facebook.react.PackageList

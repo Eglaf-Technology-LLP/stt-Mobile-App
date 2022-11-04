@@ -395,7 +395,7 @@ const ScanHistory = ({ navigation }) => {
                                 // navigation.navigate('ScanDetail', {});
                                 showModalEdit(item)
                               }}
-                              // onPressShare={() => { onShare(item?.url) }}
+                              onPressShare={() => { onShare(item?.url) }}
                               onPressSave={() => {
                                 // navigation.navigate('SaveQrCode', {});
                                 navigation.navigate('AddNew', { CItem, Subitem });

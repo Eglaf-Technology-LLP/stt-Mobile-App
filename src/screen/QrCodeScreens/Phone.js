@@ -19,7 +19,7 @@ import { Button } from 'react-native-paper';
 import Modal from 'react-native-modal';
 import Ripple from 'react-native-material-ripple';
 // Constants
-import { Color, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES } from '../../constants/Constants';
 // components
 import { LeftIconButton, TextButton } from '../../components/Button';
 // iconsList
@@ -537,7 +537,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
-    elevation: 6,
+   ...Shadow,
     paddingLeft: 10,
     paddingRight: 10,
     paddingVertical: 10,
@@ -601,23 +601,34 @@ const styles = StyleSheet.create({
     alignContent: 'center',
   },
   Textbox: {
-    marginTop: 0,
-    marginBottom: 6,
+    // marginTop: 0,
+    // marginBottom: 6,
+    // marginHorizontal: 10,
+    // alignContent: 'center',
+    // backgroundColor: 'white',
+    // alignSelf: 'center',
+    // borderRadius: 10,
+    // shadowColor: Color.black,
+    // shadowOffset: { height: 0, width: 0 },
+    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    // elevation: Platform.OS === 'android' ? 3 : 3,
+    // paddingHorizontal: 20,
+    // fontSize: 16,
+    // fontWeight: '600',
+    // paddingTop: 10,
+    // paddingBottom: 10,
+    // width: '95%',
     marginHorizontal: 10,
-    alignContent: 'center',
-    backgroundColor: 'white',
-    alignSelf: 'center',
+    marginVertical: 5,
+    backgroundColor:Color.white,
     borderRadius: 10,
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
-    paddingHorizontal: 20,
-    fontSize: 16,
-    fontWeight: '600',
-    paddingTop: 10,
-    paddingBottom: 10,
+  ...Shadow,
+    paddingHorizontal: 10,
+    fontSize: 14,
+    lineHeight:20,
+    paddingVertical:Platform.OS === 'android' ? 10 : 15,
+    fontFamily: 'Poppins-Medium',
     width: '95%',
   },
 

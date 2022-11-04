@@ -8,7 +8,8 @@ import {
     Text,
     Image,
     TouchableOpacity,
-    Linking
+    Linking,
+    Platform
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 // Styles
@@ -421,6 +422,7 @@ const styles = StyleSheet.create({
         marginRight: 6,
         width: '95%',
         maxHeight: 150,
+        minHeight:Platform.OS === 'ios' ? 45 : 45,
         backgroundColor: 'transparent'
     },
     sendmsgcontainer: {

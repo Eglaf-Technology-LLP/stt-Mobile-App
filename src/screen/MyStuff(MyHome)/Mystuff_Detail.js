@@ -39,7 +39,7 @@ import { Popover, usePopover } from 'react-native-modal-popover';
 import Modal from 'react-native-modal';
 import Swiper from 'react-native-swiper';
 // Constants
-import { Color, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES } from '../../constants/Constants';
 // components
 import {
     LeftIconButton,
@@ -465,7 +465,7 @@ const Mystuff_Detail = ({ route }) => {
                             </View>
                             <View style={styles.editiconbtn}>
                                 <TouchableOpacity
-                                    onPress={() => { onEditClick(ProductDetails._id); }}
+                                    onPress={() => { onEditClick(ProductDetails._id); closePopover();}}
                                 // onPress={(ProductDetails) => {
                                 //     navigation.navigate((ProductId) => ('AddNew', { ProductId._id }));
                                 // }}
@@ -784,11 +784,7 @@ const styles = StyleSheet.create({
         marginVertical: 5,
         justifyContent: 'center',
         alignItems: 'center',
-        shadowColor: Color.black,
-        shadowOffset: { height: 0, width: 0 },
-        shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        elevation: Platform.OS === 'android' ? 3 : 3,
+      ...Shadow,
     },
     btncontainer: {
         marginBottom: 6,
@@ -807,11 +803,12 @@ const styles = StyleSheet.create({
         top: 10,
         right: 20,
         backgroundColor: 'white',
-        shadowColor: Color.black,
-        shadowOffset: { height: 0, width: 0 },
-        shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        elevation: Platform.OS === 'android' ? 3 : 3,
+        ...Shadow,
+        // shadowColor: Color.black,
+        // shadowOffset: { height: 0, width: 0 },
+        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+        // elevation: Platform.OS === 'android' ? 3 : 3,
         height: 40,
         width: 40,
         alignItems: 'center',
@@ -900,7 +897,7 @@ const styles = StyleSheet.create({
         marginVertical: 5,
         backgroundColor: 'white',
         borderRadius: 6,
-        elevation: 3,
+        ...Shadow,
         paddingHorizontal: 10,
         fontSize: 14,
         fontFamily: 'Poppins-Medium',
@@ -951,7 +948,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'white',
         borderRadius: 6,
         justifyContent: 'space-around',
-        elevation: 3,
+      ...Shadow,
         fontSize: 14,
         fontFamily: 'Poppins-Medium',
         paddingTop: 10,
@@ -963,7 +960,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'white',
         borderRadius: 6,
         justifyContent: 'space-between',
-        elevation: 3,
+      ...Shadow,
         fontSize: 14,
         fontFamily: 'Poppins-Medium',
         paddingTop: 10,
@@ -1036,7 +1033,7 @@ const styles = StyleSheet.create({
         borderRadius: 6,
         //alignItems: 'center',
         flexDirection: 'row',
-        elevation: 3,
+    ...Shadow,
         fontSize: 14,
         fontFamily: 'Poppins-Medium',
         paddingTop: 10,
@@ -1047,7 +1044,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'white',
         borderRadius: 6,
         flexDirection: 'row',
-        elevation: 3,
+     ...Shadow,
         paddingHorizontal: 10,
         fontSize: 14,
         fontFamily: 'Poppins-Medium',
@@ -1069,7 +1066,7 @@ const styles = StyleSheet.create({
     logoWrapper: {
         width: '24%',
         borderRadius: 10,
-        elevation: 3,
+        ...Shadow,
         marginTop: 0,
         alignItems: 'center',
         // marginHorizontal: 10,
@@ -1144,7 +1141,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'white',
         alignItems: 'center',
         justifyContent: 'center',
-        elevation: 6,
+      ...Shadow,
         paddingLeft: 10,
         paddingRight: 10,
         paddingVertical: 10,

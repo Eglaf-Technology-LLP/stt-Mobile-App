@@ -229,7 +229,7 @@ const QRCodeScannerScreen = ({ route }) => {
     else {
       SetopenCamera(true)
       setViewLoading(false)
-      Alert.alert("please repeat qrcode again!")
+      Alert.alert("Qr Code Data Empty !")
       navigation.navigate('MyHomes')
     }
   }
@@ -293,7 +293,7 @@ const QRCodeScannerScreen = ({ route }) => {
           else {
             setViewLoading(false)
             SetopenCamera(true)
-            Alert.alert("please repeat qrcode again!")
+            Alert.alert("History Not Generated")
             navigation.navigate('SideDrower')
           }
 
@@ -302,7 +302,7 @@ const QRCodeScannerScreen = ({ route }) => {
           SetopenCamera(true)
           console.log(err)
           setViewLoading(false)
-          Alert.alert("please repeat qrcode again!")
+          Alert.alert("Authentication Faild Please Login Again")
           navigation.navigate('SideDrower')
         })
     }

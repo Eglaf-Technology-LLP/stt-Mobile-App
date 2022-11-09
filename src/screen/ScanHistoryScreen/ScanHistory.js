@@ -78,12 +78,12 @@ const ScanHistory = ({ navigation }) => {
   };
   useEffect(() => {
     GetallQrCodeScanhistory();
-    const unsubscribe = navigation.addListener('focus', () => {
-      GetallQrCodeScanhistory();
+    // const unsubscribe = navigation.addListener('focus', () => {
+    //   GetallQrCodeScanhistory();
 
-    });
+    // });
 
-    return unsubscribe;
+    // return unsubscribe;
   }, []);
   //   endmodal
 

@@ -78,7 +78,7 @@ const Product_Detail = ({ navigation, route }) => {
   const [sharehidePass, setshareHidePass] = useState(true);
   const [visible, setVisible] = React.useState(false);
   const [sizeModalVisible, setsizeModalVisible] = useState(false);
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState(true);
   const [isbioCottonnnModal, setbioCottonnnModal] = useState(false);
   const [istextilesModal, settextilesModal] = useState(false);
   const [isGreenWashesModal, setGreenWashesModal] = useState(false);
@@ -86,7 +86,7 @@ const Product_Detail = ({ navigation, route }) => {
   const [viewLoading, setViewLoading] = useState(false);
   const [Wishlist, setWishlist] = useState('');
   const [ProductDetails, setProductDetails] = useState(null);
-  console.log("description",ProductDetails?.shortDescription)
+  console.log("description", ProductDetails?.shortDescription)
   const [Combinationdetails, setCombinationdetails] = useState(null);
   const [currentImageIndex, setImageIndex] = useState(0);
   const [images, setImages] = useState([]);
@@ -483,6 +483,19 @@ const Product_Detail = ({ navigation, route }) => {
     }
 
   }
+  const getVideoId = (item) => {
+    var regex = /[?&]([^=#]+)=([^&#]*)/g,
+      params = {},
+      match;
+    while ((match = regex.exec(item))) {
+      params[match[1]] = match[2]
+      // console.log(match[1], match[2])
+    }
+    const { v } = params
+    console.log("VideoId=>",v)
+    return v
+    
+  }
   const onRefresh = React.useCallback(() => {
     GetProductDetlis(ProductID)
   }, []);
@@ -859,8 +872,8 @@ const Product_Detail = ({ navigation, route }) => {
                                 <List.Accordion
                                   eventKey={index}
                                   title={ListDetails.title}
-                                  style={[styles.ExpandBox, styles.mb10,{borderColor: toggleValue===index?'#00acac':Color.black},{borderWidth: toggleValue===index?2:0}]}
-                                  titleStyle={[styles.ExpandTitle,{color:toggleValue===index?'#00acac':Color.black}]}
+                                  style={[styles.ExpandBox, styles.mb10, { borderColor: toggleValue === index ? '#00acac' : Color.black }, { borderWidth: toggleValue === index ? 2 : 0 }]}
+                                  titleStyle={[styles.ExpandTitle, { color: toggleValue === index ? '#00acac' : Color.black }]}
                                   expanded={toggleValue !== index ? false : true}
                                   onPress={() => toggleHandler(index)}
                                 >
@@ -933,43 +946,68 @@ const Product_Detail = ({ navigation, route }) => {
                                                 ListDetails.articleVideoList !== null ?
                                                   ListDetails.articleVideoList.map((accordionVideotlist) => (
                                                     console.log('accordionlistimageurl', accordionVideotlist),
-                                                    <View style={styles.width50}>
-                                                      <Video
-                                                        ref={videoPlay}
-                                                        source={{ uri: baseURL + accordionVideotlist?.filePath }}
-                                                        style={styles.KnowMoreImg}
-                                                        resizeMode={'cover'}
-                                                        muted={true}
-                                                        onLoad={() => { setPaused(true) }}
-                                                        paused={ispaused}
-                                                      />
-
-                                                      <Text numberOfLines={2} style={styles.KnowMoreTitleVideo}>
-                                                        {accordionVideotlist.originalFileName}
-                                                      </Text>
-                                                      <TouchableOpacity
-                                                        style={styles.YoutubeModal}
-                                                        onPress={() => { GreenWashesModal(), setVideoUrl(accordionVideotlist) }}>
-                                                        <Ionicons
-                                                          name="ios-logo-youtube"
-                                                          size={35}
-                                                          color="#FF0000"
+                                                    accordionVideotlist.isYouTubeLink === false ?
+                                                      <View style={styles.width50}>
+                                                        <Video
+                                                          ref={videoPlay}
+                                                          source={{ uri: baseURL + accordionVideotlist?.filePath }}
+                                                          style={styles.KnowMoreImg}
+                                                          resizeMode={'cover'}
+                                                          muted={true}
+                                                          onLoad={() => { setPaused(true) }}
+                                                          paused={ispaused}
                                                         />
-                                                      </TouchableOpacity>
+                                                        {/* <Image source={{ uri: 'https://i.ytimg.com/vi/iee2TATGMyI/hqdefault.jpg' }} style={styles.dealImage1}/> */}
+                                                        {/* <Video source={{ uri: baseURL + accordionVideotlist?.filePath }} pause={true} /> */}
 
-                                                      {/* <VideoPlayerModal
-                                                    //     visible={isGreenWashesModal}
-                                                    //     onPressclose={GreenWashesModal}
-                                                    //     videoId={'iee2TATGMyI'}
-                                                    //     play={playing}
-                                                    //     onChangeState={onStateChange}
-                                                    //   /> */}
-                                                      <VideoPlayerModal
-                                                        visible={isGreenWashesModal}
-                                                        onPressclose={GreenWashesModal}
-                                                        VedioUrl={{ uri: baseURL + VideoUrl?.filePath }}
-                                                      />
-                                                    </View>
+                                                        <Text numberOfLines={2} style={styles.KnowMoreTitleVideo}>
+                                                          {accordionVideotlist.originalFileName}
+                                                        </Text>
+                                                        <TouchableOpacity
+                                                          style={styles.YoutubeModal}
+                                                          onPress={() => { GreenWashesModal(), setVideoUrl(accordionVideotlist) }}>
+                                                          <Ionicons
+                                                            name="ios-logo-youtube"
+                                                            size={35}
+                                                            color="#FF0000"
+                                                          />
+                                                        </TouchableOpacity>
+
+                                                        <VideoPlayerModal
+                                                          visible={isGreenWashesModal}
+                                                          backdropOpacity={0.4}
+                                                          isYoutubleLink={VideoUrl.isYouTubeLink}
+                                                          onPressclose={GreenWashesModal}
+                                                          VedioUrl={{ uri: baseURL + VideoUrl?.filePath }}
+                                                        />
+                                                      </View>
+                                                      :
+                                                      <View style={styles.width50}>
+                                                        <Image source={{ uri: `https://i.ytimg.com/vi/${getVideoId(accordionVideotlist.youTubeLink)}/hqdefault.jpg` }} style={styles.KnowMoreImg}
+                                                        />
+                                                        <Text numberOfLines={2} style={styles.KnowMoreTitleVideo}>
+                                                          {accordionVideotlist.youTubeLink}
+                                                        </Text>
+                                                        <TouchableOpacity
+                                                          style={styles.YoutubeModal}
+                                                          onPress={() => { GreenWashesModal(), setVideoUrl(accordionVideotlist) }}>
+                                                          <Ionicons
+                                                            name="ios-logo-youtube"
+                                                            size={35}
+                                                            color="#FF0000"
+                                                          />
+                                                        </TouchableOpacity>
+
+                                                        <VideoPlayerModal
+                                                          visible={isGreenWashesModal}
+                                                          backdropOpacity={0.4}
+                                                          isYoutubleLink={VideoUrl.isYouTubeLink}
+                                                          onPressclose={GreenWashesModal}
+                                                          videoId={getVideoId(VideoUrl.youTubeLink)}
+                                                          play={playing}
+                                                          onChangeState={onStateChange}
+                                                        />
+                                                      </View>
                                                   )) : <></>}
                                             </View>
                                           </View>
@@ -1035,7 +1073,7 @@ const Product_Detail = ({ navigation, route }) => {
                                                         onPress={() => { handelurl(accordionLinklist.linkURL) }}
                                                         style={{ width: "85%" }}
                                                       >
-                                                        <Text style={styles.LinkCopy}>
+                                                        <Text numberOfLines={2} style={styles.LinkCopy}>
                                                           {accordionLinklist.linkURL}
                                                         </Text>
                                                       </Pressable>

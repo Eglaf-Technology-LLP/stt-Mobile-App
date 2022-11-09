@@ -12,7 +12,7 @@ MediaControls, { PLAYER_STATES }
   from 'react-native-media-controls';
 
 export const VideoPlayerModal = props => {
-  const { visible, onPressclose, videoId, play, onChangeState, VedioUrl } = props;
+  const { visible, onPressclose, videoId, play, onChangeState, VedioUrl, isYoutubleLink,backdropOpacity } = props;
   const videoPlayer = useRef(null);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -53,31 +53,33 @@ export const VideoPlayerModal = props => {
   return (
     <View style={styles.flex1} >
       <Modal
-        backdropOpacity={0.4}
+        backdropOpacity={backdropOpacity}
         isVisible={visible}  >
         <View style={styles.bgModal}>
           <TouchableOpacity style={styles.posclose1} onPress={onPressclose}>
             <AntDesign name="close" size={24} color={Color.white} />
           </TouchableOpacity>
-
-          {/* <YoutubePlayer
-            height={200}
-            width={'98%'}
-            play={play}
-            videoId={videoId}
-            onChangeState={onChangeState}
-          /> */}
-          <Video
-            onEnd={onEnd}
-            onLoad={onLoad}
-            onLoadStart={onLoadStart}
-            onProgress={onProgress}
-            paused={paused}
-            ref={videoPlayer}
-            resizeMode={screenType}
-            source={VedioUrl}
-            style={{ height: 200, width: '100%' }}
-          />
+          {isYoutubleLink === false ?
+            <Video
+              onEnd={onEnd}
+              onLoad={onLoad}
+              onLoadStart={onLoadStart}
+              onProgress={onProgress}
+              paused={paused}
+              ref={videoPlayer}
+              resizeMode={screenType}
+              source={VedioUrl}
+              style={{ height: 200, width: '100%' }}
+            />
+            :
+            <YoutubePlayer
+              height={200}
+              width={'98%'}
+              play={play}
+              videoId={videoId}
+              onChangeState={onChangeState}
+            />
+          }
           <MediaControls
             duration={duration}
             isLoading={isLoading}

@@ -489,11 +489,11 @@ const Mystuff_Detail = ({ route }) => {
                         <View style={styles.row}>
                             <View style={styles.maintitlecontainer}>
                                 <View style={styles.Textbox}>
-                                    <Text style={styles.namelabelInput}>Name :</Text>
+                                    <Text style={styles.namelabelInput}>Name</Text>
                                     <Text numberOfLines={2} style={styles.namelabeltext}>{ProductDetails?.articleName ? ProductDetails?.articleName : "N/A"}</Text>
                                 </View>
                                 <View style={styles.Textbox}>
-                                    <Text style={styles.categorylabelInput}>Category :</Text>
+                                    <Text style={styles.categorylabelInput}>Category</Text>
                                     <Text numberOfLines={2} style={styles.categorylabeltext}>{ProductDetails?.categoryID ? ProductDetails?.categorydetail?.name + "/" + ProductDetails?.subCategoryDetail?.name : "N/A"}</Text>
                                 </View>
                             </View>
@@ -507,7 +507,7 @@ const Mystuff_Detail = ({ route }) => {
                         </View>
                         <View style={styles.textboxcontainer}>
                             <View style={styles.Textbox2}>
-                                <Text style={styles.labelInput}>Remark :</Text>
+                                <Text style={styles.labelInput}>Remark</Text>
                                 <Text style={styles.remarktext} selectable>
                                     {ProductDetails?.remarks ? ProductDetails?.remarks : "N/A"}
                                 </Text>
@@ -522,7 +522,7 @@ const Mystuff_Detail = ({ route }) => {
                         </View> */}
                         <View style={styles.textboxcontainer}>
                             <View style={styles.Textbox2}>
-                                <Text style={styles.labelInput}>Sell Price :</Text>
+                                <Text style={styles.labelInput}>Sell Price</Text>
                                 <Text style={styles.remarktext}>{ProductDetails?.sellPrice ? ProductDetails?.sellPrice : "N/A"} {ProductDetails?.currencyID ? ProductDetails?.currencyDetail?.otherName : "N/A"}
                                 </Text>
                             </View>
@@ -772,6 +772,7 @@ const Mystuff_Detail = ({ route }) => {
                 }}>
                 {SnackbarMessage}
             </Snackbar>
+            
         </SafeAreaView >
     );
 };

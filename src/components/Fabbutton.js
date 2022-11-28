@@ -1,4 +1,4 @@
-import * as React from 'react';
+import React, {useState} from 'react';
 import { FAB, Portal, Provider } from 'react-native-paper';
 import { Color } from '../constants/Constants';
 import { useNavigation } from '@react-navigation/native';
@@ -24,7 +24,8 @@ const Fabbutton = ({ }) => {
   const onStateChange = ({ open }) => setState({ open });
 
   const { open } = state;
-
+  const [CItem, setCItem] = useState(null)
+  const [Subitem, setSubitem] = useState(null)
   return (
     <Provider>
       <Portal>
@@ -45,7 +46,7 @@ const Fabbutton = ({ }) => {
               labelTextColor: Color.black,
               icon: 'qrcode',
               label: 'QR Code',
-              onPress: () => navigation.navigate("MyQRCode"),
+              onPress: () => navigation.navigate("QRCodeScannerScreen"),
             },
             {
 
@@ -54,9 +55,9 @@ const Fabbutton = ({ }) => {
                 source={require('../assets/Images/stuff.png')}
                 style={{ height: 25, width: 25, }}
               /></View>,
-              label: 'My Home',
+              label: 'My Stuff',
               labelTextColor: Color.black,
-              onPress: () => navigation.navigate("MyStuff"),
+              onPress: () => navigation.navigate('AddNew', { CItem, Subitem }),
             },
           ]}
           onStateChange={onStateChange}

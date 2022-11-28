@@ -28,7 +28,7 @@ import { Popover, usePopover } from 'react-native-modal-popover';
 import { LeftIconButton } from '../components/Button';
 
 import { Provider } from 'react-native-paper';
-const chat = ({ route, navigation }) => {
+const Chat = ({ route, navigation }) => {
 
     const backButtonClick = () => {
 
@@ -345,4 +345,4 @@ const styles = StyleSheet.create({
     },
 
 });
-export default chat;
+export default Chat;

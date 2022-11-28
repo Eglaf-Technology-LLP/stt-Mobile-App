@@ -9,7 +9,8 @@ import {
     Keyboard,
     TouchableOpacity,
     KeyboardAvoidingView,
-    ActivityIndicator
+    ActivityIndicator,
+    Alert
 } from 'react-native';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -25,29 +26,30 @@ var credentialsios = require('./auth0-configuration-ios');
 const auth0ios = new Auth0(credentialsios);
 const Logout = ({ route }) => {
     const dispatch = useDispatch();
-    let navigation = useNavigation()
+    const navigation = useNavigation()
     const { isSurvey, user } = useSelector(state => state.userReducer)
-
-
     useEffect(() => {
-        if(
-            Platform.Os === 'ios' 
-        ){
+        if (
+            Platform.OS === 'ios'
+        ) {
             onLogoutios();
         }
-        else{
+        else {
             onLogout();
         }
-      }, [])
+    }, [])
+    const mapDispatchToProps = async (value) => {
+        dispatch({ type: 'update_redux', payload: value });
+    };
     const onLogout = async () => {
-
         auth0.webAuth
-            .clearSession({})
+            .clearSession()
             .then(async success => {
                 await mapDispatchToProps({ user: null })
                 await mapDispatchToProps({ auth0Tokeninfo: null })
                 await mapDispatchToProps({ auth0User: null })
                 navigation.navigate('Login')
+                console.log("PraveenLogout=>", success)
             })
             .catch(error => {
                 console.log('Log out cancelled');
@@ -55,7 +57,6 @@ const Logout = ({ route }) => {
 
     }
     const onLogoutios = async () => {
-
         auth0ios.webAuth
             .clearSession({})
             .then(async success => {
@@ -63,15 +64,14 @@ const Logout = ({ route }) => {
                 await mapDispatchToProps({ auth0Tokeninfo: null })
                 await mapDispatchToProps({ auth0User: null })
                 navigation.navigate('Login')
+                console.log("login")
             })
             .catch(error => {
                 console.log('Log out cancelled');
             });
 
     }
-    const mapDispatchToProps = async (value) => {
-        dispatch({ type: 'update_redux', payload: value });
-    };
+
 
     return (
         <View style={styles.container}>

@@ -388,7 +388,13 @@ const AddMyReminders = ({ navigation, route }) => {
                   />
                 </View>
               </View>
-              : <View style={{ alignItems: 'center' }}>
+              :
+              <View
+                style={{
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  alignSelf:'center',
+                }}>
                 <View style={styles.dealImagecontainer}>
                   <Image
                     source={{ uri: config.contentUrl.concat("", ReminderDetails?.articleProductDetail?.articlePics) }}
@@ -466,9 +472,9 @@ const AddMyReminders = ({ navigation, route }) => {
               </View>
               : <></>}
             <View styles={styles.ColInput}>
-              <Text style={styles.labelInput}>Add Name</Text>
+              <Text style={styles.labelInput}>Reminder</Text>
               <TextInput
-                placeholder="Add Name"
+                placeholder="Add reminder name"
                 value={name}
                 onChangeText={(e) => { OnchangName(e) }}
                 style={styles.Textbox} />
@@ -609,8 +615,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   buttonContainer: {
-    // width: '25%',
+    width: '40%',
     marginHorizontal: 7,
+    marginTop:20,
   },
   sizeboxes: {
     marginHorizontal: 8,
@@ -639,7 +646,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 15,
     borderRadius: 50,
-   ...Shadow,
+    ...Shadow,
     marginRight: 10,
     marginBottom: 20,
   },
@@ -664,19 +671,19 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   Textbox1: {
-     alignItems: "center",
+    alignItems: "center",
     justifyContent: "space-between",
     flexDirection: "row",
-     alignSelf: 'center',
+    alignSelf: 'center',
     width: '95%',
     marginVertical: 5,
-    backgroundColor:Color.white,
-    borderRadius:10,
-  ...Shadow,
+    backgroundColor: Color.white,
+    borderRadius: 10,
+    ...Shadow,
     paddingHorizontal: 10,
     fontSize: 14,
-    lineHeight:20,
-    paddingVertical:Platform.OS === 'android' ? 10 : 10,
+    lineHeight: 20,
+    paddingVertical: Platform.OS === 'android' ? 0 : 10,
     fontFamily: 'Poppins-Medium',
   },
   labelInput: {
@@ -737,18 +744,21 @@ const styles = StyleSheet.create({
     alignContent: 'center',
   },
   prodname: {
-    flex: 1,
-    flexWrap: "wrap",
+    // flex: 1,
+    // flexWrap: "wrap",
+    textAlign: 'center',
     fontSize: 18,
     color: 'black',
+    marginTop:10,
     fontFamily: 'Poppins-Medium',
   },
   dealImagecontainer: {
-    height: 100,
-    width: 100,
+    height: 110,
+    width: 110,
+    alignItems: 'center',
+    justifyContent: 'center',
     backgroundColor: 'white',
     borderRadius: 10,
-    marginRight: 30,
     // marginLeft:5,
     shadowColor: 'black',
     shadowOffset: {

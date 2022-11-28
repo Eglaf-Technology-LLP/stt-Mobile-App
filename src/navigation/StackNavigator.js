@@ -53,7 +53,7 @@ import AddNew from '../screen/AddNew';
 import MyStuff from '../screen/MyStuff(MyHome)/MyStuff';
 import MyStuff1 from '../screen/MyStuff(MyHome)/MyStuff';
 import Notification from '../screen/Notification';
-import Chat from '../screen/chat';
+import Chat from '../screen/Chat';
 import Message from '../screen/Message';
 import Mystuff_Detail from '../screen/MyStuff(MyHome)/Mystuff_Detail';
 import QrCode_Detail from '../screen/MyStuff(MyHome)/QrCode_Detail';
@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
 });
 export const MyHomeStackScreen = ({ navigation }) => {
   const { user, auth0Tokeninfo, openFirstPage } = useSelector(state => state.userReducer);
-  console.log("openFirstPage", openFirstPage)
+  console.log("openFirstPage=>", openFirstPage)
   React.useEffect(
     () => {
       navigation.addListener('beforeRemove', (e) => {
@@ -164,7 +164,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
           ),
           headerRight: () => (
             <View style={{ flexDirection: 'row', marginRight: 10 }}>
-              <TouchableOpacity
+              <TouchableOpacity 
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
                   navigation.navigate('MyHome');
@@ -1045,7 +1045,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
         }}
       />
       <MyHomeStack.Screen
-        name="chat"
+        name="Chat"
         component={Chat}
         options={{
           title: '',

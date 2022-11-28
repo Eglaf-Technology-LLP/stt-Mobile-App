@@ -444,10 +444,10 @@ const EditProfile = ({ route, navigation }) => {
             />
           </View> */}
           <View styles={styles.ColInput}>
-            <Text style={styles.labelInput}>Your BirthDate</Text>
+            <Text style={styles.labelInput}>Your Birth date</Text>
 
             <View style={styles.Textbox1}>
-              <TextInput editable={false} value={DateObj} />
+              <TextInput style={{color:Color.black,}} editable={false} value={DateObj} />
               <Ripple
                 rippleColor={Color.gray}
                 rippleSize={200}

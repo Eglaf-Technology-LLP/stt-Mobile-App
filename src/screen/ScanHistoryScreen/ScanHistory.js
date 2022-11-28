@@ -196,6 +196,7 @@ const ScanHistory = ({ navigation }) => {
   const OnDeleteClick = () => {
     if (ScanData !== null && ScanData !== "" && ScanData !== undefined) {
       if (user !== null && user !== "" && user !== undefined) {
+        setViewLoading(true)
         deleteQrCodeScanHistory(user?.id, ScanData?._id, auth0Tokeninfo?.accessToken)
           .then((res) => {
             hideModalDelete()
@@ -212,6 +213,7 @@ const ScanHistory = ({ navigation }) => {
       }
       else {
         console.log("usernotFound")
+        setViewLoading(false)
       }
     } else {
       console.log("item not found")
@@ -456,15 +458,15 @@ const ScanHistory = ({ navigation }) => {
             </View>
             {HistroynameError.length > 0 ? <Text style={{ color: 'red' }}>{HistroynameError}</Text> : <></>}
             <View style={styles.flexbutton}>
-              <Button style={styles.canclebtn} onPress={() => {
+              <Button style={styles.modalcanclebtn} onPress={() => {
                 setHistroynameError('');
                 setHistroyname('');
                 HideModalEdit();
               }}>
-                <Text style={styles.canceltext}>Cancel</Text>
+                <Text style={styles.modalcanceltext}>Cancel</Text>
               </Button>
-              <Button style={styles.okbtn} onPress={OnhistoryNamechanged}>
-                <Text style={styles.oktext}>OK</Text>
+              <Button style={styles.modalokbtn} onPress={OnhistoryNamechanged}>
+                <Text style={styles.modaloktext}>OK</Text>
               </Button>
             </View>
           </View>
@@ -549,6 +551,35 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  modalcanclebtn: {
+    marginTop: 20,
+    padding: 0,
+    marginRight: 10,
+    color: 'black',
+    backgroundColor: Color.themeColor,
+    shadowColor: Color.black,
+    shadowOffset: { height: 0, width: 0 },
+    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    elevation: Platform.OS === 'android' ? 3 : 3,
+  },
+  modalcanceltext: {
+    color: Color.white,
+  },
+  modaloktext: {
+    color: Color.themeColor,
+  },
+  modalokbtn: {
+    borderWidth: 0.5,
+    backgroundColor: Color.white,
+    marginTop: 20,
+    paddingVertical: 0,
+    shadowColor: Color.black,
+    shadowOffset: { height: 0, width: 0 },
+    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    elevation: Platform.OS === 'android' ? 3 : 3,
   },
   modaltexttext: {
     fontSize: 15,

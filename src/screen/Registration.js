@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState,useEffect } from 'react';
 import {
   StyleSheet,
   View,
@@ -24,6 +24,12 @@ const Registration = ({ navigation }) => {
   const Registration2 = () => {
     navigation.navigate('Registration2');
   };
+  useEffect(() => {
+    console.log("ShowSlider ", "Praveen Upadhayay")
+    // console.log("user ", user)
+    // console.log("accessToken", accessToken)
+  
+}, [])
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
       <View style={styles.container}>

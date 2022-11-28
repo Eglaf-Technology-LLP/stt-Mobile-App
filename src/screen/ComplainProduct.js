@@ -18,7 +18,9 @@ import { LeftIconButton } from '../components/Button';
 import { useSelector } from 'react-redux'
 import config from '../../config';
 import Loader from '../components/Loader';
+import { baseURL } from '../../config'
 import { createchat, getroomid } from '../app/Api/ChatApi/api';
+import { Platform } from 'react-native';
 const ComplainProduct = ({ route, navigation }) => {
   // console.log("ComplainProduct", route?.params)
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
@@ -139,17 +141,20 @@ const ComplainProduct = ({ route, navigation }) => {
             <View style={styles.productbg}>
               <Text style={styles.producttext}>{ProductDetails?.articleName}</Text>
               <View style={styles.imgcontainer}>
-                {/* <Image
-                  source={require('../assets/Images/Product/prod-1.png')}
-                  style={styles.dealImage}
-                /> */}
                 {
                   ProductDetails != null ?
                     <Image
-                      source={{ uri: config.contentUrl.concat("", ProductDetails?.articleImage[0].filePath) }}
+                      resizeMode='contain'
+                      // source={{ uri: config.contentUrl.concat("", ProductDetails?.articleImage[0].filePath) }}
+                      source={{ uri: baseURL + ProductDetails?.articleImage[0].filePath }}
                       style={styles.dealImage}
                     />
-                    : <></>
+                    :
+                    <Image
+                      resizeMode='contain'
+                      source={require('../assets/Images/noproduct.jpg')}
+                      style={styles.dealImage}
+                    />
                 }
               </View>
             </View>
@@ -158,8 +163,8 @@ const ComplainProduct = ({ route, navigation }) => {
             <View style={styles.textArea}>
               <TextInput
                 multiline={true}
-                numberOfLines={15}
-                style={{textAlignVertical:'top',fontSize:18}}
+                // numberOfLines={5}
+                style={{ textAlignVertical: 'top', fontSize: 18,minHeight:Platform.OS === 'ios' ? 100 :100 }}
                 underlineColorAndroid="transparent"
                 placeholder="Write about the product"
                 placeholderTextColor="grey"

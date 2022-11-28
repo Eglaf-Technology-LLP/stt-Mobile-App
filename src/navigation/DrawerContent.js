@@ -198,7 +198,7 @@ const DrawerContent = ({ props, route, }) => {
                 </View>
               )}
               onPress={() => {
-                navigation.navigate('chat');
+                navigation.navigate('Chat');
               }}
               style={styles.sidebarItem}
             />

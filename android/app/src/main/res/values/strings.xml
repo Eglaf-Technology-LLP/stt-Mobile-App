@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">STT</string>
+      <string name="com_auth0_domain">dev-3yjin90z.us.auth0.com</string>
+    <string name="com_auth0_client_id">Mrv3Wd6tmEnvpkBOxyg8kYfpygFJh3EG</string>
 </resources>

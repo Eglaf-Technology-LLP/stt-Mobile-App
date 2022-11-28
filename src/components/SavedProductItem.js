@@ -112,7 +112,7 @@ export const SavedProductItem = props => {
               <Text style={styles.textfontsize}>Alarm</Text>
             </TouchableOpacity>
           </View> */}
-          {item?.isAlarmSet===true ?
+          {/* {item?.isAlarmSet===true ?
           <View>
             <TouchableOpacity
               onPress={() => { onAlarmClick(item?.articleProductID,{"name":item.categoryName ,"_id":item.categoryID},{"name":item.subCategoryName ,"_id":item.subCategoryID}); closePopover(); }}
@@ -128,7 +128,7 @@ export const SavedProductItem = props => {
             <Ionicons name="alarm" size={19} color={"gray"} />
             <Text style={styles.textfontsize}>Alarm</Text>
           </TouchableOpacity>
-        </View>}
+        </View>} */}
         </Popover>
         {/* <View style={styles.hearticon}>
           {item.isMyWishList === false ? (
@@ -148,7 +148,7 @@ export const SavedProductItem = props => {
 export const MyStuffItem = props => {
   const { item, onDeleteClick, onimage1Press, onproEditClick, onqrEditClick, onimagePress, onAlarmClick, OnHeartClickMyStuffItem } = props;
   const [HeartActive, setHeartActive] = useState(true);
-  console.log("IyemsArticalePics=>",item)
+  console.log("IyemsArticalePics=>", item)
   const {
     openPopover,
     closePopover,
@@ -255,23 +255,23 @@ export const MyStuffItem = props => {
               <Text style={styles.textfontsize}>Delete</Text>
             </TouchableOpacity>
           </View>
-          {item?.isAlarmSet===true ?
-          <View>
-            <TouchableOpacity
-              onPress={() => { onAlarmClick(item?._id,item.categorydetail,item.subCategoryDetail); closePopover(); }}
-              style={styles.alarm}>
-              <Ionicons name="alarm" size={19} color={Color.themeColor} />
-              <Text style={styles.textfontsize}>Alarm</Text>
-            </TouchableOpacity>
-          </View>
-          :<View>
-          <TouchableOpacity
-            onPress={() => { onAlarmClick(item?._id,item.categorydetail,item.subCategoryDetail); closePopover(); }}
-            style={styles.alarm}>
-            <Ionicons name="alarm" size={19} color={"gray"} />
-            <Text style={styles.textfontsize}>Alarm</Text>
-          </TouchableOpacity>
-        </View>}
+          {item?.isAlarmSet === true ?
+            <View>
+              <TouchableOpacity
+                onPress={() => { onAlarmClick(item?._id, item.categorydetail, item.subCategoryDetail); closePopover(); }}
+                style={styles.alarm}>
+                <Ionicons name="alarm" size={19} color={Color.themeColor} />
+                <Text style={styles.textfontsize}>Alarm</Text>
+              </TouchableOpacity>
+            </View>
+            : <View>
+              <TouchableOpacity
+                onPress={() => { onAlarmClick(item?._id, item.categorydetail, item.subCategoryDetail); closePopover(); }}
+                style={styles.alarm}>
+                <Ionicons name="alarm" size={19} color={"gray"} />
+                <Text style={styles.textfontsize}>Alarm</Text>
+              </TouchableOpacity>
+            </View>}
         </Popover>
         {/* <View style={styles.hearticon}>
           {item.isMyWishList === false ? (
@@ -312,12 +312,19 @@ export const MyReminderItem = props => {
             />}
         </View>
         <View style={{ width: "75%", marginLeft: 20 }}>
-          <Text style={styles.title}>{item?.articleProductDetail?.articleName}</Text>
-          <Text style={styles.subtitle1}>{item?.name} :
+          <Text style={styles.subtitle1}>{item?.articleProductDetail?.articleName}</Text>
+          <Text style={styles.subtitle1}>{item?.articleProductDetail.categorydetail.name}/{item?.articleProductDetail.subCategoryDetail.name}</Text>
+          <View style={styles.titlebg}>
+            <Text style={[styles.subtitle1,{color:Color.white}]}>{item?.name}</Text>
+          </View>
+          <Text style={styles.subtitle1}>Date :
             <Text style={styles.subtitletext}> {moment(item.alarmDate).format('DD-MM-YYYY')}</Text>
           </Text>
+          <Text style={styles.subtitle1}>Time :
+            <Text style={styles.subtitletext}>{moment(item?.alarmTime).format('HH:mm AM')}</Text>
+          </Text>
           {/* <Text style={styles.subtitle1}> */}
-          <Text style={styles.subtitletext}>{item?.articleProductDetail.categorydetail.name}/{item?.articleProductDetail.subCategoryDetail.name}</Text>
+
           {/* </Text> */}
           <View style={styles.flexrow}>
             <TouchableOpacity style={styles.editbtn} onPress={() => { onPressEdit(item?._id) }}>
@@ -336,6 +343,13 @@ export const MyReminderItem = props => {
 };
 // define your styles
 const styles = StyleSheet.create({
+  titlebg: {
+    backgroundColor: Color.ColorBlueBox,
+    padding:5,
+    alignSelf:'flex-start',
+    borderRadius:2, 
+    marginVertical:2,
+  },
   textfontsize: {
     fontSize: 14,
     fontFamily: 'Poppins-Regular',
@@ -450,9 +464,9 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     padding: 10,
     shadowColor: 'black',
-   
+
     marginHorizontal: 2,
-   ...Shadow,
+    ...Shadow,
   },
   // component
   remarksubtitle: {

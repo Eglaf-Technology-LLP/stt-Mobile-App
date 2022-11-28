@@ -347,7 +347,7 @@ const MyReminders = ({ navigation }) => {
               </TouchableOpacity>
             </View>
             <View style={styles.row5}>
-              <View>
+              {/* <View>
                 <TouchableOpacity
                   style={styles.alarmbtn}
                   onPress={() => {
@@ -358,7 +358,7 @@ const MyReminders = ({ navigation }) => {
                   <Ionicons name="alarm" size={18} color="white" />
                   <Text style={styles.alarmtext}>Add</Text>
                 </TouchableOpacity>
-              </View>
+              </View> */}
 
               <View>
                 <TouchableOpacity

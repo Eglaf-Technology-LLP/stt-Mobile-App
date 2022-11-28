@@ -63,12 +63,13 @@ import Video from 'react-native-video';
 import
 MediaControls, { PLAYER_STATES }
   from 'react-native-media-controls';
-import RelatedProduct from './RelatedProduct';
+// import RelatedProduct from './RelatedProduct';
 import { color } from 'react-native-reanimated';
 const Product_Detail = ({ navigation, route }) => {
   const { width } = useWindowDimensions();
   const [copiedText, setCopiedText] = useState('')
   const [ProductID, setProductID] = useState(route.params.ProductID);
+  console.log("setProductID=>", ProductID)
   const [CombinationID, setCombinationID] = useState(route.params.combinationID);
   const { SID } = route.params;
   const Url = (route.params.url);
@@ -78,6 +79,7 @@ const Product_Detail = ({ navigation, route }) => {
   const [sharehidePass, setshareHidePass] = useState(true);
   const [visible, setVisible] = React.useState(false);
   const [sizeModalVisible, setsizeModalVisible] = useState(false);
+  const [qrdownloadmodal, setqrdownloadmodal] = useState(false);
   const [playing, setPlaying] = useState(true);
   const [isbioCottonnnModal, setbioCottonnnModal] = useState(false);
   const [istextilesModal, settextilesModal] = useState(false);
@@ -105,6 +107,8 @@ const Product_Detail = ({ navigation, route }) => {
   const [Expanded, setExpanded] = useState(true);
   const [expanded, setexpanded] = useState(false);
   const [expanded0, setexpanded0] = useState(true);
+  const [relatedProduct, setRelatedProduct] = useState([])
+  console.log("relatedProduct-=>", relatedProduct)
   const [CertificateExpanded, setCertificateExpanded] = useState(false)
   const handlePress = (index) => {
     if (index === 0) {
@@ -160,7 +164,6 @@ const Product_Detail = ({ navigation, route }) => {
   }
   const RelatedProduct = (RelatedProductID) => {
     // setProductID('')
-    //   setProductDetails('')
     navigation.navigate('RelatedProduct', { RelatedProductID });
   }
   useEffect(() => {
@@ -173,6 +176,8 @@ const Product_Detail = ({ navigation, route }) => {
     return unsubscribe;
   }, []);
   const onCardClick = (ProductID) => {
+    setRelatedProduct([])
+    console.log("setProductID=>", ProductID)
     GetProductDetlis(ProductID)
     // setProductID(Id);
     // navigation.navigate('Mystuff_Detail', { ProductID });
@@ -200,6 +205,9 @@ const Product_Detail = ({ navigation, route }) => {
   const textilesModal = () => {
     settextilesModal(!istextilesModal);
   };
+  const toggleqrdownloadmodal = () => {
+    setqrdownloadmodal(!qrdownloadmodal);
+  }
   const GreenWashesModal = () => {
     setGreenWashesModal(!isGreenWashesModal);
   };
@@ -264,7 +272,8 @@ const Product_Detail = ({ navigation, route }) => {
     );
   };
   const GotoWebsite = () => {
-    Linking.openURL('https://stt-temp.eagletechsolutions.uk/',)
+    toggleqrdownloadmodal();
+    // Linking.openURL('https://stt-temp.eagletechsolutions.uk/',)
   }
   const GotoSaveProduct = (ProductDetail) => {
     navigation.navigate('AddNew', { ProductDetail, SID });
@@ -347,6 +356,18 @@ const Product_Detail = ({ navigation, route }) => {
             }
             else {
               setAttributeValue(res?.data.articleAttribute)
+            }
+            if (res.data.relatedproduct.length > 0) {
+              let relatedProduct = res.data.relatedproduct
+              let RelatedProductobj = [...relatedProduct]
+              console.log("RelatedProductobj", RelatedProductobj)
+              RelatedProductobj.map((item) => {
+                if (item.relatedproductID === res.data._id) {
+                  RelatedProductobj.pop(item)
+                  console.log("RelatedProductobj1", RelatedProductobj)
+                }
+              })
+              setRelatedProduct(RelatedProductobj)
             }
           })
           .catch((err) => {
@@ -461,6 +482,12 @@ const Product_Detail = ({ navigation, route }) => {
     return retval;
 
   }
+  const containerStyle = {
+    backgroundColor: 'white',
+    marginHorizontal: 10,
+    alignItems: "center",
+    borderRadius: 10,
+  };
   const selectvariant = (event) => {
     console.log(event)
     if (event.value !== "0") {
@@ -492,9 +519,9 @@ const Product_Detail = ({ navigation, route }) => {
       // console.log(match[1], match[2])
     }
     const { v } = params
-    console.log("VideoId=>",v)
+    console.log("VideoId=>", v)
     return v
-    
+
   }
   const onRefresh = React.useCallback(() => {
     GetProductDetlis(ProductID)
@@ -791,6 +818,7 @@ const Product_Detail = ({ navigation, route }) => {
                         }
                       </View>
                     </Modal>
+
                   </View>
 
                 </View>
@@ -874,6 +902,7 @@ const Product_Detail = ({ navigation, route }) => {
                                   title={ListDetails.title}
                                   style={[styles.ExpandBox, styles.mb10, { borderColor: toggleValue === index ? '#00acac' : Color.black }, { borderWidth: toggleValue === index ? 2 : 0 }]}
                                   titleStyle={[styles.ExpandTitle, { color: toggleValue === index ? '#00acac' : Color.black }]}
+                                  // expanded={toggleValue !== index ? false : true}
                                   expanded={toggleValue !== index ? false : true}
                                   onPress={() => toggleHandler(index)}
                                 >
@@ -1009,6 +1038,7 @@ const Product_Detail = ({ navigation, route }) => {
                                                         />
                                                       </View>
                                                   )) : <></>}
+                                                  
                                             </View>
                                           </View>
                                         </List.Accordion>
@@ -1251,7 +1281,7 @@ const Product_Detail = ({ navigation, route }) => {
                   <View style={styles.similarItemWrapper}>
                     <View style={styles.alignSpace}>
                       <Text style={styles.sizeText}>Related Products</Text>
-                      <TouchableOpacity onPress={() => { RelatedProduct(ProductDetails?.relatedproduct) }}>
+                      <TouchableOpacity onPress={() => { RelatedProduct(relatedProduct) }}>
                         <Text style={styles.linkText}>See More</Text>
                       </TouchableOpacity>
                     </View>
@@ -1261,7 +1291,7 @@ const Product_Detail = ({ navigation, route }) => {
                         showsVerticalScrollIndicator={true}
                         showsHorizontalScrollIndicator={true}
                         keyboardDismissMode={'on-drag'}
-                        data={ProductDetails?.relatedproduct}
+                        data={relatedProduct}
                         renderItem={({ item }) => (
                           <ProductItem item={item} onPressProduct={onCardClick} />
                         )}
@@ -1300,6 +1330,59 @@ const Product_Detail = ({ navigation, route }) => {
           </ScrollView>
           : <Text style={styles.errorText}>sorry the owner has stop the publishing</Text>
         : <></>}
+      <Modal isVisible={qrdownloadmodal}>
+        <View style={styles.qrcodemodalbgModal}>
+          <TouchableOpacity
+            style={styles.posclose}
+            onPress={toggleqrdownloadmodal}>
+            <AntDesign
+              name="closecircle"
+              size={24}
+              color={Color.black}
+            />
+          </TouchableOpacity>
+
+          <Text style={styles.ModalTitle}>Qr Code</Text>
+          <View style={{ alignItems: 'center', paddingVertical: 20, }}>
+            <Image
+              source={require('../assets/Images/qr.png')}
+              style={styles.qrcode}
+            />
+
+            <View style={styles.btnrow}>
+              <View style={styles.modalbtn}>
+                <LeftIconButton
+                  showLoader={false}
+                  title={'Download'}
+                  icon={'download'}
+                  color={Color.white}
+                  backgroundColor={Color.ColorBlueBox}
+                />
+              </View>
+              {/* <View style={styles.modalbtn}>
+                <LeftIconButton
+                  showLoader={false}
+                  title={'Download'}
+                  icon={'download'}
+                  color={Color.white}
+                  backgroundColor={Color.themepink}
+                />
+              </View>
+              <View style={styles.modalbtn}>
+                <LeftIconButton
+                  showLoader={false}
+                  title={'Share'}
+                  icon={'sharealt'}
+                  color={Color.white}
+                  backgroundColor={Color.themeColor}
+                  onPress={onShare}
+                />
+              </View> */}
+            </View>
+          </View>
+        </View>
+      </Modal>
+
     </SafeAreaView >
 
   );
@@ -1927,6 +2010,14 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     borderRadius: 10,
     height: 620,
+    paddingHorizontal: 15,
+    paddingVertical: 10,
+  },
+  qrcodemodalbgModal:{
+    backgroundColor: 'white',
+    alignItems: 'center',
+    overflow: 'hidden',
+    borderRadius: 10,
     paddingHorizontal: 15,
     paddingVertical: 10,
   },

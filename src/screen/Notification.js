@@ -102,24 +102,6 @@ const Notification = ({ route }) => {
         marginHorizontal: 30,
         borderRadius: 10,
     };
-
-    const Getproductchat = async () => {
-        if (user !== null && user !== "" && user !== undefined) {
-            setViewLoading(true);
-            await getallchatlist(user?.id, auth0Tokeninfo?.accessToken)
-                .then((res) => {
-                    console.log("resProductchat", res.data)
-                    setProductchat(res.data)
-                    setViewLoading(false);
-                    setRefreshing(false)
-                })
-                .catch((err) => {
-                    setProductchat([])
-                    setViewLoading(false);
-                    setRefreshing(false)
-                })
-        }
-    }
     const Deletechat = async (roomID) => {
         setVisible1(false)
         console.log('chatId=>', roomID)
@@ -144,6 +126,23 @@ const Notification = ({ route }) => {
         else {
             setViewLoading(false);
             setRefreshing(false)
+        }
+    }
+    const Getproductchat = async () => {
+        if (user !== null && user !== "" && user !== undefined) {
+            setViewLoading(true);
+            await getallchatlist(user?.id, auth0Tokeninfo?.accessToken)
+                .then((res) => {
+                    console.log("resProductchat", res.data)
+                    setProductchat(res.data)
+                    setViewLoading(false);
+                    setRefreshing(false)
+                })
+                .catch((err) => {
+                    setProductchat([])
+                    setViewLoading(false);
+                    setRefreshing(false)
+                })
         }
     }
     return (

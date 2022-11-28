@@ -156,7 +156,7 @@ const Profile = ({ route, navigation }) => {
             </View>
           </View>
           <View style={styles.ColInput}>
-            <Text numberOfLines={1} style={styles.labelInput}>Phone number</Text>
+            <Text  style={styles.labelInput}>Phone number</Text>
 
             <View style={styles.Textbox}>
               {/* <Text>+49 151 8619 954</Text> */}

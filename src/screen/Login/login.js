@@ -24,18 +24,16 @@ import { getCoustomerSetting } from '../../app/Api/Setting/api';
 // import SInfo from "react-native-sensitive-info";
 
 import Auth0 from 'react-native-auth0';
-
+import jwtDecode from "jwt-decode";
 
 
 var credentials = require('./auth0-configuration');
 const auth0 = new Auth0(credentials);
 var credentialsios = require('./auth0-configuration-ios');
 const auth0ios = new Auth0(credentialsios);
-
-import jwtDecode from "jwt-decode";
-const login = ({ route }) => {
+const Login = ({ route }) => {
     const dispatch = useDispatch();
-    let navigation = useNavigation()
+    const navigation = useNavigation()
     const { isSurvey, user } = useSelector(state => state.userReducer)
     const [userEmail, setUserEmail] = useState('dabhi@123gmail.com');
     const [userPassword, setUserPassword] = useState('Eglaf@123');
@@ -47,28 +45,22 @@ const login = ({ route }) => {
     const GotoHome = () => {
         navigation.navigate('SideDrower')
     }
-    // useEffect(() => {
-    //     navigation.addListener('beforeRemove', (e) => {
-    //         e.preventDefault()
-    //     })
-    // }, [navigation])
+    useEffect(() => {
+        console.log("ShowSlider ", showSlider)
+        console.log("user ", user)
+        console.log("accessToken", accessToken)
+        if (user !== null && user !== undefined && user !== "") {
+            console.log("54user ", user)
+            navigation.navigate('SideDrower')
+        }
+        else {
+            console.log("58user ", user)
+            setShowSlider(true)
+        }
+    }, [])
     const handleSubmitPress = async (Credentials) => {
-        setErrortext('');
-        // if (!userEmail) {
-        //     alert('Please fill Email');
-        //     return;
-        // }
-        // if (!userPassword) {
-        //     alert('Please fill Password');
-        //     return;
-        // }
         const auth0user = await getUserData(Credentials.idToken);
-
-        // console.log("auth0user->", auth0user)
-        // console.log("Credentials->", Credentials)
-        //   setLoading(true);
         if (auth0user !== null && auth0user !== undefined && auth0user !== "") {
-            // let LoginModel = { "Email": auth0user?.email, "Password": userPassword };
             var LoginModel = {
                 "email": auth0user?.email,
                 "name": auth0user?.nickname
@@ -84,7 +76,7 @@ const login = ({ route }) => {
                         }
                         getCoustomerSetting(res.data?.id, Credentials?.accessToken)
                             .then(async (resp) => {
-                                console.log("UpdateResponseUrlGetMethodError=>", resp?.data)
+                                console.log("UpdateResponseUrlGetMethodData=>", resp?.data)
                                 console.log("auth0user 64->", auth0user)
                                 console.log("Credentials 65->", Credentials)
                                 await mapDispatchToProps({ user: res.data })
@@ -139,6 +131,7 @@ const login = ({ route }) => {
         await dispatch({ type: 'update_redux', payload: value });
     };
     const AuthoLogin = async () => {
+        console.log("142")
         try {
             auth0.webAuth
                 .authorize({
@@ -148,17 +141,18 @@ const login = ({ route }) => {
                     prompt: "login"
                 })
                 .then(async credentials => {
-                    // console.log("credentials", credentials)
+                    console.log("credentials", credentials)
                     // const user_data = await getUserData(credentials.idToken);
                     // console.log("user_data", user_data)
                     setAccessToken(credentials.accessToken);
                     // mapDispatchToProps({ auth0User: user_data })
-                    // console.log("accessToken", credentials?.accessToken)
+                    console.log("accessToken", credentials?.accessToken)
                     // gettoken()
                     handleSubmitPress(credentials)
                 })
                 .catch(error => console.log(error));
         } catch (error) {
+            console.log("142")
             console.log("error ", error)
         }
 
@@ -217,30 +211,7 @@ const login = ({ route }) => {
 
         };
     };
-    const onLogout = async () => {
-        auth0.webAuth
-            .clearSession({})
-            .then(success => {
-                console.log('Log out success');
-            })
-            .catch(error => {
-                console.log('Log out cancelled');
-            });
-        // await mapDispatchToProps({ user: null })
-        // navigation.navigate('Login')
-    }
-    useEffect(() => {
-        console.log("ShowSlider ", showSlider)
-        console.log("user ", user)
-        console.log("accessToken", accessToken)
-        if (user) {
-            navigation.navigate('SideDrower')
-        }
-        else {
-            setShowSlider(true)
-        }
-    }, [])
-    if (showSlider) {
+    if (showSlider === true) {
         return (
             <View style={styles.mainBody}>
                 <ScrollView
@@ -263,51 +234,6 @@ const login = ({ route }) => {
                                     }}
                                 />
                             </View>
-                            {/* <View style={styles.SectionStyle}>
-                                <TextInput
-                                    editable={false}
-                                    value={userEmail}
-                                    style={styles.inputStyle}
-                                    onChangeText={(UserEmail) =>
-                                        setUserEmail(UserEmail)
-                                    }
-                                    placeholder="Enter Email" //dummy@abc.com
-                                    placeholderTextColor="#8b9cb5"
-                                    autoCapitalize="none"
-                                    keyboardType="email-address"
-                                    returnKeyType="next"
-                                    onSubmitEditing={() =>
-                                        passwordInputRef.current &&
-                                        passwordInputRef.current.focus()
-                                    }
-                                    underlineColorAndroid="#f000"
-                                    blurOnSubmit={false}
-                                />
-                            </View>
-                            <View style={styles.SectionStyle}>
-                                <TextInput
-                                    style={styles.inputStyle}
-                                    value={userPassword}
-                                    editable={false}
-                                    onChangeText={(UserPassword) =>
-                                        setUserPassword(UserPassword)
-                                    }
-                                    placeholder="Enter Password" //12345
-                                    placeholderTextColor="#8b9cb5"
-                                    keyboardType="default"
-                                    ref={passwordInputRef}
-                                    onSubmitEditing={Keyboard.dismiss}
-                                    blurOnSubmit={false}
-                                    secureTextEntry={true}
-                                    underlineColorAndroid="#f000"
-                                    returnKeyType="next"
-                                />
-                            </View>
-                            {errortext != '' ? (
-                                <Text style={styles.errorTextStyle}>
-                                    {errortext}
-                                </Text>
-                            ) : null} */}
                             {
                                 Platform.OS === 'ios' ?
                                     <TouchableOpacity
@@ -329,42 +255,25 @@ const login = ({ route }) => {
                                         <Text style={styles.buttonTextStyle}>Auth LOGIN</Text>
                                     </TouchableOpacity>
                             }
-                            {/* <TouchableOpacity
-                                style={styles.buttonStyle}
-                                activeOpacity={0.5}
-                                // onPress={handleSubmitPress}
-                                onPress={onLogout}
-                            >
-                                <Text style={styles.buttonTextStyle}>Logout</Text>
-                            </TouchableOpacity> */}
-
-                            {/* <Text
-                                style={styles.registerTextStyle}
-                             onPress={() => navigation.navigate('RegisterScreen')}
-                            >
-                                New Here ? Register
-                            </Text> */}
                         </KeyboardAvoidingView>
                     </View>
                 </ScrollView>
             </View>
         );
     }
+    else {
+        return (
+            <View style={styles.container}>
+                {
+                    showSlider === false ? <ActivityIndicator color={Color.darkgray} size={60} />
+                        : <></>
+                }
+            </View>
 
-
-    return (
-        <View style={styles.container}>
-            {
-                showSlider === false ? <ActivityIndicator color={Color.darkgray} size={60} />
-                    : <></>
-            }
-
-
-        </View>
-
-    )
+        )
+    }
 };
-export default login;
+export default Login;
 
 const styles = StyleSheet.create({
     container: {

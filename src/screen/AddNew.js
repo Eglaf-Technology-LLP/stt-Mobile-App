@@ -171,6 +171,7 @@ const AddNew = ({ route }) => {
         setShowDatePicker(true);
     };
     const openDatePicker1 = () => {
+        console.log("Praveen")
         setShowDatePicker1(true);
     };
     const onCancel = () => {
@@ -1128,7 +1129,14 @@ const AddNew = ({ route }) => {
                                 <Text style={styles.labelInput}>Name</Text>
                                 <View style={styles.center}>
                                     {/* <View style={styles.rowtextinput}> */}
-                                    {ProductID !== null && ProductID !== undefined && ProductID !== '' ?
+                                    <TextInput
+                                        value={StuffName}
+                                        onChangeText={(e) => { OnchangStuffName(e) }}
+                                        placeholder="Plus Yellow Printed Shirt"
+                                        style={styles.categorytextbox1}
+                                        maxLength={30}
+                                    />
+                                    {/* {ProductID !== null && ProductID !== undefined && ProductID !== '' ?
                                         <View style={styles.rowtextinput}>
                                             <TextInput
                                                 value={StuffName}
@@ -1156,11 +1164,11 @@ const AddNew = ({ route }) => {
                                             style={styles.categorytextbox1}
                                             maxLength={30}
                                         />
-                                    }
+                                    } */}
 
                                     {/* </View> */}
                                 </View>
-                                <Text style={{ ...numberoftext,right:10}}>{StuffName.length}/30</Text>
+                                <Text style={{ ...numberoftext, right: 10 }}>{StuffName.length}/30</Text>
                             </View>
                             {StuffNameError.length > 0 && <Text style={styles.errorText}>{StuffNameError}</Text>}
                             <View style={styles.ColInput}>
@@ -1201,13 +1209,13 @@ const AddNew = ({ route }) => {
                                         numberOfLines={4}
                                         value={StuffRemark}
                                         onChangeText={(e) => { onchangeStuffRemark(e) }}
-                                        style={[styles.iosheight,{ textAlignVertical: 'top' }]}
+                                        style={[styles.iosheight, { textAlignVertical: 'top' }]}
                                         underlineColorAndroid="transparent"
                                         placeholder="Enter Text Here..."
                                         placeholderTextColor="grey"
                                         maxLength={600}
                                     />
-                                    <Text style={{...numberoftext}}>{StuffRemark.length}/600</Text>
+                                    <Text style={{ ...numberoftext }}>{StuffRemark.length}/600</Text>
                                 </View>
                             </View>
                             <View style={styles.ColInput}>
@@ -1583,8 +1591,9 @@ const AddNew = ({ route }) => {
     );
 };
 const styles = StyleSheet.create({
-    iosheight:{
-minHeight:Platform.OS === 'ios' ? 100 :100  },
+    iosheight: {
+        minHeight: Platform.OS === 'ios' ? 100 : 100
+    },
     docslide1: {
         height: 180,
         width: 150,
@@ -1709,8 +1718,8 @@ minHeight:Platform.OS === 'ios' ? 100 :100  },
         // width: '15%',
         height: 60,
         width: 60,
-        alignItems:'center',
-        justifyContent:'center',
+        alignItems: 'center',
+        justifyContent: 'center',
         alignItems: 'flex-end',
     },
     qrimage: {
@@ -1989,7 +1998,7 @@ minHeight:Platform.OS === 'ios' ? 100 :100  },
         paddingBottom: 5,
         width: '95%',
         color: Color.black,
-        overflow:Platform.OS === 'ios' ? 'visible' :'hidden',
+        overflow: Platform.OS === 'ios' ? 'visible' : 'hidden',
     },
     ColInput: {
         marginTop: 0,

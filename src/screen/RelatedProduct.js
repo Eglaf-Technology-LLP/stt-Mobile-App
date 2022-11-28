@@ -70,8 +70,8 @@ const RelatedProduct = ({ route }) => {
     // CheckBox
     const [toggleCheckBox, setToggleCheckBox] = useState(false);
     // end CheckBox
-    const [ProductID, setProductID] = useState(route.params.RelatedProductID);
-    console.log("ProductId=>", ProductID)
+    const [relatedProductData, setrelatedProductData] = useState(route.params.RelatedProductID);
+    console.log("ProductId=>", relatedProductData)
     const searchHeaderRef = React.useRef(null);
     const [ProductList, setProductList] = useState([]);
     const [ProductListData, setProductListData] = useState([]);
@@ -179,7 +179,7 @@ const RelatedProduct = ({ route }) => {
                             showsVerticalScrollIndicator={true}
                             showsHorizontalScrollIndicator={true}
                             keyboardDismissMode={'on-drag'}
-                            data={ProductID}
+                            data={relatedProductData}
                             renderItem={({ item }) => (
                                 <ProductItem item={item} onPressProduct={onCardClick} />
                             )}

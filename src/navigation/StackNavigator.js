@@ -53,7 +53,7 @@ import AddNew from '../screen/AddNew';
 import MyStuff from '../screen/MyStuff(MyHome)/MyStuff';
 import MyStuff1 from '../screen/MyStuff(MyHome)/MyStuff';
 import Notification from '../screen/Notification';
-import Chat from '../screen/Chat';
+import Chat from '../screen/chat';
 import Message from '../screen/Message';
 import Mystuff_Detail from '../screen/MyStuff(MyHome)/Mystuff_Detail';
 import QrCode_Detail from '../screen/MyStuff(MyHome)/QrCode_Detail';

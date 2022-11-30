@@ -1,20 +1,21 @@
 {
   "name": "RNDateTimePicker",
-  "version": "5.1.0",
+  "version": "6.7.0",
   "summary": "DateTimePicker component for React Native",
   "description": "DateTimePicker component for React Native",
   "license": "MIT",
   "authors": "Martijn Swaagman <mswaagman@godaddy.com> (https://github.com/swaagie)",
   "homepage": "https://github.com/react-native-community/datetimepicker#readme",
   "platforms": {
-    "ios": "10.0"
+    "ios": "11.0"
   },
   "source": {
     "git": "https://github.com/react-native-community/datetimepicker",
-    "tag": "v5.1.0"
+    "tag": "v6.7.0"
   },
-  "source_files": "ios/*.{h,m}",
+  "source_files": "ios/**/*.{h,m,mm,cpp}",
   "requires_arc": true,
+  "exclude_files": "ios/fabric",
   "dependencies": {
     "React-Core": [
 

@@ -14,7 +14,7 @@ import InAppRegistration from '../screen/InAppRegistration';
 import ScanScreen from '../screen/ScanScreen';
 import QRCodeScannerScreen from '../screen/QRCodeScannerScreen';
 import Message from '../screen/Message';
-import Login from '../screen/Login/Login'
+import Login from '../screen/Login/login'
 import Logout from '../screen/Login/Logout'
 const Stack = createStackNavigator();
 const Drawer = createDrawerNavigator();

@@ -65,11 +65,14 @@ MediaControls, { PLAYER_STATES }
   from 'react-native-media-controls';
 // import RelatedProduct from './RelatedProduct';
 import { color } from 'react-native-reanimated';
+import QRCode from 'react-native-qrcode-svg';
+import moment from 'moment';
+import { frontURL } from "../../config"
 const Product_Detail = ({ navigation, route }) => {
-  const { width } = useWindowDimensions();
+  const { width: contentWidth } = useWindowDimensions();
   const [copiedText, setCopiedText] = useState('')
   const [ProductID, setProductID] = useState(route.params.ProductID);
-  console.log("setProductID=>", ProductID)
+  // console.log("setProductID=>", ProductID)
   const [CombinationID, setCombinationID] = useState(route.params.combinationID);
   const { SID } = route.params;
   const Url = (route.params.url);
@@ -88,7 +91,9 @@ const Product_Detail = ({ navigation, route }) => {
   const [viewLoading, setViewLoading] = useState(false);
   const [Wishlist, setWishlist] = useState('');
   const [ProductDetails, setProductDetails] = useState(null);
-  console.log("description", ProductDetails?.shortDescription)
+  const [aarticleProductSegment, setaarticleProductSegment] = useState([]);
+
+  // console.log("description", ProductDetails?.shortDescription)
   const [Combinationdetails, setCombinationdetails] = useState(null);
   const [currentImageIndex, setImageIndex] = useState(0);
   const [images, setImages] = useState([]);
@@ -97,6 +102,7 @@ const Product_Detail = ({ navigation, route }) => {
   const [articleImage, setarticleImage] = useState([])
   const [articleImagetemp, setarticleImagetemp] = useState([])
   const [selectCombinationID, setselectCombinationID] = useState('');
+  const [isselectCombination, setisselectCombination] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [imagesSegment, setImagesSegment] = useState([]);
   const [isVisibleSegment, setIsVisibleSegment] = useState(false);
@@ -108,7 +114,9 @@ const Product_Detail = ({ navigation, route }) => {
   const [expanded, setexpanded] = useState(false);
   const [expanded0, setexpanded0] = useState(true);
   const [relatedProduct, setRelatedProduct] = useState([])
-  console.log("relatedProduct-=>", relatedProduct)
+
+  let svgitem = useRef(null)
+
   const [CertificateExpanded, setCertificateExpanded] = useState(false)
   const handlePress = (index) => {
     if (index === 0) {
@@ -135,9 +143,28 @@ const Product_Detail = ({ navigation, route }) => {
   };
   const [toggleValue, setToggleValue] = useState(-1);
   const toggleHandler = (index) => {
-
-    index === toggleValue ? setToggleValue(-1) :
-      setToggleValue(index);
+    console.log("indexitem", index)
+    let ProductDetailsnew = [...aarticleProductSegment];
+    if (ProductDetailsnew !== null) {
+      ProductDetailsnew.map((item) => {
+        console.log("148", item?._id);
+        console.log("149", index._id);
+        if (item._id === index._id) {
+          console.log("151", item.isDeleted);
+          if (item.isDeleted === false) {
+            item.isDeleted = true;
+            console.log("153");
+          }
+          else {
+            console.log("156");
+            item.isDeleted = false;
+          }
+        }
+      })
+    }
+    setaarticleProductSegment(ProductDetailsnew)
+    // index === toggleValue ? setToggleValue(-1) :
+    //   setToggleValue(index);
   };
   const [expandedLink, setexpandedLink] = useState(false);
   const [expandedLink0, setexpandedLink0] = useState(true);
@@ -177,7 +204,7 @@ const Product_Detail = ({ navigation, route }) => {
   }, []);
   const onCardClick = (ProductID) => {
     setRelatedProduct([])
-    console.log("setProductID=>", ProductID)
+    // console.log("setProductID=>", ProductID)
     GetProductDetlis(ProductID)
     // setProductID(Id);
     // navigation.navigate('Mystuff_Detail', { ProductID });
@@ -307,9 +334,20 @@ const Product_Detail = ({ navigation, route }) => {
             SetIsRefresh(false)
             setarticleImage(res?.data?.articleImage);
             setarticleImagetemp(res?.data?.articleImage)
+            if (res?.data?.aarticleProductSegment !== null && res?.data?.aarticleProductSegment.length > 0) {
+              setaarticleProductSegment(res?.data?.aarticleProductSegment)
+            }
+            else {
+              setaarticleProductSegment([])
+            }
+
             if (res?.data?.attributeValueMappingList?.length > 0) {
               let Combinationdata = [];
-
+              let MappingModel = {
+                "value": "0",
+                "label": "Select Combination"
+              }
+              Combinationdata.push(MappingModel)
               res?.data?.attributeValueMappingList.map((item) => {
                 let lablename = "";
                 let value = ""
@@ -339,11 +377,7 @@ const Product_Detail = ({ navigation, route }) => {
                 }
                 Combinationdata.push(MappingModel)
               })
-              let MappingModel = {
-                "value": "0",
-                "label": "Select Combination"
-              }
-              Combinationdata.push(MappingModel)
+              console.log("Combinationdata", Combinationdata)
               setAttributeCombination(Combinationdata)
             }
             else {
@@ -364,7 +398,7 @@ const Product_Detail = ({ navigation, route }) => {
               RelatedProductobj.map((item) => {
                 if (item.relatedproductID === res.data._id) {
                   RelatedProductobj.pop(item)
-                  console.log("RelatedProductobj1", RelatedProductobj)
+                  // console.log("RelatedProductobj1", RelatedProductobj)
                 }
               })
               setRelatedProduct(RelatedProductobj)
@@ -421,7 +455,7 @@ const Product_Detail = ({ navigation, route }) => {
       //   console.log("user=>", user?.id)
       getMystuffWithoutByID(CombinationID, auth0Tokeninfo?.accessToken)
         .then((res) => {
-          // console.log("GetProductByCombination=>", res.data)
+          console.log("GetProductByCombination 424=>", res.data)
           // setViewLoading(false);
           setselectCombinationID(CombinationID)
           setCombinationdetails(res?.data)
@@ -490,17 +524,22 @@ const Product_Detail = ({ navigation, route }) => {
   };
   const selectvariant = (event) => {
     console.log(event)
+    let articleImage1 = [...articleImage]
     if (event.value !== "0") {
+      setselectCombinationID(event.value)
       let variantvaluemapping = ProductDetails?.attributeValueMappingList.find(x => x._id === event.value);
       if (variantvaluemapping !== undefined && variantvaluemapping !== null && variantvaluemapping !== "") {
+
         let temp = [];
         let variant = {
-          "filePath": variantvaluemapping?.attributeImagePath
+          "filePath": variantvaluemapping?.attributeImagePath ? variantvaluemapping?.attributeImagePath : null
         }
         temp.push(variant)
-        setarticleImage(temp)
-        setselectCombinationID(event.value)
+        setTimeout(() => {
+          setarticleImage(temp);
+        }, 300);
         console.log("filepath-==", temp)
+
       }
 
     }
@@ -526,6 +565,35 @@ const Product_Detail = ({ navigation, route }) => {
   const onRefresh = React.useCallback(() => {
     GetProductDetlis(ProductID)
   }, []);
+
+  const onQrcodeDownload = async () => {
+    try {
+      const { config, fs } = RNFetchBlob;
+      let PictureDir = fs.dirs.DownloadDir;
+      // console.log("PictureDir", fs.dirs)
+      const file_path = PictureDir + `/Qrcode_${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
+      svgitem.toDataURL((data) => {
+        // console.log("data ", data)
+        fs.createFile(file_path, data, 'base64')
+          .then((rep) => {
+            console.log("rep", rep)
+            // let savestring = 'QRCode saved to ' + rep ;
+            // CameraRoll.save(file_path, 'photo')
+            ToastAndroid.show("QRCode saved", ToastAndroid.LONG);
+            // alert(JSON.stringify(rep));
+            toggleqrdownloadmodal()
+          })
+          .catch((error) => {
+            console.log("error-303", JSON.stringify(error))
+            alert(JSON.stringify(error));
+          });
+      });
+
+    } catch (error) {
+      console.log("error=", error)
+    }
+
+  }
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
       <Loader visible={viewLoading} />
@@ -572,18 +640,42 @@ const Product_Detail = ({ navigation, route }) => {
                         margin: 0,
                       }}>
                       {
+
                         Combinationdetails === null || Combinationdetails === undefined || Combinationdetails === "" ?
-                          articleImage?.map((itemsObj1, index) => (
-                            console.log("itemsObj1=>", itemsObj1.filePath),
+                           articleImage?.map((itemsObj1, index) => (
+                          //   console.log("itemsObj1", itemsObj1),
+                          //   console.log("itemfull", baseURL + itemsObj1.filePath),
                             <View>
-                              <TouchableOpacity onPress={() => { OpenFullImage(articleImage, index) }}>
+                              {
+                                (itemsObj1?.filePath) ?
+                                  <TouchableOpacity
+                                    onPress={(e) => { OpenFullImage(articleImage, index) }}
+                                  >
+                                    <View style={styles.slide1}>
+                                      <Image
+                                        source={{ uri: baseURL + itemsObj1.filePath }}
+                                        //source={{ uri: "https://stt-api-stage.eagletechsolutions.uk//FilesUpload/81763a5f-d720-4079-ac52-ce68a3917382.jfif" }}
+                                        style={styles.dealImage}
+                                      />
+                                    </View>
+                                  </TouchableOpacity>
+                                  : <TouchableOpacity>
+                                    <View style={styles.slide1}>
+                                      <Image
+                                        source={require('../assets/Images/NoImages.png')}
+                                        style={styles.dealImage}
+                                      />
+                                    </View>
+                                  </TouchableOpacity>
+                              }
+                              {/* <TouchableOpacity onPress={() => { OpenFullImage(articleImage, index) }}>
                                 <View style={styles.slide1}>
                                   <Image
                                     source={{ uri: baseURL + itemsObj1.filePath }}
                                     style={styles.dealImage}
                                   />
                                 </View>
-                              </TouchableOpacity>
+                              </TouchableOpacity> */}
                               <ImageView
                                 images={images}
                                 imageIndex={currentImageIndex}
@@ -592,17 +684,42 @@ const Product_Detail = ({ navigation, route }) => {
                                 onRequestClose={onRequestClose}
                               />
                             </View>
+
                           ))
                           :
                           <View>
-                            <TouchableOpacity onPress={() => { OpenFullImage1(Combinationdetails.attributeImagePath) }}>
+                            {
+
+                              (Combinationdetails?.attributeImagePath) ?
+
+                                <TouchableOpacity onPress={() => { OpenFullImage1(Combinationdetails.attributeImagePath) }}>
+                                  {console.log('Combinationdetails.attributeImagePath', Combinationdetails.attributeImagePath)}
+                                  <View style={styles.slide1}>
+                                    <Image
+                                      source={{ uri: config.contentUrl.concat("", Combinationdetails.attributeImagePath) }}
+                                      style={styles.dealImage}
+                                    />
+                                  </View>
+                                </TouchableOpacity>
+                                : <>
+                                  <TouchableOpacity>
+                                    <View style={styles.slide1}>
+                                      <Image
+                                        source={require('../assets/Images/NoImages.png')}
+                                        style={styles.dealImage}
+                                      />
+                                    </View>
+                                  </TouchableOpacity>
+                                </>
+                            }
+                            {/* <TouchableOpacity onPress={() => { OpenFullImage1(Combinationdetails.attributeImagePath) }}>
                               <View style={styles.slide1}>
                                 <Image
                                   source={{ uri: config.contentUrl.concat("", Combinationdetails.attributeImagePath) }}
                                   style={styles.dealImage}
                                 />
                               </View>
-                            </TouchableOpacity>
+                            </TouchableOpacity> */}
                             <ImageView
                               images={images}
                               imageIndex={0}
@@ -773,8 +890,8 @@ const Product_Detail = ({ navigation, route }) => {
                             maxHeight={200}
                             labelField="label"
                             valueField="value"
-                            placeholder={!isColor ? 'Select item' : '...'}
-                            searchPlaceholder="Search..."
+                            // placeholder={!isColor ? 'Select item' : '...'}
+                            // searchPlaceholder="Search..."
                             value={selectCombinationID}
                             renderItem={renderItem}
                             onChange={item => {
@@ -884,6 +1001,7 @@ const Product_Detail = ({ navigation, route }) => {
                 <View style={styles.shortDescriptionContainer}>
                   {ProductDetails?.shortDescription !== null && ProductDetails?.shortDescription !== undefined && ProductDetails?.shortDescription !== "" ?
                     <RenderHtml
+                      contentWidth={contentWidth}
                       // source={{ html: ProductDetails?.shortDescription }}
                       source={{ html: ProductDetails?.shortDescription }}
                     />
@@ -895,238 +1013,237 @@ const Product_Detail = ({ navigation, route }) => {
                       <View>
                         {
                           ProductDetails?.isArticleDescriptionDisplay ?
-                            ProductDetails?.aarticleProductSegment !== null ?
-                              ProductDetails?.aarticleProductSegment.map((ListDetails, index) => (
-                                <List.Accordion
-                                  eventKey={index}
-                                  title={ListDetails.title}
-                                  style={[styles.ExpandBox, styles.mb10, { borderColor: toggleValue === index ? '#00acac' : Color.black }, { borderWidth: toggleValue === index ? 2 : 0 }]}
-                                  titleStyle={[styles.ExpandTitle, { color: toggleValue === index ? '#00acac' : Color.black }]}
-                                  // expanded={toggleValue !== index ? false : true}
-                                  expanded={toggleValue !== index ? false : true}
-                                  onPress={() => toggleHandler(index)}
-                                >
-                                  {ListDetails.isArticleSegmentImageDisplay === true ?
-                                    <View style={styles.center1}>
-                                      <Swiper
-                                        style={styles.wrapper1}
-                                        index={0}
-                                        showsPagination={true}
-                                        activeDotColor="yellow"
-                                        automaticallyAdjustContentInsets={true}
-                                        scrollsToTop={true}
-                                        dotStyle={{
-                                          width: 10,
-                                          height: 10,
-                                          borderRadius: 15,
-                                          marginHorizontal: 10,
-                                          padding: 0,
-                                          margin: 0,
-                                        }}>
-                                        {
-                                          ListDetails.articleSegmentImageList !== null ?
-                                            ListDetails.articleSegmentImageList.map((accordionimagelist) => (
-                                              <View>
-                                                <TouchableOpacity onPress={() => { OpenFullImageSegment(ListDetails.articleSegmentImageList) }}>
-                                                  <View style={styles.slide1}>
-                                                    <Image
-                                                      source={{ uri: config.contentUrl.concat("", accordionimagelist.filePath) }}
-                                                      style={styles.dealImage1}
-                                                    />
-                                                  </View>
-                                                </TouchableOpacity>
-                                                <ImageView
-                                                  images={imagesSegment}
-                                                  imageIndex={0}
-                                                  presentationStyle="overFullScreen"
-                                                  visible={isVisibleSegment}
-                                                  onRequestClose={onRequestCloseSegment}
-                                                />
-                                              </View>
-                                            ))
-                                            : <><Image source={require('../assets/Images/Product/prod-1.png')} style={styles.dealImage1}
-                                            /></>}
-                                      </Swiper>
-                                    </View>
-                                    : <></>}
-                                  {ListDetails.isArticleSegmentDescriptionDisplay === true ?
-                                    <View style={styles.DescWrapper}>
-                                      {ListDetails.description !== null && ListDetails.description !== undefined && ListDetails.description !== "" ?
-                                        <RenderHtml
-                                          source={{ html: ListDetails?.description }}
-                                        />
-                                        : <Text style={styles.DetailParagraph}></Text>}
-                                    </View>
-                                    : <></>}
-                                  <View style={{ paddingBottom: 10 }}>
-                                    {ListDetails.isArticleSegmentVideoDisplay === true ?
-                                      <View style={styles.mb10}>
-                                        <List.Accordion
-                                          title="Know more"
-                                          // style={styles.ExpandSubBox}
-                                          style={[styles.ExpandSubBox, { borderColor: index === 0 ? expanded0 === true ? '#888' : Color.black : expanded === true ? '#888' : Color.black }, { borderWidth: index === 0 ? expanded0 === true ? 2 : 0 : expanded === true ? 2 : 0 }]}
-                                          expanded={index === 0 ? expanded0 : expanded}
-                                          onPress={() => handlePress(index)}
-                                          // titleStyle={styles.ExpandSubTitle}>
-                                          titleStyle={[styles.ExpandSubTitle, { color: index === 0 ? expanded0 === true ? '#888' : Color.black : expanded === true ? '#888' : Color.black }]}>
-                                          <View style={styles.KnowMoreWraper}>
-                                            <View style={styles.KnowMoreRow}>
-                                              {
-                                                ListDetails.articleVideoList !== null ?
-                                                  ListDetails.articleVideoList.map((accordionVideotlist) => (
-                                                    console.log('accordionlistimageurl', accordionVideotlist),
-                                                    accordionVideotlist.isYouTubeLink === false ?
-                                                      <View style={styles.width50}>
-                                                        <Video
-                                                          ref={videoPlay}
-                                                          source={{ uri: baseURL + accordionVideotlist?.filePath }}
-                                                          style={styles.KnowMoreImg}
-                                                          resizeMode={'cover'}
-                                                          muted={true}
-                                                          onLoad={() => { setPaused(true) }}
-                                                          paused={ispaused}
-                                                        />
-                                                        {/* <Image source={{ uri: 'https://i.ytimg.com/vi/iee2TATGMyI/hqdefault.jpg' }} style={styles.dealImage1}/> */}
-                                                        {/* <Video source={{ uri: baseURL + accordionVideotlist?.filePath }} pause={true} /> */}
-
-                                                        <Text numberOfLines={2} style={styles.KnowMoreTitleVideo}>
-                                                          {accordionVideotlist.originalFileName}
-                                                        </Text>
-                                                        <TouchableOpacity
-                                                          style={styles.YoutubeModal}
-                                                          onPress={() => { GreenWashesModal(), setVideoUrl(accordionVideotlist) }}>
-                                                          <Ionicons
-                                                            name="ios-logo-youtube"
-                                                            size={35}
-                                                            color="#FF0000"
-                                                          />
-                                                        </TouchableOpacity>
-
-                                                        <VideoPlayerModal
-                                                          visible={isGreenWashesModal}
-                                                          backdropOpacity={0.4}
-                                                          isYoutubleLink={VideoUrl.isYouTubeLink}
-                                                          onPressclose={GreenWashesModal}
-                                                          VedioUrl={{ uri: baseURL + VideoUrl?.filePath }}
-                                                        />
-                                                      </View>
-                                                      :
-                                                      <View style={styles.width50}>
-                                                        <Image source={{ uri: `https://i.ytimg.com/vi/${getVideoId(accordionVideotlist.youTubeLink)}/hqdefault.jpg` }} style={styles.KnowMoreImg}
-                                                        />
-                                                        <Text numberOfLines={2} style={styles.KnowMoreTitleVideo}>
-                                                          {accordionVideotlist.youTubeLink}
-                                                        </Text>
-                                                        <TouchableOpacity
-                                                          style={styles.YoutubeModal}
-                                                          onPress={() => { GreenWashesModal(), setVideoUrl(accordionVideotlist) }}>
-                                                          <Ionicons
-                                                            name="ios-logo-youtube"
-                                                            size={35}
-                                                            color="#FF0000"
-                                                          />
-                                                        </TouchableOpacity>
-
-                                                        <VideoPlayerModal
-                                                          visible={isGreenWashesModal}
-                                                          backdropOpacity={0.4}
-                                                          isYoutubleLink={VideoUrl.isYouTubeLink}
-                                                          onPressclose={GreenWashesModal}
-                                                          videoId={getVideoId(VideoUrl.youTubeLink)}
-                                                          play={playing}
-                                                          onChangeState={onStateChange}
-                                                        />
-                                                      </View>
-                                                  )) : <></>}
-                                                  
+                            aarticleProductSegment.map((ListDetails, index) => (
+                              <List.Accordion
+                                eventKey={index}
+                                title={ListDetails.title}
+                                onPress={() => toggleHandler(ListDetails)}
+                                // style={[styles.ExpandBox, styles.mb10, { borderColor: toggleValue === index ? '#00acac' : Color.black }, { borderWidth: toggleValue === index ? 2 : 0 }]}
+                                // titleStyle={[styles.ExpandTitle, { color: toggleValue === index ? '#00acac' : Color.black }]}
+                                // onPress={() => toggleHandler(index)}
+                                style={[styles.ExpandBox, styles.mb10, { borderColor: ListDetails?.isDeleted === true ? '#00acac' : Color.black }, { borderWidth: ListDetails?.isDeleted === true ? 2 : 0 }]}
+                                titleStyle={[styles.ExpandTitle, { color: ListDetails?.isDeleted === true ? '#00acac' : Color.black }]}
+                               expanded={ListDetails?.isDeleted === true ? true : false }>
+                                {ListDetails.isArticleSegmentImageDisplay === true ?
+                                  <View style={styles.center1}>
+                                    <Swiper
+                                      style={styles.wrapper1}
+                                      index={0}
+                                      showsPagination={true}
+                                      activeDotColor="yellow"
+                                      automaticallyAdjustContentInsets={true}
+                                      scrollsToTop={true}
+                                      dotStyle={{
+                                        width: 10,
+                                        height: 10,
+                                        borderRadius: 15,
+                                        marginHorizontal: 10,
+                                        padding: 0,
+                                        margin: 0,
+                                      }}>
+                                      {
+                                        ListDetails.articleSegmentImageList !== null ?
+                                          ListDetails.articleSegmentImageList.map((accordionimagelist) => (
+                                            <View>
+                                              <TouchableOpacity onPress={() => { OpenFullImageSegment(ListDetails.articleSegmentImageList) }}>
+                                                <View style={styles.slide1}>
+                                                  <Image
+                                                    source={{ uri: config.contentUrl.concat("", accordionimagelist.filePath) }}
+                                                    style={styles.dealImage1}
+                                                  />
+                                                </View>
+                                              </TouchableOpacity>
+                                              <ImageView
+                                                images={imagesSegment}
+                                                imageIndex={0}
+                                                presentationStyle="overFullScreen"
+                                                visible={isVisibleSegment}
+                                                onRequestClose={onRequestCloseSegment}
+                                              />
                                             </View>
-                                          </View>
-                                        </List.Accordion>
-                                      </View>
-                                      : <></>}
-                                    {ListDetails.isArticleSegmentDocumentDisplay === true ?
-                                      <View style={styles.mb10}>
-                                        <List.Accordion
-                                          title="Read further"
-                                          // style={styles.ExpandSubBox}
-                                          style={[styles.ExpandSubBox, { borderColor: index === 0 ? expandedDocument0 === true ? '#888' : Color.black : expandedDocument === true ? '#888' : Color.black }, { borderWidth: index === 0 ? expandedDocument0 === true ? 2 : 0 : expandedDocument === true ? 2 : 0 }]}
-                                          expanded={index === 0 ? expandedDocument0 : expandedDocument}
-                                          onPress={() => handlePressDocument(index)}
-                                          // titleStyle={styles.ExpandSubTitle}>
-                                          titleStyle={[styles.ExpandSubTitle, { color: index === 0 ? expandedDocument0 === true ? '#888' : Color.black : expandedDocument === true ? '#888' : Color.black }]}>
-                                          <View style={styles.ExploreWraper}>
-                                            <View style={[styles.KnowMoreRow, { justifyContent: 'space-between' }]}>
-                                              {
-                                                ListDetails.articleDocumentList !== null ?
-                                                  ListDetails.articleDocumentList.map((accordionDocumentlist) => (
-                                                    <TouchableOpacity onPress={() => { downloadHistory(accordionDocumentlist) }} style={styles.width50}>
-                                                      {accordionDocumentlist?.fileExtension === '.pdf' ?
-                                                        <View style={styles.DocumentContainer}>
-                                                          <Image source={require('../assets/Images/pdf.png')}
-                                                            style={styles.ReadMoreimg}
-                                                          />
-                                                        </View>
-                                                        : <View> <Image
-                                                          source={{ uri: config.contentUrl.concat("", accordionDocumentlist?.filePath) }}
-                                                          style={styles.ReadMoreimg}
-                                                        />
-                                                        </View>
-                                                      }
-                                                      <Text style={styles.KnowMoreTitle}>
-                                                        {accordionDocumentlist.originalFileName}
-                                                      </Text>
-
-                                                    </TouchableOpacity>
-                                                  ))
-                                                  : <></>}
-                                            </View>
-                                          </View>
-                                        </List.Accordion>
-                                      </View>
-                                      : <></>}
-                                    {ListDetails.isArticleSegmentWebLinkDisplay === true ?
-                                      <View style={styles.mb10}>
-                                        <List.Accordion
-                                          title="Explore further"
-                                          style={[styles.ExpandSubBox, { borderColor: index === 0 ? expandedLink0 === true ? '#888' : Color.black : expandedLink === true ? '#888' : Color.black }, { borderWidth: index === 0 ? expandedLink0 === true ? 2 : 0 : expandedLink === true ? 2 : 0 }]}
-                                          expanded={index === 0 ? expandedLink0 : expandedLink}
-                                          onPress={() => handlePressLink(index)}
-                                          titleStyle={[styles.ExpandSubTitle, { color: index === 0 ? expandedLink0 === true ? '#888' : Color.black : expandedLink === true ? '#888' : Color.black }]}>
-                                          <View style={styles.AllLinksWrapper}>
+                                          ))
+                                          : <><Image source={require('../assets/Images/Product/prod-1.png')} style={styles.dealImage1}
+                                          /></>}
+                                    </Swiper>
+                                  </View>
+                                  : <></>}
+                                {ListDetails.isArticleSegmentDescriptionDisplay === true ?
+                                  <View style={styles.DescWrapper}>
+                                    {ListDetails.description !== null && ListDetails.description !== undefined && ListDetails.description !== "" ?
+                                      <RenderHtml
+                                        source={{ html: ListDetails?.description }}
+                                      />
+                                      : <Text style={styles.DetailParagraph}></Text>}
+                                  </View>
+                                  : <></>}
+                                <View style={{ paddingBottom: 10 }}>
+                                  {ListDetails.isArticleSegmentVideoDisplay === true ?
+                                    <View style={styles.mb10}>
+                                      <List.Accordion
+                                        title="Know more"
+                                        // style={styles.ExpandSubBox}
+                                        style={[styles.ExpandSubBox, { borderColor: index === 0 ? expanded0 === true ? '#888' : Color.black : expanded === true ? '#888' : Color.black }, { borderWidth: index === 0 ? expanded0 === true ? 2 : 0 : expanded === true ? 2 : 0 }]}
+                                        expanded={index === 0 ? expanded0 : expanded}
+                                        onPress={() => handlePress(index)}
+                                        // titleStyle={styles.ExpandSubTitle}>
+                                        titleStyle={[styles.ExpandSubTitle, { color: index === 0 ? expanded0 === true ? '#888' : Color.black : expanded === true ? '#888' : Color.black }]}>
+                                        <View style={styles.KnowMoreWraper}>
+                                          <View style={styles.KnowMoreRow}>
                                             {
-                                              ListDetails.articleExternalLinkList !== null ?
-                                                ListDetails.articleExternalLinkList.map((accordionLinklist) => (
-                                                  <View style={styles.LinkContainer}>
-                                                    <Text style={{ marginHorizontal: 10, color: Color.black, marginBottom: 15 }}>{accordionLinklist?.name}</Text>
-                                                    <View style={styles.Link}>
-                                                      <Pressable
-                                                        onPress={() => { handelurl(accordionLinklist.linkURL) }}
-                                                        style={{ width: "85%" }}
-                                                      >
-                                                        <Text numberOfLines={2} style={styles.LinkCopy}>
-                                                          {accordionLinklist.linkURL}
-                                                        </Text>
-                                                      </Pressable>
+                                              ListDetails.articleVideoList !== null ?
+                                                ListDetails.articleVideoList.map((accordionVideotlist) => (
+                                                  console.log('accordionlistimageurl', accordionVideotlist),
+                                                  accordionVideotlist.isYouTubeLink === false ?
+                                                    <View style={styles.width50}>
+                                                      <Video
+                                                        ref={videoPlay}
+                                                        source={{ uri: baseURL + accordionVideotlist?.filePath }}
+                                                        style={styles.KnowMoreImg}
+                                                        resizeMode={'cover'}
+                                                        muted={true}
+                                                        onLoad={() => { setPaused(true) }}
+                                                        paused={ispaused}
+                                                      />
+                                                      {/* <Image source={{ uri: 'https://i.ytimg.com/vi/iee2TATGMyI/hqdefault.jpg' }} style={styles.dealImage1}/> */}
+                                                      {/* <Video source={{ uri: baseURL + accordionVideotlist?.filePath }} pause={true} /> */}
+
+                                                      <Text numberOfLines={2} style={styles.KnowMoreTitleVideo}>
+                                                        {accordionVideotlist.originalFileName}
+                                                      </Text>
                                                       <TouchableOpacity
-                                                        onPress={(e) => copyToClipboard(accordionLinklist.linkURL)}
-                                                        style={styles.CopiedIcon}>
-                                                        <MaterialIcons
-                                                          name="content-copy"
-                                                          size={22}
-                                                          color={Color.white}
+                                                        style={styles.YoutubeModal}
+                                                        onPress={() => { GreenWashesModal(), setVideoUrl(accordionVideotlist) }}>
+                                                        <Ionicons
+                                                          name="ios-logo-youtube"
+                                                          size={35}
+                                                          color="#FF0000"
                                                         />
                                                       </TouchableOpacity>
+
+                                                      <VideoPlayerModal
+                                                        visible={isGreenWashesModal}
+                                                        backdropOpacity={0.4}
+                                                        isYoutubleLink={VideoUrl.isYouTubeLink}
+                                                        onPressclose={GreenWashesModal}
+                                                        VedioUrl={{ uri: baseURL + VideoUrl?.filePath }}
+                                                      />
                                                     </View>
-                                                  </View>
+                                                    :
+                                                    <View style={styles.width50}>
+                                                      <Image source={{ uri: `https://i.ytimg.com/vi/${getVideoId(accordionVideotlist.youTubeLink)}/hqdefault.jpg` }} style={styles.KnowMoreImg}
+                                                      />
+                                                      <Text numberOfLines={2} style={styles.KnowMoreTitleVideo}>
+                                                        {accordionVideotlist.youTubeLink}
+                                                      </Text>
+                                                      <TouchableOpacity
+                                                        style={styles.YoutubeModal}
+                                                        onPress={() => { GreenWashesModal(), setVideoUrl(accordionVideotlist) }}>
+                                                        <Ionicons
+                                                          name="ios-logo-youtube"
+                                                          size={35}
+                                                          color="#FF0000"
+                                                        />
+                                                      </TouchableOpacity>
+
+                                                      <VideoPlayerModal
+                                                        visible={isGreenWashesModal}
+                                                        backdropOpacity={0.4}
+                                                        isYoutubleLink={VideoUrl.isYouTubeLink}
+                                                        onPressclose={GreenWashesModal}
+                                                        videoId={getVideoId(VideoUrl.youTubeLink)}
+                                                        play={playing}
+                                                        onChangeState={onStateChange}
+                                                      />
+                                                    </View>
                                                 )) : <></>}
+
                                           </View>
-                                        </List.Accordion>
-                                      </View>
-                                      : <></>}
-                                  </View>
-                                </List.Accordion>
-                              ))
-                              : <></>
+                                        </View>
+                                      </List.Accordion>
+                                    </View>
+                                    : <></>}
+                                  {ListDetails.isArticleSegmentDocumentDisplay === true ?
+                                    <View style={styles.mb10}>
+                                      <List.Accordion
+                                        title="Read further"
+                                        // style={styles.ExpandSubBox}
+                                        style={[styles.ExpandSubBox, { borderColor: index === 0 ? expandedDocument0 === true ? '#888' : Color.black : expandedDocument === true ? '#888' : Color.black }, { borderWidth: index === 0 ? expandedDocument0 === true ? 2 : 0 : expandedDocument === true ? 2 : 0 }]}
+                                        expanded={index === 0 ? expandedDocument0 : expandedDocument}
+                                        onPress={() => handlePressDocument(index)}
+                                        // titleStyle={styles.ExpandSubTitle}>
+                                        titleStyle={[styles.ExpandSubTitle, { color: index === 0 ? expandedDocument0 === true ? '#888' : Color.black : expandedDocument === true ? '#888' : Color.black }]}>
+                                        <View style={styles.ExploreWraper}>
+                                          <View style={[styles.KnowMoreRow, { justifyContent: 'space-between' }]}>
+                                            {
+                                              ListDetails.articleDocumentList !== null ?
+                                                ListDetails.articleDocumentList.map((accordionDocumentlist) => (
+                                                  <TouchableOpacity onPress={() => { downloadHistory(accordionDocumentlist) }} style={styles.width50}>
+                                                    {accordionDocumentlist?.fileExtension === '.pdf' ?
+                                                      <View style={styles.DocumentContainer}>
+                                                        <Image source={require('../assets/Images/pdf.png')}
+                                                          style={styles.ReadMoreimg}
+                                                        />
+                                                      </View>
+                                                      : <View> <Image
+                                                        source={{ uri: config.contentUrl.concat("", accordionDocumentlist?.filePath) }}
+                                                        style={styles.ReadMoreimg}
+                                                      />
+                                                      </View>
+                                                    }
+                                                    <Text style={styles.KnowMoreTitle}>
+                                                      {accordionDocumentlist.originalFileName}
+                                                    </Text>
+
+                                                  </TouchableOpacity>
+                                                ))
+                                                : <></>}
+                                          </View>
+                                        </View>
+                                      </List.Accordion>
+                                    </View>
+                                    : <></>}
+                                  {ListDetails.isArticleSegmentWebLinkDisplay === true ?
+                                    <View style={styles.mb10}>
+                                      <List.Accordion
+                                        title="Explore further"
+                                        style={[styles.ExpandSubBox, { borderColor: index === 0 ? expandedLink0 === true ? '#888' : Color.black : expandedLink === true ? '#888' : Color.black }, { borderWidth: index === 0 ? expandedLink0 === true ? 2 : 0 : expandedLink === true ? 2 : 0 }]}
+                                        expanded={index === 0 ? expandedLink0 : expandedLink}
+                                        onPress={() => handlePressLink(index)}
+                                        titleStyle={[styles.ExpandSubTitle, { color: index === 0 ? expandedLink0 === true ? '#888' : Color.black : expandedLink === true ? '#888' : Color.black }]}>
+                                        <View style={styles.AllLinksWrapper}>
+                                          {
+                                            ListDetails.articleExternalLinkList !== null ?
+                                              ListDetails.articleExternalLinkList.map((accordionLinklist) => (
+                                                <View style={styles.LinkContainer}>
+                                                  <Text style={{ marginHorizontal: 10, color: Color.black, marginBottom: 15 }}>{accordionLinklist?.name}</Text>
+                                                  <View style={styles.Link}>
+                                                    <Pressable
+                                                      onPress={() => { handelurl(accordionLinklist.linkURL) }}
+                                                      style={{ width: "85%" }}
+                                                    >
+                                                      <Text numberOfLines={2} style={styles.LinkCopy}>
+                                                        {accordionLinklist.linkURL}
+                                                      </Text>
+                                                    </Pressable>
+                                                    <TouchableOpacity
+                                                      onPress={(e) => copyToClipboard(accordionLinklist.linkURL)}
+                                                      style={styles.CopiedIcon}>
+                                                      <MaterialIcons
+                                                        name="content-copy"
+                                                        size={22}
+                                                        color={Color.white}
+                                                      />
+                                                    </TouchableOpacity>
+                                                  </View>
+                                                </View>
+                                              )) : <></>}
+                                        </View>
+                                      </List.Accordion>
+                                    </View>
+                                    : <></>}
+                                </View>
+                              </List.Accordion>
+                            ))
                             : <></>
                         }
                       </View>
@@ -1344,10 +1461,22 @@ const Product_Detail = ({ navigation, route }) => {
 
           <Text style={styles.ModalTitle}>Qr Code</Text>
           <View style={{ alignItems: 'center', paddingVertical: 20, }}>
-            <Image
+            {/* <Image
               source={require('../assets/Images/qr.png')}
               style={styles.qrcode}
-            />
+            /> */}
+            {
+              (Url) ? <QRCode
+                value={Url}
+                size={160}
+                getRef={(ref) => (svgitem = ref)}
+              /> : <> <QRCode
+                value={frontURL}
+                size={160}
+                getRef={(ref) => (svgitem = ref)}
+              /></>
+            }
+
 
             <View style={styles.btnrow}>
               <View style={styles.modalbtn}>
@@ -1357,6 +1486,7 @@ const Product_Detail = ({ navigation, route }) => {
                   icon={'download'}
                   color={Color.white}
                   backgroundColor={Color.ColorBlueBox}
+                  onPress={onQrcodeDownload}
                 />
               </View>
               {/* <View style={styles.modalbtn}>
@@ -2013,7 +2143,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
     paddingVertical: 10,
   },
-  qrcodemodalbgModal:{
+  qrcodemodalbgModal: {
     backgroundColor: 'white',
     alignItems: 'center',
     overflow: 'hidden',

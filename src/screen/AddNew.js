@@ -92,7 +92,7 @@ const AddNew = ({ route }) => {
     const [StuffPrice, setStuffPrice] = useState(0);
     const [StuffPriceError, setStuffPriceError] = useState('');
     const [StuffPurchaseDate, setStuffPurchaseDate] = useState(moment(new Date()).format('DD-MM-YYYY'));
-    const [StuffExpiryDate, setStuffExpiryDate] = useState(moment(new Date()).format('DD-MM-YYYY'));
+    const [StuffExpiryDate, setStuffExpiryDate] = useState(moment(new Date()).add(730).format('DD-MM-YYYY'));
     const [finalStuffPurchaseDate, setFinalStuffPurchaseDate] = useState((new Date()));
     const [finalStuffExpiryDate, setFinalStuffExpiryDate] = useState((new Date()));
     const [StuffPurchaseDateError, setStuffPurchaseDateError] = useState('');

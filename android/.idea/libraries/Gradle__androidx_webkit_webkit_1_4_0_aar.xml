@@ -2,11 +2,14 @@
   <library name="Gradle: androidx.webkit:webkit:1.4.0@aar">
     <ANNOTATIONS>
       <root url="jar://$USER_HOME$/.gradle/caches/transforms-3/be421ef5c9cb65032068b6cd3865fbe1/transformed/webkit-1.4.0/annotations.zip!/" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-3/c8526f7deb4fcca3c17e6c9559d6acfd/transformed/webkit-1.4.0/annotations.zip!/" />
     </ANNOTATIONS>
     <CLASSES>
       <root url="jar://$USER_HOME$/.gradle/caches/transforms-3/be421ef5c9cb65032068b6cd3865fbe1/transformed/webkit-1.4.0/jars/classes.jar!/" />
       <root url="file://$USER_HOME$/.gradle/caches/transforms-3/be421ef5c9cb65032068b6cd3865fbe1/transformed/webkit-1.4.0/res" />
       <root url="file://$USER_HOME$/.gradle/caches/transforms-3/be421ef5c9cb65032068b6cd3865fbe1/transformed/webkit-1.4.0/AndroidManifest.xml" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-3/c8526f7deb4fcca3c17e6c9559d6acfd/transformed/webkit-1.4.0/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-3/c8526f7deb4fcca3c17e6c9559d6acfd/transformed/webkit-1.4.0/AndroidManifest.xml" />
     </CLASSES>
     <JAVADOC />
     <SOURCES>

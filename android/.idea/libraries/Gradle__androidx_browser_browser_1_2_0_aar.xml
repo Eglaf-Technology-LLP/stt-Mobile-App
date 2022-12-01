@@ -2,11 +2,15 @@
   <library name="Gradle: androidx.browser:browser:1.2.0@aar">
     <ANNOTATIONS>
       <root url="jar://$USER_HOME$/.gradle/caches/transforms-3/b60f51b9f7d700c677832de70ca15a75/transformed/browser-1.2.0/annotations.zip!/" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-3/844b4fe3c21859bcd1758929d67464a3/transformed/browser-1.2.0/annotations.zip!/" />
     </ANNOTATIONS>
     <CLASSES>
       <root url="jar://$USER_HOME$/.gradle/caches/transforms-3/b60f51b9f7d700c677832de70ca15a75/transformed/browser-1.2.0/jars/classes.jar!/" />
       <root url="file://$USER_HOME$/.gradle/caches/transforms-3/b60f51b9f7d700c677832de70ca15a75/transformed/browser-1.2.0/res" />
       <root url="file://$USER_HOME$/.gradle/caches/transforms-3/b60f51b9f7d700c677832de70ca15a75/transformed/browser-1.2.0/AndroidManifest.xml" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-3/844b4fe3c21859bcd1758929d67464a3/transformed/browser-1.2.0/AndroidManifest.xml" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-3/844b4fe3c21859bcd1758929d67464a3/transformed/browser-1.2.0/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-3/844b4fe3c21859bcd1758929d67464a3/transformed/browser-1.2.0/res" />
     </CLASSES>
     <JAVADOC />
     <SOURCES>

@@ -41,7 +41,7 @@ import { Dropdown } from 'react-native-element-dropdown';
 // import DatePicker from 'react-native-neat-date-picker';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
 // Constants
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES, numberoftext } from '../../constants/Constants';
 import { useSelector } from 'react-redux';
 import Loader from '../../components/Loader';
 import { baseURL } from "../../../config";
@@ -61,6 +61,7 @@ const AddMyReminders = ({ navigation, route }) => {
   const [RemindertypeList, setRemindertypeList] = useState([]);
   const [viewLoading, setViewLoading] = useState(false);
   const [isRefresh, SetIsRefresh] = useState(false)
+  const [Productname, setProductname] = useState('');
   const [name, setName] = useState('');
   const [category, setCategory] = useState(ReminderDetails?.articleProductDetail?.categorydetail)
   const [ReminderTypeID, setReminderTypeID] = useState('');
@@ -201,7 +202,8 @@ const AddMyReminders = ({ navigation, route }) => {
                   articlePics: element.imagePath
                 }
                 if (value === tep.value) {
-                  setName(element.articleProductName)
+                  // setName(element.articleProductName)
+                  setProductname(element.articleProductName)
                   setProductImage(element.imagePath)
                 }
                 temp.push(tep)
@@ -321,6 +323,7 @@ const AddMyReminders = ({ navigation, route }) => {
           .then((res) => {
             setReminderDetails(res?.data);
             setName(res?.data?.name);
+            //setProductname()
             setCategory(res?.data?.articleProductDetail?.categorydetail);
             setsubcategory(res?.data?.articleProductDetail?.subCategoryDetail);
             setTime(moment(res?.data?.alarmTime).format('hh:mm'));
@@ -387,13 +390,14 @@ const AddMyReminders = ({ navigation, route }) => {
                     style={styles.dealImage}
                   />
                 </View>
+                <Text style={styles.prodname}>{Productname}</Text>
               </View>
               :
               <View
                 style={{
                   alignItems: 'center',
                   justifyContent: 'center',
-                  alignSelf:'center',
+                  alignSelf: 'center',
                 }}>
                 <View style={styles.dealImagecontainer}>
                   <Image
@@ -407,22 +411,20 @@ const AddMyReminders = ({ navigation, route }) => {
             {ReminderID === null || ReminderID === undefined || ReminderID === "" ?
               <View style={styles.ColInput}>
                 <Text style={styles.labelInput}>Category</Text>
+                <TextInput
+                  editable={false}
+                  placeholder="Category"
+                  value={CItem?.name + "/" + Subitem?.name}
+                  style={styles.Textbox} />
+                {/* <Text style={styles.labelInput}>Category</Text>
                 <View style={styles.center}>
                   <View style={styles.rowtextinput}>
-                    {/* {
-                      (CItem != null && CItem != undefined && CItem != "") ? */}
                     <TextInput
                       editable={false}
                       value={CItem?.name + "/" + Subitem?.name}
                       placeholder="Select Category"
                       style={styles.categorytextbox}
                     />
-                    {/* : <TextInput
-                          editable={false}
-                          placeholder="Select Category"
-                          style={styles.Textbox}
-                        />
-                    } */}
                     <TouchableOpacity style={styles.categoryIcon}
                       onPress={(AddMyReminder) => {
                         navigation.navigate('MyStuffcategory', { "PageName": "AddMyReminder" });
@@ -431,7 +433,7 @@ const AddMyReminders = ({ navigation, route }) => {
                       <AntDesign name="copy1" size={20} color="white" />
                     </TouchableOpacity>
                   </View>
-                </View>
+                </View> */}
               </View>
               :
               <View styles={styles.ColInput}>
@@ -443,9 +445,9 @@ const AddMyReminders = ({ navigation, route }) => {
                   style={styles.Textbox} />
               </View>
             }
-            {ReminderID === null || ReminderID === undefined || ReminderID === "" ?
+            {/* {ReminderID === null || ReminderID === undefined || ReminderID === "" ?
               <View styles={styles.ColInput}>
-                <Text style={styles.labelInput}>Select Product</Text>
+                <Text style={styles.labelInput}>Select Product </Text>
                 <Dropdown
                   style={styles.dropdown}
                   placeholderStyle={styles.placeholderStyle}
@@ -470,14 +472,16 @@ const AddMyReminders = ({ navigation, route }) => {
                   }}
                 />
               </View>
-              : <></>}
+              : <></>} */}
             <View styles={styles.ColInput}>
               <Text style={styles.labelInput}>Reminder</Text>
               <TextInput
+                maxLength={30}
                 placeholder="Add reminder name"
                 value={name}
                 onChangeText={(e) => { OnchangName(e) }}
                 style={styles.Textbox} />
+              <Text style={{ ...numberoftext, right: 10 }}>{name.length}/30</Text>
             </View>
             <View>
               <Text style={styles.labelInput}>Select Date</Text>
@@ -617,7 +621,7 @@ const styles = StyleSheet.create({
   buttonContainer: {
     width: '40%',
     marginHorizontal: 7,
-    marginTop:20,
+    marginTop: 20,
   },
   sizeboxes: {
     marginHorizontal: 8,
@@ -749,7 +753,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: 18,
     color: 'black',
-    marginTop:10,
+    marginTop: 10,
     fontFamily: 'Poppins-Medium',
   },
   dealImagecontainer: {

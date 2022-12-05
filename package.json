@@ -51,6 +51,7 @@
     "react-native-search-header": "^0.3.5",
     "react-native-share": "^8.0.0",
     "react-native-slider": "^0.11.0",
+    "react-native-sound": "^0.11.0",
     "react-native-svg": "^13.2.0",
     "react-native-swiper": "^1.6.0",
     "react-native-vector-icons": "^9.2.0",

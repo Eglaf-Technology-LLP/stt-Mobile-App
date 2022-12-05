@@ -222,6 +222,7 @@ const Settings = ({ route, navigation }) => {
       getCoustomerSetting(user?.id, auth0Tokeninfo?.accessToken)
         .then(async(res) => {
           setViewLoading(false);
+          await mapDispatchToProps({ coustomerSetting: res?.data })
           console.log("UpdateResponseUrlGetMethod", res?.data)
           setIsSwitchOnnotification(res?.data?.isAllowPushNotification)
           setIsSwitchOnurl(res?.data?.isScanUrlOpen)

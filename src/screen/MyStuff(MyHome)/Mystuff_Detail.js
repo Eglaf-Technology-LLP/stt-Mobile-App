@@ -255,7 +255,7 @@ const Mystuff_Detail = ({ route }) => {
         let Url = baseURL + url.filePath
         // console.log("hdgfdskghf", Url)
         const { config, fs } = RNFetchBlob;
-        let PictureDir = fs.dirs.DownloadDir;
+        let PictureDir = fs.dirs.PictureDir;
         let date = new Date();
         let options = {
             fileCache: true,
@@ -263,9 +263,10 @@ const Mystuff_Detail = ({ route }) => {
                 useDownloadManager: true,
                 notification: true,
                 mediaScannable: true,
-                path: PictureDir + '/' + url.originalFileName,
+                path: PictureDir + "/image_" + url.originalFileName,
                 // + Math.floor(date.getTime() + date.getSeconds() / 2),
-                description: url.originalFileName,
+                // description: url.originalFileName,
+                description: "Image",
             },
         };
         ToastAndroid.show("Downloading", ToastAndroid.LONG);
@@ -326,7 +327,10 @@ const Mystuff_Detail = ({ route }) => {
             const { config, fs } = RNFetchBlob;
             let PictureDir = fs.dirs.DownloadDir;
             // console.log("PictureDir", fs.dirs)
-            const file_path = PictureDir + `/URL${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
+            console.log("PictureDir", PictureDir)
+            const file_path = PictureDir + `/Qrcode_${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
+
+            console.log("file_path", file_path)
             svg.toDataURL((data) => {
                 // console.log("data ", data)
                 fs.createFile(file_path, data, 'base64')
@@ -465,7 +469,7 @@ const Mystuff_Detail = ({ route }) => {
                             </View>
                             <View style={styles.editiconbtn}>
                                 <TouchableOpacity
-                                    onPress={() => { onEditClick(ProductDetails._id); closePopover();}}
+                                    onPress={() => { onEditClick(ProductDetails._id); closePopover(); }}
                                 // onPress={(ProductDetails) => {
                                 //     navigation.navigate((ProductId) => ('AddNew', { ProductId._id }));
                                 // }}
@@ -523,7 +527,7 @@ const Mystuff_Detail = ({ route }) => {
                         <View style={styles.textboxcontainer}>
                             <View style={styles.Textbox2}>
                                 <Text style={styles.labelInput}>Sell Price</Text>
-                                <Text style={styles.remarktext}>{ProductDetails?.sellPrice ? ProductDetails?.sellPrice : "N/A"} {ProductDetails?.currencyID ? ProductDetails?.currencyDetail?.otherName : "N/A"}
+                                <Text style={styles.remarktext}>{ProductDetails?.sellPrice ? parseFloat(ProductDetails?.sellPrice).toFixed(2) : parseFloat(0).toFixed(2)} {ProductDetails?.currencyID ? ProductDetails?.currencyDetail?.otherName : "N/A"}
                                 </Text>
                             </View>
                         </View>
@@ -635,10 +639,16 @@ const Mystuff_Detail = ({ route }) => {
                                     <Text style={styles.labelInput}>Reminder :</Text>
                                     {
                                         ProductDetails?.alarmReminderList.map((itemsObj1) => {
-                                            // console.log('Praveen Upadhyay =>', itemsObj1)
-                                            return < View style={styles.alarmbox} >
-                                                < View style={styles.flex} >
-                                                    <Text style={styles.remarktext}>{ProductDetails.articleName} / {itemsObj1?.name !== null ? itemsObj1?.name : <>N/A</>} - {moment(itemsObj1?.alarmDate).format('DD-MM-YYYY')}</Text>
+                                            console.log('639 =>', itemsObj1)
+                                            return <View style={styles.alarmbox}>
+
+                                                {/* <Text sty;le={styles.remarktext}>{ProductDetails.articleName} / {itemsObj1?.name !== null ? itemsObj1?.name : <>N/A</>} - {moment(itemsObj1?.alarmDate).format('DD-MM-YYYY')}</Text> */}
+                                                <View style={{flex:1}}>
+                                                    <Text style={styles.remarktext}>{ProductDetails.articleName}</Text>
+                                                    <Text style={styles.remarktext}>{itemsObj1?.name !== null ? itemsObj1?.name : <>N/A</>} </Text>
+                                                    <Text><Text style={styles.remarktext}>Date:</Text> {moment(itemsObj1?.alarmDate).format('DD-MM-YYYY')}  <Text style={styles.remarktext}>Time:</Text> {moment(itemsObj1?.alarmTime).format('hh: mm ')}</Text>
+                                                </View>
+                                                <View style={{ width: 100,alignItems:'center', }}>
                                                     <Ripple
                                                         onPress={() => {
                                                             GoAddReminder(itemsObj1?._id)
@@ -647,8 +657,8 @@ const Mystuff_Detail = ({ route }) => {
                                                         style={styles.editbtn}>
                                                         <Text style={styles.btntext}>Edit</Text>
                                                     </Ripple>
-
                                                 </View>
+
                                             </View>
                                         })
                                     }
@@ -772,7 +782,7 @@ const Mystuff_Detail = ({ route }) => {
                 }}>
                 {SnackbarMessage}
             </Snackbar>
-            
+
         </SafeAreaView >
     );
 };
@@ -785,7 +795,7 @@ const styles = StyleSheet.create({
         marginVertical: 5,
         justifyContent: 'center',
         alignItems: 'center',
-      ...Shadow,
+        ...Shadow,
     },
     btncontainer: {
         marginBottom: 6,
@@ -909,6 +919,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
+
     },
     btntext: {
         color: Color.white,
@@ -918,11 +929,15 @@ const styles = StyleSheet.create({
     },
     editbtn: {
         backgroundColor: Color.pink,
-        paddingHorizontal: 8,
-        paddingVertical: 5,
+        // paddingHorizontal: 8,
+        // paddingVertical: 5,
         marginHorizontal: 4,
         borderRadius: 3,
-        marginVertical: 2
+        marginVertical: 2,
+        height: 30,
+        width: 40,
+        alignItems: 'center',
+        justifyContent: 'center',
         // width:'20%',
     },
     addbtn: {
@@ -938,9 +953,11 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
     },
     alarmbox: {
-
+        alignItems: 'center',
         flexDirection: 'row',
         justifyContent: 'space-between',
+        marginBottom: 10,
+
 
     },
     filestextbox: {
@@ -949,7 +966,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'white',
         borderRadius: 6,
         justifyContent: 'space-around',
-      ...Shadow,
+        ...Shadow,
         fontSize: 14,
         fontFamily: 'Poppins-Medium',
         paddingTop: 10,
@@ -961,7 +978,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'white',
         borderRadius: 6,
         justifyContent: 'space-between',
-      ...Shadow,
+        ...Shadow,
         fontSize: 14,
         fontFamily: 'Poppins-Medium',
         paddingTop: 10,
@@ -1034,7 +1051,7 @@ const styles = StyleSheet.create({
         borderRadius: 6,
         //alignItems: 'center',
         flexDirection: 'row',
-    ...Shadow,
+        ...Shadow,
         fontSize: 14,
         fontFamily: 'Poppins-Medium',
         paddingTop: 10,
@@ -1045,7 +1062,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'white',
         borderRadius: 6,
         flexDirection: 'row',
-     ...Shadow,
+        ...Shadow,
         paddingHorizontal: 10,
         fontSize: 14,
         fontFamily: 'Poppins-Medium',
@@ -1142,7 +1159,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'white',
         alignItems: 'center',
         justifyContent: 'center',
-      ...Shadow,
+        ...Shadow,
         paddingLeft: 10,
         paddingRight: 10,
         paddingVertical: 10,

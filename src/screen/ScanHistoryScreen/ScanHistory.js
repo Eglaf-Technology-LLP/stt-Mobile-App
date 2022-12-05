@@ -44,13 +44,19 @@ import SearchHeader from 'react-native-search-header';
 import { BottomSheet } from 'react-native-btr';
 import CheckBox from '@react-native-community/checkbox';
 // Constants
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES, numberoftext } from '../../constants/Constants';
 import { deleteQrCodeScanHistory, getallQrCodeScanhistory, updateQrCodeScanHistoryIsWishList, updateQrCodeScanHistoryhistoryName } from '../../app/Api/ScanHistoryApi/api';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { baseURL } from '../../../config';
 import moment from 'moment';
+
+import { Buffer } from 'buffer';
+// const utf8 = require('utf8');
+// let binaryToBase64 = require('binaryToBase64');
+
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
+
 
 const ScanHistory = ({ navigation }) => {
   const backButtonClick = () => {
@@ -70,6 +76,8 @@ const ScanHistory = ({ navigation }) => {
   const [HistroynameError, setHistroynameError] = useState('')
   const [CItem, setCItem] = useState(null)
   const [Subitem, setSubitem] = useState(null)
+  const [SelectedElement, setSelectedElement] = React.useState([]);
+  const [SelectedElementurlandid, setSelectedElementurlandid] = React.useState([]);
 
   const containerStyle = {
     backgroundColor: 'white',
@@ -84,7 +92,7 @@ const ScanHistory = ({ navigation }) => {
     // });
 
     // return unsubscribe;
-  }, []);
+  }, [user?.id]);
   //   endmodal
 
   // Popover
@@ -120,18 +128,42 @@ const ScanHistory = ({ navigation }) => {
 
   const onPressShare = async (items) => {
     console.log("items =", items)
-    let temp = []
-    {
-      items.map((item) => {
-        // temp.push("file://"+item.url)
-        // temp.push({url: "data:<data_type>/<file_extension>;base64,<base64_data>"})
-        temp.push(item.url)
-      })  
-    }
-    console.log("temp=>", temp)
+
+    let historyItem = [...SelectedElementurlandid]
+    let ShareItem = await historyItem.map((x => x.url));
+
+    let filesheritem = [];
+    ShareItem.map(async (item) => {
+
+      let test = Buffer.from(item, 'utf-8').toString('base64')
+      console.log("url1-> ", encodedAuth)
+      let test2 = Buffer.from(test, 'base64').toString('utf8')
+      console.log("url2-> ", test2)
+      filesheritem.push(encodedAuth)
+    })
+    // console.log("historyitrm =", historyItem)
+    // console.log("test=>", ShareItem)
+    // let temp = []
+    // let tempstring = "";
+    // historyItem.map((item, i) => {
+    //   temp.push(item.url)
+    // })
+    // console.log("temp=>", temp)
+    //console.log("i" ,i)
+
+    // temp.push("file://"+item.url)
+    // temp.push({url: "data:<data_type>/<file_extension>;base64,<base64_data>"})
+    // temp.push(item.url)
+    // if(i === 0){
+    //   tempstring += item.url;
+    // }
+    // else{
+    //   tempstring += ","+ item.url;
+    // }
+    console.log("filesheritem=>", filesheritem)
     try {
       const result = await Share.open({
-        urls: temp,
+        urls: filesheritem,
       });
       if (result.action === Share.sharedAction) {
         if (result.activityType) {
@@ -142,6 +174,7 @@ const ScanHistory = ({ navigation }) => {
     } catch (error) {
       alert(error.message);
     }
+    return Promise.resolve();
   };
 
   //   search
@@ -152,12 +185,15 @@ const ScanHistory = ({ navigation }) => {
 
   const GetallQrCodeScanhistory = () => {
     if (user !== null && user !== "" && user !== undefined) {
+      console.log("Starttime =", new Date())
       setViewLoading(true);
       getallQrCodeScanhistory(user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
           setViewLoading(false);
           if (res.data !== null) {
+            console.log("Endtime =", new Date())
             let Data = res.data?.sort((a, b) => Date.parse(a?.currentDate) - Date.parse(b?.currentDate)).reverse()
+            console.log("Endtime163 =", new Date())
             setProductData(Data)
 
           }
@@ -278,7 +314,7 @@ const ScanHistory = ({ navigation }) => {
     seteditvisible(false)
   }
   const onchangedhistroyname = (e) => {
-    console.log("e=", e.nativeEvent.text)
+    // console.log("e=", e.nativeEvent.text)
     setHistroynameError('')
     setHistroyname(e.nativeEvent.text)
   }
@@ -287,29 +323,42 @@ const ScanHistory = ({ navigation }) => {
     setscandata(null)
     setdeletevisible(false)
   }
-  const [SelectedElement, setSelectedElement] = React.useState('');
-  console.log("SelectedElement", SelectedElement.length)
+
+
+  // console.log("SelectedElement", SelectedElement.length)
   const selectedElement = (item) => {
-    console.log("itemobj=>", item)
     let CategoryIds = [...SelectedElement]
-    let AllProductData = [...ProductData]
-    if (AllProductData.length > 0) {
-      AllProductData.map((items, i) => {
-        items.qrCodeScanHistoryList.map((itemobj) => {
-          if (item._id === itemobj._id) {
-            if (itemobj.isDeleted === true) {
-              CategoryIds.pop(itemobj);
-              itemobj.isDeleted = false;
-            } else {
-              CategoryIds.push(itemobj);
-              itemobj.isDeleted = true;
-            }
-          }
-        })
-      })
-      setSelectedElement(CategoryIds)
-      setProductData(AllProductData)
+    let selectedElementurlandid = [...SelectedElementurlandid]
+    let test = CategoryIds.includes(item?._id);
+    if (test === false) {
+      CategoryIds.push(item?._id)
+      selectedElementurlandid.push(item)
     }
+    else {
+      CategoryIds.pop(item?._id)
+      selectedElementurlandid.pop(item)
+    }
+    setSelectedElement(CategoryIds)
+    setSelectedElementurlandid(selectedElementurlandid)
+    return Promise.resolve();
+    // let AllProductData = [...ProductData]
+    // if (AllProductData.length > 0) {
+    //   AllProductData.map((items, i) => {
+    //     items.qrCodeScanHistoryList.map((itemobj) => {
+    //       if (item._id === itemobj._id) {
+    //         if (itemobj.isDeleted === true) {
+    //           CategoryIds.pop(itemobj);
+    //           itemobj.isDeleted = false;
+    //         } else {
+    //           CategoryIds.push(itemobj);
+    //           itemobj.isDeleted = true;
+    //         }
+    //       }
+    //     })
+    //   })
+    //   setSelectedElement(CategoryIds)
+    //   setProductData(AllProductData)
+    // }
   }
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
@@ -370,7 +419,7 @@ const ScanHistory = ({ navigation }) => {
                   {items?.qrCodeScanHistoryList.length && items?.qrCodeScanHistoryList !== null ?
 
                     <>
-                      <View style={{ justifyContent: 'space-between', flexDirection: 'row' }} key={'main'}>
+                      <View style={{ justifyContent: 'space-between', flexDirection: 'row' }} key={'main' + i}>
                         <View style={styles.HeaderTitle} key={"Date" + i}>
                           <Text style={styles.LabelText}>{(moment(items?.currentDate).calendar()).split("at")[0]}</Text>
                         </View>
@@ -404,6 +453,7 @@ const ScanHistory = ({ navigation }) => {
                               }}
                               OnHeartClick={() => { OnHeartClick(item); }}
                               selectedelement={selectedElement}
+                              SelectedElement={SelectedElement}
                             />
                           )}
                           keyExtractor={({ item }, index) => index.toString()}
@@ -454,7 +504,8 @@ const ScanHistory = ({ navigation }) => {
             <View styles={styles.ColInput}>
               <Text style={styles.labelInput}>Enter New Name</Text>
               <TextInput placeholder="Enter New Name" style={styles.Textbox} value={Histroyname}
-                onChange={(e) => { onchangedhistroyname(e) }} />
+                onChange={(e) => { onchangedhistroyname(e) }} maxLength={30} />
+              <Text style={{ ...numberoftext, right: 10 }}>{Histroyname.length}/30</Text>
             </View>
             {HistroynameError.length > 0 ? <Text style={{ color: 'red' }}>{HistroynameError}</Text> : <></>}
             <View style={styles.flexbutton}>
@@ -597,7 +648,7 @@ const styles = StyleSheet.create({
   flexbutton: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
-    marginTop:20,
+    marginTop: 20,
   },
   modaltext: {
     padding: 15,

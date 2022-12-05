@@ -303,6 +303,7 @@ const Product_Detail = ({ navigation, route }) => {
     // Linking.openURL('https://stt-temp.eagletechsolutions.uk/',)
   }
   const GotoSaveProduct = (ProductDetail) => {
+    console.log("ProductDetail 306=>" , ProductDetail)
     navigation.navigate('AddNew', { ProductDetail, SID });
   }
   const Complaintheproduct = () => {

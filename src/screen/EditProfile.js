@@ -17,7 +17,7 @@ import { ScrollView } from 'react-native-gesture-handler';
 // Styles
 import MainStyle from '../Style/Styles';
 // Constants
-import { SIZES, Color, Shadow } from '../constants/Constants';
+import { SIZES, Color, Shadow, numberoftext } from '../constants/Constants';
 // icon
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
@@ -47,7 +47,7 @@ const data = [
 ];
 
 const EditProfile = ({ route, navigation }) => {
-  const { user , auth0Tokeninfo} = useSelector(state => state.userReducer);
+  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const dispatch = useDispatch();
   const [visible, setVisible] = useState(false);
   const [ProfileImage, setProfileImage] = useState(user?.profilePicture);
@@ -73,7 +73,7 @@ const EditProfile = ({ route, navigation }) => {
     setVisible(visible => !visible);
   }
   const backButtonClick = () => {
-   navigation.goBack()
+    navigation.goBack()
   }
   const showDatePicker = () => {
     setDatePickerVisibility(true);
@@ -365,21 +365,25 @@ const EditProfile = ({ route, navigation }) => {
           <View styles={styles.ColInput}>
             <Text style={styles.labelInput}>First Name </Text>
             <TextInput
+              maxLength={30}
               placeholder="Enter your First Name"
               style={styles.Textbox}
               value={ProfilefName}
               onChangeText={(e) => { onchangeProfilefName(e) }}
             />
+            <Text style={{ ...numberoftext, right: 10 }}>{ProfilefName.length}/30</Text>
           </View>
           {ProfilefNameError.length > 0 && <Text style={styles.errorText}>{ProfilefNameError}</Text>}
           <View styles={styles.ColInput}>
             <Text style={styles.labelInput}>Last Name</Text>
             <TextInput
+              maxLength={30}
               placeholder="Enter your Last Name"
               style={styles.Textbox}
               value={ProfilelName}
               onChangeText={(e) => { onchangeProfilelName(e) }}
             />
+            <Text style={{ ...numberoftext, right: 10 }}>{ProfilelName.length}/30</Text>
           </View>
           {ProfilelNameError.length > 0 && <Text style={styles.errorText}>{ProfilelNameError}</Text>}
           <View styles={styles.ColInput}>
@@ -387,7 +391,7 @@ const EditProfile = ({ route, navigation }) => {
             <View style={styles.SelectBox}>
               <View style={styles.container}>
                 <Dropdown
-                  style={[styles.Textbox,{paddingVertical:8}]}
+                  style={[styles.Textbox, { paddingVertical: 8 }]}
                   //   style={[styles.dropdown, isFocus && {borderColor: 'blue'}]}
                   placeholderStyle={styles.placeholderStyle}
                   selectedTextStyle={styles.selectedTextStyle}
@@ -447,7 +451,7 @@ const EditProfile = ({ route, navigation }) => {
             <Text style={styles.labelInput}>Your Birth date</Text>
 
             <View style={styles.Textbox1}>
-              <TextInput style={{color:Color.black,}} editable={false} value={DateObj} />
+              <TextInput style={{ color: Color.black, }} editable={false} value={DateObj} />
               <Ripple
                 rippleColor={Color.gray}
                 rippleSize={200}
@@ -467,9 +471,13 @@ const EditProfile = ({ route, navigation }) => {
           <View styles={styles.ColInput}>
             <Text style={styles.labelInput}>Phone Number</Text>
             <TextInput
+              maxLength={12}
               placeholder="Enter your Phone Number"
               style={styles.Textbox}
               value={ContactNumber}
+              // keyboardType = 'phone-pad'
+              keyboardType='number-pad'
+              // keyboardType = 'decimal-pad'
               onChangeText={(e) => { onchangeContactNumber(e) }}
             />
           </View>
@@ -578,7 +586,7 @@ const styles = StyleSheet.create({
     alignContent: 'center',
     backgroundColor: 'white',
     borderRadius: 10,
-    paddingVertical:Platform.OS === 'ios' ? 10 : 1,
+    paddingVertical: Platform.OS === 'ios' ? 10 : 1,
     ...Shadow,
     fontSize: 14,
     fontFamily: 'Poppins-Medium',
@@ -623,15 +631,15 @@ const styles = StyleSheet.create({
     width: '90%',
     color: Color.black,
     marginVertical: 5,
-    alignSelf:'center',
-  backgroundColor:Color.white,
-  borderRadius: 10,
-...Shadow,
-  paddingHorizontal: 10,
-  fontSize: 14,
-  lineHeight:20,
-  paddingVertical:Platform.OS === 'android' ? 10 : 15,
-  fontFamily: 'Poppins-Medium',
+    alignSelf: 'center',
+    backgroundColor: Color.white,
+    borderRadius: 10,
+    ...Shadow,
+    paddingHorizontal: 10,
+    fontSize: 14,
+    lineHeight: 20,
+    paddingVertical: Platform.OS === 'android' ? 10 : 15,
+    fontFamily: 'Poppins-Medium',
   },
   ColInput: {
     marginTop: 0,
@@ -651,7 +659,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
-...Shadow,
+    ...Shadow,
     paddingLeft: 10,
     paddingRight: 10,
     paddingVertical: 10,
@@ -662,7 +670,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins-Medium',
     color: Color.black,
     lineHeight: 28,
-    marginRight:20
+    marginRight: 20
   },
 });
 export default EditProfile;

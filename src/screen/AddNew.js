@@ -92,9 +92,14 @@ const AddNew = ({ route }) => {
     const [StuffPrice, setStuffPrice] = useState(0);
     const [StuffPriceError, setStuffPriceError] = useState('');
     const [StuffPurchaseDate, setStuffPurchaseDate] = useState(moment(new Date()).format('DD-MM-YYYY'));
-    const [StuffExpiryDate, setStuffExpiryDate] = useState(moment(new Date()).add(730).format('DD-MM-YYYY'));
+    // let  myDate = new Date();
+    //   myDate.setFullYear(myDate.getFullYear() + 2);
+    //   console.log("97",myDate);
+    const [StuffExpiryDate, setStuffExpiryDate] = useState(moment(new Date().setFullYear(new Date().getFullYear() + 2)).format('DD-MM-YYYY'));
     const [finalStuffPurchaseDate, setFinalStuffPurchaseDate] = useState((new Date()));
-    const [finalStuffExpiryDate, setFinalStuffExpiryDate] = useState((new Date()));
+
+    // const [finalStuffExpiryDate, setFinalStuffExpiryDate] = useState((new Date()));
+    const [finalStuffExpiryDate, setFinalStuffExpiryDate] = useState((new Date().setFullYear(new Date().getFullYear() + 2)));
     const [StuffPurchaseDateError, setStuffPurchaseDateError] = useState('');
     const [StuffExpiryDateError, setStuffExpiryDateError] = useState('');
     const [StuffCurrencyList, setStuffCurrencyList] = useState([]);
@@ -182,6 +187,11 @@ const AddNew = ({ route }) => {
     };
     const onConfirmStuffPurchase = date => {
         setStuffPurchaseDate(moment(date).format('DD-MM-YYYY'));
+        let myDate = new Date(date);
+        myDate.setFullYear(myDate.getFullYear() + 2);
+        setStuffExpiryDate(moment(myDate).format('DD-MM-YYYY'))
+        setFinalStuffExpiryDate(myDate);
+
         setFinalStuffPurchaseDate(date)
         setShowDatePicker(false);
     };
@@ -201,11 +211,17 @@ const AddNew = ({ route }) => {
                     // setViewLoading(false);
                     if (res.data.length > 0) {
                         let temp = [];
+                        let fixed = {
+                            "text": "Select currency",
+                            "value": ""
+                        }
+                        temp.push(fixed)
                         for (let index = 0; index < res.data.length; index++) {
                             const element = res.data[index];
-                            if (element?.isDefault === true) {
-                                setStuffCurrencyID(element._id)
-                            }
+                            // if (element?.isDefault === true) {
+                            //     setStuffCurrencyID(element._id)
+                            // }
+
                             let tep = {
                                 "text": element?.name,
                                 "value": element?._id
@@ -376,7 +392,13 @@ const AddNew = ({ route }) => {
         setStuffNameError('')
     }
     const OnchangStuffPrice = (e) => {
-        setStuffPrice(e);
+        console.log("e=395", e)
+        if (e) {
+            setStuffPrice(e);
+        }
+        else{
+            setStuffPrice(0)
+        }
         setStuffPriceError('')
     }
     const onchangeStuffRemark = (e) => {
@@ -558,13 +580,13 @@ const AddNew = ({ route }) => {
                     "CategoryID": CItem?._id,
                     "SubCategoryID": Subitem?._id,
                     "CurrencyID": StuffCurrencyID,
-                    "RegularPrice": StuffPrice,
-                    "SellPrice": StuffPrice,
+                    "RegularPrice": parseFloat(StuffPrice).toFixed(2),
+                    "SellPrice": parseFloat(StuffPrice).toFixed(2),
                     "IsProduct": true,
                     "IsCustomerWallet": true,
                     "Remarks": StuffRemark,
                     "purchaseDate": finalStuffPurchaseDate,
-                    "warrantyExpiryDate": finalStuffExpiryDate,
+                    "warrantyExpiryDate": new Date(finalStuffExpiryDate),
                     // "isArticleSegmentDisplay": true,
                     // "isArticleSegmentImageDisplay": true,
                     // "isArticleSegmentDescriptionDisplay": true,
@@ -574,6 +596,7 @@ const AddNew = ({ route }) => {
                     // "isPublished": true,
                 }
             }
+            console.log("Articlemodel=>", Articlemodel)
             articleProductcreate(Articlemodel, user?.id, auth0Tokeninfo?.accessToken)
                 .then((res) => {
                     setViewLoading(true)
@@ -589,10 +612,10 @@ const AddNew = ({ route }) => {
                     else {
                         setViewLoading(false);
                     }
-
                 })
                 .catch((err) => {
-                    // console.log(err)
+                    setViewLoading(false);
+                    console.log(err)
                 })
         }
         else {
@@ -692,7 +715,9 @@ const AddNew = ({ route }) => {
                         setStuffRemark(res.data?.remarks)
                         setStuffFileUploadImage(res.data?.aarticleProductSegment[0].articleDocumentList)
                         setStuffCurrencyID(res.data?.currencyDetail._id)
-                        setStuffPrice(res.data?.regularPrice.toString())
+                        console.log("price", parseFloat(res.data?.regularPrice).toFixed(2))
+                        // setStuffPrice(res.data?.regularPrice.toString())
+                        setStuffPrice(parseFloat(res.data?.regularPrice).toFixed(2))
                         setStuffPurchaseDate(moment(res.data?.purchaseDate).format("DD-MM-YYYY"))
                         setStuffExpiryDate(moment(res.data?.warrantyExpiryDate).format("DD-MM-YYYY"))
                         setFinalStuffPurchaseDate(res.data?.purchaseDate)
@@ -718,6 +743,8 @@ const AddNew = ({ route }) => {
         //     setStuffImageError('Please Select Image')
         //     retval = false;
         // }
+
+
         if (user !== null && user !== "" && user !== undefined) {
             var Articlemodel = {
                 '_id': ProductObj,
@@ -726,13 +753,13 @@ const AddNew = ({ route }) => {
                 "categoryID": CItem?._id,
                 "subCategoryID": Subitem?._id,
                 "currencyID": StuffCurrencyID,
-                "regularPrice": StuffPrice,
-                "sellPrice": StuffPrice,
+                "regularPrice": parseFloat(StuffPrice).toFixed(2),
+                "sellPrice": parseFloat(StuffPrice).toFixed(2),
                 "isProduct": true,
                 "isCustomerWallet": true,
                 "remarks": StuffRemark,
                 "purchaseDate": finalStuffPurchaseDate,
-                "warrantyExpiryDate": finalStuffExpiryDate,
+                "warrantyExpiryDate": new Date(finalStuffExpiryDate),
                 "isAlarmSet": ProductDetails.isAlarmSet,
                 // "isArticleChatDisplay": true,
                 // "isArticleDescriptionDisplay": true,
@@ -757,6 +784,7 @@ const AddNew = ({ route }) => {
                 // "isSizeTabelDisplay": true,
                 // "isTravelDistanceEnable": true,
             }
+
             updateMyStuff(user?.id, Articlemodel, ProductObj, auth0Tokeninfo?.accessToken)
                 .then((res) => {
                     if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
@@ -784,12 +812,13 @@ const AddNew = ({ route }) => {
             // setSubitem1(OnScanProductDetail?.subCategoryDetail)
             setStuffImage(OnScanProductDetail?.articleImage)
             setStuffRemark(OnScanProductDetail?.remarks)
-            setStuffCurrencyID(OnScanProductDetail?.currencyDetail._id)
+            // setStuffCurrencyID(OnScanProductDetail?.currencyDetail._id)
             setStuffPrice(OnScanProductDetail?.regularPrice.toString())
-            setStuffPurchaseDate(moment(OnScanProductDetail?.purchaseDate).format("DD-MM-YYYY"))
-            setStuffExpiryDate(moment(OnScanProductDetail?.warrantyExpiryDate).format("DD-MM-YYYY"))
-            setFinalStuffPurchaseDate(OnScanProductDetail?.purchaseDate)
-            setFinalStuffExpiryDate(OnScanProductDetail?.warrantyExpiryDate)
+            // setStuffPurchaseDate(moment(OnScanProductDetail?.purchaseDate).format("DD-MM-YYYY"))
+            // setStuffExpiryDate(moment(OnScanProductDetail?.warrantyExpiryDate).format("DD-MM-YYYY"))
+            // setFinalStuffPurchaseDate(OnScanProductDetail?.purchaseDate)
+            console.log("OnScanProductDetail?.warrantyExpiryDate", OnScanProductDetail?.warrantyExpiryDate)
+            // setFinalStuffExpiryDate(OnScanProductDetail?.warrantyExpiryDate)
         }
     }
     //segment List And document Upload
@@ -1229,7 +1258,7 @@ const AddNew = ({ route }) => {
                                         <View style={styles.textboxrow}>
                                             <View style={styles.listtextboxcontainer}>
                                                 <TextInput
-                                                    placeholder="0.00"
+                                                    placeholder="Enter Price"
                                                     style={styles.listtextbox}
                                                     value={StuffPrice}
                                                     onChangeText={(e) => { OnchangStuffPrice(e) }}
@@ -1309,7 +1338,7 @@ const AddNew = ({ route }) => {
                                                 <DateTimePickerModal
                                                     date={new Date(finalStuffExpiryDate)}
                                                     isVisible={showDatePicker1}
-                                                    minimumDate={new Date(finalStuffExpiryDate)}
+                                                    // minimumDate={new Date()}
                                                     mode="date"
                                                     onCancel={onCancel1}
                                                     // format="DD-MM-YYYY"

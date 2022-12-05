@@ -79,14 +79,19 @@ const Login = ({ route }) => {
                                 console.log("UpdateResponseUrlGetMethodData=>", resp?.data)
                                 console.log("auth0user 64->", auth0user)
                                 console.log("Credentials 65->", Credentials)
+                                
+                                await mapDispatchToProps({ coustomerSetting: resp?.data })
+
                                 await mapDispatchToProps({ user: res.data })
                                 await mapDispatchToProps({ auth0Tokeninfo: Credentials })
                                 await mapDispatchToProps({ auth0User: auth0user })
                                 await mapDispatchToProps({ openFirstPage: resp?.data?.openingAPPNextPage })
+                               
+                                
                                 GotoHome()
                             })
                             .catch((error) => {
-                                console.log("UpdateResponseUrlGetMethodError=>", error?.data)
+                                console.log("UpdateResponseUrlGetMethodError=>", error)
                             })
                     }
                     else {

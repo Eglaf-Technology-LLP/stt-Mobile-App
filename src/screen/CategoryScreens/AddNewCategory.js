@@ -23,9 +23,7 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import { LeftIconButton } from '../../components/Button';
 
 import Ripple from 'react-native-material-ripple';
-
-// Constants
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES  } from '../../constants/Constants';
 import config from '../../../config';
 import Loader from '../../components/Loader';
 import { useSelector } from 'react-redux';

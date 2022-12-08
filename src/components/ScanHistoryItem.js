@@ -54,6 +54,7 @@ export const ScanHistoryItem = props => {
         <Pressable
             android_ripple={{ color: Color.gray }}
             onPress={onscanClick}
+            delayLongPress={100}
             onLongPress={()=>{selectedelement(item)}}
             // style={[styles.qrcodemaincontainer,{ backgroundColor: item?.isDeleted===true ? 'lightblue' : 'white'}]}
             style={[styles.qrcodemaincontainer,{ backgroundColor: ( SelectedElement.includes(item._id) === true ) ? 'lightblue' : 'white'}]}

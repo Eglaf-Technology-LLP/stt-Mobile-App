@@ -29,16 +29,21 @@ const SplashScreen = () => {
     },
   };
   useEffect(() => {
-    const unsubscribe = navigation.addListener('focus', () => {
-      setTimeout(() => {
-        console.log("user=", user)
-        if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
-          navigation.navigate("SideDrower")
-        } else {
-          navigation.navigate('Login')
-        }
-      }, 2000);
-    });
+    // const unsubscribe = navigation.addListener('focus', () => {
+    //   setTimeout(() => {
+    //     console.log("user=", user)
+    //     if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
+    //       navigation.navigate("SideDrower")
+    //     } else {
+    //       navigation.navigate('Login')
+    //     }
+    //   }, 300);
+    // });
+    if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
+      navigation.navigate("SideDrower")
+    } else {
+      navigation.navigate('Login')
+    }
   }, []);
   // useEffect(() => {
   //   GetCoustomerSetting();

@@ -1,4 +1,4 @@
-import React from 'react';
+import React , {useEffect} from 'react';
 // navigation
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
@@ -16,6 +16,7 @@ import QRCodeScannerScreen from '../screen/QRCodeScannerScreen';
 import Message from '../screen/Message';
 import Login from '../screen/Login/login'
 import Logout from '../screen/Login/Logout'
+
 const Stack = createStackNavigator();
 const Drawer = createDrawerNavigator();
 
@@ -33,6 +34,7 @@ export const SideDrower = ({ navigation }) => (
 
 // create a component
 const Navigation = () => {
+  
   return (
     <>
       <NavigationContainer>

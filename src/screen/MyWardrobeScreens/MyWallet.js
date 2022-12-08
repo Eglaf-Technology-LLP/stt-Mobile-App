@@ -148,7 +148,7 @@ const MyWallet = ({ navigation }) => {
                 setViewLoading(true);
                 deleteWalletProduct(user?.id, walletCategoryId?._id, auth0Tokeninfo?.accessToken)
                   .then((res) => {
-                    console.log("res.data=>", res.data)
+                    // console.log("res.data=>", res.data)
                     setViewLoading(false);
                     if (res?.data?.responseType === "Success") {
                       GetProductList();

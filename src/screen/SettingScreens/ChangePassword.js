@@ -7,6 +7,8 @@ import {
   TouchableOpacity,
   TextInput,
   SafeAreaView,
+  Pressable,
+  ToastAndroid
 } from 'react-native';
 // styles
 import MainStyle from '../../Style/Styles';
@@ -27,9 +29,9 @@ import { useSelector, useDispatch } from 'react-redux';
 // import Loader from '../../components/Loader';
 import { changePassword, getUserDetail } from '../../app/Api/Setting/api'
 import { uploadFiles } from '../app/Api/OtherApi/api'
-
+import Loader from '../../components/Loader';
 const ChangePassword = ({ navigation }) => {
-  const { user , auth0Tokeninfo} = useSelector(state => state.userReducer);
+  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   // console.log('Userpdg', user)
   const backButtonClick = () => {
     navigation.goBack()
@@ -37,6 +39,9 @@ const ChangePassword = ({ navigation }) => {
   const [isModalVisible, setModalVisible] = useState(false);
   const [OldPassword, setOldPassword] = useState('')
   const [NewPassword, setNewPassword] = useState('')
+  const [secureTextEntryNewPassword, setsecureTextEntryNewPassword] = useState(true)
+  const [secureTextEntryConfrmPassword, setsecureTextEntryConfrmPassword] = useState(true)
+
   const [ConfrmPassword, setConfrmPassword] = useState('')
   const [OldPasswordError, setOldPasswordError] = useState('')
   const [NewPasswordError, setNewPasswordError] = useState('')
@@ -53,6 +58,7 @@ const ChangePassword = ({ navigation }) => {
   const onchangeNewPassword = (e) => {
     setNewPassword(e);
     setNewPasswordError('')
+    setConfrmPasswordError('')
   }
   const onchangeConfrmPassword = (e) => {
     setConfrmPassword(e);
@@ -61,52 +67,68 @@ const ChangePassword = ({ navigation }) => {
   const ChangePassword = () => {
     console.log("364")
     let retval = true;
-    if ((OldPassword === null || OldPassword === undefined || OldPassword === "") || (OldPassword !== user?.password)) {
-      setOldPasswordError('Please Enter Correct Password')
-      retval = false;
-    }
+    // if ((OldPassword === null || OldPassword === undefined || OldPassword === "") || (OldPassword !== user?.password)) {
+    //   setOldPasswordError('Please Enter Correct Password')
+    //   retval = false;
+    // }
     if (NewPassword === null || NewPassword === undefined || NewPassword === "") {
       setNewPasswordError('Please Enter New Passwords')
       retval = false;
+      return;
     }
     if (ConfrmPassword === null || ConfrmPassword === undefined || ConfrmPassword === "") {
       setConfrmPasswordError('Please Enter Confirm Password')
       retval = false;
+      return;
     }
-    if (ConfrmPassword !== NewPassword) {
-      setConfrmPasswordError('Plese Enter Confirm Password Same as New Password')
-      retval = false;
+    else {
+      if (ConfrmPassword !== NewPassword) {
+        setConfrmPasswordError('Plese Enter Confirm Password Same as New Password')
+        retval = false;
+        return;
+      }
     }
+
     if (retval === true) {
       if (user !== null && user !== "" && user !== undefined) {
         setViewLoading(true)
         var ChangePasswordModel = {
           "_id": user?.id,
           "Password": NewPassword,
-          "UpdatedBy": user?.id,
-          // 'UUID': '123'
         }
         console.log("407=>", ChangePasswordModel)
       }
       changePassword(user?.id, ChangePasswordModel, user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log("updatemy res.data", res.data)
-          if (res.data?.responseType ==="Success") {
-            alert(res.data?.message)
-            setViewLoading(false)
+          if (res.data) {
+            if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
+              ToastAndroid.show("Your passwpord is updated", ToastAndroid.LONG);
+              setViewLoading(false)
+              setNewPassword('')
+              setConfrmPassword('');
+            }
+            else {
+              setViewLoading(false);
+              ToastAndroid.show("Your passwpord not updated", ToastAndroid.LONG);
+
+            }
           }
           else {
             setViewLoading(false);
+            ToastAndroid.show("Your passwpord not updated", ToastAndroid.LONG);
           }
 
         })
         .catch((err) => {
-          console.log("err=>", err.data)
+
+          console.log("err=>", err)
         })
     }
   }
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
+      <Loader visible={viewLoading} />
       <ScrollView>
         <View style={styles.header}>
           <Ripple
@@ -122,7 +144,7 @@ const ChangePassword = ({ navigation }) => {
           </View>
         </View>
         <View>
-          <View style={styles.ColInput}>
+          {/* <View style={styles.ColInput}>
             <Text style={styles.labelInput}>Old Password</Text>
             <TextInput
               placeholder="Enter Old Password"
@@ -131,15 +153,35 @@ const ChangePassword = ({ navigation }) => {
               onChangeText={(e) => { onchangeOldPassword(e) }}
             />
           </View>
-          {OldPasswordError.length > 0 && <Text style={styles.errorText}>{OldPasswordError}</Text>}
+          {OldPasswordError.length > 0 && <Text style={styles.errorText}>{OldPasswordError}</Text>} */}
+
           <View style={styles.ColInput}>
             <Text style={styles.labelInput}>Set a New Password</Text>
-            <TextInput
-              placeholder="Enter New Password"
-              style={styles.Textbox}
-              value={NewPassword}
-              onChangeText={(e) => { onchangeNewPassword(e) }}
-            />
+            <View style={styles.newpassword}>
+              <TextInput
+                placeholder="Enter New Password"
+                autoCorrect={false}
+                autoCapitalize="none"
+                textContentType="newPassword"
+                secureTextEntry={secureTextEntryNewPassword}
+                style={styles.iconinput}
+                value={NewPassword}
+                enablesReturnKeyAutomatically
+                onChangeText={(e) => { onchangeNewPassword(e) }}
+              />
+              {
+                (secureTextEntryNewPassword === true) ?
+                  <Pressable onPress={(e) => { setsecureTextEntryNewPassword(false) }} style={styles.eyeutton}>
+                    <FontAwesome name="eye-slash" size={21} color={Color.black} />
+                  </Pressable>
+
+                  :
+                  <Pressable onPress={(e) => { setsecureTextEntryNewPassword(true) }} style={styles.eyeutton}>
+                    <FontAwesome name="eye" size={21} color={Color.black} />
+                  </Pressable>
+
+              }
+            </View>
           </View>
           {NewPasswordError.length > 0 && <Text style={styles.errorText}>{NewPasswordError}</Text>}
           <View style={styles.ColInput}>
@@ -169,6 +211,41 @@ const ChangePassword = ({ navigation }) => {
   );
 };
 const styles = StyleSheet.create({
+  eyeutton: {
+    height: 30,
+    width: 30,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginLeft: 10,
+  },
+  iconinput: {
+    flex: 1,
+  },
+  newpassword: {
+    // backgroundColor: 'white',
+    // width: '100%',
+    // borderRadius: 8,
+    paddingHorizontal: 5,
+    alignContent: 'center',
+    backgroundColor: 'white',
+    borderRadius: 6,
+    shadowColor: Color.black,
+    shadowOffset: { height: 0, width: 0 },
+    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    elevation: Platform.OS === 'android' ? 3 : 3,
+    paddingHorizontal: 20,
+    fontSize: 14,
+    lineHeight: 24,
+    fontFamily: 'Poppins-Medium',
+    width: '95%',
+    justifyContent: 'space-between',
+    alignSelf: 'center',
+    flexDirection: 'row',
+    alignItems: 'center',
+
+
+  },
   textArea: {
     backgroundColor: 'white',
     fontSize: 16,

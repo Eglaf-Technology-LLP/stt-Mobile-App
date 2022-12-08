@@ -130,16 +130,16 @@ const ScanHistory = ({ navigation }) => {
     console.log("items =", items)
 
     let historyItem = [...SelectedElementurlandid]
+
     let ShareItem = await historyItem.map((x => x.url));
 
     let filesheritem = [];
     ShareItem.map(async (item) => {
-
-      let test = Buffer.from(item, 'utf-8').toString('base64')
-      console.log("url1-> ", encodedAuth)
-      let test2 = Buffer.from(test, 'base64').toString('utf8')
-      console.log("url2-> ", test2)
-      filesheritem.push(encodedAuth)
+      // let test = Buffer.from(item, 'utf-8').toString('base64')
+      // console.log("url1-> ", encodedAuth)
+      // let test2 = Buffer.from(test, 'base64').toString('utf8')
+      // console.log("url2-> ", test2)
+      filesheritem.push(item)
     })
     // console.log("historyitrm =", historyItem)
     // console.log("test=>", ShareItem)
@@ -185,15 +185,18 @@ const ScanHistory = ({ navigation }) => {
 
   const GetallQrCodeScanhistory = () => {
     if (user !== null && user !== "" && user !== undefined) {
-      console.log("Starttime =", new Date())
+      console.log("Starttime =", new Date().getMinutes() + 
+      ''+new Date().getSeconds() )
       setViewLoading(true);
       getallQrCodeScanhistory(user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
           setViewLoading(false);
           if (res.data !== null) {
-            console.log("Endtime =", new Date())
+            console.log("Endtime =", new Date().getMinutes() + 
+            ''+new Date().getSeconds())
             let Data = res.data?.sort((a, b) => Date.parse(a?.currentDate) - Date.parse(b?.currentDate)).reverse()
-            console.log("Endtime163 =", new Date())
+            console.log("Endtime163 =", new Date().getMinutes() + 
+            ''+new Date().getSeconds())
             setProductData(Data)
 
           }
@@ -340,7 +343,8 @@ const ScanHistory = ({ navigation }) => {
     }
     setSelectedElement(CategoryIds)
     setSelectedElementurlandid(selectedElementurlandid)
-    return Promise.resolve();
+    // return Promise.resolve();
+
     // let AllProductData = [...ProductData]
     // if (AllProductData.length > 0) {
     //   AllProductData.map((items, i) => {
@@ -363,7 +367,7 @@ const ScanHistory = ({ navigation }) => {
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
       <Loader visible={viewLoading} />
-      <ScrollView>
+      <ScrollView nestedScrollEnabled={true} >
         <View>
           <View style={styles.header}>
             <Ripple style={styles.backarrow} onPress={backButtonClick}>
@@ -373,36 +377,6 @@ const ScanHistory = ({ navigation }) => {
               <Text style={styles.headertext}>Scan History</Text>
             </View>
             <View>
-              {/* <TouchableOpacity
-                style={styles.filterbtn}
-                ref={touchableRef}
-                onPress={openPopover}>
-                <AntDesign name="filter" size={18} color="red" />
-                <Text style={styles.filter}>Filter</Text>
-              </TouchableOpacity>
-
-              <Popover
-                contentStyle={styles.content}
-                arrowStyle={styles.arrow}
-                placement="bottom"
-                backgroundStyle={styles.background}
-                visible={popoverVisible}
-                onClose={closePopover}
-                fromRect={popoverAnchorRect}
-                supportedOrientations={['portrait', 'landscape']}>
-                <TouchableOpacity style={styles.row5}>
-                  <Entypo name="link" size={18} color={Color.themeblue} />
-                  <Text style={styles.filter1}>URL</Text>
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.row5}>
-                  <Feather name="file-text" size={18} color={Color.themeColor} />
-                  <Text style={styles.filter1}>Text</Text>
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.row5}>
-                  <Feather name="wifi" size={18} color={Color.themepink} />
-                  <Text style={styles.filter1}>Wifi</Text>
-                </TouchableOpacity>
-              </Popover> */}
               {SelectedElement.length > 0 ?
                 <TouchableOpacity style={styles.iconcontainer}
                   onPress={() => { onPressShare(SelectedElement); }}>
@@ -425,8 +399,42 @@ const ScanHistory = ({ navigation }) => {
                         </View>
 
                       </View>
+                      <View style={styles.SimilarData}  key={'sub' + i}>
+                        {
+                          items?.qrCodeScanHistoryList.map((itemhistorydata, index) => (
+                            <ScanHistoryItem
+                            tracksViewChanges={false} 
+                            key={'subitem' + index}
+                              item={itemhistorydata}
+                              onPressdelete={() => {
+                                // showModal();
+                                showModalDelete(itemhistorydata);
+                              }}
+                              onscanClick={() => {
+                                onscanClickScanDetail(itemhistorydata)
+                                // navigation.navigate('ScanDetail', {});
 
-                      <View style={styles.SimilarData} key={"item" + i}>
+                              }}
+                              onPressedit={() => {
+                                // navigation.navigate('ScanDetail', {});
+                                showModalEdit(itemhistorydata)
+                              }}
+                              onPressShare={() => { onShare(itemhistorydata?.url) }}
+                              onPressSave={() => {
+                                // navigation.navigate('SaveQrCode', {});
+                                navigation.navigate('AddNew', { CItem, Subitem });
+                              }}
+                              // OnHeartClick={() => { OnHeartClick(itemhistorydata); }}
+                              selectedelement={selectedElement}
+                              SelectedElement={SelectedElement}
+                            />
+
+                          ))
+                        }
+                      </View>
+
+
+                      {/* <View style={styles.SimilarData} key={"item" + i}>
                         <FlatList
                           keyboardDismissMode={'on-drag'}
                           data={items?.qrCodeScanHistoryList}
@@ -458,7 +466,7 @@ const ScanHistory = ({ navigation }) => {
                           )}
                           keyExtractor={({ item }, index) => index.toString()}
                         />
-                      </View>
+                      </View> */}
                     </>
                     : <></>
                   }

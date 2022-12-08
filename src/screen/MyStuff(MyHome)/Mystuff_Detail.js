@@ -198,7 +198,7 @@ const Mystuff_Detail = ({ route }) => {
                                 setViewLoading(true),
                                     deletemystuff(user?.id, ProductID, auth0Tokeninfo?.accessToken)
                                         .then((res) => {
-                                            console.log("res.data=>", res.data)
+                                            // console.log("res.data=>", res.data)
                                             setViewLoading(false);
                                             if (res?.data?.responseType === "Success") {
                                                 setSnackbarMessage("Your Product is Delete ");

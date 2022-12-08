@@ -191,7 +191,7 @@ const AddMyReminders = ({ navigation, route }) => {
         SetIsRefresh(true)
         getProductListByCategory(user?.id, ID._id, auth0Tokeninfo?.accessToken)
           .then((res) => {
-            console.log("res.data=>", res.data)
+            // console.log("res.data=>", res.data)
             if (res.data !== null && res.data !== undefined && res.data !== "") {
               let temp = [];
               for (let index = 0; index < res.data?.length; index++) {

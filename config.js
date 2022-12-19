@@ -9,5 +9,5 @@ export default {
 }
 // export const baseURL = 'https://stt-api-dev.eagletechsolutions.uk/'
 export const baseURL = 'https://stt-api-stage.eagletechsolutions.uk/'
-//export const baseURL = "https://0acb-103-161-98-23.in.ngrok.io/"
+// export const frontURL= "https://stt-temp.eagletechsolutions.uk/"
 export const frontURL= "https://stt-temp.eagletechsolutions.uk/"

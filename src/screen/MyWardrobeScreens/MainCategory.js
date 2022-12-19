@@ -223,7 +223,7 @@ const MainCategory = ({ route }) => {
                 setViewLoading(true),
                   deletemystuff(user?.id, ProductID?.articleProductID, auth0Tokeninfo?.accessToken)
                     .then((res) => {
-                      // console.log("res.data=>", res.data)
+                      console.log("res.data=>", res.data)
                       setViewLoading(false);
                       if (res?.data?.responseType === "Success") {
                         GetProductList();

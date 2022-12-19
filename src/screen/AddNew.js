@@ -231,7 +231,7 @@ const AddNew = ({ route }) => {
                         setStuffCurrencyList(temp);
                     }
 
-                    // console.log("res.data=>dfshof", res.data)
+                    console.log("res.data=>dfshof", res.data)
                 })
                 .catch((err) => {
                     // setViewLoading(false);

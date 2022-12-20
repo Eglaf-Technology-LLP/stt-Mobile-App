@@ -448,7 +448,7 @@ const EditProfile = ({ route, navigation }) => {
             />
           </View> */}
           <View styles={styles.ColInput}>
-            <Text style={styles.labelInput}>Your Birth date</Text>
+            <Text style={styles.labelInput}>Birth date</Text>
 
             <View style={styles.Textbox1}>
               <TextInput style={{ color: Color.black, }} editable={false} value={DateObj} />

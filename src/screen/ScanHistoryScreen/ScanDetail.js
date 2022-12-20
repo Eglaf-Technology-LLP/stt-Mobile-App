@@ -55,7 +55,7 @@ import { BottomSheet } from 'react-native-btr';
 import CheckBox from '@react-native-community/checkbox';
 import { getMystuffByID, updatemyMyWishList } from '../../app/Api/MyStuffApi/api';
 // Constants
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES,numberoftext } from '../../constants/Constants';
 // import { createQrCodeScanhistory } from '../app/Api/ScanHistoryApi/api';
 import { createQrCodeScanhistory, getByIDQrCodeScanhistory, getQrcodestring, updateQrCodeScanhistory, updateQrCodeScanHistoryhistoryName, updateQrCodeScanHistoryIsWishList, getProductarticleCombination } from '../../app/Api/ScanHistoryApi/api';
 import { baseURL } from '../../../config';
@@ -517,9 +517,10 @@ const ScanDetail = ({ route }) => {
             <View styles={styles.ColInput}>
               <Text style={styles.labelInput}>Enter New Name</Text>
               <TextInput placeholder="Enter New Name" style={styles.Textbox} value={Histroyname}
-                onChange={(e) => { onchangedhistroyname(e) }} />
+                onChange={(e) => { onchangedhistroyname(e) }} maxLength={30} />
+                <Text style={{ ...numberoftext, right: 10 }}>{Histroyname?.length}/30</Text>
             </View>
-            {HistroynameError.length > 0 ? <Text style={{ color: 'red' }}>{HistroynameError}</Text> : <></>}
+            {HistroynameError?.length > 0 ? <Text style={{ color: 'red' }}>{HistroynameError}</Text> : <></>}
             <View style={styles.flexbutton}>
               <Button style={styles.canclebtn} onPress={() => {
                 setHistroynameError('');

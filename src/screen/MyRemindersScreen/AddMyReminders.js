@@ -63,10 +63,12 @@ const AddMyReminders = ({ navigation, route }) => {
   const [isRefresh, SetIsRefresh] = useState(false)
   const [Productname, setProductname] = useState('');
   const [name, setName] = useState('');
+  const [NameError, setNameError] = useState('');
   const [category, setCategory] = useState(ReminderDetails?.articleProductDetail?.categorydetail)
   const [ReminderTypeID, setReminderTypeID] = useState('');
   const [subcategory, setsubcategory] = useState(ReminderDetails?.articleProductDetail?.subCategoryDetail);
   const [alerm, setAlerm] = useState('')
+  console.log("setAlerm", alerm)
   const [CItem, setCItem] = useState('');
   const [Subitem, setSubitem] = useState('');
   const [CItem1, setCItem1] = useState('');
@@ -110,6 +112,7 @@ const AddMyReminders = ({ navigation, route }) => {
     navigation.navigate('MyReminders', { ProductId });
   }
   const OnchangName = (e) => {
+    setNameError('')
     setName(e);
   }
   const [DateObj, setDate] = React.useState(moment(new Date()).format('DD-MM-YYYY'));
@@ -181,7 +184,6 @@ const AddMyReminders = ({ navigation, route }) => {
       }
     });
     setRemindertypeList(AllRemindertypeList);
-    debugger;
   }
   const GetProductList = (ID) => {
     setProductList([]);
@@ -234,11 +236,11 @@ const AddMyReminders = ({ navigation, route }) => {
     // console.log("364")
     let retval = true;
     if (name === '' || name === undefined || name === undefined) {
+      setNameError("Please Enter Reminder Name")
       retval = false;
     }
     if (retval === true) {
       if (user !== null && user !== "" && user !== undefined) {
-
         var Articlemodel = {
           "UserCompanyID": user?.id,
           "name": name,
@@ -254,7 +256,7 @@ const AddMyReminders = ({ navigation, route }) => {
       }
       createReminder(Articlemodel, user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
-          // console.log("updatemy res.data", res.data)
+          console.log("updatemy res.data", res.data)
           if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
             setViewLoading(false)
             cleremodel();
@@ -266,7 +268,11 @@ const AddMyReminders = ({ navigation, route }) => {
         })
         .catch((err) => {
           // console.log(err)
+          setViewLoading(false);
         })
+    }
+    else {
+      setViewLoading(false)
     }
 
   }
@@ -275,11 +281,11 @@ const AddMyReminders = ({ navigation, route }) => {
     setViewLoading(true)
     let retval = true;
     if (name === '' || name === undefined || name === undefined) {
+      setNameError("Please Enter Reminder Name")
       retval = false;
     }
     if (retval === true) {
       if (user !== null && user !== "" && user !== undefined) {
-
         var Articlemodel = {
           "_id": ReminderID,
           "UserCompanyID": user?.id,
@@ -309,6 +315,7 @@ const AddMyReminders = ({ navigation, route }) => {
         })
         .catch((err) => {
           // console.log(err)
+          setViewLoading(false);
         })
     }
 
@@ -346,10 +353,10 @@ const AddMyReminders = ({ navigation, route }) => {
     }
   }
   const onRefresh = React.useCallback(() => {
-    GetProductList(route.params.CItem);
+    // GetProductList(route.params.CItem);
     GetRemindertypeList();
-    GetAlermDetails();
-    cleremodel()
+    // GetAlermDetails();
+    // cleremodel()
   }, []);
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
@@ -386,6 +393,7 @@ const AddMyReminders = ({ navigation, route }) => {
               <View style={{ alignItems: 'center' }} >
                 <View style={styles.dealImagecontainer}>
                   <Image
+                    resizeMode='contain'
                     source={{ uri: baseURL + ProductImage }}
                     style={styles.dealImage}
                   />
@@ -481,6 +489,7 @@ const AddMyReminders = ({ navigation, route }) => {
                 value={name}
                 onChangeText={(e) => { OnchangName(e) }}
                 style={styles.Textbox} />
+              {NameError.length > 0 ? <Text style={{color:'red',marginLeft:10}}>{NameError}</Text> : <></>}
               <Text style={{ ...numberoftext, right: 10 }}>{name.length}/30</Text>
             </View>
             <View>
@@ -545,7 +554,7 @@ const AddMyReminders = ({ navigation, route }) => {
                       }
                       return <View style={itemsObj1.isDefault === true ? styles.ActiveBackground : ''}>
                         <TouchableOpacity
-                          disabled={itemsObj1.isDefault === true}
+                          // disabled={itemsObj1.isDefault === true}
                           style={itemsObj1.isDefault === false ? styles.roundBox : ''}
                           onPress={() => { OnReminderClick(itemsObj1) }}>
                           <Text style={[styles.sizeLabelText_active, itemsObj1.isDefault === true ? styles.activetext : '']}>{itemsObj1.name}</Text>

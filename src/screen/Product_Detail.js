@@ -1216,7 +1216,7 @@ const Product_Detail = ({ navigation, route }) => {
                                             ListDetails.articleExternalLinkList !== null ?
                                               ListDetails.articleExternalLinkList.map((accordionLinklist) => (
                                                 <View style={styles.LinkContainer}>
-                                                  <Text style={{ marginHorizontal: 10, color: Color.black, marginBottom: 15 }}>{accordionLinklist?.name}</Text>
+                                                 {accordionLinklist?.name.length>0?<Text style={{ marginHorizontal: 10, color: Color.black, marginBottom: 10 }}>{accordionLinklist?.name}</Text>:<></>} 
                                                   <View style={styles.Link}>
                                                     <Pressable
                                                       onPress={() => { handelurl(accordionLinklist.linkURL) }}

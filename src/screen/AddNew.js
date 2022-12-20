@@ -812,7 +812,7 @@ const AddNew = ({ route }) => {
             // setSubitem1(OnScanProductDetail?.subCategoryDetail)
             setStuffImage(OnScanProductDetail?.articleImage)
             setStuffRemark(OnScanProductDetail?.remarks)
-            // setStuffCurrencyID(OnScanProductDetail?.currencyDetail._id)
+            setStuffCurrencyID(OnScanProductDetail?.currencyDetail._id)
             setStuffPrice(OnScanProductDetail?.regularPrice.toString())
             // setStuffPurchaseDate(moment(OnScanProductDetail?.purchaseDate).format("DD-MM-YYYY"))
             // setStuffExpiryDate(moment(OnScanProductDetail?.warrantyExpiryDate).format("DD-MM-YYYY"))

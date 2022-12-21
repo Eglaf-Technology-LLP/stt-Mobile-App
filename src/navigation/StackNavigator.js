@@ -1348,7 +1348,6 @@ export const MyWalletStackScreen = ({ navigation }) => (
     />
   </MyWalletStack.Navigator>
 );
-
 export const CameraStackScreen = ({ navigation }) => (
   <CameraStack.Navigator
     screenOptions={{

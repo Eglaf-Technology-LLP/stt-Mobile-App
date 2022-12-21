@@ -12,7 +12,7 @@ MediaControls, { PLAYER_STATES }
   from 'react-native-media-controls';
 
 export const VideoPlayerModal = props => {
-  const { visible, onPressclose, videoId, play, onChangeState, VedioUrl, isYoutubleLink, backdropOpacity } = props;
+  const { visible, onPressclose, videoId, play, onChangeState, VedioUrl, isYoutubleLink, backdropOpacity,visible1,onFullScreenChange } = props;
   const videoPlayer = useRef(null);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -128,6 +128,7 @@ export const VideoPlayerModal = props => {
               onSeeking={onSeeking}
               playerState={playerState}
               progress={currentTime}
+              isFullScreen={true}
             />
           </View>
         </Modal>
@@ -137,7 +138,7 @@ export const VideoPlayerModal = props => {
         <View style={styles.flex1} >
           <Modal
             backdropOpacity={backdropOpacity}
-            isVisible={visible}  >
+            isVisible={visible1}>
             <View style={styles.bgModal}>
               <TouchableOpacity style={styles.posclose1} onPress={onPressclose}>
                 <AntDesign name="close" size={24} color={Color.white} />
@@ -148,6 +149,7 @@ export const VideoPlayerModal = props => {
                 play={play}
                 videoId={videoId}
                 onChangeState={onChangeState}
+                onFullScreenChange={onFullScreenChange}
               />
             </View>
           </Modal>

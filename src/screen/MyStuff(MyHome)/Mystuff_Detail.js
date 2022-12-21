@@ -89,9 +89,9 @@ const Mystuff_Detail = ({ route }) => {
     } = usePopover();
     const [isModalVisible, setModalVisible] = useState(false);
 
-    const onEditClick = (ProductId) => {
+    const onEditClick = (ProductId, Url) => {
         console.log('OnClickMyStuff_Edit', ProductId)
-        navigation.navigate('AddNew', { ProductId })
+        navigation.navigate('AddNew', { ProductId, Url })
     }
     useEffect(() => {
         GetProductDetlis(ProductID);
@@ -469,7 +469,7 @@ const Mystuff_Detail = ({ route }) => {
                             </View>
                             <View style={styles.editiconbtn}>
                                 <TouchableOpacity
-                                    onPress={() => { onEditClick(ProductDetails._id); closePopover(); }}
+                                    onPress={() => { onEditClick(ProductDetails._id, ProductDetails?.shortDescription); closePopover(); }}
                                 // onPress={(ProductDetails) => {
                                 //     navigation.navigate((ProductId) => ('AddNew', { ProductId._id }));
                                 // }}
@@ -496,6 +496,12 @@ const Mystuff_Detail = ({ route }) => {
                                     <Text style={styles.namelabelInput}>Name</Text>
                                     <Text numberOfLines={2} style={styles.namelabeltext}>{ProductDetails?.articleName ? ProductDetails?.articleName : "N/A"}</Text>
                                 </View>
+                                {ProductDetails?.shortDescription.length>0?
+                                <View style={styles.Textbox}>
+                                    <Text style={styles.categorylabelInput}>Content</Text>
+                                    <Text numberOfLines={2} style={styles.namelabeltext}>{ProductDetails?.shortDescription ? ProductDetails?.shortDescription : "N/A"}</Text>
+                                </View>
+                                :<></>}
                                 <View style={styles.Textbox}>
                                     <Text style={styles.categorylabelInput}>Category</Text>
                                     <Text numberOfLines={2} style={styles.categorylabeltext}>{ProductDetails?.categoryID ? ProductDetails?.categorydetail?.name + "/" + ProductDetails?.subCategoryDetail?.name : "N/A"}</Text>
@@ -643,12 +649,12 @@ const Mystuff_Detail = ({ route }) => {
                                             return <View style={styles.alarmbox}>
 
                                                 {/* <Text sty;le={styles.remarktext}>{ProductDetails.articleName} / {itemsObj1?.name !== null ? itemsObj1?.name : <>N/A</>} - {moment(itemsObj1?.alarmDate).format('DD-MM-YYYY')}</Text> */}
-                                                <View style={{flex:1}}>
+                                                <View style={{ flex: 1 }}>
                                                     <Text style={styles.remarktext}>{ProductDetails.articleName}</Text>
                                                     <Text style={styles.remarktext}>{itemsObj1?.name !== null ? itemsObj1?.name : <>N/A</>} </Text>
                                                     <Text><Text style={styles.remarktext}>Date:</Text> {moment(itemsObj1?.alarmDate).format('DD-MM-YYYY')}  <Text style={styles.remarktext}>Time:</Text> {moment(itemsObj1?.alarmTime).format('hh: mm ')}</Text>
                                                 </View>
-                                                <View style={{ width: 100,alignItems:'center', }}>
+                                                <View style={{ width: 100, alignItems: 'center', }}>
                                                     <Ripple
                                                         onPress={() => {
                                                             GoAddReminder(itemsObj1?._id)

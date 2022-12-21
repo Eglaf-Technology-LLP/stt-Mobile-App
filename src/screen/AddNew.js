@@ -72,7 +72,8 @@ const AddNew = ({ route }) => {
     const [ProductID, setProductID] = useState(route.params.ProductId);
     const [OnScanProductDetail, setOnScanProductDetail] = useState(route.params.ProductDetail);
     const { SID } = route.params;
-    // console.log("ScanHistoryID", SID)
+    const { Url, UrlName } = route.params;
+    console.log("ScanHistoryID", Url)
     const navigation = useNavigation();
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
     const [CItem, setCItem] = useState('');
@@ -82,7 +83,7 @@ const AddNew = ({ route }) => {
     const [isdone, setisdone] = useState(false);
     const [isRefresh, SetIsRefresh] = useState(false);
     const [viewLoading, setViewLoading] = useState(false);
-    const [StuffName, setStuffName] = useState('');
+    const [StuffName, setStuffName] = useState(UrlName);
     const [StuffNameError, setStuffNameError] = useState('');
     const [SelectCategory, setSelectCategorye] = useState(null);
     const [Selectsubcategory, setSelectsubcategory] = useState(null);
@@ -92,11 +93,13 @@ const AddNew = ({ route }) => {
     const [StuffPrice, setStuffPrice] = useState(0);
     const [StuffPriceError, setStuffPriceError] = useState('');
     const [StuffPurchaseDate, setStuffPurchaseDate] = useState(moment(new Date()).format('DD-MM-YYYY'));
+    const [AddedDate, setAddedDate] = useState(moment(new Date()).format('DD-MM-YYYY'));
     // let  myDate = new Date();
     //   myDate.setFullYear(myDate.getFullYear() + 2);
     //   console.log("97",myDate);
     const [StuffExpiryDate, setStuffExpiryDate] = useState(moment(new Date().setFullYear(new Date().getFullYear() + 2)).format('DD-MM-YYYY'));
     const [finalStuffPurchaseDate, setFinalStuffPurchaseDate] = useState((new Date()));
+    const [finalAddedDate, setfinalAddedDate] = useState((new Date()));
 
     // const [finalStuffExpiryDate, setFinalStuffExpiryDate] = useState((new Date()));
     const [finalStuffExpiryDate, setFinalStuffExpiryDate] = useState((new Date().setFullYear(new Date().getFullYear() + 2)));
@@ -120,6 +123,7 @@ const AddNew = ({ route }) => {
     const [isModalVisible, setModalVisible] = useState(false);
     const [showDatePicker, setShowDatePicker] = useState(false);
     const [showDatePicker1, setShowDatePicker1] = useState(false);
+    const [showDatePicker2, setShowDatePicker2] = useState(false);
     const [visible, setVisible] = useState(false);
     const [ProductDetails, setProductDetails] = useState(null)
     const [images, setImages] = useState([]);
@@ -179,6 +183,10 @@ const AddNew = ({ route }) => {
         console.log("Praveen")
         setShowDatePicker1(true);
     };
+    const openDatePicker2 = () => {
+        console.log("Praveen")
+        setShowDatePicker2(true);
+    };
     const onCancel = () => {
         setShowDatePicker(false);
     };
@@ -200,6 +208,12 @@ const AddNew = ({ route }) => {
         setStuffExpiryDate(moment(date1).format('DD-MM-YYYY'));
         setFinalStuffExpiryDate(date1)
         setShowDatePicker1(false);
+    };
+    const onConfirmAddedDate = date2 => {
+        // console.log("Date1=>", date1)
+        setAddedDate(moment(date2).format('DD-MM-YYYY'));
+        setfinalAddedDate(date2)
+        setShowDatePicker2(false);
     };
     const GetCurrencyList = () => {
         // setViewLoading(true);
@@ -396,7 +410,7 @@ const AddNew = ({ route }) => {
         if (e) {
             setStuffPrice(e);
         }
-        else{
+        else {
             setStuffPrice(0)
         }
         setStuffPriceError('')
@@ -587,6 +601,7 @@ const AddNew = ({ route }) => {
                     "Remarks": StuffRemark,
                     "purchaseDate": finalStuffPurchaseDate,
                     "warrantyExpiryDate": new Date(finalStuffExpiryDate),
+                    "shortDescription": Url
                     // "isArticleSegmentDisplay": true,
                     // "isArticleSegmentImageDisplay": true,
                     // "isArticleSegmentDescriptionDisplay": true,
@@ -1069,9 +1084,14 @@ const AddNew = ({ route }) => {
                             <AntDesign name="arrowleft" size={21} color={Color.black} />
                         </Ripple>
                         <View style={styles.icontext}>
-                            {ProductID !== null && ProductID !== undefined && ProductID !== '' ?
-                                <Text style={styles.headertext}>Update to My Wallet</Text>
-                                : <Text style={styles.headertext}>Save to My Wallet</Text>
+                            {Url?.length > 0 || UrlName?.length > 0 ?
+                              ProductID !== null && ProductID !== undefined && ProductID !== '' ?
+                              <Text style={styles.headertext}>Update Qr Code</Text>
+                               : <Text style={styles.headertext}>Save Qr Code</Text>
+                                :
+                                ProductID !== null && ProductID !== undefined && ProductID !== '' ?
+                                    <Text style={styles.headertext}>Update to My Wallet</Text>
+                                    : <Text style={styles.headertext}>Save to My Wallet</Text>
                             }
                         </View>
                         <View style={styles.searchicons}>
@@ -1197,8 +1217,21 @@ const AddNew = ({ route }) => {
 
                                     {/* </View> */}
                                 </View>
-                                <Text style={{ ...numberoftext, right: 10 }}>{StuffName.length}/30</Text>
+                                <Text style={{ ...numberoftext, right: 10 }}>{StuffName?.length}/30</Text>
                             </View>
+                            {Url?.length > 0 || UrlName?.length > 0 ?
+                                <View style={styles.ColInput}>
+                                    <Text style={styles.labelInput}>QR code content</Text>
+                                    <View style={styles.center}>
+                                        <TextInput
+                                            value={Url}
+                                            editable={false}
+                                            placeholder="Enter QR code content"
+                                            style={styles.categorytextbox1}
+                                        />
+                                    </View>
+                                </View>
+                                : <></>}
                             {StuffNameError.length > 0 && <Text style={styles.errorText}>{StuffNameError}</Text>}
                             <View style={styles.ColInput}>
                                 <Text style={styles.labelInput}>Category</Text>
@@ -1247,109 +1280,139 @@ const AddNew = ({ route }) => {
                                     <Text style={{ ...numberoftext }}>{StuffRemark.length}/600</Text>
                                 </View>
                             </View>
-                            <View style={styles.ColInput}>
-                                <Text style={styles.labelInput}>Price and Warranty</Text>
-                                <List.Accordion
-                                    style={styles.Textbox}
-                                    titleStyle={styles.MainTitle}
-                                    title="Price and Warranty"
-                                >
-                                    <View style={styles.listextboxcontainer}>
-                                        <View style={styles.textboxrow}>
-                                            <View style={styles.listtextboxcontainer}>
-                                                <TextInput
-                                                    placeholder="Enter Price"
-                                                    style={styles.listtextbox}
-                                                    value={StuffPrice}
-                                                    onChangeText={(e) => { OnchangStuffPrice(e) }}
-                                                    keyboardType='numeric'
-
-                                                />
-                                            </View>
-                                            <View style={styles.listtextboxcontainer}>
-                                                <Dropdown
-                                                    style={styles.dropdowntextbox}
-                                                    placeholderStyle={styles.placeholderStyle}
-                                                    selectedTextStyle={styles.selectedTextStyle}
-                                                    inputSearchStyle={styles.inputSearchStyle}
-                                                    iconStyle={styles.iconStyle}
-                                                    data={StuffCurrencyList}
-                                                    search={false}
-                                                    maxHeight={170}
-                                                    labelField="text"
-                                                    valueField="value"
-                                                    placeholder={!isFocus ? 'Select item' : '...'}
-                                                    searchPlaceholder="Search..."
-                                                    value={StuffCurrencyID}
-                                                    onFocus={() => setIsFocus(true)}
-                                                    onBlur={() => setIsFocus(false)}
-                                                    onChange={item => {
-                                                        console.log("valueitem=>", item)
-                                                        setStuffCurrencyIDError('')
-                                                        setStuffCurrencyID(item.value);
-                                                        setIsFocus(false);
-                                                    }}
-                                                />
+                            {Url?.length > 0 || UrlName?.length > 0 ?
+                                <View style={styles.ColInput}>
+                                    <Text style={styles.labelInput}>Added Date</Text>
+                                    <Pressable onPress={openDatePicker2}>
+                                        <View style={styles.center}>
+                                            <View style={styles.Textbox1}>
+                                                <TextInput editable={false} value={AddedDate} />
+                                                <Ripple
+                                                    rippleColor={Color.gray}
+                                                    rippleSize={200}
+                                                    style={styles.calendarbtn}
+                                                    rippleContainerBorderRadius={50}
+                                                    onPress={openDatePicker2}>
+                                                    <AntDesign name="calendar" size={15} color={Color.white} />
+                                                </Ripple>
                                             </View>
                                         </View>
-                                        {StuffPriceError.length > 0 && <Text style={styles.errorText}>{StuffPriceError}</Text>}
-                                        {StuffCurrencyError.length > 0 && <Text style={styles.errorText}>{StuffCurrencyError}</Text>}
-                                        <View style={styles.textboxrow}>
-                                            <View style={styles.listtextboxcontainer}>
-                                                <Text style={styles.textboxlabel}>Purchase Date</Text>
-                                                <Pressable onPress={openDatePicker}>
-                                                    <View style={styles.listtextbox}>
-                                                        <TextInput editable={false} value={StuffPurchaseDate} />
-                                                        <Ripple
-                                                            rippleColor={Color.gray}
-                                                            rippleSize={200}
-                                                            style={styles.calendarbtn}
-                                                            rippleContainerBorderRadius={50}
-                                                            onPress={openDatePicker}>
-                                                            <AntDesign name="calendar" size={15} color={Color.white} />
-                                                        </Ripple>
-                                                    </View>
-                                                </Pressable>
-                                                <DateTimePickerModal
-                                                    date={new Date(finalStuffPurchaseDate)}
-                                                    isVisible={showDatePicker}
-                                                    maximumDate={new Date()}
-                                                    mode="date"
-                                                    onCancel={onCancel}
-                                                    // format="DD-MM-YYYY"
-                                                    onConfirm={onConfirmStuffPurchase}
-                                                />
-                                            </View>
-                                            <View style={styles.listtextboxcontainer}>
-                                                <Text style={styles.textboxlabel}>Warranty Expiry Date</Text>
-                                                <Pressable onPress={openDatePicker1}>
-                                                    <View style={styles.listtextbox}>
-                                                        <TextInput editable={false} value={StuffExpiryDate} />
-                                                        <Ripple
-                                                            rippleColor={Color.gray}
-                                                            rippleSize={200}
-                                                            rippleContainerBorderRadius={50}
-                                                            style={styles.calendarbtn}
-                                                            onPress={openDatePicker1}>
-                                                            <AntDesign name="calendar" size={15} color={Color.white} />
-                                                        </Ripple>
-                                                    </View>
-                                                </Pressable>
-                                                <DateTimePickerModal
-                                                    date={new Date(finalStuffExpiryDate)}
-                                                    isVisible={showDatePicker1}
-                                                    // minimumDate={new Date()}
-                                                    mode="date"
-                                                    onCancel={onCancel1}
-                                                    // format="DD-MM-YYYY"
-                                                    onConfirm={onConfirmExpiryDate}
-                                                />
-                                            </View>
+                                    </Pressable>
+                                    <DateTimePickerModal
+                                        date={new Date(finalAddedDate)}
+                                        isVisible={showDatePicker2}
+                                        maximumDate={new Date()}
+                                        mode="date"
+                                        onCancel={onCancel}
+                                        // format="DD-MM-YYYY"
+                                        onConfirm={onConfirmAddedDate}
+                                    />
+                                </View>
+                                :
+                                <View style={styles.ColInput}>
+                                    <Text style={styles.labelInput}>Price and Warranty</Text>
+                                    <List.Accordion
+                                        style={styles.Textbox}
+                                        titleStyle={styles.MainTitle}
+                                        title="Price and Warranty"
+                                    >
+                                        <View style={styles.listextboxcontainer}>
+                                            <View style={styles.textboxrow}>
+                                                <View style={styles.listtextboxcontainer}>
+                                                    <TextInput
+                                                        placeholder="Enter Price"
+                                                        style={styles.listtextbox}
+                                                        value={StuffPrice}
+                                                        onChangeText={(e) => { OnchangStuffPrice(e) }}
+                                                        keyboardType='numeric'
 
+                                                    />
+                                                </View>
+                                                <View style={styles.listtextboxcontainer}>
+                                                    <Dropdown
+                                                        style={styles.dropdowntextbox}
+                                                        placeholderStyle={styles.placeholderStyle}
+                                                        selectedTextStyle={styles.selectedTextStyle}
+                                                        inputSearchStyle={styles.inputSearchStyle}
+                                                        iconStyle={styles.iconStyle}
+                                                        data={StuffCurrencyList}
+                                                        search={false}
+                                                        maxHeight={170}
+                                                        labelField="text"
+                                                        valueField="value"
+                                                        placeholder={!isFocus ? 'Select item' : '...'}
+                                                        searchPlaceholder="Search..."
+                                                        value={StuffCurrencyID}
+                                                        onFocus={() => setIsFocus(true)}
+                                                        onBlur={() => setIsFocus(false)}
+                                                        onChange={item => {
+                                                            console.log("valueitem=>", item)
+                                                            setStuffCurrencyIDError('')
+                                                            setStuffCurrencyID(item.value);
+                                                            setIsFocus(false);
+                                                        }}
+                                                    />
+                                                </View>
+                                            </View>
+                                            {StuffPriceError.length > 0 && <Text style={styles.errorText}>{StuffPriceError}</Text>}
+                                            {StuffCurrencyError.length > 0 && <Text style={styles.errorText}>{StuffCurrencyError}</Text>}
+                                            <View style={styles.textboxrow}>
+                                                <View style={styles.listtextboxcontainer}>
+                                                    <Text style={styles.textboxlabel}>Purchase Date</Text>
+                                                    <Pressable onPress={openDatePicker}>
+                                                        <View style={styles.listtextbox}>
+                                                            <TextInput editable={false} value={StuffPurchaseDate} />
+                                                            <Ripple
+                                                                rippleColor={Color.gray}
+                                                                rippleSize={200}
+                                                                style={styles.calendarbtn}
+                                                                rippleContainerBorderRadius={50}
+                                                                onPress={openDatePicker}>
+                                                                <AntDesign name="calendar" size={15} color={Color.white} />
+                                                            </Ripple>
+                                                        </View>
+                                                    </Pressable>
+                                                    <DateTimePickerModal
+                                                        date={new Date(finalStuffPurchaseDate)}
+                                                        isVisible={showDatePicker}
+                                                        maximumDate={new Date()}
+                                                        mode="date"
+                                                        onCancel={onCancel}
+                                                        // format="DD-MM-YYYY"
+                                                        onConfirm={onConfirmStuffPurchase}
+                                                    />
+                                                </View>
+                                                <View style={styles.listtextboxcontainer}>
+                                                    <Text style={styles.textboxlabel}>Warranty Expiry Date</Text>
+                                                    <Pressable onPress={openDatePicker1}>
+                                                        <View style={styles.listtextbox}>
+                                                            <TextInput editable={false} value={StuffExpiryDate} />
+                                                            <Ripple
+                                                                rippleColor={Color.gray}
+                                                                rippleSize={200}
+                                                                rippleContainerBorderRadius={50}
+                                                                style={styles.calendarbtn}
+                                                                onPress={openDatePicker1}>
+                                                                <AntDesign name="calendar" size={15} color={Color.white} />
+                                                            </Ripple>
+                                                        </View>
+                                                    </Pressable>
+                                                    <DateTimePickerModal
+                                                        date={new Date(finalStuffExpiryDate)}
+                                                        isVisible={showDatePicker1}
+                                                        // minimumDate={new Date()}
+                                                        mode="date"
+                                                        onCancel={onCancel1}
+                                                        // format="DD-MM-YYYY"
+                                                        onConfirm={onConfirmExpiryDate}
+                                                    />
+                                                </View>
+
+                                            </View>
                                         </View>
-                                    </View>
-                                </List.Accordion>
-                            </View>
+                                    </List.Accordion>
+                                </View>
+                            }
                             <View style={styles.ColInput}>
                                 <Text style={styles.labelInput}>Attach Files</Text>
                                 <View style={styles.center}>
@@ -1777,11 +1840,12 @@ const styles = StyleSheet.create({
     },
     categorytextbox1: {
 
-        shadowColor: Color.black,
-        shadowOffset: { height: 0, width: 0 },
-        shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        elevation: Platform.OS === 'android' ? 3 : 3,
+        // shadowColor: Color.black,
+        // shadowOffset: { height: 0, width: 0 },
+        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+        // elevation: Platform.OS === 'android' ? 3 : 3,
+        ...Shadow,
         paddingHorizontal: 10,
         backgroundColor: 'white',
         // borderTopLeftRadius: 10,
@@ -2079,6 +2143,27 @@ const styles = StyleSheet.create({
         marginLeft: 15,
         marginVertical: 4,
         alignContent: 'center',
+    },
+    Textbox1: {
+        alignContent: 'center',
+        backgroundColor: 'white',
+        borderRadius: 10,
+        // shadowColor: Color.black,
+        // shadowOffset: { height: 0, width: 0 },
+        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+        // elevation: Platform.OS === 'android' ? 3 : 3,
+        ...Shadow,
+        paddingHorizontal: 5,
+        fontSize: 14,
+        alignItems: "center",
+        justifyContent: "space-between",
+        flexDirection: "row",
+        fontFamily: 'Poppins-Medium',
+        paddingTop: 0,
+        paddingBottom: 0,
+        width: '95%',
+        color: Color.black,
     },
 });
 

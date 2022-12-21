@@ -170,7 +170,7 @@ const SaveQrCode = ({ navigation, route }) => {
                             <AntDesign name="arrowleft" size={21} color={Color.black} />
                         </Ripple>
                         <View style={styles.icontext}>
-                            <Text style={styles.headertext}>Save to my wardrobe</Text>
+                            <Text style={styles.headertext}>Save Qr Code</Text>
                         </View>
                         <View style={styles.searchicons}>
                             <TouchableOpacity></TouchableOpacity>
@@ -214,13 +214,13 @@ const SaveQrCode = ({ navigation, route }) => {
                                 </View>
                             </View>
                         </View>
-                        <View style={styles.ColInput}>
+                        {/* <View style={styles.ColInput}>
                             <Text style={styles.labelInput}>QR code Type</Text>
                             <TextInput
                                 placeholder="Enter QR code Type"
                                 style={styles.Textbox}
                             />
-                        </View>
+                        </View> */}
                         <View style={styles.ColInput}>
                             <Text style={styles.labelInput}>QR code content</Text>
                             <TextInput

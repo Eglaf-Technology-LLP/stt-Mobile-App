@@ -40,6 +40,7 @@ export const ScanHistoryItem = props => {
 
     const navigation = useNavigation();
     const { item, onPressdelete, onscanClick, onPressedit, onPressShare,selectedelement , SelectedElement} = props;
+    // console.log("SELECTED eLEMEN=>",SelectedElement)
   
     const {
         openPopover,
@@ -53,7 +54,8 @@ export const ScanHistoryItem = props => {
     return (
         <Pressable
             android_ripple={{ color: Color.gray }}
-            onPress={onscanClick}
+            // onPress={onscanClick}
+            onPress={() => { SelectedElement.length > 0 ? selectedelement(item) : onscanClick() }}
             delayLongPress={100}
             onLongPress={()=>{selectedelement(item)}}
             // style={[styles.qrcodemaincontainer,{ backgroundColor: item?.isDeleted===true ? 'lightblue' : 'white'}]}

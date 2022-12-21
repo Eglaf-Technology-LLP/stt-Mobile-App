@@ -78,6 +78,7 @@ const ScanHistory = ({ navigation }) => {
   const [Subitem, setSubitem] = useState(null)
   const [SelectedElement, setSelectedElement] = React.useState([]);
   const [SelectedElementurlandid, setSelectedElementurlandid] = React.useState([]);
+  console.log("setSelectedElementurlandid=>",SelectedElementurlandid.length)
 
   const containerStyle = {
     backgroundColor: 'white',
@@ -185,18 +186,18 @@ const ScanHistory = ({ navigation }) => {
 
   const GetallQrCodeScanhistory = () => {
     if (user !== null && user !== "" && user !== undefined) {
-      console.log("Starttime =", new Date().getMinutes() + 
-      ''+new Date().getSeconds() )
+      console.log("Starttime =", new Date().getMinutes() +
+        '' + new Date().getSeconds())
       setViewLoading(true);
       getallQrCodeScanhistory(user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
           setViewLoading(false);
           if (res.data !== null) {
-            console.log("Endtime =", new Date().getMinutes() + 
-            ''+new Date().getSeconds())
+            console.log("Endtime =", new Date().getMinutes() +
+              '' + new Date().getSeconds())
             let Data = res.data?.sort((a, b) => Date.parse(a?.currentDate) - Date.parse(b?.currentDate)).reverse()
-            console.log("Endtime163 =", new Date().getMinutes() + 
-            ''+new Date().getSeconds())
+            console.log("Endtime163 =", new Date().getMinutes() +
+              '' + new Date().getSeconds())
             setProductData(Data)
 
           }
@@ -333,12 +334,15 @@ const ScanHistory = ({ navigation }) => {
     let CategoryIds = [...SelectedElement]
     let selectedElementurlandid = [...SelectedElementurlandid]
     let test = CategoryIds.includes(item?._id);
+    console.log("test314=>", test)
     if (test === false) {
       CategoryIds.push(item?._id)
       selectedElementurlandid.push(item)
     }
     else {
-      CategoryIds.pop(item?._id)
+      console.log("item?._id=>", item?._id)
+      // CategoryIds.pop(item?._id)
+      CategoryIds = CategoryIds.filter(x => x !== item?._id)
       selectedElementurlandid.pop(item)
     }
     setSelectedElement(CategoryIds)
@@ -399,12 +403,12 @@ const ScanHistory = ({ navigation }) => {
                         </View>
 
                       </View>
-                      <View style={styles.SimilarData}  key={'sub' + i}>
+                      <View style={styles.SimilarData} key={'sub' + i}>
                         {
                           items?.qrCodeScanHistoryList.map((itemhistorydata, index) => (
                             <ScanHistoryItem
-                            tracksViewChanges={false} 
-                            key={'subitem' + index}
+                              tracksViewChanges={false}
+                              key={'subitem' + index}
                               item={itemhistorydata}
                               onPressdelete={() => {
                                 // showModal();

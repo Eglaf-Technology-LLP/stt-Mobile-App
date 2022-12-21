@@ -374,7 +374,7 @@ const ScanDetail = ({ route }) => {
     }
     else{
       ToastAndroid.show("This QrCode ThirdParty QrCode", ToastAndroid.LONG);
-      navigation.navigate('AddNew', { });
+      navigation.navigate('AddNew', {Url,UrlName});
     }
 
   }

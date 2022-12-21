@@ -177,6 +177,7 @@ const Product_Detail = ({ navigation, route }) => {
     }
   };
   const [VideoUrl, setVideoUrl] = useState('')
+  console.log("setVideoUrl=>", VideoUrl)
   const videoPlay = useRef(null);
   const opencertificate = () => {
     setcertificate(!iscertificate);
@@ -303,7 +304,7 @@ const Product_Detail = ({ navigation, route }) => {
     // Linking.openURL('https://stt-temp.eagletechsolutions.uk/',)
   }
   const GotoSaveProduct = (ProductDetail) => {
-    console.log("ProductDetail 306=>" , ProductDetail)
+    console.log("ProductDetail 306=>", ProductDetail)
     navigation.navigate('AddNew', { ProductDetail, SID });
   }
   const Complaintheproduct = () => {
@@ -563,6 +564,14 @@ const Product_Detail = ({ navigation, route }) => {
     return v
 
   }
+  // const onFullScreenChanges = () => {
+
+  // }
+  const VideoUrlEntry = (item) => {
+    let temp = item
+    console.log("temp=>", temp)
+    setVideoUrl(item)
+  }
   const onRefresh = React.useCallback(() => {
     GetProductDetlis(ProductID)
   }, []);
@@ -643,9 +652,9 @@ const Product_Detail = ({ navigation, route }) => {
                       {
 
                         Combinationdetails === null || Combinationdetails === undefined || Combinationdetails === "" ?
-                           articleImage?.map((itemsObj1, index) => (
-                          //   console.log("itemsObj1", itemsObj1),
-                          //   console.log("itemfull", baseURL + itemsObj1.filePath),
+                          articleImage?.map((itemsObj1, index) => (
+                            //   console.log("itemsObj1", itemsObj1),
+                            //   console.log("itemfull", baseURL + itemsObj1.filePath),
                             <View>
                               {
                                 (itemsObj1?.filePath) ?
@@ -1024,7 +1033,7 @@ const Product_Detail = ({ navigation, route }) => {
                                 // onPress={() => toggleHandler(index)}
                                 style={[styles.ExpandBox, styles.mb10, { borderColor: ListDetails?.isDeleted === true ? '#00acac' : Color.black }, { borderWidth: ListDetails?.isDeleted === true ? 2 : 0 }]}
                                 titleStyle={[styles.ExpandTitle, { color: ListDetails?.isDeleted === true ? '#00acac' : Color.black }]}
-                               expanded={ListDetails?.isDeleted === true ? true : false }>
+                                expanded={ListDetails?.isDeleted === true ? true : false}>
                                 {ListDetails.isArticleSegmentImageDisplay === true ?
                                   <View style={styles.center1}>
                                     <Swiper
@@ -1121,13 +1130,13 @@ const Product_Detail = ({ navigation, route }) => {
                                                         />
                                                       </TouchableOpacity>
 
-                                                      <VideoPlayerModal
+                                                      {/* <VideoPlayerModal
                                                         visible={isGreenWashesModal}
                                                         backdropOpacity={0.4}
                                                         isYoutubleLink={VideoUrl.isYouTubeLink}
                                                         onPressclose={GreenWashesModal}
                                                         VedioUrl={{ uri: baseURL + VideoUrl?.filePath }}
-                                                      />
+                                                      /> */}
                                                     </View>
                                                     :
                                                     <View style={styles.width50}>
@@ -1138,7 +1147,8 @@ const Product_Detail = ({ navigation, route }) => {
                                                       </Text>
                                                       <TouchableOpacity
                                                         style={styles.YoutubeModal}
-                                                        onPress={() => { GreenWashesModal(), setVideoUrl(accordionVideotlist) }}>
+                                                        // onPress={() => { GreenWashesModal(), setVideoUrl(accordionVideotlist) }}>
+                                                        onPress={() => { GreenWashesModal(), VideoUrlEntry(accordionVideotlist) }}>
                                                         <Ionicons
                                                           name="ios-logo-youtube"
                                                           size={35}
@@ -1146,18 +1156,36 @@ const Product_Detail = ({ navigation, route }) => {
                                                         />
                                                       </TouchableOpacity>
 
-                                                      <VideoPlayerModal
-                                                        visible={isGreenWashesModal}
+                                                      {/* <VideoPlayerModal
+                                                        visible1={isGreenWashesModal}
                                                         backdropOpacity={0.4}
                                                         isYoutubleLink={VideoUrl.isYouTubeLink}
                                                         onPressclose={GreenWashesModal}
                                                         videoId={getVideoId(VideoUrl.youTubeLink)}
                                                         play={playing}
                                                         onChangeState={onStateChange}
-                                                      />
+                                                        onFullScreenChange={status => console.log("Status=>", status)}
+                                                      /> */}
                                                     </View>
                                                 )) : <></>}
-
+                                            {VideoUrl.isYouTubeLink === false ? <VideoPlayerModal
+                                              visible={isGreenWashesModal}
+                                              backdropOpacity={0.4}
+                                              isYoutubleLink={VideoUrl.isYouTubeLink}
+                                              onPressclose={GreenWashesModal}
+                                              VedioUrl={{ uri: baseURL + VideoUrl?.filePath }}
+                                            />
+                                              : <VideoPlayerModal
+                                                visible1={isGreenWashesModal}
+                                                backdropOpacity={0.4}
+                                                isYoutubleLink={VideoUrl.isYouTubeLink}
+                                                onPressclose={GreenWashesModal}
+                                                videoId={getVideoId(VideoUrl.youTubeLink)}
+                                                play={playing}
+                                                onChangeState={onStateChange}
+                                                onFullScreenChange={status => console.log("Status=>", status)}
+                                              />
+                                            }
                                           </View>
                                         </View>
                                       </List.Accordion>
@@ -1216,7 +1244,7 @@ const Product_Detail = ({ navigation, route }) => {
                                             ListDetails.articleExternalLinkList !== null ?
                                               ListDetails.articleExternalLinkList.map((accordionLinklist) => (
                                                 <View style={styles.LinkContainer}>
-                                                 {accordionLinklist?.name.length>0?<Text style={{ marginHorizontal: 10, color: Color.black, marginBottom: 10 }}>{accordionLinklist?.name}</Text>:<></>} 
+                                                  {accordionLinklist?.name.length > 0 ? <Text style={{ marginHorizontal: 10, color: Color.black, marginBottom: 10 }}>{accordionLinklist?.name}</Text> : <></>}
                                                   <View style={styles.Link}>
                                                     <Pressable
                                                       onPress={() => { handelurl(accordionLinklist.linkURL) }}

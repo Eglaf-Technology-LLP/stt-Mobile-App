@@ -8,7 +8,8 @@ import {
   TextInput,
   SafeAreaView,
   RefreshControl,
-  Pressable
+  Pressable,
+  ToastAndroid
 } from 'react-native';
 // styles
 import MainStyle from '../../Style/Styles';
@@ -155,6 +156,7 @@ const OnchangComment = (e) => {
   }
   const CreateContactAndHelp = () => {
     if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
+      setViewLoading(true)
       console.log("user?.id=>", user?.id)
       let temp = []
       if (HelpImage.length > 0) {
@@ -187,6 +189,7 @@ const OnchangComment = (e) => {
           console.log("res?.data=>45", res?.data)
           if(res?.data?.responseType==="Success"){
             backButtonClick()
+            ToastAndroid.show("Send by email successfully", ToastAndroid.LONG);
           }
         })
         .catch((err) => {

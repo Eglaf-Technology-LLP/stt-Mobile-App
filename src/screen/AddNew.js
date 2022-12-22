@@ -776,6 +776,7 @@ const AddNew = ({ route }) => {
                 "purchaseDate": finalStuffPurchaseDate,
                 "warrantyExpiryDate": new Date(finalStuffExpiryDate),
                 "isAlarmSet": ProductDetails.isAlarmSet,
+                "shortDescription": Url
                 // "isArticleChatDisplay": true,
                 // "isArticleDescriptionDisplay": true,
                 // "isArticleDistanceDisplay": true,

@@ -12,42 +12,42 @@ import { RNCamera } from 'react-native-camera';
 // iconsList
 
 import QRCodeScanner from 'react-native-qrcode-scanner';
-import { createQrCodeScanhistory } from '../app/Api/ScanHistoryApi/api';
+import { createQrCodeScanhistory, getQrcodestring, getProductarticleCombination } from '../app/Api/ScanHistoryApi/api';
 import Loader from '../components/Loader';
 // import Geolocation from '@react-native-community/geolocation';
 import Geolocation from 'react-native-geolocation-service';
 import RNAndroidLocationEnabler from 'react-native-android-location-enabler';
 import { scanImageUploadFile } from '../app/Api/OtherApi/api'
-import {baseURL} from '../../config'
+import { baseURL } from '../../config'
 
 let Sound = require('react-native-sound');
 Sound.setCategory('Playback');
-console.log(" baseURL+'wwwroot/POSAlert.wav",  baseURL+'POSAlert.wav')
+console.log(" baseURL+'wwwroot/POSAlert.wav", baseURL + 'POSAlert.wav')
 let audio = new Sound(
-    // 'https://ttflavours-admin-dev.eagletechsolutions.uk/Alert.wav',
-     baseURL+'beep-01a.mp3',
-    //baseURL+'POSAlert.wav',
-    null,
-    error => {
-        if (error) {
-            console.log('failed to load the sound', error);
-            return;
-        }
-        // if loaded successfully
-        console.log(
-            'duration in seconds: ' +
-            audio.getDuration() +
-            'number of channels: ' +
-            audio.getNumberOfChannels(),
-        );
-    },
+  // 'https://ttflavours-admin-dev.eagletechsolutions.uk/Alert.wav',
+  baseURL + 'beep-01a.mp3',
+  //baseURL+'POSAlert.wav',
+  null,
+  error => {
+    if (error) {
+      console.log('failed to load the sound', error);
+      return;
+    }
+    // if loaded successfully
+    console.log(
+      'duration in seconds: ' +
+      audio.getDuration() +
+      'number of channels: ' +
+      audio.getNumberOfChannels(),
+    );
+  },
 );
 
 const QRCodeScannerScreen = ({ route }) => {
 
   const navigation = useNavigation();
   const { user, auth0Tokeninfo, coustomerSetting } = useSelector(state => state.userReducer);
-   console.log("coustomerSetting=>,", coustomerSetting)
+  console.log("coustomerSetting=>,", coustomerSetting)
   const [openCamera, SetopenCamera] = useState(true)
   let scanner = useRef(null);
   const [isError, SetError] = useState(false)
@@ -56,6 +56,8 @@ const QRCodeScannerScreen = ({ route }) => {
   const [viewLoading, setViewLoading] = useState(false);
   const [showLoading, SetshowLoading] = useState(false)
   const [interval, setintervalobj] = React.useState(null);
+  const [CombinationID, setCombinationID] = React.useState('');
+  const [productID, setproductID] = React.useState('');
   const cameraRef = useRef();
   const backButtonClick = () => {
     navigation.navigate('MyStuff');
@@ -204,16 +206,16 @@ const QRCodeScannerScreen = ({ route }) => {
     }
     else if (coustomerSetting?.qrCodeScanAction === "beep") {
       audio.setVolume(1);
-            audio.play(success => {
-                console.log("success-", success)
-                if (success) {
-                    // setPlaying(false);
-                    console.log('successfully finished playing');
-                } else {
-                    // setPlaying(false);
-                    console.log('playback failed due to audio decoding errors');
-                }
-            });
+      audio.play(success => {
+        console.log("success-", success)
+        if (success) {
+          // setPlaying(false);
+          console.log('successfully finished playing');
+        } else {
+          // setPlaying(false);
+          console.log('playback failed due to audio decoding errors');
+        }
+      });
 
     }
     else if (coustomerSetting?.qrCodeScanAction === "mute") {
@@ -253,12 +255,125 @@ const QRCodeScannerScreen = ({ route }) => {
       // navigation.navigate('ScanDetail', { Url,ProductID,Qrcodetype,QrcodeCombinationORdetails})
       // CreateQrCodeScanhistory(ProductID, Qrcodetype, QrcodeCombinationORdetails, Url)
       getOneTimeLocation(ProductID, Qrcodetype, QrcodeCombinationORdetails, Url, data1)
+      if (maptarget === "article") {
+        if (render === "details") {
+          console.log("146")
+          setproductID(mapId)
+          setMapId(mapId)
+        }
+        else if (render === "Combination") {
+          setMapId(mapId)
+          console.log("150")
+          GetProductarticleCombinations(mapId)
+        }
+      }
+      else if (maptarget === "product") {
+        setMapId(mapId)
+        console.log("155")
+        getProductid(mapId)
+      }
+      else {
+        console.log("158")
+        setMapId(mapId)
+        setproductID('')
+        setViewLoading(false)
+      }
     }
     else {
       SetopenCamera(true)
       setViewLoading(false)
       Alert.alert("Qr Code Data Empty !")
       navigation.navigate('MyHomes')
+    }
+  }
+  const GetProductarticleCombinations = (targetId) => {
+    if (targetId !== null && targetId !== "" && targetId !== undefined) {
+      setViewLoading(true)
+      getProductarticleCombination(targetId, auth0Tokeninfo?.accessToken)
+        .then((res) => {
+          console.log("ScenData Combination ", res.data)
+          if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
+            setproductID(res.data?.articleID)
+            setCombinationID(res.data?._id)
+          }
+          else {
+            setproductID("");
+          }
+          setViewLoading(false)
+
+        })
+        .catch((err) => {
+          console.log(err)
+          setViewLoading(false)
+        })
+    }
+
+
+  }
+  const getProductid = (targetId) => {
+    console.log("targetId = ", targetId)
+    if (targetId !== null && targetId !== "" && targetId !== undefined) {
+      setViewLoading(true)
+      getQrcodestring(targetId, auth0Tokeninfo?.accessToken)
+        .then((res) => {
+          console.log("ScenData Product", res.data)
+          console.log("res.data?.targetType", res.data?.targetType)
+          if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
+            if (res.data?.targetType === "productqrcode") {
+              setproductID(res?.data?.mainTargetID);
+              setViewLoading(false)
+            }
+            else if (res.data?.targetType === "productqrcodeattributes") {
+              console.log("res.data?.targetType = 197", res.data?.targetType)
+              GetProductarticleCombinations(res?.data?.targetID)
+            }
+            else {
+              setViewLoading(false)
+              setproductID('')
+            }
+
+          }
+          else {
+            setproductID('')
+          }
+
+        })
+        .catch((err) => {
+          console.log(err)
+          setproductID('');
+        })
+    }
+
+  }
+  const onOpen = (Url, SID, ScanImage) => {
+    if (coustomerSetting?.isScanUrlOpen === false) {
+      navigation.navigate('ScanDetail', { Url, SID, ScanImage })
+    }
+    else {
+      if (mapID !== null && mapID !== undefined && mapID !== "") {
+        if (productID !== null && productID !== "" && productID !== undefined) {
+          let ProductID = productID;
+          let combinationID = CombinationID;
+          let url = Url
+          console.log("ProductID=>302", ProductID)
+          console.log("combinationID=>325", combinationID)
+          navigation.navigate('Product_Detail', { ProductID, combinationID, url, SID })
+        }
+        else {
+          let ProductID = null;
+          let url = Url
+          let combinationID = CombinationID;
+          navigation.navigate('Product_Detail', { ProductID, combinationID, url, SID })
+        }
+      }
+      else {
+        if (Url.slice(0, 4) === 'http') {
+          Linking.openURL(Url);
+        }
+        else {
+          Linking.openURL("https://" + Url)
+        }
+      }
     }
   }
 
@@ -310,12 +425,27 @@ const QRCodeScannerScreen = ({ route }) => {
             if (data1 !== null && data1 !== "" &&
               data1 !== undefined && res.data?._id !== null &&
               res.data?._id !== undefined && res.data?._id !== "") {
-              fileUploadScanPost(SID, data1, Url)
+              // fileUploadScanPost(SID, data1, Url)
+              // onOpen(Url, SID, ScanImage)
+              navigation.navigate('ScanDetail', { Url, SID, ScanImage })
+              // if (coustomerSetting === false) {
+              //   navigation.navigate('ScanDetail', { Url, SID, ScanImage })
+              // }
+              // else {
+              //   onOpen(Url, SID, ScanImage)
+              // }
             }
             else {
               setViewLoading(false)
               SetopenCamera(true)
               navigation.navigate('ScanDetail', { Url, SID, ScanImage })
+              // onOpen(Url, SID, ScanImage)
+              // if (coustomerSetting === false) {
+              //   navigation.navigate('ScanDetail', { Url, SID, ScanImage })
+              // }
+              // else {
+              //   onOpen(Url)
+              // }
             }
           }
           else {
@@ -368,7 +498,13 @@ const QRCodeScannerScreen = ({ route }) => {
         if (res?.data.responseType === 'Success') {
           let ScanImage = ScanImageObj?.uri;
           // console.log("ScanImage=>",ScanImage)
-          navigation.navigate('ScanDetail', { Url, SID, ScanImage })
+          if (coustomerSetting === false) {
+            navigation.navigate('ScanDetail', { Url, SID, ScanImage })
+          }
+          else {
+            navigation.navigate('ScanDetail', { Url, SID, ScanImage })
+          }
+          // navigation.navigate('ScanDetail', { Url, SID, ScanImage })
         }
       });
   }

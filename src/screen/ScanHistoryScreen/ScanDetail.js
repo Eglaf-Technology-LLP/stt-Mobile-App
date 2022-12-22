@@ -81,6 +81,7 @@ const ScanDetail = ({ route }) => {
   const [Qrcodestringdetails, setQrcodestringdetails] = React.useState(null);
   const [CombinationID, setCombinationID] = React.useState('');
   const [productID, setproductID] = React.useState('');
+  console.log("setproductID=>", mapID)
   const [mapID, setMapId] = useState('')
   console.log("setMapId=>", mapID)
   const [viewLoading, setViewLoading] = useState(false);
@@ -342,7 +343,7 @@ const ScanDetail = ({ route }) => {
         let ProductID = null;
         let url = Url
         let combinationID = CombinationID;
-        navigation.navigate('Product_Detail', { ProductID, combinationID, url })
+        navigation.navigate('Product_Detail', { ProductID, combinationID, url,SID })
       }
     }
     else {

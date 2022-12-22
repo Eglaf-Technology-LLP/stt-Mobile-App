@@ -42,8 +42,8 @@ import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { deleteQrcode, getallQrCodeType, getMyQrcode } from '../../app/Api/QrCodeApi/api';
-// import Clipboard from '@react-native-clipboard/clipboard';
-// import Clipboard from '@react-native-community/clipboard'
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
 import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
 import moment from 'moment';
@@ -312,7 +312,7 @@ const MyQRCode = ({ route }) => {
     Clipboard.setString(url);
     ToastAndroid.show("QRCode Url Copied to Clipboard", ToastAndroid.LONG);
     // Clipboard.setString('')
-    
+
   };
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
@@ -536,6 +536,8 @@ const MyQRCode = ({ route }) => {
           </Modal>
         </View>
       </ScrollView>
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView>
   );
 };

@@ -15,13 +15,9 @@ import {
     RefreshControl,
     Alert,
 } from 'react-native';
-import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
-import Feather from 'react-native-vector-icons/Feather';
+
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import Entypo from 'react-native-vector-icons/Entypo';
 import Ripple from 'react-native-material-ripple';
-import { SliderBox } from 'react-native-image-slider-box';
 import { Color, Shadow, SIZES } from '../constants/Constants';
 import { useSelector } from 'react-redux'
 import { ScrollView } from 'react-native-gesture-handler';
@@ -34,6 +30,9 @@ import Loader from '../components/Loader';
 // styles
 import MainStyle from '../Style/Styles';
 import { getallchatlist, deleteChat, isReadMessege } from '../app/Api/ChatApi/api';
+import MainTabScreen from '../appnavigation/MainTabScreen';
+import { Height } from '../components/Height';
+
 const wait = timeout => {
     return new Promise(resolve => setTimeout(resolve, timeout));
 };
@@ -211,6 +210,8 @@ const Notification = ({ route }) => {
                     </View>
                 </View>
             </Modal>
+            <Height height={50} />
+            <MainTabScreen active='home' />
         </SafeAreaView>
     );
 };

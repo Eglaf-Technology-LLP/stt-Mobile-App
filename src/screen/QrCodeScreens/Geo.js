@@ -20,13 +20,10 @@ import { Color, Shadow, SIZES } from '../../constants/Constants';
 // components
 import { LeftIconButton, TextButton } from '../../components/Button';
 // iconsList
-import Entypo from 'react-native-vector-icons/Entypo';
-import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
 
 const Geo = ({ navigation }) => {
   const backButtonClick = () => {
@@ -113,6 +110,8 @@ const Geo = ({ navigation }) => {
           </View>
         </View>
       </ScrollView>
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView>
   );
 };
@@ -183,7 +182,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   buttonContainer3: {
-   marginHorizontal: 7,
+    marginHorizontal: 7,
   },
   ColInput1: {
     alignItems: 'center',
@@ -236,13 +235,13 @@ const styles = StyleSheet.create({
     // color: Color.black,
     marginHorizontal: 10,
     marginVertical: 5,
-    backgroundColor:Color.white,
+    backgroundColor: Color.white,
     borderRadius: 10,
-  ...Shadow,
+    ...Shadow,
     paddingHorizontal: 10,
     fontSize: 14,
-    lineHeight:20,
-    paddingVertical:Platform.OS === 'android' ? 10 : 15,
+    lineHeight: 20,
+    paddingVertical: Platform.OS === 'android' ? 10 : 15,
     fontFamily: 'Poppins-Medium',
     width: '95%',
   },

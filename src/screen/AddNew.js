@@ -66,6 +66,8 @@ import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
 import { updateQrCodeScanHistoryIsWishList } from '../app/Api/ScanHistoryApi/api';
 import { set } from 'react-native-reanimated';
+import MainTabScreen from '../appnavigation/MainTabScreen';
+import { Height } from '../components/Height';
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const AddNew = ({ route }) => {
@@ -1086,9 +1088,9 @@ const AddNew = ({ route }) => {
                         </Ripple>
                         <View style={styles.icontext}>
                             {Url?.length > 0 || UrlName?.length > 0 ?
-                              ProductID !== null && ProductID !== undefined && ProductID !== '' ?
-                              <Text style={styles.headertext}>Update Qr Code</Text>
-                               : <Text style={styles.headertext}>Save Qr Code</Text>
+                                ProductID !== null && ProductID !== undefined && ProductID !== '' ?
+                                    <Text style={styles.headertext}>Update Qr Code</Text>
+                                    : <Text style={styles.headertext}>Save Qr Code</Text>
                                 :
                                 ProductID !== null && ProductID !== undefined && ProductID !== '' ?
                                     <Text style={styles.headertext}>Update to My Wallet</Text>
@@ -1680,6 +1682,8 @@ const AddNew = ({ route }) => {
                 </View>
             </BottomSheet>
             {/* endBottomSheet */}
+            <Height height={50} />
+            <MainTabScreen active='home' />
         </SafeAreaView>
     );
 };

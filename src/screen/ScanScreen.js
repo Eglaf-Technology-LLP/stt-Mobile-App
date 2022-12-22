@@ -7,7 +7,8 @@ import {
   SafeAreaView,
   Dimensions,
 } from 'react-native';
-import { ScrollView } from 'react-native-gesture-handler';
+import MainTabScreen from '../appnavigation/MainTabScreen';
+import { Height } from '../components/Height';
 
 // styles
 import MainStyle from '../Style/Styles';
@@ -26,7 +27,7 @@ const ScanScreen = ({ navigation }) => {
   //   });
   // }, [navigation]);
   const Scan = () => {
-    navigation.navigate('Cameras');
+    navigation.navigate('QRCodeScannerScreen');
   };
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
@@ -74,6 +75,8 @@ const ScanScreen = ({ navigation }) => {
           </View>
         </View>
       </View>
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView>
   );
 };

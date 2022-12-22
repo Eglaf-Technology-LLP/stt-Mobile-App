@@ -16,8 +16,6 @@ import {
 // styles
 import MainStyle from '../../Style/Styles';
 import { ScrollView } from 'react-native-gesture-handler';
-import { Button } from 'react-native-paper';
-import Modal from 'react-native-modal';
 import Ripple from 'react-native-material-ripple';
 import { Dropdown } from 'react-native-element-dropdown';
 import CheckBox from '@react-native-community/checkbox';
@@ -25,19 +23,17 @@ import CheckBox from '@react-native-community/checkbox';
 import { Color, Shadow, SIZES } from '../../constants/Constants';
 // components
 import { LeftIconButton, TextButton } from '../../components/Button';
-
 import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
-
 import { getQrcodestring, qrcodeTypesave, updateqrcodeTypestring, getallWifiType, qrcodeTypeUpdate } from '../../app/Api/QrCodeApi/api';
 import { baseURL } from '../../../config';
 import moment from 'moment';
 import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
-
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
 const Wifi = ({ route }) => {
   const { items } = route.params;
   const navigation = useNavigation();
@@ -473,7 +469,7 @@ const Wifi = ({ route }) => {
               {WifiPasswordError.length > 0 && <Text style={{ color: "red" }}>{WifiPasswordError}</Text>}
               <View style={styles.container}>
                 <Dropdown
-                  style={[styles.Textbox,{paddingVertical:10}]}
+                  style={[styles.Textbox, { paddingVertical: 10 }]}
                   // style={[styles.dropdown, isFocus && {borderColor: 'blue'}]}
                   placeholderStyle={styles.placeholderStyle}
                   selectedTextStyle={styles.selectedTextStyle}
@@ -606,6 +602,8 @@ const Wifi = ({ route }) => {
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView>
   );
 };
@@ -652,7 +650,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
-   ...Shadow,
+    ...Shadow,
     paddingLeft: 10,
     paddingRight: 10,
     paddingVertical: 10,
@@ -732,13 +730,13 @@ const styles = StyleSheet.create({
     // color: Color.black,
     marginHorizontal: 10,
     marginVertical: 5,
-    backgroundColor:Color.white,
+    backgroundColor: Color.white,
     borderRadius: 10,
-  ...Shadow,
+    ...Shadow,
     paddingHorizontal: 10,
     fontSize: 14,
-    lineHeight:20,
-    paddingVertical:Platform.OS === 'android' ? 10 : 15,
+    lineHeight: 20,
+    paddingVertical: Platform.OS === 'android' ? 10 : 15,
     fontFamily: 'Poppins-Medium',
     width: '95%',
   },

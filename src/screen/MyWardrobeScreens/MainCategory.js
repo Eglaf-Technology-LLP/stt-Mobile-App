@@ -38,6 +38,10 @@ import { useSelector } from 'react-redux';
 import { deletemystuff, updatemyMyWishList } from '../../app/Api/MyStuffApi/api';
 import { walletproductdetails } from '../../app/Api/MyWardrobApi/api';
 import Loader from '../../components/Loader';
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
+
+
 const MainCategory = ({ route }) => {
   const navigation = useNavigation();
   const backButtonClick = () => {
@@ -383,6 +387,8 @@ const MainCategory = ({ route }) => {
         }}>
         {SnackbarMessage}
       </Snackbar>
+      <Height height={50} />
+      <MainTabScreen active='wallet' />
     </SafeAreaView>
   );
 };

@@ -57,7 +57,10 @@ import ImageView from "react-native-image-viewing";
 import { baseURL } from "../../../config";
 import QRCode from 'react-native-qrcode-svg';
 // import RNFetchBlob from 'rn-fetch-blob';
-import { getQrcodestring } from "../../app/Api/QrCodeApi/api"
+import { getQrcodestring } from "../../app/Api/QrCodeApi/api";
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
+
 const Mystuff_Detail = ({ route }) => {
     const [ProductID, setProductID] = useState(route.params.ProductID);
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
@@ -808,7 +811,8 @@ const Mystuff_Detail = ({ route }) => {
                 }}>
                 {SnackbarMessage}
             </Snackbar>
-
+            <Height height={50} />
+            <MainTabScreen active='home' />
         </SafeAreaView >
     );
 };

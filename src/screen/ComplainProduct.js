@@ -16,7 +16,8 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import { useNavigation } from '@react-navigation/native';
 import { LeftIconButton } from '../components/Button';
 import { useSelector } from 'react-redux'
-import config from '../../config';
+import MainTabScreen from '../appnavigation/MainTabScreen';
+import { Height } from '../components/Height';
 import Loader from '../components/Loader';
 import { baseURL } from '../../config'
 import { createchat, getroomid } from '../app/Api/ChatApi/api';
@@ -164,7 +165,7 @@ const ComplainProduct = ({ route, navigation }) => {
               <TextInput
                 multiline={true}
                 // numberOfLines={5}
-                style={{ textAlignVertical: 'top', fontSize: 18,minHeight:Platform.OS === 'ios' ? 100 :100 }}
+                style={{ textAlignVertical: 'top', fontSize: 18, minHeight: Platform.OS === 'ios' ? 100 : 100 }}
                 underlineColorAndroid="transparent"
                 placeholder="Write about the product"
                 placeholderTextColor="grey"
@@ -190,6 +191,8 @@ const ComplainProduct = ({ route, navigation }) => {
           </View>
         </View>
       </ScrollView>
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </View>
   );
 };

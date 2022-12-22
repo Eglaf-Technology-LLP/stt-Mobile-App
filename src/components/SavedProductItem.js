@@ -321,7 +321,7 @@ export const MyReminderItem = props => {
             <Text style={styles.subtitletext}> {moment(item.alarmDate).format('DD-MM-YYYY')}</Text>
           </Text>
           <Text style={styles.subtitle1}>Time :
-            <Text style={styles.subtitletext}>{moment(item?.alarmTime).format('HH:mm AM')}</Text>
+            <Text style={styles.subtitletext}>{moment(item?.alarmTime).format('hh:mm A')}</Text>
           </Text>
           {/* <Text style={styles.subtitle1}> */}
 

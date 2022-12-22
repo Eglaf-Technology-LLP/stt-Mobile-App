@@ -33,6 +33,10 @@ import Loader from '../../components/Loader';
 import { deleteCategory, updateCategory } from '../../app/Api/CategoryApi/api';
 import { useNavigation } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
+
+
 const EditCategory = ({ route }) => {
   const navigation = useNavigation();
 
@@ -399,7 +403,7 @@ const EditCategory = ({ route }) => {
                 <Text style={styles.Wtext}>{categoryName.charAt(0).toUpperCase()}</Text>
               </View>
               <TextInput style={styles.Wifetext}
-              multiline={true}
+                multiline={true}
                 value={categoryName}
                 onChangeText={(e) => { onChangeMaincategory(e) }}
               />
@@ -414,8 +418,8 @@ const EditCategory = ({ route }) => {
                 <View style={styles.row3} key={item._id}>
                   <View style={styles.row1}>
                     <TextInput
-                    multiline={true}
-                    style={styles.WifeSubtext}
+                      multiline={true}
+                      style={styles.WifeSubtext}
                       value={item.name}
                       onChangeText={(e) => { onChangeSubcategory(e, item._id) }} />
                     {/* {item.name}</Text> */}
@@ -482,6 +486,8 @@ const EditCategory = ({ route }) => {
           {SnackbarMessage}
         </Snackbar>
       </ScrollView>
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView>
   );
 };
@@ -498,7 +504,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
-   ...Shadow,
+    ...Shadow,
     paddingLeft: 10,
     paddingRight: 10,
     paddingVertical: 10,
@@ -577,8 +583,8 @@ const styles = StyleSheet.create({
   },
   Textbox1: {
     borderBottomWidth: 0.5,
-    marginVertical: Platform.OS === 'android' ? 20 :0,
-    paddingVertical: Platform.OS === 'android' ? 5 :15,
+    marginVertical: Platform.OS === 'android' ? 20 : 0,
+    paddingVertical: Platform.OS === 'android' ? 5 : 15,
   },
   addmancategory1: {
     width: '20%',
@@ -598,14 +604,14 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     color: Color.themeblack,
     marginLeft: 20,
-    width:'80%',
+    width: '80%',
   },
   Wifetext: {
     fontSize: SIZES.font20,
     // paddingVertical: Platform.OS === 'android' ? 15 :15,
     color: Color.green,
     marginLeft: 10,
-    width:'65%',
+    width: '65%',
   },
   addmancategory: {
     backgroundColor: '#C0C0C0',
@@ -631,7 +637,7 @@ const styles = StyleSheet.create({
   row1: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: Platform.OS === 'android' ? 5 :20,
+    paddingVertical: Platform.OS === 'android' ? 5 : 20,
   },
   row: {
     paddingHorizontal: 15,

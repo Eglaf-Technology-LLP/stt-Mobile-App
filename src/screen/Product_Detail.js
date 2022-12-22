@@ -32,7 +32,8 @@ import Swiper from 'react-native-swiper';
 import { Dropdown } from 'react-native-element-dropdown';
 import Modal from 'react-native-modal';
 import { List, Surface, Card } from 'react-native-paper';
-import YoutubePlayer from 'react-native-youtube-iframe';
+import MainTabScreen from '../appnavigation/MainTabScreen';
+import { Height } from '../components/Height';
 // Styles
 import MainStyle from '../Style/Styles';
 // Constants
@@ -1541,7 +1542,8 @@ const Product_Detail = ({ navigation, route }) => {
           </View>
         </View>
       </Modal>
-
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView >
 
   );

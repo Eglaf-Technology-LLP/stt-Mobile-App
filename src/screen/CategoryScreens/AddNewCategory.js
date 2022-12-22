@@ -23,11 +23,14 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import { LeftIconButton } from '../../components/Button';
 
 import Ripple from 'react-native-material-ripple';
-import { Color, Shadow, SIZES  } from '../../constants/Constants';
+import { Color, Shadow, SIZES } from '../../constants/Constants';
 import config from '../../../config';
 import Loader from '../../components/Loader';
 import { useSelector } from 'react-redux';
 import { checktegory, createCategory } from '../../app/Api/CategoryApi/api';
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
+
 const AddNewCategory = ({ route }) => {
   const navigation = useNavigation();
 
@@ -50,8 +53,8 @@ const AddNewCategory = ({ route }) => {
     //   setMainCategoryError('Can not write more than 30 words');
     // }
     // else {
-      setMainCategoryError('');
-      setMainCategory(event);
+    setMainCategoryError('');
+    setMainCategory(event);
     // }
   }
   const SubCategoryremoveClick = (i) => {
@@ -65,17 +68,17 @@ const AddNewCategory = ({ route }) => {
     //   setSubCategoryAddtimeError('Can not write more than 30 words');
     // }
     // else {
-      setSubCategoryAddtimeError('');
-      let subcategorylistnewTemp = [...subcategorylistnew];
-      subcategorylistnewTemp[i] = event.nativeEvent.text;
-      setsubcategorylistnew(subcategorylistnewTemp);
-      const unique = [...new Set(subcategorylistnewTemp)];
-      if (subcategorylistnewTemp.length === unique.length) {
-        setisSubcategoryMaltiple(false);
-      }
-      else {
-        setisSubcategoryMaltiple(true);
-      }
+    setSubCategoryAddtimeError('');
+    let subcategorylistnewTemp = [...subcategorylistnew];
+    subcategorylistnewTemp[i] = event.nativeEvent.text;
+    setsubcategorylistnew(subcategorylistnewTemp);
+    const unique = [...new Set(subcategorylistnewTemp)];
+    if (subcategorylistnewTemp.length === unique.length) {
+      setisSubcategoryMaltiple(false);
+    }
+    else {
+      setisSubcategoryMaltiple(true);
+    }
     // }
   }
   const createSubCategoryUI = () => {
@@ -90,7 +93,7 @@ const AddNewCategory = ({ route }) => {
             placeholderTextColor={Color.gray}
             onChange={SubCategoryhandleChange(i)}
           />
-         <Text style={{ textAlign: "right", marginRight: 10, color: Color.red, fontSize: 11,fontFamily:'Poppins-Medium' }}>{el.length}/30</Text>
+          <Text style={{ textAlign: "right", marginRight: 10, color: Color.red, fontSize: 11, fontFamily: 'Poppins-Medium' }}>{el.length}/30</Text>
         </View>
         {
           i > 0 ?
@@ -299,10 +302,10 @@ const AddNewCategory = ({ route }) => {
                   onChangeText={(e) => { onChangeMaincategory(e) }}
                   onPress={MainCategoryError => setMainCategoryError("")}
                 />
-                <Text style={{ textAlign: "right", marginRight: 10, color: Color.red, fontSize: 11,fontFamily:'Poppins-Medium'  }}>{MainCategory.length}/30</Text>
+                <Text style={{ textAlign: "right", marginRight: 10, color: Color.red, fontSize: 11, fontFamily: 'Poppins-Medium' }}>{MainCategory.length}/30</Text>
                 {MainCategoryError.length > 0 &&
-                  <Text style={{ color: 'red', marginLeft: 6,fontSize:11,position:'absolute',bottom:2 }}>{MainCategoryError}</Text>}
-              
+                  <Text style={{ color: 'red', marginLeft: 6, fontSize: 11, position: 'absolute', bottom: 2 }}>{MainCategoryError}</Text>}
+
               </View>
             </View>
             <View styles={styles.ColInput}>
@@ -320,7 +323,7 @@ const AddNewCategory = ({ route }) => {
                     : <></>
                 }
                 {SubCategoryAddtimeError.length > 0 &&
-                  <Text style={{color: 'red', marginLeft: 6,fontSize:11,position:'absolute',bottom:2 }}>{SubCategoryAddtimeError}</Text>}
+                  <Text style={{ color: 'red', marginLeft: 6, fontSize: 11, position: 'absolute', bottom: 2 }}>{SubCategoryAddtimeError}</Text>}
               </View>
 
             </View>
@@ -347,21 +350,23 @@ const AddNewCategory = ({ route }) => {
           </View>
         </View>
       </ScrollView>
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView>
   );
 };
 const styles = StyleSheet.create({
-  erorcontainer:{
+  erorcontainer: {
   },
   categorytextbox: {
     marginVertical: 5,
-    backgroundColor:Color.white,
+    backgroundColor: Color.white,
     borderRadius: 10,
-  ...Shadow,
+    ...Shadow,
     paddingHorizontal: 10,
     fontSize: 14,
-    lineHeight:20,
-    paddingVertical:Platform.OS === 'android' ? 10 : 15,
+    lineHeight: 20,
+    paddingVertical: Platform.OS === 'android' ? 10 : 15,
     fontFamily: 'Poppins-Medium',
   },
   btnrow: {
@@ -441,7 +446,7 @@ const styles = StyleSheet.create({
     width: 35,
     ...Shadow,
     borderRadius: 4,
-    marginBottom:20,
+    marginBottom: 20,
   },
 
   labelInput: {

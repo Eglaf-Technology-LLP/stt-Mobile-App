@@ -1,4 +1,4 @@
-import React, { useState, useEffect , useRef} from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   StyleSheet,
   View,
@@ -15,18 +15,14 @@ import {
 // styles
 import MainStyle from '../../Style/Styles';
 import { ScrollView } from 'react-native-gesture-handler';
-import { Button } from 'react-native-paper';
-import Modal from 'react-native-modal';
 import Ripple from 'react-native-material-ripple';
 // Constants
 import { Color, Shadow, SIZES } from '../../constants/Constants';
 // components
 import { LeftIconButton, TextButton } from '../../components/Button';
 // iconsList
-import Entypo from 'react-native-vector-icons/Entypo';
 import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { getQrcodestring, qrcodeTypesave, updateqrcodeTypestring, qrcodeTypeUpdate } from '../../app/Api/QrCodeApi/api';
@@ -34,6 +30,10 @@ import { baseURL } from '../../../config';
 import moment from 'moment';
 import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
+
+
 const TextPage = ({ route }) => {
   const { items } = route.params;
   const navigation = useNavigation();
@@ -531,6 +531,8 @@ const TextPage = ({ route }) => {
               : <></>}
         </View>
       </ScrollView>
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView>
   );
 };
@@ -546,32 +548,16 @@ const styles = StyleSheet.create({
     lineHeight: 28,
   },
   textArea: {
-    // backgroundColor: 'white',
-    // fontSize: 16,
-    // fontFamily: 'Poppins-Medium',
-    // borderRadius: 10,
-    // alignSelf: "center",
-    // paddingHorizontal: 10,
-    // paddingHorizontal: 10,
-    // alignItems: 'flex-start',
-    // textAlignVertical: 'top',
-
-    // shadowColor: Color.black,
-    // shadowOffset: { height: 0, width: 0 },
-    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    // elevation: Platform.OS === 'android' ? 3 : 3,
-    // width: '95%',
     alignSelf: 'center',
     width: '95%',
     marginVertical: 5,
-    backgroundColor:Color.white,
+    backgroundColor: Color.white,
     borderRadius: 10,
-  ...Shadow,
+    ...Shadow,
     paddingHorizontal: 10,
     fontSize: 14,
-    lineHeight:20,
-    minHeight:Platform.OS === 'android' ? 100 : 100,
+    lineHeight: 20,
+    minHeight: Platform.OS === 'android' ? 100 : 100,
     fontFamily: 'Poppins-Medium',
   },
   ColInput: {
@@ -668,13 +654,13 @@ const styles = StyleSheet.create({
     // width: '95%',
     marginHorizontal: 10,
     marginVertical: 5,
-    backgroundColor:Color.white,
+    backgroundColor: Color.white,
     borderRadius: 10,
-  ...Shadow,
+    ...Shadow,
     paddingHorizontal: 10,
     fontSize: 14,
-    lineHeight:20,
-    paddingVertical:Platform.OS === 'android' ? 10 : 15,
+    lineHeight: 20,
+    paddingVertical: Platform.OS === 'android' ? 10 : 15,
     fontFamily: 'Poppins-Medium',
     width: '95%',
   },

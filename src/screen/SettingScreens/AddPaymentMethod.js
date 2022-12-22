@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   StyleSheet,
   View,
@@ -10,22 +10,19 @@ import {
 } from 'react-native';
 // styles
 import MainStyle from '../../Style/Styles';
-import {ScrollView} from 'react-native-gesture-handler';
-import {Button} from 'react-native-paper';
-import Modal from 'react-native-modal';
+import { ScrollView } from 'react-native-gesture-handler';
 import Ripple from 'react-native-material-ripple';
 // Constants
-import {Color, SIZES} from '../../constants/Constants';
+import { Color, SIZES } from '../../constants/Constants';
 // components
-import {LeftIconButton, TextButton} from '../../components/Button';
+import { LeftIconButton, TextButton } from '../../components/Button';
 // iconsList
-import Entypo from 'react-native-vector-icons/Entypo';
-import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
-
 import CheckBox from '@react-native-community/checkbox';
-const AddPaymentMethod = ({navigation}) => {
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
+
+const AddPaymentMethod = ({ navigation }) => {
   const backButtonClick = () => {
     navigation.goBack()
   }
@@ -72,7 +69,7 @@ const AddPaymentMethod = ({navigation}) => {
           </View>
           <View style={styles.checkboxcontainer}>
             <CheckBox
-              tintColors={{true: Color.themeColor}}
+              tintColors={{ true: Color.themeColor }}
               disabled={false}
               value={toggleCheckBox}
               onValueChange={newValue => setToggleCheckBox(newValue)}
@@ -91,6 +88,8 @@ const AddPaymentMethod = ({navigation}) => {
           </View>
         </View>
       </ScrollView>
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView>
   );
 };
@@ -192,7 +191,7 @@ const styles = StyleSheet.create({
   Textbox: {
     paddingHorizontal: 10,
     alignContent: 'center',
-    alignSelf:'center',
+    alignSelf: 'center',
     backgroundColor: 'white',
     borderRadius: 6,
     shadowColor: Color.black,

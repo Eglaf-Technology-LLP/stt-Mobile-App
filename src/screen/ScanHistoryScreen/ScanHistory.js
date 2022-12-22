@@ -50,7 +50,8 @@ import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { baseURL } from '../../../config';
 import moment from 'moment';
-
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
 import { Buffer } from 'buffer';
 // const utf8 = require('utf8');
 // let binaryToBase64 = require('binaryToBase64');
@@ -78,7 +79,7 @@ const ScanHistory = ({ navigation }) => {
   const [Subitem, setSubitem] = useState(null)
   const [SelectedElement, setSelectedElement] = React.useState([]);
   const [SelectedElementurlandid, setSelectedElementurlandid] = React.useState([]);
-  console.log("setSelectedElementurlandid=>",SelectedElementurlandid.length)
+  console.log("setSelectedElementurlandid=>", SelectedElementurlandid.length)
 
   const containerStyle = {
     backgroundColor: 'white',
@@ -303,7 +304,8 @@ const ScanHistory = ({ navigation }) => {
     let Url = items?.url;
     let SID = items?._id;
     let UrlName = items?.historyName
-    let ScanImage = baseURL + items?.scanImage
+    // let ScanImage = baseURL + items?.scanImage
+    let ScanImage = '';
     navigation.navigate('ScanDetail', { SID: SID, Url: Url, UrlName: UrlName, ScanImage: ScanImage });
   }
 
@@ -535,7 +537,8 @@ const ScanHistory = ({ navigation }) => {
           </View>
         </View>
       </Modal>
-
+      <Height height={50} />
+      <MainTabScreen active='home' />
       {/* Endmodal */}
     </SafeAreaView>
   );

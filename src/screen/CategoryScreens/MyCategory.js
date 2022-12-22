@@ -34,6 +34,8 @@ import { Color, Shadow, SIZES } from '../../constants/Constants';
 import Loader from '../../components/Loader';
 import config from '../../../config';
 import { deleteallCategory, getallCategory, getallCategorywithsubCategory } from '../../app/Api/CategoryApi/api';
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
 
 const MyCategory = ({ route }) => {
   const navigation = useNavigation();
@@ -270,7 +272,7 @@ const MyCategory = ({ route }) => {
                         title="Edit"
                         style={styles.sidebarItem}>
                         <View style={{ flex: 1 }}>
-                          <ScrollView style={{flex:1,flexGrow:1, height: 300, zIndex: 1 }} >
+                          <ScrollView style={{ flex: 1, flexGrow: 1, height: 300, zIndex: 1 }} >
                             {
                               CategoryList.length > 0 ?
                                 CategoryList.map((item, i) => (
@@ -361,6 +363,8 @@ const MyCategory = ({ route }) => {
         }}>
         {SnackbarMessage}
       </Snackbar>
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView >
 
 

@@ -11,20 +11,15 @@ import {
 // styles
 import MainStyle from '../../Style/Styles';
 import { ScrollView } from 'react-native-gesture-handler';
-import { Button } from 'react-native-paper';
-import Modal from 'react-native-modal';
 import Ripple from 'react-native-material-ripple';
 // Constants
 import { Color, Shadow, SIZES } from '../../constants/Constants';
 // components
 import { LeftIconButton, TextButton } from '../../components/Button';
 // iconsList
-import Entypo from 'react-native-vector-icons/Entypo';
-import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
 
 const SmartApp = ({ navigation }) => {
   const backButtonClick = () => {
@@ -117,6 +112,9 @@ const SmartApp = ({ navigation }) => {
           </View>
         </View>
       </ScrollView>
+
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView>
   );
 };
@@ -142,13 +140,13 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     width: '95%',
     marginVertical: 5,
-    backgroundColor:Color.white,
+    backgroundColor: Color.white,
     borderRadius: 10,
-  ...Shadow,
+    ...Shadow,
     paddingHorizontal: 10,
     fontSize: 14,
-    lineHeight:20,
-    minHeight:Platform.OS === 'android' ? 100 : 100,
+    lineHeight: 20,
+    minHeight: Platform.OS === 'android' ? 100 : 100,
     fontFamily: 'Poppins-Medium',
   },
   ColInput: {
@@ -170,7 +168,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
-   ...Shadow,
+    ...Shadow,
     paddingLeft: 10,
     paddingRight: 10,
     paddingVertical: 10,
@@ -194,7 +192,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 8,
-   ...Shadow,
+    ...Shadow,
   },
   btnrow: {
     flexDirection: 'row',
@@ -254,13 +252,13 @@ const styles = StyleSheet.create({
     // color: Color.black,
     marginHorizontal: 10,
     marginVertical: 5,
-    backgroundColor:Color.white,
+    backgroundColor: Color.white,
     borderRadius: 10,
-  ...Shadow,
+    ...Shadow,
     paddingHorizontal: 10,
     fontSize: 14,
-    lineHeight:20,
-    paddingVertical:Platform.OS === 'android' ? 10 : 15,
+    lineHeight: 20,
+    paddingVertical: Platform.OS === 'android' ? 10 : 15,
     fontFamily: 'Poppins-Medium',
     width: '95%',
   },

@@ -13,8 +13,6 @@ import {
 import Fabbutton from '../../components/Fabbutton';
 import MainStyle from '../../Style/Styles';
 import { ScrollView } from 'react-native-gesture-handler';
-import { Button } from 'react-native-paper';
-import Modal from 'react-native-modal';
 import Ripple from 'react-native-material-ripple';
 // Constants
 import { Color, SIZES } from '../../constants/Constants';
@@ -26,13 +24,10 @@ import {
 } from '../../components/Button';
 import { Card } from '../../components/Card';
 // iconsList
-import Entypo from 'react-native-vector-icons/Entypo';
-import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
 
-import CheckBox from '@react-native-community/checkbox';
-import { Colors } from 'react-native/Libraries/NewAppScreen';
 const PaymentMethod = ({ navigation }) => {
   const backButtonClick = () => {
     navigation.goBack()
@@ -108,6 +103,9 @@ const PaymentMethod = ({ navigation }) => {
 
       </ScrollView>
       <Fabbutton />
+
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView>
   );
 };

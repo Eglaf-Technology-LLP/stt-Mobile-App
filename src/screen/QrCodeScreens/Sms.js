@@ -15,20 +15,14 @@ import {
 // styles
 import MainStyle from '../../Style/Styles';
 import { ScrollView } from 'react-native-gesture-handler';
-import { Button } from 'react-native-paper';
-import Modal from 'react-native-modal';
 import Ripple from 'react-native-material-ripple';
 // Constants
 import { Color, Shadow, SIZES } from '../../constants/Constants';
 // components
 import { LeftIconButton, TextButton } from '../../components/Button';
 // iconsList
-import Entypo from 'react-native-vector-icons/Entypo';
-import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { getQrcodestring, qrcodeTypesave, updateqrcodeTypestring, qrcodeTypeUpdate } from '../../app/Api/QrCodeApi/api';
@@ -36,6 +30,9 @@ import { baseURL } from '../../../config';
 import moment from 'moment';
 import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
+
 const Sms = ({ route }) => {
   const { items } = route.params;
   const navigation = useNavigation();
@@ -432,7 +429,7 @@ const Sms = ({ route }) => {
             </View>
           </View>
           <View style={styles.ColInput1}>
-          {(Qrcodetypedata?._id !== null && Qrcodetypedata?._id !== undefined) || (items?._id !== null && items?._id !== undefined && items?._id !== "") ?
+            {(Qrcodetypedata?._id !== null && Qrcodetypedata?._id !== undefined) || (items?._id !== null && items?._id !== undefined && items?._id !== "") ?
               <View style={styles.buttonContainer}>
                 <LeftIconButton
                   title={'Update QR Code'}
@@ -481,7 +478,7 @@ const Sms = ({ route }) => {
                   </View>
                 </View>
                 <View style={styles.btnrow}>
-                {Qrcodetypedata !== null && Qrcodetypedata !== undefined ?
+                  {Qrcodetypedata !== null && Qrcodetypedata !== undefined ?
                     <>
                       <View style={styles.buttonContainer3}>
                         <LeftIconButton
@@ -532,38 +529,23 @@ const Sms = ({ route }) => {
               : <></>}
         </View>
       </ScrollView>
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView>
   );
 };
 const styles = StyleSheet.create({
   textArea: {
-    // backgroundColor: 'white',
-    // fontSize: 14,
-    // fontFamily: 'Poppins-Medium',
-    // borderRadius: 10,
-    // alignSelf: 'center',
-    // marginVertical: 5,
-    // paddingHorizontal: 10,
-    // paddingHorizontal: 10,
-    // alignItems: 'flex-start',
-    // textAlignVertical: 'top',
-    // color: Color.black,
-    // shadowColor: Color.black,
-    // shadowOffset: { height: 0, width: 0 },
-    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    // elevation: Platform.OS === 'android' ? 3 : 3,
-    // width: '95%',
     alignSelf: 'center',
     width: '95%',
     marginVertical: 5,
-    backgroundColor:Color.white,
+    backgroundColor: Color.white,
     borderRadius: 10,
-  ...Shadow,
+    ...Shadow,
     paddingHorizontal: 10,
     fontSize: 14,
-    lineHeight:20,
-    minHeight:Platform.OS === 'android' ? 100 : 100,
+    lineHeight: 20,
+    minHeight: Platform.OS === 'android' ? 100 : 100,
     fontFamily: 'Poppins-Medium',
   },
   ColInput: {
@@ -585,7 +567,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
-  ...Shadow,
+    ...Shadow,
     paddingLeft: 10,
     paddingRight: 10,
     paddingVertical: 10,
@@ -650,13 +632,13 @@ const styles = StyleSheet.create({
   Textbox: {
     marginHorizontal: 10,
     marginVertical: 5,
-    backgroundColor:Color.white,
+    backgroundColor: Color.white,
     borderRadius: 10,
-  ...Shadow,
+    ...Shadow,
     paddingHorizontal: 10,
     fontSize: 14,
-    lineHeight:20,
-    paddingVertical:Platform.OS === 'android' ? 10 : 15,
+    lineHeight: 20,
+    paddingVertical: Platform.OS === 'android' ? 10 : 15,
     fontFamily: 'Poppins-Medium',
     width: '95%',
     // alignSelf: 'center',

@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import { FAB, Portal, Provider } from 'react-native-paper';
 import { Color } from '../constants/Constants';
 import { useNavigation } from '@react-navigation/native';
@@ -30,14 +30,15 @@ const Fabbutton = ({ }) => {
     <Provider>
       <Portal>
         <FAB.Group
+          style={{bottom:55}}
           // small={true}
           open={open}
           fabStyle={{
             backgroundColor: Color.pink,
             height: 55,
             width: 55,
-            alignItems:'center',
-            justifyContent:'center',
+            alignItems: 'center',
+            justifyContent: 'center',
           }}
           icon={open ? 'window-close' : 'plus'}
           actions={[
@@ -46,7 +47,7 @@ const Fabbutton = ({ }) => {
               labelTextColor: Color.black,
               icon: 'qrcode',
               label: 'QR Code',
-              onPress: () => navigation.navigate("Cameras"),
+              onPress: () => navigation.navigate("QRCodeScannerScreen"),
             },
             {
 

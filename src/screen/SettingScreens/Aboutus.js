@@ -12,26 +12,18 @@ import {
 // styles
 import MainStyle from '../../Style/Styles';
 import { ScrollView } from 'react-native-gesture-handler';
-import { Button } from 'react-native-paper';
-import Modal from 'react-native-modal';
 import Ripple from 'react-native-material-ripple';
 // Constants
 import { Color, SIZES } from '../../constants/Constants';
-// components
-import { LeftIconButton, TextButton } from '../../components/Button';
 // iconsList
-import Entypo from 'react-native-vector-icons/Entypo';
-import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
-
-import CheckBox from '@react-native-community/checkbox';
-import { Colors } from 'react-native/Libraries/NewAppScreen';
 import Loader from '../../components/Loader';
 import { useSelector } from 'react-redux';
 import { getAboutUs } from '../../app/Api/Setting/api';
-import RNFetchBlob from 'rn-fetch-blob';
 import RenderHtml from 'react-native-render-html';
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
+
 const Aboutus = ({ navigation }) => {
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   console.log("kjxkjgxlcvb=>", auth0Tokeninfo)
@@ -112,9 +104,9 @@ const Aboutus = ({ navigation }) => {
           {AbouUsData?._id !== null || AbouUsData?._id !== undefined || AbouUsData?._id !== "" ?
             <View>
               <RenderHtml
-               source={{ html: AbouUsData?.fullDescription }}
+                source={{ html: AbouUsData?.fullDescription }}
               />
-             </View>
+            </View>
             : <></>}
           {/* <Text style={styles.text}>
             It was popularised in the 1960s with the release of Letraset sheets
@@ -125,6 +117,8 @@ const Aboutus = ({ navigation }) => {
         </View>
       </ScrollView>
       <Text style={{ textAlign: 'center', marginVertical: 10, color: 'gray' }}>Copyright © 2021, STT.com, Inc.</Text>
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView>
   );
 };

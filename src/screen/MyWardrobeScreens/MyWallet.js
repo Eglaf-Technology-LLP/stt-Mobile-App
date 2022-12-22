@@ -26,12 +26,16 @@ import { Button, Menu, Divider, Provider, Modal, RadioButton, List } from 'react
 import Ripple from 'react-native-material-ripple';
 import { Popover, usePopover } from 'react-native-modal-popover';
 import { Color, Shadow, SIZES } from '../../constants/Constants';
+
 import { getWalletProductList, deleteWalletProduct } from '../../app/Api/MyWardrobApi/api'
 import config from '../../../config';
 // import { set } from 'lodash';
 import { useSelector } from 'react-redux';
 import Loader from '../../components/Loader';
 import { Badge, Snackbar } from 'react-native-paper';
+
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
 
 const MyWallet = ({ navigation }) => {
   const backButtonClick = () => {
@@ -323,6 +327,8 @@ const MyWallet = ({ navigation }) => {
         }}>
         {SnackbarMessage}
       </Snackbar>
+      <Height height={50} />
+      <MainTabScreen active='wallet' />
     </SafeAreaView>
   );
 };
@@ -418,7 +424,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: 'center',
     justifyContent: 'center',
-   ...Shadow,
+    ...Shadow,
     height: 40,
     width: 80,
     borderRadius: 10,

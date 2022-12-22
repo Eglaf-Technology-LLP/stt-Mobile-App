@@ -46,6 +46,8 @@ import { useSelector } from 'react-redux';
 import { getallCategory } from '../../app/Api/CategoryApi/api';
 import { getallmyReminder, deletereminder } from '../../app/Api/MyReminderApi/api'
 import Loader from '../../components/Loader';
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const MyReminders = ({ navigation }) => {
@@ -308,7 +310,7 @@ const MyReminders = ({ navigation }) => {
           setReminderList(ProductDataobj)
         }}
         onGetAutocompletions={async text => {
-          console.log("Text.length",text.length)
+          console.log("Text.length", text.length)
           if (text) {
             let ProductDataobj = [...ReminderListTemp]
             const results = ProductDataobj.filter((user) => {
@@ -524,6 +526,8 @@ const MyReminders = ({ navigation }) => {
         }}>
         {SnackbarMessage}
       </Snackbar>
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView>
   );
 };
@@ -761,7 +765,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
-  ...Shadow,
+    ...Shadow,
     paddingLeft: 10,
     paddingRight: 10,
     paddingVertical: 10,

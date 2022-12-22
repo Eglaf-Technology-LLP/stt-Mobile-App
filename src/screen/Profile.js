@@ -33,13 +33,10 @@ import { useSelector } from 'react-redux';
 import Loader from '../components/Loader';
 // components
 import {
-  LeftIconButton,
-  RoundButton,
   RoundIconButton,
 } from '../components/Button';
-
-import { Provider } from 'react-native-paper';
-import { getUserDetail } from '../app/Api/Setting/api'
+import MainTabScreen from '../appnavigation/MainTabScreen';
+import { Height } from '../components/Height';
 
 const Profile = ({ route, navigation }) => {
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
@@ -156,7 +153,7 @@ const Profile = ({ route, navigation }) => {
             </View>
           </View>
           <View style={styles.ColInput}>
-            <Text  style={styles.labelInput}>Phone number</Text>
+            <Text style={styles.labelInput}>Phone number</Text>
 
             <View style={styles.Textbox}>
               {/* <Text>+49 151 8619 954</Text> */}
@@ -181,6 +178,8 @@ const Profile = ({ route, navigation }) => {
           </View>
         </View>
       </ScrollView>
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView>
   );
 };
@@ -275,7 +274,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
-   ...Shadow,
+    ...Shadow,
     paddingLeft: 10,
     paddingRight: 10,
     paddingVertical: 10,

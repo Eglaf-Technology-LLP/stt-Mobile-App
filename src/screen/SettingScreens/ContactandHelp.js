@@ -22,22 +22,16 @@ import { Color, SIZES } from '../../constants/Constants';
 // components
 import { LeftIconButton, TextButton } from '../../components/Button';
 // iconsList
-import Entypo from 'react-native-vector-icons/Entypo';
-import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
-
-import CheckBox from '@react-native-community/checkbox';
-import { Colors } from 'react-native/Libraries/NewAppScreen';
 import { useSelector } from 'react-redux';
 import { contactAndHelp } from '../../app/Api/Setting/api';
-import RNFetchBlob from 'rn-fetch-blob';
-import RenderHtml from 'react-native-render-html';
 import ImagePicker from 'react-native-image-crop-picker';
 import { BottomSheet } from 'react-native-btr';
 import DocumentPicker from 'react-native-document-picker';
 import Swiper from 'react-native-swiper';
-// import Pressable from 'react-native/Libraries/Components/Pressable/Pressable';
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
 
 const ContactandHelp = ({ navigation }) => {
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
@@ -59,16 +53,16 @@ const ContactandHelp = ({ navigation }) => {
   }
   const OnchangName = (e) => {
     setName(e);
-}
-const OnchangEmail = (e) => {
-  setEmail(e);
-}
-const OnchangSubject = (e) => {
-  setSubject(e);
-}
-const OnchangComment = (e) => {
-  setComment(e);
-}
+  }
+  const OnchangEmail = (e) => {
+    setEmail(e);
+  }
+  const OnchangSubject = (e) => {
+    setSubject(e);
+  }
+  const OnchangComment = (e) => {
+    setComment(e);
+  }
   const setDataPress = async (status, data) => {
     let TempData = []
     let HelpFileTemp = [...HelpImage];
@@ -187,7 +181,7 @@ const OnchangComment = (e) => {
       contactAndHelp(user?.id, ContactHelpModel, auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log("res?.data=>45", res?.data)
-          if(res?.data?.responseType==="Success"){
+          if (res?.data?.responseType === "Success") {
             backButtonClick()
             ToastAndroid.show("Send by email successfully", ToastAndroid.LONG);
           }
@@ -421,6 +415,8 @@ const OnchangComment = (e) => {
           </Button>
         </View>
       </BottomSheet>
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView>
   );
 };

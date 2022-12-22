@@ -38,6 +38,8 @@ import { BottomSheet } from 'react-native-btr';
 import CheckBox from '@react-native-community/checkbox';
 // Constants
 import { Color, Shadow, SIZES } from '../../constants/Constants';
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
 // components
 import {
   LeftIconButton,
@@ -45,7 +47,6 @@ import {
   TextButton,
   RoundIconButton,
 } from '../../components/Button';
-
 import config from '../../../config';
 // import { set } from 'lodash';
 import { useSelector } from 'react-redux';
@@ -330,10 +331,10 @@ const MyStuff = ({ route }) => {
     // console.log("StuffDetails=>", ProductID)
     navigation.navigate('Mystuff_Detail', { ProductID });
   }
-  const OnClickMyStuff_Edit = (ProductId,Url) => {
+  const OnClickMyStuff_Edit = (ProductId, Url) => {
     // console.log('OnClickMyStuff_Edit', ProductId)
     // navigation.navigate('SaveProduct', { ProductId })
-    navigation.navigate('AddNew', { ProductId,Url })
+    navigation.navigate('AddNew', { ProductId, Url })
   }
   const onRefresh = React.useCallback(() => {
     // SetIsRefresh(true)
@@ -361,7 +362,7 @@ const MyStuff = ({ route }) => {
         //   `react-native`,
         //   `javascript`,
         // ]}
-        onHide={()=>{
+        onHide={() => {
           // setsearchStringProduct("")
           // console.log(`Hide Search Header`);
           let ProductDataobj = [...ProductListData]
@@ -579,7 +580,10 @@ const MyStuff = ({ route }) => {
         }}>
         {SnackbarMessage}
       </Snackbar>
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView >
+
   );
 };
 const styles = StyleSheet.create({
@@ -842,7 +846,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: 'center',
     justifyContent: 'center',
-   ...Shadow,
+    ...Shadow,
     height: 40,
     width: 80,
     borderRadius: 10,
@@ -927,7 +931,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
-  ...Shadow,
+    ...Shadow,
     paddingLeft: 10,
     paddingRight: 10,
     paddingVertical: 10,

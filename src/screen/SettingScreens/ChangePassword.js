@@ -13,23 +13,20 @@ import {
 // styles
 import MainStyle from '../../Style/Styles';
 import { ScrollView } from 'react-native-gesture-handler';
-import { Button } from 'react-native-paper';
-import Modal from 'react-native-modal';
 import Ripple from 'react-native-material-ripple';
 // Constants
 import { Color, SIZES } from '../../constants/Constants';
 // components
 import { LeftIconButton, TextButton } from '../../components/Button';
 // iconsList
-import Entypo from 'react-native-vector-icons/Entypo';
-import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import { useSelector, useDispatch } from 'react-redux';
-// import Loader from '../../components/Loader';
-import { changePassword, getUserDetail } from '../../app/Api/Setting/api'
-import { uploadFiles } from '../app/Api/OtherApi/api'
+import { changePassword, getUserDetail } from '../../app/Api/Setting/api';
 import Loader from '../../components/Loader';
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
+
 const ChangePassword = ({ navigation }) => {
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   // console.log('Userpdg', user)
@@ -207,6 +204,8 @@ const ChangePassword = ({ navigation }) => {
           </View>
         </View>
       </ScrollView>
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView>
   );
 };

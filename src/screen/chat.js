@@ -26,8 +26,10 @@ import Ripple from 'react-native-material-ripple';
 import { Popover, usePopover } from 'react-native-modal-popover';
 // components
 import { LeftIconButton } from '../components/Button';
-
+import MainTabScreen from '../appnavigation/MainTabScreen';
+import { Height } from '../components/Height';
 import { Provider } from 'react-native-paper';
+
 const Chat = ({ route, navigation }) => {
 
     const backButtonClick = () => {
@@ -79,7 +81,7 @@ const Chat = ({ route, navigation }) => {
                             style={styles.Width2}
                             ref={touchableRef}
                             onPress={openPopover}
-                            >
+                        >
                             <Entypo name="dots-three-vertical" size={24} color="black" />
                         </Ripple>
                     </View>
@@ -156,7 +158,7 @@ const Chat = ({ route, navigation }) => {
                 </ScrollView>
                 <View style={styles.sendmsgcontainer}>
                     <View style={styles.Textbox}>
-                        <Ripple  rippleContainerBorderRadius={50}>
+                        <Ripple rippleContainerBorderRadius={50}>
                             <MaterialIcons name="attachment" size={20} color={Color.gray} />
                         </Ripple>
                         <TextInput
@@ -169,6 +171,8 @@ const Chat = ({ route, navigation }) => {
                         <Ionicons name="send" size={20} color={Color.white} />
                     </Ripple>
                 </View>
+                <Height height={50} />
+                <MainTabScreen active='home' />
             </SafeAreaView>
         </Provider>
     );
@@ -220,13 +224,13 @@ const styles = StyleSheet.create({
     textinput: {
         marginLeft: 6,
         marginRight: 6,
-        width:'95%',
+        width: '95%',
     },
     sendmsgcontainer: {
         flexDirection: 'row',
         alignItems: 'center',
         marginBottom: 20,
-        backgroundColor:'transparent'
+        backgroundColor: 'transparent'
     },
     sendiconcontainer: {
         backgroundColor: Color.themeColor,

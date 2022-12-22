@@ -19,15 +19,11 @@ import { ScrollView } from 'react-native-gesture-handler';
 // styles
 import MainStyle from '../../Style/Styles';
 // iconsList
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
-import Entypo from 'react-native-vector-icons/Entypo';
-import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import Ionicons from 'react-native-vector-icons/Ionicons';
-
-import { MyReminderItem } from '../../components/SavedProductItem';
-import Fabbutton from '../../components/Fabbutton';
 import config from '../../../config';
+
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
 // components
 import {
   LeftIconButton,
@@ -35,9 +31,7 @@ import {
   RoundIconButton,
 } from '../../components/Button';
 import moment from 'moment';
-import { Badge } from 'react-native-paper';
 import Ripple from 'react-native-material-ripple';
-import { Dropdown } from 'react-native-element-dropdown';
 // import DatePicker from 'react-native-neat-date-picker';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
 // Constants
@@ -489,7 +483,7 @@ const AddMyReminders = ({ navigation, route }) => {
                 value={name}
                 onChangeText={(e) => { OnchangName(e) }}
                 style={styles.Textbox} />
-              {NameError.length > 0 ? <Text style={{color:'red',marginLeft:10}}>{NameError}</Text> : <></>}
+              {NameError.length > 0 ? <Text style={{ color: 'red', marginLeft: 10 }}>{NameError}</Text> : <></>}
               <Text style={{ ...numberoftext, right: 10 }}>{name.length}/30</Text>
             </View>
             <View>
@@ -604,6 +598,8 @@ const AddMyReminders = ({ navigation, route }) => {
           </View>
         </View>
       </ScrollView>
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView >
   );
 };

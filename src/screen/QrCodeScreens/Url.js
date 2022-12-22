@@ -1,4 +1,4 @@
-import React, { useState, useEffect , useRef} from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   StyleSheet,
   View,
@@ -31,11 +31,13 @@ import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { getQrcodestring, qrcodeTypesave, updateqrcodeTypestring, qrcodeTypeUpdate } from '../../app/Api/QrCodeApi/api';
 import { baseURL } from '../../../config';
-// import RNFS from "react-native-fs";
-// import CameraRoll from "@react-native-community/cameraroll";
 import moment from 'moment';
 import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
+
+
 const Url = ({ route }) => {
   const { items } = route.params;
   console.log('items', items)
@@ -285,14 +287,14 @@ const Url = ({ route }) => {
         // console.log("data ", data)
         fs.createFile(file_path, data, 'base64')
           .then((rep) => {
-            console.log("rep" , rep)
+            console.log("rep", rep)
             // let savestring = 'QRCode saved to ' + rep ;
             // CameraRoll.save(file_path, 'photo')
-            ToastAndroid.show( "QRCode saved", ToastAndroid.LONG);
+            ToastAndroid.show("QRCode saved", ToastAndroid.LONG);
             // alert(JSON.stringify(rep));
           })
           .catch((error) => {
-            console.log("error-303",JSON.stringify(error))
+            console.log("error-303", JSON.stringify(error))
             alert(JSON.stringify(error));
           });
       });
@@ -317,14 +319,14 @@ const Url = ({ route }) => {
         // console.log("data ", data)
         fs.createFile(file_path, data, 'base64')
           .then((rep) => {
-            console.log("rep" , rep)
+            console.log("rep", rep)
             // let savestring = 'QRCode saved to ' + rep ;
             // CameraRoll.save(file_path, 'photo')
-            ToastAndroid.show( "QRCode saved", ToastAndroid.LONG);
+            ToastAndroid.show("QRCode saved", ToastAndroid.LONG);
             // alert(JSON.stringify(rep));
           })
           .catch((error) => {
-            console.log("error-303",JSON.stringify(error))
+            console.log("error-303", JSON.stringify(error))
             alert(JSON.stringify(error));
           });
         // RNFS.writeFile(file_path, data, 'base64')
@@ -501,6 +503,8 @@ const Url = ({ route }) => {
               : <></>}
         </View>
       </ScrollView>
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView >
   );
 };
@@ -594,7 +598,7 @@ const styles = StyleSheet.create({
   Textbox: {
     // marginTop: 0,
     // marginBottom: 6,
-   
+
     // alignContent: 'center',
     // backgroundColor: 'white',
     // alignSelf: 'center',
@@ -611,13 +615,13 @@ const styles = StyleSheet.create({
     // paddingBottom: 10,
     marginHorizontal: 10,
     marginVertical: 5,
-    backgroundColor:Color.white,
+    backgroundColor: Color.white,
     borderRadius: 10,
-  ...Shadow,
+    ...Shadow,
     paddingHorizontal: 10,
     fontSize: 14,
-    lineHeight:20,
-    paddingVertical:Platform.OS === 'android' ? 10 : 15,
+    lineHeight: 20,
+    paddingVertical: Platform.OS === 'android' ? 10 : 15,
     fontFamily: 'Poppins-Medium',
     width: '95%',
   },

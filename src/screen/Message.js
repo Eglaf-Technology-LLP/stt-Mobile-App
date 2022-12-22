@@ -28,7 +28,9 @@ import Ripple from 'react-native-material-ripple';
 import { Popover, usePopover } from 'react-native-modal-popover';
 import { useSelector } from 'react-redux'
 import { useNavigation } from '@react-navigation/native';
-import { getallchatlist, getallchatmessage, createchat, clearChat,isReadMessege } from '../app/Api/ChatApi/api';
+import MainTabScreen from '../appnavigation/MainTabScreen';
+import { Height } from '../components/Height';
+import { getallchatlist, getallchatmessage, createchat, clearChat, isReadMessege } from '../app/Api/ChatApi/api';
 import { baseURL } from "../../config";
 import Loader from '../components/Loader';
 // components
@@ -57,10 +59,10 @@ const Message = ({ route }) => {
             const interval1 = setInterval(() => {
                 Getchatlistbyroomid();
                 isReadMessege(user?.id, roomId, auth0Tokeninfo?.accessToken)
-                .then((res) => {
-                    console.log("resProductchatdata", res.data)
-                })
-                .catch((err) => { })
+                    .then((res) => {
+                        console.log("resProductchatdata", res.data)
+                    })
+                    .catch((err) => { })
             }, 1000);
             setintervalobj(interval1)
         });
@@ -369,6 +371,8 @@ const Message = ({ route }) => {
                         <Ionicons name="send" size={20} color={Color.white} />
                     </Ripple>
                 </View>
+                <Height height={50} />
+                <MainTabScreen active='home' />
             </SafeAreaView>
         </Provider>
     );
@@ -427,7 +431,7 @@ const styles = StyleSheet.create({
         marginRight: 6,
         width: '95%',
         maxHeight: 150,
-        minHeight:Platform.OS === 'ios' ? 45 : 45,
+        minHeight: Platform.OS === 'ios' ? 45 : 45,
         backgroundColor: 'transparent'
     },
     sendmsgcontainer: {

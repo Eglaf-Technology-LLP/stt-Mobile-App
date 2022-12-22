@@ -20,10 +20,9 @@ import { Color, Shadow, SIZES } from '../../constants/Constants';
 // components
 import { LeftIconButton, TextButton } from '../../components/Button';
 // iconsList
-import Entypo from 'react-native-vector-icons/Entypo';
-import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
 
 const AddCard = ({ navigation }) => {
     // CheckBox
@@ -101,6 +100,9 @@ const AddCard = ({ navigation }) => {
                     </View>
                 </View>
             </ScrollView>
+
+            <Height height={50} />
+            <MainTabScreen active='home' />
         </SafeAreaView>
     );
 };
@@ -151,7 +153,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'white',
         alignItems: 'center',
         justifyContent: 'center',
-      ...Shadow,
+        ...Shadow,
         paddingLeft: 10,
         paddingRight: 10,
         paddingVertical: 10,

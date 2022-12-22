@@ -20,12 +20,7 @@ import MainStyle from '../Style/Styles';
 import { SIZES, Color, Shadow, numberoftext } from '../constants/Constants';
 // icon
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
-import Entypo from 'react-native-vector-icons/Entypo';
-import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Ripple from 'react-native-material-ripple';
 import { Dropdown } from 'react-native-element-dropdown';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
@@ -34,12 +29,13 @@ import ImagePicker from 'react-native-image-crop-picker';
 // components
 import { LeftIconButton } from '../components/Button';
 import { Button } from 'react-native-paper';
-import { Provider } from 'react-native-paper';
 import { baseURL } from "../../config";
 import { useSelector, useDispatch } from 'react-redux';
 import Loader from '../components/Loader';
 import { updateUserDetails, getUserDetail } from '../app/Api/Setting/api'
 import { uploadFiles } from '../app/Api/OtherApi/api'
+import MainTabScreen from '../appnavigation/MainTabScreen';
+import { Height } from '../components/Height';
 
 const data = [
   { label: 'Male', value: 'Male' },
@@ -504,6 +500,8 @@ const EditProfile = ({ route, navigation }) => {
           </View>
         </View>
       </ScrollView>
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView>
   );
 };

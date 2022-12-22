@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import Navigation from './src/navigation/Navigation';
+// import Navigation from './src/navigation/Navigation';
+import Navigation from './src/appnavigation/StackNavigator';
 import { LogBox } from 'react-native';
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/es/integration/react';

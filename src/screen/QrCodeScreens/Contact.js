@@ -18,12 +18,8 @@ import Ripple from 'react-native-material-ripple';
 import { Color, SIZES } from '../../constants/Constants';
 // components
 import { LeftIconButton, TextButton } from '../../components/Button';
-// iconsList
-import Entypo from 'react-native-vector-icons/Entypo';
-import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
-import QRCode from 'react-native-qrcode-svg';
+
 const Contact = ({ navigation }) => {
   const backButtonClick = () => {
     navigation.goBack()
@@ -146,6 +142,8 @@ const Contact = ({ navigation }) => {
           </View>
         </View>
       </ScrollView>
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView>
   );
 };

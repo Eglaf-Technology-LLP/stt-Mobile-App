@@ -26,16 +26,12 @@ import Feather from 'react-native-vector-icons/Feather';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-
-import { MyReminderItem } from '../../components/SavedProductItem';
-import { ScanHistoryItem } from '../../components/ScanHistoryItem';
 import Fabbutton from '../../components/Fabbutton';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import moment from 'moment';
 import Loader from '../../components/Loader';
-// import QRCode from 'react-native-qrcode-svg';
-
+import QRCode from 'react-native-qrcode-svg';
 // components
 import {
   LeftIconButton,
@@ -45,28 +41,21 @@ import {
 } from '../../components/Button';
 import { Badge, Modal, Button } from 'react-native-paper';
 import Ripple from 'react-native-material-ripple';
-import {
-  Popover,
-  usePopover,
-  PopoverController,
-} from 'react-native-modal-popover';
-import SearchHeader from 'react-native-search-header';
-import { BottomSheet } from 'react-native-btr';
-import CheckBox from '@react-native-community/checkbox';
 import { getMystuffByID, updatemyMyWishList } from '../../app/Api/MyStuffApi/api';
 // Constants
-import { Color, Shadow, SIZES,numberoftext } from '../../constants/Constants';
+import { Color, Shadow, SIZES, numberoftext } from '../../constants/Constants';
 // import { createQrCodeScanhistory } from '../app/Api/ScanHistoryApi/api';
 import { createQrCodeScanhistory, getByIDQrCodeScanhistory, getQrcodestring, updateQrCodeScanhistory, updateQrCodeScanHistoryhistoryName, updateQrCodeScanHistoryIsWishList, getProductarticleCombination } from '../../app/Api/ScanHistoryApi/api';
 import { baseURL } from '../../../config';
-
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const ScanDetail = ({ route }) => {
   // const [ScanHistoryCreate, setScanHistoryCreate] = useState(route.params)
 
   const navigation = useNavigation();
-  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
+  const { user, auth0Tokeninfo, coustomerSetting } = useSelector(state => state.userReducer);
   const { Url, SID, UrlName, ScanImage } = route.params
   console.log(" route.params", route.params)
   const [TodayDate, setTodayDate] = useState(moment(new Date()).format('DD-MM-YYYY'))
@@ -343,7 +332,7 @@ const ScanDetail = ({ route }) => {
         let ProductID = null;
         let url = Url
         let combinationID = CombinationID;
-        navigation.navigate('Product_Detail', { ProductID, combinationID, url,SID })
+        navigation.navigate('Product_Detail', { ProductID, combinationID, url, SID })
       }
     }
     else {
@@ -373,9 +362,9 @@ const ScanDetail = ({ route }) => {
           })
       }
     }
-    else{
+    else {
       ToastAndroid.show("This QrCode ThirdParty QrCode", ToastAndroid.LONG);
-      navigation.navigate('AddNew', {Url,UrlName});
+      navigation.navigate('AddNew', { Url, UrlName });
     }
 
   }
@@ -485,23 +474,22 @@ const ScanDetail = ({ route }) => {
           <View style={styles.imgcontainer}>
             {ScanImage !== null && ScanImage !== "" && ScanImage !== undefined ?
               <View style={styles.qrcontainer}>
-                {/* <Image
-                source={require('../../assets/Images/qr.png')}
-                style={styles.qrimage}
-              /> */}
-
                 <Image
                   source={{ uri: Platform.OS === 'ios' ? ScanImage : ScanImage }}
                   style={styles.qrimage}
                 />
-
               </View>
               :
               <View style={styles.qrcontainer}>
-                <Image
+                {/* <Image
                   source={require('../../assets/Images/qr.png')}
                   // source={{ uri: baseURL + Qrcodescannerdetails?.scanImage }}
                   style={styles.qrimage}
+                /> */}
+                <QRCode
+                  value={Url}
+                  size={200}
+                  getRef={(ref) => (svg = ref)}
                 />
               </View>}
             {/* : <></>} */}
@@ -519,7 +507,7 @@ const ScanDetail = ({ route }) => {
               <Text style={styles.labelInput}>Enter New Name</Text>
               <TextInput placeholder="Enter New Name" style={styles.Textbox} value={Histroyname}
                 onChange={(e) => { onchangedhistroyname(e) }} maxLength={30} />
-                <Text style={{ ...numberoftext, right: 10 }}>{Histroyname?.length}/30</Text>
+              <Text style={{ ...numberoftext, right: 10 }}>{Histroyname?.length}/30</Text>
             </View>
             {HistroynameError?.length > 0 ? <Text style={{ color: 'red' }}>{HistroynameError}</Text> : <></>}
             <View style={styles.flexbutton}>
@@ -537,6 +525,8 @@ const ScanDetail = ({ route }) => {
           </View>
         </View>
       </Modal>
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView>
   );
 };
@@ -695,7 +685,7 @@ const styles = StyleSheet.create({
   },
   hearticon: {
     backgroundColor: 'white',
-   ...Shadow,
+    ...Shadow,
     borderRadius: 50,
     height: 33,
     width: 33,

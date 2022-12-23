@@ -237,8 +237,15 @@ const QRCodeScannerScreen = ({ route }) => {
               getOneTimeLocation(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url, data1)
             }
             else if (res.data?.targetType === "productqrcodeattributes") {
-              console.log("res.data?.targetType = 197", res.data?.targetType)
+              console.log("res.data?.targetType = ", res.data?.targetType)
+              if(res?.data?.targetID!==null&&res?.data?.targetID!==undefined&&res?.data?.targetID!==""){
               GetProductarticleCombinations(res?.data?.targetID, mapId, Qrcodetype, QrcodeCombinationORdetails, Url, data1)
+              }
+              else{
+                let ProductID = res?.data?.mainTargetID
+                let combinationID = ""
+                getOneTimeLocation(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url, data1)
+              }
             }
             else {
               setViewLoading(false)
@@ -268,12 +275,14 @@ const QRCodeScannerScreen = ({ route }) => {
           console.log("ProductID=>302", ProductID)
           console.log("combinationID=>325", combinationID)
           navigation.navigate('Product_Detail', { ProductID, combinationID, url, SID })
+          setViewLoading(false)
         }
         else {
           let ProductID = null;
           let url = Url
           let combinationID = CombinationID;
           navigation.navigate('Product_Detail', { ProductID, combinationID, url, SID })
+          setViewLoading(false)
         }
       }
       else {
@@ -288,6 +297,8 @@ const QRCodeScannerScreen = ({ route }) => {
       }
     } catch (error) {
       console.log("ErrorMessege=>", error)
+      setViewLoading(false)
+      SetopenCamera(true)
     }
   }
 
@@ -334,7 +345,7 @@ const QRCodeScannerScreen = ({ route }) => {
       let Qrcodetype = "";
       let QrcodeCombinationORdetails = "";
       let Url = data;
-      // console.log("ProductID=>", ProductID)
+      console.log("maptarget=>", maptarget)
       // console.log("Qrcodetype=>", Qrcodetype)
       // console.log("QrcodeCombinationORdetails=>", QrcodeCombinationORdetails)
       // console.log("Url=>", Url)
@@ -365,7 +376,7 @@ const QRCodeScannerScreen = ({ route }) => {
       else if (maptarget === "product") {
         setMapId(mapId)
         console.log("155")
-        getProductid(mapId, Qrcodetype, QrcodeCombinationORdetails, Url, data1)
+        getProductid(mapId,mapId, Qrcodetype, QrcodeCombinationORdetails, Url, data1)
       }
       else {
         console.log("158")
@@ -440,6 +451,7 @@ const QRCodeScannerScreen = ({ route }) => {
             // navigation.navigate('ScanDetail', { Url, SID, ScanImage })
             if (coustomerSetting.isScanUrlOpen === false) {
               navigation.navigate('ScanDetail', { Url, SID, ScanImage })
+              setViewLoading(false)
             }
             else if (coustomerSetting.isScanUrlOpen === true) {
               console.log("PraveenUpadhyay1")

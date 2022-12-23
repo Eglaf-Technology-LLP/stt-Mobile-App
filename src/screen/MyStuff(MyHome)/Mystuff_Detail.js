@@ -52,12 +52,13 @@ import Loader from '../../components/Loader';
 import moment from "moment";
 import { deletemystuff, getMystuffByID } from '../../app/Api/MyStuffApi/api';
 import { Snackbar } from 'react-native-paper';
+import { getQrcodestring, getProductarticleCombination } from '../../app/Api/ScanHistoryApi/api';
 import RNFetchBlob from 'rn-fetch-blob';
 import ImageView from "react-native-image-viewing";
 import { baseURL } from "../../../config";
 import QRCode from 'react-native-qrcode-svg';
 // import RNFetchBlob from 'rn-fetch-blob';
-import { getQrcodestring } from "../../app/Api/QrCodeApi/api";
+import { getQrcodestrings } from "../../app/Api/QrCodeApi/api";
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
 
@@ -81,6 +82,9 @@ const Mystuff_Detail = ({ route }) => {
     const [ProductDetails, setProductDetails] = useState(null)
     const [viewLoading, setViewLoading] = useState(false);
     const [hidePass, setHidePass] = useState(true);
+    const [CombinationID, setCombinationID] = React.useState('');
+    const [productID, setproductID] = React.useState('');
+    const [mapID, setMapId] = useState('')
     const navigation = useNavigation();
     let svg = useRef(null)
     const {
@@ -92,9 +96,9 @@ const Mystuff_Detail = ({ route }) => {
     } = usePopover();
     const [isModalVisible, setModalVisible] = useState(false);
 
-    const onEditClick = (ProductId, Url) => {
+    const onEditClick = (ProductId, Content, Url) => {
         console.log('OnClickMyStuff_Edit', ProductId)
-        navigation.navigate('AddNew', { ProductId, Url })
+        navigation.navigate('AddNew', { ProductId, Content, Url })
     }
     useEffect(() => {
         GetProductDetlis(ProductID);
@@ -121,7 +125,7 @@ const Mystuff_Detail = ({ route }) => {
             if (PID !== null && PID !== undefined && PID !== "") {
                 setViewLoading(true);
                 console.log("user=>", user?.id)
-                getQrcodestring(user?.id, PID, auth0Tokeninfo?.accessToken,)
+                getQrcodestrings(user?.id, PID, auth0Tokeninfo?.accessToken,)
                     .then((res) => {
                         // setViewLoading(false)
                         console.log("My Qrcoddestring-", res.data)
@@ -139,6 +143,117 @@ const Mystuff_Detail = ({ route }) => {
             }
         }
     }
+    const getproductID = (Url) => {
+        console.log("Url=>", Url)
+        var regex = /[?&]([^=#]+)=([^&#]*)/g,
+            params = {},
+            match;
+        while ((match = regex.exec(Url))) {
+            params[match[1]] = match[2]
+            // console.log(match[1], match[2])
+        }
+        const { mapId, render, maptarget } = params
+        console.log("143", mapId)
+        console.log("144", render)
+        console.log("145", maptarget)
+        if (maptarget === "article") {
+            if (render === "details") {
+                console.log("146")
+                setproductID(mapId)
+                setMapId(mapId)
+            }
+            else if (render === "Combination") {
+                setMapId(mapId)
+                console.log("150")
+                GetProductarticleCombination(mapId)
+            }
+        }
+        else if (maptarget === "product") {
+            setMapId(mapId)
+            console.log("155")
+            getProductid(mapId)
+        }
+        // else if (maptarget === "product" && render === "Combination") {
+        //   console.log("154")
+        //   getProductid(mapId)
+        // }
+        else {
+            console.log("158")
+            setMapId(mapId)
+            setproductID('')
+            setViewLoading(false)
+        }
+
+
+    }
+    const GetProductarticleCombination = (targetId) => {
+        if (targetId !== null && targetId !== "" && targetId !== undefined) {
+            setViewLoading(true)
+            getProductarticleCombination(targetId, auth0Tokeninfo?.accessToken)
+                .then((res) => {
+                    console.log("ScenData Combination ", res.data)
+                    if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
+                        setproductID(res.data?.articleID)
+                        setCombinationID(res.data?._id)
+                    }
+                    else {
+                        setproductID("");
+                    }
+                    setViewLoading(false)
+
+                })
+                .catch((err) => {
+                    console.log(err)
+                    setViewLoading(false)
+                })
+        }
+
+
+    }
+    const getProductid = (targetId) => {
+        console.log("targetId = ", targetId)
+        if (targetId !== null && targetId !== "" && targetId !== undefined) {
+            setViewLoading(true)
+            getQrcodestring(targetId, auth0Tokeninfo?.accessToken)
+                .then((res) => {
+                    console.log("ScenData Product", res.data)
+                    console.log("res.data?.targetType", res.data?.targetType)
+                    if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
+                        if (res.data?.targetType === "productqrcode") {
+                            setproductID(res?.data?.mainTargetID);
+                            setViewLoading(false)
+                        }
+                        else if (res.data?.targetType === "productqrcodeattributes") {
+                            // console.log("res.data?.targetType ", res.data?.targetType)
+                            // GetProductarticleCombination(res?.data?.targetID)
+                            if (res?.data?.targetID !== null && res?.data?.targetID !== undefined && res?.data?.targetID !== "") {
+                                console.log("res.data?.targetType = 199", res.data?.targetType)
+                                GetProductarticleCombination(res?.data?.targetID)
+                            }
+                            else {
+                                console.log("res.data?.targetType = 198", res.data?.targetType)
+                                setproductID(res?.data?.mainTargetID)
+                                setViewLoading(false)
+                            }
+                        }
+                        else {
+                            setViewLoading(false)
+                            setproductID('')
+                        }
+
+                    }
+                    else {
+                        setproductID('')
+                    }
+
+                })
+                .catch((err) => {
+                    console.log(err)
+                    setproductID('');
+                })
+        }
+
+    }
     const GetProductDetlis = (ProductIDObj) => {
         console.log("ProductIDObj", ProductIDObj)
         if (ProductIDObj != null && ProductIDObj != "" && ProductIDObj != "undefined") {
@@ -147,10 +262,12 @@ const Mystuff_Detail = ({ route }) => {
                 console.log("user=>", user?.id)
                 getMystuffByID(user?.id, ProductIDObj, auth0Tokeninfo?.accessToken)
                     .then((res) => {
-                        console.log("resStuffDetalis=>", res.data)
+                        console.log("resStuffDetalis=>", res.data.oldScanURL)
                         setProductDetails(res.data)
+                        getproductID(res.data?.oldScanURL)
                         SetIsRefresh(false)
                         setViewLoading(false);
+
                     })
                     .catch((err) => {
                         console.log(err)
@@ -285,13 +402,67 @@ const Mystuff_Detail = ({ route }) => {
                 ToastAndroid.show("DownLoad SuccessFully", ToastAndroid.LONG);
             });
     }
-    const onOpen = (item) => {
-        if (item.slice(0, 4) === 'http') {
-            Linking.openURL(item);
+    // const onOpen = (item) => {
+    //     if (item.slice(0, 4) === 'http') {
+    //         Linking.openURL(item);
+    //     }
+    //     else {
+    //         Linking.openURL("https://" + item)
+    //     }
+    // }
+    const onOpen = (Url) => {
+        if (mapID !== null && mapID !== undefined && mapID !== "") {
+            if (productID !== null && productID !== "" && productID !== undefined) {
+                let ProductID = productID;
+                let combinationID = CombinationID;
+                let url = Url
+                console.log("ProductID=>302", ProductID)
+                console.log("combinationID=>325", combinationID)
+                navigation.navigate('Product_Detail', { ProductID, combinationID, url })
+            }
+            else {
+                let ProductID = null;
+                let url = Url
+                let combinationID = CombinationID;
+                navigation.navigate('Product_Detail', { ProductID, combinationID, url })
+            }
         }
         else {
-            Linking.openURL("https://" + item)
+            if (Url.slice(0, 4) === 'http') {
+                Linking.openURL(Url);
+            }
+            else {
+                Linking.openURL("https://" + Url)
+            }
         }
+    }
+    const onOpen1 =(Url) =>{
+        console.log("Url=>", Url)
+        var regex = /[?&]([^=#]+)=([^&#]*)/g,
+            params = {},
+            match;
+        while ((match = regex.exec(Url))) {
+            params[match[1]] = match[2]
+            // console.log(match[1], match[2])
+        }
+        const { mapId} = params
+        if (mapId !== null && mapId !== undefined && mapId !== "") {
+            let ProductID = mapId;
+            let combinationID = "";
+            let url = Url
+            console.log("ProductID=>302", ProductID)
+            console.log("combinationID=>325", combinationID)
+            navigation.navigate('Product_Detail', { ProductID, combinationID, url })
+        }
+        else {
+            if (Url.slice(0, 4) === 'http') {
+                Linking.openURL(Url);
+            }
+            else {
+                Linking.openURL("https://" + Url)
+            }
+        }
+
     }
     const copyToClipboard = (item) => {
         Clipboard.setString(item)
@@ -392,7 +563,7 @@ const Mystuff_Detail = ({ route }) => {
                                 <AntDesign name="arrowleft" size={21} color={Color.black} />
                             </Ripple>
                             <View style={styles.icontext}>
-                                {ProductDetails?.shortDescription?.length > 0 ?
+                                {ProductDetails?.qrCodeContent?.length > 0 ?
                                     <Text style={styles.headertext}>Qr Code details</Text>
                                     : <Text style={styles.headertext}>Product details</Text>
                                 }
@@ -476,7 +647,7 @@ const Mystuff_Detail = ({ route }) => {
                                 </View>
                                 <View style={styles.editiconbtn}>
                                     <TouchableOpacity
-                                        onPress={() => { onEditClick(ProductDetails._id, ProductDetails?.shortDescription); closePopover(); }}
+                                        onPress={() => { onEditClick(ProductDetails._id, ProductDetails?.qrCodeContent, ProductDetails?.oldScanURL); closePopover(); }}
                                     // onPress={(ProductDetails) => {
                                     //     navigation.navigate((ProductId) => ('AddNew', { ProductId._id }));
                                     // }}
@@ -516,11 +687,11 @@ const Mystuff_Detail = ({ route }) => {
                                     />
                                 </TouchableOpacity>
                             </View>
-                            {ProductDetails?.shortDescription?.length > 0 ?
+                            {ProductDetails?.qrCodeContent?.length > 0 ?
                                 <View style={styles.textboxcontainer}>
                                     <View style={styles.Textbox2}>
                                         <Text style={styles.labelInput}>Content</Text>
-                                        <Text numberOfLines={2} style={styles.namelabeltext}>{ProductDetails?.shortDescription ? ProductDetails?.shortDescription : "N/A"}</Text>
+                                        <Text numberOfLines={2} style={styles.namelabeltext}>{ProductDetails?.qrCodeContents ? ProductDetails?.qrCodeContent : "N/A"}</Text>
                                     </View>
                                 </View>
                                 : <></>}
@@ -546,7 +717,7 @@ const Mystuff_Detail = ({ route }) => {
                                     </Text>
                                 </View>
                             </View>
-                            {ProductDetails?.shortDescription?.length > 0 ?
+                            {ProductDetails?.qrCodeContent?.length > 0 ?
                                 <View style={styles.textboxcontainer}>
                                     <View style={styles.Textbox2}>
                                         <Text style={styles.labelInput}>Saved date</Text>
@@ -734,7 +905,7 @@ const Mystuff_Detail = ({ route }) => {
 
                             <View style={styles.editiconbtn}>
                                 <TouchableOpacity
-                                    onPress={() => { onEditClick(ProductDetails._id); }}
+                                    onPress={() => { onEditClick(ProductDetails._id, ProductDetails?.qrCodeContent, ProductDetails?.oldScanURL); }}
                                 >
                                     <MaterialIcons name="mode-edit" size={20} color={Color.themeblue} />
                                 </TouchableOpacity>
@@ -750,17 +921,18 @@ const Mystuff_Detail = ({ route }) => {
                         {Qrcodetypedata?.codeString !== null && Qrcodetypedata?.codeString !== undefined && Qrcodetypedata?.codeString !== "" ?
                             <View>
                                 <View style={styles.btnrow}>
-                                    {/* <View style={styles.buttonContainer3}>
+                                    <View style={styles.buttonContainer3}>
                                         <LeftIconButton
-                                            // onPress={() => { onOpen(Qrcodetypedata?.codeString) }}
-                                            onPress={() => navigation.navigate('Mystuff_Detail',{Qrcodetypedata})}
+                                            onPress={() => { ProductDetails?.oldScanURL?.length > 0 ? onOpen(ProductDetails?.oldScanURL) : onOpen1(Qrcodetypedata?.codeString) }}
+                                            // onPress={() => { onOpen(ProductDetails?.oldScanURL) }}
+                                            // onPress={() => navigation.navigate('Mystuff_Detail', { Qrcodetypedata })}
                                             showLoader={false}
                                             title={'Open'}
                                             icon={'folderopen'}
                                             color={Color.white}
                                             backgroundColor={Color.themeblue}
                                         />
-                                    </View> */}
+                                    </View>
                                     <View style={styles.buttonContainer3}>
                                         <LeftIconButton
                                             onPress={() => { onDownload(Qrcodetypedata?.codeString) }}

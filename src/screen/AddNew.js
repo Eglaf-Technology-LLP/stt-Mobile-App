@@ -61,7 +61,7 @@ import { articleProductcreate, getGenericListing, uploadFiles, createSegmentList
 import { getMystuffByID, updateMyStuff } from '../app/Api/MyStuffApi/api';
 import AddMyReminders from './MyRemindersScreen/AddMyReminders';
 import { frontURL } from "../../config"
-import { creatercodeTypestring, getQrcodestring, updateqrcodescanhistoryissavedtoSTTwallet } from "../app/Api/QrCodeApi/api"
+import { creatercodeTypestring, getQrcodestrings, updateqrcodescanhistoryissavedtoSTTwallet } from "../app/Api/QrCodeApi/api"
 import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
 import { updateQrCodeScanHistoryIsWishList } from '../app/Api/ScanHistoryApi/api';
@@ -74,8 +74,10 @@ const AddNew = ({ route }) => {
     const [ProductID, setProductID] = useState(route.params.ProductId);
     const [OnScanProductDetail, setOnScanProductDetail] = useState(route.params.ProductDetail);
     const { SID } = route.params;
-    const { Url, UrlName } = route.params;
+    const { Url, Content, UrlName } = route.params;
     console.log("ScanHistoryID", Url)
+    console.log("Content", Content)
+    console.log("UrlName", UrlName)
     const navigation = useNavigation();
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
     const [CItem, setCItem] = useState('');
@@ -549,23 +551,15 @@ const AddNew = ({ route }) => {
     const GetQrcodestring = (PID) => {
         if (user !== null && user !== "" && user !== undefined) {
             if (PID !== null && PID !== undefined && PID !== "") {
-                // setViewLoading(true);
-                // console.log("user=>", user?.id)
-                getQrcodestring(user?.id, PID, auth0Tokeninfo?.accessToken,)
+                getQrcodestrings(user?.id, PID, auth0Tokeninfo?.accessToken,)
                     .then((res) => {
-                        //    console.log("My Qrcoddestring-", res.data)
                         setProductID(PID)
                         setQrcodetypedata(res.data)
-                        // setViewLoading(false)
                     })
                     .catch((err) => {
-                        // setViewLoading(false);
                         SetIsRefresh(false)
-                        // console.log("My Stuff=>", err)
+                        console.log("My Stuff=>", err)
                     })
-            }
-            else {
-                // setViewLoading(false)
             }
         }
     }
@@ -603,7 +597,9 @@ const AddNew = ({ route }) => {
                     "Remarks": StuffRemark,
                     "purchaseDate": finalStuffPurchaseDate,
                     "warrantyExpiryDate": new Date(finalStuffExpiryDate),
-                    "shortDescription": Url
+                    "qrCodeContent": Content,
+                    "oldScanURL": Url,
+                    "addedDate":finalAddedDate
                     // "isArticleSegmentDisplay": true,
                     // "isArticleSegmentImageDisplay": true,
                     // "isArticleSegmentDescriptionDisplay": true,
@@ -739,6 +735,8 @@ const AddNew = ({ route }) => {
                         setStuffExpiryDate(moment(res.data?.warrantyExpiryDate).format("DD-MM-YYYY"))
                         setFinalStuffPurchaseDate(res.data?.purchaseDate)
                         setFinalStuffExpiryDate(res.data?.warrantyExpiryDate)
+                        setfinalAddedDate(res.data?.addedDate)
+                        setAddedDate(moment(res.data?.addedDate).format("DD-MM-YYYY"))
                         SetIsRefresh(false)
                         setViewLoading(false);
                     })
@@ -778,7 +776,9 @@ const AddNew = ({ route }) => {
                 "purchaseDate": finalStuffPurchaseDate,
                 "warrantyExpiryDate": new Date(finalStuffExpiryDate),
                 "isAlarmSet": ProductDetails.isAlarmSet,
-                "shortDescription": Url
+                "qrCodeContent": Content,
+                "oldScanURL": Url,
+                "addedDate":finalAddedDate
                 // "isArticleChatDisplay": true,
                 // "isArticleDescriptionDisplay": true,
                 // "isArticleDistanceDisplay": true,
@@ -1087,7 +1087,7 @@ const AddNew = ({ route }) => {
                             <AntDesign name="arrowleft" size={21} color={Color.black} />
                         </Ripple>
                         <View style={styles.icontext}>
-                            {Url?.length > 0 || UrlName?.length > 0 ?
+                            {Content?.length > 0 || UrlName?.length > 0 ?
                                 ProductID !== null && ProductID !== undefined && ProductID !== '' ?
                                     <Text style={styles.headertext}>Update Qr Code</Text>
                                     : <Text style={styles.headertext}>Save Qr Code</Text>
@@ -1222,12 +1222,12 @@ const AddNew = ({ route }) => {
                                 </View>
                                 <Text style={{ ...numberoftext, right: 10 }}>{StuffName?.length}/30</Text>
                             </View>
-                            {Url?.length > 0 || UrlName?.length > 0 ?
+                            {Content?.length > 0 || UrlName?.length > 0 ?
                                 <View style={styles.ColInput}>
                                     <Text style={styles.labelInput}>QR code content</Text>
                                     <View style={styles.center}>
                                         <TextInput
-                                            value={Url}
+                                            value={Content}
                                             editable={false}
                                             placeholder="Enter QR code content"
                                             style={styles.categorytextbox1}
@@ -1283,7 +1283,7 @@ const AddNew = ({ route }) => {
                                     <Text style={{ ...numberoftext }}>{StuffRemark.length}/600</Text>
                                 </View>
                             </View>
-                            {Url?.length > 0 || UrlName?.length > 0 ?
+                            {Content?.length > 0 || UrlName?.length > 0 ?
                                 <View style={styles.ColInput}>
                                     <Text style={styles.labelInput}>Added Date</Text>
                                     <Pressable onPress={openDatePicker2}>

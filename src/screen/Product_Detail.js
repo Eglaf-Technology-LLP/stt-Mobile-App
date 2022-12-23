@@ -306,7 +306,7 @@ const Product_Detail = ({ navigation, route }) => {
   }
   const GotoSaveProduct = (ProductDetail) => {
     console.log("ProductDetail 306=>", ProductDetail)
-    navigation.navigate('AddNew', { ProductDetail, SID });
+    navigation.navigate('AddNew', { Url,ProductDetail, SID });
   }
   const Complaintheproduct = () => {
     navigation.navigate('ComplainProduct', { ProductDetails });

@@ -90,7 +90,7 @@ const CreateQrCode = ({ navigation }) => {
               </View>
               <Text style={styles.SubTitle}>Calendar</Text>
             </Ripple>
-            <Ripple
+            {/* <Ripple
               style={styles.WhiteBox}
               onPress={() => {
                 navigation.navigate('Geo', { items });
@@ -99,8 +99,8 @@ const CreateQrCode = ({ navigation }) => {
                 <Ionicons name="location-sharp" size={30} color="#005A8D" />
               </View>
               <Text style={styles.SubTitle}>Geo</Text>
-            </Ripple>
-            <Ripple
+            </Ripple> */}
+            {/* <Ripple
               style={styles.WhiteBox}
               onPress={() => {
                 navigation.navigate('SmartApp', { items });
@@ -109,7 +109,7 @@ const CreateQrCode = ({ navigation }) => {
                 <AntDesign name="mobile1" size={30} color="#E93B81" />
               </View>
               <Text style={styles.SubTitle}>Smart App</Text>
-            </Ripple>
+            </Ripple> */}
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {

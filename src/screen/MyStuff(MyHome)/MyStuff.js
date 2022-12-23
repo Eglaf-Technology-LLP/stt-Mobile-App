@@ -331,10 +331,10 @@ const MyStuff = ({ route }) => {
     // console.log("StuffDetails=>", ProductID)
     navigation.navigate('Mystuff_Detail', { ProductID });
   }
-  const OnClickMyStuff_Edit = (ProductId, Url) => {
+  const OnClickMyStuff_Edit = (ProductId, Content, Url) => {
     // console.log('OnClickMyStuff_Edit', ProductId)
     // navigation.navigate('SaveProduct', { ProductId })
-    navigation.navigate('AddNew', { ProductId, Url })
+    navigation.navigate('AddNew', { ProductId, Content, Url })
   }
   const onRefresh = React.useCallback(() => {
     // SetIsRefresh(true)

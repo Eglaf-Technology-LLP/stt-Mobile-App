@@ -99,7 +99,7 @@ export const SavedProductItem = props => {
             </TouchableOpacity>
           </View>
           <View>
-            <TouchableOpacity onPress={() => { onEditClick(item?.articleProductID); closePopover(); }} style={styles.edit}>
+            <TouchableOpacity onPress={() => {(item?.articleProductID, item?.qrCodeContent, item?.oldScanURL); closePopover(); }} style={styles.edit}>
               <MaterialIcons name="edit" size={19} color={Color.themeblue} />
               <Text style={styles.textfontsize}>Edit</Text>
             </TouchableOpacity>
@@ -228,7 +228,7 @@ export const MyStuffItem = props => {
           fromRect={popoverAnchorRect}
           supportedOrientations={['portrait', 'landscape']}>
           <View>
-            <TouchableOpacity onPress={() => { onproEditClick(item._id,item?.shortDescription); closePopover(); }} style={styles.edit}>
+            <TouchableOpacity onPress={() => { onproEditClick(item._id,item?.qrCodeContent,item?.oldScanURL); closePopover(); }} style={styles.edit}>
               <MaterialIcons name="edit" size={18} color={Color.themeblue} />
               <Text style={styles.textfontsize}>Edit</Text>
             </TouchableOpacity>

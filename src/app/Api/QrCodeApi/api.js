@@ -90,7 +90,7 @@ export const creatercodeTypestring = async (body, userID,Token) => {
         throw e.response
     }
 }
-export const getQrcodestring = async (userID, PID, Token) => {
+export const getQrcodestrings = async (userID, PID, Token) => {
     var url = baseURL + GetQrcodestring + PID;
     const config = {
         headers: {

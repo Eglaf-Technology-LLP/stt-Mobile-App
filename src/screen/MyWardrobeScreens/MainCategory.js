@@ -64,9 +64,9 @@ const MainCategory = ({ route }) => {
   const [isRefresh, SetIsRefresh] = useState(false)
   const searchHeaderRef = React.useRef(null);
   const [SnackbarMessage, setSnackbarMessage] = useState('');
-  const OnClickMyStuff_Edit = (ProductId) => {
+  const OnClickMyStuff_Edit = (ProductId, Content, Url) => {
     console.log('OnClickMyStuff_Edit', ProductId)
-    navigation.navigate('AddNew', { ProductId })
+    navigation.navigate('AddNew', { ProductId, Content, Url })
   }
   const [searchStringProduct, setsearchStringProduct] = useState("");
   const [selectedSubCategoryList, setselectedSubCategoryList] = useState([]);

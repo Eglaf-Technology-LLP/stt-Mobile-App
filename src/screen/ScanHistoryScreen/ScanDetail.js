@@ -97,7 +97,7 @@ const ScanDetail = ({ route }) => {
   const GotoSaveProduct = (ProductDetail) => {
     console.log("ProductDetailvcxbvx", ProductDetail)
 
-    navigation.navigate('AddNew', { ProductDetail, SID });
+    navigation.navigate('AddNew', { Url, ProductDetail, SID });
   }
 
   const copyToClipboard = (item) => {
@@ -216,8 +216,16 @@ const ScanDetail = ({ route }) => {
               setViewLoading(false)
             }
             else if (res.data?.targetType === "productqrcodeattributes") {
-              console.log("res.data?.targetType = 197", res.data?.targetType)
-              GetProductarticleCombination(res?.data?.targetID)
+              console.log("res.data?.targetType = 200", res.data?.targetID)
+              if (res?.data?.targetID !== null && res?.data?.targetID !== undefined && res?.data?.targetID !== "") {
+                console.log("res.data?.targetType = 199", res.data?.targetType)
+                GetProductarticleCombination(res?.data?.targetID)
+              }
+              else {
+                console.log("res.data?.targetType = 198", res.data?.targetType)
+                setproductID(res?.data?.mainTargetID)
+                setViewLoading(false)
+              }
             }
             else {
               setViewLoading(false)
@@ -364,7 +372,8 @@ const ScanDetail = ({ route }) => {
     }
     else {
       ToastAndroid.show("This QrCode ThirdParty QrCode", ToastAndroid.LONG);
-      navigation.navigate('AddNew', { Url, UrlName });
+      let Content = Url
+      navigation.navigate('AddNew', { Content, Url, UrlName });
     }
 
   }

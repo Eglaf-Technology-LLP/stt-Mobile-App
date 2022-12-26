@@ -83,18 +83,14 @@ const MyReminders = ({ navigation }) => {
     GetReminderList();
   }, [searchStringProduct]);
 
-  const containerStyle = {
-    backgroundColor: 'white',
-    // padding: 20,
-    marginHorizontal: 30,
-    borderRadius: 10,
-  };
   const [visible1, setVisible1] = React.useState(false);
   const [selectedCategoryList, setselectedCategoryList] = useState([]);
   const [SelectedAllCategory, setSelectedAllCategory] = useState(false);
   const [CategoryList, setCategoryList] = useState([]);
   const [viewLoading, setViewLoading] = useState(false);
   const [isRefresh, SetIsRefresh] = useState(false)
+  const [deletevisible, setdeletevisible] = React.useState(false);
+  const [ReminderDeleteItem, setReminderDeleteItem] = React.useState("");
   const [searchStringProduct, setsearchStringProduct] = useState("");
   const showModal = () => setVisible1(true);
   const hideModal = () => setVisible1(false);
@@ -113,6 +109,20 @@ const MyReminders = ({ navigation }) => {
   const GoAddReminder = (ReminderId) => {
     navigation.navigate('AddMyReminders', { ReminderId });
   }
+  const showModalDelete = (Items) => {
+    console.log("Items344=>", Items)
+    setReminderDeleteItem(Items)
+    setdeletevisible(true)
+  }
+  const hideModalDelete = () => {
+    setdeletevisible(false)
+    setReminderDeleteItem(null)
+  }
+  const containerStyle = {
+    backgroundColor: 'white',
+    marginHorizontal: 30,
+    borderRadius: 10,
+  };
   const GetCategoryList = () => {
     setCategoryList([]);
     setselectedCategoryList([]);
@@ -236,42 +246,22 @@ const MyReminders = ({ navigation }) => {
   }
   const Deletereminder = (RememberID) => {
     hideModal()
-    // console.log('ReminderIDdfkjgn', RememberID)
     if (RememberID?._id != null && RememberID?._id != "") {
       if (user !== null && user !== "" && user !== undefined) {
-        // console.log("user=>", user?.id)
-        Alert.alert(
-          "Delete" + ' ' + RememberID?.name,
-          "Are You Sure Delete" + ' ' + RememberID?.name,
-          [
-            {
-              text: "Cancel",
-              onPress: () => console.log("Cancel Pressed"),
-              style: "cancel"
-            },
-            {
-              text: "OK", onPress: () => {
-                setViewLoading(true),
-                  deletereminder(user?.id, RememberID?._id, auth0Tokeninfo?.accessToken)
-                    .then((res) => {
-                      // console.log("res.data=>", res.data)
-                      setViewLoading(false);
-                      if (res?.data?.responseType === "Success") {
-                        GetReminderList();
-                        setSnackbarMessage("Your Product is Delete ");
-                        setsnackbar(true);
-                      }
-                    })
-                    .catch((err) => {
-                      setViewLoading(false);
-                      // Alert.alert(err.data.status)
-                      console.log(err)
-                    })
+        setViewLoading(true),
+          deletereminder(user?.id, RememberID?._id, auth0Tokeninfo?.accessToken)
+            .then((res) => {
+              setViewLoading(false);
+              if (res?.data?.responseType === "Success") {
+                GetReminderList();
+                setSnackbarMessage("Your Product is Delete ");
+                setsnackbar(true);
               }
-            }
-          ]
-        );
-
+            })
+            .catch((err) => {
+              setViewLoading(false);
+              console.log(err)
+            })
       }
     }
   }
@@ -481,7 +471,8 @@ const MyReminders = ({ navigation }) => {
                     //   navigation.navigate('EditReminders', {});
                     // }}
                     onPressEdit={GoAddReminder}
-                    onPressRemove={(RememberID) => { Deletereminder(RememberID) }}
+                    // onPressRemove={(RememberID) => { Deletereminder(RememberID) }}
+                    onPressRemove={(RememberID) => { showModalDelete(RememberID) }}
                   />
                 )}
                 keyExtractor={({ item }, index) => index.toString()}
@@ -491,30 +482,30 @@ const MyReminders = ({ navigation }) => {
 
         </ScrollView>
       </Provider>
-      {/* <Modal
-        visible={visible1}
-        onDismiss={hideModal}
+      <Modal
+        visible={deletevisible}
+        onDismiss={hideModalDelete}
         contentContainerStyle={containerStyle}>
         <View>
           <View style={styles.modalheader}>
-            <Text style={styles.modalheadertext}>Delete
-            </Text>
+            <Text style={styles.modalheadertext}>Delete {ReminderDeleteItem?.name} ?</Text>
           </View>
           <View style={styles.modaltext}>
-            <Text style={styles.modaltexttext}>
-              do you want to delete
-           </Text>
+            <Text style={styles.modaltexttext}>do you want to delete {ReminderDeleteItem?.name} ?</Text>
             <View style={styles.flexbutton}>
-              <Button style={styles.canclebtn} onPress={hideModal}>
+              <Ripple style={styles.canclebtn} onPress={hideModalDelete}>
                 <Text style={styles.textcolor}>Cancel</Text>
-              </Button>
-              <Button style={styles.okbtn} onPress={(RememberID) => { Deletereminder(RememberID) }}>
+              </Ripple>
+              <Ripple style={styles.okbtn} onPress={() => { Deletereminder(ReminderDeleteItem), hideModalDelete() }}
+              >
                 <Text style={styles.textcolor}>OK</Text>
-              </Button>
+              </Ripple>
             </View>
           </View>
         </View>
-      </Modal> */}
+      </Modal>
+      <Height height={50} />
+      <MainTabScreen active='home' />
       <Snackbar
         visible={snackbar}
         onDismiss={onDismissSnackBar}
@@ -526,8 +517,6 @@ const MyReminders = ({ navigation }) => {
         }}>
         {SnackbarMessage}
       </Snackbar>
-      <Height height={50} />
-      <MainTabScreen active='home' />
     </SafeAreaView>
   );
 };
@@ -779,7 +768,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
   },
   modaltext: {
-    padding: 10,
+    padding: 15,
   },
   modalheader: {
     backgroundColor: 'red',
@@ -787,38 +776,59 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
   },
-  textcolor: {
-    color: Color.black,
-    fontSize: SIZES.font12,
-  },
-  canclebtn: {
-    borderWidth: 0.5,
-    borderColor: 'black',
-    marginTop: 20,
-    padding: 0,
-    marginRight: 10,
-    color: 'black',
-  },
-  okbtn: {
-    borderWidth: 0.5,
-    backgroundColor: Color.gray,
-    marginTop: 20,
-    paddingVertical: 0,
-  },
   modaltexttext: {
-    fontSize: 18,
+    fontSize: 15,
     color: 'black',
+    fontFamily: 'Poppins-Regular',
+    lineHeight: 19,
   },
 
   modalheadertext: {
-    fontSize: 15,
+    fontSize: 16,
     color: Color.white,
-    fontFamily: 'Poppins-SemiBold',
-    lineHeight: 20,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 19,
   },
   flexbutton: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
+    marginTop: 20,
+  },
+  canclebtn: {
+    backgroundColor: Color.gray,
+    marginHorizontal: 5,
+    height: 35,
+    paddingHorizontal: 10,
+    ...Shadow,
+    // shadowColor: Color.black,
+    // shadowOffset: { height: 0, width: 0 },
+    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    // elevation: Platform.OS === 'android' ? 3 : 3,
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  okbtn: {
+    backgroundColor: Color.gray,
+    marginHorizontal: 5,
+    height: 35,
+    paddingHorizontal: 10,
+    ...Shadow,
+    // shadowColor: Color.black,
+    // shadowOffset: { height: 0, width: 0 },
+    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    // elevation: Platform.OS === 'android' ? 3 : 3,
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  textcolor: {
+    color: Color.black,
+    fontSize: SIZES.font15,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 22,
   },
 });
 

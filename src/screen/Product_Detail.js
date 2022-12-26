@@ -80,6 +80,7 @@ const Product_Detail = ({ navigation, route }) => {
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const [isRefresh, SetIsRefresh] = useState(false)
   const [iscertificate, setcertificate] = useState(false);
+  const [certificateData, setcertificateData] = useState("");
   const [sharehidePass, setshareHidePass] = useState(true);
   const [visible, setVisible] = React.useState(false);
   const [sizeModalVisible, setsizeModalVisible] = useState(false);
@@ -180,8 +181,13 @@ const Product_Detail = ({ navigation, route }) => {
   const [VideoUrl, setVideoUrl] = useState('')
   console.log("setVideoUrl=>", VideoUrl)
   const videoPlay = useRef(null);
-  const opencertificate = () => {
-    setcertificate(!iscertificate);
+  const opencertificate = (certificat) => {
+    setcertificate(true);
+    setcertificateData(certificat)
+  };
+  const Closecertificate = () => {
+    setcertificate(false);
+    setcertificateData(null)
   };
   const ExploreAccordian = (list, data) => {
     console.log('data=>', data)
@@ -422,7 +428,7 @@ const Product_Detail = ({ navigation, route }) => {
 
   }
   const downloadHistory = (url) => {
-    // console.log('fgbdhgUrl', url)
+    console.log('fgbdhgUrl', url)
     let Url = baseURL + url.filePath
     // console.log("hdgfdskghf", Url)
     const { config, fs } = RNFetchBlob;
@@ -440,15 +446,49 @@ const Product_Detail = ({ navigation, route }) => {
         description: url.originalFileName,
       },
     };
-    ToastAndroid.show("Download Successfully", ToastAndroid.LONG);
+    // ToastAndroid.show("Download Successfully", ToastAndroid.LONG);
     config(options)
       .fetch('GET', Url)
       .then((res) => {
         //Showing alert after successful downloading
-        // console.log('res -> ', JSON.stringify(res));
+        console.log('res -> ', JSON.stringify(res));
         // alert('Report Downloaded Successfully.');
         ToastAndroid.show("Download Successfully", ToastAndroid.LONG);
       });
+  }
+  const Certificatedownload = (url) => {
+    console.log('fgbdhgUrl', url)
+    let Url = baseURL + url.documentPath
+    // console.log("hdgfdskghf", Url)
+    if((Url!==null&&Url!==undefined&&Url!=="")&&(url?.name!==null&&url?.name!==undefined&&url?.name!=="")){
+    const { config, fs } = RNFetchBlob;
+    let PictureDir = fs.dirs.DownloadDir;
+    let date = new Date();
+    let options = {
+      fileCache: true,
+      addAndroidDownloads: {
+        //Related to the Android only
+        useDownloadManager: true,
+        notification: true,
+        mediaScannable: true,
+        path: PictureDir + '/' + url.name,
+        // + Math.floor(date.getTime() + date.getSeconds() / 2),
+        description: url.name,
+      },
+    };
+    // ToastAndroid.show("Download Successfully", ToastAndroid.LONG);
+    config(options)
+      .fetch('GET', Url)
+      .then((res) => {
+        //Showing alert after successful downloading
+        console.log('res -> ', JSON.stringify(res));
+        // alert('Report Downloaded Successfully.');
+        ToastAndroid.show("Download Successfully", ToastAndroid.LONG);
+      });
+    }
+    else{
+      ToastAndroid.show("Document Not Found", ToastAndroid.LONG);
+    }
   }
   const GetProductByCombination = (CombinationID) => {
     if (CombinationID != null && CombinationID != "" && CombinationID != "undefined") {
@@ -504,7 +544,6 @@ const Product_Detail = ({ navigation, route }) => {
   //     console.log("usernotFound")
   //   }
   // }
-
   const _onselecttext = () => {
     let retval = "Select Combination";
     ProductDetails?.articleAttribute.map((variantItem, i) => {
@@ -1292,10 +1331,11 @@ const Product_Detail = ({ navigation, route }) => {
                                   {
                                     ProductDetails?.certificateDetail !== null ?
                                       ProductDetails?.certificateDetail.map((certificat) => (
+                                        console.log("certificat=.>",certificat),
                                         <Ripple
                                           rippleContainerBorderRadius={15}
                                           style={styles.CertyImgBox}
-                                          onPress={() => { opencertificate(); }}
+                                          onPress={() => { opencertificate(certificat); }}
                                         >
                                           <Image
                                             source={{ uri: config.contentUrl.concat("", certificat._LogoPath) }}
@@ -1310,7 +1350,7 @@ const Product_Detail = ({ navigation, route }) => {
                                 <View style={styles.certificatemodal}>
                                   <TouchableOpacity
                                     style={styles.posclose}
-                                    onPress={opencertificate}>
+                                    onPress={Closecertificate}>
                                     <AntDesign
                                       name="closecircle"
                                       size={24}
@@ -1319,7 +1359,8 @@ const Product_Detail = ({ navigation, route }) => {
                                   </TouchableOpacity>
                                   <View>
                                     <Image
-                                      source={require('../assets/Images/C3.png')}
+                                      // source={require('../assets/Images/C3.png')}
+                                      source={{ uri: baseURL+certificateData?._LogoPath }}
                                       style={styles.CertyImg}
                                     />
                                   </View>
@@ -1327,6 +1368,7 @@ const Product_Detail = ({ navigation, route }) => {
                                     <View style={styles.modalbtn}>
                                       <LeftIconButton
                                         showLoader={false}
+                                        onPress={()=>Certificatedownload(certificateData)}
                                         title={'View The Document'}
                                         icon2={'file-document'}
                                         color={Color.white}
@@ -1336,6 +1378,7 @@ const Product_Detail = ({ navigation, route }) => {
                                     <View style={styles.modalbtn}>
                                       <LeftIconButton
                                         showLoader={false}
+                                        onPress={()=>handelurl(certificateData?.website)}
                                         title={'The Visit Certificate'}
                                         icon2={'earth'}
                                         color={Color.white}

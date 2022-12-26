@@ -37,6 +37,7 @@ import { Badge } from 'react-native-paper';
 import Ripple from 'react-native-material-ripple';
 import { Popover, usePopover } from 'react-native-modal-popover';
 import Modal from 'react-native-modal';
+import { Modal as RNModal} from 'react-native-paper';
 import Swiper from 'react-native-swiper';
 // Constants
 import { Color, Shadow, SIZES } from '../../constants/Constants';
@@ -85,6 +86,7 @@ const Mystuff_Detail = ({ route }) => {
     const [CombinationID, setCombinationID] = React.useState('');
     const [productID, setproductID] = React.useState('');
     const [mapID, setMapId] = useState('')
+    const [deletevisible, setdeletevisible] = React.useState(false);
     const navigation = useNavigation();
     let svg = useRef(null)
     const {
@@ -119,6 +121,17 @@ const Mystuff_Detail = ({ route }) => {
     const GoAddReminder = (ReminderId) => {
         navigation.navigate('AddMyReminders', { ReminderId });
     }
+    const showModalDelete = () => {
+       setdeletevisible(true)
+    }
+    const hideModalDelete = () => {
+        setdeletevisible(false)
+    }
+    const containerStyle1 = {
+        backgroundColor: 'white',
+        marginHorizontal: 30,
+        borderRadius: 10,
+    };
 
     const GetQrcodestring = (PID) => {
         if (user !== null && user !== "" && user !== undefined) {
@@ -302,39 +315,22 @@ const Mystuff_Detail = ({ route }) => {
     const DeleteMyStuff = () => {
         if (ProductID != null && ProductID != "") {
             if (user !== null && user !== "" && user !== undefined) {
-                console.log("user=>", user?.id)
-                console.log("user=>", user?.id)
-                Alert.alert(
-                    "Delete" + ' ' + ProductDetails?.name,
-                    "Are You Sure Delete" + ' ' + ProductDetails?.name,
-                    [
-                        {
-                            text: "Cancel",
-                            onPress: () => console.log("Cancel Pressed"),
-                            style: "cancel"
-                        },
-                        {
-                            text: "OK", onPress: () => {
-                                setViewLoading(true),
-                                    deletemystuff(user?.id, ProductID, auth0Tokeninfo?.accessToken)
-                                        .then((res) => {
-                                            console.log("res.data=>", res.data)
-                                            setViewLoading(false);
-                                            if (res?.data?.responseType === "Success") {
-                                                setSnackbarMessage("Your Product is Delete ");
-                                                backButtonClick()
-                                            }
-
-                                        })
-                                        .catch((err) => {
-                                            setViewLoading(false);
-                                            Alert.alert(err)
-                                            console.log(err)
-                                        })
+                setViewLoading(true),
+                    deletemystuff(user?.id, ProductID, auth0Tokeninfo?.accessToken)
+                        .then((res) => {
+                            console.log("res.data=>", res.data)
+                            setViewLoading(false);
+                            if (res?.data?.responseType === "Success") {
+                                setSnackbarMessage("Your Product is Delete ");
+                                backButtonClick()
                             }
-                        }
-                    ]
-                );
+
+                        })
+                        .catch((err) => {
+                            setViewLoading(false);
+                            Alert.alert(err)
+                            console.log(err)
+                        })
             }
 
         }
@@ -436,7 +432,7 @@ const Mystuff_Detail = ({ route }) => {
             }
         }
     }
-    const onOpen1 =(Url) =>{
+    const onOpen1 = (Url) => {
         console.log("Url=>", Url)
         var regex = /[?&]([^=#]+)=([^&#]*)/g,
             params = {},
@@ -445,7 +441,7 @@ const Mystuff_Detail = ({ route }) => {
             params[match[1]] = match[2]
             // console.log(match[1], match[2])
         }
-        const { mapId} = params
+        const { mapId } = params
         if (mapId !== null && mapId !== undefined && mapId !== "") {
             let ProductID = mapId;
             let combinationID = "";
@@ -657,7 +653,8 @@ const Mystuff_Detail = ({ route }) => {
                                 </View>
                                 <View style={styles.editiconbtn}>
                                     <TouchableOpacity
-                                        onPress={() => { DeleteMyStuff(closePopover()) }}
+                                    // onPress={() => { DeleteMyStuff(closePopover()) }}
+                                        onPress={() => { showModalDelete(),closePopover() }}
                                     >
                                         <FontAwesome name="trash" size={20} color={Color.red} />
                                     </TouchableOpacity>
@@ -912,7 +909,8 @@ const Mystuff_Detail = ({ route }) => {
                             </View>
                             <View style={styles.editiconbtn}>
                                 <TouchableOpacity
-                                    onPress={() => { DeleteMyStuff(closePopover()) }}
+                                    // onPress={() => { DeleteMyStuff(closePopover()) }}
+                                    onPress={() => { showModalDelete(),closePopover() }}
                                 >
                                     <FontAwesome name="trash" size={20} color={Color.red} />
                                 </TouchableOpacity>
@@ -972,6 +970,30 @@ const Mystuff_Detail = ({ route }) => {
                     </View>
                 </View>
             </Modal>
+            <RNModal
+                visible={deletevisible}
+                onDismiss={hideModalDelete}
+                contentContainerStyle={containerStyle1}>
+                <View>
+                    <View style={styles.modalheader1}>
+                        <Text style={styles.modalheadertext}>Delete {ProductDetails?.name} ?</Text>
+                    </View>
+                    <View style={styles.modaltext}>
+                        <Text style={styles.modaltexttext}>do you want to delete {ProductDetails?.name} ?</Text>
+                        <View style={styles.flexbutton}>
+                            <Ripple style={styles.canclebtn} onPress={hideModalDelete}>
+                                <Text style={styles.textcolor}>Cancel</Text>
+                            </Ripple>
+                            <Ripple style={styles.okbtn} onPress={() => { DeleteMyStuff(), hideModalDelete() }}
+                            >
+                                <Text style={styles.textcolor}>OK</Text>
+                            </Ripple>
+                        </View>
+                    </View>
+                </View>
+            </RNModal>
+            <Height height={50} />
+            <MainTabScreen active='home' />
             <Snackbar
                 visible={snackbar}
                 onDismiss={onDismissSnackBar}
@@ -983,8 +1005,6 @@ const Mystuff_Detail = ({ route }) => {
                 }}>
                 {SnackbarMessage}
             </Snackbar>
-            <Height height={50} />
-            <MainTabScreen active='home' />
         </SafeAreaView >
     );
 };
@@ -1078,9 +1098,9 @@ const styles = StyleSheet.create({
 
         borderRadius: 10,
     },
-    modaltext: {
-        padding: 10,
-    },
+    // modaltext: {
+    //     padding: 10,
+    // },
     modalheader: {
         // backgroundColor: Color.gray,
         paddingHorizontal: 6,
@@ -1382,7 +1402,70 @@ const styles = StyleSheet.create({
         height: 120,
         opacity: 0.5
 
-    }
+    },
+    modaltext: {
+        padding: 15,
+    },
+    modalheader1: {
+        backgroundColor: 'red',
+        padding: 10,
+        borderTopLeftRadius: 10,
+        borderTopRightRadius: 10,
+    },
+    modaltexttext: {
+        fontSize: 15,
+        color: 'black',
+        fontFamily: 'Poppins-Regular',
+        lineHeight: 19,
+    },
+
+    modalheadertext: {
+        fontSize: 16,
+        color: Color.white,
+        fontFamily: 'Poppins-Medium',
+        lineHeight: 19,
+    },
+    flexbutton: {
+        flexDirection: 'row',
+        justifyContent: 'flex-end',
+        marginTop: 20,
+    },
+    canclebtn: {
+        backgroundColor: Color.gray,
+        marginHorizontal: 5,
+        height: 35,
+        paddingHorizontal: 10,
+        ...Shadow,
+        // shadowColor: Color.black,
+        // shadowOffset: { height: 0, width: 0 },
+        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+        // elevation: Platform.OS === 'android' ? 3 : 3,
+        borderRadius: 6,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    okbtn: {
+        backgroundColor: Color.gray,
+        marginHorizontal: 5,
+        height: 35,
+        paddingHorizontal: 10,
+        ...Shadow,
+        // shadowColor: Color.black,
+        // shadowOffset: { height: 0, width: 0 },
+        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+        // elevation: Platform.OS === 'android' ? 3 : 3,
+        borderRadius: 6,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    textcolor: {
+        color: Color.black,
+        fontSize: SIZES.font15,
+        fontFamily: 'Poppins-Medium',
+        lineHeight: 22,
+    },
 });
 
 export default Mystuff_Detail;

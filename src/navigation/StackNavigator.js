@@ -114,7 +114,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
   return (
     <MyHomeStack.Navigator
       initialRouteName={
-        openFirstPage === "touch" ?
+        openFirstPage === "touchtoscan" ?
           "ScanScreen"
           : openFirstPage === "myhome" ?
             "MyStuff"

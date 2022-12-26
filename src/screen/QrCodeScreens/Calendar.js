@@ -20,6 +20,7 @@ import { ScrollView } from 'react-native-gesture-handler';
 import Modal from 'react-native-modal';
 import Ripple from 'react-native-material-ripple';
 import DatePicker from 'react-native-neat-date-picker';
+import DateTimePickerModal from 'react-native-modal-datetime-picker';
 import CheckBox from '@react-native-community/checkbox';
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
@@ -145,14 +146,14 @@ const Calendar = ({ route }) => {
         setQRcodeEventNameError("Please fill Event Name")
         return;
       }
-      if (!desctiption) {
-        setPhoneNumberError("Please fill Desctiption")
-        return;
-      }
-      if (!QrcodeLocation) {
-        setQrcodeLocationError("Please fill Location")
-        return;
-      }
+      // if (!desctiption) {
+      //   setPhoneNumberError("Please fill Desctiption")
+      //   return;
+      // }
+      // if (!QrcodeLocation) {
+      //   setQrcodeLocationError("Please fill Location")
+      //   return;
+      // }
 
       let qrcodeTypeModel = {
         "UserCompanyID": user?.id,
@@ -489,12 +490,21 @@ const Calendar = ({ route }) => {
                   <AntDesign name="calendar" size={18} color={Color.white} />
                 </Ripple>
               </View>
-              <DatePicker
+              {/* <DatePicker
                 isVisible={showDatePicker}
                 mode={'single'}
                 onCancel={onCancel}
                 format="DD-MM-YYYY"
                 maxDate={new Date()}
+                onConfirm={onConfirm}
+              /> */}
+              <DateTimePickerModal
+                date={new Date(startDateFinal)}
+                isVisible={showDatePicker}
+                maximumDate={new Date()}
+                mode="date"
+                onCancel={onCancel}
+                // format="DD-MM-YYYY"
                 onConfirm={onConfirm}
               />
             </View>
@@ -510,12 +520,21 @@ const Calendar = ({ route }) => {
                   <AntDesign name="calendar" size={18} color={Color.white} />
                 </Ripple>
               </View>
-              <DatePicker
+              {/* <DatePicker
                 isVisible={showDatePickerEnd}
                 mode={'single'}
                 onCancel={onCancel}
                 format="DD-MM-YYYY"
                 minDate={new Date()}
+                onConfirm={onConfirmEnd}
+              /> */}
+               <DateTimePickerModal
+                date={new Date(endDateFinal)}
+                isVisible={showDatePickerEnd}
+                minDate={new Date()}
+                mode="date"
+                onCancel={onCancel}
+                // format="DD-MM-YYYY"
                 onConfirm={onConfirmEnd}
               />
             </View>

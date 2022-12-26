@@ -72,6 +72,7 @@ const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const AddNew = ({ route }) => {
     const [ProductID, setProductID] = useState(route.params.ProductId);
+    console.log("setProductIDcdfvfb=>",ProductID)
     const [OnScanProductDetail, setOnScanProductDetail] = useState(route.params.ProductDetail);
     const { SID } = route.params;
     const { Url, Content, UrlName } = route.params;

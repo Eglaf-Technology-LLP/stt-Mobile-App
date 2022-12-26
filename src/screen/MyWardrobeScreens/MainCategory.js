@@ -28,12 +28,12 @@ import { SavedProductItem } from '../../components/SavedProductItem';
 import { Subcategory } from '../../components/Items';
 import Fabbutton from '../../components/Fabbutton';
 
-import { Badge, Snackbar } from 'react-native-paper';
+import { Badge, Snackbar,Modal } from 'react-native-paper';
 import Ripple from 'react-native-material-ripple';
 import { Popover, usePopover } from 'react-native-modal-popover';
 import SearchHeader from 'react-native-search-header';
 // Constants
-import { Color, SIZES } from '../../constants/Constants';
+import { Color, SIZES ,Shadow} from '../../constants/Constants';
 import { useSelector } from 'react-redux';
 import { deletemystuff, updatemyMyWishList } from '../../app/Api/MyStuffApi/api';
 import { walletproductdetails } from '../../app/Api/MyWardrobApi/api';
@@ -74,6 +74,8 @@ const MainCategory = ({ route }) => {
   const [ProductData, setProductData] = useState([]);
   const [SearchProductDate, setSearchProductDate] = useState([]);
   const [allProductData, setAllProductData] = useState([]);
+  const [deletevisible, setdeletevisible] = React.useState(false);
+  const [StuffDeleteItem, setStuffDeleteItem] = React.useState("");
   // console.log("setAllProductData=>", allProductData)
 
   useEffect(() => {
@@ -91,6 +93,20 @@ const MainCategory = ({ route }) => {
     });
     setProductData(allProductData)
   }
+  const showModalDelete = (Items) => {
+    console.log("Items624t=>",Items)
+    setStuffDeleteItem(Items)
+    setdeletevisible(true)
+  }
+  const hideModalDelete = () => {
+    setdeletevisible(false)
+    setStuffDeleteItem(null)
+  }
+  const containerStyle = {
+    backgroundColor: 'white',
+    marginHorizontal: 30,
+    borderRadius: 10,
+  };
   const handellsubcategory = (item) => {
     console.log("Item=>", item)
     if (item !== null && item !== undefined && item !== "") {
@@ -209,47 +225,69 @@ const MainCategory = ({ route }) => {
   //   }
 
   // };
+  // const DeleteMyStuff = (ProductID) => {
+  //   console.log("PraveenProductDetails", ProductID)
+  //   if (ProductID?.articleProductID != null && ProductID?.articleProductID != "") {
+  //     if (user !== null && user !== "" && user !== undefined) {
+  //       Alert.alert(
+  //         "Delete " + ' ' + ProductID?.articleName,
+  //         "Are You Sure Delete " + ' ' + ProductID?.articleName,
+  //         [
+  //           {
+  //             text: "Cancel",
+  //             onPress: () => console.log("Cancel Pressed"),
+  //             style: "cancel"
+  //           },
+  //           {
+  //             text: "OK", onPress: () => {
+  //               setViewLoading(true),
+  //                 deletemystuff(user?.id, ProductID?.articleProductID, auth0Tokeninfo?.accessToken)
+  //                   .then((res) => {
+  //                     console.log("res.data=>", res.data)
+  //                     setViewLoading(false);
+  //                     if (res?.data?.responseType === "Success") {
+  //                       GetProductList();
+  //                       // SubCategoryModel()
+  //                       setSnackbarMessage("Your Product is Delete ");
+  //                       setsnackbar(true);
+  //                     }
+
+  //                   })
+  //                   .catch((err) => {
+  //                     setViewLoading(false);
+  //                     Alert.alert(err.data.status)
+  //                     console.log(err)
+  //                   })
+  //             }
+  //           }
+  //         ]
+  //       );
+  //     }
+  //   }
+  //   else {
+  //     setViewLoading(false)
+  //   }
+  // }
   const DeleteMyStuff = (ProductID) => {
-    console.log("PraveenProductDetails", ProductID)
     if (ProductID?.articleProductID != null && ProductID?.articleProductID != "") {
       if (user !== null && user !== "" && user !== undefined) {
-        Alert.alert(
-          "Delete " + ' ' + ProductID?.articleName,
-          "Are You Sure Delete " + ' ' + ProductID?.articleName,
-          [
-            {
-              text: "Cancel",
-              onPress: () => console.log("Cancel Pressed"),
-              style: "cancel"
-            },
-            {
-              text: "OK", onPress: () => {
-                setViewLoading(true),
-                  deletemystuff(user?.id, ProductID?.articleProductID, auth0Tokeninfo?.accessToken)
-                    .then((res) => {
-                      console.log("res.data=>", res.data)
-                      setViewLoading(false);
-                      if (res?.data?.responseType === "Success") {
-                        GetProductList();
-                        // SubCategoryModel()
-                        setSnackbarMessage("Your Product is Delete ");
-                        setsnackbar(true);
-                      }
-
-                    })
-                    .catch((err) => {
-                      setViewLoading(false);
-                      Alert.alert(err.data.status)
-                      console.log(err)
-                    })
-              }
+        setViewLoading(true)
+        deletemystuff(user?.id, ProductID?.articleProductID, auth0Tokeninfo?.accessToken)
+          .then((res) => {
+            setViewLoading(false);
+            if (res?.data?.responseType === "Success") {
+              GetProductList();
+              setSnackbarMessage("Your Product is Delete ");
+              setsnackbar(true);
             }
-          ]
-        );
+
+          })
+          .catch((err) => {
+            setViewLoading(false);
+            Alert.alert(err.data.status)
+            console.log(err)
+          })
       }
-    }
-    else {
-      setViewLoading(false)
     }
   }
   const onRefresh = React.useCallback(() => {
@@ -367,7 +405,8 @@ const MainCategory = ({ route }) => {
                   // OnHeartClick={
                   //   OnHeartClickMyStuffItem
                   // }
-                  onDeleteClick={(ProductID) => DeleteMyStuff(ProductID)}
+                  // onDeleteClick={(ProductID) => DeleteMyStuff(ProductID)}
+                  onDeleteClick={(Items) => showModalDelete(Items)}
                 />
               )}
               keyExtractor={({ item }, index) => index.toString()}
@@ -376,6 +415,30 @@ const MainCategory = ({ route }) => {
         </View>
       </ScrollView>
       <Fabbutton />
+      <Modal
+        visible={deletevisible}
+        onDismiss={hideModalDelete}
+        contentContainerStyle={containerStyle}>
+        <View>
+          <View style={styles.modalheader}>
+            <Text style={styles.modalheadertext}>Delete {StuffDeleteItem?.name} ?</Text>
+          </View>
+          <View style={styles.modaltext}>
+            <Text style={styles.modaltexttext}>do you want to delete {StuffDeleteItem?.name} ?</Text>
+            <View style={styles.flexbutton}>
+              <Ripple style={styles.canclebtn} onPress={hideModalDelete}>
+                <Text style={styles.textcolor}>Cancel</Text>
+              </Ripple>
+              <Ripple style={styles.okbtn} onPress={() => { DeleteMyStuff(StuffDeleteItem), hideModalDelete() }}
+              >
+                <Text style={styles.textcolor}>OK</Text>
+              </Ripple>
+            </View>
+          </View>
+        </View>
+      </Modal>
+     <Height height={50} />
+      <MainTabScreen active='wallet' />
       <Snackbar
         visible={snackbar}
         onDismiss={onDismissSnackBar}
@@ -387,8 +450,6 @@ const MainCategory = ({ route }) => {
         }}>
         {SnackbarMessage}
       </Snackbar>
-      <Height height={50} />
-      <MainTabScreen active='wallet' />
     </SafeAreaView>
   );
 };
@@ -556,6 +617,69 @@ const styles = StyleSheet.create({
   SimilarData: {
     paddingHorizontal: 10,
     marginTop: 6,
+  },
+  modaltext: {
+    padding: 15,
+  },
+  modalheader: {
+    backgroundColor: 'red',
+    padding: 10,
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
+  },
+  modaltexttext: {
+    fontSize: 15,
+    color: 'black',
+    fontFamily: 'Poppins-Regular',
+    lineHeight: 19,
+  },
+
+  modalheadertext: {
+    fontSize: 16,
+    color: Color.white,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 19,
+  },
+  flexbutton: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    marginTop: 20,
+  },
+  canclebtn: {
+    backgroundColor: Color.gray,
+    marginHorizontal: 5,
+    height: 35,
+    paddingHorizontal: 10,
+    ...Shadow,
+    // shadowColor: Color.black,
+    // shadowOffset: { height: 0, width: 0 },
+    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    // elevation: Platform.OS === 'android' ? 3 : 3,
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  okbtn: {
+    backgroundColor: Color.gray,
+    marginHorizontal: 5,
+    height: 35,
+    paddingHorizontal: 10,
+    ...Shadow,
+    // shadowColor: Color.black,
+    // shadowOffset: { height: 0, width: 0 },
+    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    // elevation: Platform.OS === 'android' ? 3 : 3,
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  textcolor: {
+    color: Color.black,
+    fontSize: SIZES.font15,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 22,
   },
 });
 

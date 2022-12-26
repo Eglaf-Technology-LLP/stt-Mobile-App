@@ -52,6 +52,8 @@ const MyWallet = ({ navigation }) => {
   const [viewLoading, setViewLoading] = useState(false);
   const [SortColumnType, setSortColumnType] = useState('Desc');
   const [SortColumn, setSortColumn] = useState('addeddate');
+  const [deletevisible, setdeletevisible] = React.useState(false);
+  const [WalletDeleteItem, setWalletDeleteItem] = React.useState("");
 
   useEffect(() => {
     GetProductList();
@@ -72,15 +74,6 @@ const MyWallet = ({ navigation }) => {
     touchableRef,
     popoverAnchorRect,
   } = usePopover();
-
-  const [visible1, setVisible1] = React.useState(false);
-  const showModal = () => setVisible1(true);
-  const hideModal = () => setVisible1(false);
-  const containerStyle = {
-    backgroundColor: 'white',
-    marginHorizontal: 30,
-    borderRadius: 10,
-  };
   const [filteredData, setFilteredData] = useState([]);
   const handleClick = () => {
     let ProductDataTempobj = [...filteredData]
@@ -132,44 +125,37 @@ const MyWallet = ({ navigation }) => {
     }
 
   }
+  const showModalDelete = (Items) => {
+    setWalletDeleteItem(Items)
+    setdeletevisible(true)
+  }
+  const hideModalDelete = () => {
+    setdeletevisible(false)
+    setWalletDeleteItem(null)
+  }
+  const containerStyle = {
+    backgroundColor: 'white',
+    marginHorizontal: 30,
+    borderRadius: 10,
+  };
   const DeleteWalletProduct = (walletCategoryId) => {
-    hideModal()
-    // console.log('ReminderIDdfkjgn', walletCategoryId)
     if (walletCategoryId?._id != null && walletCategoryId?._id != "") {
       if (user !== null && user !== "" && user !== undefined) {
-        // console.log("user=>", user?.id)
-        Alert.alert(
-          "Delete" + ' ' + walletCategoryId?.name,
-          "Are You Sure Delete" + ' ' + walletCategoryId?.name,
-          [
-            {
-              text: "Cancel",
-              onPress: () => console.log("Cancel Pressed"),
-              style: "cancel"
-            },
-            {
-              text: "OK", onPress: () => {
-                setViewLoading(true);
-                deleteWalletProduct(user?.id, walletCategoryId?._id, auth0Tokeninfo?.accessToken)
-                  .then((res) => {
-                    console.log("res.data=>", res.data)
-                    setViewLoading(false);
-                    if (res?.data?.responseType === "Success") {
-                      GetProductList();
-                      setSnackbarMessage("Your Product is Delete ");
-                      setsnackbar(true);
-                    }
-                  })
-                  .catch((err) => {
-                    setViewLoading(false);
-                    // Alert.alert(err.data.status)
-                    console.log(err)
-                  })
-              }
+        setViewLoading(true);
+        deleteWalletProduct(user?.id, walletCategoryId?._id, auth0Tokeninfo?.accessToken)
+          .then((res) => {
+            console.log("res.data=>", res.data)
+            setViewLoading(false);
+            if (res?.data?.responseType === "Success") {
+              GetProductList();
+              setSnackbarMessage("Your Product is Delete ");
+              setsnackbar(true);
             }
-          ]
-        );
-
+          })
+          .catch((err) => {
+            setViewLoading(false);
+            console.log(err)
+          })
       }
     }
   }
@@ -284,7 +270,7 @@ const MyWallet = ({ navigation }) => {
                 onarrowiconPress={(WalletProductDetails) => {
                   navigation.navigate('MainCategory', { WalletProductDetails });
                 }}
-                onpressdelete={(walletCategoryId) => { DeleteWalletProduct(walletCategoryId) }}
+                onpressdelete={(walletCategoryId) => { showModalDelete(walletCategoryId) }}
               />}
 
               keyExtractor={({ item }, index) => index.toString()}
@@ -294,28 +280,29 @@ const MyWallet = ({ navigation }) => {
       </ScrollView>
       <Fabbutton />
       <Modal
-        visible={visible1}
-        onDismiss={hideModal}
+        visible={deletevisible}
+        onDismiss={hideModalDelete}
         contentContainerStyle={containerStyle}>
         <View>
           <View style={styles.modalheader}>
-            <Text style={styles.modalheadertext}>Delete ?</Text>
+            <Text style={styles.modalheadertext}>Delete {WalletDeleteItem?.name} ?</Text>
           </View>
           <View style={styles.modaltext}>
-            <Text style={styles.modaltexttext}>
-              do you want to delete all category?
-            </Text>
+            <Text style={styles.modaltexttext}>do you want to delete {WalletDeleteItem?.name} ?</Text>
             <View style={styles.flexbutton}>
-              <Ripple style={styles.canclebtn} onPress={hideModal}>
+              <Ripple style={styles.canclebtn} onPress={hideModalDelete}>
                 <Text style={styles.textcolor}>Cancel</Text>
               </Ripple>
-              <Ripple style={styles.okbtn} onPress={hideModal}>
+              <Ripple style={styles.okbtn} onPress={() => { DeleteWalletProduct(WalletDeleteItem), hideModalDelete() }}
+              >
                 <Text style={styles.textcolor}>OK</Text>
               </Ripple>
             </View>
           </View>
         </View>
       </Modal>
+      <Height height={50} />
+      <MainTabScreen active='wallet' />
       <Snackbar
         visible={snackbar}
         onDismiss={onDismissSnackBar}
@@ -327,64 +314,11 @@ const MyWallet = ({ navigation }) => {
         }}>
         {SnackbarMessage}
       </Snackbar>
-      <Height height={50} />
-      <MainTabScreen active='wallet' />
     </SafeAreaView>
   );
 };
 const styles = StyleSheet.create({
-  okbtn: {
-    backgroundColor: Color.gray,
-    marginHorizontal: 5,
-    height: 30,
-    width: 50,
-    borderRadius: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  canclebtn: {
-    backgroundColor: Color.gray,
-    marginHorizontal: 5,
-    height: 30,
-    width: 70,
-    borderRadius: 6,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  textcolor: {
-    color: Color.themeblack,
-    fontSize: 15,
-    fontFamily: 'Poppins-Regular',
-    lineHeight: 19,
-  },
-  modaltexttext: {
-    fontSize: 15,
-    color: 'black',
-    fontFamily: 'Poppins-Regular',
-    lineHeight: 19,
-  },
-
-  modalheadertext: {
-    fontSize: 16,
-    color: Color.white,
-    fontFamily: 'Poppins-Medium',
-    lineHeight: 19,
-  },
-  flexbutton: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    marginTop: 15,
-  },
-  modaltext: {
-    padding: 15,
-  },
-  modalheader: {
-    backgroundColor: 'red',
-    padding: 10,
-    borderTopLeftRadius: 10,
-    borderTopRightRadius: 10,
-  },
-  // FILTER
+ // FILTER
   textallow: {
     fontSize: 13,
     fontFamily: 'Poppins-Medium',
@@ -514,6 +448,69 @@ const styles = StyleSheet.create({
   },
   SimilarData: {
     backgroundColor: Color.white,
+  },
+  modaltext: {
+    padding: 15,
+  },
+  modalheader: {
+    backgroundColor: 'red',
+    padding: 10,
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
+  },
+  modaltexttext: {
+    fontSize: 15,
+    color: 'black',
+    fontFamily: 'Poppins-Regular',
+    lineHeight: 19,
+  },
+
+  modalheadertext: {
+    fontSize: 16,
+    color: Color.white,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 19,
+  },
+  flexbutton: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    marginTop: 20,
+  },
+  canclebtn: {
+    backgroundColor: Color.gray,
+    marginHorizontal: 5,
+    height: 35,
+    paddingHorizontal: 10,
+    ...Shadow,
+    // shadowColor: Color.black,
+    // shadowOffset: { height: 0, width: 0 },
+    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    // elevation: Platform.OS === 'android' ? 3 : 3,
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  okbtn: {
+    backgroundColor: Color.gray,
+    marginHorizontal: 5,
+    height: 35,
+    paddingHorizontal: 10,
+    ...Shadow,
+    // shadowColor: Color.black,
+    // shadowOffset: { height: 0, width: 0 },
+    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    // elevation: Platform.OS === 'android' ? 3 : 3,
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  textcolor: {
+    color: Color.black,
+    fontSize: SIZES.font15,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 22,
   },
 });
 

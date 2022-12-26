@@ -25,7 +25,7 @@ export const MainTabScreen = ({ navigation }) => {
   return (
     <Tab.Navigator
       initialRouteName={
-        openFirstPage === "touch" ?
+        openFirstPage === "touchtoscan" ?
           "MyHomes"
           :openFirstPage === "myhome" ?
           "MyHomes"
@@ -52,7 +52,7 @@ export const MainTabScreen = ({ navigation }) => {
                 index: 1,
                 routes: [{
                   name:
-                    openFirstPage === "touch" ?
+                    openFirstPage === "touchtoscan" ?
                       "ScanScreen"
                       // : openFirstPage === "camera" ?
                       //   "QRCodeScannerScreen"

@@ -48,7 +48,8 @@ const EditCategory = ({ route }) => {
   const [viewLoading, setViewLoading] = useState(false);
   const [SubCategoryAddtimeError, setSubCategoryAddtimeError] = useState('');
   const [categoryName, setScategoryName] = useState(CategoryItem?.name)
-
+  const [deletevisible, setdeletevisible] = React.useState(false);
+ 
   const [Issnackbar, setIssnackbar] = React.useState(false);
   const onToggleSnackBar = () => setIssnackbar(!Issnackbar);
   const onDismissSnackBar = () => setIssnackbar(false);
@@ -71,6 +72,17 @@ const EditCategory = ({ route }) => {
   const backButtonClick = () => {
     navigation.goBack()
   }
+  const showModalDelete = () => {
+   setdeletevisible(true)
+  }
+  const hideModalDelete = () => {
+    setdeletevisible(false)
+  }
+  const containerStyle = {
+    backgroundColor: 'white',
+    marginHorizontal: 30,
+    borderRadius: 10,
+  };
   const onChangeMaincategory = (event) => {
     setScategoryName(event);
   }
@@ -295,42 +307,27 @@ const EditCategory = ({ route }) => {
       if (user !== null && user !== "" && user !== undefined) {
         // setViewLoading(false);
         console.log("user=>", user?.id)
-        Alert.alert(
-          "Delete" + ' ' + CategoryItem?.name,
-          "Are You Sure Delete" + ' ' + CategoryItem?.name,
-          [
-            {
-              text: "Cancel",
-              onPress: () => console.log("Cancel Pressed"),
-              style: "cancel"
-            },
-            {
-              text: "OK", onPress: () => {
-                setViewLoading(true),
-                  deleteCategory(user?.id, CategoryID, auth0Tokeninfo?.accessToken)
-                    .then((res) => {
-                      setViewLoading(false);
-                      console.log("res.data Delete Category =", res.data)
-                      if (res.data) {
-                        onCancelCategory()
-                        setSnackbarMessage('Deleted Successfilly')
-                        setIssnackbar(true);
-                      }
-                      else {
-                        setSnackbarMessage('File Not Deleted')
-                        setIssnackbar(true);
-                      }
-
-                    })
-                    .catch((err) => {
-                      console.log(err)
-                      setViewLoading(false);
-                    })
-              }
+        setViewLoading(true),
+        deleteCategory(user?.id, CategoryID, auth0Tokeninfo?.accessToken)
+          .then((res) => {
+            setViewLoading(false);
+            console.log("res.data Delete Category =", res.data)
+            if (res.data) {
+              onCancelCategory()
+              setSnackbarMessage('Deleted Successfilly')
+              setIssnackbar(true);
             }
-          ]
-        );
-      }
+            else {
+              setSnackbarMessage('File Not Deleted')
+              setIssnackbar(true);
+            }
+
+          })
+          .catch((err) => {
+            console.log(err)
+            setViewLoading(false);
+          })
+       }
       else {
         setViewLoading(false);
       }
@@ -470,11 +467,36 @@ const EditCategory = ({ route }) => {
               title={'Delete'}
               color={Color.white}
               backgroundColor={Color.red}
-              onPress={(e) => { onDeleteCategory() }}
+              onPress={(e) => { showModalDelete() }}
             />
           </View>
         </View>
-        <Snackbar
+      </ScrollView>
+      <Modal
+        visible={deletevisible}
+        onDismiss={hideModalDelete}
+        contentContainerStyle={containerStyle}>
+        <View>
+          <View style={styles.modalheader}>
+            <Text style={styles.modalheadertext}>Delete {CategoryItem?.name} ?</Text>
+          </View>
+          <View style={styles.modaltext}>
+            <Text style={styles.modaltexttext}>do you want to delete {CategoryItem?.name} ?</Text>
+            <View style={styles.flexbutton}>
+              <Ripple style={styles.canclebtn} onPress={hideModalDelete}>
+                <Text style={styles.textcolor}>Cancel</Text>
+              </Ripple>
+              <Ripple style={styles.okbtn} onPress={() => { onDeleteCategory(), hideModalDelete() }}
+              >
+                <Text style={styles.textcolor}>OK</Text>
+              </Ripple>
+            </View>
+          </View>
+        </View>
+      </Modal>
+      <Height height={50} />
+      <MainTabScreen active='home' />
+      <Snackbar
           visible={Issnackbar}
           onDismiss={onDismissSnackBar}
           action={{
@@ -485,9 +507,6 @@ const EditCategory = ({ route }) => {
           }}>
           {SnackbarMessage}
         </Snackbar>
-      </ScrollView>
-      <Height height={50} />
-      <MainTabScreen active='home' />
     </SafeAreaView>
   );
 };
@@ -712,6 +731,69 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: Color.white,
     height: '100%',
+  },
+  modaltext: {
+    padding: 15,
+  },
+  modalheader: {
+    backgroundColor: 'red',
+    padding: 10,
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
+  },
+  modaltexttext: {
+    fontSize: 15,
+    color: 'black',
+    fontFamily: 'Poppins-Regular',
+    lineHeight: 19,
+  },
+
+  modalheadertext: {
+    fontSize: 16,
+    color: Color.white,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 19,
+  },
+  flexbutton: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    marginTop: 20,
+  },
+  canclebtn: {
+    backgroundColor: Color.gray,
+    marginHorizontal: 5,
+    height: 35,
+    paddingHorizontal: 10,
+    ...Shadow,
+    // shadowColor: Color.black,
+    // shadowOffset: { height: 0, width: 0 },
+    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    // elevation: Platform.OS === 'android' ? 3 : 3,
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  okbtn: {
+    backgroundColor: Color.gray,
+    marginHorizontal: 5,
+    height: 35,
+    paddingHorizontal: 10,
+    ...Shadow,
+    // shadowColor: Color.black,
+    // shadowOffset: { height: 0, width: 0 },
+    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    // elevation: Platform.OS === 'android' ? 3 : 3,
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  textcolor: {
+    color: Color.black,
+    fontSize: SIZES.font15,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 22,
   },
 });
 

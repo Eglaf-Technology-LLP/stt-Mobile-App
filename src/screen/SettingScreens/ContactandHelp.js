@@ -364,11 +364,11 @@ const ContactandHelp = ({ navigation }) => {
           <View style={styles.ColInput1}>
             <View style={styles.buttonContainer}>
               <LeftIconButton
-                showLoader={false}
                 onPress={CreateContactAndHelp}
                 title={'Send'}
                 color={Color.white}
                 backgroundColor={Color.themeColor}
+                showLoader={viewLoading}
               />
             </View>
           </View>

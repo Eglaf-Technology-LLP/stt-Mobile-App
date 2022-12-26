@@ -37,8 +37,8 @@ const wait = timeout => {
 };
 
 const Settings = ({ route, navigation }) => {
-  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
-  // console.log('user?.id=>fdgf',auth0Tokeninfo)
+  const { user, auth0Tokeninfo, openFirstPage } = useSelector(state => state.userReducer);
+  console.log('user?.id=>fdgf', openFirstPage)
   const backButtonClick = () => {
     navigation.goBack()
   }
@@ -46,7 +46,7 @@ const Settings = ({ route, navigation }) => {
   const [viewLoading, setViewLoading] = useState(false);
   const [isRefresh, SetIsRefresh] = useState(false)
   const [text, setText] = React.useState('');
-  const [selectedValue, setSelectedValue] = useState('');
+  const [selectedValue, setSelectedValue] = useState(openFirstPage?.length > 0 ? openFirstPage : "");
   // const [selectedValue1, setSelectedValue1] = useState('');
   console.log('setSelectedValue', selectedValue)
   const [selectedValueUponScan, setSelectedValueUponScan] = useState('');
@@ -81,8 +81,8 @@ const Settings = ({ route, navigation }) => {
   const onToggleSwitchTouch = () => {
     setIsSwitchOnHome(false);
     setIsSwitchOnCamera(false)
-    setSelectedValue('touch');
-    UpdateUponFistPage('touch');
+    setSelectedValue('touchtoscan');
+    UpdateUponFistPage('touchtoscan');
   }
   const onToggleSwitchMute = () => {
     setIsSwitchOnWeep(false)
@@ -371,7 +371,7 @@ const Settings = ({ route, navigation }) => {
               style={styles.Bgwhite1}>
               <View>
                 {
-                  selectedValue === 'touch' ?
+                  selectedValue === 'touchtoscan' ?
                     <View>
                       <View style={styles.row2}>
                         <View style={styles.row}>

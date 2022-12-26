@@ -173,7 +173,7 @@ const Alldrawerscreen = ({ navigation }) => {
 
         <Stack.Navigator
         initialRouteName={
-            openFirstPage === "touch" ?
+            openFirstPage === "touchtoscan" ?
               "ScanScreen"
               :openFirstPage === "myhome" ?
               "MyStuff"

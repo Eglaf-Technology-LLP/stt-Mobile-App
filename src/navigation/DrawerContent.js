@@ -27,6 +27,7 @@ const DrawerContent = ({ props, route, }) => {
   const [CItem, setCItem] = useState(null)
   const [unreadMessege, setUnreadMessege] = useState(null)
   const [Subitem, setSubitem] = useState(null)
+  const [ProductId, setProductId] = useState(null)
   const [interval, setintervalobj] = React.useState(null);
   useEffect(() => {
     IsUnreadMessageCount()
@@ -43,7 +44,7 @@ const DrawerContent = ({ props, route, }) => {
     if (user !== null && user !== "" && user !== undefined) {
       await isReadMessegeCount(user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
-          // console.log("resProductchatdataDrower", res.data)
+          console.log("resProductchatdataDrower", res.data)
           setUnreadMessege(res.data?.unReadMessageCount)
         })
         .catch((err) => { })
@@ -92,7 +93,7 @@ const DrawerContent = ({ props, route, }) => {
               )}
               style={styles.sidebarItem}
               onPress={() => {
-                navigation.navigate('AddNew', { CItem, Subitem });
+                navigation.navigate('AddNew', { CItem, Subitem, ProductId });
                 //props.navigation.navigate('AddNew');
               }}
             />
@@ -176,7 +177,7 @@ const DrawerContent = ({ props, route, }) => {
               left={props => (
                 <View>
                   <List.Icon {...props} icon="email" color="#0085F8" />
-                  {unreadMessege !== 0 ?
+                  {unreadMessege !== 0 && unreadMessege !== null && unreadMessege !== undefined && unreadMessege !== "" ?
                     <Badge style={styles.badge} size={16}>{unreadMessege}</Badge>
                     : <></>}
                 </View>

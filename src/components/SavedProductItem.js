@@ -99,7 +99,7 @@ export const SavedProductItem = props => {
             </TouchableOpacity>
           </View>
           <View>
-            <TouchableOpacity onPress={() => {(item?.articleProductID, item?.qrCodeContent, item?.oldScanURL); closePopover(); }} style={styles.edit}>
+            <TouchableOpacity onPress={() => { onEditClick(item?.articleProductID, item?.qrCodeContent, item?.oldScanURL); closePopover(); }} style={styles.edit}>
               <MaterialIcons name="edit" size={19} color={Color.themeblue} />
               <Text style={styles.textfontsize}>Edit</Text>
             </TouchableOpacity>

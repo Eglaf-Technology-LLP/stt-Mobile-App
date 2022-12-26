@@ -373,6 +373,7 @@ const ScanDetail = ({ route }) => {
     else {
       ToastAndroid.show("This QrCode ThirdParty QrCode", ToastAndroid.LONG);
       let Content = Url
+      let UrlName = Qrcodescannerdetails?.historyName
       navigation.navigate('AddNew', { Content, Url, UrlName });
     }
 

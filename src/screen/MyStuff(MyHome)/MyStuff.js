@@ -17,6 +17,7 @@ import {
   Alert,
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
+import { Modal } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
 
 // styles
@@ -53,6 +54,7 @@ import { useSelector } from 'react-redux';
 import { deletemystuff, getallmystuff, updatemyMyWishList } from '../../app/Api/MyStuffApi/api';
 import { getallCategory } from '../../app/Api/CategoryApi/api';
 import SaveProduct from '../ScanHistoryScreen/SaveProduct';
+import { set } from 'react-native-reanimated';
 
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
@@ -92,11 +94,12 @@ const MyStuff = ({ route }) => {
   const [selectedCategoryList, setselectedCategoryList] = useState([]);
   const [SelectedAllCategory, setSelectedAllCategory] = useState(false);
   const [SnackbarMessage, setSnackbarMessage] = useState('');
+  const [deletevisible, setdeletevisible] = React.useState(false);
+  const [StuffDeleteItem, setStuffDeleteItem] = React.useState("");
 
   useEffect(() => {
     GetProductList();
   }, [searchStringProduct]);
-
   useEffect(() => {
     //GetProductList();
     GetCategoryList();
@@ -108,12 +111,22 @@ const MyStuff = ({ route }) => {
     return unsubscribe;
     //GetProductList();
   }, []);
-
-
-
   const toggle = () => {
     setVisible(visible => !visible);
   }
+  const showModalDelete = (Items) => {
+    setStuffDeleteItem(Items)
+    setdeletevisible(true)
+  }
+  const hideModalDelete = () => {
+    setdeletevisible(false)
+    setStuffDeleteItem(null)
+  }
+  const containerStyle = {
+    backgroundColor: 'white',
+    marginHorizontal: 30,
+    borderRadius: 10,
+  };
   const backButtonClick = () => {
     navigation.goBack()
   }
@@ -173,7 +186,6 @@ const MyStuff = ({ route }) => {
       setViewLoading(false);
     }
   }
-
   const OnHeartClickMyStuffItem = (ItemObj) => {
     try {
       // console.log("ItemObj =", ItemObj)
@@ -214,7 +226,6 @@ const MyStuff = ({ route }) => {
     }
 
   };
-
   const CategorycheckBoxupdate = (item) => {
     // console.log("CategoryIds=>",CategoryIds)
     let CategoryIds = [...selectedCategoryList];
@@ -238,7 +249,6 @@ const MyStuff = ({ route }) => {
       setSelectedAllCategory(false);
     }
   }
-
   const setAllcategory = () => {
     let EmptyArray = [];
     let CategoryIds = [...selectedCategoryList];
@@ -262,7 +272,6 @@ const MyStuff = ({ route }) => {
     }
 
   }
-
   const ApplyCategory = () => {
     GetProductList();
     setVisible(false);
@@ -289,44 +298,25 @@ const MyStuff = ({ route }) => {
   const DeleteMyStuff = (ProductID) => {
     if (ProductID?._id != null && ProductID?._id != "") {
       if (user !== null && user !== "" && user !== undefined) {
-        // console.log("user=>", user?.id)
-        Alert.alert(
-          "Delete " + ' ' + ProductID?.articleName,
-          "Are You Sure Delete " + ' ' + ProductID?.articleName,
-          [
-            {
-              text: "Cancel",
-              // onPress: () => console.log("Cancel Pressed"),
-              style: "cancel"
-            },
-            {
-              text: "OK", onPress: () => {
-                setViewLoading(true)
-                deletemystuff(user?.id, ProductID?._id, auth0Tokeninfo?.accessToken)
-                  .then((res) => {
-                    // console.log("res.data=>", res.data)
-                    setViewLoading(false);
-                    if (res?.data?.responseType === "Success") {
-                      GetProductList();
-                      setSnackbarMessage("Your Product is Delete ");
-                      setIssnackbar(true);
-                    }
-
-                  })
-                  .catch((err) => {
-                    setViewLoading(false);
-                    Alert.alert(err.data.status)
-                    console.log(err)
-                  })
-              }
+        setViewLoading(true)
+        deletemystuff(user?.id, ProductID?._id, auth0Tokeninfo?.accessToken)
+          .then((res) => {
+            setViewLoading(false);
+            if (res?.data?.responseType === "Success") {
+              GetProductList();
+              setSnackbarMessage("Your Product is Delete ");
+              setIssnackbar(true);
             }
-          ]
-        );
+
+          })
+          .catch((err) => {
+            setViewLoading(false);
+            Alert.alert(err.data.status)
+            console.log(err)
+          })
       }
     }
   }
-
-
   const OnClickMystuff_Detail = (ProductID) => {
     // console.log("StuffDetails=>", ProductID)
     navigation.navigate('Mystuff_Detail', { ProductID });
@@ -558,7 +548,8 @@ const MyStuff = ({ route }) => {
                   // OnHeartClickMyStuffItem={
                   //   OnHeartClickMyStuffItem
                   // }
-                  onDeleteClick={DeleteMyStuff}
+                  // onDeleteClick={DeleteMyStuff}
+                  onDeleteClick={(Items) => showModalDelete(Items)}
                 />
               )}
               keyExtractor={({ item }, index) => index.toString()}
@@ -568,6 +559,30 @@ const MyStuff = ({ route }) => {
         </View>
       </ScrollView >
       <Fabbutton />
+      <Modal
+        visible={deletevisible}
+        onDismiss={hideModalDelete}
+        contentContainerStyle={containerStyle}>
+        <View>
+          <View style={styles.modalheader}>
+            <Text style={styles.modalheadertext}>Delete {StuffDeleteItem?.articleName} ?</Text>
+          </View>
+          <View style={styles.modaltext}>
+            <Text style={styles.modaltexttext}>do you want to delete {StuffDeleteItem?.articleName} ?</Text>
+            <View style={styles.flexbutton}>
+              <Ripple style={styles.canclebtn} onPress={hideModalDelete}>
+                <Text style={styles.textcolor}>Cancel</Text>
+              </Ripple>
+              <Ripple style={styles.okbtn} onPress={() => { DeleteMyStuff(StuffDeleteItem), hideModalDelete() }}
+              >
+                <Text style={styles.textcolor}>OK</Text>
+              </Ripple>
+            </View>
+          </View>
+        </View>
+      </Modal>
+      <Height height={50} />
+      <MainTabScreen active='home' />
       <Snackbar
         duration={500}
         visible={Issnackbar}
@@ -580,8 +595,6 @@ const MyStuff = ({ route }) => {
         }}>
         {SnackbarMessage}
       </Snackbar>
-      <Height height={50} />
-      <MainTabScreen active='home' />
     </SafeAreaView >
 
   );
@@ -945,6 +958,69 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     marginTop: 6,
 
+  },
+  modaltext: {
+    padding: 15,
+  },
+  modalheader: {
+    backgroundColor: 'red',
+    padding: 10,
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
+  },
+  modaltexttext: {
+    fontSize: 15,
+    color: 'black',
+    fontFamily: 'Poppins-Regular',
+    lineHeight: 19,
+  },
+
+  modalheadertext: {
+    fontSize: 16,
+    color: Color.white,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 19,
+  },
+  flexbutton: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    marginTop: 20,
+  },
+  canclebtn: {
+    backgroundColor: Color.gray,
+    marginHorizontal: 5,
+    height: 35,
+    paddingHorizontal: 10,
+    ...Shadow,
+    // shadowColor: Color.black,
+    // shadowOffset: { height: 0, width: 0 },
+    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    // elevation: Platform.OS === 'android' ? 3 : 3,
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  okbtn: {
+    backgroundColor: Color.gray,
+    marginHorizontal: 5,
+    height: 35,
+    paddingHorizontal: 10,
+    ...Shadow,
+    // shadowColor: Color.black,
+    // shadowOffset: { height: 0, width: 0 },
+    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    // elevation: Platform.OS === 'android' ? 3 : 3,
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  textcolor: {
+    color: Color.black,
+    fontSize: SIZES.font15,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 22,
   },
 });
 

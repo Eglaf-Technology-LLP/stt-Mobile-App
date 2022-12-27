@@ -182,6 +182,7 @@ const ScanHistory = ({ navigation }) => {
   //   search
   const searchHeaderRef = React.useRef(null);
   const [ProductData, setProductData] = useState([]);
+  console.log("Data1234=>",ProductData)
   const [allHistoryDataList, setAllHistoryDataList] = useState([])
 
 

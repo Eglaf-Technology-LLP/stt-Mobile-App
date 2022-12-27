@@ -7,8 +7,9 @@ import MainStyle from '../Style/Styles';
 import CameraModel from '../components/CameraModel';
 import { Color } from '../constants/Constants';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { RNCamera } from 'react-native-camera';
+import uuid from 'react-native-uuid';
 // iconsList
 import MainTabScreen from '../appnavigation/MainTabScreen';
 import { Height } from '../components/Height';
@@ -17,6 +18,7 @@ import { createQrCodeScanhistory, getQrcodestring, getProductarticleCombination 
 import Loader from '../components/Loader';
 // import Geolocation from '@react-native-community/geolocation';
 import Geolocation from 'react-native-geolocation-service';
+import NetInfo from "@react-native-community/netinfo";
 import RNAndroidLocationEnabler from 'react-native-android-location-enabler';
 import { scanImageUploadFile } from '../app/Api/OtherApi/api'
 import { baseURL } from '../../config'
@@ -45,10 +47,10 @@ let audio = new Sound(
 );
 
 const QRCodeScannerScreen = ({ route }) => {
-
+ const dispatch = useDispatch();
   const navigation = useNavigation();
-  const { user, auth0Tokeninfo, coustomerSetting } = useSelector(state => state.userReducer);
-  console.log("coustomerSetting=>,", coustomerSetting)
+  const { user, auth0Tokeninfo, coustomerSetting, OfflineScanHistory } = useSelector(state => state.userReducer);
+  console.log("OfflineScanHistory=>,", OfflineScanHistory)
   const [openCamera, SetopenCamera] = useState(true)
   let scanner = useRef(null);
   const [isError, SetError] = useState(false)
@@ -59,13 +61,30 @@ const QRCodeScannerScreen = ({ route }) => {
   const [interval, setintervalobj] = React.useState(null);
   const [CombinationID, setCombinationID] = React.useState('');
   const [productID, setproductID] = React.useState('');
+  // const [networkState, setnetworkState] = React.useState(false);
+  // console.log("setnetworkState=>",networkState)
+  const [offlinehistoryData, setofflinehistoryData] = React.useState([]);
+  const [isConnected, setIsConnected] = useState(false);
+  // console.log("setofflinehistoryData=>",offlinehistoryData)
   const [mapID, setMapId] = useState('')
   const cameraRef = useRef();
   const backButtonClick = () => {
     navigation.navigate('MyStuff');
   }
   useEffect(() => {
+    NetInfo.fetch().then((state) => {
+      setIsConnected(state.isInternetReachable);
+    });
+    NetInfo.addEventListener((state) => {
+      //   console.warn('called');
+      //   console.warn(state.isInternetReachable);
+      setIsConnected(state.isInternetReachable);
+
+    });
+  }, []);
+  useEffect(() => {
     requestLocationPermission()
+    offlinescanhistory()
     const unsubscribe = navigation.addListener('focus', () => {
       requestLocationPermission()
       //   setintervalobj(interval)
@@ -81,6 +100,10 @@ const QRCodeScannerScreen = ({ route }) => {
     });
     return unsubscribe;
   }, []);
+
+  const mapDispatchToProps = async (value) => {
+    await dispatch({ type: 'update_redux', payload: value });
+  };
 
   // const getOneTimeLocation = async (ProductID, Qrcodetype, QrcodeCombinationORdetails, Url, data1) => {
   //   Geolocation.getCurrentPosition(
@@ -238,10 +261,10 @@ const QRCodeScannerScreen = ({ route }) => {
             }
             else if (res.data?.targetType === "productqrcodeattributes") {
               console.log("res.data?.targetType = ", res.data?.targetType)
-              if(res?.data?.targetID!==null&&res?.data?.targetID!==undefined&&res?.data?.targetID!==""){
-              GetProductarticleCombinations(res?.data?.targetID, mapId, Qrcodetype, QrcodeCombinationORdetails, Url, data1)
+              if (res?.data?.targetID !== null && res?.data?.targetID !== undefined && res?.data?.targetID !== "") {
+                GetProductarticleCombinations(res?.data?.targetID, mapId, Qrcodetype, QrcodeCombinationORdetails, Url, data1)
               }
-              else{
+              else {
                 let ProductID = res?.data?.mainTargetID
                 let combinationID = ""
                 getOneTimeLocation(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url, data1)
@@ -301,6 +324,17 @@ const QRCodeScannerScreen = ({ route }) => {
       SetopenCamera(true)
     }
   }
+  const offlinescanhistory = () => {
+    let temp = []
+    OfflineScanHistory.map((item) => {
+      if (item?.userID === user?.id) {
+        temp.push(item)
+      }
+      // console.log("temp5w3t=>",temp)
+    })
+    setofflinehistoryData(temp)
+
+  }
 
   const onSuccess = async ({ data }) => {
     console.log("qrCodeScanAction=>", coustomerSetting)
@@ -330,7 +364,7 @@ const QRCodeScannerScreen = ({ route }) => {
 
     const options = { quality: 0.5, base64: true };
     const data1 = await cameraRef.current.takePictureAsync(options);
-    // console.log("Data1=>",data1)
+    console.log("Data1=>", data1?.uri)
     if (data !== null && data !== "" && data !== undefined) {
       setViewLoading(true)
       SetopenCamera(false)
@@ -352,40 +386,75 @@ const QRCodeScannerScreen = ({ route }) => {
       // if (mapId !== null && mapId !== undefined && mapId !== "") {
       //   ProductID = mapId;
       // }
-      if (maptarget !== null && maptarget !== undefined && maptarget !== "") {
-        Qrcodetype = maptarget;
-      }
-      if (render !== null && render !== undefined && render !== "") {
-        QrcodeCombinationORdetails = render;
-      }
-      if (maptarget === "article") {
-        if (render === "details") {
-          let ProductID = mapId;
-          let combinationID = ""
-          console.log("146")
-          setproductID(mapId)
+      if (isConnected === true) {
+        if (maptarget !== null && maptarget !== undefined && maptarget !== "") {
+          Qrcodetype = maptarget;
+        }
+        if (render !== null && render !== undefined && render !== "") {
+          QrcodeCombinationORdetails = render;
+        }
+        if (maptarget === "article") {
+          if (render === "details") {
+            let ProductID = mapId;
+            let combinationID = ""
+            console.log("146")
+            setproductID(mapId)
+            setMapId(mapId)
+            getOneTimeLocation(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url, data1)
+          }
+          else if (render === "Combination") {
+            setMapId(mapId)
+            console.log("150")
+            GetProductarticleCombinations(mapId, mapId, Qrcodetype, QrcodeCombinationORdetails, Url, data1)
+          }
+        }
+        else if (maptarget === "product") {
           setMapId(mapId)
+          console.log("155")
+          getProductid(mapId, mapId, Qrcodetype, QrcodeCombinationORdetails, Url, data1)
+        }
+        else {
+          console.log("158")
+          let ProductID = "";
+          let combinationID = ""
+          setMapId(mapId)
+          setproductID('')
+          // setViewLoading(false)
           getOneTimeLocation(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url, data1)
         }
-        else if (render === "Combination") {
-          setMapId(mapId)
-          console.log("150")
-          GetProductarticleCombinations(mapId, mapId, Qrcodetype, QrcodeCombinationORdetails, Url, data1)
+      }
+      else if (isConnected === false) {
+        console.log("NetworkError=>", isConnected)
+        console.log("uuid.v4();=>", uuid.v4())
+        // 8713f76a-32df-473d-9046-135d69b55752
+        let ScanImage = data1?.uri
+        let SID = ""
+        let temp = OfflineScanHistory;
+        let tep = {
+          userID: user?.id,
+          id: uuid.v4(),
+          Url: Url,
+          HistoryName: "URL" + (offlinehistoryData?.length + 1),
+          createdDate: new Date()
         }
-      }
-      else if (maptarget === "product") {
-        setMapId(mapId)
-        console.log("155")
-        getProductid(mapId,mapId, Qrcodetype, QrcodeCombinationORdetails, Url, data1)
-      }
-      else {
-        console.log("158")
-        let ProductID = "";
-        let combinationID = ""
-        setMapId(mapId)
-        setproductID('')
-        // setViewLoading(false)
-        getOneTimeLocation(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url, data1)
+        temp.push(tep)
+        // temp.push({ userID: user?.id  })
+        // temp.map((userid) => {
+        //   console.log("temp1=>", userid)
+        //   if (user?.id === userid?.userID) {
+        //     let ID = []
+        //     let tep = {
+        //       id: (OfflineScanHistory?.length + 1),
+        //       Url: Url,
+        //       HistoryName: "URL" + (OfflineScanHistory?.length + 1),
+        //       createdDate: new Date()
+        //     }
+        //     userid?.userID.push(tep)
+        //   }
+        // })
+        await mapDispatchToProps({ OfflineScanHistory: temp })
+        navigation.navigate('ScanDetail', { Url, SID, ScanImage ,tep})
+
       }
       // navigation.navigate('ScanDetail', { Url,ProductID,Qrcodetype,QrcodeCombinationORdetails})
       // CreateQrCodeScanhistory(ProductID, Qrcodetype, QrcodeCombinationORdetails, Url)

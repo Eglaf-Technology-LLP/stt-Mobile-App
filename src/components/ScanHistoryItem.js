@@ -39,9 +39,9 @@ export const ScanHistoryItem = props => {
     // };
 
     const navigation = useNavigation();
-    const { item, onPressdelete, onscanClick, onPressedit, onPressShare,selectedelement , SelectedElement} = props;
-    // console.log("SELECTED eLEMEN=>",SelectedElement)
-  
+    const { item, onPressdelete, onscanClick, onPressedit, onPressShare, selectedelement, SelectedElement } = props;
+    console.log("SELECTED eLEMEN=>", SelectedElement)
+
     const {
         openPopover,
         closePopover,
@@ -57,14 +57,14 @@ export const ScanHistoryItem = props => {
             // onPress={onscanClick}
             onPress={() => { SelectedElement.length > 0 ? selectedelement(item) : onscanClick() }}
             delayLongPress={100}
-            onLongPress={()=>{selectedelement(item)}}
+            onLongPress={() => { selectedelement(item) }}
             // style={[styles.qrcodemaincontainer,{ backgroundColor: item?.isDeleted===true ? 'lightblue' : 'white'}]}
-            style={[styles.qrcodemaincontainer,{ backgroundColor: ( SelectedElement.includes(item._id) === true ) ? 'lightblue' : 'white'}]}
-            // style={[
-            //     styles.item,
-            //     { backgroundColor: selected ? '#6e3b6e' : '#f9c2ff' },
-            //   ]}
-            >
+            style={[styles.qrcodemaincontainer, { backgroundColor: (SelectedElement.includes(item._id) === true) ? 'lightblue' : 'white' }]}
+        // style={[
+        //     styles.item,
+        //     { backgroundColor: selected ? '#6e3b6e' : '#f9c2ff' },
+        //   ]}
+        >
 
             <View style={[styles.qricon]}>
                 <MaterialCommunityIcons name="qrcode" size={20} color="black" />
@@ -150,6 +150,94 @@ export const ScanHistoryItem = props => {
         </Pressable>
     );
 };
+export const ScanOfflineHistoryItem = props => {
+    const { item, onPressdelete, onscanClick, onPressedit, onPressShare, selectedelement, SelectedElement } = props;
+    console.log("SELECTED eLEMEN=>", item)
+    const {
+        openPopover,
+        closePopover,
+        popoverVisible,
+        touchableRef,
+        popoverAnchorRect,
+    } = usePopover();
+    return (
+        <Pressable
+            android_ripple={{ color: Color.gray }}
+            // onPress={onscanClick}
+            onPress={() => { SelectedElement.length > 0 ? selectedelement(item) : onscanClick(item) }}
+            delayLongPress={100}
+            onLongPress={() => { selectedelement(item) }}
+            // style={[styles.qrcodemaincontainer,{ backgroundColor: item?.isDeleted===true ? 'lightblue' : 'white'}]}
+            style={[styles.qrcodemaincontainer, { backgroundColor: (SelectedElement.includes(item.id) === true) ? 'lightblue' : 'white' }]}
+        // style={[
+        //     styles.item,
+        //     { backgroundColor: selected ? '#6e3b6e' : '#f9c2ff' },
+        //   ]}
+        >
+
+            <View style={[styles.qricon]}>
+                <MaterialCommunityIcons name="qrcode" size={20} color="black" />
+            </View>
+
+            <View style={styles.name}>
+                <Text style={styles.title}>{item.HistoryName}</Text>
+                <Text style={styles.subtext}>{moment(item?.createdDate).format('DD-MM-YYYY')} {moment(item?.createdDate).format('hh:mm A')} {item.Url}</Text>
+            </View>
+            <View style={styles.heartcontainer}>
+            </View>
+            <TouchableOpacity
+                style={styles.Width2}
+                ref={touchableRef}
+                onPress={openPopover}>
+                <Entypo name="dots-three-vertical" size={24} color="black" />
+            </TouchableOpacity>
+            <View>
+                <Popover
+                    contentStyle={styles.content}
+                    arrowStyle={styles.arrow}
+                    placement="bottom"
+                    backgroundStyle={styles.background}
+                    visible={popoverVisible}
+                    onClose={closePopover}
+                    fromRect={popoverAnchorRect}
+                    supportedOrientations={['portrait', 'landscape']}>
+                    <View style={styles.flex5}>
+                        <TouchableOpacity style={styles.iconcontainer}
+                            onPress={() => {
+                                onPressedit(item);
+                                closePopover();
+                            }}>
+                            <MaterialIcons name="mode-edit" size={18} color={Color.themeblue} />
+                            <Text style={styles.text}>Edit</Text>
+                        </TouchableOpacity>
+                        <Divider />
+                        <TouchableOpacity style={styles.iconcontainer}
+                            onPress={() => {
+                                onPressdelete(item);
+                                closePopover();
+                            }}>
+                            <FontAwesome name="trash" size={18} color={Color.red} />
+                            <Text style={styles.text}>Delete</Text>
+                        </TouchableOpacity>
+                        <Divider />
+                        <TouchableOpacity style={styles.iconcontainer}
+                            onPress={() => {
+                                onPressShare(item);
+                                closePopover();
+                            }}
+                        >
+                            <FontAwesome name="share-alt" size={18} color={Color.greybtn} />
+                            <Text style={styles.text}>Share</Text>
+                        </TouchableOpacity>
+                        <Divider />
+                        <Divider />
+                    </View>
+                </Popover>
+            </View>
+
+        </Pressable>
+    );
+};
 const styles = StyleSheet.create({
     subtext: {
         fontSize: 13,
@@ -219,7 +307,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         marginVertical: 5,
-        paddingVertical:5,
+        paddingVertical: 5,
         borderRadius: 10,
     },
 

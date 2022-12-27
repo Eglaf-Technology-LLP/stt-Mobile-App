@@ -34,7 +34,7 @@ const auth0ios = new Auth0(credentialsios);
 const Login = ({ route }) => {
     const dispatch = useDispatch();
     const navigation = useNavigation()
-    const { isSurvey, user } = useSelector(state => state.userReducer)
+    const { isSurvey, user, OfflineScanHistory } = useSelector(state => state.userReducer)
     const [userEmail, setUserEmail] = useState('dabhi@123gmail.com');
     const [userPassword, setUserPassword] = useState('Eglaf@123');
     const [loading, setLoading] = useState(false);
@@ -79,15 +79,16 @@ const Login = ({ route }) => {
                                 console.log("UpdateResponseUrlGetMethodData=>", resp?.data)
                                 console.log("auth0user 64->", auth0user)
                                 console.log("Credentials 65->", Credentials)
-                                
-                                await mapDispatchToProps({ coustomerSetting: resp?.data })
 
+                                await mapDispatchToProps({ coustomerSetting: resp?.data })
+                                await mapDispatchToProps({ OfflineScanHistory: OfflineScanHistory ? OfflineScanHistory : [] })
+                                // await mapDispatchToProps({ OfflineScanHistory: [] })
                                 await mapDispatchToProps({ user: res.data })
                                 await mapDispatchToProps({ auth0Tokeninfo: Credentials })
                                 await mapDispatchToProps({ auth0User: auth0user })
                                 await mapDispatchToProps({ openFirstPage: resp?.data?.openingAPPNextPage })
-                               
-                                
+
+
                                 GotoHome()
                             })
                             .catch((error) => {

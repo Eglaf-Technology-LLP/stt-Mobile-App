@@ -49,14 +49,15 @@ import { createQrCodeScanhistory, getByIDQrCodeScanhistory, getQrcodestring, upd
 import { baseURL } from '../../../config';
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
+import NetInfo from "@react-native-community/netinfo";
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const ScanDetail = ({ route }) => {
   // const [ScanHistoryCreate, setScanHistoryCreate] = useState(route.params)
 
   const navigation = useNavigation();
-  const { user, auth0Tokeninfo, coustomerSetting } = useSelector(state => state.userReducer);
-  const { Url, SID, UrlName, ScanImage } = route.params
+  const { user, auth0Tokeninfo, coustomerSetting, OfflineScanHistory } = useSelector(state => state.userReducer);
+  const { Url, SID, UrlName, ScanImage, tep } = route.params
   console.log(" route.params", route.params)
   const [TodayDate, setTodayDate] = useState(moment(new Date()).format('DD-MM-YYYY'))
   const [TodayTime, setTodayTime] = useState(moment(new Date()).format('hh:mm'))
@@ -70,6 +71,10 @@ const ScanDetail = ({ route }) => {
   const [Qrcodestringdetails, setQrcodestringdetails] = React.useState(null);
   const [CombinationID, setCombinationID] = React.useState('');
   const [productID, setproductID] = React.useState('');
+  // const [networkState, setnetworkState] = React.useState(false);
+  const [isConnected, setIsConnected] = useState(false);
+  const [offlinehistoryData, setofflinehistoryData] = React.useState([]);
+  console.log("setofflinehistoryData=>", offlinehistoryData)
   console.log("setproductID=>", mapID)
   const [mapID, setMapId] = useState('')
   console.log("setMapId=>", mapID)
@@ -81,9 +86,21 @@ const ScanDetail = ({ route }) => {
     marginHorizontal: 30,
     borderRadius: 10,
   };
+  useEffect(() => {
+    NetInfo.fetch().then((state) => {
+      setIsConnected(state.isInternetReachable);
+    });
+    NetInfo.addEventListener((state) => {
+      //   console.warn('called');
+      //   console.warn(state.isInternetReachable);
+      setIsConnected(state.isInternetReachable);
+
+    });
+  }, []);
 
   useEffect(() => {
     GetQrCodeScanhistory();
+    offlinescanhistory()
     getproductID()
     // GetCreateScanHistoryDetails();
     const unsubscribe = navigation.addListener('focus', () => {
@@ -94,6 +111,17 @@ const ScanDetail = ({ route }) => {
 
     return unsubscribe;
   }, []);
+  const offlinescanhistory = () => {
+    let temp = []
+    OfflineScanHistory.map((item) => {
+      if (item?.userID === user?.id) {
+        temp.push(item)
+      }
+      console.log("temp5w3t=>", temp)
+    })
+    setofflinehistoryData(temp)
+
+  }
   const GotoSaveProduct = (ProductDetail) => {
     console.log("ProductDetailvcxbvx", ProductDetail)
 
@@ -111,13 +139,12 @@ const ScanDetail = ({ route }) => {
         setViewLoading(true)
         getByIDQrCodeScanhistory(user?.id, SID, auth0Tokeninfo?.accessToken)
           .then((res) => {
+            setViewLoading(false)
             console.log("ScenData", res.data)
             if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
               setQrcodescannerdetails(res.data)
               setHistroyname(res.data?.historyName)
             }
-            setViewLoading(false)
-
           })
           .catch((err) => {
             setViewLoading(false)
@@ -126,10 +153,12 @@ const ScanDetail = ({ route }) => {
       }
       else {
         console.log("SID Not Found")
+        setViewLoading(false)
       }
     }
     else {
       console.log("User Not Found")
+      setViewLoading(false)
     }
 
 
@@ -183,13 +212,16 @@ const ScanDetail = ({ route }) => {
       setViewLoading(true)
       getProductarticleCombination(targetId, auth0Tokeninfo?.accessToken)
         .then((res) => {
+
           console.log("ScenData Combination ", res.data)
           if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
             setproductID(res.data?.articleID)
             setCombinationID(res.data?._id)
+            setViewLoading(false)
           }
           else {
             setproductID("");
+            setViewLoading(false)
           }
           setViewLoading(false)
 
@@ -199,8 +231,9 @@ const ScanDetail = ({ route }) => {
           setViewLoading(false)
         })
     }
-
-
+    else {
+      setViewLoading(false)
+    }
   }
   const getProductid = (targetId) => {
     console.log("targetId = ", targetId)
@@ -234,19 +267,22 @@ const ScanDetail = ({ route }) => {
 
           }
           else {
+            setViewLoading(false)
             setproductID('')
           }
 
         })
         .catch((err) => {
+          setViewLoading(false)
           console.log(err)
           setproductID('');
         })
     }
+    else {
+      setViewLoading(false)
+    }
 
   }
-
-
   // share
   const onShare = async () => {
     try {
@@ -309,20 +345,29 @@ const ScanDetail = ({ route }) => {
             .then((res) => {
               console.log("updatemy res.data", res.data)
               if (res.data?.responseType === 'Success') {
-                seteditvisible(false)
+
                 GetQrCodeScanhistory()
 
               }
+              seteditvisible(false)
 
             })
             .catch((err) => {
+              seteditvisible(false)
               console.log("156", err)
             })
         }
+        else {
+          seteditvisible(false)
+        }
+      }
+      else {
+        seteditvisible(false)
       }
 
     }
     else {
+      seteditvisible(false)
       console.log("usernotFound")
     }
   }
@@ -371,6 +416,7 @@ const ScanDetail = ({ route }) => {
       }
     }
     else {
+      setViewLoading(false);
       ToastAndroid.show("This QrCode ThirdParty QrCode", ToastAndroid.LONG);
       let Content = Url
       let UrlName = Qrcodescannerdetails?.historyName
@@ -405,8 +451,8 @@ const ScanDetail = ({ route }) => {
             </View>
 
             <View style={styles.name}>
-              <Text style={styles.textname}>{Qrcodescannerdetails?.historyName}</Text>
-              <Text style={styles.textdatetime}>{moment(Qrcodescannerdetails?.createdDate).format('DD-MM-YYYY')} {moment(Qrcodescannerdetails?.createdDate).format('hh:mm')}</Text>
+              <Text style={styles.textname}>{tep !== null && tep !== undefined && tep !== "" ? tep?.HistoryName : Qrcodescannerdetails?.historyName}</Text>
+              <Text style={styles.textdatetime}>{tep !== null && tep !== undefined && tep !== "" ? moment(tep?.createdDate).format('DD-MM-YYYY') + " " + moment(tep?.createdDate).format('hh:mm A') : moment(Qrcodescannerdetails?.createdDate).format('DD-MM-YYYY') + " " + moment(Qrcodescannerdetails?.createdDate).format('hh:mm A')}</Text>
             </View>
             <View style={styles.heartcontainer}>
               {/* <View style={styles.hearticon}>

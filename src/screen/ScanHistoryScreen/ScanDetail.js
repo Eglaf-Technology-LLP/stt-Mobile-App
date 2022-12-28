@@ -27,7 +27,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Fabbutton from '../../components/Fabbutton';
-import { useSelector } from 'react-redux';
+import { useSelector,useDispatch } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import moment from 'moment';
 import Loader from '../../components/Loader';
@@ -53,6 +53,7 @@ import NetInfo from "@react-native-community/netinfo";
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const ScanDetail = ({ route }) => {
+  const dispatch = useDispatch();
   // const [ScanHistoryCreate, setScanHistoryCreate] = useState(route.params)
 
   const navigation = useNavigation();
@@ -64,7 +65,7 @@ const ScanDetail = ({ route }) => {
   const backButtonClick = () => {
     navigation.goBack();
   };
-  const [Histroyname, setHistroyname] = useState(UrlName !== null && UrlName !== undefined && UrlName !== "" ? UrlName : UrlName)
+  const [Histroyname, setHistroyname] = useState(tep !== null && tep !== undefined && tep !== ""?tep?.HistoryName:UrlName !== null && UrlName !== undefined && UrlName !== "" ? UrlName : UrlName)
   const [HistroynameError, setHistroynameError] = useState('')
   const [editnamevisible, seteditvisible] = React.useState(false);
   const [Qrcodescannerdetails, setQrcodescannerdetails] = React.useState(null);
@@ -100,7 +101,7 @@ const ScanDetail = ({ route }) => {
 
   useEffect(() => {
     GetQrCodeScanhistory();
-    offlinescanhistory()
+    offlinescanhistory(OfflineScanHistory)
     getproductID()
     // GetCreateScanHistoryDetails();
     const unsubscribe = navigation.addListener('focus', () => {
@@ -111,9 +112,12 @@ const ScanDetail = ({ route }) => {
 
     return unsubscribe;
   }, []);
-  const offlinescanhistory = () => {
+  const mapDispatchToProps = async (value) => {
+    await dispatch({ type: 'update_redux', payload: value });
+};
+  const offlinescanhistory = (Data) => {
     let temp = []
-    OfflineScanHistory.map((item) => {
+    Data.map((item) => {
       if (item?.userID === user?.id) {
         temp.push(item)
       }
@@ -332,6 +336,25 @@ const ScanDetail = ({ route }) => {
     setHistroynameError('')
     setHistroyname(e.nativeEvent.text)
   }
+   const OnhistoryNamechangedOffline = async (ScanData) => {
+        console.log("ScandataHistoryName=>", ScanData.HistroyName)
+        let OfflineScanHistoryData = [...OfflineScanHistory]
+        if (Histroyname === null || Histroyname === "" || Histroyname === undefined) {
+            setHistroynameError("Please enter Histroynames")
+            return;
+        }
+        if (ScanData !== null && ScanData !== "" && ScanData !== undefined) {
+            // setViewLoading(true)
+            OfflineScanHistoryData.map((item) => {
+                if (ScanData.id === item.id) {
+                    ScanData.HistoryName = Histroyname;
+                }
+                seteditvisible(false)
+            })
+        }
+        await mapDispatchToProps({ OfflineScanHistory: OfflineScanHistoryData })
+        offlinescanhistory(OfflineScanHistoryData)
+    }
   const OnhistoryNamechanged = () => {
     if (Histroyname === null || Histroyname === "" || Histroyname === undefined) {
       setHistroynameError("Please enter your name")
@@ -574,7 +597,7 @@ const ScanDetail = ({ route }) => {
               }}>
                 <Text style={styles.canceltext}>Cancel</Text>
               </Button>
-              <Button style={styles.okbtn} onPress={OnhistoryNamechanged}>
+              <Button style={styles.okbtn} onPress={() => tep !== null && tep !== undefined && tep !== "" ? OnhistoryNamechangedOffline(tep) : OnhistoryNamechanged()}>
                 <Text style={styles.oktext}>OK</Text>
               </Button>
             </View>

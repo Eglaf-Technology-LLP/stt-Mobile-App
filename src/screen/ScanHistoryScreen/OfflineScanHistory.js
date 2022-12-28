@@ -46,13 +46,14 @@ import CheckBox from '@react-native-community/checkbox';
 // Constants
 import { Color, Shadow, SIZES, numberoftext } from '../../constants/Constants';
 import { deleteQrCodeScanHistory, getallQrCodeScanhistory, updateQrCodeScanHistoryIsWishList, updateQrCodeScanHistoryhistoryName } from '../../app/Api/ScanHistoryApi/api';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { baseURL } from '../../../config';
 import moment from 'moment';
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
 import { Buffer } from 'buffer';
+import { Console } from 'console';
 // const utf8 = require('utf8');
 // let binaryToBase64 = require('binaryToBase64');
 
@@ -60,10 +61,12 @@ const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 
 const OfflineScanHistory = ({ navigation }) => {
+    const dispatch = useDispatch();
     const backButtonClick = () => {
         navigation.goBack();
     };
     const { user, auth0Tokeninfo, OfflineScanHistory } = useSelector(state => state.userReducer);
+    console.log("OfflineScanHistorycbxc=>", OfflineScanHistory)
     // CheckBox
     const [toggleCheckBox, setToggleCheckBox] = useState(false);
     // end CheckBox
@@ -78,8 +81,8 @@ const OfflineScanHistory = ({ navigation }) => {
     const [SelectedElement, setSelectedElement] = React.useState([]);
     const [SelectedElementurlandid, setSelectedElementurlandid] = React.useState([]);
     const searchHeaderRef = React.useRef(null);
-    const [ProductData, setProductData] = useState([]);
-    console.log("Data1234=>", ProductData)
+    const [ProductData, setProductData] = useState('');
+    console.log("Data1234vxdbx=>", ProductData)
     const [allHistoryDataList, setAllHistoryDataList] = useState([])
     console.log("setSelectedElementurlandid=>", SelectedElementurlandid.length)
 
@@ -89,7 +92,11 @@ const OfflineScanHistory = ({ navigation }) => {
         borderRadius: 10,
     };
     useEffect(() => {
-        offlinescanhistory()
+        offlinescanhistory(OfflineScanHistory)
+        const unsubscribe = navigation.addListener('focus', () => {
+            offlinescanhistory(OfflineScanHistory)
+        });
+        return unsubscribe;
     }, []);
     const {
         openPopover,
@@ -100,11 +107,14 @@ const OfflineScanHistory = ({ navigation }) => {
     } = usePopover();
 
     // Share
+    const mapDispatchToProps = async (value) => {
+        await dispatch({ type: 'update_redux', payload: value });
+    };
     const onShare = async (items) => {
         console.log("items =", items)
         try {
             const result = await Share.open({
-                url: items,
+                url: items.Url,
             });
             if (result.action === Share.sharedAction) {
                 if (result.activityType) {
@@ -170,73 +180,77 @@ const OfflineScanHistory = ({ navigation }) => {
         }
         return Promise.resolve();
     };
-    const offlinescanhistory = () => {
+    const offlinescanhistory = async (data) => {
         let temp = []
-        OfflineScanHistory.map((item) => {
+        console.log("OfflineScanHistory=>", data.length)
+        data.map((item) => {
+            setViewLoading(false)
             if (item?.userID === user?.id) {
                 temp.push(item)
             }
         })
-        setProductData(temp)
-    }
+        console.log("item=>", temp)
+        // let hisrorydata = []
+        //  temp.filter(x => x.createdDate === minDate)
+        //  hisrorydata.push(temp)
+        // console.log("minDatedata=>", hisrorydata)
 
-    const OnDeleteClick = () => {
-        if (ScanData !== null && ScanData !== "" && ScanData !== undefined) {
-            if (user !== null && user !== "" && user !== undefined) {
-                setViewLoading(true)
-                deleteQrCodeScanHistory(user?.id, ScanData?._id, auth0Tokeninfo?.accessToken)
-                    .then((res) => {
-                        hideModalDelete()
-                        console.log("updatemy res.data", res.data)
-                        if (res.data?.responseType === 'Success') {
-                            GetallQrCodeScanhistory()
-                        }
-
-                    })
-                    .catch((err) => {
-                        console.log("156", err)
-                        hideModalDelete()
-                    })
+        let Data = temp.sort((a, b) => new Date(a.createdDate) - new Date(b.createdDate));
+        console.log("minDatedataasfds=>", Data)
+        if (Data !== null && Data !== undefined) {
+            // let minDate = moment(Data[0].createdDate).format("DD-MM-YYYY");
+            let minDate = moment(Data[0].createdDate);
+            let maxDate = moment(Data.reverse()[0].createdDate);
+            let Date = [];
+            console.log("minDate=>", minDate)
+            console.log("maxDate=>", maxDate)
+            while (minDate <= maxDate) {
+                let temp1 = []
+                let hisrorydata = [...temp]
+                let historuData = hisrorydata.filter(x => moment(x.createdDate).format("DD-MM-YYYY") === moment(minDate).format("DD-MM-YYYY"))
+                temp1.push(historuData)
+                console.log("hisrorydata=>", temp1)
+                let currentDate = {
+                    currentDate: minDate,
+                    qrCodeScanHistoryList: temp1
+                }
+                Date.push(currentDate)
+                minDate = moment(minDate).add(1, 'day')
             }
-            else {
-                console.log("usernotFound")
-                setViewLoading(false)
-            }
-        } else {
-            console.log("item not found")
+            // console.log("minDatedata=>", Date)
+            setProductData(Date)
         }
     }
 
-    const OnhistoryNamechanged = () => {
+    const OnDeleteClick = async (items) => {
+        let OfflineScanHistoryData = [...OfflineScanHistory]
+        console.log("iddfgjhfdxbcs=>", items.id)
+        if (items !== null && items !== "" && items !== undefined) {
+            OfflineScanHistoryData = OfflineScanHistoryData.filter(x => x.id !== items.id)
+        }
+        console.log("OfflineScanHistoryData=>", OfflineScanHistoryData.length)
+        await mapDispatchToProps({ OfflineScanHistory: OfflineScanHistoryData })
+        offlinescanhistory(OfflineScanHistoryData)
+    }
+
+    const OnhistoryNamechanged = async (ScanData) => {
+        console.log("ScandataHistoryName=>", ScanData.HistroyName)
+        let OfflineScanHistoryData = [...OfflineScanHistory]
         if (Histroyname === null || Histroyname === "" || Histroyname === undefined) {
-            setHistroynameError("Please enter your name")
+            setHistroynameError("Please enter Histroynames")
             return;
         }
         if (ScanData !== null && ScanData !== "" && ScanData !== undefined) {
-            if (user !== null && user !== "" && user !== undefined) {
-                updateQrCodeScanHistoryhistoryName(user?.id, ScanData?._id, Histroyname, auth0Tokeninfo?.accessToken)
-                    .then((res) => {
-                        console.log("updatemy res.data", res.data)
-                        if (res.data?.responseType === 'Success') {
-                            HideModalEdit()
-                            seteditvisible(false)
-                            GetallQrCodeScanhistory()
-                        }
-                        else {
-                            console.log("207", res.data?.message)
-                        }
-
-                    })
-                    .catch((err) => {
-                        console.log("212", err)
-                    })
-
-            }
-
+            // setViewLoading(true)
+            OfflineScanHistoryData.map((item) => {
+                if (ScanData.id === item.id) {
+                    ScanData.HistoryName = Histroyname;
+                    HideModalEdit()
+                }
+            })
         }
-        else {
-            console.log("usernotFound")
-        }
+        await mapDispatchToProps({ OfflineScanHistory: OfflineScanHistoryData })
+        offlinescanhistory(OfflineScanHistoryData)
     }
 
     const showModalDelete = (items) => {
@@ -246,19 +260,19 @@ const OfflineScanHistory = ({ navigation }) => {
     }
     const onscanClickScanDetail = (items) => {
         console.log("items-", items)
-
-        let Url = items?.url;
-        let SID = items?._id;
-        let UrlName = items?.historyName
+        let Url = items?.Url;
+        let SID = "";
+        let UrlName = items?.HistoryName
+        let tep = items
         // let ScanImage = baseURL + items?.scanImage
         let ScanImage = '';
-        navigation.navigate('ScanDetail', { SID: SID, Url: Url, UrlName: UrlName, ScanImage: ScanImage });
+        navigation.navigate('ScanDetail', { SID: SID, Url: Url, UrlName: UrlName, ScanImage: ScanImage, tep });
     }
 
     const showModalEdit = (items) => {
-        console.log("itemsEdit-", items?._id)
+        console.log("itemsEdit-", items)
         setscandata(items)
-        setHistroyname(items?.historyName)
+        setHistroyname(items?.HistoryName)
         seteditvisible(true)
     }
     const HideModalEdit = () => {
@@ -270,7 +284,6 @@ const OfflineScanHistory = ({ navigation }) => {
         setHistroynameError('')
         setHistroyname(e.nativeEvent.text)
     }
-
     const hideModalDelete = () => {
         setscandata(null)
         setdeletevisible(false)
@@ -278,15 +291,15 @@ const OfflineScanHistory = ({ navigation }) => {
     const selectedElement = (item) => {
         let CategoryIds = [...SelectedElement]
         let selectedElementurlandid = [...SelectedElementurlandid]
-        let test = CategoryIds.includes(item?._id);
+        let test = CategoryIds.includes(item?.id);
         console.log("test314=>", test)
         if (test === false) {
-            CategoryIds.push(item?._id)
+            CategoryIds.push(item?.id)
             selectedElementurlandid.push(item)
         }
         else {
-            console.log("item?._id=>", item?._id)
-            CategoryIds = CategoryIds.filter(x => x !== item?._id)
+            console.log("item?._id=>", item?.id)
+            CategoryIds = CategoryIds.filter(x => x !== item?.id)
             selectedElementurlandid.pop(item)
         }
         setSelectedElement(CategoryIds)
@@ -302,7 +315,7 @@ const OfflineScanHistory = ({ navigation }) => {
                             <AntDesign name="arrowleft" size={21} color={Color.black} />
                         </Ripple>
                         <View style={styles.icontext}>
-                            <Text style={styles.headertext}>Scan History</Text>
+                            <Text style={styles.headertext}>Offline Scan History</Text>
                         </View>
                         <View>
                             {SelectedElement.length > 0 ?
@@ -317,32 +330,42 @@ const OfflineScanHistory = ({ navigation }) => {
                     <View>
                         {
                             ProductData.length > 0 ?
-                                <>
-                                    {/* <View style={{ justifyContent: 'space-between', flexDirection: 'row' }} key={'main' + i}>
-                                        <View style={styles.HeaderTitle} key={"Date" + i}>
-                                            <Text style={styles.LabelText}>{(moment(items?.currentDate).calendar()).split("at")[0]}</Text>
-                                        </View>
-                                  </View> */}
-                                    <View style={styles.SimilarData}>
-                                        <ScanOfflineHistoryItem
-                                            tracksViewChanges={false}
-                                            // key={'subitem' + index}
-                                            item={ProductData}
-                                            onPressdelete={() => {
-                                                showModalDelete();
-                                            }}
-                                            onscanClick={() => {
-                                                onscanClickScanDetail()
-                                            }}
-                                            onPressedit={() => {
-                                                showModalEdit()
-                                            }}
-                                            onPressShare={() => { onShare() }}
-                                            selectedelement={selectedElement}
-                                            SelectedElement={SelectedElement}
-                                        />
-                                    </View>
-                                </>
+                                ProductData.map((items, index) => (
+                                    console.log("minDatedataxzfsdxghjg=>", items),
+                                    items?.qrCodeScanHistoryList.length && items?.qrCodeScanHistoryList !== null ?
+                                        <>
+                                            {/* <View style={{ justifyContent: 'space-between', flexDirection: 'row' }} key={'main' + index}> */}
+                                            <View style={styles.HeaderTitle} key={"Date" + index}>
+                                                <Text style={styles.LabelText}>{(moment(items?.currentDate).calendar()).split("at")[0]}</Text>
+                                            </View>
+                                            {/* </View> */}
+                                            <View style={styles.SimilarData}>
+                                                {items?.qrCodeScanHistoryList.map((itemhistorydata1, index) => (
+                                                    itemhistorydata1.map((itemhistorydata, index) => (
+                                                        <ScanOfflineHistoryItem
+                                                            tracksViewChanges={false}
+                                                            key={'subitem' + index}
+                                                            item={itemhistorydata}
+                                                            onPressdelete={(Items) => {
+                                                                showModalDelete(Items);
+                                                            }}
+                                                            onscanClick={(Items) => {
+                                                                onscanClickScanDetail(Items)
+                                                            }}
+                                                            onPressedit={(Items) => {
+                                                                showModalEdit(Items)
+                                                            }}
+                                                            onPressShare={(Items) => { onShare(Items) }}
+                                                            selectedelement={selectedElement}
+                                                            SelectedElement={SelectedElement}
+                                                        />
+                                                    ))
+                                                ))}
+                                            </View>
+
+                                        </>
+                                        : <></>
+                                ))
                                 : <></>
                         }
 
@@ -360,15 +383,15 @@ const OfflineScanHistory = ({ navigation }) => {
                 contentContainerStyle={containerStyle}>
                 <View>
                     <View style={styles.modalheader}>
-                        <Text style={styles.modalheadertext}>Delete ?</Text>
+                        <Text style={styles.modalheadertext}>Delete {ScanData?.HistoryName}?</Text>
                     </View>
                     <View style={styles.modaltext}>
-                        <Text style={styles.modaltexttext}>do you want to delete?</Text>
+                        <Text style={styles.modaltexttext}>do you want to delete {ScanData?.HistoryName}?</Text>
                         <View style={styles.flexbutton}>
                             <Ripple style={styles.canclebtn} onPress={hideModalDelete}>
                                 <Text style={styles.textcolor}>Cancel</Text>
                             </Ripple>
-                            <Ripple style={styles.okbtn} onPress={OnDeleteClick}>
+                            <Ripple style={styles.okbtn} onPress={() => OnDeleteClick(ScanData)}>
                                 <Text style={styles.textcolor}>OK</Text>
                             </Ripple>
                         </View>
@@ -385,7 +408,7 @@ const OfflineScanHistory = ({ navigation }) => {
                             <Text style={styles.labelInput}>Enter New Name</Text>
                             <TextInput placeholder="Enter New Name" style={styles.Textbox} value={Histroyname}
                                 onChange={(e) => { onchangedhistroyname(e) }} maxLength={30} />
-                            <Text style={{ ...numberoftext, right: 10 }}>{Histroyname.length}/30</Text>
+                            <Text style={{ ...numberoftext, right: 10 }}>{Histroyname?.length}/30</Text>
                         </View>
                         {HistroynameError.length > 0 ? <Text style={{ color: 'red' }}>{HistroynameError}</Text> : <></>}
                         <View style={styles.flexbutton}>
@@ -396,7 +419,7 @@ const OfflineScanHistory = ({ navigation }) => {
                             }}>
                                 <Text style={styles.modalcanceltext}>Cancel</Text>
                             </Button>
-                            <Button style={styles.modalokbtn} onPress={OnhistoryNamechanged}>
+                            <Button style={styles.modalokbtn} onPress={() => OnhistoryNamechanged(ScanData)}>
                                 <Text style={styles.modaloktext}>OK</Text>
                             </Button>
                         </View>
@@ -775,6 +798,7 @@ const styles = StyleSheet.create({
         paddingHorizontal: 15,
         backgroundColor: Color.white,
         marginHorizontal: 15,
+        marginBottom: 10,
         ...Shadow,
         borderRadius: 10,
     },

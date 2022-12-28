@@ -21,6 +21,7 @@ import Geolocation from 'react-native-geolocation-service';
 import NetInfo from "@react-native-community/netinfo";
 import RNAndroidLocationEnabler from 'react-native-android-location-enabler';
 import { scanImageUploadFile } from '../app/Api/OtherApi/api'
+import moment from 'moment';
 import { baseURL } from '../../config'
 
 let Sound = require('react-native-sound');
@@ -47,7 +48,7 @@ let audio = new Sound(
 );
 
 const QRCodeScannerScreen = ({ route }) => {
- const dispatch = useDispatch();
+  const dispatch = useDispatch();
   const navigation = useNavigation();
   const { user, auth0Tokeninfo, coustomerSetting, OfflineScanHistory } = useSelector(state => state.userReducer);
   console.log("OfflineScanHistory=>,", OfflineScanHistory)
@@ -87,6 +88,7 @@ const QRCodeScannerScreen = ({ route }) => {
     offlinescanhistory()
     const unsubscribe = navigation.addListener('focus', () => {
       requestLocationPermission()
+      offlinescanhistory()
       //   setintervalobj(interval)
       //   const interval1 = setInterval(() => {
       //     requestLocationPermission()
@@ -330,7 +332,6 @@ const QRCodeScannerScreen = ({ route }) => {
       if (item?.userID === user?.id) {
         temp.push(item)
       }
-      // console.log("temp5w3t=>",temp)
     })
     setofflinehistoryData(temp)
 
@@ -435,7 +436,8 @@ const QRCodeScannerScreen = ({ route }) => {
           id: uuid.v4(),
           Url: Url,
           HistoryName: "URL" + (offlinehistoryData?.length + 1),
-          createdDate: new Date()
+          // createdDate: moment(new Date()).add(1,'day')
+          createdDate: (new Date())
         }
         temp.push(tep)
         // temp.push({ userID: user?.id  })
@@ -453,7 +455,7 @@ const QRCodeScannerScreen = ({ route }) => {
         //   }
         // })
         await mapDispatchToProps({ OfflineScanHistory: temp })
-        navigation.navigate('ScanDetail', { Url, SID, ScanImage ,tep})
+        navigation.navigate('ScanDetail', { Url, SID, ScanImage, tep })
 
       }
       // navigation.navigate('ScanDetail', { Url,ProductID,Qrcodetype,QrcodeCombinationORdetails})

@@ -47,6 +47,7 @@ import PaymentMethod from '../screen/SettingScreens/PaymentMethod';
 import Aboutus from '../screen/SettingScreens/Aboutus';
 import ContactandHelp from '../screen/SettingScreens/ContactandHelp';
 import ScanHistory from '../screen/ScanHistoryScreen/ScanHistory';
+import OfflineScanHistory from '../screen/ScanHistoryScreen/OfflineScanHistory';
 import SaveQrCode from '../screen/ScanHistoryScreen/SaveQrCode';
 import SaveProduct from '../screen/ScanHistoryScreen/SaveProduct';
 import AddNew from '../screen/AddNew';
@@ -154,6 +155,7 @@ const Alldrawerscreen = ({ navigation }) => {
         { name: 'Aboutus', comp: Aboutus },
         { name: 'ContactandHelp', comp: ContactandHelp },
         { name: 'ScanHistory', comp: ScanHistory },
+        { name: 'OfflineScanHistory', comp: OfflineScanHistory },
         { name: 'SaveQrCode', comp: SaveQrCode },
         { name: 'SaveProduct', comp: SaveProduct },
         { name: 'AddNew', comp: AddNew },

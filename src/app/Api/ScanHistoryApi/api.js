@@ -22,6 +22,9 @@ export const createQrCodeScanhistory = async (userID, body, Token) => {
 }
 export const getallQrCodeScanhistory = async (userID, Token) => {
     var url = baseURL + GetallQrCodeScanHistory;
+    console.log("Pravenn url=>",url)
+    console.log("Pravenn url=>",userID)
+    console.log("Pravenn url=>",Token)
     const config = {
         headers: {
             'Content-Type': 'application/json',

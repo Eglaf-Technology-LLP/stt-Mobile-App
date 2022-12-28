@@ -315,7 +315,7 @@ const Product_Detail = ({ navigation, route }) => {
     navigation.navigate('AddNew', { Url,ProductDetail, SID });
   }
   const Complaintheproduct = () => {
-    navigation.navigate('ComplainProduct', { ProductDetails });
+    navigation.navigate('ComplainProduct', { ProductDetails,Url });
   };
   const ComplaintheproductError = () => {
     alert("This is your product")

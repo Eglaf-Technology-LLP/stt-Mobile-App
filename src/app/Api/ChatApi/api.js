@@ -57,7 +57,7 @@ export const updateQrCodeScanhistory = async (userID, body, SID, Token) => {
 
 export const getroomid = async (FuserID, TuserID, targetId, targetType, roomId, Token) => {
     var url = baseURL + Getroomid + FuserID + "&toUserCompanyId=" + TuserID + "&targetId=" + targetId + "&targetType=" + targetType + "&roomId=" + roomId;
-    console.log("userid =>", FuserID)
+    console.log("userid =>", url)
     const config = {
         headers: {
             'Content-Type': 'application/json',

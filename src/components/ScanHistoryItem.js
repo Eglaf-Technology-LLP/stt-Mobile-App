@@ -152,7 +152,7 @@ export const ScanHistoryItem = props => {
 };
 export const ScanOfflineHistoryItem = props => {
     const { item, onPressdelete, onscanClick, onPressedit, onPressShare, selectedelement, SelectedElement } = props;
-    console.log("SELECTED eLEMEN=>", item)
+    // console.log("itemofflinehistory=>", SelectedElement)
     const {
         openPopover,
         closePopover,

@@ -142,6 +142,21 @@ const DrawerContent = ({ props, route, }) => {
           <Divider /> */}
           <List.Section style={styles.ml10}>
             <List.Item
+              title="OfflineHistory"
+              titleStyle={styles.NewTitle}
+              left={props => (
+                <List.Icon {...props} icon="history" color="gray" />
+              )}
+              style={styles.sidebarItem}
+              onPress={() => {
+                navigation.navigate('OfflineScanHistory');
+              }}
+            />
+          </List.Section>
+          <Divider />
+
+          <List.Section style={styles.ml10}>
+            <List.Item
               title="History"
               titleStyle={styles.NewTitle}
               left={props => (
@@ -176,7 +191,7 @@ const DrawerContent = ({ props, route, }) => {
               left={props => (
                 <View>
                   <List.Icon {...props} icon="email" color="#0085F8" />
-                  {unreadMessege !== 0 ?
+                  {unreadMessege !== 0 && unreadMessege !== null && unreadMessege !== undefined && unreadMessege !== "" ?
                     <Badge style={styles.badge} size={16}>{unreadMessege}</Badge>
                     : <></>}
                 </View>

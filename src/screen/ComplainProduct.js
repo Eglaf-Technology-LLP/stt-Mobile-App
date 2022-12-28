@@ -25,17 +25,37 @@ import { Platform } from 'react-native';
 const ComplainProduct = ({ route, navigation }) => {
   // console.log("ComplainProduct", route?.params)
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
-  const { ProductDetails } = route?.params
+  const { ProductDetails, Url } = route?.params
+  console.log("UrlComplaint text=>", Url)
   const [viewLoading, setViewLoading] = useState(false);
   const [description, setdescription] = useState('')
   const [descriptionError, setdescriptionError] = useState('')
   const [roominfo, setroominfo] = useState(null)
+  // const [TargetTypeData, setTargetTypeData] = useState("")
+  // console.log("TargetTypeData=>", TargetTypeData)
   const backButtonClick = () => {
     navigation.goBack()
   }
   useEffect(() => {
-    Getroominfo();
+    TargetType();
   }, [])
+  // useEffect(() => {
+  //   Getroominfo();
+  // }, [TargetTypeData])
+
+  const TargetType = () => {
+    var regex = /[?&]([^=#]+)=([^&#]*)/g,
+      params = {},
+      match;
+    while ((match = regex.exec(Url))) {
+      params[match[1]] = match[2]
+      // console.log(match[1], match[2])
+    }
+    const { mapId, render, maptarget } = params
+    let Data = maptarget + render + 'chat';
+    // setTargetTypeData(maptarget + render + 'chat')
+    Getroominfo(Data);
+  }
 
   const OnChangeDescription = (item) => {
     setdescriptionError('')
@@ -47,22 +67,22 @@ const ComplainProduct = ({ route, navigation }) => {
       setdescription(item.nativeEvent.text)
     }
   }
-  const Getroominfo = async () => {
+  const Getroominfo = async (Data) => {
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
       console.log("user?.id", user?.id)
       console.log("ProductDetails?.userCompanyID", ProductDetails?.userCompanyID)
       console.log("ProductDetails?._id", ProductDetails?._id)
-      await getroomid(user?.id, ProductDetails?.userCompanyID, ProductDetails?._id, "ArticleProductChat", "", auth0Tokeninfo?.accessToken)
+      await getroomid(user?.id, ProductDetails?.userCompanyID, ProductDetails?._id, Data, "", auth0Tokeninfo?.accessToken)
         .then((res) => {
-          console.log("res", res.data)
+          console.log("resjxhf=>", res.data?.roomID)
           if (res.data?.roomID !== null) {
             setViewLoading(false);
             setroominfo(res.data?.roomID)
           }
           else {
 
-            // Alert.alert("your complain is not submit ")
+            Alert.alert("your complain is not submit ")
             navigation.goBack()
           }
         })

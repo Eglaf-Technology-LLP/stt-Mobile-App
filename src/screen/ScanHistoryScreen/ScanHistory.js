@@ -88,12 +88,12 @@ const ScanHistory = ({ navigation }) => {
   };
   useEffect(() => {
     GetallQrCodeScanhistory();
-    // const unsubscribe = navigation.addListener('focus', () => {
-    //   GetallQrCodeScanhistory();
+    const unsubscribe = navigation.addListener('focus', () => {
+      GetallQrCodeScanhistory();
 
-    // });
+    });
 
-    // return unsubscribe;
+    return unsubscribe;
   }, [user?.id]);
   //   endmodal
 
@@ -182,7 +182,7 @@ const ScanHistory = ({ navigation }) => {
   //   search
   const searchHeaderRef = React.useRef(null);
   const [ProductData, setProductData] = useState([]);
-  console.log("Data1234=>",ProductData)
+  console.log("Data1234=>", ProductData)
   const [allHistoryDataList, setAllHistoryDataList] = useState([])
 
 
@@ -194,6 +194,7 @@ const ScanHistory = ({ navigation }) => {
       getallQrCodeScanhistory(user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
           setViewLoading(false);
+          console.log("response.data=>",res.data)
           if (res.data !== null) {
             console.log("Endtime =", new Date().getMinutes() +
               '' + new Date().getSeconds())

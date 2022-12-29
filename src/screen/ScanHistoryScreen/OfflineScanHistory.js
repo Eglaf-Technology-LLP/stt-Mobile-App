@@ -135,7 +135,7 @@ const OfflineScanHistory = ({ navigation }) => {
 
         let historyItem = [...SelectedElementurlandid]
 
-        let ShareItem = await historyItem.map((x => x.url));
+        let ShareItem = await historyItem.map((x => x.Url));
 
         let filesheritem = [];
         ShareItem.map(async (item) => {
@@ -181,44 +181,48 @@ const OfflineScanHistory = ({ navigation }) => {
         return Promise.resolve();
     };
     const offlinescanhistory = async (data) => {
-        let temp = []
-        console.log("OfflineScanHistory=>", data.length)
-        data.map((item) => {
-            setViewLoading(false)
-            if (item?.userID === user?.id) {
-                temp.push(item)
-            }
-        })
-        console.log("item=>", temp)
-        // let hisrorydata = []
-        //  temp.filter(x => x.createdDate === minDate)
-        //  hisrorydata.push(temp)
-        // console.log("minDatedata=>", hisrorydata)
-
-        let Data = temp.sort((a, b) => new Date(a.createdDate) - new Date(b.createdDate));
-        console.log("minDatedataasfds=>", Data)
-        if (Data !== null && Data !== undefined) {
-            // let minDate = moment(Data[0].createdDate).format("DD-MM-YYYY");
-            let minDate = moment(Data[0].createdDate);
-            let maxDate = moment(Data.reverse()[0].createdDate);
-            let Date = [];
-            console.log("minDate=>", minDate)
-            console.log("maxDate=>", maxDate)
-            while (minDate <= maxDate) {
-                let temp1 = []
-                let hisrorydata = [...temp]
-                let historuData = hisrorydata.filter(x => moment(x.createdDate).format("DD-MM-YYYY") === moment(minDate).format("DD-MM-YYYY"))
-                temp1.push(historuData)
-                console.log("hisrorydata=>", temp1)
-                let currentDate = {
-                    currentDate: minDate,
-                    qrCodeScanHistoryList: temp1
+        if (data?.length > 0) {
+            let temp = []
+            console.log("OfflineScanHistory=>", data.length)
+            data.map((item) => {
+                setViewLoading(false)
+                if (item?.userID === user?.id) {
+                    temp.push(item)
                 }
-                Date.push(currentDate)
-                minDate = moment(minDate).add(1, 'day')
+            })
+            console.log("item=>", temp)
+            // let hisrorydata = []
+            //  temp.filter(x => x.createdDate === minDate)
+            //  hisrorydata.push(temp)
+            // console.log("minDatedata=>", hisrorydata)
+            if (temp?.length > 0) {
+
+                let Data = temp.sort((a, b) => new Date(a.createdDate) - new Date(b.createdDate));
+                console.log("minDatedataasfds=>", Data)
+                if (Data !== null && Data !== undefined) {
+                    // let minDate = moment(Data[0].createdDate).format("DD-MM-YYYY");
+                    let minDate = moment(Data[0].createdDate);
+                    let maxDate = moment(Data.reverse()[0].createdDate);
+                    let Date = [];
+                    console.log("minDate=>", minDate)
+                    console.log("maxDate=>", maxDate)
+                    while (moment(maxDate).format("DD-MM-YYYY") >= moment(minDate).format("DD-MM-YYYY")) {
+                        let temp1 = []
+                        let hisrorydata = [...temp]
+                        let historuData = hisrorydata.filter(x => moment(x.createdDate).format("DD-MM-YYYY") === moment(maxDate).format("DD-MM-YYYY"))
+                        temp1.push(historuData)
+                        console.log("hisrorydata=>", temp1)
+                        let currentDate = {
+                            currentDate: maxDate,
+                            qrCodeScanHistoryList: temp1
+                        }
+                        Date.push(currentDate)
+                        maxDate = moment(maxDate).subtract(1, 'day')
+                    }
+                    // console.log("minDatedata=>", Date)
+                    setProductData(Date)
+                }
             }
-            // console.log("minDatedata=>", Date)
-            setProductData(Date)
         }
     }
 
@@ -227,6 +231,7 @@ const OfflineScanHistory = ({ navigation }) => {
         console.log("iddfgjhfdxbcs=>", items.id)
         if (items !== null && items !== "" && items !== undefined) {
             OfflineScanHistoryData = OfflineScanHistoryData.filter(x => x.id !== items.id)
+            hideModalDelete()
         }
         console.log("OfflineScanHistoryData=>", OfflineScanHistoryData.length)
         await mapDispatchToProps({ OfflineScanHistory: OfflineScanHistoryData })
@@ -334,11 +339,9 @@ const OfflineScanHistory = ({ navigation }) => {
                                     console.log("minDatedataxzfsdxghjg=>", items),
                                     items?.qrCodeScanHistoryList.length && items?.qrCodeScanHistoryList !== null ?
                                         <>
-                                            {/* <View style={{ justifyContent: 'space-between', flexDirection: 'row' }} key={'main' + index}> */}
                                             <View style={styles.HeaderTitle} key={"Date" + index}>
                                                 <Text style={styles.LabelText}>{(moment(items?.currentDate).calendar()).split("at")[0]}</Text>
                                             </View>
-                                            {/* </View> */}
                                             <View style={styles.SimilarData}>
                                                 {items?.qrCodeScanHistoryList.map((itemhistorydata1, index) => (
                                                     itemhistorydata1.map((itemhistorydata, index) => (

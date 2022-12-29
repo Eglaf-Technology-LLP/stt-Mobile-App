@@ -78,7 +78,7 @@ const AddNew = ({ route }) => {
     const { Url, Content, UrlName } = route.params;
     console.log("ScanHistoryID", Url)
     console.log("Content", Content)
-    console.log("UrlName", UrlName)
+    console.log("UrlName", SID)
     const navigation = useNavigation();
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
     const [CItem, setCItem] = useState('');

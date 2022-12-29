@@ -194,7 +194,7 @@ const ScanHistory = ({ navigation }) => {
       getallQrCodeScanhistory(user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
           setViewLoading(false);
-          console.log("response.data=>",res.data)
+          console.log("response.data=>", res.data)
           if (res.data !== null) {
             console.log("Endtime =", new Date().getMinutes() +
               '' + new Date().getSeconds())
@@ -308,7 +308,7 @@ const ScanHistory = ({ navigation }) => {
     let UrlName = items?.historyName
     // let ScanImage = baseURL + items?.scanImage
     let ScanImage = '';
-    navigation.navigate('ScanDetail', { SID: SID, Url: Url, UrlName: UrlName, ScanImage: ScanImage });
+    navigation.navigate('ScanDetail', { SID, Url, UrlName, ScanImage });
   }
 
   const showModalEdit = (items) => {

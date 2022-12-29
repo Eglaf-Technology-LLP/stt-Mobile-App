@@ -73,9 +73,10 @@ const Product_Detail = ({ navigation, route }) => {
   const { width: contentWidth } = useWindowDimensions();
   const [copiedText, setCopiedText] = useState('')
   const [ProductID, setProductID] = useState(route.params.ProductID);
-  // console.log("setProductID=>", ProductID)
+  
   const [CombinationID, setCombinationID] = useState(route.params.combinationID);
   const { SID } = route.params;
+  console.log("setProductID=>", SID)
   const Url = (route.params.url);
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const [isRefresh, SetIsRefresh] = useState(false)

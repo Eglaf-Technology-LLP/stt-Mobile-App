@@ -54,23 +54,13 @@ import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
 import { Buffer } from 'buffer';
 import { Console } from 'console';
-// const utf8 = require('utf8');
-// let binaryToBase64 = require('binaryToBase64');
-
-const DEVICE_WIDTH = Dimensions.get(`window`).width;
-
-
 const OfflineScanHistory = ({ navigation }) => {
     const dispatch = useDispatch();
     const backButtonClick = () => {
         navigation.goBack();
     };
-    const { user, auth0Tokeninfo, OfflineScanHistory } = useSelector(state => state.userReducer);
+    const { user, OfflineScanHistory } = useSelector(state => state.userReducer);
     console.log("OfflineScanHistorycbxc=>", OfflineScanHistory)
-    // CheckBox
-    const [toggleCheckBox, setToggleCheckBox] = useState(false);
-    // end CheckBox
-
     // modal
     const [editnamevisible, seteditvisible] = React.useState(false);
     const [deletevisible, setdeletevisible] = React.useState(false);
@@ -80,12 +70,9 @@ const OfflineScanHistory = ({ navigation }) => {
     const [HistroynameError, setHistroynameError] = useState('')
     const [SelectedElement, setSelectedElement] = React.useState([]);
     const [SelectedElementurlandid, setSelectedElementurlandid] = React.useState([]);
-    const searchHeaderRef = React.useRef(null);
     const [ProductData, setProductData] = useState('');
     console.log("Data1234vxdbx=>", ProductData)
-    const [allHistoryDataList, setAllHistoryDataList] = useState([])
     console.log("setSelectedElementurlandid=>", SelectedElementurlandid.length)
-
     const containerStyle = {
         backgroundColor: 'white',
         marginHorizontal: 30,
@@ -105,7 +92,6 @@ const OfflineScanHistory = ({ navigation }) => {
         touchableRef,
         popoverAnchorRect,
     } = usePopover();
-
     // Share
     const mapDispatchToProps = async (value) => {
         await dispatch({ type: 'update_redux', payload: value });
@@ -129,41 +115,14 @@ const OfflineScanHistory = ({ navigation }) => {
             alert(error.message);
         }
     };
-
     const onPressShare = async (items) => {
         console.log("items =", items)
-
         let historyItem = [...SelectedElementurlandid]
-
         let ShareItem = await historyItem.map((x => x.Url));
-
         let filesheritem = [];
         ShareItem.map(async (item) => {
-            // let test = Buffer.from(item, 'utf-8').toString('base64')
-            // console.log("url1-> ", encodedAuth)
-            // let test2 = Buffer.from(test, 'base64').toString('utf8')
-            // console.log("url2-> ", test2)
             filesheritem.push(item)
         })
-        // console.log("historyitrm =", historyItem)
-        // console.log("test=>", ShareItem)
-        // let temp = []
-        // let tempstring = "";
-        // historyItem.map((item, i) => {
-        //   temp.push(item.url)
-        // })
-        // console.log("temp=>", temp)
-        //console.log("i" ,i)
-
-        // temp.push("file://"+item.url)
-        // temp.push({url: "data:<data_type>/<file_extension>;base64,<base64_data>"})
-        // temp.push(item.url)
-        // if(i === 0){
-        //   tempstring += item.url;
-        // }
-        // else{
-        //   tempstring += ","+ item.url;
-        // }
         console.log("filesheritem=>", filesheritem)
         try {
             const result = await Share.open({
@@ -185,7 +144,6 @@ const OfflineScanHistory = ({ navigation }) => {
             let temp = []
             console.log("OfflineScanHistory=>", data.length)
             data.map((item) => {
-                setViewLoading(false)
                 if (item?.userID === user?.id) {
                     temp.push(item)
                 }
@@ -225,7 +183,6 @@ const OfflineScanHistory = ({ navigation }) => {
             }
         }
     }
-
     const OnDeleteClick = async (items) => {
         let OfflineScanHistoryData = [...OfflineScanHistory]
         console.log("iddfgjhfdxbcs=>", items.id)
@@ -237,7 +194,6 @@ const OfflineScanHistory = ({ navigation }) => {
         await mapDispatchToProps({ OfflineScanHistory: OfflineScanHistoryData })
         offlinescanhistory(OfflineScanHistoryData)
     }
-
     const OnhistoryNamechanged = async (ScanData) => {
         console.log("ScandataHistoryName=>", ScanData.HistroyName)
         let OfflineScanHistoryData = [...OfflineScanHistory]
@@ -246,7 +202,6 @@ const OfflineScanHistory = ({ navigation }) => {
             return;
         }
         if (ScanData !== null && ScanData !== "" && ScanData !== undefined) {
-            // setViewLoading(true)
             OfflineScanHistoryData.map((item) => {
                 if (ScanData.id === item.id) {
                     ScanData.HistoryName = Histroyname;
@@ -257,7 +212,6 @@ const OfflineScanHistory = ({ navigation }) => {
         await mapDispatchToProps({ OfflineScanHistory: OfflineScanHistoryData })
         offlinescanhistory(OfflineScanHistoryData)
     }
-
     const showModalDelete = (items) => {
         console.log("items-", items)
         setscandata(items)
@@ -273,7 +227,6 @@ const OfflineScanHistory = ({ navigation }) => {
         let ScanImage = '';
         navigation.navigate('ScanDetail', { SID: SID, Url: Url, UrlName: UrlName, ScanImage: ScanImage, tep });
     }
-
     const showModalEdit = (items) => {
         console.log("itemsEdit-", items)
         setscandata(items)
@@ -320,7 +273,7 @@ const OfflineScanHistory = ({ navigation }) => {
                             <AntDesign name="arrowleft" size={21} color={Color.black} />
                         </Ripple>
                         <View style={styles.icontext}>
-                            <Text style={styles.headertext}>Offline Scan History</Text>
+                            <Text style={styles.headertext}>Scan History</Text>
                         </View>
                         <View>
                             {SelectedElement.length > 0 ?

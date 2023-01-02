@@ -142,7 +142,7 @@ const DrawerContent = ({ props, route, }) => {
           <Divider /> */}
           <List.Section style={styles.ml10}>
             <List.Item
-              title="OfflineHistory"
+              title="History"
               titleStyle={styles.NewTitle}
               left={props => (
                 <List.Icon {...props} icon="history" color="gray" />
@@ -155,7 +155,7 @@ const DrawerContent = ({ props, route, }) => {
           </List.Section>
           <Divider />
 
-          <List.Section style={styles.ml10}>
+          {/* <List.Section style={styles.ml10}>
             <List.Item
               title="History"
               titleStyle={styles.NewTitle}
@@ -168,7 +168,7 @@ const DrawerContent = ({ props, route, }) => {
               }}
             />
           </List.Section>
-          <Divider />
+          <Divider /> */}
 
           <List.Section style={styles.ml10}>
             <List.Item

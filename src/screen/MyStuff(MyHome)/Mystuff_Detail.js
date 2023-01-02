@@ -37,7 +37,7 @@ import { Badge } from 'react-native-paper';
 import Ripple from 'react-native-material-ripple';
 import { Popover, usePopover } from 'react-native-modal-popover';
 import Modal from 'react-native-modal';
-import { Modal as RNModal} from 'react-native-paper';
+import { Modal as RNModal } from 'react-native-paper';
 import Swiper from 'react-native-swiper';
 // Constants
 import { Color, Shadow, SIZES } from '../../constants/Constants';
@@ -122,7 +122,7 @@ const Mystuff_Detail = ({ route }) => {
         navigation.navigate('AddMyReminders', { ReminderId });
     }
     const showModalDelete = () => {
-       setdeletevisible(true)
+        setdeletevisible(true)
     }
     const hideModalDelete = () => {
         setdeletevisible(false)
@@ -653,8 +653,8 @@ const Mystuff_Detail = ({ route }) => {
                                 </View>
                                 <View style={styles.editiconbtn}>
                                     <TouchableOpacity
-                                    // onPress={() => { DeleteMyStuff(closePopover()) }}
-                                        onPress={() => { showModalDelete(),closePopover() }}
+                                        // onPress={() => { DeleteMyStuff(closePopover()) }}
+                                        onPress={() => { showModalDelete(), closePopover() }}
                                     >
                                         <FontAwesome name="trash" size={20} color={Color.red} />
                                     </TouchableOpacity>
@@ -688,7 +688,7 @@ const Mystuff_Detail = ({ route }) => {
                                 <View style={styles.textboxcontainer}>
                                     <View style={styles.Textbox2}>
                                         <Text style={styles.labelInput}>Content</Text>
-                                        <Text numberOfLines={2} style={styles.namelabeltext}>{ProductDetails?.qrCodeContents ? ProductDetails?.qrCodeContent : "N/A"}</Text>
+                                        <Text numberOfLines={2} style={styles.namelabeltext}>{ProductDetails?.qrCodeContent ? ProductDetails?.qrCodeContent : "N/A"}</Text>
                                     </View>
                                 </View>
                                 : <></>}
@@ -832,23 +832,20 @@ const Mystuff_Detail = ({ route }) => {
                             {ProductDetails?.alarmReminderList.length > 0 ?
                                 <View style={styles.textboxcontainer}>
                                     <View style={styles.alarmcontainer}>
-                                        <Text style={styles.labelInput}>Reminder :</Text>
+                                        <Text style={styles.labelInput}>Reminder</Text>
                                         {
                                             ProductDetails?.alarmReminderList.map((itemsObj1) => {
                                                 console.log('639 =>', itemsObj1)
                                                 return <View style={styles.alarmbox}>
-
-                                                    {/* <Text sty;le={styles.remarktext}>{ProductDetails.articleName} / {itemsObj1?.name !== null ? itemsObj1?.name : <>N/A</>} - {moment(itemsObj1?.alarmDate).format('DD-MM-YYYY')}</Text> */}
                                                     <View style={{ flex: 1 }}>
-                                                        <Text style={styles.remarktext}>{ProductDetails.articleName}</Text>
-                                                        <Text style={styles.remarktext}>{itemsObj1?.name !== null ? itemsObj1?.name : <>N/A</>} </Text>
+                                                        <Text numberOfLines={1} style={styles.remarktext}>{ProductDetails.articleName}</Text>
+                                                        <Text numberOfLines={1} style={styles.remarktext}>{itemsObj1?.name !== null ? itemsObj1?.name : <>N/A</>} </Text>
                                                         <Text><Text style={styles.remarktext}>Date:</Text> {moment(itemsObj1?.alarmDate).format('DD-MM-YYYY')}  <Text style={styles.remarktext}>Time:</Text> {moment(itemsObj1?.alarmTime).format('hh: mm ')}</Text>
                                                     </View>
-                                                    <View style={{ width: 100, alignItems: 'center', }}>
+                                                    <View>
                                                         <Ripple
                                                             onPress={() => {
                                                                 GoAddReminder(itemsObj1?._id)
-
                                                             }}
                                                             style={styles.editbtn}>
                                                             <Text style={styles.btntext}>Edit</Text>
@@ -910,7 +907,7 @@ const Mystuff_Detail = ({ route }) => {
                             <View style={styles.editiconbtn}>
                                 <TouchableOpacity
                                     // onPress={() => { DeleteMyStuff(closePopover()) }}
-                                    onPress={() => { showModalDelete(),closePopover() }}
+                                    onPress={() => { showModalDelete(), closePopover() }}
                                 >
                                     <FontAwesome name="trash" size={20} color={Color.red} />
                                 </TouchableOpacity>

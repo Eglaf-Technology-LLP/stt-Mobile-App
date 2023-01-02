@@ -52,7 +52,7 @@ const ComplainProduct = ({ route, navigation }) => {
       // console.log(match[1], match[2])
     }
     const { mapId, render, maptarget } = params
-    let Data = maptarget + render + 'chat';
+    let Data = maptarget + 'chat';
     // setTargetTypeData(maptarget + render + 'chat')
     Getroominfo(Data);
   }

@@ -411,8 +411,8 @@ const AddMyReminders = ({ navigation, route }) => {
               </View>
             }
             {ReminderID === null || ReminderID === undefined || ReminderID === "" ?
-              <View style={styles.ColInput}>
-                <Text style={styles.labelInput}>Category</Text>
+              <View styles={styles.ColInput}>
+                <Text style={styles.labelInput}>Reminder</Text>
                 <TextInput
                   editable={false}
                   placeholder="Category"
@@ -439,7 +439,7 @@ const AddMyReminders = ({ navigation, route }) => {
               </View>
               :
               <View styles={styles.ColInput}>
-                <Text style={styles.labelInput}>Category</Text>
+                <Text style={styles.labelInput}>Reminder</Text>
                 <TextInput
                   editable={false}
                   placeholder="Category"

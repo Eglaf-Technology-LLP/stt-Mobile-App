@@ -72,7 +72,7 @@ const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const AddNew = ({ route }) => {
     const [ProductID, setProductID] = useState(route.params.ProductId);
-    console.log("setProductIDcdfvfb=>",ProductID)
+    console.log("setProductIDcdfvfb=>", ProductID)
     const [OnScanProductDetail, setOnScanProductDetail] = useState(route.params.ProductDetail);
     const { SID } = route.params;
     const { Url, Content, UrlName } = route.params;
@@ -600,7 +600,7 @@ const AddNew = ({ route }) => {
                     "warrantyExpiryDate": new Date(finalStuffExpiryDate),
                     "qrCodeContent": Content,
                     "oldScanURL": Url,
-                    "addedDate":finalAddedDate
+                    "addedDate": finalAddedDate
                     // "isArticleSegmentDisplay": true,
                     // "isArticleSegmentImageDisplay": true,
                     // "isArticleSegmentDescriptionDisplay": true,
@@ -779,7 +779,7 @@ const AddNew = ({ route }) => {
                 "isAlarmSet": ProductDetails.isAlarmSet,
                 "qrCodeContent": Content,
                 "oldScanURL": Url,
-                "addedDate":finalAddedDate
+                "addedDate": finalAddedDate
                 // "isArticleChatDisplay": true,
                 // "isArticleDescriptionDisplay": true,
                 // "isArticleDistanceDisplay": true,
@@ -1236,7 +1236,6 @@ const AddNew = ({ route }) => {
                                     </View>
                                 </View>
                                 : <></>}
-                            {StuffNameError.length > 0 && <Text style={styles.errorText}>{StuffNameError}</Text>}
                             <View style={styles.ColInput}>
                                 <Text style={styles.labelInput}>Category</Text>
                                 <View style={styles.center}>

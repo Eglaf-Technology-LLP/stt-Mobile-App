@@ -56,12 +56,11 @@ const ScanDetail = ({ route }) => {
     const dispatch = useDispatch();
     const navigation = useNavigation();
     const { user, auth0Tokeninfo, coustomerSetting, OfflineScanHistory } = useSelector(state => state.userReducer);
-    const { Url, SID, ScanImage, tep } = route.params
-    console.log(" route.params", route.params)
+    const { Url, ScanImage, tep } = route.params
     const backButtonClick = () => {
         navigation.goBack();
     };
-    const [Histroyname, setHistroyname] = useState(tep?.HistoryName)
+    const [Histroyname, setHistroyname] = useState(tep ? tep?.HistoryName : "URL")
     const [HistroynameError, setHistroynameError] = useState('')
     const [editnamevisible, seteditvisible] = React.useState(false);
     const [CombinationID, setCombinationID] = React.useState('');
@@ -110,9 +109,8 @@ const ScanDetail = ({ route }) => {
         setofflinehistoryData(temp)
 
     }
-    const GotoSaveProduct = (ProductDetail) => {
+    const GotoSaveProduct = (ProductDetail, SID) => {
         console.log("ProductDetailvcxbvx", ProductDetail)
-
         navigation.navigate('AddNew', { Url, ProductDetail, SID });
     }
     const copyToClipboard = (item) => {
@@ -130,7 +128,9 @@ const ScanDetail = ({ route }) => {
         console.log("143", mapId)
         console.log("144", render)
         console.log("145", maptarget)
-        setQrCodeType(maptarget)
+        if (maptarget !== null && maptarget !== undefined && maptarget !== "") {
+            setQrCodeType(maptarget)
+        }
         if (maptarget === "article") {
             if (render === "details") {
                 console.log("146")
@@ -260,7 +260,7 @@ const ScanDetail = ({ route }) => {
         setHistroynameError('')
         setHistroyname(e.nativeEvent.text)
     }
-    const OnhistoryNamechangedOffline = async (ScanData) => {
+    const OnhistoryNamechanged = async (ScanData) => {
         console.log("ScandataHistoryName=>", ScanData.HistroyName)
         let OfflineScanHistoryData = [...OfflineScanHistory]
         if (Histroyname === null || Histroyname === "" || Histroyname === undefined) {
@@ -284,9 +284,11 @@ const ScanDetail = ({ route }) => {
         const res = await axios.get('https://geolocation-db.com/json/')
         console.log("Praveen=>vxg", res.data)
         if (res.data !== null && res.data !== undefined && res.data !== "") {
-            let currentLatitude = res.data?.latitude;
-            let currentLongitude = res.data?.longitude;
-            CreateQrCodeScanhistory(ProductIdObj, currentLatitude, currentLongitude)
+            let currentLatitude = `${res.data?.latitude}`;
+            let currentLongitude = `${res.data?.longitude}`;
+            console.log("currentLatitude=>", currentLatitude)
+            console.log("currentLongitude=>", currentLongitude)
+            CreateQrCodeScanhistory(ProductIdObj, currentLatitude.toString(), currentLongitude.toString())
         }
         else {
             setViewLoading(false)
@@ -318,13 +320,13 @@ const ScanDetail = ({ route }) => {
                 'HistoryName': "URL",
                 'URL': Url
             }
-            console.log("ScanImageurl", ScanhistoryModel)
-            createQrCodeScanhistory(user?.id, ScanhistoryModel, auth0Tokeninfo?.accessToken)
+            console.log("ScanImageurl", JSON.stringify(ScanhistoryModel))
+            createQrCodeScanhistory(user?.id, JSON.stringify(ScanhistoryModel), auth0Tokeninfo?.accessToken)
                 .then((res) => {
                     console.log("updatemy res.data", res.data)
                     if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
                         let SID = res.data?._id;
-                         if (ProductIdObj !== null) {
+                        if (ProductIdObj !== null) {
                             GetProductDetlis(SID)
                         }
                         else {
@@ -338,7 +340,7 @@ const ScanDetail = ({ route }) => {
                     }
                 })
                 .catch((err) => {
-                    console.log(err)
+                    console.log(err?.data)
                     setViewLoading(false)
                 })
         }
@@ -426,7 +428,7 @@ const ScanDetail = ({ route }) => {
                         </View>
 
                         <View style={styles.name}>
-                            <Text style={styles.textname}>{tep?.HistoryName}</Text>
+                            <Text style={styles.textname}>{tep ? tep?.HistoryName : 'URL'}</Text>
                             <Text style={styles.textdatetime}>{moment(tep?.createdDate).format('DD-MM-YYYY') + " " + moment(tep?.createdDate).format('hh:mm A')}</Text>
                         </View>
                         <View style={styles.heartcontainer}>
@@ -493,8 +495,14 @@ const ScanDetail = ({ route }) => {
                     <View style={styles.imgcontainer}>
                         {ScanImage !== null && ScanImage !== "" && ScanImage !== undefined ?
                             <View style={styles.qrcontainer}>
-                                <Image
+                                {/* <Image
                                     source={{ uri: Platform.OS === 'ios' ? ScanImage : ScanImage }}
+                                    style={styles.qrimage}
+                                /> */}
+                                <Image
+                                    source={{
+                                        uri: `data:image/jpg;base64,${ScanImage}`
+                                    }}
                                     style={styles.qrimage}
                                 />
                             </View>
@@ -531,7 +539,7 @@ const ScanDetail = ({ route }) => {
                             }}>
                                 <Text style={styles.canceltext}>Cancel</Text>
                             </Button>
-                            <Button style={styles.okbtn} onPress={() => tep !== null && tep !== undefined && tep !== "" ? OnhistoryNamechangedOffline(tep) : OnhistoryNamechanged()}>
+                            <Button style={styles.okbtn} onPress={() => OnhistoryNamechanged(tep)}>
                                 <Text style={styles.oktext}>OK</Text>
                             </Button>
                         </View>

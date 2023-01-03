@@ -45,7 +45,7 @@ import { BottomSheet } from 'react-native-btr';
 import CheckBox from '@react-native-community/checkbox';
 // Constants
 import { Color, Shadow, SIZES, numberoftext } from '../../constants/Constants';
-import { deleteQrCodeScanHistory, getallQrCodeScanhistory, updateQrCodeScanHistoryIsWishList, updateQrCodeScanHistoryhistoryName } from '../../app/Api/ScanHistoryApi/api';
+import { adminQrCodeHistory } from '../../app/Api/ScanHistoryApi/api';
 import { useSelector, useDispatch } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { baseURL } from '../../../config';
@@ -53,13 +53,14 @@ import moment from 'moment';
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
 import { Buffer } from 'buffer';
+import NetInfo from "@react-native-community/netinfo";
 import { Console } from 'console';
 const OfflineScanHistory = ({ navigation }) => {
     const dispatch = useDispatch();
     const backButtonClick = () => {
         navigation.goBack();
     };
-    const { user, OfflineScanHistory } = useSelector(state => state.userReducer);
+    const { user, OfflineScanHistory, auth0Tokeninfo } = useSelector(state => state.userReducer);
     console.log("OfflineScanHistorycbxc=>", OfflineScanHistory)
     // modal
     const [editnamevisible, seteditvisible] = React.useState(false);
@@ -71,6 +72,8 @@ const OfflineScanHistory = ({ navigation }) => {
     const [SelectedElement, setSelectedElement] = React.useState([]);
     const [SelectedElementurlandid, setSelectedElementurlandid] = React.useState([]);
     const [ProductData, setProductData] = useState('');
+    const [isConnected, setIsConnected] = useState(false);
+    const [interval, setintervalobj] = React.useState(null);
     console.log("Data1234vxdbx=>", ProductData)
     console.log("setSelectedElementurlandid=>", SelectedElementurlandid.length)
     const containerStyle = {
@@ -79,11 +82,36 @@ const OfflineScanHistory = ({ navigation }) => {
         borderRadius: 10,
     };
     useEffect(() => {
+        NetInfo.fetch().then((state) => {
+            // setIsConnected(state.isInternetReachable);
+            setIsConnected(false);
+        });
+        NetInfo.addEventListener((state) => {
+            // setIsConnected(state.isInternetReachable);
+            setIsConnected(false);
+        });
+    }, []);
+    useEffect(() => {
         offlinescanhistory(OfflineScanHistory)
         const unsubscribe = navigation.addListener('focus', () => {
             offlinescanhistory(OfflineScanHistory)
         });
         return unsubscribe;
+    }, []);
+    useEffect(() => {
+        isConnected === true ?
+            AdminQrCodeHistory()
+            : <></>
+        const unsubscribe = navigation.addListener('focus', () => {
+            setintervalobj(interval)
+            const interval1 = setInterval(() => {
+                isConnected === true ?
+                    AdminQrCodeHistory()
+                    : <></>
+            }, 5000);
+            setintervalobj(interval1)
+        });
+        return () => clearInterval(interval);
     }, []);
     const {
         openPopover,
@@ -93,6 +121,35 @@ const OfflineScanHistory = ({ navigation }) => {
         popoverAnchorRect,
     } = usePopover();
     // Share
+    const AdminQrCodeHistory = () => {
+        if (user !== null && user !== "" && user !== undefined) {
+            console.log('user=>', user?.id)
+            var ScanhistoryModel = {
+                "UserCompanyID": user?.id,
+                'DeviceOS': Platform.OS === "ios" ? 'ios' : 'android',
+                'scanDate': new Date(),
+                'URL': Url
+            }
+            console.log("ScanImageurl", ScanhistoryModel)
+            createQrCodeScanhistory(user?.id, ScanhistoryModel, auth0Tokeninfo?.accessToken)
+                .then((res) => {
+                    console.log("updatemy res.data", res.data)
+                    if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
+                        let SID = res.data?._id;
+                        // onOpen(mapId, ProductID, combinationID, Url, SID)
+                    }
+                    else {
+                        setViewLoading(false)
+                    }
+                })
+                .catch((err) => {
+                    setViewLoading(false)
+                })
+        }
+        else {
+            setViewLoading(false)
+        }
+    }
     const mapDispatchToProps = async (value) => {
         await dispatch({ type: 'update_redux', payload: value });
     };
@@ -220,12 +277,8 @@ const OfflineScanHistory = ({ navigation }) => {
     const onscanClickScanDetail = (items) => {
         console.log("items-", items)
         let Url = items?.Url;
-        let SID = "";
-        let UrlName = items?.HistoryName
         let tep = items
-        // let ScanImage = baseURL + items?.scanImage
-        let ScanImage = '';
-        navigation.navigate('ScanDetail', { SID: SID, Url: Url, UrlName: UrlName, ScanImage: ScanImage, tep });
+        navigation.navigate('ScanDetail', { Url, tep });
     }
     const showModalEdit = (items) => {
         console.log("itemsEdit-", items)

@@ -8,3 +8,4 @@ export const UpdateQrCodeScanHistoryHistoryName = 'api/QRCodeScanHistory/AppUpda
 export const GetQrcodestring ="api/QrCodeResourceController/AppByIdWithOutUserID?id="
 export const GetProductarticleCombination ="api/AttributeValueMap/AppByIdWithOutUserID?id="
 export const DeleteQrCodeScanHistory ='api/QRCodeScanHistory/AppDelete?id='
+export const AdminQrCodeHistory = ''

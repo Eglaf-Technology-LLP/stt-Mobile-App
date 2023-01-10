@@ -338,7 +338,7 @@ const MyWishList = ({ }) => {
                     </View>
                 </View>
             </ScrollView>
-            <Fabbutton />
+            
             {/* modal */}
             <Modal
                 visible={deletevisible}
@@ -403,7 +403,7 @@ const MyWishList = ({ }) => {
             >
                 {SnackbarMessage}
             </Snackbar>
-
+            <Fabbutton />
         </SafeAreaView >
     );
 };

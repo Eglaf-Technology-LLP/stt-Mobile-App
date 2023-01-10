@@ -19,6 +19,8 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import { Popover, usePopover } from 'react-native-modal-popover';
 import Ripple from 'react-native-material-ripple';
 import { useNavigation } from '@react-navigation/native';
+import qs from 'qs';
+import { Linking } from 'react-native';
 // components
 import {
     LeftIconButton,
@@ -238,6 +240,32 @@ export const ScanOfflineHistoryItem = props => {
         </Pressable>
     );
 };
+export const sendEmail = async (to, subject, body, options = {}) => {
+    const { cc, bcc } = options;
+
+    let url = `mailto:${to}`;
+
+    // Create email link query
+    const query = ({
+        subject: subject,
+        body: body,
+        cc: cc,
+        bcc: bcc
+    });
+
+    if (query.length) {
+        url += `?${query}`;
+    }
+    console.log("`?${query}`=>", url)
+    // check if we can use this link
+    // const canOpen = await Linking.canOpenURL(url);
+
+    // if (!canOpen) {
+    //     throw new Error('Provided URL can not be handled');
+    // }
+
+    return Linking.openURL('mailto:praveenu416@gmail.com?subject=We need your feedback&body=UserName we need minutes');
+}
 const styles = StyleSheet.create({
     subtext: {
         fontSize: 13,

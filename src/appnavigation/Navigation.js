@@ -68,6 +68,7 @@ import Logout from '../screen/Login/Logout';
 import Registration from '../screen/Registration';
 import Registration2 from '../screen/Registration2';
 import { Color, Shadow } from '../constants/Constants';
+import PersonalScan_Details from '../screen/PersonalScan_Details';
 
 // navigation
 const Stack = createStackNavigator();
@@ -169,6 +170,7 @@ const Alldrawerscreen = ({ navigation }) => {
         { name: 'AddCard', comp: AddCard },
         { name: 'MyWishList', comp: MyWishList },
         { name: 'RelatedProduct', comp: RelatedProduct },
+        { name: 'PersonalScan_Details', comp: PersonalScan_Details },
 
     ];
     return (

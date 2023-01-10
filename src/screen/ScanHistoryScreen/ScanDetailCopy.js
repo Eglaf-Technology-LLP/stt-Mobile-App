@@ -575,7 +575,7 @@ const ScanDetail = ({ route }) => {
           </View>
         </View>
       </ScrollView>
-      <Fabbutton />
+      
       <Modal
         visible={editnamevisible}
         onDismiss={editnamehideModal}
@@ -604,6 +604,7 @@ const ScanDetail = ({ route }) => {
           </View>
         </View>
       </Modal>
+      <Fabbutton />
       <Height height={50} />
       <MainTabScreen active='home' />
     </SafeAreaView>

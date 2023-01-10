@@ -343,7 +343,8 @@ const OfflineScanHistory = ({ navigation }) => {
                             ProductData.length > 0 ?
                                 ProductData.map((items, index) => (
                                     console.log("minDatedataxzfsdxghjg=>", items),
-                                    items?.qrCodeScanHistoryList.length && items?.qrCodeScanHistoryList !== null ?
+                                    console.log("minDatedataxzfsdxghjg=ada>", items.qrCodeScanHistoryList.length),
+                                    items.qrCodeScanHistoryList[0].length > 0 && items.qrCodeScanHistoryList !== null ?
                                         <>
                                             <View style={styles.HeaderTitle} key={"Date" + index}>
                                                 <Text style={styles.LabelText}>{(moment(items?.currentDate).calendar()).split("at")[0]}</Text>
@@ -384,7 +385,7 @@ const OfflineScanHistory = ({ navigation }) => {
                 </View>
             </ScrollView>
 
-            <Fabbutton />
+          
             {/* modal */}
             <Modal
                 visible={deletevisible}
@@ -435,6 +436,7 @@ const OfflineScanHistory = ({ navigation }) => {
                     </View>
                 </View>
             </Modal>
+            <Fabbutton />
             <Height height={50} />
             <MainTabScreen active='home' />
             {/* Endmodal */}

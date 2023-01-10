@@ -264,6 +264,7 @@ dependencies {
     implementation  project(':react-native-sound')
     implementation 'com.auth0.android:auth0:2.+'
     implementation project(':react-native-video')
+    implementation project(':react-native-contacts')
 
     debugImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}") {
         exclude group:'com.facebook.fbjni'

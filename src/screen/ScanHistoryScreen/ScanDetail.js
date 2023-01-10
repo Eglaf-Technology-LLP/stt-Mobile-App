@@ -20,6 +20,7 @@ import { ScrollView } from 'react-native-gesture-handler';
 // styles
 import MainStyle from '../../Style/Styles';
 // iconsList
+import qs from 'qs';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Entypo from 'react-native-vector-icons/Entypo';
 import Feather from 'react-native-vector-icons/Feather';
@@ -32,6 +33,7 @@ import { useNavigation } from '@react-navigation/native';
 import moment from 'moment';
 import Loader from '../../components/Loader';
 import QRCode from 'react-native-qrcode-svg';
+
 // components
 import {
     LeftIconButton,
@@ -51,6 +53,7 @@ import { baseURL } from '../../../config';
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
 import NetInfo from "@react-native-community/netinfo";
+import { sendEmail } from '../../components/ScanHistoryItem'
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 const ScanDetail = ({ route }) => {
     const dispatch = useDispatch();
@@ -67,11 +70,13 @@ const ScanDetail = ({ route }) => {
     const [productID, setproductID] = React.useState('');
     const [isConnected, setIsConnected] = useState(false);
     const [QrCodeType, setQrCodeType] = useState("")
+    const [PersonalScanData, setPersonalScanData] = useState("")
     const [offlinehistoryData, setofflinehistoryData] = React.useState([]);
-    console.log("setofflinehistoryData=>", offlinehistoryData)
-    console.log("setproductID=>", mapID)
+    const [URLData, setURLData] = useState('')
+    // console.log("setofflinehistoryData=>", offlinehistoryData)
+    // console.log("setproductID=>", productID)
     const [mapID, setMapId] = useState('')
-    console.log("setMapId=>", mapID)
+    // console.log("setMapId=>", mapID)
     const [viewLoading, setViewLoading] = useState(false);
     const editnameshowModal = () => seteditvisible(true);
     const editnamehideModal = () => seteditvisible(false);
@@ -124,14 +129,16 @@ const ScanDetail = ({ route }) => {
         while ((match = regex.exec(Url))) {
             params[match[1]] = match[2]
         }
-        const { mapId, render, maptarget } = params
+        const { mapId, render, maptarget, Static } = params
         console.log("143", mapId)
         console.log("144", render)
         console.log("145", maptarget)
+        console.log("146", Static)
         if (maptarget !== null && maptarget !== undefined && maptarget !== "") {
             setQrCodeType(maptarget)
         }
         if (maptarget === "article") {
+            setURLData(Url)
             if (render === "details") {
                 console.log("146")
                 setproductID(mapId)
@@ -144,22 +151,48 @@ const ScanDetail = ({ route }) => {
             }
         }
         else if (maptarget === "product") {
+            setURLData(Url)
             setMapId(mapId)
             console.log("155")
             getProductid(mapId)
         }
-        // else if (maptarget === "product" && render === "Combination") {
-        //   console.log("154")
-        //   getProductid(mapId)
-        // }
+        else if (maptarget === "personal") {
+            if (Static === "false") {
+                setURLData(Url)
+                setMapId(mapId)
+                setproductID("")
+                getProductidPersonal(mapId)
+            }
+            else {
+                const { QrCodeType, Name, Website, Desctiption, Subject, IsCategoryStatic, PhoneNo, StartDate, EndDate, Location, isStatic, Password, WifiType, Organization, Address, Email } = params
+                console.log("Website=>", Website)
+                console.log("QrCodeType=>", QrCodeType)
+                if (QrCodeType === "URL") {
+                    setURLData(Website)
+                    let url = `sms:${PersonalScanData.phoneNo}?body=${PersonalScanData.desctiption}`
+                }
+                else if (QrCodeType === "SMS") {
+                    let url = `sms:${PhoneNo}?body=${Desctiption}`
+                    setURLData(url)
+                }
+                else if (QrCodeType === "Phone") {
+                    let url = `tel:${PhoneNo}`
+                    setURLData(url)
+                }
+                else if (QrCodeType === "Email") {
+                    let url = `mailto:${Email}?subject=${Subject}&body=${Desctiption}`
+                    setURLData(url)
+                }
+            }
+
+        }
         else {
             console.log("158")
+            setURLData(Url)
             setMapId(mapId)
             setproductID('')
             setViewLoading(false)
         }
-
-
     }
     const GetProductarticleCombination = (targetId) => {
         if (targetId !== null && targetId !== "" && targetId !== undefined) {
@@ -236,6 +269,26 @@ const ScanDetail = ({ route }) => {
             setViewLoading(false)
         }
 
+    }
+    const getProductidPersonal = (targetId) => {
+        if (targetId !== null && targetId !== "" && targetId !== undefined) {
+            setViewLoading(true)
+            getQrcodestring(targetId, auth0Tokeninfo?.accessToken)
+                .then((res) => {
+                    console.log("ScenData Personal", res.data)
+                    setproductID('')
+                    setPersonalScanData(res.data)
+                    setViewLoading(false)
+                })
+                .catch((err) => {
+                    setViewLoading(false)
+                    console.log(err)
+                    setproductID('');
+                })
+        }
+        else {
+            setViewLoading(false)
+        }
     }
     const onShare = async () => {
         try {
@@ -348,9 +401,10 @@ const ScanDetail = ({ route }) => {
             setViewLoading(false)
         }
     }
-    const onOpen = (SID) => {
+    const onOpen = async (SID) => {
         if (mapID !== null && mapID !== undefined && mapID !== "") {
             if (productID !== null && productID !== "" && productID !== undefined) {
+                console.log("productIDPraveen=>", productID)
                 setViewLoading(false)
                 let ProductID = productID;
                 let combinationID = CombinationID;
@@ -361,10 +415,31 @@ const ScanDetail = ({ route }) => {
             }
             else {
                 setViewLoading(false)
-                let ProductID = null;
-                let url = Url
-                let combinationID = CombinationID;
-                navigation.navigate('Product_Detail', { ProductID, combinationID, url, SID })
+                if (PersonalScanData.qrCodeType === "URL") {
+                    if (PersonalScanData?.website ? PersonalScanData.website.slice(0, 4) === 'http' : <></>) {
+                        Linking.openURL(PersonalScanData?.website);
+                    }
+                    else {
+                        Linking.openURL("https://" + PersonalScanData?.website)
+                    }
+                }
+                else if (PersonalScanData.qrCodeType === "Email") {
+                    let url = `mailto:${PersonalScanData.email}?subject=${PersonalScanData.subject}&body=${PersonalScanData?.desctiption}`
+                    Linking.openURL(url);
+                }
+                else if (PersonalScanData.qrCodeType === "Phone") {
+                    let url = `tel:${PersonalScanData.phoneNo}`
+                    Linking.openURL(url);
+                    // Linking.sendIntent("android.settings.WIFI");
+                }
+                else if (PersonalScanData.qrCodeType === "SMS") {
+                    let url = `sms:${PersonalScanData.phoneNo}?body=${PersonalScanData.desctiption}`
+                    Linking.openURL(url);
+                }
+                else if (PersonalScanData.qrCodeType === "Text" || PersonalScanData.qrCodeType === "Calendar" || PersonalScanData.qrCodeType === "Wifi" || PersonalScanData.qrCodeType === "MyQR") {
+                    console.log("PersonalScanData.qrCodeType=>", PersonalScanData.qrCodeType)
+                    navigation.navigate('PersonalScan_Details', { PersonalScanData })
+                }
             }
         }
         else {
@@ -378,20 +453,29 @@ const ScanDetail = ({ route }) => {
         }
     }
     const GetProductDetlis = (SID) => {
-        if (productID != null && productID != "" && productID != "undefined") {
-            if (user !== null && user !== "" && user !== undefined) {
-                console.log("user=>", user?.id)
-                getMystuffByID(user?.id, productID, auth0Tokeninfo?.accessToken)
-                    .then((res) => {
-                        console.log("resStuffDetalis=>", res.data)
-                        setViewLoading(false)
-                        setViewLoading(false);
-                        GotoSaveProduct(res?.data, SID)
-                    })
-                    .catch((err) => {
-                        setViewLoading(false)
-                        console.log(err)
-                    })
+        if (mapID !== null && mapID !== undefined && mapID !== "") {
+            if (productID != null && productID != "" && productID != "undefined") {
+                if (user !== null && user !== "" && user !== undefined) {
+                    console.log("user=>", user?.id)
+                    getMystuffByID(user?.id, productID, auth0Tokeninfo?.accessToken)
+                        .then((res) => {
+                            console.log("resStuffDetalis=>", res.data)
+                            setViewLoading(false)
+                            setViewLoading(false);
+                            GotoSaveProduct(res?.data, SID)
+                        })
+                        .catch((err) => {
+                            setViewLoading(false)
+                            console.log(err)
+                        })
+                }
+            }
+            else {
+                setViewLoading(false);
+                ToastAndroid.show("This QrCode Personal QrCode", ToastAndroid.LONG);
+                let Content = ""
+                // let UrlName = tep?.historyName
+                navigation.navigate('AddNew', { Content });
             }
         }
         else {
@@ -448,7 +532,7 @@ const ScanDetail = ({ route }) => {
                     </View>
                     <View style={styles.linkcontainer}>
                         <Text style={styles.linktext}>
-                            {Url}
+                            {URLData}
                         </Text>
                     </View>
                     <View style={styles.btnMaincontainer}>
@@ -517,7 +601,6 @@ const ScanDetail = ({ route }) => {
                     </View>
                 </View>
             </ScrollView>
-            <Fabbutton />
             <Modal
                 visible={editnamevisible}
                 onDismiss={editnamehideModal}
@@ -546,6 +629,7 @@ const ScanDetail = ({ route }) => {
                     </View>
                 </View>
             </Modal>
+            <Fabbutton />
             <Height height={50} />
             <MainTabScreen active='home' />
         </SafeAreaView>
@@ -624,6 +708,7 @@ const styles = StyleSheet.create({
         color: Color.white,
     },
     qrimage: {
+        flexDirection: 'row',
         height: 200,
         width: 200,
     },

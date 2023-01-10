@@ -278,7 +278,7 @@ const MyWallet = ({ navigation }) => {
           </View>
         </View>
       </ScrollView>
-      <Fabbutton />
+     
       <Modal
         visible={deletevisible}
         onDismiss={hideModalDelete}
@@ -301,6 +301,7 @@ const MyWallet = ({ navigation }) => {
           </View>
         </View>
       </Modal>
+      <Fabbutton />
       <Height height={50} />
       <MainTabScreen active='wallet' />
       <Snackbar

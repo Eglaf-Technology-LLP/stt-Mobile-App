@@ -558,7 +558,7 @@ const MyStuff = ({ route }) => {
           </View>
         </View>
       </ScrollView >
-      <Fabbutton />
+     
       <Modal
         visible={deletevisible}
         onDismiss={hideModalDelete}
@@ -581,6 +581,7 @@ const MyStuff = ({ route }) => {
           </View>
         </View>
       </Modal>
+       <Fabbutton />
       <Height height={50} />
       <MainTabScreen active='home' />
       <Snackbar

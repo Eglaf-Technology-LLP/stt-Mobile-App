@@ -255,7 +255,7 @@ const QRCodeScannerScreen = ({ route }) => {
                 while ((match = regex.exec(data))) {
                     params[match[1]] = match[2]
                 }
-                const { mapId, render, maptarget } = params
+                const { mapId, render, maptarget, Static } = params
                 console.log("mapId", mapId)
                 let Qrcodetype = "";
                 let QrcodeCombinationORdetails = "";
@@ -286,6 +286,17 @@ const QRCodeScannerScreen = ({ route }) => {
                     console.log("155")
                     getProductid(mapId, mapId, Qrcodetype, QrcodeCombinationORdetails, Url)
                 }
+                // else if (maptarget === "personal") {
+                //     if (Static === "false") {
+                //         let ProductID = "";
+                //         let combinationID = ""
+                //         setproductID("")
+                //         setproductID('')
+                //         setMapId(mapId)
+                //         getProductidPersonal(mapId)
+                //         getOneTimeLocation(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url)
+                //     }
+                // }
                 else {
                     console.log("158")
                     let ProductID = "";

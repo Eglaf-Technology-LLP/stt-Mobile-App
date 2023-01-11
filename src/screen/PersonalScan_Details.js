@@ -91,7 +91,7 @@ const PersonalScan_Details = ({ route }) => {
                 label: 'phone',
                 number: PersonalDetails.phoneNo,
             }],
-            displayName: PersonalDetails.name,
+            displayName: PersonalDetails.subject,
             company: PersonalDetails?.organization,
         }
         Contacts.openContactForm(newPerson).then(contact => {

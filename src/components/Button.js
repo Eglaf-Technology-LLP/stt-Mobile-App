@@ -207,7 +207,7 @@ const RoundIconButtonStyle = StyleSheet.create({
   },
 });
 export const HorizontalButton = props => {
-  const { height, backgroundColor, title, color, icon, onPress, isShadow } = props;
+  const { height, backgroundColor, title, color, icon, onPress, isShadow,icon1 } = props;
 
   return (
     <View style={HorizontalButtonStyle.container}>
@@ -230,9 +230,17 @@ export const HorizontalButton = props => {
             color={color}
             size={22}
           />
-        ) : (
-          <></>
-        )}
+        )
+          : icon1 ? (
+            <Ionicons
+              style={HorizontalButtonStyle.icon}
+              name={icon1}
+              color={color}
+              size={22}
+            />
+          ) : (
+            <></>
+          )}
         <Text
           style={[
             HorizontalButtonStyle.text,

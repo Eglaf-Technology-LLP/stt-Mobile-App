@@ -64,6 +64,7 @@ const QRCodeScannerScreen = ({ route }) => {
     const [productID, setproductID] = React.useState('');
     const [offlinehistoryData, setofflinehistoryData] = React.useState([]);
     const [isConnected, setIsConnected] = useState(false);
+    const [PersonalScanData, setPersonalScanData] = useState("")
     const [mapID, setMapId] = useState('')
     const cameraRef = useRef();
     const backButtonClick = () => {
@@ -84,13 +85,13 @@ const QRCodeScannerScreen = ({ route }) => {
         });
         return unsubscribe;
     }, []);
-    const getOneTimeLocation = async (mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url) => {
+    const getOneTimeLocation = async (mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url, PersonalScanData) => {
         const res = await axios.get('https://geolocation-db.com/json/')
         console.log("Praveen=>vxg", res.data)
         if (res.data !== null && res.data !== undefined && res.data !== "") {
             let currentLatitude = `${res.data?.latitude}`;
             let currentLongitude = `${res.data?.longitude}`;
-            CreateQrCodeScanhistory(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url, currentLatitude.toString(), currentLongitude.toString())
+            CreateQrCodeScanhistory(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url, currentLatitude.toString(), currentLongitude.toString(), PersonalScanData)
         }
     }
     const mapDispatchToProps = async (value) => {
@@ -166,11 +167,73 @@ const QRCodeScannerScreen = ({ route }) => {
         }
 
     }
-    const onOpen = (mapId, ProductID, combinationID, Url, SID) => {
-        // console.log("PraveenUrl", mapId)
+    const getProductidPersonal = (targetId, mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url) => {
+        if (targetId !== null && targetId !== "" && targetId !== undefined) {
+            setViewLoading(true)
+            getQrcodestring(targetId, auth0Tokeninfo?.accessToken)
+                .then((res) => {
+                    // console.log("ScenData Personal", res.data)
+                    // setproductID(targetId)
+                    // setPersonalScanData(res.data)
+                    let PersonalScanData = res.data
+                    getOneTimeLocation(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url, PersonalScanData)
+                    setViewLoading(false)
+                })
+                .catch((err) => {
+                    setViewLoading(false)
+                    console.log(err)
+                    // setproductID('');
+                })
+        }
+        else {
+            setViewLoading(false)
+        }
+    }
+    const onOpen = (mapId, ProductID, combinationID, Url, SID, Qrcodetype, PersonalScanData) => {
+        console.log("PraveenUrl", mapId)
         try {
             if (mapId !== null && mapId !== undefined && mapId !== "") {
-                if (ProductID !== null && ProductID !== "" && ProductID !== undefined) {
+                if (Qrcodetype === "personal") {
+                    console.log("PraveenUrl", PersonalScanData)
+                    if (PersonalScanData.qrCodeType === "URL") {
+                        if (PersonalScanData?.website ? PersonalScanData.website.slice(0, 4) === 'http' : <></>) {
+                            Linking.openURL(PersonalScanData?.website);
+                            SetopenCamera(true)
+                            setViewLoading(false)
+                        }
+                        else {
+                            Linking.openURL("https://" + PersonalScanData?.website)
+                            SetopenCamera(true)
+                            setViewLoading(false)
+                        }
+                    }
+                    else if (PersonalScanData.qrCodeType === "Email") {
+                        let url = `mailto:${PersonalScanData.email}?subject=${PersonalScanData.subject}&body=${PersonalScanData?.desctiption}`
+                        Linking.openURL(url);
+                        SetopenCamera(true)
+                        setViewLoading(false)
+                    }
+                    else if (PersonalScanData.qrCodeType === "Phone") {
+                        let url = `tel:${PersonalScanData.phoneNo}`
+                        Linking.openURL(url);
+                        SetopenCamera(true)
+                        setViewLoading(false)
+                        // Linking.sendIntent("android.settings.WIFI");
+                    }
+                    else if (PersonalScanData.qrCodeType === "SMS") {
+                        let url = `sms:${PersonalScanData.phoneNo}?body=${PersonalScanData.desctiption}`
+                        Linking.openURL(url);
+                        SetopenCamera(true)
+                        setViewLoading(false)
+                    }
+                    else if (PersonalScanData.qrCodeType === "Text" || PersonalScanData.qrCodeType === "Calendar" || PersonalScanData.qrCodeType === "Wifi" || PersonalScanData.qrCodeType === "MyQR") {
+                        console.log("PersonalScanData.qrCodeType=>", PersonalScanData.qrCodeType)
+                        navigation.navigate('PersonalScan_Details', { PersonalScanData })
+                        SetopenCamera(true)
+                        setViewLoading(false)
+                    }
+                }
+                else if (ProductID !== null && ProductID !== "" && ProductID !== undefined) {
                     let url = Url
                     // console.log("ProductID=>302", ProductID)
                     // console.log("combinationID=>325", combinationID)  setViewLoading(false)
@@ -214,7 +277,7 @@ const QRCodeScannerScreen = ({ route }) => {
         }
         setofflinehistoryData(temp)
     }
-    const onSuccess = async ({ data, image }) => {
+    const onSuccess = async ({ data, image, bounds }) => {
         if (coustomerSetting?.qrCodeScanAction === "vibrate") {
             setTimeout(() => {
                 Vibration.vibrate()
@@ -234,6 +297,13 @@ const QRCodeScannerScreen = ({ route }) => {
         if (data !== null && data !== "" && data !== undefined) {
             setViewLoading(true)
             SetopenCamera(false)
+            var regex = /[?&]([^=#]+)=([^&#]*)/g,
+                params = {},
+                match;
+            while ((match = regex.exec(data))) {
+                params[match[1]] = match[2]
+            }
+            const { mapId, render, maptarget } = params
             let ScanImage = image
             let Url = data
             let temp = OfflineScanHistory;
@@ -246,16 +316,16 @@ const QRCodeScannerScreen = ({ route }) => {
             }
             temp.push(tep)
             await mapDispatchToProps({ OfflineScanHistory: temp })
-            if (isConnected === true && coustomerSetting.isScanUrlOpen === true) {
+            if (isConnected === true && coustomerSetting.isScanUrlOpen === true && mapId !== null && mapId !== undefined && mapId !== "") {
                 setViewLoading(true)
                 SetopenCamera(false)
-                var regex = /[?&]([^=#]+)=([^&#]*)/g,
-                    params = {},
-                    match;
-                while ((match = regex.exec(data))) {
-                    params[match[1]] = match[2]
-                }
-                const { mapId, render, maptarget, Static } = params
+                // var regex = /[?&]([^=#]+)=([^&#]*)/g,
+                //     params = {},
+                //     match;
+                // while ((match = regex.exec(data))) {
+                //     params[match[1]] = match[2]
+                // }
+                // const { mapId, render, maptarget, } = params
                 console.log("mapId", mapId)
                 let Qrcodetype = "";
                 let QrcodeCombinationORdetails = "";
@@ -286,17 +356,14 @@ const QRCodeScannerScreen = ({ route }) => {
                     console.log("155")
                     getProductid(mapId, mapId, Qrcodetype, QrcodeCombinationORdetails, Url)
                 }
-                // else if (maptarget === "personal") {
-                //     if (Static === "false") {
-                //         let ProductID = "";
-                //         let combinationID = ""
-                //         setproductID("")
-                //         setproductID('')
-                //         setMapId(mapId)
-                //         getProductidPersonal(mapId)
-                //         getOneTimeLocation(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url)
-                //     }
-                // }
+                else if (maptarget === "personal") {
+                    let ProductID = "";
+                    let combinationID = ""
+                    setproductID(mapId)
+                    setMapId(mapId)
+                    getProductidPersonal(mapId, mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url)
+
+                }
                 else {
                     console.log("158")
                     let ProductID = "";
@@ -327,7 +394,7 @@ const QRCodeScannerScreen = ({ route }) => {
             navigation.navigate('MyHomes')
         }
     }
-    const CreateQrCodeScanhistory = async (mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url, LatitudeObj, LongitudeObj) => {
+    const CreateQrCodeScanhistory = async (mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url, LatitudeObj, LongitudeObj, PersonalScanData) => {
         if (user !== null && user !== "" && user !== undefined) {
             console.log('user=>', user?.id)
             var ScanhistoryModel = {
@@ -359,7 +426,7 @@ const QRCodeScannerScreen = ({ route }) => {
                     console.log("updatemy res.data", res.data)
                     if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
                         let SID = res.data?._id;
-                        onOpen(mapId, ProductID, combinationID, Url, SID)
+                        onOpen(mapId, ProductID, combinationID, Url, SID, Qrcodetype, PersonalScanData)
                     }
                     else {
                         setViewLoading(false)

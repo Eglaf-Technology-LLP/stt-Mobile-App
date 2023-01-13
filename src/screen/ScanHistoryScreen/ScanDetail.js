@@ -78,8 +78,8 @@ const ScanDetail = ({ route }) => {
     const [Address, setAddress] = useState(null)
     const [Desctiption, setDesctiption] = useState(null)
     const [Email, setEmail] = useState(null)
-    const [EndDate, setEndDate] = useState(null)
-    const [StartDate, setStartDate] = useState(null)
+    const [EndDate, setEndDate] = useState(moment(new Date()).format("YYYY-MM-DD"))
+    const [StartDate, setStartDate] = useState(moment(new Date()).format("YYYY-MM-DD"))
     const [Password, setPassword] = useState(null)
     const [Location, setLocation] = useState(null)
     const [Organization, setOrganization] = useState(null)
@@ -87,6 +87,7 @@ const ScanDetail = ({ route }) => {
     const [Subject, setSubject] = useState(null)
     const [WifiType, setWifiType] = useState(null)
     const [PersonalWrCodeType, setPersonalWrCodeType] = useState(null)
+    console.log("PersonalWrCodeType===>", PersonalWrCodeType)
     const [PersonalScanData, setPersonalScanData] = useState("")
     const [offlinehistoryData, setofflinehistoryData] = React.useState([]);
     const [URLData, setURLData] = useState('')
@@ -146,16 +147,12 @@ const ScanDetail = ({ route }) => {
         while ((match = regex.exec(Url))) {
             params[match[1]] = match[2]
         }
-        const { mapId, render, maptarget, Static } = params
+        const { mapId, render, maptarget } = params
         console.log("143", mapId)
         console.log("144", render)
         console.log("145", maptarget)
-        console.log("146", Static)
         if (maptarget !== null && maptarget !== undefined && maptarget !== "") {
             setQrCodeType(maptarget)
-        }
-        if (Static !== null && Static !== undefined && Static !== "") {
-            setPersonalStatic(Static)
         }
         if (maptarget === "article") {
             setURLData(Url)
@@ -177,80 +174,79 @@ const ScanDetail = ({ route }) => {
             getProductid(mapId)
         }
         else if (maptarget === "personal") {
-            if (Static === "false") {
-                setURLData(Url)
-                setMapId(mapId)
-                setproductID("")
-                getProductidPersonal(mapId)
-            }
-            else {
-                const { QrCodeType, Name, Website, Desctiption, Subject, IsCategoryStatic, PhoneNo, StartDate, EndDate, Location, isStatic, Password, WifiType, Organization, Address, Email } = params
-                let startDate = StartDate.trim()
-                let endDate = EndDate.trim()
-                setPersonalWrCodeType(QrCodeType)
-                setWebsite(Website)
-                setDesctiption(Desctiption)
-                setSubject(Subject)
-                setPhoneNo(PhoneNo)
-                setStartDate(moment(startDate).format('YYYY-MM-DD'))
-                setEndDate(moment(endDate).format('YYYY-MM-DD'))
-                setLocation(Location)
-                setPassword(Password)
-                setWifiType(WifiType)
-                setOrganization(Organization)
-                setAddress(Address)
-                setEmail(Email)
-                console.log("EndDatefggh=>", startDate)
-                console.log("EndDatefggh=>", endDate)
-                if (QrCodeType === "URL") {
-                    setURLData(Website)
-                }
-                else if (QrCodeType === "SMS") {
-                    let url = `Phone No : ${PhoneNo}
-Message : ${Desctiption}`
-                    setURLData(url)
-                }
-                else if (QrCodeType === "Phone") {
-                    let url = PhoneNo
-                    setURLData(url)
-                }
-                else if (QrCodeType === "Email") {
-                    // let url = `mailto:${Email}?subject=${Subject}&body=${Desctiption}`
-                    let url =
-                        `New Gmail : ${Email}
-Subject : ${Subject}
-About : ${Desctiption}`
-                    setURLData(url)
-                }
-                else if (QrCodeType === "Text") {
-                    setURLData(Desctiption)
-                }
-                else if (QrCodeType === "Calendar") {
-                    let url =
-                        `${Subject}
-start : ${moment(StartDate).format('DD-MM-YYYY')}
-End : ${moment(EndDate).format('DD-MM-YYYY')}
-where : ${Location}
-About : ${Desctiption}`
-                    setURLData(url)
-                }
-                else if (QrCodeType === "Wifi") {
-                    let url =
-                        `Network Name : ${Subject}
-Type : ${WifiType}
-Password : ${Password}`
-                    setURLData(url)
-                }
-                else if (QrCodeType === "MyQR") {
-                    let url =
-                        `Name : ${Subject}
-Phone : ${PhoneNo}
-Gmail : ${Email}
-Company : ${Organization}
-About:${Desctiption}`
-                    setURLData(url)
-                }
-            }
+            setMapId(mapId)
+            setproductID(mapId)
+            setURLData(Url)
+            getProductidPersonal(mapId)
+            // }
+            //             else {
+            //                 const { QrCodeType, Name, Website, Desctiption, Subject, IsCategoryStatic, PhoneNo, StartDate, EndDate, Location, isStatic, Password, WifiType, Organization, Address, Email } = params
+            //                 let startDate = StartDate.trim()
+            //                 let endDate = EndDate.trim()
+            //                 setPersonalWrCodeType(QrCodeType)
+            //                 setWebsite(Website)
+            //                 setDesctiption(Desctiption)
+            //                 setSubject(Subject)
+            //                 setPhoneNo(PhoneNo)
+            //                 setStartDate(moment(startDate).format('YYYY-MM-DD'))
+            //                 setEndDate(moment(endDate).format('YYYY-MM-DD'))
+            //                 setLocation(Location)
+            //                 setPassword(Password)
+            //                 setWifiType(WifiType)
+            //                 setOrganization(Organization)
+            //                 setAddress(Address)
+            //                 setEmail(Email)
+            //                 console.log("EndDatefggh=>", startDate)
+            //                 console.log("EndDatefggh=>", endDate)
+            //                 if (QrCodeType === "URL") {
+            //                     setURLData(Website)
+            //                 }
+            //                 else if (QrCodeType === "SMS") {
+            //                     let url = `Phone No : ${PhoneNo}
+            // Message : ${Desctiption}`
+            //                     setURLData(url)
+            //                 }
+            //                 else if (QrCodeType === "Phone") {
+            //                     let url = PhoneNo
+            //                     setURLData(url)
+            //                 }
+            //                 else if (QrCodeType === "Email") {
+            //                     // let url = `mailto:${Email}?subject=${Subject}&body=${Desctiption}`
+            //                     let url =
+            //                         `New Gmail : ${Email}
+            // Subject : ${Subject}
+            // About : ${Desctiption}`
+            //                     setURLData(url)
+            //                 }
+            //                 else if (QrCodeType === "Text") {
+            //                     setURLData(Desctiption)
+            //                 }
+            //                 else if (QrCodeType === "Calendar") {
+            //                     let url =
+            //                         `${Subject}
+            // start : ${moment(StartDate).format('DD-MM-YYYY')}
+            // End : ${moment(EndDate).format('DD-MM-YYYY')}
+            // where : ${Location}
+            // About : ${Desctiption}`
+            //                     setURLData(url)
+            //                 }
+            //                 else if (QrCodeType === "Wifi") {
+            //                     let url =
+            //                         `Network Name : ${Subject}
+            // Type : ${WifiType}
+            // Password : ${Password}`
+            //                     setURLData(url)
+            //                 }
+            //                 else if (QrCodeType === "MyQR") {
+            //                     let url =
+            //                         `Name : ${Subject}
+            // Phone : ${PhoneNo}
+            // Gmail : ${Email}
+            // Company : ${Organization}
+            // About:${Desctiption}`
+            //                     setURLData(url)
+            //                 }
+            //             }
 
         }
         else {
@@ -259,6 +255,30 @@ About:${Desctiption}`
             setMapId(mapId)
             setproductID('')
             setViewLoading(false)
+            let temp = Url.split(":")
+            console.log("Temp1[0]", temp[0])
+            console.log("Temp1[0]", temp[5])
+            if (Url.slice(0, 4) === 'http') {
+                setPersonalWrCodeType("URL")
+            }
+            else if (Url.slice(0, 3) === 'sms') {
+                setPersonalWrCodeType("SMS")
+            }
+            else if (Url.slice(0, 4) === 'mail') {
+                setPersonalWrCodeType("Email")
+            }
+            else if (Url.slice(0, 3) === 'tel') {
+                setPersonalWrCodeType("Phone")
+            }
+            else if (Url.slice(0, 4) === 'BEGI') {
+                setPersonalWrCodeType("Calendar")
+            }
+            else if (Url.slice(0, 4) === 'WIFI') {
+                setPersonalWrCodeType("Wifi")
+            }
+            else {
+                setPersonalWrCodeType("Text")
+            }
         }
     }
     const GetProductarticleCombination = (targetId) => {
@@ -342,15 +362,15 @@ About:${Desctiption}`
             setViewLoading(true)
             getQrcodestring(targetId, auth0Tokeninfo?.accessToken)
                 .then((res) => {
-                    console.log("ScenData Personal", res.data)
-                    setproductID('')
+                    // console.log("ScenData Personal", res.data)
+                    // setproductID(targetId)
                     setPersonalScanData(res.data)
                     setViewLoading(false)
                 })
                 .catch((err) => {
                     setViewLoading(false)
                     console.log(err)
-                    setproductID('');
+                    // setproductID('');
                 })
         }
         else {
@@ -407,7 +427,9 @@ About:${Desctiption}`
             let currentLatitude = `${res.data?.latitude}`;
             let currentLongitude = `${res.data?.longitude}`;
             console.log("currentLatitude=>", currentLatitude)
+            alert(currentLatitude)
             console.log("currentLongitude=>", currentLongitude)
+            alert(currentLongitude)
             CreateQrCodeScanhistory(ProductIdObj, currentLatitude.toString(), currentLongitude.toString())
         }
         else {
@@ -470,17 +492,7 @@ About:${Desctiption}`
     }
     const onOpen = async (SID) => {
         if (mapID !== null && mapID !== undefined && mapID !== "") {
-            if (productID !== null && productID !== "" && productID !== undefined) {
-                console.log("productIDPraveen=>", productID)
-                setViewLoading(false)
-                let ProductID = productID;
-                let combinationID = CombinationID;
-                let url = Url
-                console.log("ProductID=>302", ProductID)
-                console.log("combinationID=>325", combinationID)
-                navigation.navigate('Product_Detail', { ProductID, combinationID, url, SID })
-            }
-            else {
+            if (QrCodeType === "personal") {
                 setViewLoading(false)
                 if (PersonalScanData.qrCodeType === "URL") {
                     if (PersonalScanData?.website ? PersonalScanData.website.slice(0, 4) === 'http' : <></>) {
@@ -508,15 +520,30 @@ About:${Desctiption}`
                     navigation.navigate('PersonalScan_Details', { PersonalScanData })
                 }
             }
+            else if (productID !== null && productID !== "" && productID !== undefined) {
+                console.log("productIDPraveen=>", productID)
+                setViewLoading(false)
+                let ProductID = productID;
+                let combinationID = CombinationID;
+                let url = Url
+                console.log("ProductID=>302", ProductID)
+                console.log("combinationID=>325", combinationID)
+                navigation.navigate('Product_Detail', { ProductID, combinationID, url, SID })
+            }
+            else {
+                setViewLoading(false)
+            }
+
         }
         else {
             setViewLoading(false)
-            if (Url.slice(0, 4) === 'http') {
-                Linking.openURL(Url);
-            }
-            else {
-                Linking.openURL("https://" + Url)
-            }
+            Linking.openURL(Url);
+            //     if (Url.slice(0, 4) === 'http') {
+            //         Linking.openURL(Url);
+            //     }
+            //     else {
+            //         Linking.openURL("https://" + Url)
+            //     }
         }
     }
     const GetProductDetlis = (SID) => {
@@ -553,28 +580,29 @@ About:${Desctiption}`
             navigation.navigate('AddNew', { Content, Url, UrlName, SID });
         }
     }
-    const OpenStaticUrl = async (url, prsonalQrtype, id) => {
-        if (prsonalQrtype === "URL") {
-            if (url ? url.slice(0, 4) === 'http' : <></>) {
-                Linking.openURL(url);
-            }
-            else {
-                Linking.openURL("https://" + url)
-            }
-        }
-        else if (prsonalQrtype === "Email") {
-            let url = `mailto:${Email}?subject=${Subject}&body=${Desctiption}`
-            Linking.openURL(url);
-        }
-        else if (prsonalQrtype === "Phone") {
-            let url = `tel:${PhoneNo}`
-            Linking.openURL(url);
-        }
-        else if (prsonalQrtype === "SMS") {
-            let url = `sms:${PhoneNo}?body=${Desctiption}`
-            Linking.openURL(url);
-        }
-        else if (prsonalQrtype === "Calendar") {
+    const OpenStaticUrl = async () => {
+        // Linking.openURL(Url);
+        // if (prsonalQrtype === "URL") {
+        //     if (Website ? Website.slice(0, 4) === 'http' : <></>) {
+        //         Linking.openURL(Website);
+        //     }
+        //     else {
+        //         Linking.openURL("https://" + Website)
+        //     }
+        // }
+        // else if (prsonalQrtype === "Email") {
+        //     let url = `mailto:${Email}?subject=${Subject}&body=${Desctiption}`
+        //     Linking.openURL(url);
+        // }
+        // else if (prsonalQrtype === "Phone") {
+        //     let url = `tel:${PhoneNo}`
+        //     Linking.openURL(url);
+        // }
+        // else if (prsonalQrtype === "SMS") {
+        //     let url = `sms:${PhoneNo}?body=${Desctiption}`
+        //     Linking.openURL(url);
+        // }
+        if (PersonalWrCodeType === "Calendar") {
             console.log("endDateDate=>", EndDate)
             console.log("StartDat=>", StartDate)
             const eventConfig = {
@@ -592,48 +620,32 @@ About:${Desctiption}`
                     console.warn(error);
                 });
         }
-        else if (prsonalQrtype === "Wifi") {
+        else if (PersonalWrCodeType === "Wifi") {
             if (Platform.OS === 'ios') {
                 Linking.openURL('App-Prefs:Wifi');
             } else if (Platform.OS === 'android') {
                 Linking.sendIntent("android.settings.WIFI_SETTINGS");;
             }
         }
-        else if (prsonalQrtype === "MyQR") {
-            if (id === 'Call') {
-                let url = `tel:${PhoneNo}`
-                Linking.openURL(url);
-            } else if (id === "Mail") {
-                let url = `mailto:${Email}?subject=${Subject}&body=${Desctiption}`
-                Linking.openURL(url);
-            }
+        else {
+            Linking.openURL(Url);
         }
-    }
-    const SaveContact = () => {
-        // PermissionsAndroid.requestMultiple([
-        //     PermissionsAndroid.PERMISSIONS.WRITE_CONTACTS,
-        //     PermissionsAndroid.PERMISSIONS.READ_CONTACTS,
-        // ])
-        let newPerson = {
-            emailAddresses: [{
-                label: "work",
-                email: Email,
-            }],
-            phoneNumbers: [{
-                label: 'phone',
-                number: PhoneNo,
-            }],
-            displayName: Subject,
-            company: Organization,
-        }
-        Contacts.openContactForm(newPerson).then(contact => {
-            // contact has been saved
-        })
-        // Contacts.addContact().then(contacts => {
-        //     console.log('hello=>>>>>', contacts);
-        //     // setMblContacts(contacts);
-        // })
-
+        // else if (prsonalQrtype === "Wifi") {
+        //     if (Platform.OS === 'ios') {
+        //         Linking.openURL('App-Prefs:Wifi');
+        //     } else if (Platform.OS === 'android') {
+        //         Linking.sendIntent("android.settings.WIFI_SETTINGS");;
+        //     }
+        // }
+        // else if (prsonalQrtype === "MyQR") {
+        //     if (id === 'Call') {
+        //         let url = `tel:${PhoneNo}`
+        //         Linking.openURL(url);
+        //     } else if (id === "Mail") {
+        //         let url = `mailto:${Email}?subject=${Subject}&body=${Desctiption}`
+        //         Linking.openURL(url);
+        //     }
+        // }
     }
     return (
         <SafeAreaView style={MainStyle.safeAreaView}>
@@ -685,115 +697,86 @@ About:${Desctiption}`
                         </Text>
                     </View>
                     <View style={styles.btnMaincontainer}>
-                        {QrCodeType === "personal" && PersonalStatic === "true" && PersonalWrCodeType === "Text" ?
-                            <View style={styles.btncontainer}>
-                                <HorizontalButton
-                                    // onPress={() => {
-                                    //     getOneTimeLocation(null)
-                                    // }}
-                                    title={'Open'}
-                                    color={Color.gray}
-                                    backgroundColor={Color.white}
-                                    icon={'folder-open'}
-                                />
-                            </View>
-                            :
-                            QrCodeType === "personal" && PersonalStatic === "true" && PersonalWrCodeType === "URL" ?
+                        {mapID === null || mapID === undefined || mapID === "" ?
+                            PersonalWrCodeType === "Text" ?
                                 <View style={styles.btncontainer}>
                                     <HorizontalButton
-                                        onPress={() => {
-                                            OpenStaticUrl(() => { URLData, PersonalWrCodeType })
-                                        }}
+                                        // onPress={() => {
+                                        //     getOneTimeLocation(null)
+                                        // }}
                                         title={'Open'}
-                                        color={Color.themeblue}
+                                        color={Color.gray}
                                         backgroundColor={Color.white}
                                         icon={'folder-open'}
                                     />
                                 </View>
-                                : QrCodeType === "personal" && PersonalStatic === "true" && PersonalWrCodeType === "Email" ?
+                                :
+                                PersonalWrCodeType === "URL" ?
                                     <View style={styles.btncontainer}>
                                         <HorizontalButton
-                                            title={'Mail'}
+                                            onPress={() => {
+                                                OpenStaticUrl(() => { PersonalWrCodeType })
+                                            }}
+                                            title={'Open'}
                                             color={Color.themeblue}
                                             backgroundColor={Color.white}
-                                            icon={'email'}
-                                            onPress={() => { OpenStaticUrl(URLData, PersonalWrCodeType) }}
+                                            icon={'folder-open'}
                                         />
                                     </View>
-                                    : QrCodeType === "personal" && PersonalStatic === "true" && PersonalWrCodeType === "Phone" ?
+                                    : PersonalWrCodeType === "Email" ?
                                         <View style={styles.btncontainer}>
                                             <HorizontalButton
-                                                title={'Phone'}
+                                                title={'Mail'}
                                                 color={Color.themeblue}
                                                 backgroundColor={Color.white}
-                                                icon={'phone'}
-                                                onPress={() => { OpenStaticUrl(URLData, PersonalWrCodeType) }}
+                                                icon={'email'}
+                                                onPress={() => { OpenStaticUrl(PersonalWrCodeType) }}
                                             />
                                         </View>
-                                        : QrCodeType === "personal" && PersonalStatic === "true" && PersonalWrCodeType === "SMS" ?
+                                        : PersonalWrCodeType === "Phone" ?
                                             <View style={styles.btncontainer}>
                                                 <HorizontalButton
-                                                    title={'Send SMS'}
+                                                    title={'Phone'}
                                                     color={Color.themeblue}
                                                     backgroundColor={Color.white}
-                                                    icon={'message'}
-                                                    onPress={() => { OpenStaticUrl(URLData, PersonalWrCodeType) }}
+                                                    icon={'phone'}
+                                                    onPress={() => { OpenStaticUrl(PersonalWrCodeType) }}
                                                 />
                                             </View>
-                                            : QrCodeType === "personal" && PersonalStatic === "true" && PersonalWrCodeType === "Calendar" ?
+                                            : PersonalWrCodeType === "SMS" ?
                                                 <View style={styles.btncontainer}>
                                                     <HorizontalButton
-                                                        title={'Calendar'}
+                                                        title={'Send SMS'}
                                                         color={Color.themeblue}
                                                         backgroundColor={Color.white}
-                                                        icon={'calendar'}
-                                                        onPress={() => { OpenStaticUrl(URLData, PersonalWrCodeType) }}
+                                                        icon={'message'}
+                                                        onPress={() => { OpenStaticUrl(PersonalWrCodeType) }}
                                                     />
                                                 </View>
-                                                : QrCodeType === "personal" && PersonalStatic === "true" && PersonalWrCodeType === "Wifi" ?
+                                                : PersonalWrCodeType === "Calendar" ?
                                                     <View style={styles.btncontainer}>
                                                         <HorizontalButton
-                                                            title={'Wifi'}
+                                                            title={'Calendar'}
                                                             color={Color.themeblue}
                                                             backgroundColor={Color.white}
-                                                            icon={'wifi'}
-                                                            onPress={() => { OpenStaticUrl(URLData, PersonalWrCodeType) }}
+                                                            icon={'calendar'}
+                                                            onPress={() => { OpenStaticUrl(PersonalWrCodeType) }}
                                                         />
                                                     </View>
-                                                    : QrCodeType === "personal" && PersonalStatic === "true" && PersonalWrCodeType === "MyQR" ?
-                                                        <>
-                                                            <View style={styles.btncontainer}>
-                                                                <HorizontalButton
-                                                                    title={'Phone'}
-                                                                    color={Color.themeblue}
-                                                                    backgroundColor={Color.white}
-                                                                    icon={'phone'}
-                                                                    onPress={() => { OpenStaticUrl(URLData, PersonalWrCodeType, "Call") }}
-                                                                />
-                                                            </View>
-                                                            <View style={styles.btncontainer}>
-                                                                <HorizontalButton
-                                                                    title={'Mail'}
-                                                                    color={Color.themeblue}
-                                                                    backgroundColor={Color.white}
-                                                                    icon={'email'}
-                                                                    onPress={() => { OpenStaticUrl(URLData, PersonalWrCodeType, "Mail") }}
-                                                                />
-                                                            </View>
-                                                            <View style={styles.btncontainer}>
-                                                                <HorizontalButton
-                                                                    title={'Contacts'}
-                                                                    color={Color.themeblue}
-                                                                    backgroundColor={Color.white}
-                                                                    icon1={'person-add'}
-                                                                    onPress={() => { SaveContact() }}
-                                                                />
-                                                            </View>
-                                                        </>
+                                                    : PersonalWrCodeType === "Wifi" ?
+                                                        <View style={styles.btncontainer}>
+                                                            <HorizontalButton
+                                                                title={'Wifi'}
+                                                                color={Color.themeblue}
+                                                                backgroundColor={Color.white}
+                                                                icon={'wifi'}
+                                                                onPress={() => { OpenStaticUrl(PersonalWrCodeType) }}
+                                                            />
+                                                        </View>
                                                         : <View style={styles.btncontainer}>
                                                             <HorizontalButton
                                                                 onPress={() => {
-                                                                    getOneTimeLocation(null)
+                                                                    OpenStaticUrl()
                                                                 }}
                                                                 title={'Open'}
                                                                 color={Color.themeblue}
@@ -801,7 +784,20 @@ About:${Desctiption}`
                                                                 icon={'folder-open'}
                                                             />
                                                         </View>
+                            :
+                            <View style={styles.btncontainer}>
+                                <HorizontalButton
+                                    onPress={() => {
+                                        getOneTimeLocation(null)
+                                    }}
+                                    title={'Open'}
+                                    color={Color.themeblue}
+                                    backgroundColor={Color.white}
+                                    icon={'folder-open'}
+                                />
+                            </View>
                         }
+                        {/* } */}
                         {/* {QrCodeType === "personal" && PersonalStatic === "true" && PersonalWrCodeType === "Email" ?
                             <View style={styles.btncontainer}>
                                 <HorizontalButton
@@ -830,7 +826,7 @@ About:${Desctiption}`
                                 onPress={(e) => copyToClipboard(URLData)}
                             />
                         </View>
-                        {QrCodeType === "personal" && PersonalStatic === "true" && PersonalWrCodeType === "Text" ?
+                        {/* {QrCodeType === "personal" && PersonalStatic === "true" && PersonalWrCodeType === "Text" ?
                             <View style={styles.btncontainer}>
                                 <HorizontalButton
                                     title={'Save'}
@@ -840,18 +836,19 @@ About:${Desctiption}`
                                 // onPress={(e) => { GetProductDetlis(productID) }}
                                 // onPress={(e) => { getOneTimeLocation("Praveen") }}
                                 />
-                            </View>
-                            : <View style={styles.btncontainer}>
-                                <HorizontalButton
-                                    title={'Save'}
-                                    color={Color.themeColor}
-                                    backgroundColor={Color.white}
-                                    icon={'wallet'}
-                                    // onPress={(e) => { GetProductDetlis(productID) }}
-                                    onPress={(e) => { getOneTimeLocation("Praveen") }}
-                                />
-                            </View>
-                        }
+                            </View> */}
+                        {/* : */}
+                        <View style={styles.btncontainer}>
+                            <HorizontalButton
+                                title={'Save'}
+                                color={Color.themeColor}
+                                backgroundColor={Color.white}
+                                icon={'wallet'}
+                                // onPress={(e) => { GetProductDetlis(productID) }}
+                                onPress={(e) => { getOneTimeLocation("Praveen") }}
+                            />
+                        </View>
+                        {/* } */}
                     </View>
                     <View style={styles.imgcontainer}>
                         {ScanImage !== null && ScanImage !== "" && ScanImage !== undefined ?

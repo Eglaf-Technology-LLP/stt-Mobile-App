@@ -427,9 +427,7 @@ const ScanDetail = ({ route }) => {
             let currentLatitude = `${res.data?.latitude}`;
             let currentLongitude = `${res.data?.longitude}`;
             console.log("currentLatitude=>", currentLatitude)
-            alert(currentLatitude)
             console.log("currentLongitude=>", currentLongitude)
-            alert(currentLongitude)
             CreateQrCodeScanhistory(ProductIdObj, currentLatitude.toString(), currentLongitude.toString())
         }
         else {
@@ -566,7 +564,7 @@ const ScanDetail = ({ route }) => {
             }
             else {
                 setViewLoading(false);
-                ToastAndroid.show("This QrCode Personal QrCode", ToastAndroid.LONG);
+                // ToastAndroid.show("This QrCode Personal QrCode", ToastAndroid.LONG);
                 let Content = ""
                 // let UrlName = tep?.historyName
                 navigation.navigate('AddNew', { Content });
@@ -574,7 +572,7 @@ const ScanDetail = ({ route }) => {
         }
         else {
             setViewLoading(false);
-            ToastAndroid.show("This QrCode ThirdParty QrCode", ToastAndroid.LONG);
+            // ToastAndroid.show("This QrCode ThirdParty QrCode", ToastAndroid.LONG);
             let Content = Url
             let UrlName = tep?.historyName
             navigation.navigate('AddNew', { Content, Url, UrlName, SID });
@@ -861,6 +859,7 @@ const ScanDetail = ({ route }) => {
                                     source={{
                                         uri: `data:image/jpg;base64,${ScanImage}`
                                     }}
+                                    // supportedOrientations
                                     style={styles.qrimage}
                                 />
                             </View>
@@ -985,6 +984,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         height: 200,
         width: 200,
+        transform: [{ rotate: '90deg' }]
     },
     imgcontainer: {
         alignItems: 'center',
@@ -1000,6 +1000,7 @@ const styles = StyleSheet.create({
         shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
         shadowRadius: Platform.OS === 'android' ? 4 : 4,
         elevation: Platform.OS === 'android' ? 3 : 3,
+       
     },
     btnMaincontainer: {
         flexDirection: 'row',

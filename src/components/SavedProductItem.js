@@ -92,16 +92,16 @@ export const SavedProductItem = props => {
           onClose={closePopover}
           fromRect={popoverAnchorRect}
           supportedOrientations={['portrait', 'landscape']}>
+             <View>
+            <TouchableOpacity onPress={() => { onEditClick(item?.articleProductID, item?.qrCodeContent, item?.oldScanURL); closePopover(); }} style={styles.edit}>
+              <MaterialIcons name="edit" size={19} color={Color.themeblue} />
+              <Text style={styles.textfontsize}>Edit</Text>
+            </TouchableOpacity>
+          </View>
           <View >
             <TouchableOpacity onPress={() => { onDeleteClick(item); closePopover(); }} style={styles.delete}>
               <FontAwesome name="trash" size={19} color={Color.red} />
               <Text style={styles.textfontsize}>Delete</Text>
-            </TouchableOpacity>
-          </View>
-          <View>
-            <TouchableOpacity onPress={() => { onEditClick(item?.articleProductID, item?.qrCodeContent, item?.oldScanURL); closePopover(); }} style={styles.edit}>
-              <MaterialIcons name="edit" size={19} color={Color.themeblue} />
-              <Text style={styles.textfontsize}>Edit</Text>
             </TouchableOpacity>
           </View>
           {/* <View>
@@ -112,7 +112,7 @@ export const SavedProductItem = props => {
               <Text style={styles.textfontsize}>Alarm</Text>
             </TouchableOpacity>
           </View> */}
-          {/* {item?.isAlarmSet===true ?
+          {item?.isAlarmSet===true ?
           <View>
             <TouchableOpacity
               onPress={() => { onAlarmClick(item?.articleProductID,{"name":item.categoryName ,"_id":item.categoryID},{"name":item.subCategoryName ,"_id":item.subCategoryID}); closePopover(); }}
@@ -128,7 +128,7 @@ export const SavedProductItem = props => {
             <Ionicons name="alarm" size={19} color={"gray"} />
             <Text style={styles.textfontsize}>Alarm</Text>
           </TouchableOpacity>
-        </View>} */}
+        </View>}
         </Popover>
         {/* <View style={styles.hearticon}>
           {item.isMyWishList === false ? (
@@ -170,7 +170,7 @@ export const MyStuffItem = props => {
             <View>
               <Image
                 source={{ uri: FullPath }}
-                resizeMode="contain"
+                // resizeMode="cover"
                 style={styles.similarmainimg}
                 onError={(e) => {
                   e.target.onerror = null

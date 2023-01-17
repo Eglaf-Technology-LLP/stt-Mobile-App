@@ -167,7 +167,7 @@ const ComplainProduct = ({ route, navigation }) => {
                     <Image
                       resizeMode='contain'
                       // source={{ uri: config.contentUrl.concat("", ProductDetails?.articleImage[0].filePath) }}
-                      source={{ uri: baseURL + ProductDetails?.articleImage[0].filePath }}
+                      source={{ uri: baseURL + ProductDetails?.articleImage[0]?.filePath }}
                       style={styles.dealImage}
                     />
                     :

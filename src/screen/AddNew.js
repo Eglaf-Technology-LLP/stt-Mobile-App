@@ -114,6 +114,7 @@ const AddNew = ({ route }) => {
     const [StuffCurrencyID, setStuffCurrencyID] = useState('');
     const [StuffCurrencyError, setStuffCurrencyIDError] = useState('');
     const [StuffImage, setStuffImage] = useState([]);
+    // const [StuffImage, setStuffImage] = useState([Content?.length > 0 || UrlName?.length > 0 ?{"path":"file:///storage/emulated/0/Android/data/com.stt/files/Pictures/a92e4f37-a7fd-44a1-9e8e-fa4b8ddc550b.jpg"}:<></>]);
     const [Qrcodetypedata, setQrcodetypedata] = useState([]);
     const [StuffImage1, setStuffImage1] = useState([]);
     const [StuffFileUploadImage, setStuffFileUploadImage] = useState([]);
@@ -1128,6 +1129,7 @@ const AddNew = ({ route }) => {
                                         {
                                             StuffImage.length > 0 ?
                                                 StuffImage.map((item, i) => {
+                                                    // console.log("PraveenItem=>",item)
                                                     return <View style={styles.slide1} key={i}>
                                                         {ProductID !== null && ProductID !== undefined && ProductID !== "" ?
                                                             <Ripple rippleContainerBorderRadius={100} style={styles.imgdeletebtn} onPress={() => {
@@ -1185,7 +1187,7 @@ const AddNew = ({ route }) => {
                                     <TextInput
                                         value={StuffName}
                                         onChangeText={(e) => { OnchangStuffName(e) }}
-                                        placeholder="Plus Yellow Printed Shirt"
+                                        placeholder="Enter QrCode Name"
                                         style={styles.categorytextbox1}
                                         maxLength={30}
                                     />
@@ -1221,17 +1223,23 @@ const AddNew = ({ route }) => {
 
                                     {/* </View> */}
                                 </View>
-                                <Text style={{ ...numberoftext, right: 10 }}>{StuffName?.length}/30</Text>
+                                <View style={StuffNameError.length > 0 ? { flexDirection: 'row', justifyContent: 'space-between' } : <></>}>
+                                    {StuffNameError.length > 0 && <Text style={styles.errorText}>{StuffNameError}</Text>}
+                                    <Text style={{ ...numberoftext, right: 10 }}>{StuffName?.length}/30</Text>
+                                </View>
                             </View>
                             {Content?.length > 0 || UrlName?.length > 0 ?
                                 <View style={styles.ColInput}>
                                     <Text style={styles.labelInput}>QR code content</Text>
-                                    <View style={styles.center}>
+                                    <View style={styles.textArea}>
                                         <TextInput
+                                            multiline={true}
+                                            numberOfLines={3}
                                             value={Content}
                                             editable={false}
                                             placeholder="Enter QR code content"
-                                            style={styles.categorytextbox1}
+                                            // style={styles.categorytextbox1}
+                                            style={[styles.iosheight, { textAlignVertical: 'top' }]}
                                         />
                                     </View>
                                 </View>
@@ -1378,7 +1386,7 @@ const AddNew = ({ route }) => {
                                                     <DateTimePickerModal
                                                         date={new Date(finalStuffPurchaseDate)}
                                                         isVisible={showDatePicker}
-                                                        maximumDate={new Date()}
+                                                        // maximumDate={new Date()}
                                                         mode="date"
                                                         onCancel={onCancel}
                                                         // format="DD-MM-YYYY"
@@ -1421,7 +1429,7 @@ const AddNew = ({ route }) => {
                                 <View style={styles.center}>
                                     <View style={styles.Textbox3}>
 
-                                        <Text style={styles.labelInput}>Upload File</Text>
+                                        <Text style={styles.UploadFileStyle}>Upload File</Text>
                                         <View style={styles.filerow}>
                                             <Ripple
                                                 rippleColor={Color.gray}
@@ -1479,10 +1487,12 @@ const AddNew = ({ route }) => {
                                                                 />
                                                                 : item.filePath !== null && item.filePath !== undefined && item.filePath !== "" ?
                                                                     <Image
+                                                                        // resizeMode='contain'
                                                                         source={{ uri: config.contentUrl.concat("", item.filePath) }}
                                                                         style={styles.dealImage}
                                                                     />
                                                                     : <Image
+                                                                        // resizeMode='contain'
                                                                         source={{ uri: Platform.OS === 'ios' ? item.sourceURL : item.path }}
                                                                         style={styles.dealImage}
                                                                     />
@@ -2065,11 +2075,20 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         marginTop: 0,
         borderRadius: 5,
-        resizeMode: 'contain'
+        // resizeMode: 'contain'
     },
 
     labelInput: {
         color: Color.black,
+        fontSize: SIZES.font15,
+        fontFamily: 'Poppins-Medium',
+        lineHeight: 18,
+        marginLeft: 15,
+        marginVertical: 4,
+        alignContent: 'center',
+    },
+    UploadFileStyle: {
+        color: Color.lightGray,
         fontSize: SIZES.font15,
         fontFamily: 'Poppins-Medium',
         lineHeight: 18,

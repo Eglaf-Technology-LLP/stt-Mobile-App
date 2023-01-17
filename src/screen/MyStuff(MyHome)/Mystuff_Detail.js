@@ -594,6 +594,7 @@ const Mystuff_Detail = ({ route }) => {
                                                 <TouchableOpacity onPress={() => { OpenFullImage(ProductDetails?.articleImage, index) }}>
                                                     <View style={styles.slide1}>
                                                         <Image
+                                                            // resizeMode='contain'
                                                             source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
                                                             style={styles.dealImage}
                                                         />
@@ -610,6 +611,7 @@ const Mystuff_Detail = ({ route }) => {
                                         ))
                                         : <>
                                             <Image
+                                                resizeMode='contain'
                                                 source={require("../../assets/Images/noproduct.jpg")}
                                                 style={styles.dealImage}
                                             /></>
@@ -772,6 +774,7 @@ const Mystuff_Detail = ({ route }) => {
                                                             <TouchableOpacity onPress={() => { downloadHistory(itemsObj1) }}>
                                                                 <View style={styles.slide1}>
                                                                     <Image
+                                                                        resizeMode='contain'
                                                                         source={require('../../assets/Images/pdf.png')}
                                                                         style={styles.docimage}
                                                                     />
@@ -782,6 +785,7 @@ const Mystuff_Detail = ({ route }) => {
                                                                 <TouchableOpacity onPress={() => { OpenFullImage1(ProductDetails?.aarticleProductSegment[0]?.articleDocumentList) }}>
                                                                     <View style={styles.slide1}>
                                                                         <Image
+                                                                            // resizeMode='contain'
                                                                             source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
                                                                             style={styles.docimage}
                                                                         />
@@ -895,7 +899,7 @@ const Mystuff_Detail = ({ route }) => {
                                 : <Text style={styles.NoQrCode}>No/QrCode</Text>
                             }
                         </View>
-                        <View style={styles.iconbtnposition}>
+                        {/* <View style={styles.iconbtnposition}>
 
                             <View style={styles.editiconbtn}>
                                 <TouchableOpacity
@@ -912,7 +916,7 @@ const Mystuff_Detail = ({ route }) => {
                                     <FontAwesome name="trash" size={20} color={Color.red} />
                                 </TouchableOpacity>
                             </View>
-                        </View>
+                        </View> */}
                         {Qrcodetypedata?.codeString !== null && Qrcodetypedata?.codeString !== undefined && Qrcodetypedata?.codeString !== "" ?
                             <View>
                                 <View style={styles.btnrow}>
@@ -928,16 +932,7 @@ const Mystuff_Detail = ({ route }) => {
                                             backgroundColor={Color.themeblue}
                                         />
                                     </View>
-                                    <View style={styles.buttonContainer3}>
-                                        <LeftIconButton
-                                            onPress={() => { onDownload(Qrcodetypedata?.codeString) }}
-                                            showLoader={false}
-                                            title={'Download'}
-                                            icon={'download'}
-                                            color={Color.white}
-                                            backgroundColor={Color.themepink}
-                                        />
-                                    </View>
+
                                     <View style={styles.buttonContainer3}>
                                         <LeftIconButton
                                             onPress={() => { onShareUrl(Qrcodetypedata?.codeString) }}
@@ -948,9 +943,20 @@ const Mystuff_Detail = ({ route }) => {
                                             backgroundColor={Color.greybtn}
                                         />
                                     </View>
-
                                 </View>
                                 <View style={styles.btnrow2}>
+                                    <View style={styles.buttonContainer3}>
+                                        <LeftIconButton
+                                            onPress={() => { onDownload(Qrcodetypedata?.codeString) }}
+                                            showLoader={false}
+                                            title={'Download'}
+                                            icon={'download'}
+                                            color={Color.white}
+                                            backgroundColor={Color.themepink}
+                                        />
+                                    </View>
+                                </View>
+                                {/* <View style={styles.btnrow2}>
                                     <View style={styles.buttonContainer3}>
                                         <LeftIconButton
                                             onPress={() => { copyToClipboard(Qrcodetypedata?.codeString) }}
@@ -961,7 +967,7 @@ const Mystuff_Detail = ({ route }) => {
                                             backgroundColor={Color.themeColor}
                                         />
                                     </View>
-                                </View>
+                                </View> */}
                             </View>
                             : <></>}
                     </View>
@@ -1337,16 +1343,14 @@ const styles = StyleSheet.create({
         marginTop: 0,
         alignSelf: 'center',
         justifyContent: 'center',
-        resizeMode: 'contain',
         borderRadius: 5,
     },
     docimage: {
-        height: 130,
-        width: '95%',
+        height: 140,
+        width: '98%',
         alignSelf: 'center',
         marginTop: 0,
         borderRadius: 5,
-        resizeMode: 'contain'
     },
     wrapper: {
         marginTop: 4,

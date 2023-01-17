@@ -106,8 +106,8 @@ const PersonalScan_Details = ({ route }) => {
     return (
         <SafeAreaView style={MainStyle.safeAreaView}>
             {/* <Loader visible={viewLoading} /> */}
-            <ScrollView>
-                <View style={styles.maincontainer}>
+            <View style={styles.maincontainer}>
+                <ScrollView style={{flex:1}}>
                     <View style={styles.header}>
                         <Ripple style={styles.backarrow} onPress={backButtonClick}>
                             <AntDesign name="arrowleft" size={21} color={Color.black} />
@@ -273,8 +273,9 @@ const PersonalScan_Details = ({ route }) => {
                                     </View>
 
                                     : <></>}
-                </View>
-            </ScrollView>
+                </ScrollView>
+            </View>
+
             {/* <Fabbutton /> */}
             {PersonalDetails.qrCodeType === "Calendar" ?
                 <TouchableOpacity style={styles.CalendarButton} onPress={() => OpenCalender()}>
@@ -343,11 +344,11 @@ const styles = StyleSheet.create({
     linkcontainer: {
         backgroundColor: Color.white,
         paddingVertical: 10,
-        marginVertical: 3,
+        marginVertical: 10,
         borderRadius: 10,
         paddingHorizontal: 10,
         paddingBottom: 25,
-        height: DEVICE_HEIGHT
+        // height: DEVICE_HEIGHT
     },
     content: {
         width: 100,
@@ -385,6 +386,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
     },
     maincontainer: {
+        flex: 1,
         paddingHorizontal: 15,
     },
     Subject: {

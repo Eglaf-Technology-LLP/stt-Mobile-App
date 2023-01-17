@@ -56,7 +56,7 @@ export const Notificationitem = props => {
                         {item.name}
                     </Text>
                     {item?.chatMessageDetail?.description!==null?
-                    <Text style={styles.ContentText}>
+                    <Text numberOfLines={1} style={styles.ContentText}>
                         {item?.chatMessageDetail?.description}
                     </Text>
                     :<></>}

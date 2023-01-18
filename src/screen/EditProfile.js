@@ -36,6 +36,7 @@ import { updateUserDetails, getUserDetail } from '../app/Api/Setting/api'
 import { uploadFiles } from '../app/Api/OtherApi/api'
 import MainTabScreen from '../appnavigation/MainTabScreen';
 import { Height } from '../components/Height';
+import Pressable from 'react-native/Libraries/Components/Pressable/Pressable';
 
 const data = [
   { label: 'Male', value: 'Male' },
@@ -120,14 +121,14 @@ const EditProfile = ({ route, navigation }) => {
       setProfilefNameError('Please Enter Your First Name')
       retval = false;
     }
-    if (ProfilelName === null || ProfilelName === undefined || ProfilelName === "") {
-      setProfilelNameError('Please Enter Your Last Name')
-      retval = false;
-    }
-    if (ContactNumber === null || ContactNumber === undefined || ContactNumber === "") {
-      setContactNumberError('Please Enter Contact Number')
-      retval = false;
-    }
+    // if (ProfilelName === null || ProfilelName === undefined || ProfilelName === "") {
+    //   setProfilelNameError('Please Enter Your Last Name')
+    //   retval = false;
+    // }
+    // if (ContactNumber === null || ContactNumber === undefined || ContactNumber === "") {
+    //   setContactNumberError('Please Enter Contact Number')
+    //   retval = false;
+    // }
     if (retval === true) {
       if (user !== null && user !== "" && user !== undefined) {
         setViewLoading(true)
@@ -445,17 +446,18 @@ const EditProfile = ({ route, navigation }) => {
           </View> */}
           <View styles={styles.ColInput}>
             <Text style={styles.labelInput}>Birth date</Text>
-
-            <View style={styles.Textbox1}>
-              <TextInput style={{ color: Color.black, }} editable={false} value={DateObj} />
-              <Ripple
-                rippleColor={Color.gray}
-                rippleSize={200}
-                style={styles.ripple}
-                onPress={showDatePicker}>
-                <AntDesign name="calendar" size={18} color={Color.white} />
-              </Ripple>
-            </View>
+            <Pressable onPress={showDatePicker}>
+              <View style={styles.Textbox1}>
+                <TextInput style={{ color: Color.black, }} editable={false} value={DateObj} />
+                <Ripple
+                  rippleColor={Color.gray}
+                  rippleSize={200}
+                  style={styles.ripple}
+                  onPress={showDatePicker}>
+                  <AntDesign name="calendar" size={18} color={Color.white} />
+                </Ripple>
+              </View>
+            </Pressable>
             <DateTimePickerModal
               isVisible={isDatePickerVisible}
               mode="date"

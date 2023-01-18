@@ -277,7 +277,7 @@ const QRCodeScannerScreen = ({ route }) => {
         }
         setofflinehistoryData(temp)
     }
-    const onSuccess = async ({ data, image, bounds }) => {
+    const onSuccess = async ({ data, image, type }) => {
         if (coustomerSetting?.qrCodeScanAction === "vibrate") {
             setTimeout(() => {
                 Vibration.vibrate()
@@ -450,6 +450,12 @@ const QRCodeScannerScreen = ({ route }) => {
             navigation.navigate('SideDrower')
         }
     }
+    const barcodeRecognized = ({ barcodes, type }) => {
+        barcodes.map((Item) => {
+            console.log("Item=>", Item)
+        })
+        console.log("type=>", type)
+    }
     return (
         <SafeAreaView style={MainStyle.safeAreaView}>
             <Loader visible={viewLoading} />
@@ -470,7 +476,9 @@ const QRCodeScannerScreen = ({ route }) => {
                         }}
                         barCodeTypes={[RNCamera.Constants.BarCodeType.qr]}
                         detectedImageInEvent={true}
+                        // googleVisionBarcodeType={RNCamera.Constants.GoogleVisionBarcodeDetection.BarcodeType.QR_CODE}
                         onBarCodeRead={(e) => { onSuccess(e) }}
+                        // onGoogleVisionBarcodesDetected={(e) => { barcodeRecognized(e) }}
                         reactivate={false}
                         captureAudio={false}
                     >

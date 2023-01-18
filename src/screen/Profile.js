@@ -37,6 +37,7 @@ import {
 } from '../components/Button';
 import MainTabScreen from '../appnavigation/MainTabScreen';
 import { Height } from '../components/Height';
+import Pressable from 'react-native/Libraries/Components/Pressable/Pressable';
 
 const Profile = ({ route, navigation }) => {
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
@@ -109,7 +110,7 @@ const Profile = ({ route, navigation }) => {
             <Text style={styles.icontext}>Profile </Text>
           </View>
           <View>
-            <RoundIconButton
+            {/* <RoundIconButton
               icon={'account-edit'}
               color={Color.themeColor}
               onPress={(userDetails) => UpdateProfile(userDetails._id)
@@ -117,7 +118,11 @@ const Profile = ({ route, navigation }) => {
                 //   navigation.navigate((userId) =>{'EditProfile', {userId}});
                 // }
               }
-            />
+            /> */}
+            <Pressable style={styles.editbtn} onPress={(userDetails) => UpdateProfile(userDetails._id)}>
+              <MaterialIcons name="edit" size={18} color={Color.white} />
+              <Text style={styles.edittext}>Edit</Text>
+            </Pressable>
           </View>
         </View>
         <View>
@@ -284,6 +289,24 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontFamily: 'Poppins-Medium',
     color: Color.black,
+  },
+  editbtn: {
+    backgroundColor: Color.themeblue,
+    flexDirection: "row",
+    alignItems: 'center',
+    justifyContent: 'center',
+    ...Shadow,
+    height: 30,
+    paddingHorizontal: 8,
+    marginHorizontal: 5,
+    borderRadius: 6,
+  },
+  edittext: {
+    color: Color.white,
+    fontFamily: 'Poppins-Medium',
+    fontSize: 13,
+    lineHeight: 18,
+    marginLeft: 4,
   },
 });
 export default Profile;

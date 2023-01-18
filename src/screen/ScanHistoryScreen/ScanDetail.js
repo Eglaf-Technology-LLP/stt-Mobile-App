@@ -251,7 +251,6 @@ const ScanDetail = ({ route }) => {
         }
         else {
             console.log("158")
-            setURLData(Url)
             setMapId(mapId)
             setproductID('')
             setViewLoading(false)
@@ -260,24 +259,32 @@ const ScanDetail = ({ route }) => {
             console.log("Temp1[0]", temp[5])
             if (Url.slice(0, 4) === 'http') {
                 setPersonalWrCodeType("URL")
+                setURLData(Url)
             }
             else if (Url.slice(0, 3) === 'sms') {
                 setPersonalWrCodeType("SMS")
+                setURLData(Url)
             }
             else if (Url.slice(0, 4) === 'mail') {
                 setPersonalWrCodeType("Email")
+                setURLData(Url)
             }
             else if (Url.slice(0, 3) === 'tel') {
                 setPersonalWrCodeType("Phone")
+                let url = Url.split("tel:")
+                setURLData(url)
             }
             else if (Url.slice(0, 4) === 'BEGI') {
                 setPersonalWrCodeType("Calendar")
+                setURLData(Url)
             }
             else if (Url.slice(0, 4) === 'WIFI') {
                 setPersonalWrCodeType("Wifi")
+                setURLData(Url)
             }
             else {
                 setPersonalWrCodeType("Text")
+                setURLData(Url)
             }
         }
     }
@@ -1000,7 +1007,7 @@ const styles = StyleSheet.create({
         shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
         shadowRadius: Platform.OS === 'android' ? 4 : 4,
         elevation: Platform.OS === 'android' ? 3 : 3,
-       
+
     },
     btnMaincontainer: {
         flexDirection: 'row',

@@ -107,14 +107,23 @@ const styles = StyleSheet.create({
 
 // create a component
 const Alldrawerscreen = ({ navigation }) => {
-    const { user, auth0Tokeninfo, openFirstPage } = useSelector(state => state.userReducer);
+    const { user, auth0User, openFirstPage } = useSelector(state => state.userReducer);
     console.log("openFirstPage=>hellloooooo", openFirstPage)
     React.useEffect(
         () => {
+            CheckToken()
             navigation.addListener('beforeRemove', (e) => {
                 e.preventDefault();
+                CheckToken()
             })
         })
+    const CheckToken = () => {
+        let DateValue = Math.round(new Date() / 1000)
+        console.log("new Date().valueOf()=>", DateValue)
+        if (auth0User?.exp <= DateValue) {
+            navigation.navigate('LogOut');
+        }
+    }
     const screens = [
         { name: 'MyStuff', comp: MyStuff },
         { name: 'ScanScreen', comp: ScanScreen },
@@ -176,15 +185,15 @@ const Alldrawerscreen = ({ navigation }) => {
     return (
 
         <Stack.Navigator
-        initialRouteName={
-            openFirstPage === "touchtoscan" ?
-              "ScanScreen"
-              :openFirstPage === "myhome" ?
-              "MyStuff"
-              : openFirstPage === "camera" ?
-              "QRCodeScannerScreen"
-              : <></>
-        }
+            initialRouteName={
+                openFirstPage === "touchtoscan" ?
+                    "ScanScreen"
+                    : openFirstPage === "myhome" ?
+                        "MyStuff"
+                        : openFirstPage === "camera" ?
+                            "QRCodeScannerScreen"
+                            : <></>
+            }
             screenOptions={{
                 headerStyle: {
                     backgroundColor: Color.white,

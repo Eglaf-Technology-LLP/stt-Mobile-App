@@ -20,6 +20,7 @@ import { useNavigation } from '@react-navigation/native';
 import { auth0Token, userLogin } from '../../app/Api/LoginApi/api';
 import { Color } from '../../constants/Constants';
 import Loader from '../../components/Loader';
+import moment from 'moment';
 import { getCoustomerSetting } from '../../app/Api/Setting/api';
 // import SInfo from "react-native-sensitive-info";
 
@@ -193,6 +194,7 @@ const Login = ({ route }) => {
     const getUserData = async id => {
         const idToken = id;
         console.log("idToken =", jwtDecode(idToken))
+        console.log("TodateValue =", moment(new Date()).valueOf())
         const { name, picture, exp, email, nickname, sid, iss, aud,
             email_verified, iat, sub, updated_at
         } = jwtDecode(idToken);

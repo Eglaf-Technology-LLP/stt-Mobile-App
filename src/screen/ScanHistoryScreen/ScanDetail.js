@@ -178,85 +178,12 @@ const ScanDetail = ({ route }) => {
             setproductID(mapId)
             setURLData(Url)
             getProductidPersonal(mapId)
-            // }
-            //             else {
-            //                 const { QrCodeType, Name, Website, Desctiption, Subject, IsCategoryStatic, PhoneNo, StartDate, EndDate, Location, isStatic, Password, WifiType, Organization, Address, Email } = params
-            //                 let startDate = StartDate.trim()
-            //                 let endDate = EndDate.trim()
-            //                 setPersonalWrCodeType(QrCodeType)
-            //                 setWebsite(Website)
-            //                 setDesctiption(Desctiption)
-            //                 setSubject(Subject)
-            //                 setPhoneNo(PhoneNo)
-            //                 setStartDate(moment(startDate).format('YYYY-MM-DD'))
-            //                 setEndDate(moment(endDate).format('YYYY-MM-DD'))
-            //                 setLocation(Location)
-            //                 setPassword(Password)
-            //                 setWifiType(WifiType)
-            //                 setOrganization(Organization)
-            //                 setAddress(Address)
-            //                 setEmail(Email)
-            //                 console.log("EndDatefggh=>", startDate)
-            //                 console.log("EndDatefggh=>", endDate)
-            //                 if (QrCodeType === "URL") {
-            //                     setURLData(Website)
-            //                 }
-            //                 else if (QrCodeType === "SMS") {
-            //                     let url = `Phone No : ${PhoneNo}
-            // Message : ${Desctiption}`
-            //                     setURLData(url)
-            //                 }
-            //                 else if (QrCodeType === "Phone") {
-            //                     let url = PhoneNo
-            //                     setURLData(url)
-            //                 }
-            //                 else if (QrCodeType === "Email") {
-            //                     // let url = `mailto:${Email}?subject=${Subject}&body=${Desctiption}`
-            //                     let url =
-            //                         `New Gmail : ${Email}
-            // Subject : ${Subject}
-            // About : ${Desctiption}`
-            //                     setURLData(url)
-            //                 }
-            //                 else if (QrCodeType === "Text") {
-            //                     setURLData(Desctiption)
-            //                 }
-            //                 else if (QrCodeType === "Calendar") {
-            //                     let url =
-            //                         `${Subject}
-            // start : ${moment(StartDate).format('DD-MM-YYYY')}
-            // End : ${moment(EndDate).format('DD-MM-YYYY')}
-            // where : ${Location}
-            // About : ${Desctiption}`
-            //                     setURLData(url)
-            //                 }
-            //                 else if (QrCodeType === "Wifi") {
-            //                     let url =
-            //                         `Network Name : ${Subject}
-            // Type : ${WifiType}
-            // Password : ${Password}`
-            //                     setURLData(url)
-            //                 }
-            //                 else if (QrCodeType === "MyQR") {
-            //                     let url =
-            //                         `Name : ${Subject}
-            // Phone : ${PhoneNo}
-            // Gmail : ${Email}
-            // Company : ${Organization}
-            // About:${Desctiption}`
-            //                     setURLData(url)
-            //                 }
-            //             }
-
         }
         else {
             console.log("158")
             setMapId(mapId)
             setproductID('')
             setViewLoading(false)
-            let temp = Url.split(":")
-            console.log("Temp1[0]", temp[0])
-            console.log("Temp1[0]", temp[5])
             if (Url.slice(0, 4) === 'http') {
                 setPersonalWrCodeType("URL")
                 setURLData(Url)
@@ -265,9 +192,22 @@ const ScanDetail = ({ route }) => {
                 setPersonalWrCodeType("SMS")
                 setURLData(Url)
             }
+            else if (Url.slice(0, 3) === 'SMS') {
+                let temp = Url.split(":")
+                let url = `sms:${temp[1]}?body=${temp[2]}`
+                setPersonalWrCodeType("SMS")
+                setURLData(url)
+            }
             else if (Url.slice(0, 4) === 'mail') {
                 setPersonalWrCodeType("Email")
                 setURLData(Url)
+            }
+            else if (Url.slice(0, 4) === 'MATM') {
+                let temp = Url.split(";BODY:")
+                let temp1 = Url.split(";SUB:")
+                let url = `mailto:${temp1[0]}?subject=${temp[0]}&body=${temp[1]}`
+                setPersonalWrCodeType("Email")
+                setURLData(url)
             }
             else if (Url.slice(0, 3) === 'tel') {
                 setPersonalWrCodeType("Phone")
@@ -275,6 +215,14 @@ const ScanDetail = ({ route }) => {
                 setURLData(url)
             }
             else if (Url.slice(0, 4) === 'BEGI') {
+                let temp = Url.split(":")
+                let startDateFind = (temp[3]).split("\nDTEND")
+                let endDateFind = (temp[4]).split("\nSUMMARY")
+                setStartDate(moment(startDateFind[0]).format('YYYY-MM-DD'))
+                setEndDate(moment(endDateFind[0]).format('YYYY-MM-DD'))
+                setLocation(temp[6])
+                setDesctiption(temp[7])
+                setSubject(temp[5])
                 setPersonalWrCodeType("Calendar")
                 setURLData(Url)
             }
@@ -369,7 +317,7 @@ const ScanDetail = ({ route }) => {
             setViewLoading(true)
             getQrcodestring(targetId, auth0Tokeninfo?.accessToken)
                 .then((res) => {
-                    // console.log("ScenData Personal", res.data)
+                    console.log("ScenData Personal", res.data)
                     // setproductID(targetId)
                     setPersonalScanData(res.data)
                     setViewLoading(false)
@@ -633,7 +581,7 @@ const ScanDetail = ({ route }) => {
             }
         }
         else {
-            Linking.openURL(Url);
+            Linking.openURL(URLData);
         }
         // else if (prsonalQrtype === "Wifi") {
         //     if (Platform.OS === 'ios') {

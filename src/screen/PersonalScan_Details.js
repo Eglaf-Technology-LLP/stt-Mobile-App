@@ -7,7 +7,8 @@ import {
     SafeAreaView,
     Dimensions,
     Linking,
-    PermissionsAndroid
+    PermissionsAndroid,
+    Image
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 
@@ -36,6 +37,7 @@ import { Height } from '../components/Height';
 import { FAB } from 'react-native-paper';
 import * as AddCalendarEvent from 'react-native-add-calendar-event';
 import Contacts from 'react-native-contacts';
+import { baseURL } from '../../config'
 const DEVICE_HEIGHT = Dimensions.get(`window`).height / 1.3;
 const PersonalScan_Details = ({ route }) => {
     const dispatch = useDispatch();
@@ -87,12 +89,31 @@ const PersonalScan_Details = ({ route }) => {
                 label: "work",
                 email: PersonalDetails?.email,
             }],
-            phoneNumbers: [{
-                label: 'phone',
-                number: PersonalDetails.phoneNo,
-            }],
+            phoneNumbers: [
+                {
+                    label: 'Mobile',
+                    number: PersonalDetails.phoneNo,
+                },
+                {
+                    label: 'Office',
+                    number: PersonalDetails.officeNo,
+                }],
             displayName: PersonalDetails.subject,
             company: PersonalDetails?.organization,
+            postalAddresses: [{
+                label: "Address",
+                formattedAddress: "",
+                street: PersonalDetails.street,
+                pobox: "",
+                neighborhood: "",
+                city: PersonalDetails.city,
+                region: "",
+                state: "",
+                postCode: PersonalDetails.postCode,
+                country: ""
+            }],
+            thumbnailPath: baseURL + PersonalDetails?.ownerImage,
+            hasThumbnail: true
         }
         Contacts.openContactForm(newPerson).then(contact => {
             // contact has been saved
@@ -107,7 +128,7 @@ const PersonalScan_Details = ({ route }) => {
         <SafeAreaView style={MainStyle.safeAreaView}>
             {/* <Loader visible={viewLoading} /> */}
             <View style={styles.maincontainer}>
-                <ScrollView style={{flex:1}}>
+                <ScrollView style={{ flex: 1 }}>
                     <View style={styles.header}>
                         <Ripple style={styles.backarrow} onPress={backButtonClick}>
                             <AntDesign name="arrowleft" size={21} color={Color.black} />
@@ -192,6 +213,21 @@ const PersonalScan_Details = ({ route }) => {
                                 </View>
                                 : PersonalDetails.qrCodeType === "MyQR" ?
                                     <View style={styles.linkcontainer}>
+                                        <View style={{ alignItems: 'center' }} >
+                                            <View style={styles.dealImagecontainer}>
+                                                {PersonalDetails?.ownerImage !== null && PersonalDetails?.ownerImage !== undefined && PersonalDetails?.ownerImage !== "" ?
+                                                    <Image
+                                                        // source={require('../assets/Images/Product/prod-1.png')}
+                                                        source={{ uri: baceurl + PersonalDetails?.ownerImage }}
+                                                        style={styles.dealImage}
+                                                    />
+                                                    : <Image
+                                                        source={require("../assets/Images/noproduct.jpg")}
+                                                        // resizeMode="contain"
+                                                        style={styles.dealImage}
+                                                    />}
+                                            </View>
+                                        </View>
                                         <View style={styles.btnrow}>
                                             <View style={styles.buttonContainer3}>
                                                 <LeftIconButton
@@ -220,7 +256,7 @@ const PersonalScan_Details = ({ route }) => {
                                                 <Ionicons name="person" size={25} color={Color.lightGray} />
                                             </View>
                                             <View style={styles.InputContainer}>
-                                                <Text style={styles.labelInput}>{PersonalDetails?.subject}</Text>
+                                                <Text style={styles.labelInput}>{PersonalDetails?.subject ? PersonalDetails?.subject : "N/A"}</Text>
                                                 <Text style={styles.remarktext}>Name</Text>
                                             </View>
                                         </View>
@@ -229,8 +265,14 @@ const PersonalScan_Details = ({ route }) => {
                                                 <Ionicons name="call" size={25} color={Color.lightGray} />
                                             </View>
                                             <View style={styles.InputContainer}>
-                                                <Text style={styles.labelInput}>{PersonalDetails?.phoneNo}</Text>
-                                                <Text style={styles.remarktext}>Mobile</Text>
+                                                <View style={styles.PhoneContainer}>
+                                                    <Text style={styles.labelInput}>{PersonalDetails?.phoneNo ? PersonalDetails?.phoneNo : "N/A"}</Text>
+                                                    <Text style={styles.remarktext}>Mobile</Text>
+                                                </View>
+                                                <View>
+                                                    <Text style={styles.labelInput}>{PersonalDetails?.officeNo ? PersonalDetails?.officeNo : 'N/A'}</Text>
+                                                    <Text style={styles.remarktext}>Office</Text>
+                                                </View>
                                             </View>
                                         </View>
                                         <View style={styles.row}>
@@ -238,7 +280,7 @@ const PersonalScan_Details = ({ route }) => {
                                                 <Ionicons name="mail" size={25} color={Color.lightGray} />
                                             </View>
                                             <View style={styles.InputContainer}>
-                                                <Text style={styles.labelInput}>{PersonalDetails?.email}</Text>
+                                                <Text style={styles.labelInput}>{PersonalDetails?.email ? PersonalDetails?.email : "N/A"}</Text>
                                                 <Text style={styles.remarktext}>Gmail</Text>
                                             </View>
                                         </View>
@@ -247,7 +289,7 @@ const PersonalScan_Details = ({ route }) => {
                                                 <Ionicons name="document-text-sharp" size={25} color={Color.lightGray} />
                                             </View>
                                             <View style={styles.InputContainer}>
-                                                <Text style={styles.labelInput}>{PersonalDetails?.organization}</Text>
+                                                <Text style={styles.labelInput}>{PersonalDetails?.organization ? PersonalDetails?.organization : "N/A"}</Text>
                                                 {/* <Text style={styles.remarktext}>Description</Text> */}
                                             </View>
                                         </View>
@@ -256,7 +298,7 @@ const PersonalScan_Details = ({ route }) => {
                                                 <Ionicons name="document-text-sharp" size={25} color={Color.lightGray} />
                                             </View>
                                             <View style={styles.InputContainer}>
-                                                <Text style={styles.labelInput}>{PersonalDetails?.desctiption}</Text>
+                                                <Text style={styles.labelInput}>{PersonalDetails?.desctiption ? PersonalDetails?.desctiption : "N/A"}</Text>
                                                 <Text style={styles.remarktext}>Description</Text>
                                             </View>
                                         </View>
@@ -265,11 +307,25 @@ const PersonalScan_Details = ({ route }) => {
                                                 <Ionicons name="location" size={25} color={Color.lightGray} />
                                             </View>
                                             <View style={styles.InputContainer}>
-                                                <Text style={styles.labelInput}>{PersonalDetails?.address}</Text>
+                                                <Text style={styles.labelInput}>{PersonalDetails?.houseNo || PersonalDetails?.street || PersonalDetails?.city || PersonalDetails?.postcode ? PersonalDetails?.houseNo + ',' + PersonalDetails?.street + ',' + PersonalDetails?.city + ',' + PersonalDetails?.postcode : "N/A"}</Text>
                                                 <Text style={styles.remarktext}>Location</Text>
                                             </View>
                                         </View>
-
+                                        <View style={styles.row}>
+                                            <View style={styles.labelIcon}>
+                                                <Ionicons name="location" size={25} color={Color.lightGray} />
+                                            </View>
+                                            <View>
+                                                {PersonalDetails?.externalLink?.length > 0 ?
+                                                    PersonalDetails?.externalLink.map((item) => (
+                                                        <View style={styles.InputContainer}>
+                                                            <Text style={styles.labelInput}>{item.linkURL}</Text>
+                                                            <Text style={styles.remarktext}>{item.name}</Text>
+                                                        </View>
+                                                    ))
+                                                    : <></>}
+                                            </View>
+                                        </View>
                                     </View>
 
                                     : <></>}
@@ -429,6 +485,23 @@ const styles = StyleSheet.create({
         width: '30%',
 
         marginHorizontal: 7,
+    },
+    dealImage: {
+        height: 90,
+        width: 80,
+    },
+    dealImagecontainer: {
+        height: 150,
+        width: 150,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: 'white',
+        borderRadius: 10,
+        marginBottom: 5,
+        ...Shadow,
+    },
+    PhoneContainer: {
+        marginBottom: 20
     },
 });
 

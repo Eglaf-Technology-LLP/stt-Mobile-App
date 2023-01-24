@@ -468,12 +468,12 @@ const styles = StyleSheet.create({
         opacity: 0.7
     },
     msgfontsize: {
-        fontSize: 13,
+        fontSize: 14,
         fontFamily: 'Poppins-Regular',
 
     },
     msgfontsizeright: {
-        fontSize: 13,
+        fontSize: 14,
         color: Color.white,
         fontFamily: 'Poppins-Regular',
     },

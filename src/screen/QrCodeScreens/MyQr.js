@@ -24,8 +24,8 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
-import { getQrcodestring, qrcodeTypesave, updateqrcodeTypestring, qrcodeTypeUpdate } from '../../app/Api/QrCodeApi/api';
-import { baseURL } from '../../../config';
+import { getQrcodestrings, qrcodeTypesave, updateqrcodeTypestring, qrcodeTypeUpdate } from '../../app/Api/QrCodeApi/api';
+import { baseURL ,frontURL} from '../../../config';
 import moment from 'moment';
 import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
@@ -135,7 +135,8 @@ const MyQr = ({ route }) => {
         "Organization": Organization,
         "Address": MyAddress,
         "Email": MyEmail,
-        "IsMobileApp": true
+        "IsMobileApp": true,
+        "IsPublished": true,
 
       }
       console.log("qrcodeTypeModel ,", JSON.stringify(qrcodeTypeModel))
@@ -161,7 +162,7 @@ const MyQr = ({ route }) => {
   const Qrcodestringadd = (PID) => {
 
     // let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID;
-    let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID + '&render=details&maptarget=personal';
+    let url = frontURL + 'PersonalQrCodedetails?mapId=' + PID + '&render=details&maptarget=personal';
     let Qrcodestring = {
       _id: PID,
       UserCompanyID: user?.id,
@@ -190,7 +191,7 @@ const MyQr = ({ route }) => {
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
       console.log("user=>", user?.id)
-      getQrcodestring(user?.id, PID, auth0Tokeninfo?.accessToken,)
+      getQrcodestrings(user?.id, PID, auth0Tokeninfo?.accessToken,)
         .then((res) => {
           setViewLoading(false)
           console.log("My Qrcoddestring-", res.data)
@@ -241,7 +242,8 @@ const MyQr = ({ route }) => {
         "Organization": Organization,
         "Address": MyAddress,
         "Email": MyEmail,
-        "IsMobileApp": true
+        "IsMobileApp": true,
+        "IsPublished": true,
 
       }
       console.log("qrcodeupdateTypeModel ,", JSON.stringify(qrcodeTypeModel))
@@ -436,7 +438,7 @@ const MyQr = ({ route }) => {
               <TextInput
                 multiline={true}
                 numberOfLines={6}
-                style={styles.textArea}
+                style={[styles.textArea,{ textAlignVertical: 'top' }]}
                 underlineColorAndroid="transparent"
                 placeholder="Notes"
                 onChange={(e) => { onChangedesctiption(e) }}

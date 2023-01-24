@@ -32,8 +32,8 @@ import { LeftIconButton, TextButton } from '../../components/Button';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
-import { getQrcodestring, qrcodeTypesave, updateqrcodeTypestring, qrcodeTypeUpdate } from '../../app/Api/QrCodeApi/api';
-import { baseURL } from '../../../config';
+import { getQrcodestrings, qrcodeTypesave, updateqrcodeTypestring, qrcodeTypeUpdate } from '../../app/Api/QrCodeApi/api';
+import { baseURL ,frontURL} from '../../../config';
 import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
 
@@ -178,7 +178,8 @@ const Calendar = ({ route }) => {
         "Address": "",
         "Email": QRcodeEventName,
         "isAllDays": toggleCheckBox,
-        "IsMobileApp": true
+        "IsMobileApp": true,
+        "IsPublished": true,
 
       }
       console.log("qrcodeTypeModel ,", JSON.stringify(qrcodeTypeModel))
@@ -205,7 +206,7 @@ const Calendar = ({ route }) => {
   const Qrcodestringadd = (PID) => {
 
     // let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID;
-    let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID + '&render=details&maptarget=personal';
+    let url = frontURL + 'PersonalQrCodedetails?mapId=' + PID + '&render=details&maptarget=personal';
     let Qrcodestring = {
       _id: PID,
       UserCompanyID: user?.id,
@@ -234,7 +235,7 @@ const Calendar = ({ route }) => {
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
       console.log("user=>", user?.id)
-      getQrcodestring(user?.id, PID, auth0Tokeninfo?.accessToken,)
+      getQrcodestrings(user?.id, PID, auth0Tokeninfo?.accessToken,)
         .then((res) => {
           setViewLoading(false)
           console.log("My Qrcoddestring-", res.data)
@@ -298,7 +299,8 @@ const Calendar = ({ route }) => {
         "Address": "",
         "Email": QRcodeEventName,
         "isAllDays": toggleCheckBox,
-        "IsMobileApp": true
+        "IsMobileApp": true,
+        "IsPublished": true,
 
       }
       console.log("qrcodeTypeModel ,", JSON.stringify(qrcodeTypeModel))
@@ -556,7 +558,7 @@ const Calendar = ({ route }) => {
               <TextInput
                 multiline={true}
                 numberOfLines={4}
-                style={styles.textArea}
+                style={[styles.textArea,{ textAlignVertical: 'top' }]}
                 underlineColorAndroid="transparent"
                 placeholder="Event Description"
                 onChange={(e) => { onChangedesctiption(e) }}

@@ -142,7 +142,7 @@ const Mystuff_Detail = ({ route }) => {
                     .then((res) => {
                         // setViewLoading(false)
                         console.log("My Qrcoddestring-", res.data)
-                        setProductID(PID)
+                        setproductID(PID)
                         setQrcodetypedata(res.data)
                     })
                     .catch((err) => {
@@ -275,7 +275,7 @@ const Mystuff_Detail = ({ route }) => {
                 console.log("user=>", user?.id)
                 getMystuffByID(user?.id, ProductIDObj, auth0Tokeninfo?.accessToken)
                     .then((res) => {
-                        console.log("resStuffDetalis=>", res.data.oldScanURL)
+                        console.log("resStuffDetalis=>", res.data)
                         setProductDetails(res.data)
                         getproductID(res.data?.oldScanURL)
                         SetIsRefresh(false)
@@ -433,7 +433,7 @@ const Mystuff_Detail = ({ route }) => {
         }
     }
     const onOpen1 = (Url) => {
-        console.log("Url=>", Url)
+        console.log("Urloffline=>", Url)
         var regex = /[?&]([^=#]+)=([^&#]*)/g,
             params = {},
             match;
@@ -446,9 +446,10 @@ const Mystuff_Detail = ({ route }) => {
             let ProductID = mapId;
             let combinationID = "";
             let url = Url
+            let isMobileApp = "true"
             console.log("ProductID=>302", ProductID)
             console.log("combinationID=>325", combinationID)
-            navigation.navigate('Product_Detail', { ProductID, combinationID, url })
+            navigation.navigate('Product_Detail', { ProductID, combinationID, url, isMobileApp })
         }
         else {
             if (Url.slice(0, 4) === 'http') {
@@ -594,7 +595,7 @@ const Mystuff_Detail = ({ route }) => {
                                                 <TouchableOpacity onPress={() => { OpenFullImage(ProductDetails?.articleImage, index) }}>
                                                     <View style={styles.slide1}>
                                                         <Image
-                                                            // resizeMode='contain'
+                                                            resizeMode='contain'
                                                             source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
                                                             style={styles.dealImage}
                                                         />
@@ -661,8 +662,6 @@ const Mystuff_Detail = ({ route }) => {
                                         <FontAwesome name="trash" size={20} color={Color.red} />
                                     </TouchableOpacity>
                                 </View>
-
-
                             </Popover>
                         </View>
 
@@ -690,7 +689,7 @@ const Mystuff_Detail = ({ route }) => {
                                 <View style={styles.textboxcontainer}>
                                     <View style={styles.Textbox2}>
                                         <Text style={styles.labelInput}>Content</Text>
-                                        <Text numberOfLines={2} style={styles.namelabeltext}>{ProductDetails?.qrCodeContent ? ProductDetails?.qrCodeContent : "N/A"}</Text>
+                                        <Text numberOfLines={3} style={styles.Contentlabeltext}>{ProductDetails?.qrCodeContent ? ProductDetails?.qrCodeContent : "N/A"}</Text>
                                     </View>
                                 </View>
                                 : <></>}
@@ -709,44 +708,50 @@ const Mystuff_Detail = ({ route }) => {
                                     {ProductDetails?.currencyID ? ProductDetails?.currencyDetail?.otherName : "N/A"}</Text>
                             </View>
                         </View> */}
-                            <View style={styles.textboxcontainer}>
-                                <View style={styles.Textbox2}>
-                                    <Text style={styles.labelInput}>Sell Price</Text>
-                                    <Text style={styles.remarktext}>{ProductDetails?.sellPrice ? parseFloat(ProductDetails?.sellPrice).toFixed(2) : parseFloat(0).toFixed(2)} {ProductDetails?.currencyID ? ProductDetails?.currencyDetail?.otherName : "N/A"}
-                                    </Text>
-                                </View>
-                            </View>
-                            {ProductDetails?.qrCodeContent?.length > 0 ?
-                                <View style={styles.textboxcontainer}>
+                            {ProductDetails?.sellPrice === 0 || ProductDetails?.qrCodeContent?.length > 0 ?
+                                <></>
+                                : <View style={styles.textboxcontainer}>
                                     <View style={styles.Textbox2}>
-                                        <Text style={styles.labelInput}>Saved date</Text>
-                                        {
-                                            (ProductDetails?.purchaseDate != null && ProductDetails?.purchaseDate != "") ?
-                                                <Text style={styles.remarktext}>{moment(ProductDetails?.purchaseDate).format("DD-MM-YYYY")}</Text>
-                                                : <><Text style={styles.remarktext}></Text></>
-                                        }
-
+                                        <Text style={styles.labelInput}>Price</Text>
+                                        <Text style={styles.remarktext}>{ProductDetails?.sellPrice ? parseFloat(ProductDetails?.sellPrice).toFixed(2) : parseFloat(0).toFixed(2)} {ProductDetails?.currencyID ? ProductDetails?.currencyDetail?.otherName : "N/A"}
+                                        </Text>
                                     </View>
                                 </View>
-                                : <View style={styles.row}>
-                                    <View style={styles.datetextbox}>
-                                        <Text style={styles.labelInput}>Purchase Date</Text>
-                                        {
-                                            (ProductDetails?.purchaseDate != null && ProductDetails?.purchaseDate != "") ?
-                                                <Text style={styles.remarktext}>{moment(ProductDetails?.purchaseDate).format("DD-MM-YYYY")}</Text>
-                                                : <><Text style={styles.remarktext}></Text></>
-                                        }
+                            }
+                            {ProductDetails?.addedDate !== "0001-01-01T00:00:00Z" || ProductDetails?.purchaseDate !== "0001-01-01T00:00:00Z" ?
+                                ProductDetails?.qrCodeContent?.length > 0 ?
+                                    <View style={styles.textboxcontainer}>
+                                        <View style={styles.Textbox2}>
+                                            <Text style={styles.labelInput}>Saved date</Text>
+                                            {
+                                                (ProductDetails?.addedDate != null && ProductDetails?.addedDate != "") ?
+                                                    <Text style={styles.remarktext}>{moment(ProductDetails?.addedDate).format("DD-MM-YYYY")}</Text>
+                                                    : <><Text style={styles.remarktext}></Text></>
 
+                                            }
+
+                                        </View>
                                     </View>
-                                    <View style={styles.datetextbox}>
-                                        <Text style={styles.labelInput}>Warranty Expiry Date</Text>
-                                        {
-                                            (ProductDetails?.warrantyExpiryDate != null && ProductDetails?.warrantyExpiryDate != "") ?
-                                                <Text style={styles.remarktext}>{moment(ProductDetails?.warrantyExpiryDate).format("DD-MM-YYYY")}</Text>
-                                                : <><Text style={styles.remarktext}></Text></>
-                                        }
+                                    : <View style={styles.row}>
+                                        <View style={styles.datetextbox}>
+                                            <Text style={styles.labelInput}>Purchase Date</Text>
+                                            {
+                                                (ProductDetails?.purchaseDate != null && ProductDetails?.purchaseDate != "") ?
+                                                    <Text style={styles.remarktext}>{moment(ProductDetails?.purchaseDate).format("DD-MM-YYYY")}</Text>
+                                                    : <><Text style={styles.remarktext}></Text></>
+                                            }
+
+                                        </View>
+                                        <View style={styles.datetextbox}>
+                                            <Text style={styles.labelInput}>Warranty Expiry Date</Text>
+                                            {
+                                                (ProductDetails?.warrantyExpiryDate != null && ProductDetails?.warrantyExpiryDate != "") ?
+                                                    <Text style={styles.remarktext}>{moment(ProductDetails?.warrantyExpiryDate).format("DD-MM-YYYY")}</Text>
+                                                    : <><Text style={styles.remarktext}></Text></>
+                                            }
+                                        </View>
                                     </View>
-                                </View>
+                                : <></>
                             }
                             {ProductDetails?.aarticleProductSegment[0]?.articleDocumentList.length > 0 ?
                                 <View style={styles.textboxcontainer}>
@@ -772,7 +777,7 @@ const Mystuff_Detail = ({ route }) => {
                                                     <View>
                                                         {itemsObj1.fileExtension === ".pdf" ?
                                                             <TouchableOpacity onPress={() => { downloadHistory(itemsObj1) }}>
-                                                                <View style={styles.slide1}>
+                                                                <View style={styles.Documentslid1}>
                                                                     <Image
                                                                         resizeMode='contain'
                                                                         source={require('../../assets/Images/pdf.png')}
@@ -783,9 +788,9 @@ const Mystuff_Detail = ({ route }) => {
                                                             :
                                                             <View>
                                                                 <TouchableOpacity onPress={() => { OpenFullImage1(ProductDetails?.aarticleProductSegment[0]?.articleDocumentList) }}>
-                                                                    <View style={styles.slide1}>
+                                                                    <View style={styles.dealImageslide}>
                                                                         <Image
-                                                                            // resizeMode='contain'
+                                                                            resizeMode='contain'
                                                                             source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
                                                                             style={styles.docimage}
                                                                         />
@@ -935,7 +940,7 @@ const Mystuff_Detail = ({ route }) => {
 
                                     <View style={styles.buttonContainer3}>
                                         <LeftIconButton
-                                            onPress={() => { onShareUrl(Qrcodetypedata?.codeString) }}
+                                            onPress={() => { ProductDetails?.oldScanURL?.length > 0 ? onShareUrl(ProductDetails?.oldScanURL) : onShareUrl(Qrcodetypedata?.codeString) }}
                                             showLoader={false}
                                             title={'share'}
                                             icon={'sharealt'}
@@ -947,7 +952,7 @@ const Mystuff_Detail = ({ route }) => {
                                 <View style={styles.btnrow2}>
                                     <View style={styles.buttonContainer3}>
                                         <LeftIconButton
-                                            onPress={() => { onDownload(Qrcodetypedata?.codeString) }}
+                                            onPress={() => { ProductDetails?.oldScanURL?.length > 0 ? onDownload(ProductDetails?.oldScanURL) : onDownload(Qrcodetypedata?.codeString) }}
                                             showLoader={false}
                                             title={'Download'}
                                             icon={'download'}
@@ -1173,9 +1178,32 @@ const styles = StyleSheet.create({
         borderRadius: 3
     },
     slide1: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'center',
+        height: 270,
+        width: '98%',
+        borderRadius: 20,
+        alignSelf: 'center',
+        overflow: "hidden",
+        borderRadius: 20
+        // flexDirection: 'row',
+        // alignItems: 'center',
+        // justifyContent: 'center',
+    },
+    dealImageslide: {
+        height: 140,
+        width: '98%',
+        borderRadius: 20,
+        alignSelf: 'center',
+        overflow: "hidden",
+        // backgroundColor:'red'
+        // flexDirection: 'row',
+        // alignItems: 'center',
+        // justifyContent: 'center',
+    },
+    Documentslid1: {
+        height: 140,
+        width: 140,
+        alignSelf: 'center',
+        overflow: "hidden",
     },
     alarmbox: {
         alignItems: 'center',
@@ -1227,7 +1255,14 @@ const styles = StyleSheet.create({
         fontFamily: 'Poppins-Regular',
         lineHeight: 20,
         width: '75%',
-
+    },
+    Contentlabeltext: {
+        color: Color.black,
+        fontSize: SIZES.font14,
+        fontFamily: 'Poppins-Regular',
+        lineHeight: 20,
+        width: '75%',
+        height: 60,
     },
     categorylabeltext: {
         color: Color.black,
@@ -1338,19 +1373,21 @@ const styles = StyleSheet.create({
         marginVertical: 12,
     },
     dealImage: {
-        width: '98%',
-        height: 270,
+        width: 270,
+        height: '98%',
         marginTop: 0,
         alignSelf: 'center',
         justifyContent: 'center',
-        borderRadius: 5,
+        overflow: 'hidden',
+        // borderRadius:20
     },
     docimage: {
         height: 140,
         width: '98%',
-        alignSelf: 'center',
         marginTop: 0,
-        borderRadius: 5,
+        alignSelf: 'center',
+        justifyContent: 'center',
+        // borderRadius:20
     },
     wrapper: {
         marginTop: 4,

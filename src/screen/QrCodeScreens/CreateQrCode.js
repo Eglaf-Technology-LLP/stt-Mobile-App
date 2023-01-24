@@ -73,6 +73,16 @@ const CreateQrCode = ({ navigation }) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
+                navigation.navigate('Phone', { items });
+              }}>
+              <View>
+                <Feather name="phone-call" size={30} color="#04009A" />
+              </View>
+              <Text style={styles.SubTitle}>Phone</Text>
+            </Ripple>
+            <Ripple
+              style={styles.WhiteBox}
+              onPress={() => {
                 navigation.navigate('Sms', {});
               }}>
               <View>
@@ -120,18 +130,6 @@ const CreateQrCode = ({ navigation }) => {
               </View>
               <Text style={styles.SubTitle}>Wifi</Text>
             </Ripple>
-
-            <Ripple
-              style={styles.WhiteBox}
-              onPress={() => {
-                navigation.navigate('Phone', { items });
-              }}>
-              <View>
-                <Feather name="phone-call" size={30} color="#04009A" />
-              </View>
-              <Text style={styles.SubTitle}>Phone</Text>
-            </Ripple>
-
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {

@@ -170,7 +170,7 @@ export const MyStuffItem = props => {
             <View>
               <Image
                 source={{ uri: FullPath }}
-                // resizeMode="cover"
+                resizeMode="contain"
                 style={styles.similarmainimg}
                 onError={(e) => {
                   e.target.onerror = null
@@ -551,7 +551,7 @@ const styles = StyleSheet.create({
   similarmainimg: {
     width: 140,
     marginHorizontal: 13,
-    borderRadius: 5,
+    // borderRadius: 5,
     height: 140,
     marginBottom: 5,
   },

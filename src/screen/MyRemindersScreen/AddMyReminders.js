@@ -386,11 +386,18 @@ const AddMyReminders = ({ navigation, route }) => {
             {ReminderID === null || ReminderID === undefined || ReminderID === "" ?
               <View style={{ alignItems: 'center' }} >
                 <View style={styles.dealImagecontainer}>
-                  <Image
-                    resizeMode='contain'
-                    source={{ uri: baseURL + ProductImage }}
-                    style={styles.dealImage}
-                  />
+                  {ProductImage !== null && ProductImage !== undefined && ProductImage !== "" ?
+                    <Image
+                      resizeMode='contain'
+                      source={{ uri: baseURL + ProductImage }}
+                      style={styles.dealImage}
+                    />
+                    : <Image
+                      resizeMode='contain'
+                      source={require("../../assets/Images/noproduct.jpg")}
+                      style={styles.dealImage}
+                    />
+                  }
                 </View>
                 <Text style={styles.prodname}>{Productname}</Text>
               </View>
@@ -398,14 +405,19 @@ const AddMyReminders = ({ navigation, route }) => {
               <View
                 style={{
                   alignItems: 'center',
-                  justifyContent: 'center',
-                  alignSelf: 'center',
                 }}>
                 <View style={styles.dealImagecontainer}>
-                  <Image
-                    source={{ uri: config.contentUrl.concat("", ReminderDetails?.articleProductDetail?.articlePics) }}
-                    style={styles.dealImage}
-                  />
+                  {ReminderDetails?.articleProductDetail?.articlePics !== null && ReminderDetails?.articleProductDetail?.articlePics !== undefined && ReminderDetails?.articleProductDetail?.articlePics !== "" ?
+                    <Image
+                      source={{ uri: config.contentUrl.concat("", ReminderDetails?.articleProductDetail?.articlePics) }}
+                      style={styles.dealImage}
+                    />
+                    : <Image
+                      resizeMode='contain'
+                      source={require("../../assets/Images/noproduct.jpg")}
+                      style={styles.dealImage}
+                    />
+                  }
                 </View>
                 <Text style={styles.prodname}>{ReminderDetails?.articleProductDetail?.articleName}</Text>
               </View>

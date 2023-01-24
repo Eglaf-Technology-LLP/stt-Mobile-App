@@ -215,10 +215,10 @@ const PersonalScan_Details = ({ route }) => {
                                     <View style={styles.linkcontainer}>
                                         <View style={{ alignItems: 'center' }} >
                                             <View style={styles.dealImagecontainer}>
-                                                {PersonalDetails?.ownerImage !== null && PersonalDetails?.ownerImage !== undefined && PersonalDetails?.ownerImage !== "" ?
+                                                {PersonalDetails?.imagePath !== null && PersonalDetails?.imagePath !== undefined && PersonalDetails?.imagePath !== "" ?
                                                     <Image
                                                         // source={require('../assets/Images/Product/prod-1.png')}
-                                                        source={{ uri: baceurl + PersonalDetails?.ownerImage }}
+                                                        source={{ uri: baseURL + PersonalDetails?.imagePath }}
                                                         style={styles.dealImage}
                                                     />
                                                     : <Image
@@ -487,8 +487,9 @@ const styles = StyleSheet.create({
         marginHorizontal: 7,
     },
     dealImage: {
-        height: 90,
-        width: 80,
+        height: 140,
+        width: 140,
+        borderRadius:5
     },
     dealImagecontainer: {
         height: 150,

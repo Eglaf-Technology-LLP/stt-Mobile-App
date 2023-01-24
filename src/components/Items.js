@@ -63,35 +63,34 @@ export const OnlineProductItem = props => {
 };
 export const ProductItem = props => {
   const navigation = useNavigation();
-  const { item, onPressProduct } = props;
+  const { item, onPressProduct, width } = props;
 
   //   const backButtonClick = () => {
   //         navigation.goBack()
   //     }
 
   return (
-    <View style={styles.container2}>
-      <Pressable onPress={() => { onPressProduct(item.relatedproductID) }}>
-        <View style={styles.dataripple2}>
-          <View style={styles.similarSubBox2}>
-            <View style={styles.imageView}>
-              <Image
-                // source={item.image}
-                source={{ uri: config.contentUrl.concat("", item.relatedproductImage) }}
-                resizeMode="cover"
-                style={styles.similarmainimg}
-              />
-            </View>
-            <Text style={styles.similarItemText}>{item.relatedproductName}</Text>
-            <View style={styles.OldPriceTag}>
-              <Text style={styles.OldPrice}>{item.relatedproductRegularPrice} {item.currencySymbol}</Text>
-              <Text style={styles.similarItemPrice}>{item.relatedproductSellPrice} {item.currencySymbol}</Text>
-            </View>
-            {/* <Text style={styles.similarItemDiscount}>{item.Discount} Off</Text> */}
+
+    <Pressable style={[styles.dataripple2, { width: width ? width : 140, }]} onPress={() => { onPressProduct(item.relatedproductID) }}>
+      <View >
+        <View style={styles.similarSubBox2}>
+          <View style={styles.imageView}>
+            <Image
+              // source={item.image}
+              source={{ uri: config.contentUrl.concat("", item.relatedproductImage) }}
+              resizeMode="cover"
+              style={styles.similarmainimg}
+            />
           </View>
+          <Text style={styles.similarItemText}>{item.relatedproductName}</Text>
+          <View style={styles.OldPriceTag}>
+            <Text style={styles.OldPrice}>{item.relatedproductRegularPrice} {item.currencySymbol}</Text>
+            <Text style={styles.similarItemPrice}>{item.relatedproductSellPrice} {item.currencySymbol}</Text>
+          </View>
+          {/* <Text style={styles.similarItemDiscount}>{item.Discount} Off</Text> */}
         </View>
-      </Pressable>
-    </View>
+      </View>
+    </Pressable>
   );
 };
 export const Qrcodeitem = props => {
@@ -480,11 +479,8 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     paddingTop: 10,
     paddingBottom: 5,
-    width: 140,
-
-    alignItems: 'flex-start',
+    alignItems: 'center',
     flexDirection: 'column',
-    justifyContent: 'flex-start',
   },
 
   container: {
@@ -514,7 +510,7 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     height: 120,
     marginBottom: 5,
-    resizeMode: 'contain'
+    alignSelf: 'center'
   },
   similarItemText: {
     marginHorizontal: 10,

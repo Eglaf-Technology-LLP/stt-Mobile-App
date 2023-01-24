@@ -26,7 +26,7 @@ import MainStyle from '../Style/Styles';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
-import { SavedProductItem, MyStuffItem } from '../components/SavedProductItem';
+import { SavedProductItem, M0yStuffItem } from '../components/SavedProductItem';
 import Fabbutton from '../components/Fabbutton';
 import Loader from '../components/Loader';
 import { Badge, Snackbar } from 'react-native-paper';
@@ -90,7 +90,9 @@ const RelatedProduct = ({ route }) => {
     }
     const onCardClick = (ProductID) => {
         // setProductID(Id);
-        navigation.navigate('Product_Detail', { ProductID });
+        console.log("ProductID=>", ProductID)
+        navigation.navigate('Product_Detail', { ProductID })
+        // navigation.navigate('Product_Detail', { ProductID });
     };
     return (
         <SafeAreaView style={MainStyle.safeAreaView}>
@@ -111,10 +113,10 @@ const RelatedProduct = ({ route }) => {
                     },
                 }}
                 pinnedSuggestions={[]}
-                onHide={()=>{
+                onHide={() => {
                     let ProductDataobj = [...ProductListData]
                     setProductList(ProductDataobj)
-                  }}
+                }}
                 onClear={() => {
                     console.log(`Clearing input!`);
                     let ProductDataobj = [...ProductListData]
@@ -175,13 +177,15 @@ const RelatedProduct = ({ route }) => {
                             keyExtractor={({ item }, index) => index.toString()}
                         /> */}
                         <FlatList
-                            horizontal={true}
-                            showsVerticalScrollIndicator={true}
-                            showsHorizontalScrollIndicator={true}
+                            horizontal={false}
+                            numColumns={2}
+                            showsVerticalScrollIndicator={false}
+                            showsHorizontalScrollIndicator={false}
                             keyboardDismissMode={'on-drag'}
                             data={relatedProductData}
+                            columnWrapperStyle={styles.row}
                             renderItem={({ item }) => (
-                                <ProductItem item={item} onPressProduct={onCardClick} />
+                                <ProductItem item={item} onPressProduct={onCardClick} width={'48%'} />
                             )}
                             keyExtractor={({ item }, index) => index.toString()}
                         />
@@ -553,7 +557,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'white',
         alignItems: 'center',
         justifyContent: 'center',
-      ...Shadow,
+        ...Shadow,
         paddingLeft: 10,
         paddingRight: 10,
         paddingVertical: 10,

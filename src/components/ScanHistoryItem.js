@@ -183,7 +183,7 @@ export const ScanOfflineHistoryItem = props => {
 
             <View style={styles.name}>
                 <Text style={styles.title}>{item.HistoryName}</Text>
-                <Text style={styles.subtext}>{moment(item?.createdDate).format('DD-MM-YYYY')} {moment(item?.createdDate).format('hh:mm A')} {item.Url}</Text>
+                <Text numberOfLines={5} style={styles.subtext}>{moment(item?.createdDate).format('DD-MM-YYYY')} {moment(item?.createdDate).format('hh:mm A')} {item.Url}</Text>
             </View>
             <View style={styles.heartcontainer}>
             </View>

@@ -34,7 +34,7 @@ export const Notificationitem = props => {
     return (
         <Pressable
             onPress={() => { onPressMessage(item) }}
-            style={[styles.Notifi_Main_View, {backgroundColor: item.chatMessageDetail.isRead === true ? 'white' : 'lightblue'}]}>
+            style={[styles.Notifi_Main_View, { backgroundColor: item.chatMessageDetail._id !== null ? item.chatMessageDetail.isRead === false ? 'lightblue' : 'white' : 'white' }]}>
             <View style={styles.Notifi_Content}>
                 <View style={styles.Left_View}>
                     {

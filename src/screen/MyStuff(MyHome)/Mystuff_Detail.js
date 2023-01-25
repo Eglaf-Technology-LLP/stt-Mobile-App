@@ -79,7 +79,6 @@ const Mystuff_Detail = ({ route }) => {
     const [SnackbarMessage, setSnackbarMessage] = useState('');
     const [isRefresh, SetIsRefresh] = useState(false)
     const [Qrcodetypedata, setQrcodetypedata] = useState([]);
-    console.log("setQrcodetypedata", Qrcodetypedata)
     const [ProductDetails, setProductDetails] = useState(null)
     const [viewLoading, setViewLoading] = useState(false);
     const [hidePass, setHidePass] = useState(true);
@@ -132,7 +131,6 @@ const Mystuff_Detail = ({ route }) => {
         marginHorizontal: 30,
         borderRadius: 10,
     };
-
     const GetQrcodestring = (PID) => {
         if (user !== null && user !== "" && user !== undefined) {
             if (PID !== null && PID !== undefined && PID !== "") {
@@ -277,7 +275,9 @@ const Mystuff_Detail = ({ route }) => {
                     .then((res) => {
                         console.log("resStuffDetalis=>", res.data)
                         setProductDetails(res.data)
-                        getproductID(res.data?.oldScanURL)
+                        if (res.data.oldScanURL !== null) {
+                            getproductID(res.data?.oldScanURL)
+                        }
                         SetIsRefresh(false)
                         setViewLoading(false);
 
@@ -398,14 +398,6 @@ const Mystuff_Detail = ({ route }) => {
                 ToastAndroid.show("DownLoad SuccessFully", ToastAndroid.LONG);
             });
     }
-    // const onOpen = (item) => {
-    //     if (item.slice(0, 4) === 'http') {
-    //         Linking.openURL(item);
-    //     }
-    //     else {
-    //         Linking.openURL("https://" + item)
-    //     }
-    // }
     const onOpen = (Url) => {
         if (mapID !== null && mapID !== undefined && mapID !== "") {
             if (productID !== null && productID !== "" && productID !== undefined) {
@@ -414,16 +406,23 @@ const Mystuff_Detail = ({ route }) => {
                 let url = Url
                 console.log("ProductID=>302", ProductID)
                 console.log("combinationID=>325", combinationID)
+                // setProductDetails("")
+                // setproductID("")
+                toggleModal()
                 navigation.navigate('Product_Detail', { ProductID, combinationID, url })
             }
             else {
                 let ProductID = null;
                 let url = Url
                 let combinationID = CombinationID;
+                // setProductDetails("")
+                // setproductID("")
+                toggleModal()
                 navigation.navigate('Product_Detail', { ProductID, combinationID, url })
             }
         }
         else {
+            toggleModal()
             if (Url.slice(0, 4) === 'http') {
                 Linking.openURL(Url);
             }
@@ -449,9 +448,15 @@ const Mystuff_Detail = ({ route }) => {
             let isMobileApp = "true"
             console.log("ProductID=>302", ProductID)
             console.log("combinationID=>325", combinationID)
+            // setProductDetails("")
+            // setproductID("")
+            // setCombinationID('')
+            // setMapId('')
+            toggleModal()
             navigation.navigate('Product_Detail', { ProductID, combinationID, url, isMobileApp })
         }
         else {
+            toggleModal()
             if (Url.slice(0, 4) === 'http') {
                 Linking.openURL(Url);
             }
@@ -1106,9 +1111,6 @@ const styles = StyleSheet.create({
 
         borderRadius: 10,
     },
-    // modaltext: {
-    //     padding: 10,
-    // },
     modalheader: {
         // backgroundColor: Color.gray,
         paddingHorizontal: 6,
@@ -1373,8 +1375,8 @@ const styles = StyleSheet.create({
         marginVertical: 12,
     },
     dealImage: {
-        width: 270,
-        height: '98%',
+        height: 270,
+        width: '98%',
         marginTop: 0,
         alignSelf: 'center',
         justifyContent: 'center',

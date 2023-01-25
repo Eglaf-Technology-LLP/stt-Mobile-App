@@ -87,8 +87,17 @@ const EditProfile = ({ route, navigation }) => {
     setProfileEmail(e);
   }
   const onchangeContactNumber = (e) => {
-    setContactNumber(e);
     setContactNumberError('')
+    // const reg = /^[0]?[789]\d{9}$/;
+    let reg = /^[0-9]+$/;
+    if (reg.test(e) === false) {
+      setContactNumberError("Please Enter Valid Number")
+      setContactNumber(e)
+    }
+    else {
+      setContactNumber(e);
+    }
+    // setContactNumber(e);
   }
   const hideDatePicker = () => {
     setDatePickerVisibility(false);
@@ -363,7 +372,7 @@ const EditProfile = ({ route, navigation }) => {
             <Text style={styles.labelInput}>First Name </Text>
             <TextInput
               maxLength={30}
-              placeholder="Enter your First Name"
+              placeholder="Please Enter Your First Name"
               style={styles.Textbox}
               value={ProfilefName}
               onChangeText={(e) => { onchangeProfilefName(e) }}
@@ -375,7 +384,7 @@ const EditProfile = ({ route, navigation }) => {
             <Text style={styles.labelInput}>Last Name</Text>
             <TextInput
               maxLength={30}
-              placeholder="Enter your Last Name"
+              placeholder="Please Enter Your Last Name"
               style={styles.Textbox}
               value={ProfilelName}
               onChangeText={(e) => { onchangeProfilelName(e) }}
@@ -414,7 +423,7 @@ const EditProfile = ({ route, navigation }) => {
           </View>
           <View styles={styles.ColInput}>
             <Text style={styles.labelInput}>Email</Text>
-            <TextInput placeholder="Enter your Email"
+            <TextInput placeholder="Please Enter Your Email"
               style={styles.Textbox}
               editable={false}
               value={ProfileEmail}
@@ -469,8 +478,8 @@ const EditProfile = ({ route, navigation }) => {
           <View styles={styles.ColInput}>
             <Text style={styles.labelInput}>Phone Number</Text>
             <TextInput
-              maxLength={12}
-              placeholder="Enter your Phone Number"
+              maxLength={10}
+              placeholder="Please Enter Contact Number"
               style={styles.Textbox}
               value={ContactNumber}
               // keyboardType = 'phone-pad'

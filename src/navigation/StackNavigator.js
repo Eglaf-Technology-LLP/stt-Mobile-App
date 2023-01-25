@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
 });
 export const MyHomeStackScreen = ({ navigation }) => {
   const { user, auth0Tokeninfo, openFirstPage } = useSelector(state => state.userReducer);
-  console.log("openFirstPage=>", openFirstPage)
+  // console.log("openFirstPage=>", openFirstPage)
   React.useEffect(
     () => {
       navigation.addListener('beforeRemove', (e) => {

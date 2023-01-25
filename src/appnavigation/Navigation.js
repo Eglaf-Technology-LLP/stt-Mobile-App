@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
 // create a component
 const Alldrawerscreen = ({ navigation }) => {
     const { user, auth0User, openFirstPage } = useSelector(state => state.userReducer);
-    console.log("openFirstPage=>hellloooooo", openFirstPage)
+    // console.log("openFirstPage=>hellloooooo", openFirstPage)
     React.useEffect(
         () => {
             CheckToken()

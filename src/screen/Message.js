@@ -30,26 +30,27 @@ import { useSelector } from 'react-redux'
 import { useNavigation } from '@react-navigation/native';
 import MainTabScreen from '../appnavigation/MainTabScreen';
 import { Height } from '../components/Height';
+import Modal from 'react-native-modal';
 import { getallchatlist, getallchatmessage, createchat, clearChat, isReadMessege } from '../app/Api/ChatApi/api';
 import { baseURL } from "../../config";
+import { deletemystuff, getMystuffByID } from '../app/Api/MyStuffApi/api';
+import { getQrcodestring, getProductarticleCombination } from '../app/Api/ScanHistoryApi/api';
 import Loader from '../components/Loader';
+// import {
+//     LeftIconButton,
+//     RoundIconButton,
+// } from '../components/Button';
 // components
 import { LeftIconButton } from '../components/Button';
 import moment from 'moment';
 import { Provider } from 'react-native-paper';
-// import { LogBox , AppState } from "react-native";
 const Message = ({ route }) => {
-    const { roomId, targetID } = route.params;
-    console.log("trgetId=>", targetID)
+    const [roomId, setroomId] = useState(route.params.roomId)
+    const [targetID, settargetID] = useState(route.params.targetID)
     const navigation = useNavigation();
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
     const [interval, setintervalobj] = React.useState(null);
-    // useEffect(() => {
-    //     const subscription = AppState.addEvenListener('change', ()=>{})
-    //     return () => {
-    //       subscription.remove()
-    //     }
-    //    }, [])
+    const [isModalVisible, setModalVisible] = useState(false);
     useEffect(() => {
         Getchatlistbyroomid();
         console.log("roomId", roomId)
@@ -60,7 +61,6 @@ const Message = ({ route }) => {
                 Getchatlistbyroomid();
                 isReadMessege(user?.id, roomId, auth0Tokeninfo?.accessToken)
                     .then((res) => {
-                        console.log("resProductchatdata", res.data)
                     })
                     .catch((err) => { })
             }, 1000);
@@ -71,16 +71,15 @@ const Message = ({ route }) => {
     const [Productchat, setProductchat] = useState([]);
     const [Allchatmessage, setAllchatmessage] = useState([]);
     const [clearchat, setClearChat] = useState('');
-    console.log("Clearchat", clearchat)
     const [refreshing, setRefreshing] = React.useState(false);
     const [viewLoading, setViewLoading] = useState(false);
     const [description, setdescription] = useState('')
     const [descriptionError, setdescriptionError] = useState('')
-
-
+    const [ProductDetails, setProductDetails] = useState(null)
+    const [CombinationID, setCombinationID] = React.useState(null);
+    const [productID, setproductID] = React.useState(null);
+    const [mapID, setMapId] = useState(null)
     const scrollViewRef = useRef();
-    // const [contentChange, setcontentChange] = useState('')
-
     const backButtonClick = () => {
         clearInterval(interval);
         navigation.goBack()
@@ -106,44 +105,46 @@ const Message = ({ route }) => {
         touchableRef,
         popoverAnchorRect,
     } = usePopover();
+    const toggleModal = () => {
+        setModalVisible(!isModalVisible);
+    };
+    const GetProductDetlis = (ProductIDObj) => {
+        console.log("ProductIDObj", ProductIDObj)
+        if (ProductIDObj != null && ProductIDObj != "" && ProductIDObj != "undefined") {
+            setViewLoading(true);
+            if (user !== null && user !== "" && user !== undefined) {
+                console.log("user=>", user?.id)
+                getMystuffByID(user?.id, ProductIDObj, auth0Tokeninfo?.accessToken)
+                    .then((res) => {
+                        console.log("resStuffDetalis=>", res.data)
+                        setProductDetails(res.data)
+                        closePopover();
+                        toggleModal()
+                        setViewLoading(false);
+
+                    })
+                    .catch((err) => {
+                        console.log(err)
+                    })
+            }
+            else {
+                setViewLoading(false);
+            }
+        }
+
+    }
     const Getchatlistbyroomid = async () => {
-        // setcontentChange('')
         if (user !== null && user !== "" && user !== undefined) {
-            // setViewLoading(true);
             await getallchatmessage(user?.id, roomId, auth0Tokeninfo?.accessToken)
                 .then((res) => {
-                    console.log("resProductchat", res.data)
                     let Data = res.data?.chatList?.sort((a, b) => Date.parse(a?.createdDate) - Date.parse(b?.createdDate))
                     setProductchat(res.data)
-                    console.log("chat data =", Data)
                     setAllchatmessage(Data)
                     if (Data.length > 0) {
                         Data.map((item) => (
-                            console.log("item=>", item),
                             setClearChat(item)
                         ))
                     }
-                    console.log("resProductchat After date", Data)
-                    setViewLoading(false);
-                    setRefreshing(false)
-                    let temp = [];
-                    // if (Data !== null && Data !== undefined) {
-                    //     Data.map((item) => {
-                    //         const messageModel = {
-                    //             _id: res.data.?_id,
-                    //             text: item.message,
-                    //             createdAt: item.createdDate,
-                    //             user: {
-                    //                 _id: item.fromUserID,
-                    //                 email: email,
-                    //                 // avatar: config.contentUrl + oppositeUserId?.imagePath
-
-                    //             }
-                    //         }
-                    //         temp.push(messageModel)
-                    //     })
-                    // }
-                    // setAllchatmessage(temp)
                 })
                 .catch((err) => {
                     setProductchat([])
@@ -168,7 +169,7 @@ const Message = ({ route }) => {
                 "fromUserCompanyId": user?.id,
                 "toUserCompanyId": Productchat?.toUserCompanyDetail?._id,
                 "description": description,
-                "isRead": false,
+                // "isRead": true,
                 "createdBy": user?.id,
                 "updatedBy": user?.id,
                 "createdDate": new Date(),
@@ -193,7 +194,7 @@ const Message = ({ route }) => {
         }
     }
     const ScrollViewChanges = () => {
-        setcontentChange(() => scrollViewRef.current.scrollToEnd({ animated: true }))
+        setcontentChange(() => scrollViewRef.current.scrollToEnd({ animated: false }))
     }
     const ClearChat = async (roomID) => {
         console.log('chatId=>', roomID)
@@ -219,6 +220,39 @@ const Message = ({ route }) => {
             setViewLoading(false);
             setRefreshing(false)
         }
+    }
+    const onOpen = (ProductID) => {
+        clearInterval(interval)
+        toggleModal()
+        navigation.navigate('Product_Detail', { ProductID })
+        // if (mapID !== null && mapID !== undefined && mapID !== "") {
+        //     if (productID !== null && productID !== "" && productID !== undefined) {
+        //         let ProductID = productID;
+        //         let combinationID = CombinationID;
+        //         let url = Url
+        //         console.log("ProductID=>302", ProductID)
+        //         console.log("combinationID=>325", combinationID)
+        //         // setProductDetails("")
+        //         // setproductID("")
+        //         navigation.navigate('Product_Detail', { ProductID, combinationID, url })
+        //     }
+        //     else {
+        //         let ProductID = null;
+        //         let url = Url
+        //         let combinationID = CombinationID;
+        //         // setProductDetails("")
+        //         // setproductID("")
+        //         navigation.navigate('Product_Detail', { ProductID, combinationID, url })
+        //     }
+        // }
+        // else {
+        //     if (Url.slice(0, 4) === 'http') {
+        //         Linking.openURL(Url);
+        //     }
+        //     else {
+        //         Linking.openURL("https://" + Url)
+        //     }
+        // }
     }
     return (
         <Provider>
@@ -278,8 +312,10 @@ const Message = ({ route }) => {
                             <View style={styles.flex5}>
                                 <TouchableOpacity style={styles.iconcontainer}
                                     onPress={() => {
-                                        closePopover();
-                                        infopage(targetID);
+
+                                        // infopage(targetID);
+                                        // toggleModal()
+                                        GetProductDetlis(targetID)
                                     }}>
                                     <AntDesign name="infocirlce" size={18} color={Color.black} />
                                     <Text style={[styles.text, { color: Color.black },]}>Info</Text>
@@ -297,10 +333,8 @@ const Message = ({ route }) => {
                     </View>
                 </View>
                 <ScrollView
-
                     ref={scrollViewRef}
-                    // onContentSizeChange={contentChange}
-                    onContentSizeChange={() => scrollViewRef.current.scrollToEnd({ animated: true })}
+                    onContentSizeChange={() => scrollViewRef.current.scrollToEnd({ animated: false })}
                 >
                     {Allchatmessage.length > 0 && !viewLoading ?
                         Allchatmessage.map((item, i) => (
@@ -311,9 +345,6 @@ const Message = ({ route }) => {
                                     item.fromUserCompanyId !== user?.id ?
                                         <View style={styles.alignstart}>
                                             <View style={styles.leftMessage} >
-                                                {/* <Text style={styles.msgfontsize}>
-                                                    {item.description}
-                                                </Text> */}
                                                 {(item.description.split('.').length - 1) === 0 ?
                                                     <Text style={styles.msgfontsize} selectable>
                                                         {item.description}
@@ -371,6 +402,51 @@ const Message = ({ route }) => {
                         <Ionicons name="send" size={20} color={Color.white} />
                     </Ripple>
                 </View>
+                <Modal isVisible={isModalVisible}>
+                    <View style={styles.containerStyle}>
+                        <View style={styles.modalheader}>
+                            <View style={styles.closeicon}>
+                                <AntDesign
+                                    name="closecircle"
+                                    size={22}
+                                    color={Color.red}
+                                    onPress={toggleModal}
+                                />
+                            </View>
+                        </View>
+                        <View style={styles.modalcontant}>
+                            {ProductDetails?.articleImage.length > 0 ?
+                                <View style={styles.slide1}>
+                                    <Image
+                                        resizeMode='contain'
+                                        source={{ uri: baseURL + (ProductDetails?.articleImage[0]).filePath }}
+                                        style={styles.dealImage}
+                                    />
+                                </View>
+                                :
+                                <View style={styles.ProductImageContainer}>
+                                    <Image
+                                        resizeMode='contain'
+                                        source={require("../assets/Images/noproduct.jpg")}
+                                        style={styles.dealImage}
+                                    />
+                                </View>
+                            }
+                            <Text style={styles.ContentTitle}>{ProductDetails?.articleName ? ProductDetails?.articleName : "N/A"}</Text>
+                            <View style={styles.buttonContainer3}>
+                                <LeftIconButton
+                                    // onPress={() => { onOpen(ProductDetails?.oldScanURL) }}
+                                    onPress={() => { onOpen(ProductDetails._id) }}
+                                    showLoader={false}
+                                    title={'Product Details'}
+                                    // icon={'folderopen'}
+                                    color={Color.white}
+                                    backgroundColor={Color.green}
+                                />
+                            </View>
+                        </View>
+                    </View>
+                </Modal>
                 <Height height={50} />
                 <MainTabScreen active='home' />
             </SafeAreaView>
@@ -558,6 +634,48 @@ const styles = StyleSheet.create({
         paddingVertical: 8,
         paddingRight: 15,
     },
+    containerStyle: {
+        backgroundColor: 'white',
+
+        borderRadius: 10,
+    },
+    modalheader: {
+        // backgroundColor: Color.gray,
+        paddingHorizontal: 6,
+        paddingVertical: 20,
+        borderTopLeftRadius: 10,
+        borderTopRightRadius: 10,
+        alignItems: 'center',
+    },
+    modalcontant: {
+        alignItems: 'center',
+
+    },
+    buttonContainer3: {
+        marginVertical: 10,
+    },
+    closeicon: {
+        position: 'absolute',
+        right: 8,
+        top: 8,
+    },
+    dealImage: {
+        width: 240,
+        height: 240,
+        alignSelf: 'center',
+        justifyContent: 'center',
+        overflow: 'hidden',
+        // borderRadius:20
+    },
+    slide1: {
+        width: 240,
+        height: 240,
+        borderRadius: 20,
+        marginVertical: 10,
+    },
+    prodname: {
+
+    }
 
 });
 export default Message;

@@ -607,7 +607,12 @@ const AddNew = ({ route }) => {
                     "warrantyExpiryDate": new Date(finalStuffExpiryDate),
                     "qrCodeContent": Content,
                     "oldScanURL": Url,
-                    "addedDate": finalAddedDate
+                    "addedDate": finalAddedDate,
+                    "isArticleImageDisplay": true,
+                    "isNameAndCatDisplay": true,
+                    "isPriceDisplay": true,
+                    "isArticleChatDisplay": false,
+                    "isRelatedProductDisplay": false
                     // "isArticleSegmentDisplay": true,
                     // "isArticleSegmentImageDisplay": true,
                     // "isArticleSegmentDescriptionDisplay": true,
@@ -760,7 +765,12 @@ const AddNew = ({ route }) => {
                 "isAlarmSet": ProductDetails.isAlarmSet,
                 "qrCodeContent": Content,
                 "oldScanURL": Url,
-                "addedDate": finalAddedDate
+                "addedDate": finalAddedDate,
+                "isArticleImageDisplay": true,
+                "isArticleChatDisplay": false,
+                "isNameAndCatDisplay": true,
+                "isPriceDisplay": true,
+                "isRelatedProductDisplay": false
                 // "isArticleChatDisplay": true,
                 // "isArticleDescriptionDisplay": true,
                 // "isArticleDistanceDisplay": true,
@@ -774,11 +784,11 @@ const AddNew = ({ route }) => {
                 // "isDeleted": false,
                 // "isEnableMadeIndisplay": true,
                 // 'isLabelDisplay': true,
-                // "isNameAndCatDisplay": true,
-                // "isPriceDisplay": true,
+
                 // "isProduct": true,
                 // "isPublished": true,
-                // "isRelatedProductDisplay": true,
+                // "isRelatedProductDisplay": false,
+                // "isArticleChatDisplay": false,
                 // "isSKUDisplay": true,
                 // "isShortDescriptionDisplay": true,
                 // "isSizeTabelDisplay": true,

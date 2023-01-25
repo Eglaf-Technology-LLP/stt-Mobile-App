@@ -19,7 +19,7 @@ const MainTabScreen = props => {
   const { active } = props;
   // const [tabselection, setTabselection] = useState(1);
   const { user, auth0Tokeninfo, openFirstPage } = useSelector(state => state.userReducer);
-  console.log("openFirstPage=>", openFirstPage)
+  // console.log("openFirstPage=>", openFirstPage)
   const [keyboardStatus, setKeyboardStatus] = useState(false);
 
   useEffect(() => {

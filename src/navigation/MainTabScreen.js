@@ -21,7 +21,7 @@ const Tab = createMaterialBottomTabNavigator();
 // create a component
 export const MainTabScreen = ({ navigation }) => {
   const { user, auth0Tokeninfo, openFirstPage } = useSelector(state => state.userReducer);
-  console.log("openFirstPage=>", openFirstPage)
+  // console.log("openFirstPage=>", openFirstPage)
   return (
     <Tab.Navigator
       initialRouteName={

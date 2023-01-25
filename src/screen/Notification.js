@@ -178,8 +178,8 @@ const Notification = ({ route }) => {
                                         GotoMessage(item);
                                     }}
                                     ondeletepress={(item) => {
-                                        showModal(item?.chatMessageDetail);
-                                        console.log("item=>", item)
+                                        showModal(item);
+                                        console.log("itemk;lfdjbn=>", item)
                                     }} />
                             )}
                             keyExtractor={({ item }, index) => index.toString()}

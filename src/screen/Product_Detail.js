@@ -1668,31 +1668,21 @@ const Product_Detail = ({ navigation, route }) => {
                   <View style={styles.TopContent}>
                     <View style={styles.row}>
                       <View style={styles.maintitlecontainer}>
-
                         <Text style={styles.maintitle}>{ProductDetails?.articleName}</Text>
-                        <View style={styles.row}>
-                          <Text style={styles.pricevalue}> {ProductDetails?.currencyDetail?.otherName} {ProductDetails?.regularPrice}</Text>
-                          <Text style={styles.pricevalueSell}> {ProductDetails?.currencyDetail?.otherName} {ProductDetails?.sellPrice}</Text>
-                        </View>
+                        <Text style={styles.pricevalueSell}> {ProductDetails?.currencyDetail?.otherName} {ProductDetails?.sellPrice}</Text>
                       </View>
-                      <TouchableOpacity>
-                        <View style={styles.logoWrapper}>
-                          <Image
-                            source={{ uri: baseURL + ProductDetails?.productLogoPath }}
-                            style={styles.compLogoImg}
-                          />
-                        </View>
-                      </TouchableOpacity>
+                      {/* <TouchableOpacity> */}
+                      <View style={styles.logoWrapper}>
+                        <Image
+                          source={{ uri: baseURL + ProductDetails?.productLogoPath }}
+                          style={styles.compLogoImg}
+                        />
+                      </View>
+                      {/* </TouchableOpacity> */}
                     </View>
                   </View>
-                  <View style={styles.shortDescriptionContainer}>
+                  <View style={styles.RemarkContainer}>
                     {ProductDetails?.remarks !== null && ProductDetails?.shortDescription !== undefined && ProductDetails?.shortDescription !== "" ?
-                      // <RenderHtml
-                      //   contentWidth={contentWidth}
-                      //   // source={{ html: ProductDetails?.shortDescription }}
-                      //   source={{ html: ProductDetails?.remarks }}
-                      // />
-                      // : <Text style={styles.DetailParagraph}></Text>}
                       <View>
                         <Text style={styles.maintitle}>Remarks</Text>
                         <Text style={styles.DetailParagraph}>{ProductDetails?.remarks}</Text>
@@ -2353,7 +2343,7 @@ const styles = StyleSheet.create({
   },
   logoWrapper: {
     borderRadius: 20,
-    width: '30%',
+    width: '25%',
     marginTop: 0,
     marginHorizontal: 10,
   },
@@ -2362,6 +2352,7 @@ const styles = StyleSheet.create({
   },
   maintitlecontainer: {
     width: '75%',
+    marginLeft: 5
   },
   pricevalueSell: {
     color: Color.black,
@@ -2385,7 +2376,7 @@ const styles = StyleSheet.create({
   },
   TopContent: {
     marginTop: SIZES.namemargin,
-    marginHorizontal: 10,
+    marginHorizontal: 15,
   },
   pagemargin: {
     paddingHorizontal: 15,
@@ -2729,6 +2720,14 @@ const styles = StyleSheet.create({
   shortDescriptionContainer: {
     marginHorizontal: 15
   },
+  RemarkContainer:{
+    marginHorizontal: 15,
+    marginVertical:15,
+    borderWidth:1,
+    padding:5,
+    borderColor:'gray',
+    borderRadius:5
+  },
   DocumentContainer: {
     paddingVertical: 15,
     paddingHorizontal: 15,
@@ -2758,7 +2757,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     borderRadius: 6,
     justifyContent: 'space-around',
-    ...Shadow,
+    // ...Shadow,
     fontSize: 14,
     fontFamily: 'Poppins-Medium',
     paddingTop: 10,

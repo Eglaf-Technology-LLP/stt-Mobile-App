@@ -154,7 +154,7 @@ const Profile = ({ route, navigation }) => {
 
             <View style={styles.Textbox}>
               {/* <Text>ZhfpoH OIHJP</Text> */}
-              <Text numberOfLines={2}>{user?.password}</Text>
+              <Text numberOfLines={2}>{user?.password?user?.password:<>*******</>}</Text>
             </View>
           </View>
           <View style={styles.ColInput}>

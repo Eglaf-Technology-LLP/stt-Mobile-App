@@ -112,7 +112,7 @@ const ComplainProduct = ({ route, navigation }) => {
         "fromUserCompanyId": user?.id,
         "toUserCompanyId": ProductDetails?.userCompanyID,
         "description": description,
-        "isRead": false,
+        "isRead": true,
         "createdBy": user?.id,
         "updatedBy": user?.id,
         "createdDate": new Date(),

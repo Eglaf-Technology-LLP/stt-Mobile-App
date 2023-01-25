@@ -313,7 +313,7 @@ export const MyReminderItem = props => {
         </View>
         <View style={{ width: "75%", marginLeft: 20 }}>
           <Text style={styles.subtitle1}>{item?.articleProductDetail?.articleName}</Text>
-          <Text style={styles.subtitle1}>{item?.articleProductDetail.categorydetail.name}/{item?.articleProductDetail.subCategoryDetail.name}</Text>
+          <Text style={styles.subtitletext}>{item?.articleProductDetail.categorydetail.name}/{item?.articleProductDetail.subCategoryDetail.name}</Text>
           <View style={styles.titlebg}>
             <Text style={[styles.subtitle1,{color:Color.white}]}>{item?.name}</Text>
           </View>
@@ -344,7 +344,7 @@ export const MyReminderItem = props => {
 // define your styles
 const styles = StyleSheet.create({
   titlebg: {
-    backgroundColor: Color.ColorBlueBox,
+    backgroundColor: Color.green,
     padding:5,
     alignSelf:'flex-start',
     borderRadius:2, 

@@ -71,12 +71,13 @@ import { Height } from '../components/Height';
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const AddNew = ({ route }) => {
-    const [ProductID, setProductID] = useState(route.params.ProductId);
+    const [ProductID, setProductID] = useState(route.params?.ProductId);
     console.log("setProductIDcdfvfb=>", ProductID)
-    const [OnScanProductDetail, setOnScanProductDetail] = useState(route.params.ProductDetail);
-    const { SID } = route.params;
-    const { Url, UrlName } = route.params;
-    const [Content, setContent] = useState(route.params.Content);
+    const [OnScanProductDetail, setOnScanProductDetail] = useState(route.params?.ProductDetail);
+    const { SID, setSID } = useState(route.params?.SID);
+    const { Url, setURL } = useState(route.params?.Url);
+    const { UrlName, setUrlName } = useState(route.params?.Url);
+    const [Content, setContent] = useState(route.params?.Content);
     console.log("ScanHistoryID", Url)
     console.log("Content", Content)
     console.log("UrlName", SID)
@@ -1127,7 +1128,7 @@ const AddNew = ({ route }) => {
                                     <TextInput
                                         value={StuffName}
                                         onChangeText={(e) => { OnchangStuffName(e) }}
-                                        placeholder="Enter QrCode Name"
+                                        placeholder={Content?.length > 0 || UrlName?.length > 0 ?"Enter QR Code Name":"Enter Product Name"}
                                         style={styles.categorytextbox1}
                                         maxLength={30}
                                     />

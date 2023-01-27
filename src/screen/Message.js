@@ -9,9 +9,10 @@ import {
     Image,
     TouchableOpacity,
     Linking,
-    Platform
+    Platform,
+    ScrollView
 } from 'react-native';
-import { ScrollView } from 'react-native-gesture-handler';
+// import { ScrollView } from 'react-native-gesture-handler';
 // Styles
 import MainStyle from '../Style/Styles';
 // Constants
@@ -51,23 +52,6 @@ const Message = ({ route }) => {
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
     const [interval, setintervalobj] = React.useState(null);
     const [isModalVisible, setModalVisible] = useState(false);
-    useEffect(() => {
-        Getchatlistbyroomid();
-        console.log("roomId", roomId)
-        console.log("targetID", targetID)
-        const unsubscribe = navigation.addListener('focus', () => {
-            setintervalobj(interval)
-            const interval1 = setInterval(() => {
-                Getchatlistbyroomid();
-                isReadMessege(user?.id, roomId, auth0Tokeninfo?.accessToken)
-                    .then((res) => {
-                    })
-                    .catch((err) => { })
-            }, 1000);
-            setintervalobj(interval1)
-        });
-        return () => clearInterval(interval);
-    }, [])
     const [Productchat, setProductchat] = useState([]);
     const [Allchatmessage, setAllchatmessage] = useState([]);
     const [clearchat, setClearChat] = useState('');
@@ -81,13 +65,13 @@ const Message = ({ route }) => {
     const [mapID, setMapId] = useState(null)
     const scrollViewRef = useRef();
     const backButtonClick = () => {
-        clearInterval(interval);
+        // clearInterval(interval);
         navigation.goBack()
 
     }
     const infopage = (ProductID) => {
         console.log('ProductId=>', ProductID)
-        clearInterval(interval);
+        // clearInterval(interval);
         navigation.navigate('Mystuff_Detail', { ProductID });
     }
     const handelurl = (item) => {
@@ -105,6 +89,25 @@ const Message = ({ route }) => {
         touchableRef,
         popoverAnchorRect,
     } = usePopover();
+    useEffect(() => {
+        Getchatlistbyroomid();
+        console.log("roomId", roomId)
+        console.log("targetID", targetID)
+        const unsubscribe = navigation.addListener('focus', () => {
+            Getchatlistbyroomid();
+            // setintervalobj(interval)
+            // const interval1 = setInterval(() => {
+            //     Getchatlistbyroomid();
+            //     isReadMessege(user?.id, roomId, auth0Tokeninfo?.accessToken)
+            //         .then((res) => {
+            //         })
+            //         .catch((err) => { })
+            // }, 1000);
+            // setintervalobj(interval1)
+        });
+        // return () => clearInterval(interval);
+        return unsubscribe();
+    }, [])
     const toggleModal = () => {
         setModalVisible(!isModalVisible);
     };
@@ -131,15 +134,22 @@ const Message = ({ route }) => {
                 setViewLoading(false);
             }
         }
+        else {
+            setViewLoading(false);
+        }
 
     }
     const Getchatlistbyroomid = async () => {
         if (user !== null && user !== "" && user !== undefined) {
             await getallchatmessage(user?.id, roomId, auth0Tokeninfo?.accessToken)
                 .then((res) => {
+                    setViewLoading(false);
                     let Data = res.data?.chatList?.sort((a, b) => Date.parse(a?.createdDate) - Date.parse(b?.createdDate))
                     setProductchat(res.data)
                     setAllchatmessage(Data)
+                    setTimeout(() => {
+                        Getchatlistbyroomid()
+                    }, 1000);
                     if (Data.length > 0) {
                         Data.map((item) => (
                             setClearChat(item)
@@ -150,7 +160,6 @@ const Message = ({ route }) => {
                     setProductchat([])
                     setAllchatmessage([])
                     setViewLoading(false);
-                    setRefreshing(false)
                 })
         }
     }
@@ -194,12 +203,12 @@ const Message = ({ route }) => {
         }
     }
     const ScrollViewChanges = () => {
-        setcontentChange(() => scrollViewRef.current.scrollToEnd({ animated: false }))
+        scrollViewRef.current.scrollToEnd({ animated: false })
     }
     const ClearChat = async (roomID) => {
         console.log('chatId=>', roomID)
         if (roomID !== null && roomID !== undefined && roomID !== "") {
-            setViewLoading(true);
+            // setViewLoading(true);
             await clearChat(user?.id, roomID, auth0Tokeninfo?.accessToken)
                 .then((res) => {
                     console.log("resProductchatDelete", res.data)
@@ -207,22 +216,22 @@ const Message = ({ route }) => {
                         Getchatlistbyroomid();
                     }
                     else {
-                        setRefreshing(false)
+
                         setViewLoading(false);
                     }
                 })
                 .catch((err) => {
                     setViewLoading(false);
-                    setRefreshing(false)
+
                 })
         }
         else {
             setViewLoading(false);
-            setRefreshing(false)
+
         }
     }
     const onOpen = (ProductID) => {
-        clearInterval(interval)
+        // clearInterval(interval)
         toggleModal()
         navigation.navigate('Product_Detail', { ProductID })
         // if (mapID !== null && mapID !== undefined && mapID !== "") {
@@ -258,7 +267,6 @@ const Message = ({ route }) => {
         <Provider>
             <SafeAreaView style={MainStyle.safeAreaView}>
                 <Loader visible={viewLoading} />
-
                 <View style={styles.header}>
                     <View style={{ flex: 1 }}>
                         <View style={styles.Left_View}>
@@ -336,7 +344,7 @@ const Message = ({ route }) => {
                     ref={scrollViewRef}
                     onContentSizeChange={() => scrollViewRef.current.scrollToEnd({ animated: false })}
                 >
-                    {Allchatmessage.length > 0 && !viewLoading ?
+                    {Allchatmessage.length > 0 ?
                         Allchatmessage.map((item, i) => (
                             <View key={i}>
                                 <View style={styles.aligncenter}>

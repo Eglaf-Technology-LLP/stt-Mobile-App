@@ -81,17 +81,24 @@ const Notification = ({ route }) => {
             await isReadMessege(user?.id, item?.roomID, auth0Tokeninfo?.accessToken)
                 .then((res) => {
                     console.log("resProductchatdata", res.data)
+                    setViewLoading(false)
                 })
                 .catch((err) => { })
+            setViewLoading(false)
+        }
+        else {
+            setViewLoading(false)
         }
         console.log("roomitem=", item)
         let roomId = item?.roomID;
         let targetID = item?.chatMessageRoomDetail?.targetID;
         console.log("roomId", roomId)
         if (roomId !== null) {
+            setViewLoading(false)
             navigation.navigate('Message', { roomId: roomId, targetID: targetID });
         }
         else {
+            setViewLoading(false)
             Alert.alert("please contact administrator");
         }
 

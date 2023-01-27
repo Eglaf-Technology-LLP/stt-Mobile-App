@@ -354,7 +354,7 @@ const Mystuff_Detail = ({ route }) => {
         let Images = []
         if (img !== null) {
             for (let index = 0; index < img.length; index++) {
-                if (img[index]?.fileExtension === ".jpg") {
+                if (img[index]?.fileExtension !== ".pdf") {
                     const element = img[index];
                     console.log('imageUrl=>1', element)
                     let Image = { uri: baseURL + element?.filePath }

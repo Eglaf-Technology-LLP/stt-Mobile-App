@@ -152,7 +152,7 @@ const Profile = ({ route, navigation }) => {
           <View style={styles.ColInput}>
             <Text style={styles.labelInput}>Password</Text>
 
-            <View style={styles.Textbox}>
+            <View style={styles.passwordTextbox}>
               {/* <Text>ZhfpoH OIHJP</Text> */}
               <Text numberOfLines={2}>{user?.password?user?.password:<>*******</>}</Text>
             </View>
@@ -254,6 +254,20 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     alignContent: 'center',
     backgroundColor: 'white',
+    borderRadius: 6,
+    ...Shadow,
+    fontSize: 14,
+    fontFamily: 'Poppins-Medium',
+    paddingVertical: 12,
+    width: '55%',
+    color: Color.black,
+  },
+  passwordTextbox: {
+    marginRight: 15,
+    marginVertical: 5,
+    paddingHorizontal: 10,
+    alignContent: 'center',
+    backgroundColor: Color.green,
     borderRadius: 6,
     ...Shadow,
     fontSize: 14,

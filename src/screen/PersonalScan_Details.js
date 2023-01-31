@@ -17,6 +17,7 @@ import MainStyle from '../Style/Styles';
 // iconsList
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Fabbutton from '../components/Fabbutton';
 import { useSelector, useDispatch } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
@@ -133,9 +134,23 @@ const PersonalScan_Details = ({ route }) => {
                         <Ripple style={styles.backarrow} onPress={backButtonClick}>
                             <AntDesign name="arrowleft" size={21} color={Color.black} />
                         </Ripple>
-                        <View style={styles.icontext}>
-                            <Text style={styles.headertext}>Personal Qr Details</Text>
-                        </View>
+                        {PersonalDetails.qrCodeType === "Text" ?
+                            <View style={styles.icontext}>
+                                <Text style={styles.headertext}>Text</Text>
+                            </View>
+                            : PersonalDetails.qrCodeType === "Wifi" ?
+                                <View style={styles.icontext}>
+                                    <Text style={styles.headertext}>Wifi</Text>
+                                </View>
+                                : PersonalDetails.qrCodeType === "Calendar" ?
+                                    <View style={styles.icontext}>
+                                        <Text style={styles.headertext}>Calender Event</Text>
+                                    </View>
+
+                                    : <View style={styles.icontext}>
+                                        <Text style={styles.headertext}>Personal Qr Details</Text>
+                                    </View>
+                        }
                         <View style={{ width: 30, height: 30 }}>
                             <TouchableOpacity></TouchableOpacity>
                         </View>
@@ -150,47 +165,47 @@ const PersonalScan_Details = ({ route }) => {
                             <View style={styles.linkcontainer}>
                                 <View style={styles.row}>
                                     <View style={styles.labelIcon}>
-                                        <Ionicons name="call" size={25} color={Color.lightGray} />
+                                        <MaterialIcons name="event" size={25} color={Color.green} />
                                     </View>
                                     <View style={styles.InputContainer}>
-                                        <Text style={styles.labelInput}>{PersonalDetails?.subject}</Text>
                                         <Text style={styles.remarktext}>Event Name</Text>
+                                        <Text style={styles.labelInput}>{PersonalDetails?.subject}</Text>
                                     </View>
                                 </View>
                                 <View style={styles.row}>
                                     <View style={styles.labelIcon}>
-                                        <Ionicons name="ios-calendar" size={25} color={Color.lightGray} />
+                                    <Ionicons name="ios-calendar" size={25} color={Color.green} />
                                     </View>
                                     <View style={styles.InputContainer}>
-                                        <Text style={styles.labelInput}>{moment(PersonalDetails?.startDate).format('DD-MM-YYYY')}</Text>
                                         <Text style={styles.remarktext}>Start Date</Text>
-                                    </View>
-                                </View>
-                                <View style={styles.row}>
-                                    <View style={styles.labelIcon}>
-                                        <Ionicons name="ios-calendar" size={25} color={Color.lightGray} />
-                                    </View>
-                                    <View style={styles.InputContainer}>
                                         <Text style={styles.labelInput}>{moment(PersonalDetails?.startDate).format('DD-MM-YYYY')}</Text>
+                                    </View>
+                                </View>
+                                <View style={styles.row}>
+                                    <View style={styles.labelIcon}>
+                                        <Ionicons name="ios-calendar" size={25} color={Color.green} />
+                                    </View>
+                                    <View style={styles.InputContainer}>
                                         <Text style={styles.remarktext}>End Date</Text>
+                                        <Text style={styles.labelInput}>{moment(PersonalDetails?.startDate).format('DD-MM-YYYY')}</Text>
                                     </View>
                                 </View>
                                 <View style={styles.row}>
                                     <View style={styles.labelIcon}>
-                                        <Ionicons name="location" size={25} color={Color.lightGray} />
+                                        <Ionicons name="location" size={25} color={Color.green} />
                                     </View>
                                     <View style={styles.InputContainer}>
-                                        <Text style={styles.labelInput}>{PersonalDetails?.location}</Text>
                                         <Text style={styles.remarktext}>Location</Text>
+                                        <Text style={styles.labelInput}>{PersonalDetails?.location}</Text>
                                     </View>
                                 </View>
                                 <View style={styles.row}>
                                     <View style={styles.labelIcon}>
-                                        <Ionicons name="document-text-sharp" size={25} color={Color.lightGray} />
+                                        <Ionicons name="document-text-sharp" size={25} color={Color.green} />
                                     </View>
                                     <View style={styles.InputContainer}>
-                                        <Text style={styles.labelInput}>{PersonalDetails?.desctiption}</Text>
                                         <Text style={styles.remarktext}>Description</Text>
+                                        <Text style={styles.labelInput}>{PersonalDetails?.desctiption}</Text>
                                     </View>
                                 </View>
                             </View>
@@ -205,9 +220,15 @@ const PersonalScan_Details = ({ route }) => {
                                         <Text style={styles.remarktext}>Type</Text>
                                     </View>
                                     <View style={styles.Column}>
-                                        <Text style={styles.labelInput}>
-                                            {PersonalDetails?.password}
-                                        </Text>
+                                        {PersonalDetails.isStatic === true ?
+                                            <Text style={styles.labelInput}>
+                                                {PersonalDetails?.password}
+                                            </Text>
+                                            :
+                                            <Text style={styles.labelInput}>
+                                                ********
+                                            </Text>
+                                        }
                                         <Text style={styles.remarktext}>Password</Text>
                                     </View>
                                 </View>
@@ -371,7 +392,7 @@ const styles = StyleSheet.create({
     labelIcon: {
         width: "20%",
         // color: Color.gray,
-        backgroundColor: Color.gray,
+        backgroundColor: Color.white,
         fontFamily: 'Poppins-Bold',
         marginRight: 15,
         width: 40,
@@ -489,7 +510,7 @@ const styles = StyleSheet.create({
     dealImage: {
         height: 140,
         width: 140,
-        borderRadius:5
+        borderRadius: 5
     },
     dealImagecontainer: {
         height: 150,

@@ -277,8 +277,9 @@ const OfflineScanHistory = ({ navigation }) => {
     const onscanClickScanDetail = (items) => {
         console.log("items-", items)
         let Url = items?.Url;
-        let tep = items
-        navigation.navigate('ScanDetail', { Url, tep });
+        let tep = items;
+        let ScanImage = null
+        navigation.navigate('ScanDetail', { Url, ScanImage, tep });
     }
     const showModalEdit = (items) => {
         console.log("itemsEdit-", items)
@@ -385,7 +386,7 @@ const OfflineScanHistory = ({ navigation }) => {
                 </View>
             </ScrollView>
 
-          
+
             {/* modal */}
             <Modal
                 visible={deletevisible}

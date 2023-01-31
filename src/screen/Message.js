@@ -149,6 +149,10 @@ const Message = ({ route }) => {
                     setAllchatmessage(Data)
                     setTimeout(() => {
                         Getchatlistbyroomid()
+                        isReadMessege(user?.id, roomId, auth0Tokeninfo?.accessToken)
+                            .then((res) => {
+                            })
+                            .catch((err) => { })
                     }, 1000);
                     if (Data.length > 0) {
                         Data.map((item) => (

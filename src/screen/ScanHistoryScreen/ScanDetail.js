@@ -63,7 +63,10 @@ const ScanDetail = ({ route }) => {
     const dispatch = useDispatch();
     const navigation = useNavigation();
     const { user, auth0Tokeninfo, coustomerSetting, OfflineScanHistory } = useSelector(state => state.userReducer);
-    const { Url, ScanImage, tep } = route.params
+    // const { Url, ScanImage, tep } = route.params
+    const [Url, setUrl] = useState(route.params?.Url)
+    const [ScanImage, setScanImage] = useState(route.params?.ScanImage)
+    const [tep, settep] = useState(route.params?.tep)
     const backButtonClick = () => {
         navigation.goBack();
     };

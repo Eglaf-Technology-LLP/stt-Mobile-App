@@ -474,7 +474,7 @@ const Product_Detail = ({ navigation, route }) => {
       });
   }
   const downloadHistorydoc = (url) => {
-    // console.log('fgbdhgUrl', url)
+    console.log('fgbdhgUrlfdgd', url)
     let Url = baseURL + url.filePath
     // console.log("hdgfdskghf", Url)
     const { config, fs } = RNFetchBlob;
@@ -507,7 +507,7 @@ const Product_Detail = ({ navigation, route }) => {
   }
   const Certificatedownload = (url) => {
     console.log('fgbdhgUrl', url)
-    let Url = baseURL + url.documentPath
+    let Url = baseURL + url?.documentPath
     // console.log("hdgfdskghf", Url)
     if ((Url !== null && Url !== undefined && Url !== "") && (url?.name !== null && url?.name !== undefined && url?.name !== "")) {
       const { config, fs } = RNFetchBlob;
@@ -516,23 +516,29 @@ const Product_Detail = ({ navigation, route }) => {
       let options = {
         fileCache: true,
         addAndroidDownloads: {
-          //Related to the Android only
           useDownloadManager: true,
           notification: true,
           mediaScannable: true,
-          path: PictureDir + '/' + url.name,
+          path: PictureDir + '/' + url.name + '.pdf',
           // + Math.floor(date.getTime() + date.getSeconds() / 2),
           description: url.name,
+          //Related to the Android only
+          // useDownloadManager: true,
+          // notification: true,
+          // mediaScannable: true,
+          // path: PictureDir + '/' + url.name,
+          // + Math.floor(date.getTime() + date.getSeconds() / 2),
+          // description: url.name,
         },
       };
-      // ToastAndroid.show("Download Successfully", ToastAndroid.LONG);
+      ToastAndroid.show("Downloading", ToastAndroid.LONG);
       config(options)
         .fetch('GET', Url)
         .then((res) => {
           //Showing alert after successful downloading
           console.log('res -> ', JSON.stringify(res));
           // alert('Report Downloaded Successfully.');
-          ToastAndroid.show("Download Successfully", ToastAndroid.LONG);
+          ToastAndroid.show("Downloading Successfully", ToastAndroid.LONG);
         });
     }
     else {
@@ -1069,7 +1075,7 @@ const Product_Detail = ({ navigation, route }) => {
                   </View> */}
                     <View style={styles.btncontainer}>
                       <HorizontalButton
-                        title={'Add to wallet'}
+                        title={'Save'}
                         height={85}
                         icon={'wallet'}
                         backgroundColor={Color.white}
@@ -1079,7 +1085,7 @@ const Product_Detail = ({ navigation, route }) => {
                     </View>
                     <View style={styles.btncontainer}>
                       <HorizontalButton
-                        title={'Share to anyOne'}
+                        title={'Share'}
                         height={85}
                         icon={sharehidePass ? 'share-variant' : 'share-variant'}
                         backgroundColor={sharehidePass ? Color.white : Color.greybtn}
@@ -1179,7 +1185,7 @@ const Product_Detail = ({ navigation, route }) => {
                                       </View>
                                       : <></>}
                                     <View style={{ paddingBottom: 10 }}>
-                                      {ListDetails.isArticleSegmentVideoDisplay === true ?
+                                      {ListDetails.isArticleSegmentVideoDisplay === true && ListDetails.articleVideoList?.length > 0 ?
                                         <View style={styles.mb10}>
                                           <List.Accordion
                                             title="Know more"
@@ -1283,7 +1289,7 @@ const Product_Detail = ({ navigation, route }) => {
                                           </List.Accordion>
                                         </View>
                                         : <></>}
-                                      {ListDetails.isArticleSegmentDocumentDisplay === true ?
+                                      {ListDetails.isArticleSegmentDocumentDisplay === true && ListDetails.articleDocumentList?.length > 0 ?
                                         <View style={styles.mb10}>
                                           <List.Accordion
                                             title="Read further"
@@ -1323,7 +1329,7 @@ const Product_Detail = ({ navigation, route }) => {
                                           </List.Accordion>
                                         </View>
                                         : <></>}
-                                      {ListDetails.isArticleSegmentWebLinkDisplay === true ?
+                                      {ListDetails.isArticleSegmentWebLinkDisplay === true && ListDetails.articleExternalLinkList?.length > 0 ?
                                         <View style={styles.mb10}>
                                           <List.Accordion
                                             title="Explore further"
@@ -1411,34 +1417,45 @@ const Product_Detail = ({ navigation, route }) => {
                                           color={Color.black}
                                         />
                                       </TouchableOpacity>
-                                      <View>
-                                        <Image
-                                          // source={require('../assets/Images/C3.png')}
-                                          source={{ uri: baseURL + certificateData?._LogoPath }}
-                                          style={styles.CertyImg}
-                                        />
-                                      </View>
+                                      {certificateData?._LogoPath !== null && certificateData?._LogoPath !== undefined && certificateData?._LogoPath !== "" ?
+                                        <View>
+                                          <Image
+                                            // source={require('../assets/Images/C3.png')}
+                                            source={{ uri: baseURL + certificateData?._LogoPath }}
+                                            style={styles.CertyImg}
+                                          />
+                                        </View>
+                                        : <View>
+                                          <Image
+                                            source={require('../assets/Images/NoImages.png')}
+                                            style={styles.CertyImg}
+                                          />
+                                        </View>}
                                       <View style={styles.btnrow}>
-                                        <View style={styles.modalbtn}>
-                                          <LeftIconButton
-                                            showLoader={false}
-                                            onPress={() => Certificatedownload(certificateData)}
-                                            title={'View The Document'}
-                                            icon2={'file-document'}
-                                            color={Color.white}
-                                            backgroundColor={Color.themeblue}
-                                          />
-                                        </View>
-                                        <View style={styles.modalbtn}>
-                                          <LeftIconButton
-                                            showLoader={false}
-                                            onPress={() => handelurl(certificateData?.website)}
-                                            title={'The Visit Certificate'}
-                                            icon2={'earth'}
-                                            color={Color.white}
-                                            backgroundColor={Color.themepink}
-                                          />
-                                        </View>
+                                        {certificateData?.documentPath?.length > 0 ?
+                                          <View style={styles.modalbtn}>
+                                            <LeftIconButton
+                                              showLoader={false}
+                                              onPress={() => Certificatedownload(certificateData)}
+                                              title={'Document'}
+                                              icon2={'file-document'}
+                                              color={Color.white}
+                                              backgroundColor={Color.themeblue}
+                                            />
+                                          </View>
+                                          : <></>}
+                                        {certificateData?.website?.length > 0 ?
+                                          <View style={styles.modalbtn}>
+                                            <LeftIconButton
+                                              showLoader={false}
+                                              onPress={() => handelurl(certificateData?.website)}
+                                              title={'Web site'}
+                                              icon2={'earth'}
+                                              color={Color.white}
+                                              backgroundColor={Color.themepink}
+                                            />
+                                          </View>
+                                          : <></>}
 
                                       </View>
                                     </View>
@@ -2337,7 +2354,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-evenly',
     marginHorizontal: 10,
-    marginBottom: 10,
+    marginVertical: 10,
   },
   btncontainer: {
     width: '21%',

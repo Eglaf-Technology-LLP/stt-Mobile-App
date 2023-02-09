@@ -914,7 +914,7 @@ const Product_Detail = ({ navigation, route }) => {
                     <View style={styles.row}>
                       <View style={styles.maintitlecontainer}>
 
-                        {ProductDetails?.isNameAndCatDisplay === true ?
+                        {ProductDetails?.isNameAndCatDisplay === true && ProductDetails?.articleName?.length > 0 ?
                           <Text style={styles.maintitle}>{ProductDetails?.articleName}</Text>
                           : <></>}
 
@@ -925,7 +925,7 @@ const Product_Detail = ({ navigation, route }) => {
                           </View>
                           : <></>}
                       </View>
-                      {ProductDetails?.userDetail.isPublishedLogo === true ?
+                      {ProductDetails?.userDetail.isPublishedLogo === true && ProductDetails?.productLogoPath?.length > 0 ?
                         <TouchableOpacity>
                           <View style={styles.logoWrapper}>
                             <Image
@@ -1132,7 +1132,7 @@ const Product_Detail = ({ navigation, route }) => {
                                     style={[styles.ExpandBox, styles.mb10, { borderColor: ListDetails?.isDeleted === true ? '#00acac' : Color.black }, { borderWidth: ListDetails?.isDeleted === true ? 2 : 0 }]}
                                     titleStyle={[styles.ExpandTitle, { color: ListDetails?.isDeleted === true ? '#00acac' : Color.black }]}
                                     expanded={ListDetails?.isDeleted === true ? true : false}>
-                                    {ListDetails.isArticleSegmentImageDisplay === true ?
+                                    {ListDetails.isArticleSegmentImageDisplay === true && ListDetails.articleSegmentImageList?.length > 0 ?
                                       <View style={styles.center1}>
                                         <Swiper
                                           style={styles.wrapper1}
@@ -1175,7 +1175,7 @@ const Product_Detail = ({ navigation, route }) => {
                                         </Swiper>
                                       </View>
                                       : <></>}
-                                    {ListDetails.isArticleSegmentDescriptionDisplay === true ?
+                                    {ListDetails.isArticleSegmentDescriptionDisplay === true && ListDetails?.description?.length > 0 ?
                                       <View style={styles.DescWrapper}>
                                         {ListDetails.description !== null && ListDetails.description !== undefined && ListDetails.description !== "" ?
                                           <RenderHtml
@@ -1432,7 +1432,7 @@ const Product_Detail = ({ navigation, route }) => {
                                           />
                                         </View>}
                                       <View style={styles.btnrow}>
-                                        {certificateData?.documentPath?.length > 0 ?
+                                        {certificateData?.documentPath !== null ?
                                           <View style={styles.modalbtn}>
                                             <LeftIconButton
                                               showLoader={false}

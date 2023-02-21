@@ -179,7 +179,7 @@ const PersonalScan_Details = ({ route }) => {
                             <View style={styles.linkcontainer}>
                                 <View style={styles.row}>
                                     <View style={styles.labelIcon}>
-                                        <MaterialIcons name="event" size={25} color={Color.green} />
+                                        <MaterialIcons name="event" size={25} color={Color.themeblue} />
                                     </View>
                                     <View style={styles.InputContainer}>
                                         <Text style={styles.remarktext}>Event Name</Text>
@@ -188,7 +188,7 @@ const PersonalScan_Details = ({ route }) => {
                                 </View>
                                 <View style={styles.row}>
                                     <View style={styles.labelIcon}>
-                                        <Ionicons name="ios-calendar" size={25} color={Color.green} />
+                                        <Ionicons name="ios-calendar" size={25} color={Color.greenbtn} />
                                     </View>
                                     <View style={styles.InputContainer}>
                                         <Text style={styles.remarktext}>Start Date</Text>
@@ -197,7 +197,7 @@ const PersonalScan_Details = ({ route }) => {
                                 </View>
                                 <View style={styles.row}>
                                     <View style={styles.labelIcon}>
-                                        <Ionicons name="ios-calendar" size={25} color={Color.green} />
+                                        <Ionicons name="ios-calendar" size={25} color={Color.themeColor} />
                                     </View>
                                     <View style={styles.InputContainer}>
                                         <Text style={styles.remarktext}>End Date</Text>
@@ -206,7 +206,7 @@ const PersonalScan_Details = ({ route }) => {
                                 </View>
                                 <View style={styles.row}>
                                     <View style={styles.labelIcon}>
-                                        <Ionicons name="location" size={25} color={Color.green} />
+                                        <Ionicons name="location" size={25} color={Color.purple} />
                                     </View>
                                     <View style={styles.InputContainer}>
                                         <Text style={styles.remarktext}>Location</Text>
@@ -215,7 +215,7 @@ const PersonalScan_Details = ({ route }) => {
                                 </View>
                                 <View style={styles.row}>
                                     <View style={styles.labelIcon}>
-                                        <Ionicons name="document-text-sharp" size={25} color={Color.green} />
+                                        <Ionicons name="document-text-sharp" size={25} color={'gray'} />
                                     </View>
                                     <View style={styles.InputContainer}>
                                         <Text style={styles.remarktext}>Description</Text>
@@ -288,7 +288,7 @@ const PersonalScan_Details = ({ route }) => {
                                         </View>
                                         <View style={styles.row}>
                                             <View style={styles.labelIcon}>
-                                                <Ionicons name="person" size={25} color={Color.lightGray} />
+                                                <Ionicons name="person" size={25} color={Color.themeblue} />
                                             </View>
                                             <View style={styles.InputContainer}>
                                                 <Text style={styles.labelInput}>{PersonalDetails?.subject ? PersonalDetails?.subject : "N/A"}</Text>
@@ -297,31 +297,38 @@ const PersonalScan_Details = ({ route }) => {
                                         </View>
                                         <View style={styles.row}>
                                             <View style={styles.labelIcon}>
-                                                <Ionicons name="call" size={25} color={Color.lightGray} />
+                                                <Ionicons name="call" size={25} color={Color.greenbtn} />
                                             </View>
+
                                             <View style={styles.InputContainer}>
-                                                <View style={styles.PhoneContainer}>
-                                                    <Text style={styles.labelInput}>{PersonalDetails?.phoneNo ? PersonalDetails?.phoneNo : "N/A"}</Text>
-                                                    <Text style={styles.remarktext}>Mobile</Text>
-                                                </View>
-                                                <View>
-                                                    <Text style={styles.labelInput}>{PersonalDetails?.officeNo ? PersonalDetails?.officeNo : 'N/A'}</Text>
-                                                    <Text style={styles.remarktext}>Office</Text>
-                                                </View>
+                                                <Text style={styles.labelInput}>{PersonalDetails?.phoneNo ? PersonalDetails?.phoneNo : "N/A"}</Text>
+                                                <Text style={styles.remarktext}>Mobile</Text>
+
                                             </View>
                                         </View>
                                         <View style={styles.row}>
                                             <View style={styles.labelIcon}>
-                                                <Ionicons name="mail" size={25} color={Color.lightGray} />
+                                                <Ionicons name="call" size={25} color={Color.themeblack} />
+                                            </View>
+
+                                            <View>
+                                                <Text style={styles.labelInput}>{PersonalDetails?.officeNo ? PersonalDetails?.officeNo : 'N/A'}</Text>
+                                                <Text style={styles.remarktext}>Office</Text>
+                                            </View>
+
+                                        </View>
+                                        <View style={styles.row}>
+                                            <View style={styles.labelIcon}>
+                                                <Ionicons name="mail" size={25} color={Color.themeColor} />
                                             </View>
                                             <View style={styles.InputContainer}>
                                                 <Text style={styles.labelInput}>{PersonalDetails?.email ? PersonalDetails?.email : "N/A"}</Text>
-                                                <Text style={styles.remarktext}>Gmail</Text>
+                                                <Text style={styles.remarktext}>Email</Text>
                                             </View>
                                         </View>
                                         <View style={styles.row}>
                                             <View style={styles.labelIcon}>
-                                                <Ionicons name="document-text-sharp" size={25} color={Color.lightGray} />
+                                                <Ionicons name="document-text-sharp" size={25} color={Color.purple} />
                                             </View>
                                             <View style={styles.InputContainer}>
                                                 <Text style={styles.labelInput}>{PersonalDetails?.organization ? PersonalDetails?.organization : "N/A"}</Text>
@@ -330,7 +337,7 @@ const PersonalScan_Details = ({ route }) => {
                                         </View>
                                         <View style={styles.row}>
                                             <View style={styles.labelIcon}>
-                                                <Ionicons name="document-text-sharp" size={25} color={Color.lightGray} />
+                                                <Ionicons name="document-text-sharp" size={25} color={'gray'} />
                                             </View>
                                             <View style={styles.InputContainer}>
                                                 <Text style={styles.labelInput}>{PersonalDetails?.desctiption ? PersonalDetails?.desctiption : "N/A"}</Text>
@@ -339,7 +346,7 @@ const PersonalScan_Details = ({ route }) => {
                                         </View>
                                         <View style={styles.row}>
                                             <View style={styles.labelIcon}>
-                                                <Ionicons name="location" size={25} color={Color.lightGray} />
+                                                <Ionicons name="location" size={25} color="#0085F8" />
                                             </View>
                                             <View style={styles.InputContainer}>
                                                 <Text style={styles.labelInput}>{PersonalDetails?.houseNo || PersonalDetails?.street || PersonalDetails?.city || PersonalDetails?.postcode ? PersonalDetails?.houseNo + ',' + PersonalDetails?.street + ',' + PersonalDetails?.city + ',' + PersonalDetails?.postcode : "N/A"}</Text>
@@ -468,9 +475,9 @@ const styles = StyleSheet.create({
         borderRadius: 10,
         paddingHorizontal: 10,
         paddingBottom: 25,
-        marginRight:10,
-        marginBottom:10,
-        paddingTop:5
+        marginRight: 10,
+        marginBottom: 10,
+        paddingTop: 5
         // height: DEVICE_HEIGHT
     },
     content: {

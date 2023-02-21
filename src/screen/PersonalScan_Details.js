@@ -8,7 +8,9 @@ import {
     Dimensions,
     Linking,
     PermissionsAndroid,
-    Image
+    Image,
+    Clipboard,
+    Pressable
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 
@@ -77,7 +79,7 @@ const PersonalScan_Details = ({ route }) => {
         Linking.openURL(url);
     }
     const GotoGmail = () => {
-        let url = `mailto:${PersonalDetails.email}?subject=${PersonalDetails.subject}&body=${PersonalDetails?.desctiption}`
+        let url = `mailto:${PersonalDetails.email}?subject=${PersonalDetails.subject}&body=${""}`
         Linking.openURL(url);
     }
     const SaveContact = () => {
@@ -124,6 +126,18 @@ const PersonalScan_Details = ({ route }) => {
         //     // setMblContacts(contacts);
         // })
 
+    }
+    const copyToClipboard = (item) => {
+        Clipboard.setString(item)
+        ToastAndroid.show("Link Copied", ToastAndroid.LONG);
+    }
+    const handelurl = (item) => {
+        if (item.slice(0, 4) === 'http') {
+            Linking.openURL(item);
+        }
+        else {
+            Linking.openURL("https://" + item)
+        }
     }
     return (
         <SafeAreaView style={MainStyle.safeAreaView}>
@@ -174,7 +188,7 @@ const PersonalScan_Details = ({ route }) => {
                                 </View>
                                 <View style={styles.row}>
                                     <View style={styles.labelIcon}>
-                                    <Ionicons name="ios-calendar" size={25} color={Color.green} />
+                                        <Ionicons name="ios-calendar" size={25} color={Color.green} />
                                     </View>
                                     <View style={styles.InputContainer}>
                                         <Text style={styles.remarktext}>Start Date</Text>
@@ -264,7 +278,7 @@ const PersonalScan_Details = ({ route }) => {
                                             <View style={styles.buttonContainer3}>
                                                 <LeftIconButton
                                                     showLoader={false}
-                                                    title={'Gmail'}
+                                                    title={'Email'}
                                                     icon2={'email'}
                                                     onPress={GotoGmail}
                                                     color={Color.white}
@@ -334,14 +348,36 @@ const PersonalScan_Details = ({ route }) => {
                                         </View>
                                         <View style={styles.row}>
                                             <View style={styles.labelIcon}>
-                                                <Ionicons name="location" size={25} color={Color.lightGray} />
+                                                {/* <Ionicons name="location" size={25} color={Color.lightGray} /> */}
                                             </View>
                                             <View>
                                                 {PersonalDetails?.externalLink?.length > 0 ?
                                                     PersonalDetails?.externalLink.map((item) => (
-                                                        <View style={styles.InputContainer}>
-                                                            <Text style={styles.labelInput}>{item.linkURL}</Text>
-                                                            <Text style={styles.remarktext}>{item.name}</Text>
+                                                        // <View style={styles.InputContainer}>
+                                                        //     <Text style={styles.labelInput}>{item.linkURL}</Text>
+                                                        //     <Text style={styles.remarktext}>{item.name}</Text>
+                                                        // </View>
+                                                        <View style={styles.linkcontainerLink}>
+                                                            {item.name?.length > 0 ? <Text style={{ color: Color.black }}>{item?.name}</Text> : <></>}
+                                                            <View style={styles.Link}>
+                                                                <Pressable
+                                                                    onPress={() => { handelurl(item.linkURL) }}
+                                                                    style={{ width: "75%" }}
+                                                                >
+                                                                    <Text numberOfLines={2} style={styles.LinkCopy}>
+                                                                        {item.linkURL}
+                                                                    </Text>
+                                                                </Pressable>
+                                                                <TouchableOpacity
+                                                                    onPress={(e) => copyToClipboard(item.linkURL)}
+                                                                    style={styles.CopiedIcon}>
+                                                                    <MaterialIcons
+                                                                        name="content-copy"
+                                                                        size={22}
+                                                                        color={Color.white}
+                                                                    />
+                                                                </TouchableOpacity>
+                                                            </View>
                                                         </View>
                                                     ))
                                                     : <></>}
@@ -425,6 +461,16 @@ const styles = StyleSheet.create({
         borderRadius: 10,
         paddingHorizontal: 10,
         paddingBottom: 25,
+        // height: DEVICE_HEIGHT
+    },
+    linkcontainerLink: {
+        backgroundColor: "#fafafa",
+        borderRadius: 10,
+        paddingHorizontal: 10,
+        paddingBottom: 25,
+        marginRight:10,
+        marginBottom:10,
+        paddingTop:5
         // height: DEVICE_HEIGHT
     },
     content: {
@@ -524,6 +570,27 @@ const styles = StyleSheet.create({
     },
     PhoneContainer: {
         marginBottom: 20
+    },
+    CopiedIcon: {
+        width: "15%",
+        backgroundColor: '#05A473',
+        height: 40,
+        borderRadius: 50,
+        padding: 9,
+        width: 40,
+    },
+    LinkCopy: {
+        fontSize: SIZES.font16,
+        color: Color.themeblue,
+        textDecorationLine: 'underline',
+        marginTop: 5,
+        // width: 275,
+    },
+    Link: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        flexWrap: 'wrap',
+        // marginBottom: 13,
     },
 });
 

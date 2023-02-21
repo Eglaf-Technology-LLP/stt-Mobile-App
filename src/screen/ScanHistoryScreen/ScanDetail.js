@@ -92,7 +92,7 @@ const ScanDetail = ({ route }) => {
     const [Subject, setSubject] = useState(null)
     const [WifiType, setWifiType] = useState(null)
     const [PersonalWrCodeType, setPersonalWrCodeType] = useState(null)
-    console.log("PersonalWrCodeType===>", PersonalWrCodeType)
+    // console.log("PersonalWrCodeType===>", PersonalWrCodeType)
     const [PersonalScanData, setPersonalScanData] = useState("")
     const [offlinehistoryData, setofflinehistoryData] = React.useState([]);
     const [URLData, setURLData] = useState('')
@@ -261,22 +261,14 @@ const ScanDetail = ({ route }) => {
                 let temp = Url.split("\nEND:VCARD")
                 let Address = temp[0].split("\nADR:;;")
                 let DiscribeAddress = Address[1].split(";")
-                console.log("subject", DiscribeAddress[2])
                 let faxnumber = Address[0].split("\nTEL;TYPE=FAX")
-                console.log("faxnumber", faxnumber[1])
                 let officeno = faxnumber[0].split("\nTEL:")
-                console.log("officeno", officeno[1])
                 let phoneno = officeno[0].split("\nTEL;TYPE=CELL:")
-                console.log("phoneno", phoneno[1])
                 let External = phoneno[0].split("\nURL:")
-                console.log("External", External[1])
                 let Email = External[0].split("EMAIL;TYPE=INTERNET:")
-                console.log("Email", Email[1])
-                let Title = Email[0].split("\nTITLE:")
-                console.log("Title", Title[1])
-                let orgnization = Title[0].split("\nORG:")
-                console.log("orgnization", orgnization[1])
-                let url = ` ${Title[1]} ${orgnization[1]}\n ${DiscribeAddress[0]}\n ${DiscribeAddress[1]}\n ${DiscribeAddress[2]}\n ${DiscribeAddress[3]}\n ${DiscribeAddress[4]}\n ${phoneno[1]}\n ${officeno[1]}\n ${Email[1]}\n ${External[1]}`
+                let orgnization = Email[0].split("\nORG:")
+                let Title = orgnization[0].split("\nN:")
+                let url = `${Title[1]}\n${orgnization[1]}${DiscribeAddress[0]}\n${DiscribeAddress[1]}\n${DiscribeAddress[2]}\n${DiscribeAddress[3]}\n${DiscribeAddress[4]}\n${phoneno[1]}\n${officeno[1]}\n${Email[1]}\n${External[1]}`
                 setPersonalWrCodeType("MyQR")
                 setURLData(url)
                 setEmail(Email[1])
@@ -658,7 +650,7 @@ const ScanDetail = ({ route }) => {
                 let url = `tel:${PhoneNo}`
                 Linking.openURL(url);
             } else if (Id === "mail") {
-                let url = `mailto:${Email}?subject=${Subject}&body=${Desctiption}`
+                let url = `mailto:${Email}?subject=${Subject}&body=${""}`
                 Linking.openURL(url);
             }
         }

@@ -19,8 +19,10 @@ import { Popover, usePopover } from 'react-native-modal-popover';
 import Ripple from 'react-native-material-ripple';
 import { baseURL } from "../../config";
 import moment from 'moment';
+import { useSelector } from 'react-redux';
 // create a component
 export const Notificationitem = props => {
+    const { user } = useSelector(state => state.userReducer);
     const { item, onPressMessage, onreplypress, onopenpress, ondeletepress } = props;
     console.log('itemPraveen=>', item)
     const {
@@ -34,7 +36,7 @@ export const Notificationitem = props => {
     return (
         <Pressable
             onPress={() => { onPressMessage(item) }}
-            style={[styles.Notifi_Main_View, { backgroundColor: item.chatMessageDetail._id !== null ? item.chatMessageDetail.isRead === false ? 'lightblue' : 'white' : 'white' }]}>
+            style={[styles.Notifi_Main_View, { backgroundColor: item.chatMessageDetail._id !== null ? (item.chatMessageDetail.fromUserCompanyId !== user?.id) && (item.chatMessageDetail.isRead === false) ? 'lightblue' : 'white' : 'white' }]}>
             <View style={styles.Notifi_Content}>
                 <View style={styles.Left_View}>
                     {

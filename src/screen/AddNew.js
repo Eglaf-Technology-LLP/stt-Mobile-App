@@ -68,6 +68,7 @@ import { updateQrCodeScanHistoryIsWishList } from '../app/Api/ScanHistoryApi/api
 import { set } from 'react-native-reanimated';
 import MainTabScreen from '../appnavigation/MainTabScreen';
 import { Height } from '../components/Height';
+import { base64image } from '../constants/Base64Image'
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const AddNew = ({ route }) => {
@@ -122,7 +123,7 @@ const AddNew = ({ route }) => {
     const [StuffCurrencyError, setStuffCurrencyIDError] = useState('');
     // const [StuffImage, setStuffImage] = useState([]);
     // console.log("setStuffImage=>",StuffImage)
-    const [StuffImage, setStuffImage] = useState(Content?.length > 0 || UrlName?.length > 0 ? [{ "path": "https://www.dummies.com/wp-content/uploads/324172.image0.jpg", data: "Default", size: 24381 }] : []);
+    const [StuffImage, setStuffImage] = useState(Content?.length > 0 || UrlName?.length > 0 ? [{ "path": "https://www.dummies.com/wp-content/uploads/324172.image0.jpg", data: base64image, size: 24381 }] : []);
     const [Qrcodetypedata, setQrcodetypedata] = useState([]);
     const [StuffImage1, setStuffImage1] = useState([]);
     const [StuffFileUploadImage, setStuffFileUploadImage] = useState([]);
@@ -194,11 +195,11 @@ const AddNew = ({ route }) => {
         setShowDatePicker(true);
     };
     const openDatePicker1 = () => {
-        console.log("Praveen")
+        // console.log("Praveen")
         setShowDatePicker1(true);
     };
     const openDatePicker2 = () => {
-        console.log("Praveen")
+        // console.log("Praveen")
         setShowDatePicker2(true);
     };
     const onCancel = () => {
@@ -449,15 +450,16 @@ const AddNew = ({ route }) => {
             let temp = []
             let temp1 = []
             if (StuffImage.length > 0) {
+                // console.log("StuffImage===>", StuffImage[0])
                 StuffImage?.forEach((item, i) => {
                     if (item.data !== null && item.data !== undefined && item.data !== "") {
-
                         let tep = {
                             'path': item.path,
                             'sourceURL': item.path,
                             'data': item.data,
                             'size ': item?.size
                         }
+                        // console.log("fileUplodtep====>", tep)
                         temp.push(tep)
                     }
                     else {
@@ -485,13 +487,16 @@ const AddNew = ({ route }) => {
             // console.log('fileupload', jsonStrigyfimodel)
             uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
                 .then((res) => {
-                    // console.log('UploadfileSrver', res?.data)
+                    console.log('UploadfileSrver', res?.data)
                     if (res?.data.responseType === 'Success') {
                         // navigation.navigate('MyStuff');
                         // cleremodel();
                         setProductID(LabelIDObj)
                     }
-                });
+                })
+                .catch((err) => {
+                    console.log("fileUploadError===>", err)
+                })
         }
     }
     const cleremodel = () => {
@@ -1128,7 +1133,7 @@ const AddNew = ({ route }) => {
                                     <TextInput
                                         value={StuffName}
                                         onChangeText={(e) => { OnchangStuffName(e) }}
-                                        placeholder={Content?.length > 0 || UrlName?.length > 0 ?"Enter QR Code Name":"Enter Product Name"}
+                                        placeholder={Content?.length > 0 || UrlName?.length > 0 ? "Enter QR Code Name" : "Enter Product Name"}
                                         style={styles.categorytextbox1}
                                         maxLength={30}
                                     />

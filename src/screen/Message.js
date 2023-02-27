@@ -182,7 +182,7 @@ const Message = ({ route }) => {
                 "fromUserCompanyId": user?.id,
                 "toUserCompanyId": Productchat?.toUserCompanyDetail?._id,
                 "description": description,
-                // "isRead": true,
+                // "isRead": false,
                 "createdBy": user?.id,
                 "updatedBy": user?.id,
                 "createdDate": new Date(),

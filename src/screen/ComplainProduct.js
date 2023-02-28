@@ -59,13 +59,13 @@ const ComplainProduct = ({ route, navigation }) => {
 
   const OnChangeDescription = (item) => {
     setdescriptionError('')
-    if (item.nativeEvent.text.length > 300) {
-      // setdescription(item.nativeEvent.text)
-      setdescriptionError('Can not write more than 30 words')
-    }
-    else {
-      setdescription(item.nativeEvent.text)
-    }
+    // if (item.nativeEvent.text.length > 300) {
+    //   // setdescription(item.nativeEvent.text)
+    //   setdescriptionError('Can not write more than 300 words')
+    // }
+    // else {
+    setdescription(item.nativeEvent.text)
+    // }
   }
   const Getroominfo = async (Data) => {
     if (user !== null && user !== "" && user !== undefined) {
@@ -185,6 +185,7 @@ const ComplainProduct = ({ route, navigation }) => {
               <TextInput
                 multiline={true}
                 // numberOfLines={5}
+                maxLength={300}
                 style={{ textAlignVertical: 'top', fontSize: 18, minHeight: Platform.OS === 'ios' ? 100 : 100 }}
                 underlineColorAndroid="transparent"
                 placeholder="Write about the product"

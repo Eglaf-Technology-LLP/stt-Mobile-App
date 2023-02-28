@@ -80,6 +80,7 @@ const Product_Detail = ({ navigation, route }) => {
   const [isMobileApp, setisMobileApp] = useState(route.params?.isMobileApp)
   console.log("setisMobileApp=>", isMobileApp)
   const Url = (route.params?.url);
+  console.log("Url====>", Url)
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const [isRefresh, SetIsRefresh] = useState(false)
   const [iscertificate, setcertificate] = useState(false);
@@ -334,7 +335,8 @@ const Product_Detail = ({ navigation, route }) => {
   }
   const GotoSaveProduct = (ProductDetail) => {
     console.log("ProductDetail 306=>", ProductDetail)
-    navigation.navigate('AddNew', { Url, ProductDetail, SID });
+    let ScanURL = Url
+    navigation.navigate('AddNew', { ScanURL, ProductDetail, SID });
   }
   const Complaintheproduct = () => {
     navigation.navigate('ComplainProduct', { ProductDetails, Url });

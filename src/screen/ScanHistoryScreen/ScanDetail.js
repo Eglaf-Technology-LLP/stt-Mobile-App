@@ -139,7 +139,8 @@ const ScanDetail = ({ route }) => {
     }
     const GotoSaveProduct = (ProductDetail, SID) => {
         console.log("ProductDetailvcxbvx", ProductDetail)
-        navigation.navigate('AddNew', { Url, ProductDetail, SID });
+        let ScanURL = Url
+        navigation.navigate('AddNew', { ScanURL, ProductDetail, SID });
     }
     const copyToClipboard = (item) => {
         Clipboard.setString(item)
@@ -595,7 +596,8 @@ const ScanDetail = ({ route }) => {
             console.log("Praveen Upadhyay")
             let Content = URLData
             let UrlName = tep?.HistoryName
-            navigation.navigate('AddNew', { Content, Url, UrlName, SID });
+            let ScanURL = Url
+            navigation.navigate('AddNew', { Content, ScanURL, UrlName, SID });
         }
     }
     const OpenStaticUrl = async (Id) => {

@@ -76,8 +76,9 @@ const AddNew = ({ route }) => {
     console.log("setProductIDcdfvfb=>", ProductID)
     const [OnScanProductDetail, setOnScanProductDetail] = useState(route.params?.ProductDetail);
     const { SID, setSID } = useState(route.params?.SID);
-    const { Url, setURL } = useState(route.params?.Url);
-    const { UrlName, setUrlName } = useState(route.params?.Url);
+    const { Url, setURL } = useState(route.params?.ScanURL);
+    console.log("Url====>fds",Url)
+    const { UrlName, setUrlName } = useState(route.params?.UrlName);
     const [Content, setContent] = useState(route.params?.Content);
     console.log("ScanHistoryID", Url)
     console.log("Content", Content)
@@ -726,9 +727,9 @@ const AddNew = ({ route }) => {
                         setStuffPrice(parseFloat(res.data?.regularPrice).toFixed(2))
                         setStuffPurchaseDate(moment(res.data?.purchaseDate).format("DD-MM-YYYY"))
                         setStuffExpiryDate(moment(res.data?.warrantyExpiryDate).format("DD-MM-YYYY"))
-                        setFinalStuffPurchaseDate(res.data?.purchaseDate)
-                        setFinalStuffExpiryDate(res.data?.warrantyExpiryDate)
-                        setfinalAddedDate(res.data?.addedDate)
+                        setFinalStuffPurchaseDate(moment(res.data?.purchaseDate).format("YYYY-MM-DD"))
+                        setFinalStuffExpiryDate(moment(res.data?.warrantyExpiryDate).format("YYYY-MM-DD"))
+                        setfinalAddedDate(moment(res.data?.addedDate).format("YYYY-MM-DD"))
                         setAddedDate(moment(res.data?.addedDate).format("DD-MM-YYYY"))
                         SetIsRefresh(false)
                         setViewLoading(false);
@@ -1256,7 +1257,7 @@ const AddNew = ({ route }) => {
                                         </View>
                                     </Pressable>
                                     <DateTimePickerModal
-                                        date={new Date(finalAddedDate)}
+                                        date={finalAddedDate === "0001-01-01" ? new Date() : new Date(finalAddedDate)}
                                         isVisible={showDatePicker2}
                                         maximumDate={new Date()}
                                         mode="date"
@@ -1330,12 +1331,10 @@ const AddNew = ({ route }) => {
                                                         </View>
                                                     </Pressable>
                                                     <DateTimePickerModal
-                                                        date={new Date(finalStuffPurchaseDate)}
+                                                        date={finalStuffPurchaseDate === "0001-01-01" ? new Date() : new Date(finalStuffPurchaseDate)}
                                                         isVisible={showDatePicker}
-                                                        // maximumDate={new Date()}
                                                         mode="date"
                                                         onCancel={onCancel}
-                                                        // format="DD-MM-YYYY"
                                                         onConfirm={onConfirmStuffPurchase}
                                                     />
                                                 </View>
@@ -1355,12 +1354,10 @@ const AddNew = ({ route }) => {
                                                         </View>
                                                     </Pressable>
                                                     <DateTimePickerModal
-                                                        date={new Date(finalStuffExpiryDate)}
+                                                        date={finalStuffExpiryDate === "0001-01-01" ? new Date() : new Date(finalStuffExpiryDate)}
                                                         isVisible={showDatePicker1}
-                                                        // minimumDate={new Date()}
                                                         mode="date"
                                                         onCancel={onCancel1}
-                                                        // format="DD-MM-YYYY"
                                                         onConfirm={onConfirmExpiryDate}
                                                     />
                                                 </View>

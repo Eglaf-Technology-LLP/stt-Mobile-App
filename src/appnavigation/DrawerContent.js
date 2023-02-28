@@ -13,7 +13,7 @@ import { DrawerContentScrollView, DrawerItem } from '@react-navigation/drawer';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Icon from 'react-native-vector-icons/MaterialIcons';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import { isReadMessegeCount } from '../app/Api/ChatApi/api';
 // Constants
 import { Color } from '../constants/Constants';
@@ -68,7 +68,22 @@ const DrawerContent = ({ props, route, }) => {
             </View>
           </View>
 
-
+          <List.Section style={styles.ml10}>
+            <List.Item
+              title="Upgrade to Premium"
+              titleStyle={styles.NewTitle}
+              left={props => (
+                // <List.Icon {...props} icon="home-circle" color={Color.themeblue} />
+                // <FontAwesome5 {...props} icon={<Icon name="info" color="#ff0000" />} color={Color.themeblue} />
+                <List.Icon {...props} icon={() => <FontAwesome5 name="crown" color="#fb9e2a" />} color={Color.themeblue} />
+              )}
+              style={styles.sidebarItem}
+              onPress={() => {
+                navigation.navigate('UpgradetoPremium');
+              }}
+            />
+          </List.Section>
+          <Divider />
           <List.Section style={styles.ml10}>
             <List.Item
               title="My Home"

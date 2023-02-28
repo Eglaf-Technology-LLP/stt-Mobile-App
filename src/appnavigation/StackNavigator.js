@@ -61,6 +61,7 @@ import AddCard from '../screen/SettingScreens/AddCard';
 import InAppRegistration from '../screen/InAppRegistration';
 import MyWishList from '../screen/MyWishList';
 import RelatedProduct from '../screen/RelatedProduct';
+import UpgradetoPremium from '../screen/UpgradetoPremium';
 import Login from '../screen/Login/login';
 import Logout from '../screen/Login/Logout';
 import Registration from '../screen/Registration';

@@ -66,7 +66,7 @@ import RelatedProduct from '../screen/RelatedProduct';
 import Login from '../screen/Login/login';
 import Logout from '../screen/Login/Logout';
 import Registration from '../screen/Registration';
-import Registration2 from '../screen/Registration2';
+import UpgradetoPremium from '../screen/UpgradetoPremium';
 import { Color, Shadow } from '../constants/Constants';
 import PersonalScan_Details from '../screen/PersonalScan_Details';
 
@@ -180,6 +180,7 @@ const Alldrawerscreen = ({ navigation }) => {
         { name: 'MyWishList', comp: MyWishList },
         { name: 'RelatedProduct', comp: RelatedProduct },
         { name: 'PersonalScan_Details', comp: PersonalScan_Details },
+        { name: 'UpgradetoPremium', comp: UpgradetoPremium },
 
     ];
     return (

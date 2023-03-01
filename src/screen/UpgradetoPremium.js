@@ -5,7 +5,7 @@ import {
     Text,
     Image,
     TouchableOpacity,
-    VirtualizedList,
+    Dimensions,
     SafeAreaView,
     ScrollView
 } from 'react-native';
@@ -13,17 +13,19 @@ import {
 // Constants
 import { Color, Shadow, SIZES } from '../constants/Constants';
 // iconsList
-import AntDesign from 'react-native-vector-icons/AntDesign';
 import Loader from '../components/Loader';
 import { useSelector } from 'react-redux';
-import { getAboutUs } from '../app/Api/Setting/api';
-import RenderHtml from 'react-native-render-html';
 import MainTabScreen from '../appnavigation/MainTabScreen';
 import { Height } from '../components/Height';
+import BottomSheet from 'reanimated-bottom-sheet';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import { LeftIconButton, TextButton } from '../components/Button';
 
 const UpgradetoPremium = ({ navigation }) => {
+    const window = Dimensions.get('window');
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
-    console.log("kjxkjgxlcvb=>", auth0Tokeninfo)
+    console.log("kjxkjgxlcvb=>", auth0Tokeninfo);
+    const sheetRef = React.useRef(null);
     const [viewLoading, setViewLoading] = useState(false);
 
 
@@ -31,6 +33,79 @@ const UpgradetoPremium = ({ navigation }) => {
     const firstboxColor = '#0573be';
     const secondboxColor = '#15ae57';
     const thirdboxColor = '#000000';
+
+    const renderContent = () => (
+        <View
+            style={{
+                backgroundColor: '#fafafa',
+                height: '100%',
+                ...Shadow,
+            }}
+        >
+            <View style={styles.header}>
+                <Text style={styles.headertext}>Google Play</Text>
+            </View>
+            <View style={{ padding: 15 }}>
+                <View style={styles.benefitscontainer}>
+                    <View style={styles.benefitsleftcontainer}>
+                        <Image
+                            source={require('../assets/Images/Sttlogo.png')}
+                            style={styles.benefitsimgs}
+                            resizeMode='contain'
+                        />
+                    </View>
+                    <View style={styles.benefitsrightcontainer}>
+                        <Text style={styles.benefitstitle}>Scan to Tell</Text>
+                        <Text style={[styles.simpletext]}>Qr Code scanning and and personal stuff management</Text>
+                    </View>
+
+                </View>
+                <View style={styles.pricecontainer}>
+                    <Text style={[styles.pricetext, { fontSize: 15 }]}>Starting today</Text>
+                    <View>
+                        <View style={styles.priceitemcontainer}>
+                            <Text style={styles.pricetext}>1.00€ / Month </Text>
+                            <TouchableOpacity style={styles.selectbn}><Text style={styles.selectbntext}>Select</Text></TouchableOpacity>
+                        </View>
+                        <View style={styles.priceitemcontainer}>
+                            <Text style={styles.pricetext}>10.8€ / Year </Text>
+                            <TouchableOpacity style={styles.selectbn}><Text style={styles.selectbntext}>Select</Text></TouchableOpacity>
+                        </View>
+                    </View>
+                </View>
+                <Text style={styles.simpledetail}>Cancel at any time in Subscriptions on Google play</Text>
+                <TouchableOpacity style={styles.cardcontainer}>
+                    <Image
+                        source={require('../assets/Images/mastercard.png')}
+                        style={{ height: 20, width: 30 ,marginRight:10}}
+                        resizeMode='contain'
+                    />
+                    <View>
+                        <Text style={[styles.pricetext, { fontSize: 15 }]}>Mastercard-1904</Text>
+                        <Text style={[styles.simpletext, { color: Color.red }]}>Verify at pay.google.com</Text>
+                    </View>
+                    <View style={{ flex: 1, backgroundColor: 'red', alignItems: 'flex-end' }}>
+
+                    </View>
+                    <MaterialCommunityIcons name='chevron-right' color={Color.black} size={20} />
+                </TouchableOpacity>
+                <TouchableOpacity style={[styles.pricecontainer, { justifyContent: 'flex-start' }]}>
+                    <MaterialCommunityIcons name='information' color={Color.black} size={20} style={{ marginRight: 10, }} />
+                    <Text style={styles.simpledetail}>Contact Google Play</Text>
+                </TouchableOpacity>
+                <View style={styles.buttonContainer}>
+                    <LeftIconButton
+                        title={'Continue'}
+                        color={Color.white}
+                        backgroundColor={Color.themeColor}
+                        showLoader={false}
+                    />
+                </View>
+            </View>
+        </View>
+    );
+
+
     return (
         <SafeAreaView style={styles.safeAreaView}>
             <Loader visible={viewLoading} />
@@ -52,7 +127,7 @@ const UpgradetoPremium = ({ navigation }) => {
                     <View style={styles.benefitscontainer}>
                         <View style={styles.benefitsleftcontainer}>
                             <Image
-                                source={require('../assets/Images/plan.jpg')}
+                                source={require('../assets/Images/ads.png')}
                                 style={styles.benefitsimgs}
                             />
                         </View>
@@ -65,7 +140,7 @@ const UpgradetoPremium = ({ navigation }) => {
                     <View style={styles.benefitscontainer}>
                         <View style={styles.benefitsleftcontainer}>
                             <Image
-                                source={require('../assets/Images/plan.jpg')}
+                                source={require('../assets/Images/storage.png')}
                                 style={styles.benefitsimgs}
                             />
                         </View>
@@ -78,7 +153,7 @@ const UpgradetoPremium = ({ navigation }) => {
                     <View style={styles.benefitscontainer}>
                         <View style={styles.benefitsleftcontainer}>
                             <Image
-                                source={require('../assets/Images/plan.jpg')}
+                                source={require('../assets/Images/gift.png')}
                                 style={styles.benefitsimgs}
                             />
                         </View>
@@ -99,9 +174,11 @@ const UpgradetoPremium = ({ navigation }) => {
                                 <Text style={[styles.planboxtitle, { color: firstboxColor }]}>1.00€ / Month</Text>
                                 <Height height={15} />
                                 <Text style={styles.planboxsubtext}>10.8€ / Annually (save 20%)</Text>
-                                <Text style={styles.planboxsubtext}>Max items storage  <Text style={{fontFamily:'Poppins-Bold',color:Color.black}}>75</Text></Text>
-                                <Text style={styles.planboxsubtext}>Cloud Storage  <Text style={{fontFamily:'Poppins-Bold',color:Color.black}}>500MB</Text></Text>
-                                <TouchableOpacity style={[styles.planboxbtn, { backgroundColor: firstboxColor }]}>
+                                <Text style={styles.planboxsubtext}>Max items storage  <Text style={{ fontFamily: 'Poppins-Bold', color: Color.black }}>75</Text></Text>
+                                <Text style={styles.planboxsubtext}>Cloud Storage  <Text style={{ fontFamily: 'Poppins-Bold', color: Color.black }}>500MB</Text></Text>
+                                <TouchableOpacity
+                                    onPress={() => sheetRef.current.snapTo(1)}
+                                    style={[styles.planboxbtn, { backgroundColor: firstboxColor }]}>
                                     <Text style={styles.planboxbtntext}>Subscribe</Text>
                                 </TouchableOpacity>
                             </View>
@@ -114,9 +191,11 @@ const UpgradetoPremium = ({ navigation }) => {
                                 <Text style={[styles.planboxtitle, { color: secondboxColor }]}>2.00€ / Month</Text>
                                 <Height height={15} />
                                 <Text style={styles.planboxsubtext}>21.6€ / Annually (save 10%)</Text>
-                                <Text style={styles.planboxsubtext}>Max items storage  <Text style={{fontFamily:'Poppins-Bold',color:Color.black}}>150</Text></Text>
-                                <Text style={styles.planboxsubtext}>Cloud Storage  <Text style={{fontFamily:'Poppins-Bold',color:Color.black}}>1GB</Text></Text>
-                                <TouchableOpacity style={[styles.planboxbtn, { backgroundColor: secondboxColor }]}>
+                                <Text style={styles.planboxsubtext}>Max items storage  <Text style={{ fontFamily: 'Poppins-Bold', color: Color.black }}>150</Text></Text>
+                                <Text style={styles.planboxsubtext}>Cloud Storage  <Text style={{ fontFamily: 'Poppins-Bold', color: Color.black }}>1GB</Text></Text>
+                                <TouchableOpacity
+                                    onPress={() => sheetRef.current.snapTo(1)}
+                                    style={[styles.planboxbtn, { backgroundColor: secondboxColor }]}>
                                     <Text style={styles.planboxbtntext}>Subscribe</Text>
                                 </TouchableOpacity>
                             </View>
@@ -125,28 +204,102 @@ const UpgradetoPremium = ({ navigation }) => {
                                 <Text style={[styles.planboxtitle, { color: thirdboxColor }]}>CUSTOMIZED</Text>
                                 <Text style={[styles.planboxtitle, { color: thirdboxColor }]}>Tier based</Text>
                                 <Height height={15} />
-                                <Text style={styles.planboxsubtext}>Max items storage  <Text style={{fontFamily:'Poppins-Bold',color:Color.black}}>Unlimited</Text></Text>
-                                <Text style={styles.planboxsubtext}>Cloud storage  <Text style={{fontFamily:'Poppins-Bold',color:Color.black}}>Unlimited</Text></Text>
-                                <TouchableOpacity style={[styles.planboxbtn, { backgroundColor: thirdboxColor }]}>
+                                <Text style={styles.planboxsubtext}>Max items storage  <Text style={{ fontFamily: 'Poppins-Bold', color: Color.black }}>Unlimited</Text></Text>
+                                <Text style={styles.planboxsubtext}>Cloud storage  <Text style={{ fontFamily: 'Poppins-Bold', color: Color.black }}>Unlimited</Text></Text>
+                                <TouchableOpacity
+                                    onPress={() => sheetRef.current.snapTo(1)}
+                                    style={[styles.planboxbtn, { backgroundColor: thirdboxColor }]}>
                                     <Text style={styles.planboxbtntext}>Contact us</Text>
                                 </TouchableOpacity>
                             </View>
                         </View>
                     </ScrollView>
-                    {/* <VirtualizedList
-                        initialNumToRender={4}
-                        renderItem={({ item }) => <Item title={item.title} />}
-                        keyExtractor={item => item.id}
-                        data={planlist}
-                    /> */}
                 </View>
             </ScrollView>
             <Height height={50} />
             <MainTabScreen active='home' />
+            <BottomSheet
+                ref={sheetRef}
+                // snapPoints={[0, 300, 450 ]}
+                snapPoints={[
+                    '-10%',
+                    window.height * 0.7,
+                    window.height * 0.7,
+                ]}
+                // borderRadius={20}
+                initialSnap={0}
+                renderContent={renderContent}
+            />
         </SafeAreaView>
     );
 };
 const styles = StyleSheet.create({
+    headertext:{
+        fontSize: 15,
+        fontFamily: 'Poppins-Medium',
+        color: '#222',
+        lineHeight: 18,
+    },
+    header: {
+        padding: 15,
+        borderTopWidth: 2,
+        borderTopColor:'#555',
+        borderBottomColor:'#d3d3d3',
+        borderBottomWidth:1,
+    },
+    pricetext: {
+        fontSize: 12,
+        fontFamily: 'Poppins-SemiBold',
+        color: Color.black,
+        lineHeight: 18,
+    },
+
+    simpledetail: {
+        fontSize: 14,
+        fontFamily: 'Poppins-Medium',
+        color: '#222',
+        lineHeight: 18,
+    },
+    buttonContainer: {
+        paddingVertical: 20,
+        paddingHorizontal: 20,
+        width: '100%',
+    },
+    cardcontainer: {
+        flexDirection: 'row',
+        marginVertical: 30,
+        borderTopWidth: 1,
+        borderBottomWidth: 1,
+        paddingVertical: 10,
+        alignItems: 'center',
+        paddingHorizontal:10,
+    },
+    selectbn: {
+        backgroundColor: '#0573be',
+        paddingHorizontal: 15,
+        marginLeft: 10,
+        marginVertical: 5,
+        paddingVertical: 5,
+        borderRadius: 2,
+    },
+    selectbntext: {
+        fontSize: 12,
+        fontFamily: 'Poppins-Medium',
+        color: 'white',
+        textAlign: 'center',
+        lineHeight: 18,
+    },
+    priceitemcontainer: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center'
+    },
+    pricecontainer: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        marginBottom: 15,
+    },
     bestoffercontainer: {
         position: 'absolute',
         right: -30,
@@ -204,8 +357,8 @@ const styles = StyleSheet.create({
         width: 250,
         marginHorizontal: 5,
         padding: 5,
-        flexDirection:'column',
-        justifyContent:'space-between',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
         overflow: 'hidden',
     },
     planetitlebtntext: {
@@ -247,8 +400,8 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
     },
     benefitsimgs: {
-        height: 60,
-        width: 60,
+        height: 40,
+        width: 40,
     },
     safeAreaView: {
         flex: 1,
@@ -290,14 +443,14 @@ const styles = StyleSheet.create({
         alignContent: 'center',
     },
 
-    header: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingLeft: 16,
-        paddingVertical: 10,
-        paddingRight: 15,
-    },
+    // header: {
+    //     flexDirection: 'row',
+    //     alignItems: 'center',
+    //     justifyContent: 'space-between',
+    //     paddingLeft: 16,
+    //     paddingVertical: 10,
+    //     paddingRight: 15,
+    // },
     backarrow: {
         backgroundColor: 'white',
         alignItems: 'center',

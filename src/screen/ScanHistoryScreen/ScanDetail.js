@@ -137,10 +137,11 @@ const ScanDetail = ({ route }) => {
         setofflinehistoryData(temp)
 
     }
-    const GotoSaveProduct = (ProductDetail, SID) => {
+    const GotoSaveProduct = (ProductDetail, SID, ScanURL) => {
         console.log("ProductDetailvcxbvx", ProductDetail)
-        let ScanURL = Url
-        navigation.navigate('AddNew', { ScanURL, ProductDetail, SID });
+        console.log("SID", SID)
+        console.log("ScanURL", ScanURL)
+        navigation.navigate('AddNew', { ProductDetail, SID, ScanURL });
     }
     const copyToClipboard = (item) => {
         Clipboard.setString(item)
@@ -574,7 +575,7 @@ const ScanDetail = ({ route }) => {
                             .then((res) => {
                                 console.log("resStuffDetalis=>", res.data)
                                 setViewLoading(false)
-                                GotoSaveProduct(res?.data, SID)
+                                GotoSaveProduct(res?.data, SID, Url)
                             })
                             .catch((err) => {
                                 setViewLoading(false)
@@ -593,11 +594,12 @@ const ScanDetail = ({ route }) => {
         else {
             setViewLoading(false);
             // ToastAndroid.show("This QrCode ThirdParty QrCode", ToastAndroid.LONG);
-            console.log("Praveen Upadhyay")
-            let Content = URLData
+            console.log("Praveen Upadhyay====>",URLData)
+            let Content = Url
+            // let Content = URLData
             let UrlName = tep?.HistoryName
-            let ScanURL = Url
-            navigation.navigate('AddNew', { Content, ScanURL, UrlName, SID });
+            let ScanURL = ''
+            navigation.navigate('AddNew', { Content, UrlName });
         }
     }
     const OpenStaticUrl = async (Id) => {

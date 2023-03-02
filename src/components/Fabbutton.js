@@ -47,7 +47,7 @@ const Fabbutton = ({ }) => {
               labelTextColor: Color.black,
               icon: 'qrcode',
               label: 'QR Code',
-              onPress: () => navigation.navigate("QRCodeScannerScreen"),
+              onPress: () => navigation.navigate("CreateQrCode"),
             },
             {
 

@@ -73,16 +73,13 @@ const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const AddNew = ({ route }) => {
     const [ProductID, setProductID] = useState(route.params?.ProductId);
-    console.log("setProductIDcdfvfb=>", ProductID)
+    // console.log("setProductIDcdfvfb=>", ProductID)
     const [OnScanProductDetail, setOnScanProductDetail] = useState(route.params?.ProductDetail);
-    const { SID, setSID } = useState(route.params?.SID);
-    const { Url, setURL } = useState(route.params?.ScanURL);
-    console.log("Url====>fds",Url)
-    const { UrlName, setUrlName } = useState(route.params?.UrlName);
+    const [SId, setSId] = useState(route.params?.SID);
+    const [Url, setURL] = useState(route.params?.ScanURL);
+    const [UrlName, setUrlName] = useState(route.params?.UrlName);
     const [Content, setContent] = useState(route.params?.Content);
     console.log("ScanHistoryID", Url)
-    console.log("Content", Content)
-    console.log("UrlName", SID)
     const navigation = useNavigation();
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
     const [CItem, setCItem] = useState('');
@@ -488,7 +485,7 @@ const AddNew = ({ route }) => {
             // console.log('fileupload', jsonStrigyfimodel)
             uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
                 .then((res) => {
-                    console.log('UploadfileSrver', res?.data)
+                    // console.log('UploadfileSrver', res?.data)
                     if (res?.data.responseType === 'Success') {
                         // navigation.navigate('MyStuff');
                         // cleremodel();
@@ -517,11 +514,11 @@ const AddNew = ({ route }) => {
     }
     const UpdateQrCodeScanHistoryIsSavedToSTTWallet = () => {
         if (user !== null && user !== "" && user !== undefined) {
-            if (SID !== null && SID !== undefined && SID !== "") {
+            if (SId !== null && SId !== undefined && SId !== "") {
                 setViewLoading(true);
-                updateqrcodescanhistoryissavedtoSTTwallet(user?.id, SID, true, auth0Tokeninfo?.accessToken,)
+                updateqrcodescanhistoryissavedtoSTTwallet(user?.id, SId, true, auth0Tokeninfo?.accessToken,)
                     .then((res) => {
-                        console.log("ScanHistory=>", res.data)
+                        // console.log("ScanHistory=>", res.data)
                         setViewLoading(false)
                     })
                     .catch((err) => {
@@ -538,7 +535,7 @@ const AddNew = ({ route }) => {
     const QrCodeGenerate = (PID) => {
         // let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID;
         let url = frontURL + 'productdetails?mapId=' + PID + '&render=details&maptarget=article';
-        console.log("qrcose string url = ", url)
+        // console.log("qrcose string url = ", url)
         let Qrcodestring = {
             UserCompanyID: user?.id,
             TargetType: "ArticleQrCode",
@@ -579,6 +576,7 @@ const AddNew = ({ route }) => {
         }
     }
     const Submit = () => {
+        console.log("Url====>fds", Url)
         setViewLoading(true)
         let retval = true;
         // if (StuffImage.length <= 0) {
@@ -629,12 +627,12 @@ const AddNew = ({ route }) => {
                     // "isPublished": true,
                 }
             }
-            console.log("Articlemodel=>", Articlemodel)
+            // console.log("Articlemodel=>", Articlemodel)
             articleProductcreate(Articlemodel, user?.id, auth0Tokeninfo?.accessToken)
                 .then((res) => {
                     setViewLoading(true)
                     if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
-                        if (SID !== null && SID !== undefined && SID !== "") {
+                        if (SId !== null && SId !== undefined && SId !== "") {
                             UpdateQrCodeScanHistoryIsSavedToSTTWallet()
                         }
                         fileUploadLablePost(res.data?._id);

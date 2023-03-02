@@ -66,7 +66,6 @@ import { Height } from '../../components/Height';
 const Mystuff_Detail = ({ route }) => {
     const [ProductID, setProductID] = useState(route.params.ProductID);
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
-    console.log("auth0Tokeninfo", auth0Tokeninfo)
     const [snackbar, setsnackbar] = React.useState(false);
     const [isVisible, setIsVisible] = useState(false);
     const onRequestClose = () => setIsVisible(false);
@@ -134,17 +133,18 @@ const Mystuff_Detail = ({ route }) => {
     const GetQrcodestring = (PID) => {
         if (user !== null && user !== "" && user !== undefined) {
             if (PID !== null && PID !== undefined && PID !== "") {
-                setViewLoading(true);
+                // setViewLoading(true);
                 console.log("user=>", user?.id)
                 getQrcodestrings(user?.id, PID, auth0Tokeninfo?.accessToken,)
                     .then((res) => {
                         // setViewLoading(false)
+                        SetIsRefresh(false)
                         console.log("My Qrcoddestring-", res.data)
                         setproductID(PID)
                         setQrcodetypedata(res.data)
                     })
                     .catch((err) => {
-                        setViewLoading(false);
+                        // setViewLoading(false);
                         SetIsRefresh(false)
                         console.log("My Stuff=>", err)
                     })
@@ -465,6 +465,72 @@ const Mystuff_Detail = ({ route }) => {
             }
         }
 
+    }
+    const getProductidPersonal = (targetId) => {
+        if (targetId !== null && targetId !== "" && targetId !== undefined) {
+            setViewLoading(true)
+            getQrcodestring(targetId, auth0Tokeninfo?.accessToken)
+                .then((res) => {
+                    if (res.data !== null && res.data !== undefined && res.data !== "") {
+                        setViewLoading(false)
+                        if (res.data.qrCodeType === "URL") {
+                            if (res.data?.website ? res.data.website.slice(0, 4) === 'http' : <></>) {
+                                Linking.openURL(res.data?.website);
+                            }
+                            else {
+                                Linking.openURL("https://" + res.data?.website)
+                            }
+                        }
+                        else if (res.data.qrCodeType === "Email") {
+                            let url = `mailto:${res.data.email}?subject=${res.data.subject}&body=${res.data?.desctiption}`
+                            Linking.openURL(url);
+                        }
+                        else if (res.data.qrCodeType === "Phone") {
+                            let url = `tel:${res.data.phoneNo}`
+                            Linking.openURL(url);
+                            // Linking.sendIntent("android.settings.WIFI");
+                        }
+                        else if (res.data.qrCodeType === "SMS") {
+                            let url = `sms:${res.data.phoneNo}?body=${res.data.desctiption}`
+                            Linking.openURL(url);
+                        }
+                        else if (res.data.qrCodeType === "Text" || res.data.qrCodeType === "Calendar" || res.data.qrCodeType === "Wifi" || res.data.qrCodeType === "MyQR") {
+                            console.log("res.data.qrCodeType=>", res.data.qrCodeType)
+                            navigation.navigate('PersonalScan_Details', { PersonalScanData: res.data })
+                        }
+                    }
+                })
+                .catch((err) => {
+                    setViewLoading(false)
+                    console.log(err)
+                    // setproductID('');
+                })
+        }
+    }
+    const onOpenPersonal = (Url) => {
+        console.log("Url=====>", Url)
+        if (Url.slice(0, 4) === 'http') {
+            var regex = /[?&]([^=#]+)=([^&#]*)/g,
+                params = {},
+                match;
+            while ((match = regex.exec(Url))) {
+                params[match[1]] = match[2]
+            }
+            const { mapId } = params
+            console.log("mapId===>", mapID)
+            if (mapId !== null && mapId !== undefined && mapId !== "") {
+                getProductidPersonal(mapId);
+                toggleModal()
+            }
+            else {
+                Linking.openURL(Url);
+                toggleModal()
+            }
+        }
+        else {
+            Linking.openURL(Url);
+            toggleModal()
+        }
     }
     const copyToClipboard = (item) => {
         Clipboard.setString(item)
@@ -932,7 +998,7 @@ const Mystuff_Detail = ({ route }) => {
                                 <View style={styles.btnrow}>
                                     <View style={styles.buttonContainer3}>
                                         <LeftIconButton
-                                            onPress={() => { ProductDetails?.oldScanURL?.length > 0 ? onOpen(ProductDetails?.oldScanURL) : onOpen1(Qrcodetypedata?.codeString) }}
+                                            onPress={() => { ProductDetails?.oldScanURL?.length > 0 ? onOpen(ProductDetails?.oldScanURL) : ProductDetails?.qrCodeContent?.length > 0 ? onOpenPersonal(ProductDetails?.qrCodeContent) : onOpen1(Qrcodetypedata?.codeString) }}
                                             // onPress={() => { onOpen(ProductDetails?.oldScanURL) }}
                                             // onPress={() => navigation.navigate('Mystuff_Detail', { Qrcodetypedata })}
                                             showLoader={false}
@@ -945,7 +1011,7 @@ const Mystuff_Detail = ({ route }) => {
 
                                     <View style={styles.buttonContainer3}>
                                         <LeftIconButton
-                                            onPress={() => { ProductDetails?.oldScanURL?.length > 0 ? onShareUrl(ProductDetails?.oldScanURL) : onShareUrl(Qrcodetypedata?.codeString) }}
+                                            onPress={() => { ProductDetails?.oldScanURL?.length > 0 ? onShareUrl(ProductDetails?.oldScanURL) : ProductDetails?.qrCodeContent?.length > 0 ? onShareUrl(ProductDetails?.qrCodeContent) : onShareUrl(Qrcodetypedata?.codeString) }}
                                             showLoader={false}
                                             title={'share'}
                                             icon={'sharealt'}

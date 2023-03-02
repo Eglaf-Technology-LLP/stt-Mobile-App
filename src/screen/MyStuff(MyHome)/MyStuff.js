@@ -101,7 +101,7 @@ const MyStuff = ({ route }) => {
     GetProductList();
   }, [searchStringProduct]);
   useEffect(() => {
-    //GetProductList();
+    GetProductList();
     GetCategoryList();
     const unsubscribe = navigation.addListener('focus', () => {
       GetProductList();
@@ -166,11 +166,11 @@ const MyStuff = ({ route }) => {
     setSelectedAllCategory(false);
 
     if (user !== null && user !== "" && user !== undefined) {
-      setViewLoading(true);
+      // setViewLoading(true);
       // console.log("user=>", user?.id)
       getallCategory(user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
-          setViewLoading(false);
+          // setViewLoading(false);
           setCategoryList(res.data);
           SetIsRefresh(false)
         })
@@ -178,7 +178,7 @@ const MyStuff = ({ route }) => {
           setCategoryList([]);
           console.log(err)
           SetIsRefresh(false)
-          setViewLoading(false);
+          // setViewLoading(false);
         })
     }
     else {

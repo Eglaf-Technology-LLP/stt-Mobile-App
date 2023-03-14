@@ -103,7 +103,7 @@ const AddMyReminders = ({ navigation, route }) => {
     }
   }
   const gotoAddNew = (ProductId) => {
-    navigation.navigate('MyReminders', { ProductId });
+    navigation.push('MyReminders', { ProductId });
   }
   const OnchangName = (e) => {
     setNameError('')
@@ -441,7 +441,7 @@ const AddMyReminders = ({ navigation, route }) => {
                     />
                     <TouchableOpacity style={styles.categoryIcon}
                       onPress={(AddMyReminder) => {
-                        navigation.navigate('MyStuffcategory', { "PageName": "AddMyReminder" });
+                        navigation.push('MyStuffcategory', { "PageName": "AddMyReminder" });
                       }}
                     >
                       <AntDesign name="copy1" size={20} color="white" />
@@ -599,7 +599,7 @@ const AddMyReminders = ({ navigation, route }) => {
                   showLoader={false}
                   title={'Discard'}
                   // onPress={() => {
-                  //   navigation.navigate('AddNew', {});
+                  //   navigation.push('AddNew', {});
                   // }}
                   onPress={backButtonClick}
                   color={Color.themeColor}

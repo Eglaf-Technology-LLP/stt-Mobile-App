@@ -121,7 +121,7 @@ const Alldrawerscreen = ({ navigation }) => {
         let DateValue = Math.round(new Date() / 1000)
         console.log("new Date().valueOf()=>", DateValue)
         if (auth0User?.exp <= DateValue) {
-            navigation.navigate('LogOut');
+            navigation.push('LogOut');
         }
     }
     const screens = [
@@ -222,7 +222,7 @@ const Alldrawerscreen = ({ navigation }) => {
                                     <TouchableOpacity
                                         style={{ paddingHorizontal: 13, marginTop: 5 }}
                                         onPress={() => {
-                                            navigation.navigate('MyStuff');
+                                            navigation.push('MyStuff');
                                         }}>
                                         <Image
                                             source={require('../assets/Images/Sttlogo.png')}

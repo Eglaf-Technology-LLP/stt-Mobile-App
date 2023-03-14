@@ -66,7 +66,7 @@ const QRCodeScannerScreen = ({ route }) => {
   const [mapID, setMapId] = useState('')
   const cameraRef = useRef();
   const backButtonClick = () => {
-    navigation.navigate('MyStuff');
+    navigation.push('MyStuff');
   }
   useEffect(() => {
     NetInfo.fetch().then((state) => {
@@ -319,14 +319,14 @@ const QRCodeScannerScreen = ({ route }) => {
           let url = Url
           // console.log("ProductID=>302", ProductID)
           // console.log("combinationID=>325", combinationID)
-          navigation.navigate('Product_Detail', { ProductID, combinationID, url, SID })
+          navigation.push('Product_Detail', { ProductID, combinationID, url, SID })
           setViewLoading(false)
         }
         else {
           let ProductID = null;
           let url = Url
           let combinationID = CombinationID;
-          navigation.navigate('Product_Detail', { ProductID, combinationID, url, SID })
+          navigation.push('Product_Detail', { ProductID, combinationID, url, SID })
           setViewLoading(false)
         }
       }
@@ -445,11 +445,11 @@ const QRCodeScannerScreen = ({ route }) => {
           HistoryName: "URL" + (offlinehistoryData?.length + 1),
           createdDate: (new Date())
         }
-        navigation.navigate('ScanDetail', { Url, SID, ScanImage, tep })
+        navigation.push('ScanDetail', { Url, SID, ScanImage, tep })
         temp.push(tep)
         await mapDispatchToProps({ OfflineScanHistory: temp })
       }
-      // navigation.navigate('ScanDetail', { Url,ProductID,Qrcodetype,QrcodeCombinationORdetails})
+      // navigation.push('ScanDetail', { Url,ProductID,Qrcodetype,QrcodeCombinationORdetails})
       // CreateQrCodeScanhistory(ProductID, Qrcodetype, QrcodeCombinationORdetails, Url)
       // getOneTimeLocation(ProductID, Qrcodetype, QrcodeCombinationORdetails, Url, data1)
     }
@@ -457,7 +457,7 @@ const QRCodeScannerScreen = ({ route }) => {
       SetopenCamera(true)
       setViewLoading(false)
       Alert.alert("Qr Code Data Empty !")
-      navigation.navigate('MyHomes')
+      navigation.push('MyHomes')
     }
   }
   const CreateQrCodeScanhistory = async (mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url, LatitudeObj, LongitudeObj, data1) => {
@@ -499,9 +499,9 @@ const QRCodeScannerScreen = ({ route }) => {
             //   res.data?._id !== undefined && res.data?._id !== "") {
             // fileUploadScanPost(SID, data1, Url)
             // onOpen(Url, SID, ScanImage)
-            // navigation.navigate('ScanDetail', { Url, SID, ScanImage })
+            // navigation.push('ScanDetail', { Url, SID, ScanImage })
             if (coustomerSetting.isScanUrlOpen === false) {
-              navigation.navigate('ScanDetail', { Url, SID, ScanImage })
+              navigation.push('ScanDetail', { Url, SID, ScanImage })
               setViewLoading(false)
             }
             else if (coustomerSetting.isScanUrlOpen === true) {
@@ -512,7 +512,7 @@ const QRCodeScannerScreen = ({ route }) => {
             setViewLoading(false)
             SetopenCamera(true)
             Alert.alert("History Not Generated")
-            navigation.navigate('SideDrower')
+            navigation.push('SideDrower')
           }
         })
         .catch((err) => {
@@ -520,14 +520,14 @@ const QRCodeScannerScreen = ({ route }) => {
           console.log(err)
           setViewLoading(false)
           Alert.alert("Authentication Faild Please Login Again")
-          navigation.navigate('SideDrower')
+          navigation.push('SideDrower')
         })
     }
     else {
       SetopenCamera(true)
       setViewLoading(false)
       console.log("usernotFound")
-      navigation.navigate('SideDrower')
+      navigation.push('SideDrower')
     }
   }
   const fileUploadScanPost = (SID, ScanImageObj, Url) => {
@@ -557,12 +557,12 @@ const QRCodeScannerScreen = ({ route }) => {
           let ScanImage = ScanImageObj?.uri;
           // console.log("ScanImage=>",ScanImage)
           if (coustomerSetting === false) {
-            navigation.navigate('ScanDetail', { Url, SID, ScanImage })
+            navigation.push('ScanDetail', { Url, SID, ScanImage })
           }
           else {
-            navigation.navigate('ScanDetail', { Url, SID, ScanImage })
+            navigation.push('ScanDetail', { Url, SID, ScanImage })
           }
-          // navigation.navigate('ScanDetail', { Url, SID, ScanImage })
+          // navigation.push('ScanDetail', { Url, SID, ScanImage })
         }
       });
   }
@@ -583,12 +583,12 @@ const QRCodeScannerScreen = ({ route }) => {
   //     }
   //     temp.push(tep)
   //     await mapDispatchToProps({ OfflineScanHistory: temp })
-  //     navigation.navigate('ScanDetail', { Url, SID, ScanImage, tep })
+  //     navigation.push('ScanDetail', { Url, SID, ScanImage, tep })
 
   //   }
   //   else {
   //     Alert.alert("Data Not Found Please Scan Again Another QrCode")
-  //     navigation.navigate('SideDrower')
+  //     navigation.push('SideDrower')
   //   }
   // };
   return (

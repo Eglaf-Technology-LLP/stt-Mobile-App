@@ -38,7 +38,7 @@ const Chat = ({ route, navigation }) => {
 
     }
     const infopage = () => {
-        navigation.navigate('Mystuff_Detail', {});
+        navigation.push('Mystuff_Detail', {});
     }
     const {
         openPopover,

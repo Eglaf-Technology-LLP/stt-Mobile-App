@@ -9,6 +9,8 @@ import { List, Badge, Card, Divider, Caption, } from 'react-native-paper';
 // Navigator
 import { useSelector } from 'react-redux';
 import { DrawerContentScrollView, DrawerItem } from '@react-navigation/drawer';
+import {DrawerActions } from '@react-navigation/native';
+
 // icons
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -79,7 +81,8 @@ const DrawerContent = ({ props, route, }) => {
               )}
               style={styles.sidebarItem}
               onPress={() => {
-                navigation.navigate('UpgradetoPremium');
+                navigation.dispatch(DrawerActions.toggleDrawer());
+                navigation.push('UpgradetoPremium');
               }}
             />
           </List.Section>
@@ -93,7 +96,8 @@ const DrawerContent = ({ props, route, }) => {
               )}
               style={styles.sidebarItem}
               onPress={() => {
-                navigation.navigate('MyStuff');
+                navigation.dispatch(DrawerActions.toggleDrawer());
+                navigation.push('MyStuff');
               }}
             />
           </List.Section>
@@ -107,8 +111,9 @@ const DrawerContent = ({ props, route, }) => {
               )}
               style={styles.sidebarItem}
               onPress={() => {
-                navigation.navigate('AddNew', { CItem, Subitem });
-                //props.navigation.navigate('AddNew');
+                navigation.dispatch(DrawerActions.toggleDrawer());
+                navigation.push('AddNew', { CItem, Subitem });
+                //props.navigation.push('AddNew');
               }}
             />
           </List.Section>
@@ -122,7 +127,8 @@ const DrawerContent = ({ props, route, }) => {
               )}
               style={styles.sidebarItem}
               onPress={() => {
-                navigation.navigate('MyWallet');
+                navigation.dispatch(DrawerActions.toggleDrawer());
+                navigation.push('MyWallet');
               }}
             />
           </List.Section>
@@ -136,7 +142,8 @@ const DrawerContent = ({ props, route, }) => {
               )}
               style={styles.sidebarItem}
               onPress={() => {
-                navigation.navigate('MyCategory');
+                navigation.dispatch(DrawerActions.toggleDrawer());
+                navigation.push('MyCategory');
               }}
             />
           </List.Section>
@@ -150,7 +157,7 @@ const DrawerContent = ({ props, route, }) => {
               )}
               style={styles.sidebarItem}
               onPress={() => {
-                navigation.navigate('MyWishList');
+                navigation.push('MyWishList');
               }}
             />
           </List.Section>
@@ -164,7 +171,8 @@ const DrawerContent = ({ props, route, }) => {
               )}
               style={styles.sidebarItem}
               onPress={() => {
-                navigation.navigate('OfflineScanHistory');
+                navigation.dispatch(DrawerActions.toggleDrawer());
+                navigation.push('OfflineScanHistory');
               }}
             />
           </List.Section>
@@ -179,7 +187,7 @@ const DrawerContent = ({ props, route, }) => {
               )}
               style={styles.sidebarItem}
               onPress={() => {
-                navigation.navigate('ScanHistory');
+                navigation.push('ScanHistory');
               }}
             />
           </List.Section>
@@ -193,7 +201,8 @@ const DrawerContent = ({ props, route, }) => {
                 <List.Icon {...props} icon="alarm" color="red" />
               )}
               onPress={() => {
-                navigation.navigate('MyReminders');
+                navigation.dispatch(DrawerActions.toggleDrawer());
+                navigation.push('MyReminders');
               }}
               style={styles.sidebarItem}
             />
@@ -212,7 +221,8 @@ const DrawerContent = ({ props, route, }) => {
                 </View>
               )}
               onPress={() => {
-                navigation.navigate('Notification');
+                navigation.dispatch(DrawerActions.toggleDrawer());
+                navigation.push('Notification');
               }}
               style={styles.sidebarItem}
             />
@@ -228,7 +238,7 @@ const DrawerContent = ({ props, route, }) => {
                 </View>
               )}
               onPress={() => {
-                navigation.navigate('Chat');
+                navigation.push('Chat');
               }}
               style={styles.sidebarItem}
             />
@@ -258,14 +268,16 @@ const DrawerContent = ({ props, route, }) => {
                 )}
                 style={styles.sidebarItemicon}
                 onPress={() => {
-                  navigation.navigate('MyQRCode');
+                  navigation.dispatch(DrawerActions.toggleDrawer());
+                  navigation.push('MyQRCode');
                 }}
               />
               <Divider />
               <Divider />
               <List.Item
                 onPress={() => {
-                  navigation.navigate('CreateQrCode');
+                  navigation.dispatch(DrawerActions.toggleDrawer());
+                  navigation.push('CreateQrCode');
                 }}
                 title="Create QR code"
                 titleStyle={styles.SubTitle1}
@@ -304,7 +316,8 @@ const DrawerContent = ({ props, route, }) => {
                 left={props => <List.Icon {...props} icon="cog-outline" color={Color.themeblack} />}
                 style={styles.sidebarItem1}
                 onPress={() => {
-                  navigation.navigate('Settings');
+                  navigation.dispatch(DrawerActions.toggleDrawer());
+                  navigation.push('Settings');
                 }}
 
               />
@@ -317,7 +330,8 @@ const DrawerContent = ({ props, route, }) => {
                   color="#FABC11" />}
                 style={styles.sidebarItem1}
                 onPress={() => {
-                  navigation.navigate('DataSecurity');
+                  navigation.dispatch(DrawerActions.toggleDrawer());
+                  navigation.push('DataSecurity');
                 }}
 
               />
@@ -329,7 +343,8 @@ const DrawerContent = ({ props, route, }) => {
                   icon="account-circle" />}
                 style={styles.sidebarItem1}
                 onPress={() => {
-                  navigation.navigate('Profile');
+                  navigation.dispatch(DrawerActions.toggleDrawer());
+                  navigation.push('Profile');
                 }}
 
               />
@@ -343,7 +358,7 @@ const DrawerContent = ({ props, route, }) => {
               left={props => <List.Icon {...props} icon="file-document-edit-outline" />}
 
               onPress={() => {
-                navigation.navigate('Registration');
+                navigation.push('Registration');
               }}
               style={[styles.sidebarItem, styles.ml10]}
             />
@@ -357,7 +372,7 @@ const DrawerContent = ({ props, route, }) => {
 
               onPress={() => {
                 // navigation.closeDrawer();
-                navigation.navigate('LogOut');
+                navigation.push('LogOut');
               }}
               style={[styles.sidebarItem, styles.ml10]}
             />

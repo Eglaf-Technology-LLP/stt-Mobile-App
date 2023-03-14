@@ -102,7 +102,7 @@ const MyWishList = ({ }) => {
     const searchHeaderRef = React.useRef(null);
     const OnClickProduct_Detail = (ProductID) => {
         console.log('PraveenUpadhyay', ProductID)
-        navigation.navigate('Product_Detail', { ProductID });
+        navigation.push('Product_Detail', { ProductID });
     }
     useEffect(() => {
         GetProductList();

@@ -106,7 +106,7 @@ const Settings = ({ route, navigation }) => {
   const onToggleSwitchnotification = () => setIsSwitchOnnotification(!isSwitchOnnotification);
   const [refreshing, setRefreshing] = React.useState(false);
   const handlePressTShirt = () => {
-    navigation.navigate('EditCategory');
+    navigation.push('EditCategory');
   };
   const mapDispatchToProps = (value) => {
     dispatch({ type: 'update_redux', payload: value });
@@ -277,7 +277,7 @@ const Settings = ({ route, navigation }) => {
           <Ripple
             style={styles.Bgwhite}
             onPress={() => {
-              navigation.navigate('ChangePassword', {});
+              navigation.push('ChangePassword', {});
             }}>
             <View style={styles.spacebetween}>
               <View style={styles.row}>
@@ -292,7 +292,7 @@ const Settings = ({ route, navigation }) => {
           <Ripple
             style={styles.Bgwhite}
             onPress={() => {
-              navigation.navigate('PaymentMethod', {});
+              navigation.push('PaymentMethod', {});
             }}>
             <View style={styles.spacebetween}>
               <View style={styles.row}>
@@ -711,7 +711,7 @@ const Settings = ({ route, navigation }) => {
           <Ripple
             style={styles.Bgwhite}
             onPress={() => {
-              navigation.navigate('Aboutus', {});
+              navigation.push('Aboutus', {});
             }}>
             <View style={styles.spacebetween}>
               <View style={styles.row}>
@@ -726,7 +726,7 @@ const Settings = ({ route, navigation }) => {
           <Ripple
             style={styles.Bgwhite}
             onPress={() => {
-              navigation.navigate('ContactandHelp', {});
+              navigation.push('ContactandHelp', {});
             }}>
             <View style={styles.spacebetween}>
               <View style={styles.row}>

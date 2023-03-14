@@ -107,7 +107,7 @@ const MyReminders = ({ navigation }) => {
   const [ReminderList, setReminderList] = useState([]);
   const [ReminderListTemp, setReminderListTemp] = useState([]);
   const GoAddReminder = (ReminderId) => {
-    navigation.navigate('AddMyReminders', { ReminderId });
+    navigation.push('AddMyReminders', { ReminderId });
   }
   const showModalDelete = (Items) => {
     console.log("Items344=>", Items)
@@ -343,7 +343,7 @@ const MyReminders = ({ navigation }) => {
                 <TouchableOpacity
                   style={styles.alarmbtn}
                   onPress={() => {
-                    navigation.navigate('AddMyReminders', {});
+                    navigation.push('AddMyReminders', {});
                   }}
                 // onPress={() => { GoAddReminder() }}
                 >
@@ -465,10 +465,10 @@ const MyReminders = ({ navigation }) => {
                   <MyReminderItem
                     item={item}
                     onarrowiconPress={() => {
-                      navigation.navigate('MainCategory', {});
+                      navigation.push('MainCategory', {});
                     }}
                     // onPressEdit={() => {
-                    //   navigation.navigate('EditReminders', {});
+                    //   navigation.push('EditReminders', {});
                     // }}
                     onPressEdit={GoAddReminder}
                     // onPressRemove={(RememberID) => { Deletereminder(RememberID) }}

@@ -41,13 +41,13 @@ const MainTabScreen = props => {
   const underlayColor = 'rgba(243, 46, 99,0.2)';
 
   const firsttab = () => {
-    navigation.navigate('MyStuff');
+    navigation.push('MyStuff');
   }
   const secondtab = () => {
-    navigation.navigate('MyWallet');
+    navigation.push('MyWallet');
   }
   const thirdtab = () => {
-    navigation.navigate('QRCodeScannerScreen');
+    navigation.push('QRCodeScannerScreen');
   }
 
   return (

@@ -95,7 +95,7 @@ const Notification = ({ route }) => {
         console.log("roomId", roomId)
         if (roomId !== null) {
             setViewLoading(false)
-            navigation.navigate('Message', { roomId: roomId, targetID: targetID });
+            navigation.push('Message', { roomId: roomId, targetID: targetID });
         }
         else {
             setViewLoading(false)

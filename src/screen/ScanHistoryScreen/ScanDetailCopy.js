@@ -129,7 +129,7 @@ const ScanDetail = ({ route }) => {
   const GotoSaveProduct = (ProductDetail) => {
     console.log("ProductDetailvcxbvx", ProductDetail)
 
-    navigation.navigate('AddNew', { Url, ProductDetail, SID });
+    navigation.push('AddNew', { Url, ProductDetail, SID });
   }
 
   const copyToClipboard = (item) => {
@@ -402,13 +402,13 @@ const ScanDetail = ({ route }) => {
         let url = Url
         console.log("ProductID=>302", ProductID)
         console.log("combinationID=>325", combinationID)
-        navigation.navigate('Product_Detail', { ProductID, combinationID, url, SID })
+        navigation.push('Product_Detail', { ProductID, combinationID, url, SID })
       }
       else {
         let ProductID = null;
         let url = Url
         let combinationID = CombinationID;
-        navigation.navigate('Product_Detail', { ProductID, combinationID, url, SID })
+        navigation.push('Product_Detail', { ProductID, combinationID, url, SID })
       }
     }
     else {
@@ -443,7 +443,7 @@ const ScanDetail = ({ route }) => {
       ToastAndroid.show("This QrCode ThirdParty QrCode", ToastAndroid.LONG);
       let Content = Url
       let UrlName = Qrcodescannerdetails?.historyName
-      navigation.navigate('AddNew', { Content, Url, UrlName });
+      navigation.push('AddNew', { Content, Url, UrlName });
     }
 
   }

@@ -200,37 +200,37 @@ const MyQRCode = ({ route }) => {
       items.qrCodeType = items?.qrCodeType.toLowerCase()
 
       if (items?.qrCodeType === "url") {
-        navigation.navigate('Url', { items })
+        navigation.push('Url', { items })
       }
       else if (items?.qrCodeType === "text") {
-        navigation.navigate('TextPage', { items })
+        navigation.push('TextPage', { items })
       }
       else if (items?.qrCodeType === "contacts") {
-        navigation.navigate('contacts', { items })
+        navigation.push('contacts', { items })
       }
       else if (items?.qrCodeType === "email") {
-        navigation.navigate('Email', { items })
+        navigation.push('Email', { items })
       }
       else if (items?.qrCodeType === "sms") {
-        navigation.navigate('Sms', { items })
+        navigation.push('Sms', { items })
       }
       else if (items?.qrCodeType === "calendar") {
-        navigation.navigate('Calendar', { items })
+        navigation.push('Calendar', { items })
       }
       else if (items?.qrCodeType === "Geo") {
-        navigation.navigate('Geo', { items })
+        navigation.push('Geo', { items })
       }
       else if (items?.qrCodeType === "SmartApp") {
-        navigation.navigate('SmartApp', { items })
+        navigation.push('SmartApp', { items })
       }
       else if (items?.qrCodeType === "wifi") {
-        navigation.navigate('Wifi', { items })
+        navigation.push('Wifi', { items })
       }
       else if (items?.qrCodeType === "phone") {
-        navigation.navigate('Phone', { items })
+        navigation.push('Phone', { items })
       }
       else if (items?.qrCodeType === "myqr") {
-        navigation.navigate('MyQr', { items })
+        navigation.push('MyQr', { items })
       }
     }
 

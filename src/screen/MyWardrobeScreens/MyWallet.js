@@ -268,7 +268,7 @@ const MyWallet = ({ navigation }) => {
 
               renderItem={({ item }) => <MyWalletitem item={item}
                 onarrowiconPress={(WalletProductDetails) => {
-                  navigation.navigate('MainCategory', { WalletProductDetails });
+                  navigation.push('MainCategory', { WalletProductDetails });
                 }}
                 onpressdelete={(walletCategoryId) => { showModalDelete(walletCategoryId) }}
               />}

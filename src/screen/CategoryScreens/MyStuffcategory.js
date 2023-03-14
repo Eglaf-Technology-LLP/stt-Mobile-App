@@ -51,7 +51,7 @@ const MyStuffcategory = ({ route }) => {
 
     const handlePress5 = () => setExpanded5(!expanded5);
     //   const handlePressTShirt = () => {
-    //     navigation.navigate('EditCategory');
+    //     navigation.push('EditCategory');
     //   };
     const [isRefresh, SetIsRefresh] = useState(false)
     const [expanded, setExpanded] = React.useState(true);
@@ -146,10 +146,10 @@ const MyStuffcategory = ({ route }) => {
     }
 
     const CategorycheckBoxupdate = (CItem, Subitem) => {
-        navigation.navigate('AddNew', { CItem, Subitem });
+        navigation.push('AddNew', { CItem, Subitem });
     }
     const AddMyReminderCategory = (CItem, Subitem) => {
-        navigation.navigate('AddMyReminders', { CItem, Subitem });
+        navigation.push('AddMyReminders', { CItem, Subitem });
     }
     const onRefresh = React.useCallback(() => {
         SetIsRefresh(true)
@@ -182,7 +182,7 @@ const MyStuffcategory = ({ route }) => {
                                 <View>
                                     <TouchableOpacity
                                         onPress={() => {
-                                            navigation.navigate('AddNewCategory', {});
+                                            navigation.push('AddNewCategory', {});
                                         }}>
                                         <Feather
                                             name="plus"

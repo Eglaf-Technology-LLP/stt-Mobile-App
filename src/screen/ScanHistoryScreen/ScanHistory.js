@@ -308,7 +308,7 @@ const ScanHistory = ({ navigation }) => {
     let UrlName = items?.historyName
     // let ScanImage = baseURL + items?.scanImage
     let ScanImage = '';
-    navigation.navigate('ScanDetail', { SID, Url, UrlName, ScanImage });
+    navigation.push('ScanDetail', { SID, Url, UrlName, ScanImage });
   }
 
   const showModalEdit = (items) => {
@@ -420,17 +420,17 @@ const ScanHistory = ({ navigation }) => {
                               }}
                               onscanClick={() => {
                                 onscanClickScanDetail(itemhistorydata)
-                                // navigation.navigate('ScanDetail', {});
+                                // navigation.push('ScanDetail', {});
 
                               }}
                               onPressedit={() => {
-                                // navigation.navigate('ScanDetail', {});
+                                // navigation.push('ScanDetail', {});
                                 showModalEdit(itemhistorydata)
                               }}
                               onPressShare={() => { onShare(itemhistorydata?.url) }}
                               onPressSave={() => {
-                                // navigation.navigate('SaveQrCode', {});
-                                navigation.navigate('AddNew', { CItem, Subitem });
+                                // navigation.push('SaveQrCode', {});
+                                navigation.push('AddNew', { CItem, Subitem });
                               }}
                               // OnHeartClick={() => { OnHeartClick(itemhistorydata); }}
                               selectedelement={selectedElement}
@@ -455,17 +455,17 @@ const ScanHistory = ({ navigation }) => {
                               }}
                               onscanClick={() => {
                                 onscanClickScanDetail(item)
-                                // navigation.navigate('ScanDetail', {});
+                                // navigation.push('ScanDetail', {});
 
                               }}
                               onPressedit={() => {
-                                // navigation.navigate('ScanDetail', {});
+                                // navigation.push('ScanDetail', {});
                                 showModalEdit(item)
                               }}
                               onPressShare={() => { onShare(item?.url) }}
                               onPressSave={() => {
-                                // navigation.navigate('SaveQrCode', {});
-                                navigation.navigate('AddNew', { CItem, Subitem });
+                                // navigation.push('SaveQrCode', {});
+                                navigation.push('AddNew', { CItem, Subitem });
                               }}
                               OnHeartClick={() => { OnHeartClick(item); }}
                               selectedelement={selectedElement}

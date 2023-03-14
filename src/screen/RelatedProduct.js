@@ -91,8 +91,8 @@ const RelatedProduct = ({ route }) => {
     const onCardClick = (ProductID) => {
         // setProductID(Id);
         console.log("ProductID=>", ProductID)
-        navigation.navigate('Product_Detail', { ProductID })
-        // navigation.navigate('Product_Detail', { ProductID });
+        navigation.push('Product_Detail', { ProductID })
+        // navigation.push('Product_Detail', { ProductID });
     };
     return (
         <SafeAreaView style={MainStyle.safeAreaView}>

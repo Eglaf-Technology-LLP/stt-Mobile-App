@@ -193,22 +193,22 @@ const SubCategory = ({ navigation }) => {
                 <SavedProductItem
                   item={item}
                   // onProductClick={() => {
-                  //   navigation.navigate('Mystuff_Detail', {});
+                  //   navigation.push('Mystuff_Detail', {});
                   // }}
                   // QR Screen
                   onProductClick={() => {
-                    navigation.navigate('QrCode_Detail', {});
+                    navigation.push('QrCode_Detail', {});
                   }}
                   onAlarmClick={() => {
-                    navigation.navigate('AddMyReminders', {});
+                    navigation.push('AddMyReminders', {});
                   }}
                   onEditClick={() => {
-                    navigation.navigate('SaveProduct', {});
+                    navigation.push('SaveProduct', {});
                   }}
 
                   // QR Screen
                   // onEditClick={() => {
-                  //   navigation.navigate('SaveQrCode', {});
+                  //   navigation.push('SaveQrCode', {});
                   // }}
                   onDeleteClick={onToggleSnackBar}
                 />

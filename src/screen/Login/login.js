@@ -44,7 +44,7 @@ const Login = ({ route }) => {
     const [accessToken, setAccessToken] = useState(null);
     const passwordInputRef = createRef();
     const GotoHome = () => {
-        navigation.navigate('SideDrower')
+        navigation.push('SideDrower')
     }
     useEffect(() => {
         console.log("ShowSlider ", showSlider)
@@ -52,7 +52,7 @@ const Login = ({ route }) => {
         console.log("accessToken", accessToken)
         if (user !== null && user !== undefined && user !== "") {
             console.log("54user ", user)
-            navigation.navigate('SideDrower')
+            navigation.push('SideDrower')
         }
         else {
             console.log("58user ", user)

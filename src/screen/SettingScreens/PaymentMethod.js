@@ -64,7 +64,7 @@ const PaymentMethod = ({ navigation }) => {
           <Ripple
             style={styles.backarrow}
             onPress={() => {
-              navigation.navigate('CreateQrCode', {});
+              navigation.push('CreateQrCode', {});
             }}>
             <AntDesign name="arrowleft" size={21} color={Color.black} />
           </Ripple>
@@ -74,7 +74,7 @@ const PaymentMethod = ({ navigation }) => {
           <View>
             <RoundIconButton
               onPress={() => {
-                navigation.navigate('AddCard');
+                navigation.push('AddCard');
               }}
               icon={'credit-card-plus'}
               color={Color.themeblue}

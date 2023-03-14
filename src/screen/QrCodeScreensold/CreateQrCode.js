@@ -37,7 +37,7 @@ const CreateQrCode = ({navigation}) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('Url', {});
+                navigation.push('Url', {});
               }}>
               <View>
                 <Entypo name="link" size={30} color="#3DB2FF" />
@@ -47,7 +47,7 @@ const CreateQrCode = ({navigation}) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('TextPage', {});
+                navigation.push('TextPage', {});
               }}>
               <View>
                 <Feather name="file-text" size={30} color="#F43B86" />
@@ -57,7 +57,7 @@ const CreateQrCode = ({navigation}) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('Contact', {});
+                navigation.push('Contact', {});
               }}>
               <View>
                 <AntDesign name="contacts" size={30} color="#512D6D" />
@@ -67,7 +67,7 @@ const CreateQrCode = ({navigation}) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('Email', {});
+                navigation.push('Email', {});
               }}>
               <View>
                 <MaterialIcons name="email" size={30} color="#185ADB" />
@@ -77,7 +77,7 @@ const CreateQrCode = ({navigation}) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('Sms', {});
+                navigation.push('Sms', {});
               }}>
               <View>
                 <FontAwesome5 name="sms" size={30} color="#39A2DB" />
@@ -87,7 +87,7 @@ const CreateQrCode = ({navigation}) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('Calendar', {});
+                navigation.push('Calendar', {});
               }}>
               <View>
                 <AntDesign name="calendar" size={30} color="#A3A847" />
@@ -97,7 +97,7 @@ const CreateQrCode = ({navigation}) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('Geo', {});
+                navigation.push('Geo', {});
               }}>
               <View>
                 <Ionicons name="location-sharp" size={30} color="#005A8D" />
@@ -107,7 +107,7 @@ const CreateQrCode = ({navigation}) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('SmartApp', {});
+                navigation.push('SmartApp', {});
               }}>
               <View>
                 <AntDesign name="mobile1" size={30} color="#E93B81" />
@@ -117,7 +117,7 @@ const CreateQrCode = ({navigation}) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('Wifi', {});
+                navigation.push('Wifi', {});
               }}>
               <View>
                 <Feather name="wifi" size={30} color="#F7A440" />
@@ -128,7 +128,7 @@ const CreateQrCode = ({navigation}) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('Phone', {});
+                navigation.push('Phone', {});
               }}>
               <View>
                 <Feather name="phone-call" size={30} color="#04009A" />
@@ -139,7 +139,7 @@ const CreateQrCode = ({navigation}) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('MyQr', {});
+                navigation.push('MyQr', {});
               }}>
               <View>
                 <Ionicons name="qr-code-outline" size={30} color="#325288" />

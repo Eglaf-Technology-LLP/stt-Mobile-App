@@ -132,7 +132,7 @@ const MyStuff = ({ route }) => {
   }
   const GoAddMyReminder = (Productid, CItem, Subitem) => {
     console.log("CItem=>", CItem)
-    navigation.navigate('AddMyReminders', { Productid, CItem, Subitem });
+    navigation.push('AddMyReminders', { Productid, CItem, Subitem });
   }
   const GetProductList = async () => {
     setProductList([]);
@@ -319,12 +319,12 @@ const MyStuff = ({ route }) => {
   }
   const OnClickMystuff_Detail = (ProductID) => {
     // console.log("StuffDetails=>", ProductID)
-    navigation.navigate('Mystuff_Detail', { ProductID });
+    navigation.push('Mystuff_Detail', { ProductID });
   }
   const OnClickMyStuff_Edit = (ProductId, Content, Url) => {
     // console.log('OnClickMyStuff_Edit', ProductId)
-    // navigation.navigate('SaveProduct', { ProductId })
-    navigation.navigate('AddNew', { ProductId, Content, Url })
+    // navigation.push('SaveProduct', { ProductId })
+    navigation.push('AddNew', { ProductId, Content, Url })
   }
   const onRefresh = React.useCallback(() => {
     // SetIsRefresh(true)
@@ -532,18 +532,18 @@ const MyStuff = ({ route }) => {
                 <MyStuffItem
                   item={item}
                   // onimagePress={() => {
-                  //   //navigation.navigate('Mystuff_Detail', {});
+                  //   //navigation.push('Mystuff_Detail', {});
                   // }}
                   onimagePress={OnClickMystuff_Detail}
                   onimage1Press={() => {
-                    navigation.navigate('QrCode_Detail', {});
+                    navigation.push('QrCode_Detail', {});
                   }}
                   onAlarmClick={GoAddMyReminder}
                   onproEditClick={OnClickMyStuff_Edit}
 
                   onqrEditClick={(ProductId) => {
                     // console.log('OnClickMyStuff_Edit', ProductId)
-                    navigation.navigate('SaveQrCode', { ProductId });
+                    navigation.push('SaveQrCode', { ProductId });
                   }}
                   // OnHeartClickMyStuffItem={
                   //   OnHeartClickMyStuffItem

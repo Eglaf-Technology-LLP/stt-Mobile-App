@@ -281,7 +281,7 @@ const SaveProduct = ({ navigation, route }) => {
                                         />
                                         <TouchableOpacity style={styles.categoryIcon}
                                             onPress={() => {
-                                                navigation.navigate('MyCategory', {});
+                                                navigation.push('MyCategory', {});
                                             }}
                                         >
                                             <AntDesign name="copy1" size={20} color="white" />
@@ -423,7 +423,7 @@ const SaveProduct = ({ navigation, route }) => {
                                         backgroundColor={Color.themepink}
                                         icon={'clockcircle'}
                                         onPress={() => {
-                                            navigation.navigate('AddMyReminders', {});
+                                            navigation.push('AddMyReminders', {});
                                         }}
                                     />
                                 </View>

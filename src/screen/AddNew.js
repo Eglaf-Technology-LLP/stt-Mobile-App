@@ -157,7 +157,7 @@ const AddNew = ({ route }) => {
         GetProductDetlis(ProductID);
     }, [ProductID]);
     const GoAddMyReminder = (Productid, CItem, Subitem) => {
-        navigation.navigate('AddMyReminders', { Productid, CItem, Subitem });
+        navigation.push('AddMyReminders', { Productid, CItem, Subitem });
     }
     const GetpropsRenderdata = () => {
         if (route.params.CItem != null && route.params.CItem != undefined && route.params.CItem != "" || route.params.Subitem != null && route.params.Subitem != undefined && route.params.Subitem != "") {
@@ -462,13 +462,13 @@ const AddNew = ({ route }) => {
                     }
                     else {
                         if (ProductID !== null && ProductID !== undefined && ProductID !== "") {
-                            // navigation.navigate('MyStuff');
+                            // navigation.push('MyStuff');
                             // cleremodel();
                         }
                         else {
                             temp1.push(item.fileName)
                         }
-                        // navigation.navigate('MyStuff');
+                        // navigation.push('MyStuff');
                         // cleremodel();
                     }
                     // console.log('temp1', temp1)
@@ -487,7 +487,7 @@ const AddNew = ({ route }) => {
                 .then((res) => {
                     // console.log('UploadfileSrver', res?.data)
                     if (res?.data.responseType === 'Success') {
-                        // navigation.navigate('MyStuff');
+                        // navigation.push('MyStuff');
                         // cleremodel();
                         setProductID(LabelIDObj)
                     }
@@ -806,7 +806,7 @@ const AddNew = ({ route }) => {
                         fileUploadLablePost(res.data?._id)
                         GetAllArticleSegmentList(res.data?._id);
                         setViewLoading(false)
-                        //    navigation.navigate('MyStuff');
+                        //    navigation.push('MyStuff');
                         backButtonClick();
                         cleremodel();
                     }
@@ -900,13 +900,13 @@ const AddNew = ({ route }) => {
                     }
                     else {
                         if (ProductID !== null && ProductID !== undefined && ProductID !== "") {
-                            // navigation.navigate('MyStuff');
+                            // navigation.push('MyStuff');
                             // cleremodel();
                         }
                         else {
                             temp1.push(item.fileName)
                         }
-                        // navigation.navigate('MyStuff');
+                        // navigation.push('MyStuff');
                         // cleremodel();
                     }
                     // console.log('temp1',temp1)
@@ -925,7 +925,7 @@ const AddNew = ({ route }) => {
                 .then((res) => {
                     // console.log('DocumentUploadfileSrver', res?.data)
                     if (res?.data.responseType === 'Success') {
-                        // navigation.navigate('MyStuff');
+                        // navigation.push('MyStuff');
                         // cleremodel();
                     }
                 });
@@ -1209,7 +1209,7 @@ const AddNew = ({ route }) => {
                                         }
                                         <TouchableOpacity style={styles.categoryIcon}
                                             onPress={() => {
-                                                navigation.navigate('MyStuffcategory', { "pageName": "AddNew" });
+                                                navigation.push('MyStuffcategory', { "pageName": "AddNew" });
                                             }}
                                         >
                                             <AntDesign name="copy1" size={20} color="white" />
@@ -1531,7 +1531,7 @@ const AddNew = ({ route }) => {
                                         showLoader={false}
                                         title={'Discard'}
                                         // onPress={() => {
-                                        //     navigation.navigate('MyStuff', {});
+                                        //     navigation.push('MyStuff', {});
                                         // }}
                                         onPress={backButtonClick}
                                         color={Color.themeColor}

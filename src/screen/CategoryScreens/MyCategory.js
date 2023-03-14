@@ -66,7 +66,7 @@ const MyCategory = ({ route }) => {
   } = usePopover();
 
   const handlePressEditCategory = (CategoryItem) => {
-    navigation.navigate('EditCategory', { CategoryItem });
+    navigation.push('EditCategory', { CategoryItem });
   };
 
   const containerStyle = {
@@ -229,7 +229,7 @@ const MyCategory = ({ route }) => {
                 </TouchableOpacity>
                 <TouchableOpacity
                   onPress={() => {
-                    navigation.navigate('AddNewCategory', {});
+                    navigation.push('AddNewCategory', {});
                   }}>
                   <Feather
                     name="plus"
@@ -314,7 +314,7 @@ const MyCategory = ({ route }) => {
                           style={styles.liststyle}
                           title={item.name}
                           onPress={() => {
-                            navigation.navigate('HomeScreen');
+                            navigation.push('HomeScreen');
                           }}
                         /> */}
                         {item.subCategoryModelList.map((subCategory) => (

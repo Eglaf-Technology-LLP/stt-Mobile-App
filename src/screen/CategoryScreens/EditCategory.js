@@ -296,7 +296,7 @@ const EditCategory = ({ route }) => {
     setsubcategorylistnew([]);
     setSubCategoryAddtimeError('')
     setViewLoading(false);
-    navigation.navigate('MyCategory');
+    navigation.push('MyCategory');
 
   }
   const onDeleteCategory = () => {
@@ -370,7 +370,7 @@ const EditCategory = ({ route }) => {
     }
     else {
 
-      navigation.navigate('MyCategory');
+      navigation.push('MyCategory');
     }
 
   }

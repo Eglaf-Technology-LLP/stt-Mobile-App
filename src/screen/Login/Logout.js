@@ -48,7 +48,7 @@ const Logout = ({ route }) => {
                 await mapDispatchToProps({ user: null })
                 await mapDispatchToProps({ auth0Tokeninfo: null })
                 await mapDispatchToProps({ auth0User: null })
-                navigation.navigate('Login')
+                navigation.push('Login')
                 console.log("PraveenLogout=>", success)
             })
             .catch(error => {
@@ -63,7 +63,7 @@ const Logout = ({ route }) => {
                 await mapDispatchToProps({ user: null })
                 await mapDispatchToProps({ auth0Tokeninfo: null })
                 await mapDispatchToProps({ auth0User: null })
-                navigation.navigate('Login')
+                navigation.push('Login')
                 console.log("login")
             })
             .catch(error => {

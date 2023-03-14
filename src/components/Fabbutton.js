@@ -17,7 +17,7 @@ import {
 const Fabbutton = ({ }) => {
   const navigation = useNavigation();
   const MyQRCode = () => {
-    navigation.navigate('EditCategory');
+    navigation.push('EditCategory');
   };
   const [state, setState] = React.useState({ open: false });
 
@@ -47,7 +47,7 @@ const Fabbutton = ({ }) => {
               labelTextColor: Color.black,
               icon: 'qrcode',
               label: 'QR Code',
-              onPress: () => navigation.navigate("CreateQrCode"),
+              onPress: () => navigation.push("CreateQrCode"),
             },
             {
 
@@ -58,7 +58,7 @@ const Fabbutton = ({ }) => {
               /></View>,
               label: 'My Stuff',
               labelTextColor: Color.black,
-              onPress: () => navigation.navigate('AddNew', { CItem, Subitem }),
+              onPress: () => navigation.push('AddNew', { CItem, Subitem }),
             },
           ]}
           onStateChange={onStateChange}

@@ -72,7 +72,7 @@ const Message = ({ route }) => {
     const infopage = (ProductID) => {
         console.log('ProductId=>', ProductID)
         // clearInterval(interval);
-        navigation.navigate('Mystuff_Detail', { ProductID });
+        navigation.push('Mystuff_Detail', { ProductID });
     }
     const handelurl = (item) => {
         if (item.slice(0, 4) === 'http') {
@@ -237,7 +237,7 @@ const Message = ({ route }) => {
     const onOpen = (ProductID) => {
         // clearInterval(interval)
         toggleModal()
-        navigation.navigate('Product_Detail', { ProductID })
+        navigation.push('Product_Detail', { ProductID })
         // if (mapID !== null && mapID !== undefined && mapID !== "") {
         //     if (productID !== null && productID !== "" && productID !== undefined) {
         //         let ProductID = productID;
@@ -247,7 +247,7 @@ const Message = ({ route }) => {
         //         console.log("combinationID=>325", combinationID)
         //         // setProductDetails("")
         //         // setproductID("")
-        //         navigation.navigate('Product_Detail', { ProductID, combinationID, url })
+        //         navigation.push('Product_Detail', { ProductID, combinationID, url })
         //     }
         //     else {
         //         let ProductID = null;
@@ -255,7 +255,7 @@ const Message = ({ route }) => {
         //         let combinationID = CombinationID;
         //         // setProductDetails("")
         //         // setproductID("")
-        //         navigation.navigate('Product_Detail', { ProductID, combinationID, url })
+        //         navigation.push('Product_Detail', { ProductID, combinationID, url })
         //     }
         // }
         // else {

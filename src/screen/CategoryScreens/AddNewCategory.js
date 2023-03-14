@@ -168,7 +168,7 @@ const AddNewCategory = ({ route }) => {
       //                   setViewLoading(false);
       //                   if (resp != null) {
       //                     CategoryClere();
-      //                     navigation.navigate('MyCategory');
+      //                     navigation.push('MyCategory');
       //                   }
       //                 })
       //               })
@@ -262,7 +262,7 @@ const AddNewCategory = ({ route }) => {
 
   const GoToCategory = () => {
     CategoryClere();
-    // navigation.navigate('MyCategory');
+    // navigation.push('MyCategory');
     navigation.goBack()
   }
   const CategoryClere = () => {

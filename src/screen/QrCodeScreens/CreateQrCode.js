@@ -33,7 +33,7 @@ const CreateQrCode = ({ navigation }) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('Url', { items });
+                navigation.push('Url', { items });
               }}>
               <View>
                 <Entypo name="link" size={30} color="#3DB2FF" />
@@ -43,7 +43,7 @@ const CreateQrCode = ({ navigation }) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('TextPage', { items });
+                navigation.push('TextPage', { items });
               }}>
               <View>
                 <Feather name="file-text" size={30} color="#F43B86" />
@@ -53,7 +53,7 @@ const CreateQrCode = ({ navigation }) => {
             {/* <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('Contact', {items});
+                navigation.push('Contact', {items});
               }}>
               <View>
                 <AntDesign name="contacts" size={30} color="#512D6D" />
@@ -63,7 +63,7 @@ const CreateQrCode = ({ navigation }) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('Email', { items });
+                navigation.push('Email', { items });
               }}>
               <View>
                 <MaterialIcons name="email" size={30} color="#185ADB" />
@@ -73,7 +73,7 @@ const CreateQrCode = ({ navigation }) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('Phone', { items });
+                navigation.push('Phone', { items });
               }}>
               <View>
                 <Feather name="phone-call" size={30} color="#04009A" />
@@ -83,7 +83,7 @@ const CreateQrCode = ({ navigation }) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('Sms', {});
+                navigation.push('Sms', {});
               }}>
               <View>
                 <FontAwesome5 name="sms" size={30} color="#39A2DB" />
@@ -93,7 +93,7 @@ const CreateQrCode = ({ navigation }) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('Calendar', { items });
+                navigation.push('Calendar', { items });
               }}>
               <View>
                 <AntDesign name="calendar" size={30} color="#A3A847" />
@@ -103,7 +103,7 @@ const CreateQrCode = ({ navigation }) => {
             {/* <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('Geo', { items });
+                navigation.push('Geo', { items });
               }}>
               <View>
                 <Ionicons name="location-sharp" size={30} color="#005A8D" />
@@ -113,7 +113,7 @@ const CreateQrCode = ({ navigation }) => {
             {/* <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('SmartApp', { items });
+                navigation.push('SmartApp', { items });
               }}>
               <View>
                 <AntDesign name="mobile1" size={30} color="#E93B81" />
@@ -123,7 +123,7 @@ const CreateQrCode = ({ navigation }) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('Wifi', { items });
+                navigation.push('Wifi', { items });
               }}>
               <View>
                 <Feather name="wifi" size={30} color="#F7A440" />
@@ -133,7 +133,7 @@ const CreateQrCode = ({ navigation }) => {
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('MyQr', { items });
+                navigation.push('MyQr', { items });
               }}>
               <View>
                 <Ionicons name="qr-code-outline" size={30} color="#325288" />

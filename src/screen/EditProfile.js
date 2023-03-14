@@ -239,14 +239,14 @@ const EditProfile = ({ route, navigation }) => {
           // console.log('UploadProfileSrver', res?.data)
           if (res?.data.responseType === 'Success') {
             GetUserDetails();
-            // navigation.navigate('Profile');
+            // navigation.push('Profile');
             // cleremodel();
           }
         });
     }
     else {
       GetUserDetails();
-      // navigation.navigate('Profile');
+      // navigation.push('Profile');
       // cleremodel();
     }
   }
@@ -261,7 +261,7 @@ const EditProfile = ({ route, navigation }) => {
           setViewLoading(false);
           console.log('resData', res.data)
           mapDispatchToProps({ user: res.data })
-          navigation.navigate('Profile');
+          navigation.push('Profile');
           cleremodel();
         })
         .catch((err) => {
@@ -503,7 +503,7 @@ const EditProfile = ({ route, navigation }) => {
               <LeftIconButton
                 showLoader={false}
                 title={'Discard'}
-                onPress={() => navigation.navigate('Profile', {})}
+                onPress={() => navigation.push('Profile', {})}
                 color={Color.themeColor}
                 backgroundColor={Color.white}
               />

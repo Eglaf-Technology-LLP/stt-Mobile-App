@@ -206,7 +206,7 @@ const Product_Detail = ({ navigation, route }) => {
   }
   const RelatedProduct = (RelatedProductID) => {
     // setProductID('')
-    navigation.navigate('RelatedProduct', { RelatedProductID });
+    navigation.push('RelatedProduct', { RelatedProductID });
   }
   useEffect(() => {
     GetProductDetlis(ProductID);
@@ -222,7 +222,7 @@ const Product_Detail = ({ navigation, route }) => {
     // console.log("setProductID=>", ProductID)
     GetProductDetlis(ProductID)
     // setProductID(Id);
-    // navigation.navigate('Mystuff_Detail', { ProductID });
+    // navigation.push('Mystuff_Detail', { ProductID });
   };
   const [ispaused, setPaused] = useState(false);
   const {
@@ -336,10 +336,10 @@ const Product_Detail = ({ navigation, route }) => {
   const GotoSaveProduct = (ProductDetail) => {
     console.log("ProductDetail 306=>", ProductDetail)
     let ScanURL = Url
-    navigation.navigate('AddNew', { ScanURL, ProductDetail, SID });
+    navigation.push('AddNew', { ScanURL, ProductDetail, SID });
   }
   const Complaintheproduct = () => {
-    navigation.navigate('ComplainProduct', { ProductDetails, Url });
+    navigation.push('ComplainProduct', { ProductDetails, Url });
   };
   const ComplaintheproductError = () => {
     alert("This is your product")

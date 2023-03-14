@@ -79,7 +79,7 @@ const DrawerContent = ({ props, route, }) => {
               )}
               style={styles.sidebarItem}
               onPress={() => {
-                navigation.navigate('MyStuff');
+                navigation.push('MyStuff');
               }}
             />
           </List.Section>
@@ -93,8 +93,8 @@ const DrawerContent = ({ props, route, }) => {
               )}
               style={styles.sidebarItem}
               onPress={() => {
-                navigation.navigate('AddNew', { CItem, Subitem, ProductId });
-                //props.navigation.navigate('AddNew');
+                navigation.push('AddNew', { CItem, Subitem, ProductId });
+                //props.navigation.push('AddNew');
               }}
             />
           </List.Section>
@@ -108,7 +108,7 @@ const DrawerContent = ({ props, route, }) => {
               )}
               style={styles.sidebarItem}
               onPress={() => {
-                navigation.navigate('MyWalletallScreens');
+                navigation.push('MyWalletallScreens');
               }}
             />
           </List.Section>
@@ -122,7 +122,7 @@ const DrawerContent = ({ props, route, }) => {
               )}
               style={styles.sidebarItem}
               onPress={() => {
-                navigation.navigate('MyCategory');
+                navigation.push('MyCategory');
               }}
             />
           </List.Section>
@@ -136,7 +136,7 @@ const DrawerContent = ({ props, route, }) => {
               )}
               style={styles.sidebarItem}
               onPress={() => {
-                navigation.navigate('MyWishList');
+                navigation.push('MyWishList');
               }}
             />
           </List.Section>
@@ -150,7 +150,7 @@ const DrawerContent = ({ props, route, }) => {
               )}
               style={styles.sidebarItem}
               onPress={() => {
-                navigation.navigate('ScanHistory');
+                navigation.push('ScanHistory');
               }}
             />
           </List.Section>
@@ -164,7 +164,7 @@ const DrawerContent = ({ props, route, }) => {
                 <List.Icon {...props} icon="alarm" color="red" />
               )}
               onPress={() => {
-                navigation.navigate('MyReminders');
+                navigation.push('MyReminders');
               }}
               style={styles.sidebarItem}
             />
@@ -183,7 +183,7 @@ const DrawerContent = ({ props, route, }) => {
                 </View>
               )}
               onPress={() => {
-                navigation.navigate('Notification');
+                navigation.push('Notification');
               }}
               style={styles.sidebarItem}
             />
@@ -199,7 +199,7 @@ const DrawerContent = ({ props, route, }) => {
                 </View>
               )}
               onPress={() => {
-                navigation.navigate('Chat');
+                navigation.push('Chat');
               }}
               style={styles.sidebarItem}
             />
@@ -229,14 +229,14 @@ const DrawerContent = ({ props, route, }) => {
                 )}
                 style={styles.sidebarItemicon}
                 onPress={() => {
-                  navigation.navigate('MyQRCode');
+                  navigation.push('MyQRCode');
                 }}
               />
               <Divider />
               <Divider />
               <List.Item
                 onPress={() => {
-                  navigation.navigate('CreateQrCode');
+                  navigation.push('CreateQrCode');
                 }}
                 title="Create QR code"
                 titleStyle={styles.SubTitle1}
@@ -275,7 +275,7 @@ const DrawerContent = ({ props, route, }) => {
                 left={props => <List.Icon {...props} icon="cog-outline" color={Color.themeblack} />}
                 style={styles.sidebarItem1}
                 onPress={() => {
-                  navigation.navigate('Settings');
+                  navigation.push('Settings');
                 }}
 
               />
@@ -288,7 +288,7 @@ const DrawerContent = ({ props, route, }) => {
                   color="#FABC11" />}
                 style={styles.sidebarItem1}
                 onPress={() => {
-                  navigation.navigate('DataSecurity');
+                  navigation.push('DataSecurity');
                 }}
 
               />
@@ -300,7 +300,7 @@ const DrawerContent = ({ props, route, }) => {
                   icon="account-circle" />}
                 style={styles.sidebarItem1}
                 onPress={() => {
-                  navigation.navigate('Profile');
+                  navigation.push('Profile');
                 }}
 
               />
@@ -314,7 +314,7 @@ const DrawerContent = ({ props, route, }) => {
               left={props => <List.Icon {...props} icon="file-document-edit-outline" />}
 
               onPress={() => {
-                navigation.navigate('Registration');
+                navigation.push('Registration');
               }}
               style={[styles.sidebarItem, styles.ml10]}
             />
@@ -328,7 +328,7 @@ const DrawerContent = ({ props, route, }) => {
 
               onPress={() => {
                 // navigation.closeDrawer();
-                navigation.navigate('LogOut');
+                navigation.push('LogOut');
               }}
               style={[styles.sidebarItem, styles.ml10]}
             />

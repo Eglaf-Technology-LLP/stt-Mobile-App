@@ -59,7 +59,7 @@ const Profile = ({ route, navigation }) => {
   // }, []);
   const UpdateProfile = (UserId) => {
     console.log('UserId')
-    navigation.navigate('EditProfile', { UserId })
+    navigation.push('EditProfile', { UserId })
   }
   // const GetUserDetails = () => {
   //   setUserDetails('');
@@ -87,7 +87,7 @@ const Profile = ({ route, navigation }) => {
   //   }
   // }
   const onRefresh = React.useCallback(() => {
-    SetIsRefresh(true)
+    // SetIsRefresh(true)
   }, []);
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
@@ -115,7 +115,7 @@ const Profile = ({ route, navigation }) => {
               color={Color.themeColor}
               onPress={(userDetails) => UpdateProfile(userDetails._id)
                 //   {
-                //   navigation.navigate((userId) =>{'EditProfile', {userId}});
+                //   navigation.push((userId) =>{'EditProfile', {userId}});
                 // }
               }
             /> */}

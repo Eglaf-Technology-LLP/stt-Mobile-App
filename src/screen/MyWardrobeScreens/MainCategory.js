@@ -49,7 +49,7 @@ const MainCategory = ({ route }) => {
   }
   const OnClickMystuff_Detail = (ProductID) => {
     // console.log("StuffDetails=>", ProductID)
-    navigation.navigate('Mystuff_Detail', { ProductID });
+    navigation.push('Mystuff_Detail', { ProductID });
   }
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const [WalletId, setWalletId] = useState(route.params.WalletProductDetails);
@@ -66,7 +66,7 @@ const MainCategory = ({ route }) => {
   const [SnackbarMessage, setSnackbarMessage] = useState('');
   const OnClickMyStuff_Edit = (ProductId, Content, Url) => {
     console.log('OnClickMyStuff_Edit', ProductId)
-    navigation.navigate('AddNew', { ProductId, Content, Url })
+    navigation.push('AddNew', { ProductId, Content, Url })
   }
   const [searchStringProduct, setsearchStringProduct] = useState("");
   const [selectedSubCategoryList, setselectedSubCategoryList] = useState([]);
@@ -399,7 +399,7 @@ const MainCategory = ({ route }) => {
                   onProductClick={OnClickMystuff_Detail}
                   onAlarmClick={(Productid, CItem, Subitem) => {
                     console.log("Productidzdfsfgd", Productid)
-                    navigation.navigate('AddMyReminders', { Productid, CItem, Subitem });
+                    navigation.push('AddMyReminders', { Productid, CItem, Subitem });
                   }}
                   onEditClick={OnClickMyStuff_Edit}
                   // OnHeartClick={

@@ -98,7 +98,7 @@ const Mystuff_Detail = ({ route }) => {
 
     const onEditClick = (ProductId, Content, Url) => {
         console.log('OnClickMyStuff_Edit', ProductId)
-        navigation.navigate('AddNew', { ProductId, Content, Url })
+        navigation.push('AddNew', { ProductId, Content, Url })
     }
     useEffect(() => {
         GetProductDetlis(ProductID);
@@ -117,7 +117,7 @@ const Mystuff_Detail = ({ route }) => {
         navigation.goBack()
     }
     const GoAddReminder = (ReminderId) => {
-        navigation.navigate('AddMyReminders', { ReminderId });
+        navigation.push('AddMyReminders', { ReminderId });
     }
     const showModalDelete = () => {
         setdeletevisible(true)
@@ -409,7 +409,7 @@ const Mystuff_Detail = ({ route }) => {
                 // setProductDetails("")
                 // setproductID("")
                 toggleModal()
-                navigation.navigate('Product_Detail', { ProductID, combinationID, url })
+                navigation.push('Product_Detail', { ProductID, combinationID, url })
             }
             else {
                 let ProductID = null;
@@ -418,7 +418,7 @@ const Mystuff_Detail = ({ route }) => {
                 // setProductDetails("")
                 // setproductID("")
                 toggleModal()
-                navigation.navigate('Product_Detail', { ProductID, combinationID, url })
+                navigation.push('Product_Detail', { ProductID, combinationID, url })
             }
         }
         else {
@@ -453,7 +453,7 @@ const Mystuff_Detail = ({ route }) => {
             // setCombinationID('')
             // setMapId('')
             toggleModal()
-            navigation.navigate('Product_Detail', { ProductID, combinationID, url, isMobileApp })
+            navigation.push('Product_Detail', { ProductID, combinationID, url, isMobileApp })
         }
         else {
             toggleModal()
@@ -496,7 +496,7 @@ const Mystuff_Detail = ({ route }) => {
                         }
                         else if (res.data.qrCodeType === "Text" || res.data.qrCodeType === "Calendar" || res.data.qrCodeType === "Wifi" || res.data.qrCodeType === "MyQR") {
                             console.log("res.data.qrCodeType=>", res.data.qrCodeType)
-                            navigation.navigate('PersonalScan_Details', { PersonalScanData: res.data })
+                            navigation.push('PersonalScan_Details', { PersonalScanData: res.data })
                         }
                     }
                 })
@@ -719,7 +719,7 @@ const Mystuff_Detail = ({ route }) => {
                                     <TouchableOpacity
                                         onPress={() => { onEditClick(ProductDetails._id, ProductDetails?.qrCodeContent, ProductDetails?.oldScanURL); closePopover(); }}
                                     // onPress={(ProductDetails) => {
-                                    //     navigation.navigate((ProductId) => ('AddNew', { ProductId._id }));
+                                    //     navigation.push((ProductId) => ('AddNew', { ProductId._id }));
                                     // }}
                                     >
                                         <MaterialIcons name="mode-edit" size={20} color={Color.themeblue} />
@@ -1000,7 +1000,7 @@ const Mystuff_Detail = ({ route }) => {
                                         <LeftIconButton
                                             onPress={() => { ProductDetails?.oldScanURL?.length > 0 ? onOpen(ProductDetails?.oldScanURL) : ProductDetails?.qrCodeContent?.length > 0 ? onOpenPersonal(ProductDetails?.qrCodeContent) : onOpen1(Qrcodetypedata?.codeString) }}
                                             // onPress={() => { onOpen(ProductDetails?.oldScanURL) }}
-                                            // onPress={() => navigation.navigate('Mystuff_Detail', { Qrcodetypedata })}
+                                            // onPress={() => navigation.push('Mystuff_Detail', { Qrcodetypedata })}
                                             showLoader={false}
                                             title={'Open'}
                                             icon={'folderopen'}

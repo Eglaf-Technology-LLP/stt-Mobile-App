@@ -279,7 +279,7 @@ const OfflineScanHistory = ({ navigation }) => {
         let Url = items?.Url;
         let tep = items;
         let ScanImage = null
-        navigation.navigate('ScanDetail', { Url, ScanImage, tep });
+        navigation.push('ScanDetail', { Url, ScanImage, tep });
     }
     const showModalEdit = (items) => {
         console.log("itemsEdit-", items)

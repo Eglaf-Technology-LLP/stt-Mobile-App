@@ -94,7 +94,7 @@ const ComplainProduct = ({ route, navigation }) => {
     }
   }
   const Complaintheproduct = () => {
-    navigation.navigate('ComplainProduct');
+    navigation.push('ComplainProduct');
   };
 
   const sendComplain = () => {
@@ -126,7 +126,7 @@ const ComplainProduct = ({ route, navigation }) => {
           setViewLoading(false)
           console.log("chates=>", res.data)
           Alert.alert("Your messsge has been send")
-          // navigation.navigate('Notification')
+          // navigation.push('Notification')
           navigation.goBack()
           // backButtonClick
         })

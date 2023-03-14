@@ -143,7 +143,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -167,7 +167,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity 
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -191,7 +191,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -215,7 +215,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -239,7 +239,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -263,7 +263,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('AddNew');
+                  navigation.push('AddNew');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -287,7 +287,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -311,7 +311,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -335,7 +335,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -359,7 +359,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -383,7 +383,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -407,7 +407,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -431,7 +431,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -455,7 +455,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -479,7 +479,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -503,7 +503,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -527,7 +527,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -551,7 +551,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -575,7 +575,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -599,7 +599,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -623,7 +623,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -648,7 +648,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -672,7 +672,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -696,7 +696,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -720,7 +720,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -744,7 +744,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -768,7 +768,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -792,7 +792,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -816,7 +816,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -840,7 +840,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -864,7 +864,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -888,7 +888,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -912,7 +912,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -936,7 +936,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -960,7 +960,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -984,7 +984,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -1008,7 +1008,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -1033,7 +1033,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -1057,7 +1057,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -1081,7 +1081,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -1105,7 +1105,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -1129,7 +1129,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -1153,7 +1153,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -1177,7 +1177,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -1201,7 +1201,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -1225,7 +1225,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -1249,7 +1249,7 @@ export const MyHomeStackScreen = ({ navigation }) => {
               <TouchableOpacity
                 style={{ paddingHorizontal: 13, marginTop: 5 }}
                 onPress={() => {
-                  navigation.navigate('MyHome');
+                  navigation.push('MyHome');
                 }}>
                 <Image
                   source={require('../assets/Images/Sttlogo.png')}
@@ -1287,7 +1287,7 @@ export const MyWalletStackScreen = ({ navigation }) => (
             <TouchableOpacity
               style={{ paddingHorizontal: 13, marginTop: 5 }}
               onPress={() => {
-                navigation.navigate('MyHome');
+                navigation.push('MyHome');
               }}>
               <Image
                 source={require('../assets/Images/Sttlogo.png')}
@@ -1311,7 +1311,7 @@ export const MyWalletStackScreen = ({ navigation }) => (
             <TouchableOpacity
               style={{ paddingHorizontal: 13, marginTop: 5 }}
               onPress={() => {
-                navigation.navigate('MyHome');
+                navigation.push('MyHome');
               }}>
               <Image
                 source={require('../assets/Images/Sttlogo.png')}
@@ -1335,7 +1335,7 @@ export const MyWalletStackScreen = ({ navigation }) => (
             <TouchableOpacity
               style={{ paddingHorizontal: 13, marginTop: 5 }}
               onPress={() => {
-                navigation.navigate('MyHome');
+                navigation.push('MyHome');
               }}>
               <Image
                 source={require('../assets/Images/Sttlogo.png')}
@@ -1372,7 +1372,7 @@ export const CameraStackScreen = ({ navigation }) => (
             <TouchableOpacity
               style={{ paddingHorizontal: 13, marginTop: 5 }}
               onPress={() => {
-                navigation.navigate('MyHome');
+                navigation.push('MyHome');
               }}>
               <Image
                 source={require('../assets/Images/Sttlogo.png')}

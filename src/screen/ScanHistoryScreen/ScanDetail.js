@@ -141,7 +141,7 @@ const ScanDetail = ({ route }) => {
         console.log("ProductDetailvcxbvx", ProductDetail)
         console.log("SID", SID)
         console.log("ScanURL", ScanURL)
-        navigation.navigate('AddNew', { ProductDetail, SID, ScanURL });
+        navigation.push('AddNew', { ProductDetail, SID, ScanURL });
     }
     const copyToClipboard = (item) => {
         Clipboard.setString(item)
@@ -491,7 +491,7 @@ const ScanDetail = ({ route }) => {
                     else {
                         setViewLoading(false)
                         Alert.alert("History Not Generated")
-                        navigation.navigate('SideDrower')
+                        navigation.push('SideDrower')
                     }
                 })
                 .catch((err) => {
@@ -530,7 +530,7 @@ const ScanDetail = ({ route }) => {
                 }
                 else if (PersonalScanData.qrCodeType === "Text" || PersonalScanData.qrCodeType === "Calendar" || PersonalScanData.qrCodeType === "Wifi" || PersonalScanData.qrCodeType === "MyQR") {
                     console.log("PersonalScanData.qrCodeType=>", PersonalScanData.qrCodeType)
-                    navigation.navigate('PersonalScan_Details', { PersonalScanData })
+                    navigation.push('PersonalScan_Details', { PersonalScanData })
                 }
             }
             else if (productID !== null && productID !== "" && productID !== undefined) {
@@ -541,7 +541,7 @@ const ScanDetail = ({ route }) => {
                 let url = Url
                 console.log("ProductID=>302", ProductID)
                 console.log("combinationID=>325", combinationID)
-                navigation.navigate('Product_Detail', { ProductID, combinationID, url, SID })
+                navigation.push('Product_Detail', { ProductID, combinationID, url, SID })
             }
             else {
                 setViewLoading(false)
@@ -565,7 +565,7 @@ const ScanDetail = ({ route }) => {
                 setViewLoading(false);
                 let Content = URLData
                 let UrlName = tep?.HistoryName
-                navigation.navigate('AddNew', { Content, UrlName });
+                navigation.push('AddNew', { Content, UrlName });
             }
             else {
                 if (productID != null && productID != "" && productID != "undefined") {
@@ -599,7 +599,7 @@ const ScanDetail = ({ route }) => {
             // let Content = URLData
             let UrlName = tep?.HistoryName
             let ScanURL = ''
-            navigation.navigate('AddNew', { Content, UrlName });
+            navigation.push('AddNew', { Content, UrlName });
         }
     }
     const OpenStaticUrl = async (Id) => {

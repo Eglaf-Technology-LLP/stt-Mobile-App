@@ -22,7 +22,7 @@ import FontAwesome from 'react-native-vector-icons/FontAwesome';
 
 const Registration = ({ navigation }) => {
   const Registration2 = () => {
-    navigation.navigate('Registration2');
+    navigation.push('Registration2');
   };
   useEffect(() => {
     console.log("ShowSlider ", "Praveen Upadhayay")

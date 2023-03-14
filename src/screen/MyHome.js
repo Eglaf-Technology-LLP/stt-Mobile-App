@@ -74,7 +74,7 @@ const MyHome = ({navigation}) => {
     },
   ]);
   const onCardClick = () => {
-    navigation.navigate('Product_Detail');
+    navigation.push('Product_Detail');
   };
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>

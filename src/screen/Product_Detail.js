@@ -14,10 +14,10 @@ import {
   Clipboard,
   AppRegistry,
   useWindowDimensions,
+  SafeAreaView,
   ToastAndroid
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
-import { SafeAreaView } from 'react-native-safe-area-context';
 // icons
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Entypo from 'react-native-vector-icons/Entypo';

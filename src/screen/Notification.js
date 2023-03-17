@@ -3,6 +3,7 @@ import { useEffect, useState, useRef } from 'react';
 import {
     Image,
     ImageBackground,
+    SafeAreaView,
     StyleSheet,
     Text,
     View,
@@ -25,7 +26,6 @@ import { useNavigation } from '@react-navigation/native';
 import { Popover, usePopover } from 'react-native-modal-popover';
 import { Notificationitem } from '../components/Notificationitem';
 import { Button, Paragraph, Dialog, Modal, Provider, Divider } from 'react-native-paper';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import Loader from '../components/Loader';
 // styles
 import MainStyle from '../Style/Styles';

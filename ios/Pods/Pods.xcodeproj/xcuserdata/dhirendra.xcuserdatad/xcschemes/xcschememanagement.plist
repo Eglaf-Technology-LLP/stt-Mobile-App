@@ -169,6 +169,11 @@
 			<key>isShown</key>
 			<false/>
 		</dict>
+		<key>RNSound.xcscheme</key>
+		<dict>
+			<key>isShown</key>
+			<false/>
+		</dict>
 		<key>RNVectorIcons.xcscheme</key>
 		<dict>
 			<key>isShown</key>
@@ -349,7 +354,17 @@
 			<key>isShown</key>
 			<false/>
 		</dict>
+		<key>react-native-add-calendar-event.xcscheme</key>
+		<dict>
+			<key>isShown</key>
+			<false/>
+		</dict>
 		<key>react-native-camera.xcscheme</key>
+		<dict>
+			<key>isShown</key>
+			<false/>
+		</dict>
+		<key>react-native-contacts.xcscheme</key>
 		<dict>
 			<key>isShown</key>
 			<false/>
@@ -360,6 +375,16 @@
 			<false/>
 		</dict>
 		<key>react-native-geolocation-service.xcscheme</key>
+		<dict>
+			<key>isShown</key>
+			<false/>
+		</dict>
+		<key>react-native-netinfo.xcscheme</key>
+		<dict>
+			<key>isShown</key>
+			<false/>
+		</dict>
+		<key>react-native-network-info.xcscheme</key>
 		<dict>
 			<key>isShown</key>
 			<false/>

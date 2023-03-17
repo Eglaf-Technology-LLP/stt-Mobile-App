@@ -302,15 +302,17 @@ const AddNew = ({ route }) => {
         //setStuffImage(StuffImageTemp);
     };
     const takePhotoFromCamera = () => {
+        console.log('hello');
         // setStuffCurrencyIDError('')
         ImagePicker.openCamera({
-            compressImageMaxWidth: 300,
+             compressImageMaxWidth: 300,
             compressImageMaxHeight: 300,
             cropping: true,
             multiple: true,
             compressImageQuality: 0.7,
             includeBase64: true,
         }).then(image => {
+            console.log('hello333');
             let temp = [];
             temp.push(image);
             setDataPress('image', temp);
@@ -363,6 +365,8 @@ const AddNew = ({ route }) => {
     };
     const takePhotoFromCameraUpload = () => {
         ImagePicker.openCamera({
+            width: 300,
+            height: 400,
             compressImageMaxWidth: 300,
             compressImageMaxHeight: 300,
             cropping: true,

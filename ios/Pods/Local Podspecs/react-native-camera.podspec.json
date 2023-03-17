@@ -1,6 +1,6 @@
 {
   "name": "react-native-camera",
-  "version": "4.2.1",
+  "version": "3.44.3",
   "summary": "A Camera component for React Native. Also reads barcodes.",
   "description": "A Camera component for React Native. Also reads barcodes.",
   "license": "MIT AND Apache-2.0 AND BSD-3-Clause",
@@ -8,7 +8,7 @@
   "homepage": "https://github.com/react-native-community/react-native-camera",
   "source": {
     "git": "https://github.com/react-native-community/react-native-camera",
-    "tag": "v4.2.1"
+    "tag": "v3.44.3"
   },
   "requires_arc": true,
   "platforms": {
@@ -47,7 +47,10 @@
         "react-native-camera/RCT": [
 
         ],
-        "GoogleMLKit/TextRecognition": [
+        "Firebase/MLVision": [
+
+        ],
+        "Firebase/MLVisionTextModel": [
 
         ]
       }
@@ -61,7 +64,10 @@
         "react-native-camera/RCT": [
 
         ],
-        "GoogleMLKit/FaceDetection": [
+        "Firebase/MLVision": [
+
+        ],
+        "Firebase/MLVisionFaceModel": [
 
         ]
       }
@@ -75,7 +81,10 @@
         "react-native-camera/RCT": [
 
         ],
-        "GoogleMLKit/BarcodeScanning": [
+        "Firebase/MLVision": [
+
+        ],
+        "Firebase/MLVisionBarcodeModel": [
 
         ]
       }

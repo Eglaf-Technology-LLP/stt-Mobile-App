@@ -10,10 +10,10 @@ import {
   LogBox,
   Linking,
   Share,
+  SafeAreaView,
 } from "react-native";
 import { Alert } from "react-native";
 import {ScrollView} from 'react-native-gesture-handler';
-import {SafeAreaView} from 'react-native-safe-area-context';
 import {Searchbar} from 'react-native-paper';
 
 import {Button} from 'react-native-paper';

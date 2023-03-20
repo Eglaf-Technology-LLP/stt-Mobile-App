@@ -52,7 +52,7 @@ export const SavedProductItem = props => {
   // };
 
   return (
-    <Pressable style={styles.dataripple} onPress={() => { onProductClick(item?.articleProductID) }}>
+    <Pressable style={styles.dataripple} onPress={() => { onProductClick(item?.articleProductID,item?.qrCodeContent,item?.oldScanURL) }}>
       <View style={styles.similarSubBox}>
         {item.imagePath !== null && item.imagePath !== undefined && item.imagePath !== "" ?
           <Image
@@ -292,13 +292,13 @@ export const MyStuffItem = props => {
 };
 
 export const MyReminderItem = props => {
-  const { item, onPressEdit, onPressRemove, onAlarmClick } = props;
+  const { item, onPressEdit, onPressRemove, onAlarmClick,onPressImage } = props;
   console.log('PraveenReminderItem', item)
 
   return (
     <View style={{}}>
       <View style={styles.bgwhite}>
-        <View style={{ width: "22%" }}>
+        <Pressable style={{ width: "22%" }} onPress={()=>{onPressImage(item?.articleProductDetail?._id)}}>
           {item?.articleProductDetail.articlePics !== null && item?.articleProductDetail.articlePics !== undefined && item?.articleProductDetail.articlePics !== "" ?
             <Image
               // source={require('../assets/Images/Product/prod-1.png')}
@@ -310,7 +310,7 @@ export const MyReminderItem = props => {
               // resizeMode="contain"
               style={styles.dealImage}
             />}
-        </View>
+        </Pressable>
         <View style={{ width: "75%", marginLeft: 20 }}>
           <Text style={styles.subtitle1}>{item?.articleProductDetail?.articleName}</Text>
           <Text style={styles.subtitletext}>{item?.articleProductDetail.categorydetail.name}/{item?.articleProductDetail.subCategoryDetail.name}</Text>

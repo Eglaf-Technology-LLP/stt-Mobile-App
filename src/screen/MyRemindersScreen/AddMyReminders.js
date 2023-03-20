@@ -128,9 +128,9 @@ const AddMyReminders = ({ navigation, route }) => {
     setTimePickerVisibility(false);
   };
   const handleConfirm = date => {
+    hideDatePicker();
     setDate(moment(date).format('DD-MM-YYYY'));
     setdateFinal(date)
-    hideDatePicker();
   };
   const handleTimeConfirm = Time => {
     setTime(moment(Time).format('hh:mm'));

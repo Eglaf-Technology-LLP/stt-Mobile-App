@@ -20,13 +20,16 @@ import { Height } from '../components/Height';
 import BottomSheet from 'reanimated-bottom-sheet';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { LeftIconButton, TextButton } from '../components/Button';
+import { getAllPackages } from '../app/Api/PackagesApi/api'
 
 const UpgradetoPremium = ({ navigation }) => {
     const window = Dimensions.get('window');
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
-    console.log("kjxkjgxlcvb=>", auth0Tokeninfo);
+    // console.log("kjxkjgxlcvb=>", auth0Tokeninfo);
     const sheetRef = React.useRef(null);
     const [viewLoading, setViewLoading] = useState(false);
+    const [packageListData, setpackageListData] = useState([])
+    const [renderItemdata, setrenderItemdata] = useState('')
 
 
     //box Color
@@ -64,11 +67,11 @@ const UpgradetoPremium = ({ navigation }) => {
                     <Text style={[styles.pricetext, { fontSize: 15 }]}>Starting today</Text>
                     <View>
                         <View style={styles.priceitemcontainer}>
-                            <Text style={styles.pricetext}>1.00€ / Month </Text>
-                            <TouchableOpacity style={styles.selectbn}><Text style={styles.selectbntext}>Select</Text></TouchableOpacity>
+                            <Text style={styles.pricetext}>{renderItemdata?.monthlyPrice}€ / Month </Text>
+                            <TouchableOpacity style={styles.selectbn} ><Text style={styles.selectbntext}>Select</Text></TouchableOpacity>
                         </View>
                         <View style={styles.priceitemcontainer}>
-                            <Text style={styles.pricetext}>10.8€ / Year </Text>
+                            <Text style={styles.pricetext}>{renderItemdata?.annuallyPrice}€ / Year </Text>
                             <TouchableOpacity style={styles.selectbn}><Text style={styles.selectbntext}>Select</Text></TouchableOpacity>
                         </View>
                     </View>
@@ -77,7 +80,7 @@ const UpgradetoPremium = ({ navigation }) => {
                 <TouchableOpacity style={styles.cardcontainer}>
                     <Image
                         source={require('../assets/Images/mastercard.png')}
-                        style={{ height: 20, width: 30 ,marginRight:10}}
+                        style={{ height: 20, width: 30, marginRight: 10 }}
                         resizeMode='contain'
                     />
                     <View>
@@ -99,13 +102,79 @@ const UpgradetoPremium = ({ navigation }) => {
                         color={Color.white}
                         backgroundColor={Color.themeColor}
                         showLoader={false}
+                        onPress={() => { AddPackage(renderItemdata) }}
                     />
                 </View>
             </View>
         </View>
     );
+    useEffect(() => {
+        // GetPackageList();
+        // const unsubscribe = navigation.addListener('focus', () => {
+        GetPackageList();
+        // });
+        // return unsubscribe;
+    }, []);
+    const GetPackageList = () => {
+        if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
+            setViewLoading(true)
+            getAllPackages(user?.id, auth0Tokeninfo?.accessToken)
+                .then((responce) => {
+                    console.log("PackageListResponce===", responce?.data)
+                    if (responce?.data !== null && responce?.data !== undefined && responce?.data !== "") {
+                        setpackageListData(responce?.data)
+                        setViewLoading(false)
+                    }
+                    else {
+                        setViewLoading(false)
+                    }
+                })
+                .catch((err) => {
+                    setViewLoading(false)
+                    console.log("PackageListError", err)
+                })
+        }
 
-
+    }
+    const AddPackage = (data) => {
+        if (data !== null && data !== undefined && data !== "") {
+            let PackageData = {
+                "categoryId": data?.categoryId,
+                "packageName": data?.packageName,
+                "monthlyPrice": data?.monthlyPrice,
+                "annuallyPrice": data?.annuallyPrice,
+                "isCustom": data?.isCustom,
+                "isWeb": data?.isWeb,
+                "isAutoRenewal": false,
+                "isAdsAllow": data?.isAdsAllow,
+                "articalSavingCount": data?.articalSavingCount,
+                "apDynamicQrCodeCount": data?.apDynamicQrCodeCount,
+                "bulkQrCodeCount": data?.bulkQrCodeCount,
+                "dynamicQrCodeCount": data?.dynamicQrCodeCount,
+                "staticQrCodeCount": data?.staticQrCodeCount,
+                "dataStorageCount": data?.dataStorageCount,
+                "monthlyScanCount": data?.monthlyScanCount,
+                "subAccountCount": data?.subAccountCount,
+                "isChatEnabled": data?.isChatEnabled,
+                "noOfChatUser": data?.noOfChatUser,
+                "isSSLCertificate": data?.isSSLCertificate,
+                "isAdvanceQrCodeSearch": data?.isAdvanceQrCodeSearch,
+                "isQrCodeSaveInWallet": data?.isQrCodeSaveInWallet,
+                "isQrCodeCategoryManaged": data?.isQrCodeCategoryManaged,
+                "isExportQrCode": data?.isExportQrCode,
+                "isEmailSupport": data?.isEmailSupport,
+                "isIndividualSupport": data?.isIndividualSupport,
+                "isIndividualPhoneSupport": data?.isIndividualPhoneSupport,
+                "isWhiteLabelling": data?.isWhiteLabelling,
+                "isYourBranding": data?.isYourBranding,
+                "isDeleted": data?.isDeleted,
+                // "createdBy": "string",
+                // "updatedBy": "string",
+                // "createdDate": "2023-03-20T13:41:00.117Z",
+                // "updatedDate": "2023-03-20T13:41:00.117Z"
+            }
+        }
+    }
     return (
         <SafeAreaView style={styles.safeAreaView}>
             <Loader visible={viewLoading} />
@@ -168,21 +237,26 @@ const UpgradetoPremium = ({ navigation }) => {
                     </View>
                     <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                         <View style={styles.planboxcontainer}>
-                            <View style={[styles.planboxitem, { borderColor: firstboxColor }]}>
-                                <Height height={15} />
-                                <Text style={[styles.planboxtitle, { color: firstboxColor }]}>BASIC</Text>
-                                <Text style={[styles.planboxtitle, { color: firstboxColor }]}>1.00€ / Month</Text>
-                                <Height height={15} />
-                                <Text style={styles.planboxsubtext}>10.8€ / Annually (save 20%)</Text>
-                                <Text style={styles.planboxsubtext}>Max items storage  <Text style={{ fontFamily: 'Poppins-Bold', color: Color.black }}>75</Text></Text>
-                                <Text style={styles.planboxsubtext}>Cloud Storage  <Text style={{ fontFamily: 'Poppins-Bold', color: Color.black }}>500MB</Text></Text>
-                                <TouchableOpacity
-                                    onPress={() => sheetRef.current.snapTo(1)}
-                                    style={[styles.planboxbtn, { backgroundColor: firstboxColor }]}>
-                                    <Text style={styles.planboxbtntext}>Subscribe</Text>
-                                </TouchableOpacity>
-                            </View>
-                            <View style={[styles.planboxitem, { borderColor: secondboxColor }]}>
+                            {packageListData?.length > 0 ?
+                                packageListData?.map((item, i) => {
+                                    return (
+                                        <View style={[styles.planboxitem, { borderColor: firstboxColor }]}>
+                                            <Height height={15} />
+                                            <Text style={[styles.planboxtitle, { color: firstboxColor }]}>{item?.packageName}</Text>
+                                            <Text style={[styles.planboxtitle, { color: firstboxColor }]}>{item?.monthlyPrice}€ / Month</Text>
+                                            <Height height={15} />
+                                            <Text style={styles.planboxsubtext}>{item?.annuallyPrice}€ / Annually (save 20%)</Text>
+                                            <Text style={styles.planboxsubtext}>Max items storage  <Text style={{ fontFamily: 'Poppins-Bold', color: Color.black }}>{item?.articalSavingCount}</Text></Text>
+                                            <Text style={styles.planboxsubtext}>Cloud Storage  <Text style={{ fontFamily: 'Poppins-Bold', color: Color.black }}>{(item?.dataStorageCount / 1048576).toFixed(2)} MB</Text></Text>
+                                            <TouchableOpacity
+                                                onPress={() => { setrenderItemdata(item), sheetRef.current.snapTo(1) }}
+                                                style={[styles.planboxbtn, { backgroundColor: firstboxColor }]}>
+                                                <Text style={styles.planboxbtntext}>Subscribe</Text>
+                                            </TouchableOpacity>
+                                        </View>
+                                    )
+                                }) : <></>}
+                            {/* <View style={[styles.planboxitem, { borderColor: secondboxColor }]}>
                                 <Height height={15} />
                                 <View style={styles.bestoffercontainer}>
                                     <Text style={styles.bestoffercontainertext}>Best Offer</Text>
@@ -211,7 +285,7 @@ const UpgradetoPremium = ({ navigation }) => {
                                     style={[styles.planboxbtn, { backgroundColor: thirdboxColor }]}>
                                     <Text style={styles.planboxbtntext}>Contact us</Text>
                                 </TouchableOpacity>
-                            </View>
+                            </View> */}
                         </View>
                     </ScrollView>
                 </View>
@@ -234,7 +308,7 @@ const UpgradetoPremium = ({ navigation }) => {
     );
 };
 const styles = StyleSheet.create({
-    headertext:{
+    headertext: {
         fontSize: 15,
         fontFamily: 'Poppins-Medium',
         color: '#222',
@@ -243,9 +317,9 @@ const styles = StyleSheet.create({
     header: {
         padding: 15,
         borderTopWidth: 2,
-        borderTopColor:'#555',
-        borderBottomColor:'#d3d3d3',
-        borderBottomWidth:1,
+        borderTopColor: '#555',
+        borderBottomColor: '#d3d3d3',
+        borderBottomWidth: 1,
     },
     pricetext: {
         fontSize: 12,
@@ -272,7 +346,7 @@ const styles = StyleSheet.create({
         borderBottomWidth: 1,
         paddingVertical: 10,
         alignItems: 'center',
-        paddingHorizontal:10,
+        paddingHorizontal: 10,
     },
     selectbn: {
         backgroundColor: '#0573be',

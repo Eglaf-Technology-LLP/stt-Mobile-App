@@ -37,6 +37,7 @@ import { uploadFiles } from '../app/Api/OtherApi/api'
 import MainTabScreen from '../appnavigation/MainTabScreen';
 import { Height } from '../components/Height';
 import Pressable from 'react-native/Libraries/Components/Pressable/Pressable';
+import { checkArticleProductSavingCount, checkStorage } from '../app/Api/PackagesApi/api';
 
 const data = [
   { label: 'Male', value: 'Male' },
@@ -60,7 +61,7 @@ const EditProfile = ({ route, navigation }) => {
   const [ProfilefNameError, setProfilefNameError] = useState('')
   const [ProfilelNameError, setProfilelNameError] = useState('')
   const [ContactNumberError, setContactNumberError] = useState('')
-  const [Datefinal, setDateFinal] = useState(new Date())
+  const [Datefinal, setDateFinal] = useState(new Date(user?.dob))
   const [userDetails, setUserDetails] = useState('')
   // DatePicker
   const [DateObj, setDate] = React.useState(
@@ -118,8 +119,8 @@ const EditProfile = ({ route, navigation }) => {
     setProfilelName('')
   }
   const handleConfirm = date => {
-    setDate(moment(date).format('YYYY-MM-DD'));
     hideDatePicker();
+    setDate(moment(date).format('DD-MM-YYYY'));
     setDateFinal(date)
     console.log('final', Datefinal)
   };
@@ -233,21 +234,20 @@ const EditProfile = ({ route, navigation }) => {
         'FilePathList': []
       }
       let jsonStrigyfimodel = JSON.stringify(UploadModel)
-      // console.log('datafg', jsonStrigyfimodel)
       uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
-          // console.log('UploadProfileSrver', res?.data)
           if (res?.data.responseType === 'Success') {
             GetUserDetails();
-            // navigation.push('Profile');
-            // cleremodel();
           }
-        });
+          else if (res?.data.responseType === 'Storage Error') {
+            alert(res?.data.message)
+          }
+        }).catch(() => {
+
+        })
     }
     else {
       GetUserDetails();
-      // navigation.push('Profile');
-      // cleremodel();
     }
   }
   const GetUserDetails = () => {
@@ -408,7 +408,7 @@ const EditProfile = ({ route, navigation }) => {
                   maxHeight={110}
                   labelField="label"
                   valueField="value"
-                  placeholder={!isFocus ? 'Select item' : '...'}
+                  placeholder={!isFocus ? 'Select gender' : '...'}
                   searchPlaceholder="Search..."
                   value={value}
                   onFocus={() => setIsFocus(true)}
@@ -468,6 +468,7 @@ const EditProfile = ({ route, navigation }) => {
               </View>
             </Pressable>
             <DateTimePickerModal
+              date={moment(Datefinal).format('YYYY-MM-DD') === "0001-01-01" ? new Date() : new Date(Datefinal)}
               isVisible={isDatePickerVisible}
               mode="date"
               locale="en_GB"

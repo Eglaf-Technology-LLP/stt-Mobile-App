@@ -321,10 +321,10 @@ const MyStuff = ({ route }) => {
     // console.log("StuffDetails=>", ProductID)
     navigation.push('Mystuff_Detail', { ProductID });
   }
-  const OnClickMyStuff_Edit = (ProductId, Content, Url) => {
+  const OnClickMyStuff_Edit = (ProductId, Content, ScanURL) => {
     // console.log('OnClickMyStuff_Edit', ProductId)
     // navigation.push('SaveProduct', { ProductId })
-    navigation.push('AddNew', { ProductId, Content, Url })
+    navigation.push('AddNew', { ProductId, Content, ScanURL })
   }
   const onRefresh = React.useCallback(() => {
     // SetIsRefresh(true)

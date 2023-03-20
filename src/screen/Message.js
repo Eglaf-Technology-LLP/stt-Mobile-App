@@ -357,13 +357,13 @@ const Message = ({ route }) => {
                                     item.fromUserCompanyId !== user?.id ?
                                         <View style={styles.alignstart}>
                                             <View style={styles.leftMessage} >
-                                                {(item.description.split('.').length - 1) === 0 ?
-                                                    <Text style={styles.msgfontsize} selectable>
+                                                {((item.description.split('.co').length - 1) > 0 || (item.description.split('http').length - 1) > 0 || (item.description.split('www.').length - 1) > 0) ?
+                                                    <Text style={styles.msgfontsize}
+                                                        onPress={() => { handelurl(item.description) }} >
                                                         {item.description}
                                                     </Text>
                                                     :
-                                                    <Text style={styles.msgfontsize}
-                                                        onPress={() => { handelurl(item.description) }} >
+                                                    <Text style={styles.msgfontsize} selectable>
                                                         {item.description}
                                                     </Text>
 
@@ -374,13 +374,14 @@ const Message = ({ route }) => {
                                         :
                                         <View style={styles.alignend}>
                                             <View style={styles.rightMessage}>
-                                                {(item.description.split('.').length - 1) === 0 ?
-                                                    <Text style={styles.msgfontsizeright} selectable>
+                                                {/* } {(item.description.split('.co').length - 1) === 0 */}
+                                                {((item.description.split('.co').length - 1) > 0 || (item.description.split('http').length - 1) > 0 || (item.description.split('www.').length - 1) > 0) ?
+                                                    <Text style={[styles.msgfontsizeright, {}]}
+                                                        onPress={() => { handelurl(item.description) }} >
                                                         {item.description}
                                                     </Text>
                                                     :
-                                                    <Text style={[styles.msgfontsizeright, {}]}
-                                                        onPress={() => { handelurl(item.description) }} >
+                                                    <Text style={styles.msgfontsizeright} selectable>
                                                         {item.description}
                                                     </Text>
 

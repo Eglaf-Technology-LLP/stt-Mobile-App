@@ -473,6 +473,7 @@ const MyReminders = ({ navigation }) => {
                     onPressEdit={GoAddReminder}
                     // onPressRemove={(RememberID) => { Deletereminder(RememberID) }}
                     onPressRemove={(RememberID) => { showModalDelete(RememberID) }}
+                    onPressImage={(ProductID) => { navigation.push('Mystuff_Detail', { ProductID }) }}
                   />
                 )}
                 keyExtractor={({ item }, index) => index.toString()}

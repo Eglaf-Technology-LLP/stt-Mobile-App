@@ -146,7 +146,7 @@ const MyStuffcategory = ({ route }) => {
     }
 
     const CategorycheckBoxupdate = (CItem, Subitem) => {
-        navigation.push('AddNew', { CItem, Subitem });
+        navigation.navigate('AddNew', { CItem, Subitem });
     }
     const AddMyReminderCategory = (CItem, Subitem) => {
         navigation.push('AddMyReminders', { CItem, Subitem });

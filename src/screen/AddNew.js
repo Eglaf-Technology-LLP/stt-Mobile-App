@@ -64,7 +64,7 @@ import { frontURL } from "../../config"
 import { creatercodeTypestring, getQrcodestrings, updateqrcodescanhistoryissavedtoSTTwallet } from "../app/Api/QrCodeApi/api"
 import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
-import { updateQrCodeScanHistoryIsWishList } from '../app/Api/ScanHistoryApi/api';
+import { checkArticleProductSavingCount, checkStorage } from '../app/Api/PackagesApi/api';
 import { set } from 'react-native-reanimated';
 import MainTabScreen from '../appnavigation/MainTabScreen';
 import { Height } from '../components/Height';
@@ -207,35 +207,29 @@ const AddNew = ({ route }) => {
         setShowDatePicker1(false);
     };
     const onConfirmStuffPurchase = date => {
+        setShowDatePicker(false);
         setStuffPurchaseDate(moment(date).format('DD-MM-YYYY'));
         let myDate = new Date(date);
         myDate.setFullYear(myDate.getFullYear() + 2);
         setStuffExpiryDate(moment(myDate).format('DD-MM-YYYY'))
         setFinalStuffExpiryDate(myDate);
-
         setFinalStuffPurchaseDate(date)
-        setShowDatePicker(false);
     };
     const onConfirmExpiryDate = date1 => {
-        // console.log("Date1=>", date1)
+        setShowDatePicker1(false);
         setStuffExpiryDate(moment(date1).format('DD-MM-YYYY'));
         setFinalStuffExpiryDate(date1)
-        setShowDatePicker1(false);
     };
     const onConfirmAddedDate = date2 => {
-        // console.log("Date1=>", date1)
+        setShowDatePicker2(false);
         setAddedDate(moment(date2).format('DD-MM-YYYY'));
         setfinalAddedDate(date2)
-        setShowDatePicker2(false);
     };
     const GetCurrencyList = () => {
-        // setViewLoading(true);
         if (user !== null && user !== "" && user !== undefined) {
-            // setViewLoading(true);
             getGenericListing(user?.id, "Currency", auth0Tokeninfo?.accessToken)
                 .then((res) => {
                     SetIsRefresh(false)
-                    // setViewLoading(false);
                     if (res.data.length > 0) {
                         let temp = [];
                         let fixed = {
@@ -245,10 +239,6 @@ const AddNew = ({ route }) => {
                         temp.push(fixed)
                         for (let index = 0; index < res.data.length; index++) {
                             const element = res.data[index];
-                            // if (element?.isDefault === true) {
-                            //     setStuffCurrencyID(element._id)
-                            // }
-
                             let tep = {
                                 "text": element?.name,
                                 "value": element?._id
@@ -257,17 +247,13 @@ const AddNew = ({ route }) => {
                         }
                         setStuffCurrencyList(temp);
                     }
-
-                    // console.log("res.data=>dfshof", res.data)
                 })
                 .catch((err) => {
-                    // setViewLoading(false);
                     SetIsRefresh(false)
                     setStuffCurrencyList([]);
                 })
         }
         else {
-            // setViewLoading(false);
             SetIsRefresh(false)
         }
     }
@@ -275,7 +261,6 @@ const AddNew = ({ route }) => {
         setVisible(visible => !visible);
     }
     const setDataPress = async (status, data) => {
-        // setStuffCurrencyIDError('')
         let tempdata = [];
         let StuffImageTemp = [...StuffImage];
         if (status != 'error') {
@@ -299,13 +284,11 @@ const AddNew = ({ route }) => {
         }
         setStuffImage(tempdata);
         setVisible(false);
-        //setStuffImage(StuffImageTemp);
     };
     const takePhotoFromCamera = () => {
         console.log('hello');
-        // setStuffCurrencyIDError('')
         ImagePicker.openCamera({
-             compressImageMaxWidth: 300,
+            compressImageMaxWidth: 300,
             compressImageMaxHeight: 300,
             cropping: true,
             multiple: true,
@@ -316,8 +299,6 @@ const AddNew = ({ route }) => {
             let temp = [];
             temp.push(image);
             setDataPress('image', temp);
-            // console.log('272image', image)
-
         }).catch(error => {
             setDataPress('error', error);
         });
@@ -330,18 +311,9 @@ const AddNew = ({ route }) => {
             includeBase64: true,
         }).then(async images => {
             const result = [];
-            // for await (const image of images) {
-            //     const img = await ImagePicker.openCropper({
-            //         mediaType: 'photo',
-            //         path: image.path,
-            //         width: 300,
-            //         height: 300,
-            //     });
-            //     result.push(img);
-            // }
             setDataPress('image', images);
         }).catch(error => {
-            // console.log("error:-", error)
+            console.log("error:-", error)
         });
     };
     const setDataPressFileUploadImage = async (status, data) => {
@@ -389,20 +361,16 @@ const AddNew = ({ route }) => {
                 copyTo: 'documentDirectory',
             });
             if (file.length > 0) {
-                // var RNFS = require('react-native-fs');
-                // for (let index = 0; index < file.length; index++) {
-                //     StuffFileTemp.push(file[index])
-                // }
                 let StuffFileTemp = [];
                 for (let index = 0; index < file.length; index++) {
                     const element = file[index];
-                    // console.log('élement', element)
                     const bitvalue = await RNFS.readFile(element.uri, "base64");
                     let dataModel = {
                         type: element.type,
                         data: bitvalue,
                         uri: element.uri,
-                        path: element.fileCopyUri
+                        path: element.fileCopyUri,
+                        size: element.size
                     };
                     StuffFileTemp.push(dataModel);
                 }
@@ -411,9 +379,7 @@ const AddNew = ({ route }) => {
 
         } catch (error) {
             if (DocumentPicker.isCancel(error)) {
-                // The user canceled the document picker.
             } else {
-                //throw error;
             }
         }
     };
@@ -433,27 +399,23 @@ const AddNew = ({ route }) => {
         setStuffPriceError('')
     }
     const onchangeStuffRemark = (e) => {
-        // console.log('evenet,', e)
-        // if (e.length >= 300) {
-        //     alert("Can not write more than 300 words")
-        // }
-        // else {
         setStuffRemark(e);
         setStuffRemarkError('')
-        // }
     }
     const fileUploadLablePost = (LabelIDObj) => {
         let retval = true;
-        // if (StuffImage === null || StuffImage === undefined || StuffImage === "") {
-        //     setStuffImageError('Please Select Image')
-        //     retval = false;
-        // }
         if (retval === true) {
             let temp = []
             let temp1 = []
             if (StuffImage.length > 0) {
-                // console.log("StuffImage===>", StuffImage[0])
+                // const byte = StuffImage.map(item => (item.size || 0)).reduce((prev, curr) => prev + curr, 0) || 0;
+                // console.log("byteStorage=====>", byte)
+                // checkStorage(user?.id, byte, auth0Tokeninfo?.accessToken)
+                //     .then((StorageResponce) => {
+                //         console.log("PackageResponcecvxvgb===", StorageResponce?.data)
+                //         if (StorageResponce?.data === true || StorageResponce?.data === "true") {
                 StuffImage?.forEach((item, i) => {
+                    console.log("byteStoragesdfsafg=====>", byte)
                     if (item.data !== null && item.data !== undefined && item.data !== "") {
                         let tep = {
                             'path': item.path,
@@ -461,44 +423,46 @@ const AddNew = ({ route }) => {
                             'data': item.data,
                             'size ': item?.size
                         }
-                        // console.log("fileUplodtep====>", tep)
                         temp.push(tep)
                     }
                     else {
                         if (ProductID !== null && ProductID !== undefined && ProductID !== "") {
-                            // navigation.push('MyStuff');
-                            // cleremodel();
                         }
                         else {
                             temp1.push(item.fileName)
                         }
-                        // navigation.push('MyStuff');
-                        // cleremodel();
-                    }
-                    // console.log('temp1', temp1)
-                })
-            }
-            // console.log('temp', temp)
-            let UploadModel = {
-                'TargetID': LabelIDObj,
-                'TargerType': 'articleimage',
-                'FileList': temp,
-                'FilePathList': temp1
-            }
-            let jsonStrigyfimodel = JSON.stringify(UploadModel)
-            // console.log('fileupload', jsonStrigyfimodel)
-            uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
-                .then((res) => {
-                    // console.log('UploadfileSrver', res?.data)
-                    if (res?.data.responseType === 'Success') {
-                        // navigation.push('MyStuff');
-                        // cleremodel();
-                        setProductID(LabelIDObj)
                     }
                 })
-                .catch((err) => {
-                    console.log("fileUploadError===>", err)
-                })
+                let UploadModel = {
+                    'TargetID': LabelIDObj,
+                    'TargerType': 'articleimage',
+                    'FileList': temp,
+                    'FilePathList': temp1
+                }
+                let jsonStrigyfimodel = JSON.stringify(UploadModel)
+                uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
+                    .then((res) => {
+                        if (res?.data.responseType === 'Success') {
+                            setProductID(LabelIDObj)
+                        }
+                        else if (res?.data.responseType === 'Storage Error') {
+                            alert(res?.data.message)
+                        }
+                    })
+                    .catch((err) => {
+                        console.log("fileUploadError===>", err)
+                    })
+            }
+            //             else {
+            //                 setViewLoading(false)
+            //                 alert("Please Upgrate your Package")
+            //             }
+            //         })
+            //         .catch((err) => {
+            //             SetIsRefresh(false)
+            //             console.log("My Stuff=>", err)
+            //         })
+            // }
         }
     }
     const cleremodel = () => {
@@ -581,7 +545,6 @@ const AddNew = ({ route }) => {
     }
     const Submit = () => {
         console.log("Url====>fds", Url)
-        setViewLoading(true)
         let retval = true;
         // if (StuffImage.length <= 0) {
         //     setStuffImageError('Please Select Image')
@@ -601,57 +564,72 @@ const AddNew = ({ route }) => {
         // }
         if (retval === true) {
             if (user !== null && user !== "" && user !== undefined) {
-                var Articlemodel = {
-                    "UserCompanyID": user?.id,
-                    "ArticleName": StuffName,
-                    "CategoryID": CItem?._id,
-                    "SubCategoryID": Subitem?._id,
-                    "CurrencyID": StuffCurrencyID,
-                    "RegularPrice": parseFloat(StuffPrice).toFixed(2),
-                    "SellPrice": parseFloat(StuffPrice).toFixed(2),
-                    "IsProduct": true,
-                    "IsCustomerWallet": true,
-                    "Remarks": StuffRemark,
-                    "purchaseDate": finalStuffPurchaseDate,
-                    "warrantyExpiryDate": new Date(finalStuffExpiryDate),
-                    "qrCodeContent": Content,
-                    "oldScanURL": Url,
-                    "addedDate": finalAddedDate,
-                    "isArticleImageDisplay": true,
-                    "isNameAndCatDisplay": true,
-                    "isPriceDisplay": true,
-                    "isArticleChatDisplay": false,
-                    "isRelatedProductDisplay": false
-                    // "isArticleSegmentDisplay": true,
-                    // "isArticleSegmentImageDisplay": true,
-                    // "isArticleSegmentDescriptionDisplay": true,
-                    // "isArticleSegmentVideoDisplay": true,
-                    // "isArticleSegmentWebLinkDisplay": true,
-                    // "isArticleSegmentDocumentDisplay": true,
-                    // "isPublished": true,
-                }
-            }
-            // console.log("Articlemodel=>", Articlemodel)
-            articleProductcreate(Articlemodel, user?.id, auth0Tokeninfo?.accessToken)
-                .then((res) => {
-                    setViewLoading(true)
-                    if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
-                        if (SId !== null && SId !== undefined && SId !== "") {
-                            UpdateQrCodeScanHistoryIsSavedToSTTWallet()
+                setViewLoading(true)
+                checkArticleProductSavingCount(user?.id, auth0Tokeninfo?.accessToken)
+                    .then((PackageResponce) => {
+                        console.log("PackageResponce", PackageResponce?.data)
+                        if (PackageResponce?.data === true) {
+                            var Articlemodel = {
+                                "UserCompanyID": user?.id,
+                                "ArticleName": StuffName,
+                                "CategoryID": CItem?._id,
+                                "SubCategoryID": Subitem?._id,
+                                "CurrencyID": StuffCurrencyID,
+                                "RegularPrice": parseFloat(StuffPrice).toFixed(2),
+                                "SellPrice": parseFloat(StuffPrice).toFixed(2),
+                                "IsProduct": true,
+                                "IsCustomerWallet": true,
+                                "Remarks": StuffRemark,
+                                "purchaseDate": finalStuffPurchaseDate,
+                                "warrantyExpiryDate": new Date(finalStuffExpiryDate),
+                                "qrCodeContent": Content,
+                                "oldScanURL": Url,
+                                "addedDate": finalAddedDate,
+                                "isArticleImageDisplay": true,
+                                "isNameAndCatDisplay": true,
+                                "isPriceDisplay": true,
+                                "isArticleChatDisplay": false,
+                                "isRelatedProductDisplay": false
+                                // "isArticleSegmentDisplay": true,
+                                // "isArticleSegmentImageDisplay": true,
+                                // "isArticleSegmentDescriptionDisplay": true,
+                                // "isArticleSegmentVideoDisplay": true,
+                                // "isArticleSegmentWebLinkDisplay": true,
+                                // "isArticleSegmentDocumentDisplay": true,
+                                // "isPublished": true,
+                            }
+                            console.log("Articlemodel=>", Articlemodel)
+                            articleProductcreate(Articlemodel, user?.id, auth0Tokeninfo?.accessToken)
+                                .then((res) => {
+                                    setViewLoading(true)
+                                    if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
+                                        if (SId !== null && SId !== undefined && SId !== "") {
+                                            UpdateQrCodeScanHistoryIsSavedToSTTWallet()
+                                        }
+                                        fileUploadLablePost(res.data?._id);
+                                        CreateSegmentList(res.data?._id)
+                                        QrCodeGenerate(res.data?._id)
+                                        setViewLoading(false)
+                                    }
+                                    else {
+                                        setViewLoading(false);
+                                    }
+                                })
+                                .catch((err) => {
+                                    setViewLoading(false);
+                                    console.log("PraveenError=>", err)
+                                })
                         }
-                        fileUploadLablePost(res.data?._id);
-                        CreateSegmentList(res.data?._id)
-                        QrCodeGenerate(res.data?._id)
-                        setViewLoading(false)
-                    }
-                    else {
-                        setViewLoading(false);
-                    }
-                })
-                .catch((err) => {
-                    setViewLoading(false);
-                    console.log("PraveenError=>", err)
-                })
+                        else {
+                            setViewLoading(false)
+                            alert("Please Upgrate your Package")
+                        }
+                    })
+                    .catch((err) => {
+                        SetIsRefresh(false)
+                        console.log("My Stuff=>", err)
+                    })
+            }
         }
         else {
             setViewLoading(false)
@@ -866,14 +844,10 @@ const AddNew = ({ route }) => {
         if (user !== null && user !== "" && user !== undefined) {
             getAllArticleSegmentList(user?.id, ProductObj, auth0Tokeninfo?.accessToken)
                 .then((res) => {
-                    // console.log('allSegmentList', res.data)
                     if (res.data.length > 0) {
-                        // setarticleSegmentList(res.data);
                         var first = res.data[0];
                         if (first != null && first !== undefined) {
                             SegmentDocumentUpload(first._id);
-                            // SegmentImageUpload(first._id);
-                            // console.log('First', first?._id)
                         }
                     }
                 })
@@ -889,9 +863,9 @@ const AddNew = ({ route }) => {
             let temp1 = []
             if (StuffFileUploadImage.length > 0) {
                 StuffFileUploadImage?.forEach((item, i) => {
-                    // console.log('item=>', item.data)
+                    console.log("")
                     if (item.data !== null && item?.data !== undefined && item.data !== "") {
-                        console.log("item?.size", item?.size)
+                        // console.log("item?.sizeDocument", item?.size)
                         let tep = {
                             'path': item.path,
                             'sourceURL': item.path,
@@ -900,39 +874,34 @@ const AddNew = ({ route }) => {
 
                         }
                         temp.push(tep)
-                        // console.log('tep',tep)
                     }
                     else {
                         if (ProductID !== null && ProductID !== undefined && ProductID !== "") {
-                            // navigation.push('MyStuff');
-                            // cleremodel();
                         }
                         else {
                             temp1.push(item.fileName)
                         }
-                        // navigation.push('MyStuff');
-                        // cleremodel();
                     }
-                    // console.log('temp1',temp1)
                 })
+                let UploadModel = {
+                    'TargetID': LabelIDObj,
+                    'TargerType': 'ArticleSegmentDocument',
+                    'FileList': temp,
+                    'FilePathList': temp1
+                }
+                let jsonStrigyfimodel = JSON.stringify(UploadModel)
+                uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
+                    .then((res) => {
+                        if (res?.data.responseType === 'Success') {
+                        }
+                        else if (res?.data.responseType === 'Storage Error') {
+                            alert(res?.data.message)
+                        }
+                    })
+                    .catch(() => {
+
+                    })
             }
-            // console.log('tempfb', temp)
-            let UploadModel = {
-                'TargetID': LabelIDObj,
-                'TargerType': 'ArticleSegmentDocument',
-                'FileList': temp,
-                'FilePathList': temp1
-            }
-            let jsonStrigyfimodel = JSON.stringify(UploadModel)
-            // console.log('datafgvxbcvxb', jsonStrigyfimodel)
-            uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
-                .then((res) => {
-                    // console.log('DocumentUploadfileSrver', res?.data)
-                    if (res?.data.responseType === 'Success') {
-                        // navigation.push('MyStuff');
-                        // cleremodel();
-                    }
-                });
         }
     }
     const OpenFullImage = (img) => {

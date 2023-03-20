@@ -32,6 +32,7 @@ import DocumentPicker from 'react-native-document-picker';
 import Swiper from 'react-native-swiper';
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
+import { checkArticleProductSavingCount, checkStorage } from '../../app/Api/PackagesApi/api';
 
 const ContactandHelp = ({ navigation }) => {
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
@@ -125,7 +126,8 @@ const ContactandHelp = ({ navigation }) => {
             type: element.type,
             data: bitvalue,
             uri: element.uri,
-            path: element.fileCopyUri
+            path: element.fileCopyUri,
+            size: element.size
           };
           // console.log('dataModel=>', element)
           HelpFileTemp.push(dataModel);
@@ -156,40 +158,43 @@ const ContactandHelp = ({ navigation }) => {
       if (HelpImage.length > 0) {
         HelpImage?.forEach((item, i) => {
           if (item.data !== null && item.data !== undefined && item.data !== "") {
-            // console.log('item=>', item)
             let tep = {
               'path': item.path,
               'sourceURL': item.path,
-              'data': item.data
+              'data': item.data,
+              'size ': item?.size
             }
             temp.push(tep)
           }
         })
+        setViewLoading(true)
+        var ContactHelpModel = {
+          "UserCompanyID": user?.id,
+          "name": name,
+          "email": email,
+          "subject": subject,
+          "body": comment,
+          // 'TargetID': user?.id,
+          // 'TargerType': 'articleimage',
+          'attachFileList': temp,
+          // 'FilePathList': temp1
+        }
+        contactAndHelp(user?.id, ContactHelpModel, auth0Tokeninfo?.accessToken)
+          .then((res) => {
+            console.log("res?.data=>45", res?.data)
+            if (res?.data?.responseType === "Success") {
+              backButtonClick()
+              ToastAndroid.show("Send by email successfully", ToastAndroid.LONG);
+            }
+            else if (res?.data.responseType === 'Storage Error') {
+              alert(res?.data.message)
+            }
+          })
+          .catch((err) => {
+            console.log("Error=>", err)
+            setViewLoading(false)
+          })
       }
-      setViewLoading(true)
-      var ContactHelpModel = {
-        "UserCompanyID": user?.id,
-        "name": name,
-        "email": email,
-        "subject": subject,
-        "body": comment,
-        // 'TargetID': user?.id,
-        // 'TargerType': 'articleimage',
-        'attachFileList': temp,
-        // 'FilePathList': temp1
-      }
-      contactAndHelp(user?.id, ContactHelpModel, auth0Tokeninfo?.accessToken)
-        .then((res) => {
-          console.log("res?.data=>45", res?.data)
-          if (res?.data?.responseType === "Success") {
-            backButtonClick()
-            ToastAndroid.show("Send by email successfully", ToastAndroid.LONG);
-          }
-        })
-        .catch((err) => {
-          console.log("Error=>", err)
-          setViewLoading(false)
-        })
     }
     else {
       setViewLoading(false)

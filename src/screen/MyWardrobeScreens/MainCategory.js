@@ -28,12 +28,12 @@ import { SavedProductItem } from '../../components/SavedProductItem';
 import { Subcategory } from '../../components/Items';
 import Fabbutton from '../../components/Fabbutton';
 
-import { Badge, Snackbar,Modal } from 'react-native-paper';
+import { Badge, Snackbar, Modal } from 'react-native-paper';
 import Ripple from 'react-native-material-ripple';
 import { Popover, usePopover } from 'react-native-modal-popover';
 import SearchHeader from 'react-native-search-header';
 // Constants
-import { Color, SIZES ,Shadow} from '../../constants/Constants';
+import { Color, SIZES, Shadow } from '../../constants/Constants';
 import { useSelector } from 'react-redux';
 import { deletemystuff, updatemyMyWishList } from '../../app/Api/MyStuffApi/api';
 import { walletproductdetails } from '../../app/Api/MyWardrobApi/api';
@@ -64,9 +64,9 @@ const MainCategory = ({ route }) => {
   const [isRefresh, SetIsRefresh] = useState(false)
   const searchHeaderRef = React.useRef(null);
   const [SnackbarMessage, setSnackbarMessage] = useState('');
-  const OnClickMyStuff_Edit = (ProductId, Content, Url) => {
-    console.log('OnClickMyStuff_Edit', ProductId)
-    navigation.push('AddNew', { ProductId, Content, Url })
+  const OnClickMyStuff_Edit = (ProductId, Content, ScanURL) => {
+    console.log('OnClickMyStuff_Edit', ScanURL)
+    navigation.push('AddNew', { ProductId, Content, ScanURL })
   }
   const [searchStringProduct, setsearchStringProduct] = useState("");
   const [selectedSubCategoryList, setselectedSubCategoryList] = useState([]);
@@ -94,7 +94,7 @@ const MainCategory = ({ route }) => {
     setProductData(allProductData)
   }
   const showModalDelete = (Items) => {
-    console.log("Items624t=>",Items)
+    console.log("Items624t=>", Items)
     setStuffDeleteItem(Items)
     setdeletevisible(true)
   }
@@ -401,7 +401,7 @@ const MainCategory = ({ route }) => {
                     console.log("Productidzdfsfgd", Productid)
                     navigation.push('AddMyReminders', { Productid, CItem, Subitem });
                   }}
-                  onEditClick={OnClickMyStuff_Edit}
+                  onEditClick={(ProductId, Content, ScanURL) => { OnClickMyStuff_Edit(ProductId, Content, ScanURL) }}
                   // OnHeartClick={
                   //   OnHeartClickMyStuffItem
                   // }
@@ -437,7 +437,7 @@ const MainCategory = ({ route }) => {
           </View>
         </View>
       </Modal>
-     <Height height={50} />
+      <Height height={50} />
       <MainTabScreen active='wallet' />
       <Snackbar
         visible={snackbar}

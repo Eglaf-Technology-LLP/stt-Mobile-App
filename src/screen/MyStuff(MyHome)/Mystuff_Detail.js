@@ -96,9 +96,9 @@ const Mystuff_Detail = ({ route }) => {
     } = usePopover();
     const [isModalVisible, setModalVisible] = useState(false);
 
-    const onEditClick = (ProductId, Content, Url) => {
+    const onEditClick = (ProductId, Content, ScanURL) => {
         console.log('OnClickMyStuff_Edit', ProductId)
-        navigation.push('AddNew', { ProductId, Content, Url })
+        navigation.push('AddNew', { ProductId, Content, ScanURL })
     }
     useEffect(() => {
         GetProductDetlis(ProductID);

@@ -1,9 +1,9 @@
 import Axios from "axios";
 import { baseURL } from "../../../../config";
-import { CheckStorage, CheckArticleProductSavingCount, CheckAddEnabled, GetAllPackages,CreatePackages } from "./constants";
+import { CheckStorage, CheckArticleProductSavingCount, CheckAddEnabled, GetAllPackages,AddPackages } from "./constants";
 
-export const createPackages = async (body, userID, Token) => {
-    var url = baseURL + CreatePackages;
+export const addPackages = async (body, userID, Token) => {
+    var url = baseURL + AddPackages;
     const config = {
         headers: {
             'Content-Type': 'application/json',

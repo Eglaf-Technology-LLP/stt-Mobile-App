@@ -408,21 +408,16 @@ const AddNew = ({ route }) => {
             let temp = []
             let temp1 = []
             if (StuffImage.length > 0) {
-                // const byte = StuffImage.map(item => (item.size || 0)).reduce((prev, curr) => prev + curr, 0) || 0;
-                // console.log("byteStorage=====>", byte)
-                // checkStorage(user?.id, byte, auth0Tokeninfo?.accessToken)
-                //     .then((StorageResponce) => {
-                //         console.log("PackageResponcecvxvgb===", StorageResponce?.data)
-                //         if (StorageResponce?.data === true || StorageResponce?.data === "true") {
                 StuffImage?.forEach((item, i) => {
-                    console.log("byteStoragesdfsafg=====>", byte)
+                    console.log("byteStoragesdfsafg=====>", item?.size)
                     if (item.data !== null && item.data !== undefined && item.data !== "") {
                         let tep = {
                             'path': item.path,
                             'sourceURL': item.path,
                             'data': item.data,
-                            'size ': item?.size
+                            'size ': item.size
                         }
+                        console.log("fileUpload te===>",tep)
                         temp.push(tep)
                     }
                     else {
@@ -453,16 +448,6 @@ const AddNew = ({ route }) => {
                         console.log("fileUploadError===>", err)
                     })
             }
-            //             else {
-            //                 setViewLoading(false)
-            //                 alert("Please Upgrate your Package")
-            //             }
-            //         })
-            //         .catch((err) => {
-            //             SetIsRefresh(false)
-            //             console.log("My Stuff=>", err)
-            //         })
-            // }
         }
     }
     const cleremodel = () => {
@@ -865,7 +850,6 @@ const AddNew = ({ route }) => {
                 StuffFileUploadImage?.forEach((item, i) => {
                     console.log("")
                     if (item.data !== null && item?.data !== undefined && item.data !== "") {
-                        // console.log("item?.sizeDocument", item?.size)
                         let tep = {
                             'path': item.path,
                             'sourceURL': item.path,

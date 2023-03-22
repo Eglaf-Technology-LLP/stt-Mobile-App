@@ -2,4 +2,4 @@ export const CheckStorage = 'api/UserPackageFeature/AppCheckStorageLimit?UserCom
 export const CheckArticleProductSavingCount = 'api/UserPackageFeature/AppCheckArticleProductSavingCount?UserCompanyId='
 export const CheckAddEnabled = 'api/UserPackageFeature/AppCheckAddEnabled?UserCompanyId='
 export const GetAllPackages = 'api/SystemPackage/AppGetAllPackageList'
-export const CreatePackages = 'api/SystemPackage/AppCreate'
+export const AddPackages = 'api/UserPackage/AppCreate'

@@ -17,7 +17,7 @@ import MainStyle from '../../Style/Styles';
 import { ScrollView } from 'react-native-gesture-handler';
 import Ripple from 'react-native-material-ripple';
 // Constants
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES, numberoftext } from '../../constants/Constants';
 // components
 import { LeftIconButton, TextButton } from '../../components/Button';
 // iconsList
@@ -76,7 +76,6 @@ const TextPage = ({ route }) => {
   }
   const handleSubmitPress = () => {
     if (user !== null && user !== "" && user !== undefined) {
-
       if (!QRcodeName) {
         setQRcodeNameError("Please fill Qrcode Name")
         return;
@@ -384,8 +383,10 @@ const TextPage = ({ route }) => {
               style={styles.Textbox}
               value={QRcodeName}
               onChange={(e) => { onChangeQrcodename(e) }}
+              maxLength={30}
             />
-            {QRcodeNameError.length > 0 && <Text style={{ color: "red", fontSize: "15px" }}>{QRcodeNameError}</Text>}
+            {QRcodeNameError.length > 0 && <Text style={styles.errorText}>{QRcodeNameError}</Text>}
+            <Text style={{ ...numberoftext, right: 10 }}>{QRcodeName?.length}/30</Text>
           </View>
           <View style={styles.ColInput}>
             <Text style={styles.labelInput}>Write the Text below</Text>
@@ -400,8 +401,10 @@ const TextPage = ({ route }) => {
                 placeholderTextColor="grey"
                 onChange={(e) => { onChangedesctiption(e) }}
                 value={desctiption}
+                maxLength={300}
               />
-              {desctiptionError.length > 0 && <Text style={{ color: "red", fontSize: "15px" }}>{desctiptionError}</Text>}
+              {desctiptionError.length > 0 && <Text style={styles.errorText}>{desctiptionError}</Text>}
+              <Text style={{ ...numberoftext, right: 10 }}>{desctiption?.length}/300</Text>
             </View>
           </View>
           <View style={styles.ColInput1}>
@@ -672,6 +675,15 @@ const styles = StyleSheet.create({
   QRCodeImage: {
     height: 160,
     width: 160,
+  },
+  errorText: {
+    color: Color.red,
+    fontSize: SIZES.font15,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 18,
+    marginLeft: 15,
+    marginVertical: 4,
+    alignContent: 'center',
   },
 });
 

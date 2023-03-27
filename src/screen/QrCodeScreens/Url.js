@@ -20,7 +20,7 @@ import { Button } from 'react-native-paper';
 import Modal from 'react-native-modal';
 import Ripple from 'react-native-material-ripple';
 // Constants
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES, numberoftext } from '../../constants/Constants';
 // components
 import { LeftIconButton, TextButton } from '../../components/Button';
 // iconsList
@@ -30,7 +30,7 @@ import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { getQrcodestrings, qrcodeTypesave, updateqrcodeTypestring, qrcodeTypeUpdate } from '../../app/Api/QrCodeApi/api';
-import { baseURL ,frontURL} from '../../../config';
+import { baseURL, frontURL } from '../../../config';
 import moment from 'moment';
 import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
@@ -69,9 +69,17 @@ const Url = ({ route }) => {
 
   const onChangeWebsite = (e) => {
     setWebsiteaddressError('')
+    if (
+      !new RegExp("(https?://)?([\\da-z.-]+)\\.([a-z.]{2,6})[/\\w .-]*/?").test(e.nativeEvent.text)
+    ) {
+      setWebsiteaddressError("Invalid");
+      setWebsiteaddress(e.nativeEvent.text);
+    } else {
+      setWebsiteaddress(e.nativeEvent.text);
+    }
     // setQrcodetypedata(null)
     // console.log("text=>", e.nativeEvent.text)
-    setWebsiteaddress(e.nativeEvent.text)
+    // setWebsiteaddress(e.nativeEvent.text)
   }
   const onChangeQrcodename = (e) => {
     setQRcodeNameError('')
@@ -88,6 +96,10 @@ const Url = ({ route }) => {
       }
       if (!Websiteaddress) {
         setWebsiteaddressError("Please fill web site address")
+        return;
+      }
+      if (WebsiteaddressError==="Invalid") {
+        setWebsiteaddressError("Invalid web site address")
         return;
       }
 
@@ -199,6 +211,10 @@ const Url = ({ route }) => {
       }
       else {
         id = items?._id;
+      }
+      if (WebsiteaddressError==="Invalid") {
+        setWebsiteaddressError("Invalid web site address")
+        return;
       }
       console.log("Qrcode id =", id)
       let qrcodeTypeModelUpdate = {
@@ -388,19 +404,23 @@ const Url = ({ route }) => {
               style={styles.Textbox}
               value={QRcodeName}
               onChange={(e) => { onChangeQrcodename(e) }}
+              maxLength={30}
             />
-            {QRcodeNameError.length > 0 && <Text style={{ color: "red" }}>{QRcodeNameError}</Text>}
+            {QRcodeNameError.length > 0 && <Text style={styles.errorText}>{QRcodeNameError}</Text>}
+            <Text style={{ ...numberoftext, right: 10 }}>{QRcodeName?.length}/30</Text>
           </View>
 
           <View style={styles.ColInput}>
             <Text style={styles.labelInput}>Enter web site address below</Text>
             <TextInput
+              multiline={true}
+              numberOfLines={3}
               value={Websiteaddress}
               placeholder="Enter web site address below"
-              style={styles.Textbox}
+              style={[styles.Textbox, { textAlignVertical: 'top' }]}
               onChange={(e) => { onChangeWebsite(e) }}
             />
-            {WebsiteaddressError.length > 0 && <Text>{WebsiteaddressError}</Text>}
+            {WebsiteaddressError.length > 0 && <Text style={styles.errorText}>{WebsiteaddressError}</Text>}
           </View>
 
           <View style={styles.ColInput1}>
@@ -626,6 +646,7 @@ const styles = StyleSheet.create({
     paddingVertical: Platform.OS === 'android' ? 10 : 15,
     fontFamily: 'Poppins-Medium',
     width: '95%',
+    maxHeight:200
   },
 
   ModalBody: {
@@ -634,6 +655,15 @@ const styles = StyleSheet.create({
   QRCodeImage: {
     height: 160,
     width: 160,
+  },
+  errorText: {
+    color: Color.red,
+    fontSize: SIZES.font15,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 18,
+    marginLeft: 15,
+    marginVertical: 4,
+    alignContent: 'center',
   },
 });
 

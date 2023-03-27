@@ -966,9 +966,9 @@ const Mystuff_Detail = ({ route }) => {
                                 source={require('../../assets/Images/QRcode.png')}
                                 style={styles.QRCodeImage}
                             /> */}
-                            {Qrcodetypedata?.codeString !== null && Qrcodetypedata?.codeString !== undefined && Qrcodetypedata?.codeString !== "" ?
+                            {Qrcodetypedata?.codeString?.length > 0 || ProductDetails?.oldScanURL?.length > 0 || ProductDetails?.qrCodeContent?.length > 0 ?
                                 <QRCode
-                                    value={Qrcodetypedata?.codeString}
+                                    value={ProductDetails?.oldScanURL?.length > 0 ? ProductDetails?.oldScanURL : ProductDetails?.qrCodeContent?.length > 0 ? ProductDetails?.qrCodeContent : Qrcodetypedata?.codeString}
                                     size={160}
                                     getRef={(ref) => (svg = ref)}
                                 />
@@ -993,7 +993,7 @@ const Mystuff_Detail = ({ route }) => {
                                 </TouchableOpacity>
                             </View>
                         </View> */}
-                        {Qrcodetypedata?.codeString !== null && Qrcodetypedata?.codeString !== undefined && Qrcodetypedata?.codeString !== "" ?
+                        {Qrcodetypedata?.codeString?.length > 0 || ProductDetails?.oldScanURL?.length > 0 || ProductDetails?.qrCodeContent?.length > 0 ?
                             <View>
                                 <View style={styles.btnrow}>
                                     <View style={styles.buttonContainer3}>
@@ -1023,7 +1023,7 @@ const Mystuff_Detail = ({ route }) => {
                                 <View style={styles.btnrow2}>
                                     <View style={styles.buttonContainer3}>
                                         <LeftIconButton
-                                            onPress={() => { ProductDetails?.oldScanURL?.length > 0 ? onDownload(ProductDetails?.oldScanURL) : onDownload(Qrcodetypedata?.codeString) }}
+                                            onPress={() => { onDownload() }}
                                             showLoader={false}
                                             title={'Download'}
                                             icon={'download'}

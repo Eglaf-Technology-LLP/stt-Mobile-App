@@ -100,15 +100,19 @@ const AddNew = ({ route }) => {
     const [StuffPriceError, setStuffPriceError] = useState('');
     // const [StuffPurchaseDate, setStuffPurchaseDate] = useState(moment(new Date()).format('DD-MM-YYYY'));
     // const [AddedDate, setAddedDate] = useState(moment(new Date()).format('DD-MM-YYYY'));
-    const [StuffPurchaseDate, setStuffPurchaseDate] = useState(moment(new Date("0001-01-01 00:00:00")).format('DD-MM-YYYY'));
-    const [AddedDate, setAddedDate] = useState(moment(new Date("0001-01-01 00:00:00")).format('DD-MM-YYYY'));
+    // const [StuffPurchaseDate, setStuffPurchaseDate] = useState(moment(new Date("0001-01-01 00:00:00")).format('DD-MM-YYYY'));
+    // const [AddedDate, setAddedDate] = useState(moment(new Date("0001-01-01 00:00:00")).format('DD-MM-YYYY'));
+
+    const [StuffPurchaseDate, setStuffPurchaseDate] = useState("Select date");
+    const [AddedDate, setAddedDate] = useState("Select date");
     // let  myDate = new Date();
     //   myDate.setFullYear(myDate.getFullYear() + 2);
     //   console.log("97",myDate);
     // const [StuffExpiryDate, setStuffExpiryDate] = useState(moment(new Date().setFullYear(new Date().getFullYear() + 2)).format('DD-MM-YYYY'));
     // const [finalStuffPurchaseDate, setFinalStuffPurchaseDate] = useState((new Date()));
     // const [finalAddedDate, setfinalAddedDate] = useState((new Date()));
-    const [StuffExpiryDate, setStuffExpiryDate] = useState(moment(new Date("0001-01-01 00:00:00")).format('DD-MM-YYYY'));
+    // const [StuffExpiryDate, setStuffExpiryDate] = useState(moment(new Date("0001-01-01 00:00:00")).format('DD-MM-YYYY'));
+    const [StuffExpiryDate, setStuffExpiryDate] = useState("Select date");
     const [finalStuffPurchaseDate, setFinalStuffPurchaseDate] = useState(moment(new Date("0001-01-01 00:00:00")).format("YYYY-MM-DD"));
     const [finalAddedDate, setfinalAddedDate] = useState(moment(new Date("0001-01-01 00:00:00")).format("YYYY-MM-DD"));
 
@@ -209,10 +213,10 @@ const AddNew = ({ route }) => {
     const onConfirmStuffPurchase = date => {
         setShowDatePicker(false);
         setStuffPurchaseDate(moment(date).format('DD-MM-YYYY'));
-        let myDate = new Date(date);
-        myDate.setFullYear(myDate.getFullYear() + 2);
-        setStuffExpiryDate(moment(myDate).format('DD-MM-YYYY'))
-        setFinalStuffExpiryDate(myDate);
+        // let myDate = new Date(date);
+        // myDate.setFullYear(myDate.getFullYear() + 2);
+        // setStuffExpiryDate(moment(myDate).format('DD-MM-YYYY'))
+        // setFinalStuffExpiryDate(myDate);
         setFinalStuffPurchaseDate(date)
     };
     const onConfirmExpiryDate = date1 => {
@@ -415,9 +419,9 @@ const AddNew = ({ route }) => {
                             'path': item.path,
                             'sourceURL': item.path,
                             'data': item.data,
-                            'size ': item.size
+                            'size': item.size
                         }
-                        console.log("fileUpload te===>",tep)
+                        // console.log("fileUpload te===>",tep)
                         temp.push(tep)
                     }
                     else {
@@ -435,6 +439,7 @@ const AddNew = ({ route }) => {
                     'FilePathList': temp1
                 }
                 let jsonStrigyfimodel = JSON.stringify(UploadModel)
+                // console.log("fileUpload te===>jsonStrigyfimodel",jsonStrigyfimodel)
                 uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
                     .then((res) => {
                         if (res?.data.responseType === 'Success') {
@@ -854,7 +859,7 @@ const AddNew = ({ route }) => {
                             'path': item.path,
                             'sourceURL': item.path,
                             'data': item.data,
-                            'size ': item?.size
+                            'size': item?.size
 
                         }
                         temp.push(tep)
@@ -1200,21 +1205,34 @@ const AddNew = ({ route }) => {
                                         <View style={styles.center}>
                                             <View style={styles.Textbox1}>
                                                 <TextInput editable={false} value={AddedDate} />
-                                                <Ripple
-                                                    rippleColor={Color.gray}
-                                                    rippleSize={200}
-                                                    style={styles.calendarbtn}
-                                                    rippleContainerBorderRadius={50}
-                                                    onPress={openDatePicker2}>
-                                                    <AntDesign name="calendar" size={15} color={Color.white} />
-                                                </Ripple>
+                                                <View style={{ flexDirection: 'row' }}>
+                                                    {AddedDate !== 'Select date' ?
+                                                        <Ripple
+                                                            rippleColor={Color.gray}
+                                                            rippleSize={200}
+                                                            rippleContainerBorderRadius={50}
+                                                            style={styles.cancelButton}
+                                                            onPress={() => { setfinalAddedDate(moment(new Date("0001-01-01 00:00:00")).format("YYYY-MM-DD")), setAddedDate('Select date') }}
+                                                        >
+                                                            <AntDesign name="close" size={15} color={Color.red} />
+                                                        </Ripple>
+                                                        : <></>}
+                                                    <Ripple
+                                                        rippleColor={Color.gray}
+                                                        rippleSize={200}
+                                                        style={styles.calendarbtn}
+                                                        rippleContainerBorderRadius={50}
+                                                        onPress={openDatePicker2}>
+                                                        <AntDesign name="calendar" size={15} color={Color.white} />
+                                                    </Ripple>
+                                                </View>
                                             </View>
                                         </View>
                                     </Pressable>
                                     <DateTimePickerModal
                                         date={finalAddedDate === "0001-01-01" ? new Date() : new Date(finalAddedDate)}
                                         isVisible={showDatePicker2}
-                                        maximumDate={new Date()}
+                                        // maximumDate={new Date()}
                                         mode="date"
                                         onCancel={onCancel}
                                         // format="DD-MM-YYYY"
@@ -1275,14 +1293,27 @@ const AddNew = ({ route }) => {
                                                     <Pressable onPress={openDatePicker}>
                                                         <View style={styles.listtextbox}>
                                                             <TextInput editable={false} value={StuffPurchaseDate} />
-                                                            <Ripple
-                                                                rippleColor={Color.gray}
-                                                                rippleSize={200}
-                                                                style={styles.calendarbtn}
-                                                                rippleContainerBorderRadius={50}
-                                                                onPress={openDatePicker}>
-                                                                <AntDesign name="calendar" size={15} color={Color.white} />
-                                                            </Ripple>
+                                                            <View style={{ flexDirection: 'row' }}>
+                                                                {StuffPurchaseDate !== 'Select date' ?
+                                                                    <Ripple
+                                                                        rippleColor={Color.gray}
+                                                                        rippleSize={200}
+                                                                        rippleContainerBorderRadius={50}
+                                                                        style={styles.cancelButton}
+                                                                        onPress={() => { setFinalStuffPurchaseDate(moment(new Date("0001-01-01 00:00:00")).format("YYYY-MM-DD")), setStuffPurchaseDate('Select date') }}
+                                                                    >
+                                                                        <AntDesign name="close" size={15} color={Color.red} />
+                                                                    </Ripple>
+                                                                    : <></>}
+                                                                <Ripple
+                                                                    rippleColor={Color.gray}
+                                                                    rippleSize={200}
+                                                                    style={styles.calendarbtn}
+                                                                    rippleContainerBorderRadius={50}
+                                                                    onPress={openDatePicker}>
+                                                                    <AntDesign name="calendar" size={15} color={Color.white} />
+                                                                </Ripple>
+                                                            </View>
                                                         </View>
                                                     </Pressable>
                                                     <DateTimePickerModal
@@ -1294,10 +1325,22 @@ const AddNew = ({ route }) => {
                                                     />
                                                 </View>
                                                 <View style={styles.listtextboxcontainer}>
-                                                    <Text style={styles.textboxlabel}>Warranty Expiry Date</Text>
+                                                    <Text style={styles.textboxlabel}>Warranty Expiry</Text>
                                                     <Pressable onPress={openDatePicker1}>
                                                         <View style={styles.listtextbox}>
                                                             <TextInput editable={false} value={StuffExpiryDate} />
+                                                            <View style={{ flexDirection: 'row' }}>
+                                                            {StuffExpiryDate !== 'Select date' ?
+                                                                <Ripple
+                                                                    rippleColor={Color.gray}
+                                                                    rippleSize={200}
+                                                                    rippleContainerBorderRadius={50}
+                                                                    style={styles.cancelButton}
+                                                                    onPress={() => { setFinalStuffExpiryDate(moment(new Date("0001-01-01 00:00:00")).format("YYYY-MM-DD")), setStuffExpiryDate('Select date') }}
+                                                                >
+                                                                    <AntDesign name="close" size={15} color={Color.red} />
+                                                                </Ripple>
+                                                                : <></>}
                                                             <Ripple
                                                                 rippleColor={Color.gray}
                                                                 rippleSize={200}
@@ -1306,6 +1349,7 @@ const AddNew = ({ route }) => {
                                                                 onPress={openDatePicker1}>
                                                                 <AntDesign name="calendar" size={15} color={Color.white} />
                                                             </Ripple>
+                                                            </View>
                                                         </View>
                                                     </Pressable>
                                                     <DateTimePickerModal
@@ -1803,8 +1847,8 @@ const styles = StyleSheet.create({
 
 
     calendarbtn: {
-        height: 28,
-        width: 28,
+        height: 25,
+        width: 25,
         borderRadius: 50,
         backgroundColor: Color.themeColor,
         // shadowColor: Color.black,
@@ -1816,6 +1860,9 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
+    },
+    cancelButton: {
+        paddingHorizontal: 10, paddingTop: 5
     },
     textboxlabel: {
         color: Color.black,

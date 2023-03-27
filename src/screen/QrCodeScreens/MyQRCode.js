@@ -25,7 +25,7 @@ import Ripple from 'react-native-material-ripple';
 
 import { Popover, usePopover } from 'react-native-modal-popover';
 // Constants
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES,numberoftext } from '../../constants/Constants';
 // components
 import {
   LeftIconButton,
@@ -38,7 +38,7 @@ import { Qrcodeitem } from '../../components/Items';
 import Entypo from 'react-native-vector-icons/Entypo';
 import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { deleteQrcode, getallQrCodeType, getMyQrcode } from '../../app/Api/QrCodeApi/api';
@@ -329,11 +329,18 @@ const MyQRCode = ({ route }) => {
           <View style={styles.searchicons}>
             <TouchableOpacity
               style={styles.filterbtn}
+              onPress={() => { navigation.push('CreateQrCode'); }}
+            >
+              <MaterialCommunityIcons name="qrcode-plus" size={30} color={Color.black} />
+            </TouchableOpacity>
+            {/* <TouchableOpacity
+              style={styles.filterbtn}
               ref={touchableRef}
-              onPress={openPopover}>
+              onPress={openPopover}
+              >
               <AntDesign name="filter" size={18} color="red" />
               <Text style={styles.filter}>Filter</Text>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
             {/*
             <View style={styles.buttonContainer3}>
               <LeftIconButtons
@@ -345,7 +352,7 @@ const MyQRCode = ({ route }) => {
                 onPress={openPopover}
               />
             </View> */}
-            <Popover
+            {/* <Popover
               contentStyle={styles.content}
               arrowStyle={styles.arrow}
               placement="bottom"
@@ -416,7 +423,7 @@ const MyQRCode = ({ route }) => {
                   <Text style={styles.textallow}>OK</Text>
                 </Ripple>
               </View>
-            </Popover>
+            </Popover> */}
           </View>
         </View>
         <View>
@@ -578,8 +585,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     ...Shadow,
     height: 40,
-    width: 80,
-    borderRadius: 10,
+    width: 40,
+    borderRadius: 8,
   },
   iconbtnposition: {
     position: 'absolute',
@@ -749,6 +756,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     marginBottom: 10,
+  },
+  errorText: {
+    color: Color.red,
+    fontSize: SIZES.font15,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 18,
+    marginLeft: 15,
+    marginVertical: 4,
+    alignContent: 'center',
   },
 });
 

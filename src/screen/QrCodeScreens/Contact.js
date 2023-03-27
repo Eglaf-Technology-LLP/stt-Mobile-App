@@ -15,7 +15,7 @@ import { Button } from 'react-native-paper';
 import Modal from 'react-native-modal';
 import Ripple from 'react-native-material-ripple';
 // Constants
-import { Color, SIZES } from '../../constants/Constants';
+import { Color, SIZES,numberoftext } from '../../constants/Constants';
 // components
 import { LeftIconButton, TextButton } from '../../components/Button';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -276,6 +276,15 @@ const styles = StyleSheet.create({
   QRCodeImage: {
     height: 160,
     width: 160,
+  },
+  errorText: {
+    color: Color.red,
+    fontSize: SIZES.font15,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 18,
+    marginLeft: 15,
+    marginVertical: 4,
+    alignContent: 'center',
   },
 });
 

@@ -64,6 +64,7 @@ const MyStuff = ({ route }) => {
   console.log("User54=>", user?.id)
   console.log("auth0Tokeninfo=>", auth0Tokeninfo?.accessToken)
   const [Issnackbar, setIssnackbar] = React.useState(false);
+  const [Isassending, setIsassending] = React.useState(false);
   const onToggleSnackBar = () => setIssnackbar(!Issnackbar);
   const onDismissSnackBar = () => setIssnackbar(false);
   // BottomSheet
@@ -276,12 +277,20 @@ const MyStuff = ({ route }) => {
     GetProductList();
     setVisible(false);
   }
-  const FilterByDate = () => {
+  const FilterByDateascending = () => {
     let ProductDataobj = [...ProductList]
-    // console.log("ProductDataobj", ProductDataobj)
     if (ProductDataobj.length > 0) {
       let Data = ProductDataobj?.sort((a, b) => a?.updatedDate.localeCompare(b?.updatedDate)).reverse()
       setProductList(Data)
+      setIsassending(false)
+    }
+  }
+  const FilterByDateDecending = () => {
+    let ProductDataobj = [...ProductList]
+    if (ProductDataobj.length > 0) {
+      let Data = ProductDataobj?.sort((a, b) => a?.updatedDate.localeCompare(b?.updatedDate))
+      setProductList(Data)
+      setIsassending(true)
     }
   }
   const DiscardCategory = () => {
@@ -410,7 +419,7 @@ const MyStuff = ({ route }) => {
               </TouchableOpacity>
               <View>
                 <TouchableOpacity
-                  style={styles.filterbtn}
+                  style={[styles.filterbtn, { backgroundColor: selectedCategoryList?.length > 0 ? Color.darkgray : Color.white }]}
                   ref={touchableRef}
                   onPress={openPopover}>
                   <AntDesign name="filter" size={18} color="red" />
@@ -426,9 +435,9 @@ const MyStuff = ({ route }) => {
                   onClose={closePopover}
                   fromRect={popoverAnchorRect}
                   supportedOrientations={['portrait', 'landscape']}>
-                  <TouchableOpacity style={styles.alignItems} onPress={() => { FilterByDate(); closePopover(); }}>
+                  <TouchableOpacity style={styles.alignItems} onPress={() => { Isassending ? FilterByDateascending() : FilterByDateDecending(); closePopover(); }}>
                     <MaterialCommunityIcons
-                      name="sort"
+                      name={Isassending ? "sort-ascending" : "sort-descending"}
                       size={20}
                       color={Color.greybtn}
                     />
@@ -558,7 +567,7 @@ const MyStuff = ({ route }) => {
           </View>
         </View>
       </ScrollView >
-     
+
       <Modal
         visible={deletevisible}
         onDismiss={hideModalDelete}
@@ -581,7 +590,7 @@ const MyStuff = ({ route }) => {
           </View>
         </View>
       </Modal>
-       <Fabbutton />
+      <Fabbutton />
       <Height height={50} />
       <MainTabScreen active='home' />
       <Snackbar

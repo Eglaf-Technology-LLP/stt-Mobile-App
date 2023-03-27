@@ -20,7 +20,7 @@ import Ripple from 'react-native-material-ripple';
 import { Dropdown } from 'react-native-element-dropdown';
 import CheckBox from '@react-native-community/checkbox';
 // Constants
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES, numberoftext } from '../../constants/Constants';
 // components
 import { LeftIconButton, TextButton } from '../../components/Button';
 import Feather from 'react-native-vector-icons/Feather';
@@ -28,7 +28,7 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { getQrcodestrings, qrcodeTypesave, updateqrcodeTypestring, getallWifiType, qrcodeTypeUpdate } from '../../app/Api/QrCodeApi/api';
-import { baseURL,frontURL } from '../../../config';
+import { baseURL, frontURL } from '../../../config';
 import moment from 'moment';
 import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
@@ -421,189 +421,192 @@ const Wifi = ({ route }) => {
   }
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
-      <KeyboardAvoidingView
+      {/* <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        style={styles.container}>
-        <ScrollView>
-          <View style={styles.header}>
-            <Ripple
-              style={styles.backarrow}
-              onPress={backButtonClick}>
-              <AntDesign name="arrowleft" size={21} color={Color.black} />
-            </Ripple>
-            <View>
-              <View style={styles.icontext}>
-                <Feather name="wifi" size={21} color={Color.black} />
-                <Text style={styles.text}> Wifi</Text>
-              </View>
-            </View>
-            <View style={styles.searchicons}>
-              <TouchableOpacity></TouchableOpacity>
+        style={styles.container}> */}
+      <ScrollView>
+        <View style={styles.header}>
+          <Ripple
+            style={styles.backarrow}
+            onPress={backButtonClick}>
+            <AntDesign name="arrowleft" size={21} color={Color.black} />
+          </Ripple>
+          <View>
+            <View style={styles.icontext}>
+              <Feather name="wifi" size={21} color={Color.black} />
+              <Text style={styles.text}> Wifi</Text>
             </View>
           </View>
-          <View>
-            <View style={styles.ColInput}>
-              <Text style={styles.labelInput}>QR Code Name</Text>
-              <TextInput
-                placeholder="Enter QR Code Name"
-                style={styles.Textbox}
-                value={QRcodeName}
-                onChange={(e) => { onChangeQrcodename(e) }}
-              />
-              {QRcodeNameError.length > 0 && <Text style={{ color: "red" }}>{QRcodeNameError}</Text>}
-            </View>
-            <View style={styles.ColInput}>
-              <Text style={styles.labelInput}>
-                Enter below the Email contents
-              </Text>
-              <TextInput
-                placeholder="SSID / Network name"
-                style={styles.Textbox}
-                value={Networkname}
-                onChange={(e) => { onChangeNetworkname(e) }}
-              />
-              {NetworknameError.length > 0 && <Text style={{ color: "red" }}>{NetworknameError}</Text>}
-              <TextInput placeholder="Password"
-                style={styles.Textbox}
-                value={WifiPassword}
-                onChange={(e) => { onChangeWifiPassword(e) }}
-              />
-              {WifiPasswordError.length > 0 && <Text style={{ color: "red" }}>{WifiPasswordError}</Text>}
-              <View style={styles.container}>
-                <Dropdown
-                  style={[styles.Textbox, { paddingVertical: 10 }]}
-                  // style={[styles.dropdown, isFocus && {borderColor: 'blue'}]}
-                  placeholderStyle={styles.placeholderStyle}
-                  selectedTextStyle={styles.selectedTextStyle}
-                  inputSearchStyle={styles.inputSearchStyle}
-                  iconStyle={styles.iconStyle}
-                  data={WifiTypeList}
-                  search={false}
-                  maxHeight={170}
-                  labelField="label"
-                  valueField="value"
-                  placeholder={!isFocus ? 'Select item' : '...'}
-                  searchPlaceholder="Search..."
-                  value={value}
-                  onFocus={() => setIsFocus(true)}
-                  onBlur={() => setIsFocus(false)}
-                  onChange={item => {
-                    setWifiTypeError('')
-                    setWifiType(item.value);
-                    setIsFocus(false);
-                  }}
-                />
-                {WifiTypeError.length > 0 && <Text style={{ color: "red" }}>{WifiTypeError}</Text>}
-              </View>
-              <View style={styles.checkboxcontainer}>
-                <CheckBox
-                  disabled={false}
-                  value={toggleCheckBox}
-                  onValueChange={newValue => setToggleCheckBox(newValue)}
-                />
-                <Text style={styles.labelInput}>Hidden</Text>
-              </View>
-            </View>
-            <View style={styles.ColInput1}>
-              {(Qrcodetypedata?._id !== null && Qrcodetypedata?._id !== undefined) || (items?._id !== null && items?._id !== undefined && items?._id !== "") ?
-                <View style={styles.buttonContainer}>
-                  <LeftIconButton
-                    title={'Update QR Code'}
-                    color={Color.white}
-                    backgroundColor={Color.themeColor}
-                    onPress={handleUpdatePress}
-                    showLoader={viewLoading}
-                  />
-                </View>
+          <View style={styles.searchicons}>
+            <TouchableOpacity></TouchableOpacity>
+          </View>
+        </View>
 
-                : <View style={styles.buttonContainer}>
-                  <LeftIconButton
-                    title={'Create QR Code'}
-                    color={Color.white}
-                    backgroundColor={Color.themeColor}
-                    onPress={handleSubmitPress}
-                    showLoader={viewLoading}
-                  />
-                </View>
-              }
+        <View>
+          <View style={styles.ColInput}>
+            <Text style={styles.labelInput}>QR Code Name</Text>
+            <TextInput
+              placeholder="Enter QR Code Name"
+              style={styles.Textbox}
+              value={QRcodeName}
+              onChange={(e) => { onChangeQrcodename(e) }}
+              maxLength={30}
+            />
+            {QRcodeNameError.length > 0 && <Text style={styles.errorText}>{QRcodeNameError}</Text>}
+            <Text style={{ ...numberoftext, right: 10 }}>{QRcodeName?.length}/30</Text>
+          </View>
+          <View style={styles.ColInput}>
+            <Text style={styles.labelInput}>
+              Enter below the Email contents
+            </Text>
+            <TextInput
+              placeholder="SSID / Network name"
+              style={styles.Textbox}
+              value={Networkname}
+              onChange={(e) => { onChangeNetworkname(e) }}
+            />
+            {NetworknameError.length > 0 && <Text style={styles.errorText}>{NetworknameError}</Text>}
+            <TextInput placeholder="Password"
+              style={styles.Textbox}
+              value={WifiPassword}
+              onChange={(e) => { onChangeWifiPassword(e) }}
+            />
+            {WifiPasswordError.length > 0 && <Text style={styles.errorText}>{WifiPasswordError}</Text>}
+            <View style={styles.container}>
+              <Dropdown
+                style={[styles.Textbox, { paddingVertical: 10 }]}
+                // style={[styles.dropdown, isFocus && {borderColor: 'blue'}]}
+                placeholderStyle={styles.placeholderStyle}
+                selectedTextStyle={styles.selectedTextStyle}
+                inputSearchStyle={styles.inputSearchStyle}
+                iconStyle={styles.iconStyle}
+                data={WifiTypeList}
+                search={false}
+                maxHeight={170}
+                labelField="label"
+                valueField="value"
+                placeholder={!isFocus ? 'Select item' : '...'}
+                searchPlaceholder="Search..."
+                value={value}
+                onFocus={() => setIsFocus(true)}
+                onBlur={() => setIsFocus(false)}
+                onChange={item => {
+                  setWifiTypeError('')
+                  setWifiType(item.value);
+                  setIsFocus(false);
+                }}
+              />
+              {WifiTypeError.length > 0 && <Text style={styles.errorText}>{WifiTypeError}</Text>}
             </View>
-            {
-              (Qrcodetypedata !== null && Qrcodetypedata !== undefined) || (items !== null && items !== undefined && items !== "") ?
-                <View style={styles.bgModal}>
-                  <View style={styles.ModalBody}>
-                    <View style={styles.qrbackground}>
-                      {/* <Image
+            <View style={styles.checkboxcontainer}>
+              <CheckBox
+                disabled={false}
+                value={toggleCheckBox}
+                onValueChange={newValue => {setToggleCheckBox(newValue)}}
+              />
+              <Text style={styles.labelInput}>Hidden</Text>
+            </View>
+          </View>
+          <View style={styles.ColInput1}>
+            {(Qrcodetypedata?._id !== null && Qrcodetypedata?._id !== undefined) || (items?._id !== null && items?._id !== undefined && items?._id !== "") ?
+              <View style={styles.buttonContainer}>
+                <LeftIconButton
+                  title={'Update QR Code'}
+                  color={Color.white}
+                  backgroundColor={Color.themeColor}
+                  onPress={handleUpdatePress}
+                  showLoader={viewLoading}
+                />
+              </View>
+
+              : <View style={styles.buttonContainer}>
+                <LeftIconButton
+                  title={'Create QR Code'}
+                  color={Color.white}
+                  backgroundColor={Color.themeColor}
+                  onPress={handleSubmitPress}
+                  showLoader={viewLoading}
+                />
+              </View>
+            }
+          </View>
+          {
+            (Qrcodetypedata !== null && Qrcodetypedata !== undefined) || (items !== null && items !== undefined && items !== "") ?
+              <View style={styles.bgModal}>
+                <View style={styles.ModalBody}>
+                  <View style={styles.qrbackground}>
+                    {/* <Image
                         source={require('../../assets/Images/QRcode.png')}
                         style={styles.QRCodeImage}
                       /> */}
 
-                      {Qrcodetypedata !== null && Qrcodetypedata !== undefined ?
-                        <QRCode
-                          value={Qrcodetypedata?.codeString}
-                          size={160}
-                          getRef={(ref) => (svg = ref)}
-                        />
-                        : <QRCode
-                          value={items?.codeString}
-                          size={160}
-                          getRef={(ref) => (svgitem = ref)}
-                        />
-                      }
-                    </View>
-                  </View>
-                  <View style={styles.btnrow}>
                     {Qrcodetypedata !== null && Qrcodetypedata !== undefined ?
-                      <>
-                        <View style={styles.buttonContainer3}>
-                          <LeftIconButton
-                            title={'Download'}
-                            icon={'download'}
-                            color={Color.white}
-                            backgroundColor={Color.themepink}
-                            showLoader={false}
-                            onPress={(e) => { onDownload(Qrcodetypedata?.codeString) }}
-                          />
-                        </View>
-                        <View style={styles.buttonContainer3}>
-                          <LeftIconButton
-                            title={'Share'}
-                            icon={'sharealt'}
-                            color={Color.white}
-                            backgroundColor={Color.greybtn}
-                            showLoader={false}
-                            onPress={(e) => { onShare(Qrcodetypedata?.codeString) }}
-                          />
-                        </View>
-                      </>
-                      : <>
-                        <View style={styles.buttonContainer3}>
-                          <LeftIconButton
-                            title={'Download'}
-                            icon={'download'}
-                            color={Color.white}
-                            backgroundColor={Color.themepink}
-                            showLoader={false}
-                            onPress={(e) => { onitemDownload(items?.codeString) }}
-                          />
-                        </View>
-                        <View style={styles.buttonContainer3}>
-                          <LeftIconButton
-                            title={'Share'}
-                            icon={'sharealt'}
-                            color={Color.white}
-                            backgroundColor={Color.greybtn}
-                            showLoader={false}
-                            onPress={(e) => { onShare(items?.codeString) }}
-                          />
-                        </View>
-                      </>
+                      <QRCode
+                        value={Qrcodetypedata?.codeString}
+                        size={160}
+                        getRef={(ref) => (svg = ref)}
+                      />
+                      : <QRCode
+                        value={items?.codeString}
+                        size={160}
+                        getRef={(ref) => (svgitem = ref)}
+                      />
                     }
                   </View>
                 </View>
-                : <></>}
-          </View>
-        </ScrollView>
-      </KeyboardAvoidingView>
+                <View style={styles.btnrow}>
+                  {Qrcodetypedata !== null && Qrcodetypedata !== undefined ?
+                    <>
+                      <View style={styles.buttonContainer3}>
+                        <LeftIconButton
+                          title={'Download'}
+                          icon={'download'}
+                          color={Color.white}
+                          backgroundColor={Color.themepink}
+                          showLoader={false}
+                          onPress={(e) => { onDownload(Qrcodetypedata?.codeString) }}
+                        />
+                      </View>
+                      <View style={styles.buttonContainer3}>
+                        <LeftIconButton
+                          title={'Share'}
+                          icon={'sharealt'}
+                          color={Color.white}
+                          backgroundColor={Color.greybtn}
+                          showLoader={false}
+                          onPress={(e) => { onShare(Qrcodetypedata?.codeString) }}
+                        />
+                      </View>
+                    </>
+                    : <>
+                      <View style={styles.buttonContainer3}>
+                        <LeftIconButton
+                          title={'Download'}
+                          icon={'download'}
+                          color={Color.white}
+                          backgroundColor={Color.themepink}
+                          showLoader={false}
+                          onPress={(e) => { onitemDownload(items?.codeString) }}
+                        />
+                      </View>
+                      <View style={styles.buttonContainer3}>
+                        <LeftIconButton
+                          title={'Share'}
+                          icon={'sharealt'}
+                          color={Color.white}
+                          backgroundColor={Color.greybtn}
+                          showLoader={false}
+                          onPress={(e) => { onShare(items?.codeString) }}
+                        />
+                      </View>
+                    </>
+                  }
+                </View>
+              </View>
+              : <></>}
+        </View>
+      </ScrollView>
+      {/* </KeyboardAvoidingView> */}
       <Height height={50} />
       <MainTabScreen active='home' />
     </SafeAreaView>
@@ -749,6 +752,15 @@ const styles = StyleSheet.create({
   QRCodeImage: {
     height: 160,
     width: 160,
+  },
+  errorText: {
+    color: Color.red,
+    fontSize: SIZES.font15,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 18,
+    marginLeft: 15,
+    marginVertical: 4,
+    alignContent: 'center',
   },
 });
 

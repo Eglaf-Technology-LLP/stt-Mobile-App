@@ -19,7 +19,7 @@ import { Button } from 'react-native-paper';
 import Modal from 'react-native-modal';
 import Ripple from 'react-native-material-ripple';
 // Constants
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES,numberoftext } from '../../constants/Constants';
 // components
 import { LeftIconButton, TextButton } from '../../components/Button';
 // iconsList
@@ -383,8 +383,10 @@ const Phone = ({ route }) => {
               value={QRcodeName}
               style={styles.Textbox}
               onChange={(text) => { onChangeQrcodename(text) }}
+              maxLength={30}
             />
-            {QRcodeNameError.length > 0 && <Text style={{ color: "red" }}>{QRcodeNameError}</Text>}
+            {QRcodeNameError.length > 0 && <Text style={styles.errorText}>{QRcodeNameError}</Text>}
+            <Text style={{ ...numberoftext, right: 10 }}>{QRcodeName?.length}/30</Text>
           </View>
           <View style={styles.ColInput}>
             <Text style={styles.labelInput}>
@@ -395,7 +397,7 @@ const Phone = ({ route }) => {
               keyboardType={'phone-pad'}
               value={PhoneNumber}
               onChange={(e) => { onchangePhonenumber(e) }} />
-            {PhoneNumberError.length > 0 && <Text style={{ color: "red" }}>{PhoneNumberError}</Text>}
+            {PhoneNumberError.length > 0 && <Text style={styles.errorText}>{PhoneNumberError}</Text>}
 
           </View>
           <View style={styles.ColInput1}>
@@ -639,6 +641,15 @@ const styles = StyleSheet.create({
   QRCodeImage: {
     height: 160,
     width: 160,
+  },
+  errorText: {
+    color: Color.red,
+    fontSize: SIZES.font15,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 18,
+    marginLeft: 15,
+    marginVertical: 4,
+    alignContent: 'center',
   },
 });
 

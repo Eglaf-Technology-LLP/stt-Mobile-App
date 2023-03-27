@@ -244,6 +244,19 @@ const DrawerContent = ({ props, route, }) => {
             />
           </List.Section> */}
           <Divider />
+          <List.Section style={styles.ml10}>
+            <List.Item
+              title="QR Code"
+              titleStyle={styles.NewTitle}
+              left={props => <List.Icon {...props} icon="qrcode-scan" color={Color.purple} />}
+              style={styles.sidebarItem}
+              onPress={() => {
+                navigation.dispatch(DrawerActions.toggleDrawer());
+                navigation.push('MyQRCode');
+              }}
+            />
+          </List.Section>
+          {/* <Divider />
           <List.Section>
             <List.Accordion
               title="QR Code"
@@ -296,7 +309,7 @@ const DrawerContent = ({ props, route, }) => {
               />
 
             </List.Accordion>
-          </List.Section>
+          </List.Section> */}
           <Divider />
           <List.Section>
             <List.Accordion

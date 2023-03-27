@@ -17,7 +17,7 @@ import MainStyle from '../../Style/Styles';
 import { ScrollView } from 'react-native-gesture-handler';
 import Ripple from 'react-native-material-ripple';
 // Constants
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES, numberoftext } from '../../constants/Constants';
 // components
 import { LeftIconButton, TextButton } from '../../components/Button';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -25,7 +25,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { getQrcodestrings, qrcodeTypesave, updateqrcodeTypestring, qrcodeTypeUpdate } from '../../app/Api/QrCodeApi/api';
-import { baseURL ,frontURL} from '../../../config';
+import { baseURL, frontURL } from '../../../config';
 import moment from 'moment';
 import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
@@ -410,7 +410,9 @@ const MyQr = ({ route }) => {
               style={styles.Textbox}
               value={QRcodeName}
               onChange={(e) => { onChangeQrcodename(e) }}
+              maxLength={30}
             />
+            <Text style={{ ...numberoftext, right: 10 }}>{QRcodeName?.length}/30</Text>
           </View>
           <View style={styles.ColInput}>
             <Text style={styles.labelInput}>
@@ -418,14 +420,22 @@ const MyQr = ({ route }) => {
             </Text>
             <TextInput placeholder="Name" style={styles.Textbox}
               value={Organizationname}
-              onChange={(e) => { onChangeOrganizationname(e) }} />
+              onChange={(e) => { onChangeOrganizationname(e) }}
+              maxLength={60} />
+            <Text style={{ ...numberoftext, right: 10 }}>{Organizationname?.length}/60</Text>
             <TextInput placeholder="Organization" style={styles.Textbox}
               value={Organization}
               onChange={(e) => { onChangeOrganization(e) }}
+              maxLength={60}
             />
-            <TextInput placeholder="Address" style={styles.Textbox}
+            <Text style={{ ...numberoftext, right: 10 }}>{Organization?.length}/60</Text>
+            <TextInput placeholder="Address" style={[styles.Textbox, { textAlignVertical: 'top' }]}
+              numberOfLines={3}
+              multiline={true}
               value={MyAddress}
-              onChange={(e) => { onchangeMyAddress(e) }} />
+              onChange={(e) => { onchangeMyAddress(e) }}
+              maxLength={90} />
+            <Text style={{ ...numberoftext, right: 10 }}>{MyAddress?.length}/90</Text>
             <TextInput placeholder="Phone Number"
               keyboardType={'phone-pad'} style={styles.Textbox}
               value={PhoneNumber}
@@ -438,12 +448,14 @@ const MyQr = ({ route }) => {
               <TextInput
                 multiline={true}
                 numberOfLines={6}
-                style={[styles.textArea,{ textAlignVertical: 'top' }]}
+                style={[styles.textArea, { textAlignVertical: 'top' }]}
                 underlineColorAndroid="transparent"
                 placeholder="Notes"
                 onChange={(e) => { onChangedesctiption(e) }}
                 value={desctiption}
+                maxLength={300}
               />
+              <Text style={{ ...numberoftext, right: 10 }}>{desctiption?.length}/300</Text>
             </View>
           </View>
           <View style={styles.ColInput1}>
@@ -699,6 +711,15 @@ const styles = StyleSheet.create({
   QRCodeImage: {
     height: 160,
     width: 160,
+  },
+  errorText: {
+    color: Color.red,
+    fontSize: SIZES.font15,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 18,
+    marginLeft: 15,
+    marginVertical: 4,
+    alignContent: 'center',
   },
 });
 

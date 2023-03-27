@@ -11,7 +11,8 @@ import {
   Pressable,
   Dimensions,
   RefreshControl,
-  Alert
+  Alert,
+  ToastAndroid
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 
@@ -106,6 +107,7 @@ const MyReminders = ({ navigation }) => {
   //   List
   const [ReminderList, setReminderList] = useState([]);
   const [ReminderListTemp, setReminderListTemp] = useState([]);
+  const [Isassending, setIsassending] = React.useState(false);
   const GoAddReminder = (ReminderId) => {
     navigation.push('AddMyReminders', { ReminderId });
   }
@@ -207,6 +209,22 @@ const MyReminders = ({ navigation }) => {
       setReminderList(Data)
     }
   }
+  const FilterByDateascending = () => {
+    let ProductDataobj = [...ReminderList]
+    if (ProductDataobj.length > 0) {
+      let Data = ProductDataobj?.sort((a, b) => a?.updatedDate.localeCompare(b?.updatedDate)).reverse()
+      setReminderList(Data)
+      setIsassending(false)
+    }
+  }
+  const FilterByDateDecending = () => {
+    let ProductDataobj = [...ReminderList]
+    if (ProductDataobj.length > 0) {
+      let Data = ProductDataobj?.sort((a, b) => a?.updatedDate.localeCompare(b?.updatedDate))
+      setReminderList(Data)
+      setIsassending(true)
+    }
+  }
   const DiscardCategory = () => {
     let EmptyArray = [];
     setselectedCategoryList(EmptyArray);
@@ -254,8 +272,7 @@ const MyReminders = ({ navigation }) => {
               setViewLoading(false);
               if (res?.data?.responseType === "Success") {
                 GetReminderList();
-                setSnackbarMessage("Your Product is Delete ");
-                setsnackbar(true);
+                ToastAndroid.show("Alerm deleted successfully", ToastAndroid.LONG);
               }
             })
             .catch((err) => {
@@ -354,7 +371,7 @@ const MyReminders = ({ navigation }) => {
 
               <View>
                 <TouchableOpacity
-                  style={styles.filterbtn}
+                  style={[styles.filterbtn, { backgroundColor: selectedCategoryList?.length > 0 ? Color.darkgray : Color.white }]}
                   ref={touchableRef}
                   onPress={openPopover}>
                   <AntDesign name="filter" size={18} color="red" />
@@ -370,9 +387,17 @@ const MyReminders = ({ navigation }) => {
                   onClose={closePopover}
                   fromRect={popoverAnchorRect}
                   supportedOrientations={['portrait', 'landscape']}>
-                  <TouchableOpacity style={styles.alignItems} onPress={() => { FilterByDate(); closePopover(); }}>
+                  {/* <TouchableOpacity style={styles.alignItems} onPress={() => { FilterByDate(); closePopover(); }}>
                     <MaterialCommunityIcons
                       name="sort"
+                      size={20}
+                      color={Color.themeblue}
+                    />
+                    <Text style={styles.filter1}>By Date</Text>
+                  </TouchableOpacity> */}
+                  <TouchableOpacity style={styles.alignItems} onPress={() => { Isassending ? FilterByDateascending() : FilterByDateDecending(); closePopover(); }}>
+                    <MaterialCommunityIcons
+                      name={Isassending ? "sort-ascending" : "sort-descending"}
                       size={20}
                       color={Color.themeblue}
                     />

@@ -214,12 +214,12 @@ const MyWallet = ({ navigation }) => {
                       <Text style={styles.subtext}>Alphabet</Text>
                     </View>
                     <View style={styles.flexrow}>
-                      <FontAwesome
+                      {/* <FontAwesome
                         name="sort-amount-asc"
                         size={16}
                         color="grey"
                         style={styles.iconmargin}
-                      />
+                      /> */}
                       <FontAwesome
                         name="sort-amount-desc"
                         size={16}
@@ -240,12 +240,12 @@ const MyWallet = ({ navigation }) => {
                         color="grey"
                         style={styles.iconmargin}
                       />
-                      <FontAwesome
+                      {/* <FontAwesome
                         name="sort-amount-desc"
                         size={16}
                         color="grey"
                         style={styles.iconmargin}
-                      />
+                      /> */}
                     </View>
                   </View>
                 </RadioButton.Group>

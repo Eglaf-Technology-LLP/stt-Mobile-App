@@ -21,13 +21,36 @@ import Ripple from 'react-native-material-ripple';
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
 // Constants
-import { Color, SIZES } from '../../constants/Constants';
+// import { Color, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES } from '../../constants/Constants';
 
 const CreateQrCode = ({ navigation }) => {
   const [items, setitems] = useState(null)
+  const backButtonClick = () => {
+    navigation.goBack()
+  }
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
+
       <ScrollView>
+        <View style={styles.header}>
+          <Ripple
+            style={styles.backarrow}
+            onPress={backButtonClick}>
+            <AntDesign name="arrowleft" size={21} color={Color.black} />
+          </Ripple>
+          <View>
+            <Text style={styles.icontext}>Create dynamic QR Code</Text>
+          </View>
+          <View style={styles.searchicons}>
+            {/* <TouchableOpacity
+              style={styles.filterbtn}
+              onPress={() => { navigation.push('CreateQrCode'); }}
+            >
+              <MaterialCommunityIcons name="qrcode-plus" size={30} color={Color.black} />
+            </TouchableOpacity> */}
+          </View>
+        </View>
         <View style={styles.LinksWrapper}>
           <View style={styles.RowBox}>
             <Ripple
@@ -238,6 +261,31 @@ const styles = StyleSheet.create({
   TopContent: {
     marginTop: SIZES.radius,
     marginHorizontal: 10,
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingLeft: 16,
+    paddingVertical: 10,
+    paddingRight: 15,
+  },
+  backarrow: {
+    backgroundColor: 'white',
+    alignItems: 'center',
+    justifyContent: 'center',
+    ...Shadow,
+    paddingLeft: 10,
+    paddingRight: 10,
+    paddingVertical: 10,
+    borderRadius: 8,
+  },
+  icontext: {
+    fontSize: 18,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 25,
+    textAlign: 'center',
+    color: Color.black,
   },
 });
 

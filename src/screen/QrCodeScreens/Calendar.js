@@ -25,7 +25,7 @@ import CheckBox from '@react-native-community/checkbox';
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
 // Constants
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES ,numberoftext} from '../../constants/Constants';
 // components
 import { LeftIconButton, TextButton } from '../../components/Button';
 // iconsList
@@ -162,7 +162,7 @@ const Calendar = ({ route }) => {
         "Name": QRcodeName,
         "Website": "",
         "Desctiption": desctiption,
-        "Subject": "",
+        "Subject": QRcodeEventName,
         "CategoryID": "",
         "SubCategoryID": "",
         "IsCategoryStatic": false,
@@ -283,7 +283,7 @@ const Calendar = ({ route }) => {
         "Name": QRcodeName,
         "Website": "",
         "Desctiption": desctiption,
-        "Subject": "",
+        "Subject":  QRcodeEventName,
         "CategoryID": "",
         "SubCategoryID": "",
         "IsCategoryStatic": false,
@@ -467,8 +467,10 @@ const Calendar = ({ route }) => {
               style={styles.Textbox}
               value={QRcodeName}
               onChange={(e) => { onChangeQrcodename(e) }}
+              maxLength={30}
             />
-            {QRcodeNameError.length > 0 && <Text style={{ color: "red" }}>{QRcodeNameError}</Text>}
+            {QRcodeNameError.length > 0 && <Text style={styles.errorText}>{QRcodeNameError}</Text>}
+            <Text style={{ ...numberoftext, right: 10 }}>{QRcodeName?.length}/30</Text>
           </View>
           <View style={styles.ColInput}>
             <Text style={styles.labelInput}>
@@ -478,8 +480,10 @@ const Calendar = ({ route }) => {
               style={styles.Textbox}
               value={QRcodeEventName}
               onChange={(e) => { onChangeEventname(e) }}
+              maxLength={30}
             />
-            {QRcodeEventNameError.length > 0 && <Text style={{ color: "red" }}>{QRcodeEventNameError}</Text>}
+            {QRcodeEventNameError.length > 0 && <Text style={styles.errorText}>{QRcodeEventNameError}</Text>}
+            <Text style={{ ...numberoftext, right: 10 }}>{QRcodeEventName?.length}/30</Text>
             <View>
               <View style={styles.Textbox1}>
                 <Text style={styles.labelInput}>Start</Text>
@@ -544,8 +548,10 @@ const Calendar = ({ route }) => {
               style={styles.Textbox}
               value={QrcodeLocation}
               onChange={(e) => { onChangeLoction(e) }}
+              maxLength={30}
             />
-            {QrcodeLocationError.length > 0 && <Text style={{ color: "red" }}>{QrcodeLocationError}</Text>}
+            {QrcodeLocationError.length > 0 && <Text style={styles.errorText}>{QrcodeLocationError}</Text>}
+            <Text style={{ ...numberoftext, right: 10 }}>{QrcodeLocation?.length}/30</Text>
             <View style={styles.checkboxcontainer}>
               <CheckBox
                 disabled={false}
@@ -563,8 +569,10 @@ const Calendar = ({ route }) => {
                 placeholder="Event Description"
                 onChange={(e) => { onChangedesctiption(e) }}
                 value={desctiption}
+                maxLength={300}
               />
               {desctiptionError.length > 0 && <Text style={{ color: "red" }}>{desctiptionError}</Text>}
+              <Text style={{ ...numberoftext, right: 10 }}>{desctiption?.length}/300</Text>
             </View>
           </View>
           <View style={styles.ColInput1}>
@@ -883,6 +891,15 @@ const styles = StyleSheet.create({
   QRCodeImage: {
     height: 160,
     width: 160,
+  },
+  errorText: {
+    color: Color.red,
+    fontSize: SIZES.font15,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 18,
+    marginLeft: 15,
+    marginVertical: 4,
+    alignContent: 'center',
   },
 });
 

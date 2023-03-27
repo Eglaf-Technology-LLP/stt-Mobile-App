@@ -19,7 +19,7 @@ import { Button } from 'react-native-paper';
 import Modal from 'react-native-modal';
 import Ripple from 'react-native-material-ripple';
 // Constants
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES,numberoftext } from '../../constants/Constants';
 // components
 import { LeftIconButton, TextButton } from '../../components/Button';
 // iconsList
@@ -100,7 +100,7 @@ const Email = ({ route }) => {
         return;
       }
       if (!MyEmail) {
-        setMyEmail("Please fill Email address")
+        setMyEmailError("Please fill Email address")
         return;
       }
 
@@ -202,7 +202,7 @@ const Email = ({ route }) => {
         return;
       }
       if (!MyEmail) {
-        setMyEmail("Please fill Email address")
+        setMyEmailError("Please fill Email address")
         return;
       }
       let id = "";
@@ -392,8 +392,10 @@ const Email = ({ route }) => {
               style={styles.Textbox}
               value={QRcodeName}
               onChange={(e) => { onChangeQrcodename(e) }}
+              maxLength={30}
             />
-            {QRcodeNameError.length > 0 && <Text style={{ color: "red" }}>{QRcodeNameError}</Text>}
+            {QRcodeNameError.length > 0 && <Text style={styles.errorText}>{QRcodeNameError}</Text>}
+            <Text style={{ ...numberoftext, right: 10 }}>{QRcodeName?.length}/30</Text>
           </View>
           <View style={styles.ColInput}>
             <Text style={styles.labelInput}>
@@ -403,11 +405,12 @@ const Email = ({ route }) => {
               style={styles.Textbox}
               value={MyEmail}
               onChange={(e) => { onChangeMyEmail(e) }} />
-            {MyEmailError.length > 0 && <Text style={{ color: "red" }}>{MyEmailError}</Text>}
+            {MyEmailError.length > 0 && <Text style={styles.errorText}>{MyEmailError}</Text>}
             <TextInput placeholder="Subject" style={styles.Textbox}
               value={Emailsubject}
-              onChange={(e) => { onChangeEmailsubject(e) }} />
-            {EmailsubjectError.length > 0 && <Text style={{ color: "red" }}>{EmailsubjectError}</Text>}
+              onChange={(e) => { onChangeEmailsubject(e) }} maxLength={30} />
+            {EmailsubjectError.length > 0 && <Text style={styles.errorText}>{EmailsubjectError}</Text>}
+            <Text style={{ ...numberoftext, right: 10 }}>{Emailsubject?.length}/30</Text>
             <View style={styles.textAreaContainer}>
               <TextInput
                 multiline={true}
@@ -418,8 +421,10 @@ const Email = ({ route }) => {
                 placeholderTextColor="grey"
                 onChange={(e) => { onChangedesctiption(e) }}
                 value={desctiption}
+                maxLength={300}
               />
-              {desctiptionError.length > 0 && <Text style={{ color: "red" }}>{desctiptionError}</Text>}
+              {desctiptionError.length > 0 && <Text style={styles.errorText}>{desctiptionError}</Text>}
+              <Text style={{ ...numberoftext, right: 10 }}>{desctiption?.length}/300</Text>
             </View>
           </View>
           <View style={styles.ColInput1}>
@@ -660,6 +665,15 @@ const styles = StyleSheet.create({
   QRCodeImage: {
     height: 160,
     width: 160,
+  },
+  errorText: {
+    color: Color.red,
+    fontSize: SIZES.font15,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 18,
+    marginLeft: 15,
+    marginVertical: 4,
+    alignContent: 'center',
   },
 });
 

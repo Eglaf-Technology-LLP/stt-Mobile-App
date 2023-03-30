@@ -91,7 +91,7 @@ const RelatedProduct = ({ route }) => {
     const onCardClick = (ProductID) => {
         // setProductID(Id);
         console.log("ProductID=>", ProductID)
-        navigation.push('Product_Detail', { ProductID })
+        navigation.push('Product_Detail', { ProductID,combinationID:'' })
         // navigation.push('Product_Detail', { ProductID });
     };
     return (

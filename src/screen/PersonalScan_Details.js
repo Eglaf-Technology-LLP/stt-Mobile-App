@@ -248,21 +248,24 @@ const PersonalScan_Details = ({ route }) => {
                                 </View>
                                 : PersonalDetails.qrCodeType === "MyQR" ?
                                     <View style={styles.linkcontainer}>
-                                        <View style={{ alignItems: 'center' }} >
-                                            <View style={styles.dealImagecontainer}>
-                                                {PersonalDetails?.imagePath !== null && PersonalDetails?.imagePath !== undefined && PersonalDetails?.imagePath !== "" ?
-                                                    <Image
-                                                        // source={require('../assets/Images/Product/prod-1.png')}
-                                                        source={{ uri: baseURL + PersonalDetails?.imagePath }}
-                                                        style={styles.dealImage}
-                                                    />
-                                                    : <Image
-                                                        source={require("../assets/Images/noproduct.jpg")}
-                                                        // resizeMode="contain"
-                                                        style={styles.dealImage}
-                                                    />}
+                                        {PersonalDetails?.imagePath !== null && PersonalDetails?.imagePath !== undefined && PersonalDetails?.imagePath !== "" && PersonalDetails?.imagePath !== "/FilesUpload/fe66e0a5-bb21-4d7a-9b60-1d5832b1af01noimage.png" ?
+                                            <View style={{ alignItems: 'center' }} >
+                                                <View style={styles.dealImagecontainer}>
+                                                    {PersonalDetails?.imagePath !== null && PersonalDetails?.imagePath !== undefined && PersonalDetails?.imagePath !== "" ?
+                                                        <Image
+                                                            // source={require('../assets/Images/Product/prod-1.png')}
+                                                            source={{ uri: baseURL + PersonalDetails?.imagePath }}
+                                                            style={styles.dealImage}
+                                                        />
+                                                        : <Image
+                                                            source={require("../assets/Images/noproduct.jpg")}
+                                                            // resizeMode="contain"
+                                                            style={styles.dealImage}
+                                                        />}
+                                                </View>
                                             </View>
-                                        </View>
+                                            : <></>
+                                        }
                                         <View style={styles.btnrow}>
                                             <View style={styles.buttonContainer3}>
                                                 <LeftIconButton
@@ -306,17 +309,17 @@ const PersonalScan_Details = ({ route }) => {
 
                                             </View>
                                         </View>
-                                        <View style={styles.row}>
-                                            <View style={styles.labelIcon}>
-                                                <Ionicons name="call" size={25} color={Color.themeblack} />
+                                        {PersonalDetails?.officeNo ?
+                                            <View style={styles.row}>
+                                                <View style={styles.labelIcon}>
+                                                    <Ionicons name="call" size={25} color={Color.themeblack} />
+                                                </View>
+                                                <View>
+                                                    <Text style={styles.labelInput}>{PersonalDetails?.officeNo ? PersonalDetails?.officeNo : 'N/A'}</Text>
+                                                    <Text style={styles.remarktext}>Office</Text>
+                                                </View>
                                             </View>
-
-                                            <View>
-                                                <Text style={styles.labelInput}>{PersonalDetails?.officeNo ? PersonalDetails?.officeNo : 'N/A'}</Text>
-                                                <Text style={styles.remarktext}>Office</Text>
-                                            </View>
-
-                                        </View>
+                                            : <></>}
                                         <View style={styles.row}>
                                             <View style={styles.labelIcon}>
                                                 <Ionicons name="mail" size={25} color={Color.themeColor} />
@@ -348,10 +351,18 @@ const PersonalScan_Details = ({ route }) => {
                                             <View style={styles.labelIcon}>
                                                 <Ionicons name="location" size={25} color="#0085F8" />
                                             </View>
-                                            <View style={styles.InputContainer}>
-                                                <Text style={styles.labelInput}>{PersonalDetails?.houseNo || PersonalDetails?.street || PersonalDetails?.city || PersonalDetails?.postcode ? PersonalDetails?.houseNo + ',' + PersonalDetails?.street + ',' + PersonalDetails?.city + ',' + PersonalDetails?.postcode : "N/A"}</Text>
-                                                <Text style={styles.remarktext}>Location</Text>
-                                            </View>
+                                            {PersonalDetails?.houseNo || PersonalDetails?.street || PersonalDetails?.city || PersonalDetails?.postcode ?
+                                                <View style={styles.InputContainer}>
+                                                    <Text style={styles.labelInput}>{PersonalDetails?.houseNo || PersonalDetails?.street || PersonalDetails?.city || PersonalDetails?.postcode ? PersonalDetails?.houseNo + ',' + PersonalDetails?.street + ',' + PersonalDetails?.city + ',' + PersonalDetails?.postcode : "N/A"}</Text>
+                                                    <Text style={styles.remarktext}>Location</Text>
+                                                </View>
+                                                : <></>}
+                                            {PersonalDetails?.address ?
+                                                <View style={styles.InputContainer}>
+                                                    <Text style={styles.labelInput}>{PersonalDetails?.address}</Text>
+                                                    <Text style={styles.remarktext}>Location</Text>
+                                                </View>
+                                                : <></>}
                                         </View>
                                         <View style={styles.row}>
                                             <View style={styles.labelIcon}>

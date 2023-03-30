@@ -78,9 +78,9 @@ const Product_Detail = ({ navigation, route }) => {
   const { SID, setSID } = useState(route.params?.SID);
   // console.log("setProductID=>", SID)
   const [isMobileApp, setisMobileApp] = useState(route.params?.isMobileApp)
-  console.log("setisMobileApp=>", isMobileApp)
+  // console.log("setisMobileApp=>", isMobileApp)
   const Url = (route.params?.url);
-  console.log("Url====>", Url)
+  // console.log("Url====>", Url)
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const [isRefresh, SetIsRefresh] = useState(false)
   const [iscertificate, setcertificate] = useState(false);
@@ -97,6 +97,8 @@ const Product_Detail = ({ navigation, route }) => {
   const [viewLoading, setViewLoading] = useState(false);
   const [Wishlist, setWishlist] = useState('');
   const [ProductDetails, setProductDetails] = useState(null);
+  const [sellPrice, setsellPrice] = useState(null);
+  const [regullerPrice, setregullerPrice] = useState(null);
   const [aarticleProductSegment, setaarticleProductSegment] = useState([]);
 
   // console.log("description", ProductDetails?.shortDescription)
@@ -106,6 +108,7 @@ const Product_Detail = ({ navigation, route }) => {
   const [AttributeValue, setAttributeValue] = useState([])
   const [AttributeCombination, setAttributeCombination] = useState([])
   const [articleImage, setarticleImage] = useState([])
+  // console.log("filepath-========>", articleImage)
   const [articleImagetemp, setarticleImagetemp] = useState([])
   const [selectCombinationID, setselectCombinationID] = useState('');
   const [isselectCombination, setisselectCombination] = useState(false);
@@ -363,7 +366,11 @@ const Product_Detail = ({ navigation, route }) => {
             console.log("resStuffDetalis=>", res.data)
             setViewLoading(false);
             setProductDetails(res?.data)
-            setispublis(res?.data?.isPublished)
+            if (CombinationID === null || CombinationID === "" || CombinationID === "undefined") {
+              setispublis(res?.data?.isPublished)
+              setregullerPrice(res?.data?.regularPrice)
+              setsellPrice(res?.data?.sellPrice)
+            }
             SetIsRefresh(false)
             setarticleImage(res?.data?.articleImage);
             setarticleImagetemp(res?.data?.articleImage)
@@ -373,7 +380,6 @@ const Product_Detail = ({ navigation, route }) => {
             else {
               setaarticleProductSegment([])
             }
-
             if (res?.data?.attributeValueMappingList?.length > 0) {
               let Combinationdata = [];
               let MappingModel = {
@@ -559,6 +565,8 @@ const Product_Detail = ({ navigation, route }) => {
           // setViewLoading(false);
           setselectCombinationID(CombinationID)
           setCombinationdetails(res?.data)
+          setregullerPrice(res?.data?.price)
+          setsellPrice(0)
           setispublis(res?.data?.isPublished)
           SetIsRefresh(false)
           // console.log('ProductDetails', ProductDetails)
@@ -622,23 +630,23 @@ const Product_Detail = ({ navigation, route }) => {
     borderRadius: 10,
   };
   const selectvariant = (event) => {
-    console.log(event)
+    console.log("EventValue===>", event)
     let articleImage1 = [...articleImage]
     if (event.value !== "0") {
       setselectCombinationID(event.value)
       let variantvaluemapping = ProductDetails?.attributeValueMappingList.find(x => x._id === event.value);
       if (variantvaluemapping !== undefined && variantvaluemapping !== null && variantvaluemapping !== "") {
-
         let temp = [];
         let variant = {
           "filePath": variantvaluemapping?.attributeImagePath ? variantvaluemapping?.attributeImagePath : null
         }
+        console.log("variantFilePath===>", variant)
         temp.push(variant)
+        setregullerPrice(variantvaluemapping?.price ? variantvaluemapping?.price : null)
+        setsellPrice(0)
         setTimeout(() => {
           setarticleImage(temp);
         }, 300);
-        console.log("filepath-==", temp)
-
       }
 
     }
@@ -751,7 +759,7 @@ const Product_Detail = ({ navigation, route }) => {
 
                           Combinationdetails === null || Combinationdetails === undefined || Combinationdetails === "" ?
                             articleImage?.map((itemsObj1, index) => (
-                              //   console.log("itemsObj1", itemsObj1),
+                              console.log("itemsObj1===>", itemsObj1),
                               //   console.log("itemfull", baseURL + itemsObj1.filePath),
                               <View>
                                 {
@@ -797,9 +805,7 @@ const Product_Detail = ({ navigation, route }) => {
                             :
                             <View>
                               {
-
                                 (Combinationdetails?.attributeImagePath) ?
-
                                   <TouchableOpacity onPress={() => { OpenFullImage1(Combinationdetails.attributeImagePath) }}>
                                     {console.log('Combinationdetails.attributeImagePath', Combinationdetails.attributeImagePath)}
                                     <View style={styles.slide1}>
@@ -922,8 +928,14 @@ const Product_Detail = ({ navigation, route }) => {
 
                         {ProductDetails?.isPriceDisplay === true ?
                           <View style={styles.row}>
-                            <Text style={styles.pricevalue}> {ProductDetails?.currencyDetail?.otherName} {ProductDetails?.regularPrice}</Text>
-                            <Text style={styles.pricevalueSell}> {ProductDetails?.currencyDetail?.otherName} {ProductDetails?.sellPrice}</Text>
+                            {sellPrice !== 0 ?
+                              <>
+                                <Text style={styles.pricevalue}> {ProductDetails?.currencyDetail?.otherName} {regullerPrice}</Text>
+                                <Text style={styles.pricevalueSell}> {ProductDetails?.currencyDetail?.otherName} {sellPrice}</Text>
+                              </>
+                              :
+                              <Text style={styles.pricevalueSell}> {ProductDetails?.currencyDetail?.otherName} {regullerPrice}</Text>
+                            }
                           </View>
                           : <></>}
                       </View>
@@ -1030,7 +1042,8 @@ const Product_Detail = ({ navigation, route }) => {
                             ProductDetails?.sizeTabel !== null && ProductDetails?.sizeTabel !== undefined && ProductDetails?.sizeTabel !== "" ?
                               <Image
                                 // source={require('../assets/Images/TshirtSize.png')}
-                                source={{ uri: config.contentUrl + ProductDetails?.sizeTabel }}
+                                resizeMode='contain'
+                                source={{ uri: baseURL + ProductDetails?.sizeTabel }}
                                 style={styles.tshirtsize}
                               />
                               :

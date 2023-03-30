@@ -521,7 +521,10 @@ const ScanDetail = ({ route }) => {
                 }
                 else if (PersonalScanData.qrCodeType === "Phone") {
                     let url = `tel:${PersonalScanData.phoneNo}`
-                    Linking.openURL(url);
+                    // Linking.openURL(url);
+                    setTimeout(() => {
+                        Linking.openURL(url);
+                      }, 1000);
                     // Linking.sendIntent("android.settings.WIFI");
                 }
                 else if (PersonalScanData.qrCodeType === "SMS") {
@@ -594,7 +597,7 @@ const ScanDetail = ({ route }) => {
         else {
             setViewLoading(false);
             // ToastAndroid.show("This QrCode ThirdParty QrCode", ToastAndroid.LONG);
-            console.log("Praveen Upadhyay====>",URLData)
+            console.log("Praveen Upadhyay====>", URLData)
             let Content = Url
             // let Content = URLData
             let UrlName = tep?.HistoryName
@@ -1004,9 +1007,9 @@ const ScanDetail = ({ route }) => {
                     </View>
                 </View>
             </Modal>
-            <Fabbutton />
             <Height height={50} />
             <MainTabScreen active='home' />
+            {/* <Fabbutton /> */}
         </SafeAreaView>
     );
 };

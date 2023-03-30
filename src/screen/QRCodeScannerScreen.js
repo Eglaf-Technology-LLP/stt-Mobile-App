@@ -86,6 +86,7 @@ const QRCodeScannerScreen = ({ route }) => {
         return unsubscribe;
     }, []);
     const getOneTimeLocation = async (mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url, PersonalScanData) => {
+        console.log("PersonalProductyId===?>",ProductID)
         const res = await axios.get('https://geolocation-db.com/json/')
         console.log("Praveen=>vxg", res.data)
         if (res.data !== null && res.data !== undefined && res.data !== "") {
@@ -172,7 +173,7 @@ const QRCodeScannerScreen = ({ route }) => {
             setViewLoading(true)
             getQrcodestring(targetId, auth0Tokeninfo?.accessToken)
                 .then((res) => {
-                    // console.log("ScenData Personal", res.data)
+                    console.log("ScenData Personal", res.data)
                     // setproductID(targetId)
                     // setPersonalScanData(res.data)
                     let PersonalScanData = res.data
@@ -357,7 +358,7 @@ const QRCodeScannerScreen = ({ route }) => {
                     getProductid(mapId, mapId, Qrcodetype, QrcodeCombinationORdetails, Url)
                 }
                 else if (maptarget === "personal") {
-                    let ProductID = "";
+                    let ProductID = mapId;
                     let combinationID = ""
                     setproductID(mapId)
                     setMapId(mapId)
@@ -535,7 +536,7 @@ const QRCodeScannerScreen = ({ route }) => {
                         getProductid(mapId, mapId, Qrcodetype, QrcodeCombinationORdetails, Url)
                     }
                     else if (maptarget === "personal") {
-                        let ProductID = "";
+                        let ProductID = mapId;
                         let combinationID = ""
                         setproductID(mapId)
                         setMapId(mapId)

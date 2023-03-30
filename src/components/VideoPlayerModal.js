@@ -12,11 +12,11 @@ MediaControls, { PLAYER_STATES }
   from 'react-native-media-controls';
 
 export const VideoPlayerModal = props => {
-  const { visible, onPressclose, videoId, play, onChangeState, VedioUrl, isYoutubleLink, backdropOpacity,visible1,onFullScreenChange } = props;
+  const { visible, onPressclose, videoId, play, onChangeState, VedioUrl, isYoutubleLink, backdropOpacity, visible1, onFullScreenChange } = props;
   const videoPlayer = useRef(null);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
-  // const [isFullScreen, setIsFullScreen] = useState(false);
+  const [isFullScreen, setIsFullScreen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [paused, setPaused] = useState(false);
   const [
@@ -51,10 +51,15 @@ export const VideoPlayerModal = props => {
   const onSeeking = (currentTime) => setCurrentTime(currentTime);
   //Video Player Section End"
   console.log("isYoutubleLink", isYoutubleLink)
+  const onFullScreen = () => {
+    setIsFullScreen(isFullScreen);
+    // if (screenType == 'content') setScreenType('cover');
+    // else setScreenType('content');
+  };
   return (
     <View>
       {/* <View style={styles.flex1} >*/}
-    {/* <Modal
+      {/* <Modal
           backdropOpacity={backdropOpacity}
           isVisible={visible}  >
           <View style={styles.bgModal}>
@@ -98,63 +103,65 @@ export const VideoPlayerModal = props => {
         </View> */}
 
       {
-      isYoutubleLink === false ?
-      <View style={styles.flex1} >
-        <Modal
-          backdropOpacity={backdropOpacity}
-          isVisible={visible}  >
-          <View style={styles.bgModal}>
-            <TouchableOpacity style={styles.posclose1} onPress={onPressclose}>
-              <AntDesign name="close" size={24} color={Color.white} />
-            </TouchableOpacity>
-            <Video
-              onEnd={onEnd}
-              onLoad={onLoad}
-              onLoadStart={onLoadStart}
-              onProgress={onProgress}
-              paused={paused}
-              ref={videoPlayer}
-              resizeMode={screenType}
-              source={VedioUrl}
-              style={{ height: 200, width: '100%' }}
-            />
-            <MediaControls
-              duration={duration}
-              isLoading={isLoading}
-              mainColor="#333"
-              onPaused={onPaused}
-              onReplay={onReplay}
-              onSeek={onSeek}
-              onSeeking={onSeeking}
-              playerState={playerState}
-              progress={currentTime}
-              isFullScreen={true}
-            />
+        isYoutubleLink === false ?
+          <View style={styles.flex1} >
+            <Modal
+              backdropOpacity={backdropOpacity}
+              isVisible={visible}  >
+              <View style={styles.bgModal}>
+                <TouchableOpacity style={styles.posclose1} onPress={onPressclose}>
+                  <AntDesign name="close" size={24} color={Color.white} />
+                </TouchableOpacity>
+                <Video
+                  onEnd={onEnd}
+                  onLoad={onLoad}
+                  onLoadStart={onLoadStart}
+                  onProgress={onProgress}
+                  paused={paused}
+                  ref={videoPlayer}
+                  resizeMode={screenType}
+                  source={VedioUrl}
+                  style={{ height: 200, width: '100%' }}
+                  onFullScreen={isFullScreen}
+                />
+                <MediaControls
+                  duration={duration}
+                  isLoading={isLoading}
+                  mainColor="#333"
+                  onPaused={onPaused}
+                  onReplay={onReplay}
+                  onSeek={onSeek}
+                  onSeeking={onSeeking}
+                  playerState={playerState}
+                  onFullScreen={onFullScreen}
+                  progress={currentTime}
+                  isFullScreen={isFullScreen}
+                />
+              </View>
+            </Modal>
           </View>
-        </Modal>
-        </View>
-        : 
-        isYoutubleLink === true ?
-        <View style={styles.flex1} >
-          <Modal
-            backdropOpacity={backdropOpacity}
-            isVisible={visible1}>
-            <View style={styles.bgModal}>
-              <TouchableOpacity style={styles.posclose1} onPress={onPressclose}>
-                <AntDesign name="close" size={24} color={Color.white} />
-              </TouchableOpacity>
-              <YoutubePlayer
-                height={200}
-                width={'100%'}
-                play={play}
-                videoId={videoId}
-                onChangeState={onChangeState}
-                onFullScreenChange={onFullScreenChange}
-              />
+          :
+          isYoutubleLink === true ?
+            <View style={styles.flex1} >
+              <Modal
+                backdropOpacity={backdropOpacity}
+                isVisible={visible1}>
+                <View style={styles.bgModal}>
+                  <TouchableOpacity style={styles.posclose1} onPress={onPressclose}>
+                    <AntDesign name="close" size={24} color={Color.white} />
+                  </TouchableOpacity>
+                  <YoutubePlayer
+                    height={200}
+                    width={'100%'}
+                    play={play}
+                    videoId={videoId}
+                    onChangeState={onChangeState}
+                    onFullScreenChange={onFullScreenChange}
+                  />
+                </View>
+              </Modal>
             </View>
-          </Modal>
-          </View>
-          : <></>
+            : <></>
       }
 
     </View>

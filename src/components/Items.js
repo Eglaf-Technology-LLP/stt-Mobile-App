@@ -84,8 +84,12 @@ export const ProductItem = props => {
           </View>
           <Text style={styles.similarItemText}>{item.relatedproductName}</Text>
           <View style={styles.OldPriceTag}>
-            <Text style={styles.OldPrice}>{item.relatedproductRegularPrice} {item.currencySymbol}</Text>
-            <Text style={styles.similarItemPrice}>{item.relatedproductSellPrice} {item.currencySymbol}</Text>
+            {item.relatedproductSellPrice !== 0 ?
+              <>
+                <Text style={styles.OldPrice}>{item.relatedproductRegularPrice ? item.relatedproductRegularPrice : ""} {item.currencySymbol ? item.currencySymbol : ""}</Text>
+                <Text style={styles.similarItemPrice}>{item.relatedproductSellPrice ? item.relatedproductSellPrice : ""} {item.currencySymbol ? item.currencySymbol : ""}</Text>
+              </>
+              : <Text style={styles.similarItemPrice}>{item.relatedproductRegularPrice ? item.relatedproductRegularPrice : ""} {item.currencySymbol ? item.currencySymbol : ""}</Text>}
           </View>
           {/* <Text style={styles.similarItemDiscount}>{item.Discount} Off</Text> */}
         </View>
@@ -527,6 +531,7 @@ const styles = StyleSheet.create({
     color: Color.lightGray,
     textDecorationLine: 'line-through',
     fontSize: 15,
+    // color:Color.red
   },
   OldPriceTag: {
     flexDirection: 'row',

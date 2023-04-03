@@ -11,6 +11,7 @@ import {
   Pressable,
   ToastAndroid
 } from 'react-native';
+import Toast from 'react-native-root-toast';
 // styles
 import MainStyle from '../../Style/Styles';
 import { ScrollView } from 'react-native-gesture-handler';
@@ -184,7 +185,8 @@ const ContactandHelp = ({ navigation }) => {
             console.log("res?.data=>45", res?.data)
             if (res?.data?.responseType === "Success") {
               backButtonClick()
-              ToastAndroid.show("Send by email successfully", ToastAndroid.LONG);
+              // ToastAndroid.show("Send by email successfully", ToastAndroid.LONG);
+              "ios" === Platform.OS ? Toast.show('Send by email successfully', Toast.LONG) : show('Send by email successfully', ToastAndroid.LONG);
             }
             else if (res?.data.responseType === 'Storage Error') {
               alert(res?.data.message)

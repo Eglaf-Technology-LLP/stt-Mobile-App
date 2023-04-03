@@ -16,7 +16,7 @@ import {
   Linking,
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
-
+import Toast from 'react-native-root-toast';
 // styles
 import MainStyle from '../../Style/Styles';
 // iconsList
@@ -134,7 +134,8 @@ const ScanDetail = ({ route }) => {
 
   const copyToClipboard = (item) => {
     Clipboard.setString(item)
-    ToastAndroid.show("Link Copied", ToastAndroid.LONG);
+    // ToastAndroid.show("Link Copied", ToastAndroid.LONG);
+    "ios" === Platform.OS ? Toast.show('Link Copied', Toast.LONG) : show('Link Copied', ToastAndroid.LONG);
   }
 
   const GetQrCodeScanhistory = () => {
@@ -440,7 +441,8 @@ const ScanDetail = ({ route }) => {
     }
     else {
       setViewLoading(false);
-      ToastAndroid.show("This QrCode ThirdParty QrCode", ToastAndroid.LONG);
+      // ToastAndroid.show("This QrCode ThirdParty QrCode", ToastAndroid.LONG);
+      "ios" === Platform.OS ? Toast.show('This QrCode ThirdParty QrCode', Toast.LONG) : show('This QrCode ThirdParty QrCode', ToastAndroid.LONG);
       let Content = Url
       let UrlName = Qrcodescannerdetails?.historyName
       navigation.push('AddNew', { Content, Url, UrlName });

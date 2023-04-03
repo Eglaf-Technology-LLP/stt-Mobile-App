@@ -19,6 +19,7 @@ import {
     PermissionsAndroid,
     ToastAndroid
 } from 'react-native';
+import Toast from 'react-native-root-toast';
 import { ScrollView } from 'react-native-gesture-handler';
 import moment from 'moment';
 // styles
@@ -954,7 +955,8 @@ const AddNew = ({ route }) => {
                         // console.log("rep", rep)
                         // let savestring = 'QRCode saved to ' + rep ;
                         // CameraRoll.save(file_path, 'photo')
-                        ToastAndroid.show("QRCode saved", ToastAndroid.LONG);
+                        // ToastAndroid.show("QRCode saved", ToastAndroid.LONG);
+                        "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG);
                         // alert(JSON.stringify(rep));
                     })
                     .catch((error) => {
@@ -1544,6 +1546,7 @@ const AddNew = ({ route }) => {
                         </View>
                     </View>
                 </View>
+                <Height height={50} />
             </ScrollView>
             {/* modal */}
             <Modal
@@ -1644,7 +1647,7 @@ const AddNew = ({ route }) => {
                 </View>
             </BottomSheet>
             {/* endBottomSheet */}
-            <Height height={50} />
+        
             <MainTabScreen active='home' />
         </SafeAreaView>
     );

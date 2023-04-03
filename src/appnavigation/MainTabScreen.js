@@ -8,7 +8,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 import { Color } from '../constants/Constants';
 import Pressable from 'react-native/Libraries/Components/Pressable/Pressable';
 import { useSelector } from 'react-redux';
-import { View, StyleSheet, Text } from 'react-native';
+import { View, StyleSheet, Text, Platform } from 'react-native';
 import { TouchableHighlight, Keyboard } from 'react-native';
 import { Alert } from 'react-native';
 
@@ -100,6 +100,6 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 0,
     width: '100%',
-    height: 50,
+    height: Platform.OS === 'ios' ? 60 : 50,
   }
 })

@@ -17,6 +17,7 @@ import {
   SafeAreaView,
   ToastAndroid
 } from 'react-native';
+import Toast from 'react-native-root-toast';
 import { ScrollView } from 'react-native-gesture-handler';
 // icons
 import Ionicons from 'react-native-vector-icons/Ionicons';
@@ -205,7 +206,8 @@ const Product_Detail = ({ navigation, route }) => {
   }
   const copyToClipboard = (item) => {
     Clipboard.setString(item)
-    ToastAndroid.show("Link Copied", ToastAndroid.LONG);
+    // ToastAndroid.show("Link Copied", ToastAndroid.LONG);
+    "ios" === Platform.OS ? Toast.show('Link Copied', Toast.LONG) : show('Link Copied', ToastAndroid.LONG);
   }
   const RelatedProduct = (RelatedProductID) => {
     // setProductID('')
@@ -478,7 +480,8 @@ const Product_Detail = ({ navigation, route }) => {
         //Showing alert after successful downloading
         console.log('res -> ', JSON.stringify(res));
         // alert('Report Downloaded Successfully.');
-        ToastAndroid.show("Download Successfully", ToastAndroid.LONG);
+        // ToastAndroid.show("Download Successfully", ToastAndroid.LONG);
+        "ios" === Platform.OS ? Toast.show('Download Successfully', Toast.LONG) : show('Download Successfully', ToastAndroid.LONG);
       });
   }
   const downloadHistorydoc = (url) => {
@@ -500,7 +503,8 @@ const Product_Detail = ({ navigation, route }) => {
         description: "Image",
       },
     };
-    ToastAndroid.show("Downloading", ToastAndroid.LONG);
+    // ToastAndroid.show("Downloading", ToastAndroid.LONG);
+    "ios" === Platform.OS ? Toast.show('Downloading', Toast.LONG) : show('Downloading', ToastAndroid.LONG);
     config(options)
       .fetch('GET', Url)
       .then((res) => {
@@ -510,7 +514,8 @@ const Product_Detail = ({ navigation, route }) => {
         if (Platform.OS === 'android') {
           RNFetchBlob.android.addCompleteDownload(res.path, 'application/pdf');
         }
-        ToastAndroid.show("DownLoad SuccessFully", ToastAndroid.LONG);
+        // ToastAndroid.show("DownLoad SuccessFully", ToastAndroid.LONG);
+        "ios" === Platform.OS ? Toast.show('DownLoad SuccessFully', Toast.LONG) : show('DownLoad SuccessFully', ToastAndroid.LONG);
       });
   }
   const Certificatedownload = (url) => {
@@ -539,18 +544,21 @@ const Product_Detail = ({ navigation, route }) => {
           // description: url.name,
         },
       };
-      ToastAndroid.show("Downloading", ToastAndroid.LONG);
+      // ToastAndroid.show("Downloading", ToastAndroid.LONG);
+      "ios" === Platform.OS ? Toast.show('Downloading', Toast.LONG) : show('Downloading', ToastAndroid.LONG);
       config(options)
         .fetch('GET', Url)
         .then((res) => {
           //Showing alert after successful downloading
           console.log('res -> ', JSON.stringify(res));
           // alert('Report Downloaded Successfully.');
-          ToastAndroid.show("Downloading Successfully", ToastAndroid.LONG);
+          // ToastAndroid.show("Downloading Successfully", ToastAndroid.LONG);
+          "ios" === Platform.OS ? Toast.show('Downloading Successfully', Toast.LONG) : show('Downloading Successfully', ToastAndroid.LONG);
         });
     }
     else {
-      ToastAndroid.show("Document Not Found", ToastAndroid.LONG);
+      // ToastAndroid.show("Document Not Found", ToastAndroid.LONG);
+      "ios" === Platform.OS ? Toast.show('Document Not Found', Toast.LONG) : show('Document Not Found', ToastAndroid.LONG);
     }
   }
   const GetProductByCombination = (CombinationID) => {
@@ -694,7 +702,8 @@ const Product_Detail = ({ navigation, route }) => {
             console.log("rep", rep)
             // let savestring = 'QRCode saved to ' + rep ;
             // CameraRoll.save(file_path, 'photo')
-            ToastAndroid.show("QRCode saved", ToastAndroid.LONG);
+            // ToastAndroid.show("QRCode saved", ToastAndroid.LONG);
+            "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : show('QRCode saved', ToastAndroid.LONG);
             // alert(JSON.stringify(rep));
             toggleqrdownloadmodal()
           })

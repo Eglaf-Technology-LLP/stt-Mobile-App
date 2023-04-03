@@ -14,6 +14,7 @@ import {
   Alert,
   ToastAndroid
 } from 'react-native';
+import Toast from 'react-native-root-toast';
 import { ScrollView } from 'react-native-gesture-handler';
 
 // styles
@@ -272,7 +273,8 @@ const MyReminders = ({ navigation }) => {
               setViewLoading(false);
               if (res?.data?.responseType === "Success") {
                 GetReminderList();
-                ToastAndroid.show("Alerm deleted successfully", ToastAndroid.LONG);
+                // ToastAndroid.show("Alerm deleted successfully", ToastAndroid.LONG);
+                "ios" === Platform.OS ? Toast.show('Alerm deleted successfully', Toast.LONG) : show('Alerm deleted successfully', ToastAndroid.LONG);
               }
             })
             .catch((err) => {

@@ -12,6 +12,7 @@ import {
   PermissionsAndroid,
   ToastAndroid
 } from 'react-native';
+import Toast from 'react-native-root-toast';
 // styles
 import MainStyle from '../../Style/Styles';
 import { ScrollView } from 'react-native-gesture-handler';
@@ -307,6 +308,7 @@ const Email = ({ route }) => {
             // let savestring = 'QRCode saved to ' + rep ;
             // CameraRoll.save(file_path, 'photo')
             ToastAndroid.show("QRCode saved", ToastAndroid.LONG);
+            "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : show('QRCode saved', ToastAndroid.LONG);
             // alert(JSON.stringify(rep));
           })
           .catch((error) => {
@@ -338,7 +340,8 @@ const Email = ({ route }) => {
             console.log("rep", rep)
             // let savestring = 'QRCode saved to ' + rep ;
             // CameraRoll.save(file_path, 'photo')
-            ToastAndroid.show("QRCode saved", ToastAndroid.LONG);
+            // ToastAndroid.show("QRCode saved", ToastAndroid.LONG);
+            "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : show('QRCode saved', ToastAndroid.LONG);
             // alert(JSON.stringify(rep));
           })
           .catch((error) => {

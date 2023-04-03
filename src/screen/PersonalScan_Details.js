@@ -12,6 +12,7 @@ import {
     Clipboard,
     Pressable
 } from 'react-native';
+import Toast from 'react-native-root-toast';
 import { ScrollView } from 'react-native-gesture-handler';
 
 // styles
@@ -129,7 +130,8 @@ const PersonalScan_Details = ({ route }) => {
     }
     const copyToClipboard = (item) => {
         Clipboard.setString(item)
-        ToastAndroid.show("Link Copied", ToastAndroid.LONG);
+        // ToastAndroid.show("Link Copied", ToastAndroid.LONG);
+        "ios" === Platform.OS ? Toast.show('Link Copied', Toast.LONG) : ToastAndroid.show('Link Copied', ToastAndroid.LONG);
     }
     const handelurl = (item) => {
         if (item.slice(0, 4) === 'http') {

@@ -22,6 +22,7 @@ import {
     Clipboard
 
 } from 'react-native';
+import Toast from 'react-native-root-toast';
 import { ScrollView } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
 
@@ -385,7 +386,8 @@ const Mystuff_Detail = ({ route }) => {
                 description: "Image",
             },
         };
-        ToastAndroid.show("Downloading", ToastAndroid.LONG);
+        // ToastAndroid.show("Downloading", ToastAndroid.LONG);
+        "ios" === Platform.OS ? Toast.show('Downloading', Toast.LONG) : show('Downloading', ToastAndroid.LONG);
         config(options)
             .fetch('GET', Url)
             .then((res) => {
@@ -395,7 +397,8 @@ const Mystuff_Detail = ({ route }) => {
                 if (Platform.OS === 'android') {
                     RNFetchBlob.android.addCompleteDownload(res.path, 'application/pdf');
                 }
-                ToastAndroid.show("DownLoad SuccessFully", ToastAndroid.LONG);
+                // ToastAndroid.show("DownLoad SuccessFully", ToastAndroid.LONG);
+                "ios" === Platform.OS ? Toast.show('DownLoad SuccessFully', Toast.LONG) : show('DownLoad SuccessFully', ToastAndroid.LONG);
             });
     }
     const onOpen = (Url) => {
@@ -534,7 +537,8 @@ const Mystuff_Detail = ({ route }) => {
     }
     const copyToClipboard = (item) => {
         Clipboard.setString(item)
-        ToastAndroid.show("Link Copied", ToastAndroid.LONG);
+        // ToastAndroid.show("Link Copied", ToastAndroid.LONG);
+        "ios" === Platform.OS ? Toast.show('Link Copied', Toast.LONG) : show('Link Copied', ToastAndroid.LONG);
     }
     const onShareUrl = async (Url) => {
         console.log("onshere", Url)
@@ -580,7 +584,8 @@ const Mystuff_Detail = ({ route }) => {
                         console.log("rep", rep)
                         // let savestring = 'QRCode saved to ' + rep ;
                         // CameraRoll.save(file_path, 'photo')
-                        ToastAndroid.show("QRCode saved", ToastAndroid.LONG);
+                        // ToastAndroid.show("QRCode saved", ToastAndroid.LONG);
+                        "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : show('QRCode saved', ToastAndroid.LONG);
                         // alert(JSON.stringify(rep));
                     })
                     .catch((error) => {

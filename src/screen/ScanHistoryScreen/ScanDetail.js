@@ -17,7 +17,7 @@ import {
     PermissionsAndroid
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
-
+import Toast from 'react-native-root-toast';
 // styles
 import MainStyle from '../../Style/Styles';
 // iconsList
@@ -145,7 +145,8 @@ const ScanDetail = ({ route }) => {
     }
     const copyToClipboard = (item) => {
         Clipboard.setString(item)
-        ToastAndroid.show("Link Copied", ToastAndroid.LONG);
+        // ToastAndroid.show("Link Copied", ToastAndroid.LONG);
+        "ios" === Platform.OS ? Toast.show('Link Copied', Toast.LONG) : show('Link Copied', ToastAndroid.LONG);
     }
     const getproductID = () => {
         var regex = /[?&]([^=#]+)=([^&#]*)/g,

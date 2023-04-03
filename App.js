@@ -13,7 +13,7 @@ const App = () => {
   useEffect(() => {
     LogBox.ignoreLogs(["VirtualizedLists should never be nested"])
   }, [])
-
+// praveen416@googleMapIsInstalled.com
   return (
     <Provider store={store}>
       <PersistGate persistor={persistor}>

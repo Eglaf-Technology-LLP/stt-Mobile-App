@@ -10,6 +10,7 @@ import {
     ScrollView,
     ToastAndroid
 } from 'react-native';
+import Toast from 'react-native-root-toast';
 // styles
 // Constants
 import { Color, Shadow, SIZES } from '../constants/Constants';
@@ -164,7 +165,8 @@ const UpgradetoPremium = ({ navigation }) => {
                     if (responce?.data?.responseType == "Success") {
                         setViewLoading(false)
                         sheetRef.current.snapTo(0)
-                        ToastAndroid.show("Package upgrate successfull ", ToastAndroid.LONG);
+                        // ToastAndroid.show("Package upgrate successfull ", ToastAndroid.LONG);
+                        "ios" === Platform.OS ? Toast.show('Package upgrate successfull', Toast.LONG) : show('Package upgrate successfull', ToastAndroid.LONG);
                     }
                     else {
                         setViewLoading(false)

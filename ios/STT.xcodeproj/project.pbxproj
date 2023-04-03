@@ -527,7 +527,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = org.scantotell.STT;
+				PRODUCT_BUNDLE_IDENTIFIER = org.scantotell.stt;
 				PRODUCT_NAME = STT;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -554,7 +554,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = org.scantotell.STT;
+				PRODUCT_BUNDLE_IDENTIFIER = org.scantotell.stt;
 				PRODUCT_NAME = STT;
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";

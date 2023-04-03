@@ -15,6 +15,7 @@ import {
   AppRegistry,
   useWindowDimensions,
   SafeAreaView,
+  Platform,
   ToastAndroid
 } from 'react-native';
 import Toast from 'react-native-root-toast';
@@ -76,8 +77,8 @@ const Product_Detail = ({ navigation, route }) => {
   const [ProductID, setProductID] = useState(route.params?.ProductID);
   console.log("setProductID=>", ProductID)
   const [CombinationID, setCombinationID] = useState(route.params?.combinationID);
-  const { SID, setSID } = useState(route.params?.SID);
-  // console.log("setProductID=>", SID)
+  const [SID, setSID] = useState(route.params?.SID);
+  console.log("setProductIDScanURL=>", route.params?.SID)
   const [isMobileApp, setisMobileApp] = useState(route.params?.isMobileApp)
   // console.log("setisMobileApp=>", isMobileApp)
   const Url = (route.params?.url);
@@ -152,7 +153,13 @@ const Product_Detail = ({ navigation, route }) => {
     }
   };
   const handlePressCertificate = () => {
-    setCertificateExpanded(!CertificateExpanded)
+    setTimeout(
+      () => {
+        setCertificateExpanded(!CertificateExpanded)
+      },
+      Platform.OS === 'ios' ? 300 : 0,
+    );
+   
   };
   const [toggleValue, setToggleValue] = useState(-1);
   const toggleHandler = (index) => {
@@ -207,7 +214,7 @@ const Product_Detail = ({ navigation, route }) => {
   const copyToClipboard = (item) => {
     Clipboard.setString(item)
     // ToastAndroid.show("Link Copied", ToastAndroid.LONG);
-    "ios" === Platform.OS ? Toast.show('Link Copied', Toast.LONG) : show('Link Copied', ToastAndroid.LONG);
+    "ios" === Platform.OS ? Toast.show('Link Copied', Toast.LONG) : ToastAndroid.show('Link Copied', ToastAndroid.LONG);
   }
   const RelatedProduct = (RelatedProductID) => {
     // setProductID('')
@@ -253,10 +260,22 @@ const Product_Detail = ({ navigation, route }) => {
     settextilesModal(!istextilesModal);
   };
   const toggleqrdownloadmodal = () => {
-    setqrdownloadmodal(!qrdownloadmodal);
+    setTimeout(
+      () => {
+        setqrdownloadmodal(!qrdownloadmodal);
+      },
+      Platform.OS === 'ios' ? 300 : 0,
+    );
+   
   }
   const GreenWashesModal = () => {
-    setGreenWashesModal(!isGreenWashesModal);
+    setTimeout(
+      () => {
+        setGreenWashesModal(!isGreenWashesModal);
+      },
+      Platform.OS === 'ios' ? 300 : 0,
+    );
+
   };
   const [isMuted, setIsMuted] = React.useState(false);
   const [isPlaying, setIsPlaying] = React.useState(false);
@@ -276,7 +295,13 @@ const Product_Detail = ({ navigation, route }) => {
     }
   };
   const toggleModal = () => {
-    setsizeModalVisible(!sizeModalVisible);
+    setTimeout(
+      () => {
+        setsizeModalVisible(!sizeModalVisible);
+      },
+      Platform.OS === 'ios' ? 300 : 0,
+    );
+    
   };
   const backButtonClick = () => {
     navigation.goBack()
@@ -341,7 +366,8 @@ const Product_Detail = ({ navigation, route }) => {
   const GotoSaveProduct = (ProductDetail) => {
     console.log("ProductDetail 306=>", ProductDetail)
     let ScanURL = Url
-    navigation.push('AddNew', { ScanURL, ProductDetail, SID });
+    // navigation.push('AddNew', { ScanURL, ProductDetail, SID });
+    navigation.push('AddNew', { ProductDetail, SID, ScanURL });
   }
   const Complaintheproduct = () => {
     navigation.push('ComplainProduct', { ProductDetails, Url });
@@ -481,7 +507,7 @@ const Product_Detail = ({ navigation, route }) => {
         console.log('res -> ', JSON.stringify(res));
         // alert('Report Downloaded Successfully.');
         // ToastAndroid.show("Download Successfully", ToastAndroid.LONG);
-        "ios" === Platform.OS ? Toast.show('Download Successfully', Toast.LONG) : show('Download Successfully', ToastAndroid.LONG);
+        "ios" === Platform.OS ? Toast.show('Download Successfully', Toast.LONG) : ToastAndroid.show('Download Successfully', ToastAndroid.LONG);
       });
   }
   const downloadHistorydoc = (url) => {
@@ -504,7 +530,7 @@ const Product_Detail = ({ navigation, route }) => {
       },
     };
     // ToastAndroid.show("Downloading", ToastAndroid.LONG);
-    "ios" === Platform.OS ? Toast.show('Downloading', Toast.LONG) : show('Downloading', ToastAndroid.LONG);
+    "ios" === Platform.OS ? Toast.show('Downloading', Toast.LONG) : ToastAndroid.show('Downloading', ToastAndroid.LONG);
     config(options)
       .fetch('GET', Url)
       .then((res) => {
@@ -515,7 +541,7 @@ const Product_Detail = ({ navigation, route }) => {
           RNFetchBlob.android.addCompleteDownload(res.path, 'application/pdf');
         }
         // ToastAndroid.show("DownLoad SuccessFully", ToastAndroid.LONG);
-        "ios" === Platform.OS ? Toast.show('DownLoad SuccessFully', Toast.LONG) : show('DownLoad SuccessFully', ToastAndroid.LONG);
+        "ios" === Platform.OS ? Toast.show('DownLoad SuccessFully', Toast.LONG) : ToastAndroid.show('DownLoad SuccessFully', ToastAndroid.LONG);
       });
   }
   const Certificatedownload = (url) => {
@@ -545,7 +571,7 @@ const Product_Detail = ({ navigation, route }) => {
         },
       };
       // ToastAndroid.show("Downloading", ToastAndroid.LONG);
-      "ios" === Platform.OS ? Toast.show('Downloading', Toast.LONG) : show('Downloading', ToastAndroid.LONG);
+      "ios" === Platform.OS ? Toast.show('Downloading', Toast.LONG) : ToastAndroid.show('Downloading', ToastAndroid.LONG);
       config(options)
         .fetch('GET', Url)
         .then((res) => {
@@ -553,12 +579,12 @@ const Product_Detail = ({ navigation, route }) => {
           console.log('res -> ', JSON.stringify(res));
           // alert('Report Downloaded Successfully.');
           // ToastAndroid.show("Downloading Successfully", ToastAndroid.LONG);
-          "ios" === Platform.OS ? Toast.show('Downloading Successfully', Toast.LONG) : show('Downloading Successfully', ToastAndroid.LONG);
+          "ios" === Platform.OS ? Toast.show('Downloading Successfully', Toast.LONG) : ToastAndroid.show('Downloading Successfully', ToastAndroid.LONG);
         });
     }
     else {
       // ToastAndroid.show("Document Not Found", ToastAndroid.LONG);
-      "ios" === Platform.OS ? Toast.show('Document Not Found', Toast.LONG) : show('Document Not Found', ToastAndroid.LONG);
+      "ios" === Platform.OS ? Toast.show('Document Not Found', Toast.LONG) : ToastAndroid.show('Document Not Found', ToastAndroid.LONG);
     }
   }
   const GetProductByCombination = (CombinationID) => {
@@ -703,7 +729,7 @@ const Product_Detail = ({ navigation, route }) => {
             // let savestring = 'QRCode saved to ' + rep ;
             // CameraRoll.save(file_path, 'photo')
             // ToastAndroid.show("QRCode saved", ToastAndroid.LONG);
-            "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : show('QRCode saved', ToastAndroid.LONG);
+            "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG);
             // alert(JSON.stringify(rep));
             toggleqrdownloadmodal()
           })

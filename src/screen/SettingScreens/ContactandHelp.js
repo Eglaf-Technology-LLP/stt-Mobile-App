@@ -186,7 +186,7 @@ const ContactandHelp = ({ navigation }) => {
             if (res?.data?.responseType === "Success") {
               backButtonClick()
               // ToastAndroid.show("Send by email successfully", ToastAndroid.LONG);
-              "ios" === Platform.OS ? Toast.show('Send by email successfully', Toast.LONG) : show('Send by email successfully', ToastAndroid.LONG);
+              "ios" === Platform.OS ? Toast.show('Send by email successfully', Toast.LONG) : ToastAndroid.show('Send by email successfully', ToastAndroid.LONG);
             }
             else if (res?.data.responseType === 'Storage Error') {
               alert(res?.data.message)

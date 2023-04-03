@@ -69,7 +69,13 @@ const MyReminders = ({ navigation }) => {
   // BottomSheet
   const [visible, setVisible] = useState(false);
   function toggle() {
-    setVisible(visible => !visible);
+    setTimeout(
+      () => {
+        setVisible(visible => !visible);
+      },
+      Platform.OS === 'ios' ? 300 : 0,
+    );
+
   }
   useEffect(() => {
     GetReminderList();
@@ -115,7 +121,13 @@ const MyReminders = ({ navigation }) => {
   const showModalDelete = (Items) => {
     console.log("Items344=>", Items)
     setReminderDeleteItem(Items)
-    setdeletevisible(true)
+    setTimeout(
+      () => {
+        setdeletevisible(true)
+      },
+      Platform.OS === 'ios' ? 300 : 0,
+    );
+
   }
   const hideModalDelete = () => {
     setdeletevisible(false)
@@ -274,7 +286,7 @@ const MyReminders = ({ navigation }) => {
               if (res?.data?.responseType === "Success") {
                 GetReminderList();
                 // ToastAndroid.show("Alerm deleted successfully", ToastAndroid.LONG);
-                "ios" === Platform.OS ? Toast.show('Alerm deleted successfully', Toast.LONG) : show('Alerm deleted successfully', ToastAndroid.LONG);
+                "ios" === Platform.OS ? Toast.show('Alerm deleted successfully', Toast.LONG) : ToastAndroid.show('Alerm deleted successfully', ToastAndroid.LONG);
               }
             })
             .catch((err) => {

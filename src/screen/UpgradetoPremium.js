@@ -166,7 +166,7 @@ const UpgradetoPremium = ({ navigation }) => {
                         setViewLoading(false)
                         sheetRef.current.snapTo(0)
                         // ToastAndroid.show("Package upgrate successfull ", ToastAndroid.LONG);
-                        "ios" === Platform.OS ? Toast.show('Package upgrate successfull', Toast.LONG) : show('Package upgrate successfull', ToastAndroid.LONG);
+                        "ios" === Platform.OS ? Toast.show('Package upgrate successfull', Toast.LONG) : ToastAndroid.show('Package upgrate successfull', ToastAndroid.LONG);
                     }
                     else {
                         setViewLoading(false)

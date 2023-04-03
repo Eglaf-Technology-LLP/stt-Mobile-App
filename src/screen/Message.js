@@ -109,7 +109,13 @@ const Message = ({ route }) => {
         return unsubscribe();
     }, [])
     const toggleModal = () => {
-        setModalVisible(!isModalVisible);
+        setTimeout(
+            () => {
+                setModalVisible(!isModalVisible);
+            },
+            Platform.OS === 'ios' ? 300 : 0,
+          );
+        
     };
     const GetProductDetlis = (ProductIDObj) => {
         console.log("ProductIDObj", ProductIDObj)

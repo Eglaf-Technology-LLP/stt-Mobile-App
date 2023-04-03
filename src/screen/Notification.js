@@ -15,6 +15,7 @@ import {
     Picker,
     RefreshControl,
     Alert,
+    Platform,
 } from 'react-native';
 
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -52,9 +53,16 @@ const Notification = ({ route }) => {
     } = usePopover();
     const [Productchat, setProductchat] = useState([]);
     const [visible1, setVisible1] = React.useState(false);
+    
     const showModal = (item) => {
         setChatId(item)
-        setVisible1(true);
+        setTimeout(
+            () => {
+                setVisible1(true);
+            },
+            Platform.OS === 'ios' ? 300 : 0,
+        );
+
     }
     const hideModal = () => setVisible1(false);
     const [refreshing, setRefreshing] = React.useState(false);

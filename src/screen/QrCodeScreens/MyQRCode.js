@@ -26,7 +26,7 @@ import Ripple from 'react-native-material-ripple';
 
 import { Popover, usePopover } from 'react-native-modal-popover';
 // Constants
-import { Color, Shadow, SIZES,numberoftext } from '../../constants/Constants';
+import { Color, Shadow, SIZES, numberoftext } from '../../constants/Constants';
 // components
 import {
   LeftIconButton,
@@ -65,8 +65,7 @@ const MyQRCode = ({ route }) => {
     touchableRef,
     popoverAnchorRect,
   } = usePopover();
-  const [expanded, setExpanded] = React.useState(true);
-  const handlePress = () => setExpanded(!expanded);
+
   const [value, setValue] = React.useState('first');
   const [isRefresh, SetIsRefresh] = useState(false)
   const [viewLoading, setViewLoading] = useState(false);
@@ -147,7 +146,14 @@ const MyQRCode = ({ route }) => {
   const onPressQRcode = (items) => {
     console.log("QrCodeItem=>", items)
     setProductDetalis(items)
-    setModalVisible(true);
+
+    setTimeout(
+      () => {
+        setModalVisible(true);
+      },
+      Platform.OS === 'ios' ? 300 : 0,
+    );
+
   };
   const toggleModalclose = () => {
     setProductDetalis(null)
@@ -256,7 +262,7 @@ const MyQRCode = ({ route }) => {
             // let savestring = 'QRCode saved to ' + rep ;
             // CameraRoll.save(file_path, 'photo')
             // show("QRCode saved ", ToastAndroid.LONG);
-            "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : show('QRCode saved', ToastAndroid.LONG);
+            "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG);
             // alert(JSON.stringify(rep));
           })
           .catch((error) => {
@@ -312,7 +318,8 @@ const MyQRCode = ({ route }) => {
     //To copy the text to clipboard
     console.log("rajnai", url)
     Clipboard.setString(url);
-    ToastAndroid.show("QRCode Url Copied to Clipboard", ToastAndroid.LONG);
+    // ToastAndroid.show("QRCode Url Copied to Clipboard", ToastAndroid.LONG);
+    "ios" === Platform.OS ? Toast.show('QRCode Url Copied to Clipboard', Toast.LONG) : ToastAndroid.show('QRCode Url Copied to Clipboard', ToastAndroid.LONG);
     // Clipboard.setString('')
 
   };

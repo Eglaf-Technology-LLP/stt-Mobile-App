@@ -6,6 +6,7 @@ import {
   Text,
   Image,
   FlatList,
+  ToastAndroid,
   TouchableOpacity,
   StatusBar,
   SafeAreaView,
@@ -19,7 +20,7 @@ import {
 import { ScrollView } from 'react-native-gesture-handler';
 import { Modal } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
-
+import Toast from 'react-native-root-toast';
 // styles
 import MainStyle from '../../Style/Styles';
 // iconsList
@@ -113,11 +114,23 @@ const MyStuff = ({ route }) => {
     //GetProductList();
   }, []);
   const toggle = () => {
-    setVisible(visible => !visible);
+    setTimeout(
+      () => {
+        setVisible(visible => !visible);
+      },
+      Platform.OS === 'ios' ? 300 : 0,
+    );
+    closePopover();
   }
   const showModalDelete = (Items) => {
     setStuffDeleteItem(Items)
-    setdeletevisible(true)
+    setTimeout(
+      () => {
+        setdeletevisible(true)
+      },
+      Platform.OS === 'ios' ? 300 : 0,
+    );
+
   }
   const hideModalDelete = () => {
     setdeletevisible(false)
@@ -205,14 +218,19 @@ const MyStuff = ({ route }) => {
               // console.log("updatemy res.data", res.data)
               if (res.data?.responseType === "Success") {
                 GetProductList();
-                setSnackbarMessage("update wishlist");
-                setIssnackbar(true);
+                // setSnackbarMessage("update wishlist");
+                // setIssnackbar(true);
                 setViewLoading(false);
+                "ios" === Platform.OS ? Toast.show('update wishlist', Toast.LONG) : ToastAndroid.show('update wishlist', ToastAndroid.LONG);
+
+
               }
               else {
                 setSnackbarMessage(" not update wishlist");
-                setIssnackbar(true);
                 setViewLoading(false);
+                // setIssnackbar(true);
+                "ios" === Platform.OS ? Toast.show(' not update wishlist', Toast.LONG) : ToastAndroid.show(' not update wishlist', ToastAndroid.LONG);
+
               }
 
             })
@@ -313,8 +331,9 @@ const MyStuff = ({ route }) => {
             setViewLoading(false);
             if (res?.data?.responseType === "Success") {
               GetProductList();
-              setSnackbarMessage("Your Product is Delete ");
-              setIssnackbar(true);
+              // setSnackbarMessage("Your Product is Delete ");
+              // setIssnackbar(true);
+              "ios" === Platform.OS ? Toast.show('Your Product is Delete', Toast.LONG) : ToastAndroid.show('Your Product is Delete', ToastAndroid.LONG);
             }
 
           })
@@ -443,7 +462,7 @@ const MyStuff = ({ route }) => {
                     />
                     <Text style={styles.filter1}>By Date</Text>
                   </TouchableOpacity>
-                  <TouchableOpacity style={styles.alignItems} onPress={() => { toggle(); closePopover(); }}>
+                  <TouchableOpacity style={styles.alignItems} onPress={() => { toggle(); }}>
                     <AntDesign name="copy1" size={18} color={Color.themepink} />
                     <Text style={styles.filter1}>Category</Text>
                   </TouchableOpacity>

@@ -11,7 +11,8 @@ import {
   SearchBar,
   TextInput,
   ScrollView,
-  Pressable
+  Pressable,
+  Platform
 } from 'react-native';
 // import { ScrollView } from 'react-native-gesture-handler';
 
@@ -51,7 +52,14 @@ const MyCategory = ({ route }) => {
   const onToggleSnackBar = () => setIssnackbar(!Issnackbar);
   const onDismissSnackBar = () => setIssnackbar(false);
   const [SnackbarMessage, setSnackbarMessage] = useState('');
-  const showModal = () => setVisible1(true);
+  const showModal = () => {
+    setTimeout(
+      () => {
+        setVisible1(true)
+      },
+      Platform.OS === 'ios' ? 300 : 0,
+    );
+  };
   const hideModal = () => setVisible1(false);
   const searchHeaderRef = React.useRef(null);
   const backButtonClick = () => {

@@ -6,11 +6,13 @@ import {
   Image,
   FlatList,
   TouchableOpacity,
+  ToastAndroid,
   SafeAreaView,
   SearchBar,
   Alert,
   RefreshControl
 } from 'react-native';
+import Toast from 'react-native-root-toast';
 import { ScrollView } from 'react-native-gesture-handler';
 
 // styles
@@ -76,6 +78,7 @@ const MyWallet = ({ navigation }) => {
   } = usePopover();
   const [filteredData, setFilteredData] = useState([]);
   const handleClick = () => {
+    closePopover();
     let ProductDataTempobj = [...filteredData]
     let ProductDataobj = [...ProductList]
     console.log("value", value)
@@ -96,7 +99,8 @@ const MyWallet = ({ navigation }) => {
     else {
       setProductList(ProductDataobj)
     }
-    closePopover()
+
+    // closePopover()
     return;
 
   }
@@ -127,7 +131,13 @@ const MyWallet = ({ navigation }) => {
   }
   const showModalDelete = (Items) => {
     setWalletDeleteItem(Items)
-    setdeletevisible(true)
+    setTimeout(
+      () => {
+        setdeletevisible(true)
+      },
+      Platform.OS === 'ios' ? 300 : 0,
+    );
+    // setdeletevisible(true)
   }
   const hideModalDelete = () => {
     setdeletevisible(false)
@@ -148,8 +158,9 @@ const MyWallet = ({ navigation }) => {
             setViewLoading(false);
             if (res?.data?.responseType === "Success") {
               GetProductList();
-              setSnackbarMessage("Your Product is Delete ");
-              setsnackbar(true);
+              // setSnackbarMessage("Your Product is Delete ");
+              // setsnackbar(true);
+              "ios" === Platform.OS ? Toast.show('Your Product is Delete', Toast.LONG) : ToastAndroid.show('Your Product is Delete', ToastAndroid.LONG);
             }
           })
           .catch((err) => {
@@ -251,10 +262,10 @@ const MyWallet = ({ navigation }) => {
                 </RadioButton.Group>
                 <View style={styles.flex5}></View>
                 <View style={styles.flex1}>
-                  <Ripple style={styles.btn3Container}>
+                  <Ripple style={styles.btn3Container} onPress={closePopover}>
                     <Text style={styles.textallow}>CANCEL</Text>
                   </Ripple>
-                  <Ripple style={styles.btn3Container} onPress={handleClick}>
+                  <Ripple style={styles.btn3Container} onPress={() => { handleClick(); }}>
                     <Text style={styles.textallow}>OK</Text>
                   </Ripple>
                 </View>
@@ -278,7 +289,7 @@ const MyWallet = ({ navigation }) => {
           </View>
         </View>
       </ScrollView>
-     
+
       <Modal
         visible={deletevisible}
         onDismiss={hideModalDelete}
@@ -319,7 +330,7 @@ const MyWallet = ({ navigation }) => {
   );
 };
 const styles = StyleSheet.create({
- // FILTER
+  // FILTER
   textallow: {
     fontSize: 13,
     fontFamily: 'Poppins-Medium',
@@ -400,12 +411,16 @@ const styles = StyleSheet.create({
   },
   btn3Container: {
     marginHorizontal: 8,
+    height: 30,
+    alignItems: 'flex-end',
+    justifyContent: 'center',
+    paddingHorizontal: 10,
   },
   flex1: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
-    marginHorizontal: 20,
-    marginVertical: 10,
+    // marginHorizontal: 20,
+    marginTop: 6,
   },
   FilterBy: {
     fontSize: SIZES.font18,

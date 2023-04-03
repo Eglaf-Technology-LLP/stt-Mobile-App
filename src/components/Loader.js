@@ -12,18 +12,26 @@ const Loader = (props) => {
     const { visible } = props;
 
     return (
-        <Modal
-            visible={visible}
-            transparent={true}
-            animationType={'fade'}
-        >
-            <View style={styles.container}>
-                <ActivityIndicator
-                    size={'large'}
-                    color={Color.fbBlue}
-                />
-            </View>
-        </Modal>
+        // <Modal
+        //     visible={visible}
+        //     transparent={true}
+        //     animationType={'fade'}
+
+        // >
+        <>
+
+            {visible ?
+                <View style={[styles.container,{backgroundColor:Color.darkblack.concat(5)}]}>
+                    <ActivityIndicator
+                        size={'large'}
+                        color={Color.fbBlue}
+                    />
+                </View> :
+                <></>
+            }
+        </>
+
+        // </Modal>
     );
 };
 
@@ -33,7 +41,13 @@ const styles = StyleSheet.create({
         flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
-        backgroundColor: Color.white0,
+        // backgroundColor: Color.black.concat(7),
+        position: 'absolute',
+        zIndex: 99,
+        top: 0,
+        bottom: 0,
+        right: 0,
+        left: 0,
     },
 });
 

@@ -11,7 +11,9 @@ import {
   TextInput,
   Alert,
   Platform,
+  ToastAndroid,
 } from 'react-native';
+import Toast from 'react-native-root-toast';
 import { ScrollView } from 'react-native-gesture-handler';
 // styles
 import MainStyle from '../../Style/Styles';
@@ -49,7 +51,7 @@ const EditCategory = ({ route }) => {
   const [SubCategoryAddtimeError, setSubCategoryAddtimeError] = useState('');
   const [categoryName, setScategoryName] = useState(CategoryItem?.name)
   const [deletevisible, setdeletevisible] = React.useState(false);
- 
+
   const [Issnackbar, setIssnackbar] = React.useState(false);
   const onToggleSnackBar = () => setIssnackbar(!Issnackbar);
   const onDismissSnackBar = () => setIssnackbar(false);
@@ -73,7 +75,13 @@ const EditCategory = ({ route }) => {
     navigation.goBack()
   }
   const showModalDelete = () => {
-   setdeletevisible(true)
+    setTimeout(
+      () => {
+        setdeletevisible(true)
+      },
+      Platform.OS === 'ios' ? 300 : 0,
+    );
+
   }
   const hideModalDelete = () => {
     setdeletevisible(false)
@@ -308,26 +316,28 @@ const EditCategory = ({ route }) => {
         // setViewLoading(false);
         console.log("user=>", user?.id)
         setViewLoading(true),
-        deleteCategory(user?.id, CategoryID, auth0Tokeninfo?.accessToken)
-          .then((res) => {
-            setViewLoading(false);
-            console.log("res.data Delete Category =", res.data)
-            if (res.data) {
-              onCancelCategory()
-              setSnackbarMessage('Deleted Successfilly')
-              setIssnackbar(true);
-            }
-            else {
-              setSnackbarMessage('File Not Deleted')
-              setIssnackbar(true);
-            }
+          deleteCategory(user?.id, CategoryID, auth0Tokeninfo?.accessToken)
+            .then((res) => {
+              setViewLoading(false);
+              console.log("res.data Delete Category =", res.data)
+              if (res.data) {
+                onCancelCategory()
+                // setSnackbarMessage('Deleted Successfilly')
+                // setIssnackbar(true);
+                "ios" === Platform.OS ? Toast.show('Deleted Successfilly', Toast.LONG) : ToastAndroid.show('Deleted Successfilly', ToastAndroid.LONG);
+              }
+              else {
+                // setSnackbarMessage('File Not Deleted')
+                // setIssnackbar(true);
+                "ios" === Platform.OS ? Toast.show('File Not Deleted', Toast.LONG) : ToastAndroid.show('File Not Deleted', ToastAndroid.LONG);
+              }
 
-          })
-          .catch((err) => {
-            console.log(err)
-            setViewLoading(false);
-          })
-       }
+            })
+            .catch((err) => {
+              console.log(err)
+              setViewLoading(false);
+            })
+      }
       else {
         setViewLoading(false);
       }
@@ -497,16 +507,16 @@ const EditCategory = ({ route }) => {
       <Height height={50} />
       <MainTabScreen active='home' />
       <Snackbar
-          visible={Issnackbar}
-          onDismiss={onDismissSnackBar}
-          action={{
-            //label: 'Undo',
-            onPress: () => {
-              // Do something
-            },
-          }}>
-          {SnackbarMessage}
-        </Snackbar>
+        visible={Issnackbar}
+        onDismiss={onDismissSnackBar}
+        action={{
+          //label: 'Undo',
+          onPress: () => {
+            // Do something
+          },
+        }}>
+        {SnackbarMessage}
+      </Snackbar>
     </SafeAreaView>
   );
 };

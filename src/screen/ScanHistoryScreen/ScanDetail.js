@@ -14,7 +14,8 @@ import {
     ToastAndroid,
     Clipboard,
     Linking,
-    PermissionsAndroid
+    PermissionsAndroid,
+    Platform
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import Toast from 'react-native-root-toast';
@@ -101,7 +102,14 @@ const ScanDetail = ({ route }) => {
     const [mapID, setMapId] = useState('')
     // console.log("setMapId=>", mapID)
     const [viewLoading, setViewLoading] = useState(false);
-    const editnameshowModal = () => seteditvisible(true);
+    const editnameshowModal = () => {
+        setTimeout(
+            () => {
+                seteditvisible(true)
+            },
+            Platform.OS === 'ios' ? 300 : 0,
+        );
+    };
     const editnamehideModal = () => seteditvisible(false);
     const containerStyle = {
         backgroundColor: 'white',
@@ -146,7 +154,7 @@ const ScanDetail = ({ route }) => {
     const copyToClipboard = (item) => {
         Clipboard.setString(item)
         // ToastAndroid.show("Link Copied", ToastAndroid.LONG);
-        "ios" === Platform.OS ? Toast.show('Link Copied', Toast.LONG) : show('Link Copied', ToastAndroid.LONG);
+        "ios" === Platform.OS ? Toast.show('Link Copied', Toast.LONG) : ToastAndroid.show('Link Copied', ToastAndroid.LONG);
     }
     const getproductID = () => {
         var regex = /[?&]([^=#]+)=([^&#]*)/g,
@@ -505,6 +513,7 @@ const ScanDetail = ({ route }) => {
         }
     }
     const onOpen = async (SID) => {
+        console.log("SID=====>", SID)
         if (mapID !== null && mapID !== undefined && mapID !== "") {
             if (QrCodeType === "personal") {
                 setViewLoading(false)
@@ -525,7 +534,7 @@ const ScanDetail = ({ route }) => {
                     // Linking.openURL(url);
                     setTimeout(() => {
                         Linking.openURL(url);
-                      }, 1000);
+                    }, 1000);
                     // Linking.sendIntent("android.settings.WIFI");
                 }
                 else if (PersonalScanData.qrCodeType === "SMS") {

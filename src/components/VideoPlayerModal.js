@@ -1,6 +1,6 @@
 //import liraries
 import React, { Component, useRef, useState } from 'react';
-import { TouchableOpacity, StyleSheet, View } from 'react-native';
+import { TouchableOpacity, StyleSheet, View,Platform } from 'react-native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { Color } from '../constants/Constants';
 import YoutubePlayer from 'react-native-youtube-iframe';

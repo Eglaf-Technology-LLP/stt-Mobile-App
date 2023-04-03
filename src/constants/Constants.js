@@ -30,6 +30,7 @@ export const Color = {
   lightyellowbtn: '#FFE978',
   lightredbtn: '#FDA8A3',
   lightgreenbtn: '#ABC672',
+  darkblack:'#000',
   lightgreybtn: '#C5C5C5',
 };
 export const keyboardType = {

@@ -8,6 +8,7 @@ import {
     TouchableOpacity,
     SafeAreaView,
     SearchBar,
+    Platform,
     TextInput,
     Dimensions,
     // Share,
@@ -285,7 +286,13 @@ const OfflineScanHistory = ({ navigation }) => {
         console.log("itemsEdit-", items)
         setscandata(items)
         setHistroyname(items?.HistoryName)
-        seteditvisible(true)
+        setTimeout(
+            () => {
+                seteditvisible(true)
+            },
+            Platform.OS === 'ios' ? 300 : 0,
+        );
+
     }
     const HideModalEdit = () => {
         setscandata(null)

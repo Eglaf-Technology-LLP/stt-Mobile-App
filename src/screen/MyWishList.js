@@ -87,7 +87,16 @@ const MyWishList = ({ }) => {
     }
     // modal
     const [deletevisible, setdeletevisible] = React.useState(false);
-    const showModal = () => setdeletevisible(true);
+    const showModal = () => {
+        setTimeout(
+            () => {
+                setdeletevisible(true)
+            },
+            Platform.OS === 'ios' ? 300 : 0,
+          );
+       
+    
+    };
     const hideModal = () => setdeletevisible(false);
     const containerStyle = {
         backgroundColor: 'white',

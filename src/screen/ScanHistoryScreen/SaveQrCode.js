@@ -11,6 +11,7 @@ import {
     TextInput,
     Dimensions,
     Share,
+    Platform,
     RefreshControl,
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
@@ -52,7 +53,7 @@ const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const SaveQrCode = ({ navigation, route }) => {
     const [ProductID, setProductID] = useState(route.params.ProductId);
-    const { user , auth0Tokeninfo} = useSelector(state => state.userReducer);
+    const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
     useEffect(() => {
         GetProductDetlis(ProductID);
         const unsubscribe = navigation.addListener('focus', () => {
@@ -66,7 +67,14 @@ const SaveQrCode = ({ navigation, route }) => {
     }
     // modal
     const [deletevisible, setdeletevisible] = React.useState(false);
-    const showModal = () => setdeletevisible(true);
+    const showModal = () => {
+        setTimeout(
+            () => {
+                setdeletevisible(true)
+            },
+            Platform.OS === 'ios' ? 300 : 0,
+        );
+    };
     const hideModal = () => setdeletevisible(false);
     const containerStyle = {
         backgroundColor: 'white',
@@ -627,7 +635,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'white',
         alignItems: 'center',
         justifyContent: 'center',
-       ...Shadow,
+        ...Shadow,
         paddingLeft: 10,
         paddingRight: 10,
         paddingVertical: 10,

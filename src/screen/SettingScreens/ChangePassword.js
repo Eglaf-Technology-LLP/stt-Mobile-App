@@ -14,6 +14,7 @@ import {
 import MainStyle from '../../Style/Styles';
 import { ScrollView } from 'react-native-gesture-handler';
 import Ripple from 'react-native-material-ripple';
+import Toast from 'react-native-root-toast';
 // Constants
 import { Color, SIZES } from '../../constants/Constants';
 // components
@@ -101,7 +102,7 @@ const ChangePassword = ({ navigation }) => {
           if (res.data) {
             if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
               // ToastAndroid.show("Your passwpord is updated", ToastAndroid.LONG);
-              "ios" === Platform.OS ? Toast.show('Your passwpord is updated', Toast.LONG) : show('Your passwpord is updated', ToastAndroid.LONG);
+              "ios" === Platform.OS ? Toast.show('Your passwpord is updated', Toast.LONG) : ToastAndroid.show('Your passwpord is updated', ToastAndroid.LONG);
               setViewLoading(false)
               setNewPassword('')
               setConfrmPassword('');
@@ -109,14 +110,14 @@ const ChangePassword = ({ navigation }) => {
             else {
               setViewLoading(false);
               // ToastAndroid.show("Your passwpord not updated", ToastAndroid.LONG);
-              "ios" === Platform.OS ? Toast.show('Your password not updated', Toast.LONG) : show('Your password not updated', ToastAndroid.LONG);
+              "ios" === Platform.OS ? Toast.show('Your password not updated', Toast.LONG) : ToastAndroid.show('Your password not updated', ToastAndroid.LONG);
 
             }
           }
           else {
             setViewLoading(false);
             // ToastAndroid.show("Your passwpord not updated", ToastAndroid.LONG);
-            "ios" === Platform.OS ? Toast.show('Your password not updated', Toast.LONG) : show('Your password not updated', ToastAndroid.LONG);
+            "ios" === Platform.OS ? Toast.show('Your password not updated', Toast.LONG) : ToastAndroid.show('Your password not updated', ToastAndroid.LONG);
           }
 
         })

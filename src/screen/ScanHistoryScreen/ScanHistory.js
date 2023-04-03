@@ -9,6 +9,7 @@ import {
   SafeAreaView,
   SearchBar,
   TextInput,
+  Platform,
   Dimensions,
   // Share,
 } from 'react-native';
@@ -298,7 +299,13 @@ const ScanHistory = ({ navigation }) => {
   const showModalDelete = (items) => {
     console.log("items-", items?._id)
     setscandata(items)
-    setdeletevisible(true)
+    setTimeout(
+      () => {
+        setdeletevisible(true)
+      },
+      Platform.OS === 'ios' ? 300 : 0,
+    );
+
   }
   const onscanClickScanDetail = (items) => {
     console.log("items-", items)
@@ -315,7 +322,13 @@ const ScanHistory = ({ navigation }) => {
     console.log("itemsEdit-", items?._id)
     setscandata(items)
     setHistroyname(items?.historyName)
-    seteditvisible(true)
+    setTimeout(
+      () => {
+        seteditvisible(true)
+      },
+      Platform.OS === 'ios' ? 300 : 0,
+    );
+
   }
   const HideModalEdit = () => {
     setscandata(null)
@@ -329,6 +342,7 @@ const ScanHistory = ({ navigation }) => {
 
   const hideModalDelete = () => {
     setscandata(null)
+    //  seteditvisible(true)
     setdeletevisible(false)
   }
 
@@ -566,16 +580,10 @@ const styles = StyleSheet.create({
   Textbox: {
     marginHorizontal: 17,
     marginVertical: 5,
-    paddingHorizontal: 10,
     alignContent: 'center',
     backgroundColor: 'white',
     borderRadius: 10,
     ...Shadow,
-    // shadowColor: Color.black,
-    // shadowOffset: { height: 0, width: 0 },
-    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    // elevation: Platform.OS === 'android' ? 3 : 3,
     paddingHorizontal: 20,
     fontSize: 14,
     fontFamily: 'Poppins-Medium',
@@ -596,11 +604,6 @@ const styles = StyleSheet.create({
     height: 35,
     paddingHorizontal: 10,
     ...Shadow,
-    // shadowColor: Color.black,
-    // shadowOffset: { height: 0, width: 0 },
-    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    // elevation: Platform.OS === 'android' ? 3 : 3,
     borderRadius: 6,
     alignItems: 'center',
     justifyContent: 'center',
@@ -611,11 +614,6 @@ const styles = StyleSheet.create({
     height: 35,
     paddingHorizontal: 10,
     ...Shadow,
-    // shadowColor: Color.black,
-    // shadowOffset: { height: 0, width: 0 },
-    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    // elevation: Platform.OS === 'android' ? 3 : 3,
     borderRadius: 6,
     alignItems: 'center',
     justifyContent: 'center',

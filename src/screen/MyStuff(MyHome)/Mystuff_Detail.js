@@ -387,7 +387,7 @@ const Mystuff_Detail = ({ route }) => {
             },
         };
         // ToastAndroid.show("Downloading", ToastAndroid.LONG);
-        "ios" === Platform.OS ? Toast.show('Downloading', Toast.LONG) : show('Downloading', ToastAndroid.LONG);
+        "ios" === Platform.OS ? Toast.show('Downloading', Toast.LONG) : ToastAndroid.show('Downloading', ToastAndroid.LONG);
         config(options)
             .fetch('GET', Url)
             .then((res) => {
@@ -398,7 +398,7 @@ const Mystuff_Detail = ({ route }) => {
                     RNFetchBlob.android.addCompleteDownload(res.path, 'application/pdf');
                 }
                 // ToastAndroid.show("DownLoad SuccessFully", ToastAndroid.LONG);
-                "ios" === Platform.OS ? Toast.show('DownLoad SuccessFully', Toast.LONG) : show('DownLoad SuccessFully', ToastAndroid.LONG);
+                "ios" === Platform.OS ? Toast.show('DownLoad SuccessFully', Toast.LONG) : ToastAndroid.show('DownLoad SuccessFully', ToastAndroid.LONG);
             });
     }
     const onOpen = (Url) => {
@@ -538,7 +538,7 @@ const Mystuff_Detail = ({ route }) => {
     const copyToClipboard = (item) => {
         Clipboard.setString(item)
         // ToastAndroid.show("Link Copied", ToastAndroid.LONG);
-        "ios" === Platform.OS ? Toast.show('Link Copied', Toast.LONG) : show('Link Copied', ToastAndroid.LONG);
+        "ios" === Platform.OS ? Toast.show('Link Copied', Toast.LONG) : ToastAndroid.show('Link Copied', ToastAndroid.LONG);
     }
     const onShareUrl = async (Url) => {
         console.log("onshere", Url)
@@ -585,7 +585,7 @@ const Mystuff_Detail = ({ route }) => {
                         // let savestring = 'QRCode saved to ' + rep ;
                         // CameraRoll.save(file_path, 'photo')
                         // ToastAndroid.show("QRCode saved", ToastAndroid.LONG);
-                        "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : show('QRCode saved', ToastAndroid.LONG);
+                        "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG);
                         // alert(JSON.stringify(rep));
                     })
                     .catch((error) => {
@@ -800,7 +800,7 @@ const Mystuff_Detail = ({ route }) => {
                                         <View style={styles.Textbox2}>
                                             <Text style={styles.labelInput}>Saved date</Text>
                                             {
-                                                (ProductDetails?.addedDate != null && ProductDetails?.addedDate != "") ?
+                                                (ProductDetails?.addedDate != null && ProductDetails?.addedDate != "" && ProductDetails?.addedDate !== "0001-01-01T00:00:00Z") ?
                                                     <Text style={styles.remarktext}>{moment(ProductDetails?.addedDate).format("DD-MM-YYYY")}</Text>
                                                     : <><Text style={styles.remarktext}></Text></>
 
@@ -812,7 +812,7 @@ const Mystuff_Detail = ({ route }) => {
                                         <View style={styles.datetextbox}>
                                             <Text style={styles.labelInput}>Purchase Date</Text>
                                             {
-                                                (ProductDetails?.purchaseDate != null && ProductDetails?.purchaseDate != "") ?
+                                                (ProductDetails?.purchaseDate != null && ProductDetails?.purchaseDate != "" && ProductDetails?.purchaseDate !== "0001-01-01T00:00:00Z") ?
                                                     <Text style={styles.remarktext}>{moment(ProductDetails?.purchaseDate).format("DD-MM-YYYY")}</Text>
                                                     : <><Text style={styles.remarktext}></Text></>
                                             }
@@ -821,7 +821,7 @@ const Mystuff_Detail = ({ route }) => {
                                         <View style={styles.datetextbox}>
                                             <Text style={styles.labelInput}>Warranty Expiry Date</Text>
                                             {
-                                                (ProductDetails?.warrantyExpiryDate != null && ProductDetails?.warrantyExpiryDate != "") ?
+                                                (ProductDetails?.warrantyExpiryDate != null && ProductDetails?.warrantyExpiryDate != "" && ProductDetails?.warrantyExpiryDate !== "0001-01-01T00:00:00Z") ?
                                                     <Text style={styles.remarktext}>{moment(ProductDetails?.warrantyExpiryDate).format("DD-MM-YYYY")}</Text>
                                                     : <><Text style={styles.remarktext}></Text></>
                                             }

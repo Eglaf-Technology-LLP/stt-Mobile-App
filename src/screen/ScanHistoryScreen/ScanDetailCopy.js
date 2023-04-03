@@ -10,6 +10,7 @@ import {
   SearchBar,
   TextInput,
   Dimensions,
+  Platform,
   Share,
   ToastAndroid,
   Clipboard,
@@ -80,7 +81,14 @@ const ScanDetail = ({ route }) => {
   const [mapID, setMapId] = useState('')
   console.log("setMapId=>", mapID)
   const [viewLoading, setViewLoading] = useState(false);
-  const editnameshowModal = () => seteditvisible(true);
+  const editnameshowModal = () => {
+    setTimeout(
+      () => {
+        seteditvisible(true)
+      },
+      Platform.OS === 'ios' ? 300 : 0,
+    );
+   };
   const editnamehideModal = () => seteditvisible(false);
   const containerStyle = {
     backgroundColor: 'white',
@@ -135,7 +143,7 @@ const ScanDetail = ({ route }) => {
   const copyToClipboard = (item) => {
     Clipboard.setString(item)
     // ToastAndroid.show("Link Copied", ToastAndroid.LONG);
-    "ios" === Platform.OS ? Toast.show('Link Copied', Toast.LONG) : show('Link Copied', ToastAndroid.LONG);
+    "ios" === Platform.OS ? Toast.show('Link Copied', Toast.LONG) : ToastAndroid.show('Link Copied', ToastAndroid.LONG);
   }
 
   const GetQrCodeScanhistory = () => {
@@ -442,7 +450,7 @@ const ScanDetail = ({ route }) => {
     else {
       setViewLoading(false);
       // ToastAndroid.show("This QrCode ThirdParty QrCode", ToastAndroid.LONG);
-      "ios" === Platform.OS ? Toast.show('This QrCode ThirdParty QrCode', Toast.LONG) : show('This QrCode ThirdParty QrCode', ToastAndroid.LONG);
+      "ios" === Platform.OS ? Toast.show('This QrCode ThirdParty QrCode', Toast.LONG) : ToastAndroid.show('This QrCode ThirdParty QrCode', ToastAndroid.LONG);
       let Content = Url
       let UrlName = Qrcodescannerdetails?.historyName
       navigation.push('AddNew', { Content, Url, UrlName });

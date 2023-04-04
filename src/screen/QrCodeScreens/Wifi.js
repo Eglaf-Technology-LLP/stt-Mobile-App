@@ -19,7 +19,7 @@ import MainStyle from '../../Style/Styles';
 import { ScrollView } from 'react-native-gesture-handler';
 import Ripple from 'react-native-material-ripple';
 import { Dropdown } from 'react-native-element-dropdown';
-import CheckBox from '@react-native-community/checkbox';
+// import CheckBox from '@react-native-community/checkbox';
 // Constants
 import { Color, Shadow, SIZES, numberoftext } from '../../constants/Constants';
 // components
@@ -32,6 +32,7 @@ import { getQrcodestrings, qrcodeTypesave, updateqrcodeTypestring, getallWifiTyp
 import { baseURL, frontURL } from '../../../config';
 import moment from 'moment';
 import QRCode from 'react-native-qrcode-svg';
+import { Checkbox } from 'react-native-paper';
 import RNFetchBlob from 'rn-fetch-blob';
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
@@ -42,6 +43,7 @@ const Wifi = ({ route }) => {
   const backButtonClick = () => {
     navigation.goBack()
   }
+  
   const [value, setValue] = useState(null);
   const [isFocus, setIsFocus] = useState(false);
   const [WifiTypeList, setWifiTypeList] = useState([]);
@@ -74,6 +76,7 @@ const Wifi = ({ route }) => {
   };
   // CheckBox
   const [toggleCheckBox, setToggleCheckBox] = useState(false);
+  console.log('toggleCheckBox', toggleCheckBox)
   // end CheckBox
 
   useEffect(() => {
@@ -502,10 +505,15 @@ const Wifi = ({ route }) => {
               {WifiTypeError.length > 0 && <Text style={styles.errorText}>{WifiTypeError}</Text>}
             </View>
             <View style={styles.checkboxcontainer}>
-              <CheckBox
+              {/* <CheckBox
                 disabled={false}
                 value={toggleCheckBox}
                 onValueChange={newValue => {setToggleCheckBox(newValue)}}
+              /> */}
+              <Checkbox.Android
+                status={toggleCheckBox ? 'checked' : 'unchecked'}
+                onPress={() => setToggleCheckBox(!toggleCheckBox)}
+                color={Color.pink}
               />
               <Text style={styles.labelInput}>Hidden</Text>
             </View>

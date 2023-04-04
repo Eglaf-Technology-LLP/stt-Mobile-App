@@ -22,11 +22,12 @@ import Modal from 'react-native-modal';
 import Ripple from 'react-native-material-ripple';
 import DatePicker from 'react-native-neat-date-picker';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
-import CheckBox from '@react-native-community/checkbox';
+// import CheckBox from '@react-native-community/checkbox';
+import { Checkbox } from 'react-native-paper';
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
 // Constants
-import { Color, Shadow, SIZES ,numberoftext} from '../../constants/Constants';
+import { Color, Shadow, SIZES, numberoftext } from '../../constants/Constants';
 // components
 import { LeftIconButton, TextButton } from '../../components/Button';
 // iconsList
@@ -34,7 +35,7 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { getQrcodestrings, qrcodeTypesave, updateqrcodeTypestring, qrcodeTypeUpdate } from '../../app/Api/QrCodeApi/api';
-import { baseURL ,frontURL} from '../../../config';
+import { baseURL, frontURL } from '../../../config';
 import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
 
@@ -47,6 +48,7 @@ const Calendar = ({ route }) => {
   }
   // CheckBox
   const [toggleCheckBox, setToggleCheckBox] = useState(false);
+ 
   // end CheckBox
 
   // DatePicker
@@ -284,7 +286,7 @@ const Calendar = ({ route }) => {
         "Name": QRcodeName,
         "Website": "",
         "Desctiption": desctiption,
-        "Subject":  QRcodeEventName,
+        "Subject": QRcodeEventName,
         "CategoryID": "",
         "SubCategoryID": "",
         "IsCategoryStatic": false,
@@ -537,7 +539,7 @@ const Calendar = ({ route }) => {
                 minDate={new Date()}
                 onConfirm={onConfirmEnd}
               /> */}
-               <DateTimePickerModal
+              <DateTimePickerModal
                 date={new Date(endDateFinal)}
                 isVisible={showDatePickerEnd}
                 minDate={new Date()}
@@ -556,10 +558,15 @@ const Calendar = ({ route }) => {
             {QrcodeLocationError.length > 0 && <Text style={styles.errorText}>{QrcodeLocationError}</Text>}
             <Text style={{ ...numberoftext, right: 10 }}>{QrcodeLocation?.length}/30</Text>
             <View style={styles.checkboxcontainer}>
-              <CheckBox
+              {/* <CheckBox
                 disabled={false}
                 value={toggleCheckBox}
                 onValueChange={newValue => setToggleCheckBox(newValue)}
+              /> */}
+              <Checkbox.Android
+                status={toggleCheckBox ? 'checked' : 'unchecked'}
+                onPress={() => setToggleCheckBox(!toggleCheckBox)}
+                color={Color.pink}
               />
               <Text style={styles.labelInput2}>All Day Event</Text>
             </View>
@@ -567,7 +574,7 @@ const Calendar = ({ route }) => {
               <TextInput
                 multiline={true}
                 numberOfLines={4}
-                style={[styles.textArea,{ textAlignVertical: 'top' }]}
+                style={[styles.textArea, { textAlignVertical: 'top' }]}
                 underlineColorAndroid="transparent"
                 placeholder="Event Description"
                 onChange={(e) => { onChangedesctiption(e) }}

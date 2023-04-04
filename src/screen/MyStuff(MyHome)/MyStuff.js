@@ -37,8 +37,8 @@ import Ripple from 'react-native-material-ripple';
 import { Popover, usePopover } from 'react-native-modal-popover';
 import SearchHeader from 'react-native-search-header';
 import { BottomSheet } from 'react-native-btr';
-import CheckBox from '@react-native-community/checkbox';
-// import { Checkbox } from 'react-native-paper';
+// import CheckBox from '@react-native-community/checkbox';
+import { Checkbox } from 'react-native-paper';
 // Constants
 import { Color, Shadow, SIZES } from '../../constants/Constants';
 import MainTabScreen from '../../appnavigation/MainTabScreen';
@@ -478,17 +478,18 @@ const MyStuff = ({ route }) => {
                         <Text style={styles.complaintitletext}>Select Category</Text>
 
                         <View style={styles.selectallboxcontainer}>
-                          <CheckBox
+                          {/* <CheckBox
                             disabled={false}
                             value={SelectedAllCategory}
                             onValueChange={(e) => setAllcategory()}
-                          />
-                          {/* <Checkbox
+                          /> */}
+                          <Checkbox.Android
                             status={SelectedAllCategory ? 'checked' : 'unchecked'}
                             onPress={() => {
-                              setAllcategory(!SelectedAllCategory);
+                              setAllcategory()
                             }}
-                          /> */}
+                            color={Color.pink}
+                          />
                           <Text style={styles.labelInput}>Select All</Text>
                         </View>
 
@@ -510,10 +511,17 @@ const MyStuff = ({ route }) => {
                           columnWrapperStyle={styles.categoryrow} // space them out evenly
                           renderItem={({ item }, index) => (
                             <View style={styles.checkboxcontainer}>
-                              <CheckBox
+                              {/* <CheckBox
                                 disabled={false}
                                 value={item.isDeleted}
                                 onValueChange={(e) => { CategorycheckBoxupdate(item) }}
+                              /> */}
+                              <Checkbox.Android
+                                status={item.isDeleted ? 'checked' : 'unchecked'}
+                                onPress={(e) => {
+                                  CategorycheckBoxupdate(item)
+                                }}
+                                color={Color.pink}
                               />
                               <Text style={styles.labelInput}>{item.name}</Text>
                             </View>

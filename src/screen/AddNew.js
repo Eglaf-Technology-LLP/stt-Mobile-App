@@ -297,7 +297,7 @@ const AddNew = ({ route }) => {
             compressImageMaxHeight: 300,
             cropping: true,
             multiple: true,
-            compressImageQuality: 0.7,
+            // compressImageQuality: 0.7,
             includeBase64: true,
         }).then(image => {
             console.log('hello333');
@@ -311,7 +311,7 @@ const AddNew = ({ route }) => {
     const choosePhotoFromLibrary = () => {
         ImagePicker.openPicker({
             multiple: true,
-            compressImageQuality: 0.5,
+            // compressImageQuality: 0.5,
             mediaType: 'photo',
             includeBase64: true,
         }).then(async images => {
@@ -342,12 +342,11 @@ const AddNew = ({ route }) => {
     };
     const takePhotoFromCameraUpload = () => {
         ImagePicker.openCamera({
-            width: 300,
-            height: 400,
-            compressImageMaxWidth: 300,
+           compressImageMaxWidth: 300,
             compressImageMaxHeight: 300,
             cropping: true,
-            compressImageQuality: 0.7,
+            // compressImageQuality: 0.7,
+            multiple: true,
             includeBase64: true,
         }).then(image => {
             let temp = [];

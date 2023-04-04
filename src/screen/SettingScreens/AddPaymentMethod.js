@@ -18,7 +18,7 @@ import { Color, SIZES } from '../../constants/Constants';
 import { LeftIconButton, TextButton } from '../../components/Button';
 // iconsList
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import CheckBox from '@react-native-community/checkbox';
+import { Checkbox } from 'react-native-paper';
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
 
@@ -68,11 +68,16 @@ const AddPaymentMethod = ({ navigation }) => {
             <TextInput placeholder="Enter Cvv" style={styles.Textbox} />
           </View>
           <View style={styles.checkboxcontainer}>
-            <CheckBox
+            {/* <CheckBox
               tintColors={{ true: Color.themeColor }}
               disabled={false}
               value={toggleCheckBox}
               onValueChange={newValue => setToggleCheckBox(newValue)}
+            /> */}
+            <Checkbox.Android
+              status={toggleCheckBox ? 'checked' : 'unchecked'}
+              onPress={() => setToggleCheckBox(!toggleCheckBox)}
+              color={Color.pink}
             />
             <Text style={styles.labelInput}>Set as default payment method</Text>
           </View>

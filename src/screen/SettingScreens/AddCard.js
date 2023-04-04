@@ -14,7 +14,9 @@ import { ScrollView } from 'react-native-gesture-handler';
 import { Button } from 'react-native-paper';
 import Modal from 'react-native-modal';
 import Ripple from 'react-native-material-ripple';
-import CheckBox from '@react-native-community/checkbox';
+// import CheckBox from '@react-native-community/checkbox';
+import { Checkbox } from 'react-native-paper';
+
 // Constants
 import { Color, Shadow, SIZES } from '../../constants/Constants';
 // components
@@ -81,10 +83,15 @@ const AddCard = ({ navigation }) => {
                         />
                     </View>
                     <View style={styles.checkboxcontainer}>
-                        <CheckBox
+                        {/* <CheckBox
                             disabled={false}
                             value={toggleCheckBox}
                             onValueChange={newValue => setToggleCheckBox(newValue)}
+                        /> */}
+                        <Checkbox.Android
+                            status={toggleCheckBox ? 'checked' : 'unchecked'}
+                            onPress={() => setToggleCheckBox(!toggleCheckBox)}
+                            color={Color.pink}
                         />
                         <Text style={styles.labelInput2}>Set as default payment method</Text>
                     </View>

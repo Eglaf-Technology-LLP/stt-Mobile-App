@@ -6502,6 +6502,11 @@
   dependencies:
     "prop-types" "^15.7.2"
 
+"react-native-animated-pagination-dots@^0.1.73":
+  "integrity" "sha512-yg6RL0ph3UN+KHX5NDa1iPVxh0J6h9dIn4zoColhJeAGV9TTl8SlaucwcBWaLd7DeUoJgkPxB/O4zJMAcpI/FQ=="
+  "resolved" "https://registry.npmjs.org/react-native-animated-pagination-dots/-/react-native-animated-pagination-dots-0.1.73.tgz"
+  "version" "0.1.73"
+
 "react-native-auth0@^2.13.3":
   "integrity" "sha512-L9HTXEV+ZKr2FfndDJpQCECwLA1qDAf0v7jCw7BZvgBsxCkGCbgjG/HM+5RDRyuLRNDKRlxuRiOlZujlNSm1Bw=="
   "resolved" "https://registry.npmjs.org/react-native-auth0/-/react-native-auth0-2.13.3.tgz"
@@ -6766,7 +6771,7 @@
   "resolved" "https://registry.npmjs.org/react-native-sound/-/react-native-sound-0.11.0.tgz"
   "version" "0.11.0"
 
-"react-native-svg@^12.1.0", "react-native-svg@^13.2.0":
+"react-native-svg@*", "react-native-svg@^12.1.0", "react-native-svg@^13.2.0":
   "integrity" "sha512-bDvMeFReA3F9pVp0EhACPrEerRcITzTu9N2m2lAPinhIMVvwzGzVXyFsXI8fCMSoeOIh+77hKvukoCedh06tLw=="
   "resolved" "https://registry.npmjs.org/react-native-svg/-/react-native-svg-13.2.0.tgz"
   "version" "13.2.0"

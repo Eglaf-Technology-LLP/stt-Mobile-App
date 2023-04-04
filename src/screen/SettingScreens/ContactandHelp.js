@@ -15,11 +15,11 @@ import Toast from 'react-native-root-toast';
 // styles
 import MainStyle from '../../Style/Styles';
 import { ScrollView } from 'react-native-gesture-handler';
-import { Button } from 'react-native-paper';
+import { Button, shadow } from 'react-native-paper';
 import Modal from 'react-native-modal';
 import Ripple from 'react-native-material-ripple';
 // Constants
-import { Color, SIZES } from '../../constants/Constants';
+import { Color, SIZES, Shadow } from '../../constants/Constants';
 // components
 import { LeftIconButton, TextButton } from '../../components/Button';
 // iconsList
@@ -440,11 +440,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     backgroundColor: 'white',
     borderRadius: 10,
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
+    ...Shadow,
     paddingHorizontal: 10,
     fontSize: 14,
     alignItems: "center",
@@ -474,12 +470,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     alignItems: 'flex-start',
     textAlignVertical: 'top',
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
+    ...Shadow,
     width: '95%',
+    minHeight: 130,
+    maxHeight: 160,
   },
   labelInput: {
     color: Color.black,
@@ -491,25 +485,17 @@ const styles = StyleSheet.create({
     alignContent: 'center',
   },
   Textbox: {
-    paddingHorizontal: 10,
+    width: '95%',
     alignSelf: 'center',
-    backgroundColor: 'white',
+    marginVertical: 5,
+    backgroundColor: Color.white,
     borderRadius: 10,
-    shadowColor: Color.black,
-    shadowOffset: { height: 0, width: 0 },
-    shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    elevation: Platform.OS === 'android' ? 3 : 3,
+    ...Shadow,
     paddingHorizontal: 10,
     fontSize: 14,
-    alignItems: "center",
-    justifyContent: "space-between",
-    flexDirection: "row",
+    lineHeight: 20,
+    paddingVertical: Platform.OS === 'android' ? 10 : 15,
     fontFamily: 'Poppins-Medium',
-    paddingTop: 7,
-    paddingBottom: 7,
-    width: '95%',
-    color: Color.black,
   },
 
   ColInput: {

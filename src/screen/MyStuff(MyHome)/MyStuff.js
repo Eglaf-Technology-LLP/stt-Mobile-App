@@ -38,6 +38,7 @@ import { Popover, usePopover } from 'react-native-modal-popover';
 import SearchHeader from 'react-native-search-header';
 import { BottomSheet } from 'react-native-btr';
 import CheckBox from '@react-native-community/checkbox';
+// import { Checkbox } from 'react-native-paper';
 // Constants
 import { Color, Shadow, SIZES } from '../../constants/Constants';
 import MainTabScreen from '../../appnavigation/MainTabScreen';
@@ -482,6 +483,12 @@ const MyStuff = ({ route }) => {
                             value={SelectedAllCategory}
                             onValueChange={(e) => setAllcategory()}
                           />
+                          {/* <Checkbox
+                            status={SelectedAllCategory ? 'checked' : 'unchecked'}
+                            onPress={() => {
+                              setAllcategory(!SelectedAllCategory);
+                            }}
+                          /> */}
                           <Text style={styles.labelInput}>Select All</Text>
                         </View>
 

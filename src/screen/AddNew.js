@@ -342,7 +342,7 @@ const AddNew = ({ route }) => {
     };
     const takePhotoFromCameraUpload = () => {
         ImagePicker.openCamera({
-           compressImageMaxWidth: 300,
+            compressImageMaxWidth: 300,
             compressImageMaxHeight: 300,
             cropping: true,
             // compressImageQuality: 0.7,
@@ -1331,25 +1331,25 @@ const AddNew = ({ route }) => {
                                                         <View style={styles.listtextbox}>
                                                             <TextInput editable={false} value={StuffExpiryDate} />
                                                             <View style={{ flexDirection: 'row' }}>
-                                                            {StuffExpiryDate !== 'Select date' ?
+                                                                {StuffExpiryDate !== 'Select date' ?
+                                                                    <Ripple
+                                                                        rippleColor={Color.gray}
+                                                                        rippleSize={200}
+                                                                        rippleContainerBorderRadius={50}
+                                                                        style={styles.cancelButton}
+                                                                        onPress={() => { setFinalStuffExpiryDate(moment(new Date("0001-01-01 00:00:00")).format("YYYY-MM-DD")), setStuffExpiryDate('Select date') }}
+                                                                    >
+                                                                        <AntDesign name="close" size={15} color={Color.red} />
+                                                                    </Ripple>
+                                                                    : <></>}
                                                                 <Ripple
                                                                     rippleColor={Color.gray}
                                                                     rippleSize={200}
                                                                     rippleContainerBorderRadius={50}
-                                                                    style={styles.cancelButton}
-                                                                    onPress={() => { setFinalStuffExpiryDate(moment(new Date("0001-01-01 00:00:00")).format("YYYY-MM-DD")), setStuffExpiryDate('Select date') }}
-                                                                >
-                                                                    <AntDesign name="close" size={15} color={Color.red} />
+                                                                    style={styles.calendarbtn}
+                                                                    onPress={openDatePicker1}>
+                                                                    <AntDesign name="calendar" size={15} color={Color.white} />
                                                                 </Ripple>
-                                                                : <></>}
-                                                            <Ripple
-                                                                rippleColor={Color.gray}
-                                                                rippleSize={200}
-                                                                rippleContainerBorderRadius={50}
-                                                                style={styles.calendarbtn}
-                                                                onPress={openDatePicker1}>
-                                                                <AntDesign name="calendar" size={15} color={Color.white} />
-                                                            </Ripple>
                                                             </View>
                                                         </View>
                                                     </Pressable>
@@ -1646,7 +1646,7 @@ const AddNew = ({ route }) => {
                 </View>
             </BottomSheet>
             {/* endBottomSheet */}
-        
+
             <MainTabScreen active='home' />
         </SafeAreaView>
     );

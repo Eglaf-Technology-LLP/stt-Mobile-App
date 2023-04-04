@@ -11,8 +11,10 @@ import {
   Dimensions,
   Button,
   Alert,
-  RefreshControl
+  RefreshControl,
+  ToastAndroid
 } from 'react-native';
+import Toast from 'react-native-root-toast';
 import { ScrollView } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
 
@@ -277,8 +279,9 @@ const MainCategory = ({ route }) => {
             setViewLoading(false);
             if (res?.data?.responseType === "Success") {
               GetProductList();
-              setSnackbarMessage("Your Product is Delete ");
-              setsnackbar(true);
+              // setSnackbarMessage("Your Product is Delete ");
+              // setsnackbar(true);
+              "ios" === Platform.OS ? Toast.show('Your Product is Delete', Toast.LONG) : ToastAndroid.show('Your Product is Delete', ToastAndroid.LONG);
             }
 
           })

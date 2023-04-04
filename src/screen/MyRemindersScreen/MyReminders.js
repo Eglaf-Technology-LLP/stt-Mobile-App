@@ -12,6 +12,7 @@ import {
   Dimensions,
   RefreshControl,
   Alert,
+  Platform,
   ToastAndroid
 } from 'react-native';
 import Toast from 'react-native-root-toast';

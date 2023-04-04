@@ -9,6 +9,7 @@ import {
   ToastAndroid,
   SafeAreaView,
   SearchBar,
+  Platform,
   Alert,
   RefreshControl
 } from 'react-native';

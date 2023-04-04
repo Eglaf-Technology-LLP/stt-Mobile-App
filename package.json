@@ -46,6 +46,7 @@
     "react-native-modal-popover": "^2.1.0",
     "react-native-neat-date-picker": "^1.4.6",
     "react-native-network-info": "^5.2.1",
+    "react-native-orientation-locker": "^1.5.0",
     "react-native-paper": "^4.12.5",
     "react-native-qrcode-scanner": "^1.5.5",
     "react-native-qrcode-svg": "^6.1.2",

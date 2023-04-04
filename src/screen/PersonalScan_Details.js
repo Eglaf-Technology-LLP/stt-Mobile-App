@@ -144,201 +144,78 @@ const PersonalScan_Details = ({ route }) => {
     }
     return (
         <SafeAreaView style={MainStyle.safeAreaView}>
-            {/* <Loader visible={viewLoading} /> */}
-            <View style={styles.maincontainer}>
-                <ScrollView style={{ flex: 1 }}>
-                    <View style={styles.header}>
-                        <Ripple style={styles.backarrow} onPress={backButtonClick}>
-                            <AntDesign name="arrowleft" size={21} color={Color.black} />
-                        </Ripple>
-                        {PersonalDetails.qrCodeType === "Text" ?
-                            <View style={styles.icontext}>
-                                <Text style={styles.headertext}>Text</Text>
+            {PersonalDetails?.isPublish === true ?
+                <View>
+                    {/* <Loader visible={viewLoading} /> */}
+                    <View style={styles.maincontainer}>
+                        <ScrollView style={{ flex: 1 }}>
+                            <View style={styles.header}>
+                                <Ripple style={styles.backarrow} onPress={backButtonClick}>
+                                    <AntDesign name="arrowleft" size={21} color={Color.black} />
+                                </Ripple>
+                                {PersonalDetails.qrCodeType === "Text" ?
+                                    <View style={styles.icontext}>
+                                        <Text style={styles.headertext}>Text</Text>
+                                    </View>
+                                    : PersonalDetails.qrCodeType === "Wifi" ?
+                                        <View style={styles.icontext}>
+                                            <Text style={styles.headertext}>Wifi</Text>
+                                        </View>
+                                        : PersonalDetails.qrCodeType === "Calendar" ?
+                                            <View style={styles.icontext}>
+                                                <Text style={styles.headertext}>Calender Event</Text>
+                                            </View>
+
+                                            : <View style={styles.icontext}>
+                                                <Text style={styles.headertext}>Personal Qr Details</Text>
+                                            </View>
+                                }
+                                <View style={{ width: 30, height: 30 }}>
+                                    <TouchableOpacity></TouchableOpacity>
+                                </View>
                             </View>
-                            : PersonalDetails.qrCodeType === "Wifi" ?
-                                <View style={styles.icontext}>
-                                    <Text style={styles.headertext}>Wifi</Text>
+                            {PersonalDetails.qrCodeType === "Text" && PersonalDetails?.desctiption?.length > 0 ?
+                                <View style={styles.linkcontainer}>
+                                    <Text style={styles.linktext}>
+                                        {PersonalDetails?.desctiption ? PersonalDetails?.desctiption : 'N/A'}
+                                    </Text>
                                 </View>
                                 : PersonalDetails.qrCodeType === "Calendar" ?
-                                    <View style={styles.icontext}>
-                                        <Text style={styles.headertext}>Calender Event</Text>
-                                    </View>
-
-                                    : <View style={styles.icontext}>
-                                        <Text style={styles.headertext}>Personal Qr Details</Text>
-                                    </View>
-                        }
-                        <View style={{ width: 30, height: 30 }}>
-                            <TouchableOpacity></TouchableOpacity>
-                        </View>
-                    </View>
-                    {PersonalDetails.qrCodeType === "Text" && PersonalDetails?.desctiption?.length > 0 ?
-                        <View style={styles.linkcontainer}>
-                            <Text style={styles.linktext}>
-                                {PersonalDetails?.desctiption}
-                            </Text>
-                        </View>
-                        : PersonalDetails.qrCodeType === "Calendar" ?
-                            <View style={styles.linkcontainer}>
-                                <View style={styles.row}>
-                                    <View style={styles.labelIcon}>
-                                        <MaterialIcons name="event" size={25} color={Color.themeblue} />
-                                    </View>
-                                    <View style={styles.InputContainer}>
-                                        <Text style={styles.remarktext}>Event Name</Text>
-                                        <Text style={styles.labelInput}>{PersonalDetails?.subject}</Text>
-                                    </View>
-                                </View>
-                                <View style={styles.row}>
-                                    <View style={styles.labelIcon}>
-                                        <Ionicons name="ios-calendar" size={25} color={Color.greenbtn} />
-                                    </View>
-                                    <View style={styles.InputContainer}>
-                                        <Text style={styles.remarktext}>Start Date</Text>
-                                        <Text style={styles.labelInput}>{moment(PersonalDetails?.startDate).format('DD-MM-YYYY')}</Text>
-                                    </View>
-                                </View>
-                                <View style={styles.row}>
-                                    <View style={styles.labelIcon}>
-                                        <Ionicons name="ios-calendar" size={25} color={Color.themeColor} />
-                                    </View>
-                                    <View style={styles.InputContainer}>
-                                        <Text style={styles.remarktext}>End Date</Text>
-                                        <Text style={styles.labelInput}>{moment(PersonalDetails?.startDate).format('DD-MM-YYYY')}</Text>
-                                    </View>
-                                </View>
-                                <View style={styles.row}>
-                                    <View style={styles.labelIcon}>
-                                        <Ionicons name="location" size={25} color={Color.purple} />
-                                    </View>
-                                    <View style={styles.InputContainer}>
-                                        <Text style={styles.remarktext}>Location</Text>
-                                        <Text style={styles.labelInput}>{PersonalDetails?.location}</Text>
-                                    </View>
-                                </View>
-                                <View style={styles.row}>
-                                    <View style={styles.labelIcon}>
-                                        <Ionicons name="document-text-sharp" size={25} color={'gray'} />
-                                    </View>
-                                    <View style={styles.InputContainer}>
-                                        <Text style={styles.remarktext}>Description</Text>
-                                        <Text style={styles.labelInput}>{PersonalDetails?.desctiption}</Text>
-                                    </View>
-                                </View>
-                            </View>
-                            : PersonalDetails.qrCodeType === "Wifi" ?
-                                <View style={styles.linkcontainer}>
-                                    <View style={styles.Column}>
-                                        <Text style={styles.labelInput}>{PersonalDetails?.subject}</Text>
-                                        <Text style={styles.remarktext}>Network Name</Text>
-                                    </View>
-                                    <View style={styles.Column}>
-                                        <Text style={styles.labelInput}>{(PersonalDetails?.wifiTypeDetail?.name)}</Text>
-                                        <Text style={styles.remarktext}>Type</Text>
-                                    </View>
-                                    <View style={styles.Column}>
-                                        {PersonalDetails.isStatic === true ?
-                                            <Text style={styles.labelInput}>
-                                                {PersonalDetails?.password}
-                                            </Text>
-                                            :
-                                            <Text style={styles.labelInput}>
-                                                ********
-                                            </Text>
-                                        }
-                                        <Text style={styles.remarktext}>Password</Text>
-                                    </View>
-                                </View>
-                                : PersonalDetails.qrCodeType === "MyQR" ?
                                     <View style={styles.linkcontainer}>
-                                        {PersonalDetails?.imagePath !== null && PersonalDetails?.imagePath !== undefined && PersonalDetails?.imagePath !== "" && PersonalDetails?.imagePath !== "/FilesUpload/fe66e0a5-bb21-4d7a-9b60-1d5832b1af01noimage.png" ?
-                                            <View style={{ alignItems: 'center' }} >
-                                                <View style={styles.dealImagecontainer}>
-                                                    {PersonalDetails?.imagePath !== null && PersonalDetails?.imagePath !== undefined && PersonalDetails?.imagePath !== "" ?
-                                                        <Image
-                                                            // source={require('../assets/Images/Product/prod-1.png')}
-                                                            source={{ uri: baseURL + PersonalDetails?.imagePath }}
-                                                            style={styles.dealImage}
-                                                        />
-                                                        : <Image
-                                                            source={require("../assets/Images/noproduct.jpg")}
-                                                            // resizeMode="contain"
-                                                            style={styles.dealImage}
-                                                        />}
-                                                </View>
+                                        <View style={styles.row}>
+                                            <View style={styles.labelIcon}>
+                                                <MaterialIcons name="event" size={25} color={Color.themeblue} />
                                             </View>
-                                            : <></>
-                                        }
-                                        <View style={styles.btnrow}>
-                                            <View style={styles.buttonContainer3}>
-                                                <LeftIconButton
-                                                    // showLoader={viewLoading}
-                                                    title={'Phone'}
-                                                    showLoader={false}
-                                                    icon2={'phone'}
-                                                    color={Color.white}
-                                                    backgroundColor={Color.themeColor}
-                                                    onPress={GotoDialPad}
-                                                />
-                                            </View>
-                                            <View style={styles.buttonContainer3}>
-                                                <LeftIconButton
-                                                    showLoader={false}
-                                                    title={'Email'}
-                                                    icon2={'email'}
-                                                    onPress={GotoGmail}
-                                                    color={Color.white}
-                                                    backgroundColor={Color.themeColor}
-                                                />
+                                            <View style={styles.InputContainer}>
+                                                <Text style={styles.remarktext}>Event Name</Text>
+                                                <Text style={styles.labelInput}>{PersonalDetails?.subject ? PersonalDetails?.subject : 'N/A'}</Text>
                                             </View>
                                         </View>
                                         <View style={styles.row}>
                                             <View style={styles.labelIcon}>
-                                                <Ionicons name="person" size={25} color={Color.themeblue} />
+                                                <Ionicons name="ios-calendar" size={25} color={Color.greenbtn} />
                                             </View>
                                             <View style={styles.InputContainer}>
-                                                <Text style={styles.labelInput}>{PersonalDetails?.subject ? PersonalDetails?.subject : "N/A"}</Text>
-                                                <Text style={styles.remarktext}>Name</Text>
+                                                <Text style={styles.remarktext}>Start Date</Text>
+                                                <Text style={styles.labelInput}>{moment(PersonalDetails?.startDate).format('DD-MM-YYYY')}</Text>
                                             </View>
                                         </View>
                                         <View style={styles.row}>
                                             <View style={styles.labelIcon}>
-                                                <Ionicons name="call" size={25} color={Color.greenbtn} />
-                                            </View>
-
-                                            <View style={styles.InputContainer}>
-                                                <Text style={styles.labelInput}>{PersonalDetails?.phoneNo ? PersonalDetails?.phoneNo : "N/A"}</Text>
-                                                <Text style={styles.remarktext}>Mobile</Text>
-
-                                            </View>
-                                        </View>
-                                        {PersonalDetails?.officeNo ?
-                                            <View style={styles.row}>
-                                                <View style={styles.labelIcon}>
-                                                    <Ionicons name="call" size={25} color={Color.themeblack} />
-                                                </View>
-                                                <View>
-                                                    <Text style={styles.labelInput}>{PersonalDetails?.officeNo ? PersonalDetails?.officeNo : 'N/A'}</Text>
-                                                    <Text style={styles.remarktext}>Office</Text>
-                                                </View>
-                                            </View>
-                                            : <></>}
-                                        <View style={styles.row}>
-                                            <View style={styles.labelIcon}>
-                                                <Ionicons name="mail" size={25} color={Color.themeColor} />
+                                                <Ionicons name="ios-calendar" size={25} color={Color.themeColor} />
                                             </View>
                                             <View style={styles.InputContainer}>
-                                                <Text style={styles.labelInput}>{PersonalDetails?.email ? PersonalDetails?.email : "N/A"}</Text>
-                                                <Text style={styles.remarktext}>Email</Text>
+                                                <Text style={styles.remarktext}>End Date</Text>
+                                                <Text style={styles.labelInput}>{moment(PersonalDetails?.startDate).format('DD-MM-YYYY')}</Text>
                                             </View>
                                         </View>
                                         <View style={styles.row}>
                                             <View style={styles.labelIcon}>
-                                                <Ionicons name="document-text-sharp" size={25} color={Color.purple} />
+                                                <Ionicons name="location" size={25} color={Color.purple} />
                                             </View>
                                             <View style={styles.InputContainer}>
-                                                <Text style={styles.labelInput}>{PersonalDetails?.organization ? PersonalDetails?.organization : "N/A"}</Text>
-                                                {/* <Text style={styles.remarktext}>Description</Text> */}
+                                                <Text style={styles.remarktext}>Location</Text>
+                                                <Text style={styles.labelInput}>{PersonalDetails?.location ? PersonalDetails?.location : 'N/A'}</Text>
                                             </View>
                                         </View>
                                         <View style={styles.row}>
@@ -346,86 +223,221 @@ const PersonalScan_Details = ({ route }) => {
                                                 <Ionicons name="document-text-sharp" size={25} color={'gray'} />
                                             </View>
                                             <View style={styles.InputContainer}>
-                                                <Text style={styles.labelInput}>{PersonalDetails?.desctiption ? PersonalDetails?.desctiption : "N/A"}</Text>
                                                 <Text style={styles.remarktext}>Description</Text>
-                                            </View>
-                                        </View>
-                                        <View style={styles.row}>
-                                            <View style={styles.labelIcon}>
-                                                <Ionicons name="location" size={25} color="#0085F8" />
-                                            </View>
-                                            {PersonalDetails?.houseNo || PersonalDetails?.street || PersonalDetails?.city || PersonalDetails?.postcode ?
-                                                <View style={styles.InputContainer}>
-                                                    <Text style={styles.labelInput}>{PersonalDetails?.houseNo || PersonalDetails?.street || PersonalDetails?.city || PersonalDetails?.postcode ? PersonalDetails?.houseNo + ',' + PersonalDetails?.street + ',' + PersonalDetails?.city + ',' + PersonalDetails?.postcode : "N/A"}</Text>
-                                                    <Text style={styles.remarktext}>Location</Text>
-                                                </View>
-                                                : <></>}
-                                            {PersonalDetails?.address ?
-                                                <View style={styles.InputContainer}>
-                                                    <Text style={styles.labelInput}>{PersonalDetails?.address}</Text>
-                                                    <Text style={styles.remarktext}>Location</Text>
-                                                </View>
-                                                : <></>}
-                                        </View>
-                                        <View style={styles.row}>
-                                            <View style={styles.labelIcon}>
-                                                {/* <Ionicons name="location" size={25} color={Color.lightGray} /> */}
-                                            </View>
-                                            <View>
-                                                {PersonalDetails?.externalLink?.length > 0 ?
-                                                    PersonalDetails?.externalLink.map((item) => (
-                                                        // <View style={styles.InputContainer}>
-                                                        //     <Text style={styles.labelInput}>{item.linkURL}</Text>
-                                                        //     <Text style={styles.remarktext}>{item.name}</Text>
-                                                        // </View>
-                                                        <View style={styles.linkcontainerLink}>
-                                                            {item.name?.length > 0 ? <Text style={{ color: Color.black }}>{item?.name}</Text> : <></>}
-                                                            <View style={styles.Link}>
-                                                                <Pressable
-                                                                    onPress={() => { handelurl(item.linkURL) }}
-                                                                    style={{ width: "75%" }}
-                                                                >
-                                                                    <Text numberOfLines={2} style={styles.LinkCopy}>
-                                                                        {item.linkURL}
-                                                                    </Text>
-                                                                </Pressable>
-                                                                <TouchableOpacity
-                                                                    onPress={(e) => copyToClipboard(item.linkURL)}
-                                                                    style={styles.CopiedIcon}>
-                                                                    <MaterialIcons
-                                                                        name="content-copy"
-                                                                        size={22}
-                                                                        color={Color.white}
-                                                                    />
-                                                                </TouchableOpacity>
-                                                            </View>
-                                                        </View>
-                                                    ))
-                                                    : <></>}
+                                                <Text style={styles.labelInput}>{PersonalDetails?.desctiption ? PersonalDetails?.desctiption : 'N/A'}</Text>
                                             </View>
                                         </View>
                                     </View>
+                                    : PersonalDetails.qrCodeType === "Wifi" ?
+                                        <View style={styles.linkcontainer}>
+                                            <View style={styles.Column}>
+                                                <Text style={styles.labelInput}>{PersonalDetails?.subject ? PersonalDetails?.subject : 'N/A'}</Text>
+                                                <Text style={styles.remarktext}>Network Name</Text>
+                                            </View>
+                                            <View style={styles.Column}>
+                                                <Text style={styles.labelInput}>{(PersonalDetails?.wifiTypeDetail?.name ? PersonalDetails?.wifiTypeDetail?.name : 'N/A')}</Text>
+                                                <Text style={styles.remarktext}>Type</Text>
+                                            </View>
+                                            <View style={styles.Column}>
+                                                {PersonalDetails.isStatic === true ?
+                                                    <Text style={styles.labelInput}>
+                                                        {PersonalDetails?.password ? PersonalDetails?.password : 'N/A'}
+                                                    </Text>
+                                                    :
+                                                    <Text style={styles.labelInput}>
+                                                        ********
+                                                    </Text>
+                                                }
+                                                <Text style={styles.remarktext}>Password</Text>
+                                            </View>
+                                        </View>
+                                        : PersonalDetails.qrCodeType === "MyQR" ?
+                                            <View style={styles.linkcontainer}>
+                                                {PersonalDetails?.imagePath !== null && PersonalDetails?.imagePath !== undefined && PersonalDetails?.imagePath !== "" && PersonalDetails?.imagePath !== "/FilesUpload/fe66e0a5-bb21-4d7a-9b60-1d5832b1af01noimage.png" ?
+                                                    <View style={{ alignItems: 'center' }} >
+                                                        <View style={styles.dealImagecontainer}>
+                                                            {PersonalDetails?.imagePath !== null && PersonalDetails?.imagePath !== undefined && PersonalDetails?.imagePath !== "" ?
+                                                                <Image
+                                                                    // source={require('../assets/Images/Product/prod-1.png')}
+                                                                    source={{ uri: baseURL + PersonalDetails?.imagePath }}
+                                                                    style={styles.dealImage}
+                                                                />
+                                                                : <Image
+                                                                    source={require("../assets/Images/noproduct.jpg")}
+                                                                    // resizeMode="contain"
+                                                                    style={styles.dealImage}
+                                                                />}
+                                                        </View>
+                                                    </View>
+                                                    : <></>
+                                                }
+                                                <View style={styles.btnrow}>
+                                                    <View style={styles.buttonContainer3}>
+                                                        <LeftIconButton
+                                                            // showLoader={viewLoading}
+                                                            title={'Phone'}
+                                                            showLoader={false}
+                                                            icon2={'phone'}
+                                                            color={Color.white}
+                                                            backgroundColor={Color.themeColor}
+                                                            onPress={GotoDialPad}
+                                                        />
+                                                    </View>
+                                                    <View style={styles.buttonContainer3}>
+                                                        <LeftIconButton
+                                                            showLoader={false}
+                                                            title={'Email'}
+                                                            icon2={'email'}
+                                                            onPress={GotoGmail}
+                                                            color={Color.white}
+                                                            backgroundColor={Color.themeColor}
+                                                        />
+                                                    </View>
+                                                </View>
+                                                <View style={styles.row}>
+                                                    <View style={styles.labelIcon}>
+                                                        <Ionicons name="person" size={25} color={Color.themeblue} />
+                                                    </View>
+                                                    <View style={styles.InputContainer}>
+                                                        <Text style={styles.labelInput}>{PersonalDetails?.subject ? PersonalDetails?.subject : "N/A"}</Text>
+                                                        <Text style={styles.remarktext}>Name</Text>
+                                                    </View>
+                                                </View>
+                                                <View style={styles.row}>
+                                                    <View style={styles.labelIcon}>
+                                                        <Ionicons name="call" size={25} color={Color.greenbtn} />
+                                                    </View>
 
-                                    : <></>}
-                </ScrollView>
-            </View>
+                                                    <View style={styles.InputContainer}>
+                                                        <Text style={styles.labelInput}>{PersonalDetails?.phoneNo ? PersonalDetails?.phoneNo : "N/A"}</Text>
+                                                        <Text style={styles.remarktext}>Mobile</Text>
 
-            {/* <Fabbutton /> */}
-            {PersonalDetails.qrCodeType === "Calendar" ?
-                <TouchableOpacity style={styles.CalendarButton} onPress={() => OpenCalender()}>
-                    <AntDesign name="calendar" size={25} color={Color.white} />
-                </TouchableOpacity>
-                : PersonalDetails.qrCodeType === "Wifi" ?
-                    <TouchableOpacity style={styles.WifiButton} onPress={() => { OpenWifi() }}>
-                        <AntDesign name="wifi" size={30} color={Color.ColorBlueBox} />
-                    </TouchableOpacity>
-                    : PersonalDetails.qrCodeType === "MyQR" ?
-                        <TouchableOpacity style={styles.CalendarButton} onPress={() => { SaveContact() }}>
-                            <Ionicons name="person-add" size={25} color={Color.white} />
+                                                    </View>
+                                                </View>
+                                                {PersonalDetails?.officeNo ?
+                                                    <View style={styles.row}>
+                                                        <View style={styles.labelIcon}>
+                                                            <Ionicons name="call" size={25} color={Color.themeblack} />
+                                                        </View>
+                                                        <View>
+                                                            <Text style={styles.labelInput}>{PersonalDetails?.officeNo ? PersonalDetails?.officeNo : 'N/A'}</Text>
+                                                            <Text style={styles.remarktext}>Office</Text>
+                                                        </View>
+                                                    </View>
+                                                    : <></>}
+                                                <View style={styles.row}>
+                                                    <View style={styles.labelIcon}>
+                                                        <Ionicons name="mail" size={25} color={Color.themeColor} />
+                                                    </View>
+                                                    <View style={styles.InputContainer}>
+                                                        <Text style={styles.labelInput}>{PersonalDetails?.email ? PersonalDetails?.email : "N/A"}</Text>
+                                                        <Text style={styles.remarktext}>Email</Text>
+                                                    </View>
+                                                </View>
+                                                <View style={styles.row}>
+                                                    <View style={styles.labelIcon}>
+                                                        <Ionicons name="document-text-sharp" size={25} color={Color.purple} />
+                                                    </View>
+                                                    <View style={styles.InputContainer}>
+                                                        <Text style={styles.labelInput}>{PersonalDetails?.organization ? PersonalDetails?.organization : "N/A"}</Text>
+                                                        {/* <Text style={styles.remarktext}>Description</Text> */}
+                                                    </View>
+                                                </View>
+                                                <View style={styles.row}>
+                                                    <View style={styles.labelIcon}>
+                                                        <Ionicons name="document-text-sharp" size={25} color={'gray'} />
+                                                    </View>
+                                                    <View style={styles.InputContainer}>
+                                                        <Text style={styles.labelInput}>{PersonalDetails?.desctiption ? PersonalDetails?.desctiption : "N/A"}</Text>
+                                                        <Text style={styles.remarktext}>Description</Text>
+                                                    </View>
+                                                </View>
+                                                <View style={styles.row}>
+                                                    <View style={styles.labelIcon}>
+                                                        <Ionicons name="location" size={25} color="#0085F8" />
+                                                    </View>
+                                                    {PersonalDetails?.houseNo || PersonalDetails?.street || PersonalDetails?.city || PersonalDetails?.postcode ?
+                                                        <View style={styles.InputContainer}>
+                                                            <Text style={styles.labelInput}>{PersonalDetails?.houseNo || PersonalDetails?.street || PersonalDetails?.city || PersonalDetails?.postcode ? PersonalDetails?.houseNo ? PersonalDetails?.houseNo : 'N/A' + ',' + PersonalDetails?.street ? PersonalDetails?.street : 'N/A' + ',' + PersonalDetails?.city ? PersonalDetails?.city : 'N/A' + ',' + PersonalDetails?.postcode ? PersonalDetails?.postcode : 'N/A' : "N/A"}</Text>
+                                                            <Text style={styles.remarktext}>Location</Text>
+                                                        </View>
+                                                        : <></>}
+                                                    {PersonalDetails?.address ?
+                                                        <View style={styles.InputContainer}>
+                                                            <Text style={styles.labelInput}>{PersonalDetails?.address ? PersonalDetails?.address : 'N/A'}</Text>
+                                                            <Text style={styles.remarktext}>Location</Text>
+                                                        </View>
+                                                        : <></>}
+                                                </View>
+                                                <View style={styles.row}>
+                                                    <View style={styles.labelIcon}>
+                                                        {/* <Ionicons name="location" size={25} color={Color.lightGray} /> */}
+                                                    </View>
+                                                    <View>
+                                                        {PersonalDetails?.externalLink?.length > 0 ?
+                                                            PersonalDetails?.externalLink.map((item) => (
+                                                                // <View style={styles.InputContainer}>
+                                                                //     <Text style={styles.labelInput}>{item.linkURL}</Text>
+                                                                //     <Text style={styles.remarktext}>{item.name}</Text>
+                                                                // </View>
+                                                                <View style={styles.linkcontainerLink}>
+                                                                    {item.name?.length > 0 ? <Text style={{ color: Color.black }}>{item?.name ? item?.name : 'N/A'}</Text> : 'N/A'}
+                                                                    <View style={styles.Link}>
+                                                                        <Pressable
+                                                                            onPress={() => { handelurl(item.linkURL) }}
+                                                                            style={{ width: "75%" }}
+                                                                        >
+                                                                            <Text numberOfLines={2} style={styles.LinkCopy}>
+                                                                                {item.linkURL}
+                                                                            </Text>
+                                                                        </Pressable>
+                                                                        <TouchableOpacity
+                                                                            onPress={(e) => copyToClipboard(item.linkURL)}
+                                                                            style={styles.CopiedIcon}>
+                                                                            <MaterialIcons
+                                                                                name="content-copy"
+                                                                                size={22}
+                                                                                color={Color.white}
+                                                                            />
+                                                                        </TouchableOpacity>
+                                                                    </View>
+                                                                </View>
+                                                            ))
+                                                            : <></>}
+                                                    </View>
+                                                </View>
+                                            </View>
+
+                                            : <></>}
+                        </ScrollView>
+                    </View>
+
+                    {/* <Fabbutton /> */}
+                    {PersonalDetails.qrCodeType === "Calendar" ?
+                        <TouchableOpacity style={styles.CalendarButton} onPress={() => OpenCalender()}>
+                            <AntDesign name="calendar" size={25} color={Color.white} />
                         </TouchableOpacity>
-                        : <></>}
-            <Height height={50} />
-            <MainTabScreen active='home' />
+                        : PersonalDetails.qrCodeType === "Wifi" ?
+                            <TouchableOpacity style={styles.WifiButton} onPress={() => { OpenWifi() }}>
+                                <AntDesign name="wifi" size={30} color={Color.ColorBlueBox} />
+                            </TouchableOpacity>
+                            : PersonalDetails.qrCodeType === "MyQR" ?
+                                <TouchableOpacity style={styles.CalendarButton} onPress={() => { SaveContact() }}>
+                                    <Ionicons name="person-add" size={25} color={Color.white} />
+                                </TouchableOpacity>
+                                : <></>}
+                    <Height height={50} />
+                    <MainTabScreen active='home' />
+                </View>
+                :
+                <View>
+                    <Text style={styles.errorText}>Sorry the owner has stop the publishing</Text>
+                    <Image
+                        resizeMode='contain'
+                        source={require("../assets/Images/STT_UnPublish-removebg-preview.png")}
+                        style={styles.UnpublishImage}
+                    />
+                </View>}
         </SafeAreaView>
     );
 };
@@ -613,6 +625,20 @@ const styles = StyleSheet.create({
         flexWrap: 'wrap',
         // marginBottom: 13,
     },
+    UnpublishImage: {
+        // marginRight: 0,
+        alignItems: 'center',
+        justifyContent: 'center',
+        width: '80%',
+        alignSelf: 'center'
+    },
+    errorText: {
+        textAlign: 'center',
+        marginTop: 20,
+        color: Color.black,
+        fontSize: 18,
+        fontFamily: 'Poppins-Bold'
+    }
 });
 
 export default PersonalScan_Details;

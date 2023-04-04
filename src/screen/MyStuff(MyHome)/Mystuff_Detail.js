@@ -794,40 +794,37 @@ const Mystuff_Detail = ({ route }) => {
                                     </View>
                                 </View>
                             }
-                            {ProductDetails?.addedDate !== "0001-01-01T00:00:00Z" || ProductDetails?.purchaseDate !== "0001-01-01T00:00:00Z" ?
+                            {
                                 ProductDetails?.qrCodeContent?.length > 0 ?
                                     <View style={styles.textboxcontainer}>
-                                        <View style={styles.Textbox2}>
-                                            <Text style={styles.labelInput}>Saved date</Text>
-                                            {
-                                                (ProductDetails?.addedDate != null && ProductDetails?.addedDate != "" && ProductDetails?.addedDate !== "0001-01-01T00:00:00Z") ?
+                                        {
+                                            (ProductDetails?.addedDate != null && ProductDetails?.addedDate != "" && ProductDetails?.addedDate !== "0001-01-01T00:00:00Z") ?
+
+                                                <View style={styles.Textbox2}>
+                                                    <Text style={styles.labelInput}>Saved date</Text>
                                                     <Text style={styles.remarktext}>{moment(ProductDetails?.addedDate).format("DD-MM-YYYY")}</Text>
-                                                    : <><Text style={styles.remarktext}></Text></>
-
-                                            }
-
-                                        </View>
+                                                </View>
+                                                : <><Text style={styles.remarktext}></Text></>
+                                        }
                                     </View>
                                     : <View style={styles.row}>
-                                        <View style={styles.datetextbox}>
-                                            <Text style={styles.labelInput}>Purchase Date</Text>
-                                            {
-                                                (ProductDetails?.purchaseDate != null && ProductDetails?.purchaseDate != "" && ProductDetails?.purchaseDate !== "0001-01-01T00:00:00Z") ?
+                                        {
+                                            (ProductDetails?.purchaseDate != null && ProductDetails?.purchaseDate != "" && ProductDetails?.purchaseDate !== "0001-01-01T00:00:00Z") ?
+                                                <View style={styles.datetextbox}>
+                                                    <Text style={styles.labelInput}>Purchase Date</Text>
                                                     <Text style={styles.remarktext}>{moment(ProductDetails?.purchaseDate).format("DD-MM-YYYY")}</Text>
-                                                    : <><Text style={styles.remarktext}></Text></>
-                                            }
-
-                                        </View>
-                                        <View style={styles.datetextbox}>
-                                            <Text style={styles.labelInput}>Warranty Expiry Date</Text>
-                                            {
-                                                (ProductDetails?.warrantyExpiryDate != null && ProductDetails?.warrantyExpiryDate != "" && ProductDetails?.warrantyExpiryDate !== "0001-01-01T00:00:00Z") ?
+                                                </View>
+                                                : <></>
+                                        }
+                                        {
+                                            (ProductDetails?.warrantyExpiryDate != null && ProductDetails?.warrantyExpiryDate != "" && ProductDetails?.warrantyExpiryDate !== "0001-01-01T00:00:00Z") ?
+                                                <View style={styles.datetextbox}>
+                                                    <Text style={styles.labelInput}>Warranty Expiry Date</Text>
                                                     <Text style={styles.remarktext}>{moment(ProductDetails?.warrantyExpiryDate).format("DD-MM-YYYY")}</Text>
-                                                    : <><Text style={styles.remarktext}></Text></>
-                                            }
-                                        </View>
+                                                </View>
+                                                : <></>
+                                        }
                                     </View>
-                                : <></>
                             }
                             {ProductDetails?.aarticleProductSegment[0]?.articleDocumentList.length > 0 ?
                                 <View style={styles.textboxcontainer}>

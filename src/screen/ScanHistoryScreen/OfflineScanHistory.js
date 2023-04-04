@@ -220,9 +220,9 @@ const OfflineScanHistory = ({ navigation }) => {
                     let minDate = moment(Data[0].createdDate);
                     let maxDate = moment(Data.reverse()[0].createdDate);
                     let Date = [];
-                    console.log("minDate=>", minDate)
-                    console.log("maxDate=>", maxDate)
-                    while (moment(maxDate).format("DD-MM-YYYY") >= moment(minDate).format("DD-MM-YYYY")) {
+                    let finalmindate = moment(minDate).format("DD-MM-YYYY")
+                    let finalmaxdate = moment(maxDate).format("DD-MM-YYYY")
+                    if (moment(finalmaxdate, 'DD-MM-YYYY').valueOf() >= moment(finalmindate, 'DD-MM-YYYY').valueOf()) {
                         let temp1 = []
                         let hisrorydata = [...temp]
                         let historuData = hisrorydata.filter(x => moment(x.createdDate).format("DD-MM-YYYY") === moment(maxDate).format("DD-MM-YYYY"))

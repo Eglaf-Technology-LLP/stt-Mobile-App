@@ -118,8 +118,9 @@ const Alldrawerscreen = ({ navigation }) => {
             })
         })
     const CheckToken = () => {
-        let DateValue = Math.round(new Date() / 1000)
+        let DateValue = Math.round(new Date().valueOf() / 1000)
         console.log("new Date().valueOf()=>", DateValue)
+        console.log("auth0User?.exp new Date().valueOf()=>", auth0User?.exp)
         if (auth0User?.exp <= DateValue) {
             navigation.push('LogOut');
         }

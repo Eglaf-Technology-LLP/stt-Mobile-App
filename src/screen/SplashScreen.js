@@ -51,7 +51,7 @@ const SplashScreen = () => {
     } else {
       setTimeout(() => {
         console.log("user=", user)
-        navigation.push('Login')
+        navigation.push('Welcome')
       }, 5000);
     }
   }, [])

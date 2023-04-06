@@ -86,7 +86,7 @@ const QRCodeScannerScreen = ({ route }) => {
         return unsubscribe;
     }, []);
     const getOneTimeLocation = async (mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url, PersonalScanData) => {
-        console.log("PersonalProductyId===?>",ProductID)
+        console.log("PersonalProductyId===?>", ProductID)
         const res = await axios.get('https://geolocation-db.com/json/')
         console.log("Praveen=>vxg", res.data)
         if (res.data !== null && res.data !== undefined && res.data !== "") {
@@ -107,7 +107,7 @@ const QRCodeScannerScreen = ({ route }) => {
                     if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
                         setproductID(res.data?.articleID)
                         setCombinationID(res.data?._id)
-                        let ProductID = res.data?.articleID
+                        let ProductID = res.data?._id
                         let combinationID = res.data?._id
                         getOneTimeLocation(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url)
                     }
@@ -134,7 +134,7 @@ const QRCodeScannerScreen = ({ route }) => {
                         if (res.data?.targetType === "productqrcode") {
                             setproductID(res?.data?.mainTargetID);
                             // setViewLoading(false)
-                            let ProductID = res?.data?.mainTargetID
+                            let ProductID = res.data?._id
                             let combinationID = ""
                             getOneTimeLocation(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url)
                         }
@@ -144,7 +144,7 @@ const QRCodeScannerScreen = ({ route }) => {
                                 GetProductarticleCombinations(res?.data?.targetID, mapId, Qrcodetype, QrcodeCombinationORdetails, Url)
                             }
                             else {
-                                let ProductID = res?.data?.mainTargetID
+                                let ProductID = res.data?._id
                                 let combinationID = ""
                                 getOneTimeLocation(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url)
                             }
@@ -410,7 +410,7 @@ const QRCodeScannerScreen = ({ route }) => {
                 'DeviceOS': Platform.OS === "ios" ? 'ios' : 'android',
                 'IsSavedToSTT': false,
                 'scanDate': new Date(),
-                'TargetID': ProductID,
+                'TargetID': mapId,
                 'TargetType': Qrcodetype,
                 'IsDeleted': false,
                 'CreatedBy': user?.id,

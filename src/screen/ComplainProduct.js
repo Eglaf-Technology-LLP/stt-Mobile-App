@@ -54,7 +54,7 @@ const ComplainProduct = ({ route, navigation }) => {
     const { mapId, render, maptarget } = params
     let Data = maptarget + 'chat';
     // setTargetTypeData(maptarget + render + 'chat')
-    Getroominfo(Data);
+    Getroominfo(Data,mapId);
   }
 
   const OnChangeDescription = (item) => {
@@ -67,7 +67,7 @@ const ComplainProduct = ({ route, navigation }) => {
     setdescription(item.nativeEvent.text)
     // }
   }
-  const Getroominfo = async (Data) => {
+  const Getroominfo = async (Data,mapId) => {
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
       console.log("user?.id", user?.id)

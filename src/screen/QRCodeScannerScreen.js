@@ -456,7 +456,7 @@ const QRCodeScannerScreen = ({ route }) => {
         // console.log("Item=>", Item)
         if (barcodes.length > 0) {
             let data = barcodes[0].rawData
-            console.log("Item=>", barcodes[0])
+            console.log("Itembarcodes=>", barcodes[0])
             if (coustomerSetting?.qrCodeScanAction === "vibrate") {
                 setTimeout(() => {
                     Vibration.vibrate()
@@ -495,16 +495,10 @@ const QRCodeScannerScreen = ({ route }) => {
                 }
                 temp.push(tep)
                 await mapDispatchToProps({ OfflineScanHistory: temp })
-                if (isConnected === true && coustomerSetting.isScanUrlOpen === true && mapId !== null && mapId !== undefined && mapId !== "") {
+                // if (isConnected === true && coustomerSetting.isScanUrlOpen === true && mapId !== null && mapId !== undefined && mapId !== "")
+                if (isConnected === true && coustomerSetting.isScanUrlOpen === true) {
                     setViewLoading(true)
                     SetopenCamera(false)
-                    // var regex = /[?&]([^=#]+)=([^&#]*)/g,
-                    //     params = {},
-                    //     match;
-                    // while ((match = regex.exec(data))) {
-                    //     params[match[1]] = match[2]
-                    // }
-                    // const { mapId, render, maptarget, } = params
                     console.log("mapId", mapId)
                     let Qrcodetype = "";
                     let QrcodeCombinationORdetails = "";

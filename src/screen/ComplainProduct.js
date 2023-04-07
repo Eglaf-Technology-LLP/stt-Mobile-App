@@ -73,7 +73,7 @@ const ComplainProduct = ({ route, navigation }) => {
       console.log("user?.id", user?.id)
       console.log("ProductDetails?.userCompanyID", ProductDetails?.userCompanyID)
       console.log("ProductDetails?._id", ProductDetails?._id)
-      await getroomid(user?.id, ProductDetails?.userCompanyID, ProductDetails?._id, Data, "", auth0Tokeninfo?.accessToken)
+      await getroomid(user?.id, ProductDetails?.userCompanyID, ProductDetails?._id, Data, "", auth0Tokeninfo?.accessToken,mapId)
         .then((res) => {
           console.log("resjxhf=>", res.data?.roomID)
           if (res.data?.roomID !== null) {

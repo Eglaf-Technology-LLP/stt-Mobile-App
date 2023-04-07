@@ -55,8 +55,8 @@ export const updateQrCodeScanhistory = async (userID, body, SID, Token) => {
     }
 }
 
-export const getroomid = async (FuserID, TuserID, targetId, targetType, roomId, Token) => {
-    var url = baseURL + Getroomid + FuserID + "&toUserCompanyId=" + TuserID + "&targetId=" + targetId + "&targetType=" + targetType + "&roomId=" + roomId;
+export const getroomid = async (FuserID, TuserID, targetId, targetType, roomId, Token, mapId) => {
+    var url = baseURL + Getroomid + FuserID + "&toUserCompanyId=" + TuserID + "&targetId=" + targetId + "&targetType=" + targetType + "&roomId=" + roomId + "&qrCodeId=" + mapId;
     console.log("userid =>", url)
     const config = {
         headers: {
@@ -107,7 +107,7 @@ export const deleteChat = async (userID, roomID, Token) => {
         throw e.response
     }
 }
-export const clearChat = async (userID,roomID,Token) => {
+export const clearChat = async (userID, roomID, Token) => {
     var url = baseURL + ClearChat + roomID
     const config = {
         headers: {

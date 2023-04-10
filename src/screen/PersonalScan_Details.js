@@ -144,7 +144,7 @@ const PersonalScan_Details = ({ route }) => {
     }
     return (
         <SafeAreaView style={MainStyle.safeAreaView}>
-            {PersonalDetails?.isPublish === true ?
+            {PersonalDetails?.isPublished === true ?
                 <View>
                     {/* <Loader visible={viewLoading} /> */}
                     <View style={styles.maincontainer}>

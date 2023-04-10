@@ -197,7 +197,7 @@ const ScanDetail = ({ route }) => {
         }
         else {
             console.log("158")
-            setMapId(mapId)
+            setMapId("")
             setproductID('')
             setViewLoading(false)
             if (Url.slice(0, 4) === 'http') {
@@ -473,7 +473,7 @@ const ScanDetail = ({ route }) => {
                 'DeviceOS': Platform.OS === "ios" ? 'ios' : 'android',
                 'IsSavedToSTT': false,
                 'scanDate': new Date(),
-                'TargetID': productID,
+                'TargetID': mapID,
                 'TargetType': QrCodeType,
                 'IsDeleted': false,
                 'CreatedBy': user?.id,

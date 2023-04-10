@@ -47,8 +47,8 @@ const SideDrower = () => {
 
 const StackNavigation = ({ navigation }) => {
   let screens = [
-    { name: 'Welcome', comp: Welcome },
     { name: 'SplashScreen', comp: SplashScreen },
+    { name: 'Welcome', comp: Welcome },
     { name: 'InAppRegistration', comp: InAppRegistration },
     { name: 'Login', comp: Login },
     { name: 'LogOut', comp: Logout },
@@ -57,7 +57,6 @@ const StackNavigation = ({ navigation }) => {
     { name: 'SideDrower', comp: SideDrower },
 
   ];
-
   return (
     <NavigationContainer>
       <Stack.Navigator>

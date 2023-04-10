@@ -99,8 +99,8 @@ const Product_Detail = ({ navigation, route }) => {
   const [viewLoading, setViewLoading] = useState(false);
   const [Wishlist, setWishlist] = useState('');
   const [ProductDetails, setProductDetails] = useState(null);
-  const [sellPrice, setsellPrice] = useState(null);
-  const [regullerPrice, setregullerPrice] = useState(null);
+  const [sellPrice, setsellPrice] = useState(0);
+  const [regullerPrice, setregullerPrice] = useState(0);
   const [aarticleProductSegment, setaarticleProductSegment] = useState([]);
 
   // console.log("description", ProductDetails?.shortDescription)
@@ -396,6 +396,8 @@ const Product_Detail = ({ navigation, route }) => {
             setProductDetails(res?.data)
             if (CombinationID === null || CombinationID === "" || CombinationID === "undefined") {
               setispublis(res?.data?.isPublished)
+            }
+            if (CombinationID === null || CombinationID === "" || CombinationID === "undefined" || regullerPrice === 0) {
               setregullerPrice(res?.data?.regularPrice)
               setsellPrice(res?.data?.sellPrice)
             }
@@ -1176,6 +1178,7 @@ const Product_Detail = ({ navigation, route }) => {
                                     <List.Accordion
                                       eventKey={index}
                                       title={ListDetails.title}
+                                      titleNumberOfLines={2}
                                       onPress={() => toggleHandler(ListDetails)}
                                       // style={[styles.ExpandBox, styles.mb10, { borderColor: toggleValue === index ? '#00acac' : Color.black }, { borderWidth: toggleValue === index ? 2 : 0 }]}
                                       // titleStyle={[styles.ExpandTitle, { color: toggleValue === index ? '#00acac' : Color.black }]}

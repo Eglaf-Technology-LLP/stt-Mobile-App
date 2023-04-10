@@ -86,7 +86,7 @@ const QRCodeScannerScreen = ({ route }) => {
         return unsubscribe;
     }, []);
     const getOneTimeLocation = async (mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url, PersonalScanData) => {
-        console.log("PersonalProductyId===?>",ProductID)
+        console.log("PersonalProductyId===?>", ProductID)
         const res = await axios.get('https://geolocation-db.com/json/')
         console.log("Praveen=>vxg", res.data)
         if (res.data !== null && res.data !== undefined && res.data !== "") {
@@ -107,7 +107,7 @@ const QRCodeScannerScreen = ({ route }) => {
                     if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
                         setproductID(res.data?.articleID)
                         setCombinationID(res.data?._id)
-                        let ProductID = res.data?.articleID
+                        let ProductID = res.data?._id
                         let combinationID = res.data?._id
                         getOneTimeLocation(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url)
                     }
@@ -134,7 +134,7 @@ const QRCodeScannerScreen = ({ route }) => {
                         if (res.data?.targetType === "productqrcode") {
                             setproductID(res?.data?.mainTargetID);
                             // setViewLoading(false)
-                            let ProductID = res?.data?.mainTargetID
+                            let ProductID = res.data?._id
                             let combinationID = ""
                             getOneTimeLocation(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url)
                         }
@@ -144,7 +144,7 @@ const QRCodeScannerScreen = ({ route }) => {
                                 GetProductarticleCombinations(res?.data?.targetID, mapId, Qrcodetype, QrcodeCombinationORdetails, Url)
                             }
                             else {
-                                let ProductID = res?.data?.mainTargetID
+                                let ProductID = res.data?._id
                                 let combinationID = ""
                                 getOneTimeLocation(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url)
                             }
@@ -410,7 +410,7 @@ const QRCodeScannerScreen = ({ route }) => {
                 'DeviceOS': Platform.OS === "ios" ? 'ios' : 'android',
                 'IsSavedToSTT': false,
                 'scanDate': new Date(),
-                'TargetID': ProductID,
+                'TargetID': mapId,
                 'TargetType': Qrcodetype,
                 'IsDeleted': false,
                 'CreatedBy': user?.id,
@@ -456,7 +456,7 @@ const QRCodeScannerScreen = ({ route }) => {
         // console.log("Item=>", Item)
         if (barcodes.length > 0) {
             let data = barcodes[0].rawData
-            console.log("Item=>", barcodes[0])
+            console.log("Itembarcodes=>", barcodes[0])
             if (coustomerSetting?.qrCodeScanAction === "vibrate") {
                 setTimeout(() => {
                     Vibration.vibrate()
@@ -495,16 +495,10 @@ const QRCodeScannerScreen = ({ route }) => {
                 }
                 temp.push(tep)
                 await mapDispatchToProps({ OfflineScanHistory: temp })
-                if (isConnected === true && coustomerSetting.isScanUrlOpen === true && mapId !== null && mapId !== undefined && mapId !== "") {
+                // if (isConnected === true && coustomerSetting.isScanUrlOpen === true && mapId !== null && mapId !== undefined && mapId !== "")
+                if (isConnected === true && coustomerSetting.isScanUrlOpen === true) {
                     setViewLoading(true)
                     SetopenCamera(false)
-                    // var regex = /[?&]([^=#]+)=([^&#]*)/g,
-                    //     params = {},
-                    //     match;
-                    // while ((match = regex.exec(data))) {
-                    //     params[match[1]] = match[2]
-                    // }
-                    // const { mapId, render, maptarget, } = params
                     console.log("mapId", mapId)
                     let Qrcodetype = "";
                     let QrcodeCombinationORdetails = "";

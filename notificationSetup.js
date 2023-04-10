@@ -1,0 +1,63 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import messaging from "@react-native-firebase/messaging";
+import React, { useEffect, useState } from "react";
+import App from "./App";
+import NotificationManager from "./src/constants/NotificationService";
+
+const NotificationSetup = () => {
+  const [token, setToken] = useState("");
+
+  const setupCloudMessaging = async () => {
+    const authStatus = await messaging().requestPermission();
+
+    messaging()
+      .getInitialNotification()
+      .then((remoteMessage) => {
+        if (remoteMessage) {
+          console.log("remoteNotification1", remoteMessage);
+          NotificationManager().showNotification(
+            remoteMessage.messageId,
+            remoteMessage.notification.title,
+            remoteMessage.notification.body,
+            {},
+            {}
+          );
+        }
+      });
+    if (token !== (await messaging().getToken())) {
+      console.log("token ===>", await messaging().getToken());
+      setToken(await messaging().getToken());
+      AsyncStorage.setItem("FCMToken", await messaging().getToken());
+      NotificationManager().configure();
+    }
+    const enabled =
+      authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+      authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+
+    if (enabled) {
+    }
+  };
+
+  useEffect(() => {
+    if (token != "") {
+      AsyncStorage.setItem("FCMToken", token);
+      NotificationManager().configure(token);
+    }
+    setupCloudMessaging();
+    const unsubscribe = messaging().onMessage(async (remoteMessage) => {
+      console.log("remoteNotification2", remoteMessage);
+      NotificationManager().showNotification(
+        remoteMessage.messageId,
+        remoteMessage.notification.title,
+        remoteMessage.notification.body,
+        {},
+        {}
+      );
+    });
+    return unsubscribe;
+  }, []);
+
+  return <App fcmToken={token} />;
+};
+
+export default NotificationSetup;

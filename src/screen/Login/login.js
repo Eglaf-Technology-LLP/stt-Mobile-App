@@ -41,9 +41,11 @@ const Login = ({ route }) => {
     const [loading, setLoading] = useState(false);
     const [errortext, setErrortext] = useState('');
     const [showSlider, setShowSlider] = useState(true)
+    const [viewLoading, setViewLoading] = useState(false);
     const [accessToken, setAccessToken] = useState(null);
     const passwordInputRef = createRef();
     const GotoHome = () => {
+        setViewLoading(false)
         navigation.push('SideDrower')
     }
     useEffect(() => {
@@ -58,59 +60,74 @@ const Login = ({ route }) => {
             console.log("58user ", user)
             setShowSlider(true)
         }
+        if (Platform.OS === 'ios') {
+            AuthoLoginios()
+        }
+        else {
+            AuthoLogin()
+        }
     }, [])
     const handleSubmitPress = async (Credentials) => {
         const auth0user = await getUserData(Credentials.idToken);
+        console.log("auth0user====>", auth0user)
         if (auth0user !== null && auth0user !== undefined && auth0user !== "") {
-            var LoginModel = {
-                "email": auth0user?.email,
-                "name": auth0user?.nickname
-            };
-            console.log("LoginModel ->", JSON.stringify(LoginModel))
-            userLogin(JSON.stringify(LoginModel))
-                .then(async (res) => {
-                    console.log("Login=>", res.data)
-                    if ((res?.data?.id !== null && res?.data?.id !== undefined && res?.data?.id !== "") ||
-                        (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "")) {
-                        if (res?.data?.id === null || res?.data?.id === undefined || res?.data?.id === "") {
-                            res.data.id = res?.data?._id;
+            if (auth0user?.email_verified === true) {
+                var LoginModel = {
+                    "email": auth0user?.email,
+                    "name": auth0user?.nickname
+                };
+                console.log("LoginModel ->", JSON.stringify(LoginModel))
+                userLogin(JSON.stringify(LoginModel))
+                    .then(async (res) => {
+                        console.log("Login=>", res.data)
+                        if ((res?.data?.id !== null && res?.data?.id !== undefined && res?.data?.id !== "") ||
+                            (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "")) {
+                            if (res?.data?.id === null || res?.data?.id === undefined || res?.data?.id === "") {
+                                res.data.id = res?.data?._id;
+                            }
+                            getCoustomerSetting(res.data?.id, Credentials?.accessToken)
+                                .then(async (resp) => {
+                                    console.log("UpdateResponseUrlGetMethodData=>", resp?.data)
+                                    console.log("auth0user 64->", auth0user)
+                                    console.log("Credentials 65->", Credentials)
+
+                                    await mapDispatchToProps({ coustomerSetting: resp?.data })
+                                    await mapDispatchToProps({ OfflineScanHistory: OfflineScanHistory ? OfflineScanHistory : [] })
+                                    // await mapDispatchToProps({ OfflineScanHistory: [] })
+                                    await mapDispatchToProps({ user: res.data })
+                                    await mapDispatchToProps({ auth0Tokeninfo: Credentials })
+                                    await mapDispatchToProps({ auth0User: auth0user })
+                                    await mapDispatchToProps({ openFirstPage: resp?.data?.openingAPPNextPage })
+                                    GotoHome()
+                                })
+                                .catch((error) => {
+                                    setViewLoading(false)
+                                    console.log("UpdateResponseUrlGetMethodError=>", error)
+                                })
                         }
-                        getCoustomerSetting(res.data?.id, Credentials?.accessToken)
-                            .then(async (resp) => {
-                                console.log("UpdateResponseUrlGetMethodData=>", resp?.data)
-                                console.log("auth0user 64->", auth0user)
-                                console.log("Credentials 65->", Credentials)
-
-                                await mapDispatchToProps({ coustomerSetting: resp?.data })
-                                await mapDispatchToProps({ OfflineScanHistory: OfflineScanHistory ? OfflineScanHistory : [] })
-                                // await mapDispatchToProps({ OfflineScanHistory: [] })
-                                await mapDispatchToProps({ user: res.data })
-                                await mapDispatchToProps({ auth0Tokeninfo: Credentials })
-                                await mapDispatchToProps({ auth0User: auth0user })
-                                await mapDispatchToProps({ openFirstPage: resp?.data?.openingAPPNextPage })
-
-
-                                GotoHome()
-                            })
-                            .catch((error) => {
-                                console.log("UpdateResponseUrlGetMethodError=>", error)
-                            })
-                    }
-                    else {
-                        Alert.alert('please contact administrator');
-                    }
-                })
-                .catch((err) => {
-                    if (err?.data?.status === 404) {
-                        Alert.alert('please contact administrator');
-                    }
-                    else {
-                        Alert.alert(err.data);
-                    }
-                    console.log(err.data)
-                })
+                        else {
+                            Alert.alert('please contact administrator');
+                            setViewLoading(false)
+                        }
+                    })
+                    .catch((err) => {
+                        setViewLoading(false)
+                        if (err?.data?.status === 404) {
+                            Alert.alert('please contact administrator');
+                        }
+                        else {
+                            Alert.alert(err.data);
+                        }
+                        console.log(err.data)
+                    })
+            }
+            else {
+                setViewLoading(false)
+                Alert.alert("Email not verified verfy and login again")
+            }
         }
         else {
+            setViewLoading(false)
             auth0.webAuth
                 .clearSession({})
                 .then(success => {
@@ -138,6 +155,7 @@ const Login = ({ route }) => {
         await dispatch({ type: 'update_redux', payload: value });
     };
     const AuthoLogin = async () => {
+        setViewLoading(true)
         console.log("142")
         try {
             auth0.webAuth
@@ -166,6 +184,7 @@ const Login = ({ route }) => {
 
     }
     const AuthoLoginios = async () => {
+        setViewLoading(true)
         try {
             auth0ios.webAuth
                 .authorize({
@@ -175,7 +194,7 @@ const Login = ({ route }) => {
                     prompt: "login"
                 })
                 .then(async credentialsios => {
-                    // console.log("credentials", credentials)
+                   // console.log("credentials", credentials)
                     // const user_data = await getUserData(credentials.idToken);
                     // console.log("user_data", user_data)
                     setAccessToken(credentialsios.accessToken);
@@ -221,51 +240,54 @@ const Login = ({ route }) => {
     };
     if (showSlider === true) {
         return (
-            <View style={styles.mainBody}>
-                <ScrollView
-                    keyboardShouldPersistTaps="handled"
-                    contentContainerStyle={{
-                        flex: 1,
-                        justifyContent: 'center',
-                        alignContent: 'center',
-                    }}>
-                    <View>
-                        <KeyboardAvoidingView enabled>
-                            <View style={{ alignItems: 'center' }}>
-                                <Image
-                                    source={require('../../assets/Images/login.png')}
-                                    style={{
-                                        width: '50%',
-                                        height: 100,
-                                        resizeMode: 'contain',
-                                        margin: 30,
-                                    }}
-                                />
-                            </View>
-                            {
-                                Platform.OS === 'ios' ?
-                                    <TouchableOpacity
-                                        style={styles.buttonStyle}
-                                        activeOpacity={0.5}
-                                        //onPress={handleSubmitPress}
-                                        // onPress={AuthoLogin}
-                                        onPress={AuthoLoginios}
-                                    >
-                                        <Text style={styles.buttonTextStyle}>Auth LOGIN</Text>
-                                    </TouchableOpacity>
-                                    :
-                                    <TouchableOpacity
-                                        style={styles.buttonStyle}
-                                        activeOpacity={0.5}
-                                        //onPress={handleSubmitPress}
-                                        onPress={AuthoLogin}
-                                    >
-                                        <Text style={styles.buttonTextStyle}>Auth LOGIN</Text>
-                                    </TouchableOpacity>
-                            }
-                        </KeyboardAvoidingView>
-                    </View>
-                </ScrollView>
+            <View style={[styles.mainBody, { backgroundColor: viewLoading === true ? '#fff' : '#307ecc' }]}>
+                <Loader visible={viewLoading} />
+                {viewLoading === false ?
+                    <ScrollView
+                        keyboardShouldPersistTaps="handled"
+                        contentContainerStyle={{
+                            flex: 1,
+                            justifyContent: 'center',
+                            alignContent: 'center',
+                        }}>
+                        <View>
+                            <KeyboardAvoidingView enabled>
+                                <View style={{ alignItems: 'center' }}>
+                                    <Image
+                                        source={require('../../assets/Images/login.png')}
+                                        style={{
+                                            width: '50%',
+                                            height: 100,
+                                            resizeMode: 'contain',
+                                            margin: 30,
+                                        }}
+                                    />
+                                </View>
+                                {
+                                    Platform.OS === 'ios' ?
+                                        <TouchableOpacity
+                                            style={styles.buttonStyle}
+                                            activeOpacity={0.5}
+                                            //onPress={handleSubmitPress}
+                                            // onPress={AuthoLogin}
+                                            onPress={AuthoLoginios}
+                                        >
+                                            <Text style={styles.buttonTextStyle}>Auth LOGIN</Text>
+                                        </TouchableOpacity>
+                                        :
+                                        <TouchableOpacity
+                                            style={styles.buttonStyle}
+                                            activeOpacity={0.5}
+                                            //onPress={handleSubmitPress}
+                                            onPress={AuthoLogin}
+                                        >
+                                            <Text style={styles.buttonTextStyle}>Auth LOGIN</Text>
+                                        </TouchableOpacity>
+                                }
+                            </KeyboardAvoidingView>
+                        </View>
+                    </ScrollView>
+                    : <></>}
             </View>
         );
     }
@@ -293,7 +315,7 @@ const styles = StyleSheet.create({
     mainBody: {
         flex: 1,
         justifyContent: 'center',
-        backgroundColor: '#307ecc',
+        // backgroundColor: '#307ecc',
         alignContent: 'center',
     },
     SectionStyle: {

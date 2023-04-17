@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>31942431470-3fhbgt1is1q6bktej8btvib5ajbbt0eo.apps.googleusercontent.com</string>
+	<string>31942431470-2objl1vdphbf3bckp2tmg7l952m2jqg8.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.31942431470-3fhbgt1is1q6bktej8btvib5ajbbt0eo</string>
+	<string>com.googleusercontent.apps.31942431470-2objl1vdphbf3bckp2tmg7l952m2jqg8</string>
 	<key>API_KEY</key>
 	<string>AIzaSyCZGjEbDJKpEfEtTESze6c-ZUE_fl4dHSw</string>
 	<key>GCM_SENDER_ID</key>
@@ -13,7 +13,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>org.scantotell.stt</string>
+	<string>org.stt.scantotell</string>
 	<key>PROJECT_ID</key>
 	<string>stt-mobile-app-68b13</string>
 	<key>STORAGE_BUCKET</key>
@@ -29,6 +29,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:31942431470:ios:6e1505407c4cbef408d9ff</string>
+	<string>1:31942431470:ios:8699357e8a2cad7c08d9ff</string>
 </dict>
 </plist>

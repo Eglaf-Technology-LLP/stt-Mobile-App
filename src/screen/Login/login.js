@@ -72,9 +72,13 @@ const Login = ({ route }) => {
         console.log("auth0user====>", auth0user)
         if (auth0user !== null && auth0user !== undefined && auth0user !== "") {
             if (auth0user?.email_verified === true) {
+                let FCMToken = await AsyncStorage.getItem("FCMToken");
+                console.log("FCMToken ->", JSON.stringify(FCMToken))
                 var LoginModel = {
                     "email": auth0user?.email,
-                    "name": auth0user?.nickname
+                    "name": auth0user?.nickname,
+                    "FCMToken": FCMToken,
+                    "Auth0ID": auth0user?.sub
                 };
                 console.log("LoginModel ->", JSON.stringify(LoginModel))
                 userLogin(JSON.stringify(LoginModel))
@@ -194,7 +198,7 @@ const Login = ({ route }) => {
                     prompt: "login"
                 })
                 .then(async credentialsios => {
-                   // console.log("credentials", credentials)
+                    // console.log("credentials", credentials)
                     // const user_data = await getUserData(credentials.idToken);
                     // console.log("user_data", user_data)
                     setAccessToken(credentialsios.accessToken);

@@ -107,7 +107,7 @@ const QRCodeScannerScreen = ({ route }) => {
                     if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
                         setproductID(res.data?.articleID)
                         setCombinationID(res.data?._id)
-                        let ProductID = res.data?._id
+                        let ProductID = res.data?.articleID
                         let combinationID = res.data?._id
                         getOneTimeLocation(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url)
                     }
@@ -134,7 +134,7 @@ const QRCodeScannerScreen = ({ route }) => {
                         if (res.data?.targetType === "productqrcode") {
                             setproductID(res?.data?.mainTargetID);
                             // setViewLoading(false)
-                            let ProductID = res.data?._id
+                            let ProductID = res?.data?.mainTargetID
                             let combinationID = ""
                             getOneTimeLocation(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url)
                         }

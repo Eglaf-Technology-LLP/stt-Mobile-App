@@ -80,10 +80,12 @@ const Login = ({ route }) => {
                     "FCMToken": FCMToken,
                     "Auth0ID": auth0user?.sub
                 };
+                Alert.alert(FCMToken);
                 console.log("LoginModel ->", JSON.stringify(LoginModel))
                 userLogin(JSON.stringify(LoginModel))
                     .then(async (res) => {
                         console.log("Login=>", res.data)
+                        Alert.alert(res?.data?.id);
                         if ((res?.data?.id !== null && res?.data?.id !== undefined && res?.data?.id !== "") ||
                             (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "")) {
                             if (res?.data?.id === null || res?.data?.id === undefined || res?.data?.id === "") {
@@ -110,14 +112,14 @@ const Login = ({ route }) => {
                                 })
                         }
                         else {
-                            Alert.alert('please contact administrator');
+                            Alert.alert('please contact administrator 113');
                             setViewLoading(false)
                         }
                     })
                     .catch((err) => {
                         setViewLoading(false)
                         if (err?.data?.status === 404) {
-                            Alert.alert('please contact administrator');
+                            Alert.alert('please contact administrator 120');
                         }
                         else {
                             Alert.alert(err.data);
@@ -179,8 +181,9 @@ const Login = ({ route }) => {
                     // gettoken()
                     handleSubmitPress(credentials)
                 })
-                .catch(error => console.log(error));
+                .catch((error) => { setViewLoading(false) ;console.log(error)});
         } catch (error) {
+            setViewLoading(false)
             console.log("142")
             console.log("error ", error)
         }
@@ -207,8 +210,10 @@ const Login = ({ route }) => {
                     // gettoken()
                     handleSubmitPress(credentialsios)
                 })
-                .catch(error => console.log(error));
+                .catch((error) => { setViewLoading(false) ;
+                    console.log(error)});
         } catch (error) {
+            setViewLoading(false)
             console.log("error ", error)
         }
 

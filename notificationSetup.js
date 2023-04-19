@@ -39,6 +39,7 @@ const NotificationSetup = () => {
   };
 
   useEffect(() => {
+    console.log("FCMToken Rajani ==>", token);
     if (token != "") {
       AsyncStorage.setItem("FCMToken", token);
       NotificationManager().configure(token);

@@ -45,6 +45,7 @@ const Logout = ({ route }) => {
         auth0.webAuth
             .clearSession()
             .then(async success => {
+                // await AsyncStorage.setItem("FCMToken", "");
                 await mapDispatchToProps({ user: null })
                 await mapDispatchToProps({ auth0Tokeninfo: null })
                 await mapDispatchToProps({ auth0User: null })

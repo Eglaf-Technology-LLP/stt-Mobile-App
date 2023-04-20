@@ -9,7 +9,9 @@ const NotificationSetup = () => {
 
   const setupCloudMessaging = async () => {
     const authStatus = await messaging().requestPermission();
-
+    messaging().setBackgroundMessageHandler(async remoteMessage => {
+      console.log('HEADLESS BACKGROUND: ' + JSON.stringify(remoteMessage));
+    });
     messaging()
       .getInitialNotification()
       .then((remoteMessage) => {
@@ -27,7 +29,7 @@ const NotificationSetup = () => {
     if (token !== (await messaging().getToken())) {
       console.log("token ===>", await messaging().getToken());
       setToken(await messaging().getToken());
-      AsyncStorage.setItem("FCMToken", await messaging().getToken());
+      await AsyncStorage.setItem("FCMToken", await messaging().getToken());
       NotificationManager().configure();
     }
     const enabled =
@@ -39,9 +41,10 @@ const NotificationSetup = () => {
   };
 
   useEffect(() => {
-    console.log("FCMToken Rajani ==>", token);
-    if (token != "") {
-      AsyncStorage.setItem("FCMToken", token);
+    
+    const getMessage = async () => {
+       if (token != "") {
+     await AsyncStorage.setItem("FCMToken", token);
       NotificationManager().configure(token);
     }
     setupCloudMessaging();
@@ -56,6 +59,25 @@ const NotificationSetup = () => {
       );
     });
     return unsubscribe;
+    };
+    getMessage();
+    // console.log("FCMToken Rajani ==>", token);
+    // if (token != "") {
+    //   AsyncStorage.setItem("FCMToken", token);
+    //   NotificationManager().configure(token);
+    // }
+    // setupCloudMessaging();
+    // const unsubscribe = messaging().onMessage(async (remoteMessage) => {
+    //   console.log("remoteNotification2", remoteMessage);
+    //   NotificationManager().showNotification(
+    //     remoteMessage.messageId,
+    //     remoteMessage.notification.title,
+    //     remoteMessage.notification.body,
+    //     {},
+    //     {}
+    //   );
+    // });
+    // return unsubscribe;
   }, []);
 
   return <App fcmToken={token} />;

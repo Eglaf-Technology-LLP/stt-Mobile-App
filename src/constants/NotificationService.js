@@ -54,6 +54,8 @@ const NotificationManager = () => {
       playSound: true,
       soundName: "default",
       userInteraction: false,
+      channelId: 'default_notification_channel_id',
+       channelName: "My channel", // (required)
     });
   };
   const cancelAllLocalNotification = () => {

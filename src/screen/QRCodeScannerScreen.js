@@ -285,6 +285,9 @@ const QRCodeScannerScreen = ({ route }) => {
     const onSuccess = async ({ data, image }) => {
         console.log("data===>", data)
         // alert(image)
+        if (image) {
+            alert("image")
+        }
         if (coustomerSetting?.qrCodeScanAction === "vibrate") {
             setTimeout(() => {
                 Vibration.vibrate()

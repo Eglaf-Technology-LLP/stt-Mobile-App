@@ -387,7 +387,6 @@ const AddNew = ({ route }) => {
             }
         }
     };
-    //File upload  End
     const OnchangStuffName = (e) => {
         setStuffName(e);
         setStuffNameError('')
@@ -808,7 +807,6 @@ const AddNew = ({ route }) => {
             // setFinalStuffExpiryDate(OnScanProductDetail?.warrantyExpiryDate)
         }
     }
-    //segment List And document Upload
     const CreateSegmentList = (ArticleproductId) => {
         // console.log('ArticleproductId', ArticleproductId)
         let retval = true;

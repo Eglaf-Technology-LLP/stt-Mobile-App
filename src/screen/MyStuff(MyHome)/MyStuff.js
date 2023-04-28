@@ -115,13 +115,25 @@ const MyStuff = ({ route }) => {
     //GetProductList();
   }, []);
   const toggle = () => {
+    // setTimeout(
+    //   () => {
+    //     setVisible(visible => !visible);
+    //   },
+    //   Platform.OS === 'ios' ? 300 : 0,
+    // );
+    // closePopover();
+    setTimeout(
+      () => {
+        closePopover();
+      },
+      Platform.OS === 'ios' ? 300 : 0,
+    );
     setTimeout(
       () => {
         setVisible(visible => !visible);
       },
-      Platform.OS === 'ios' ? 300 : 0,
-    );
-    closePopover();
+      Platform.OS === 'ios' ? 1000 : 0,
+    ); 
   }
   const showModalDelete = (Items) => {
     setStuffDeleteItem(Items)

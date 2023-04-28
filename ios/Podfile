@@ -4,6 +4,7 @@ require_relative '../node_modules/@react-native-community/cli-platform-ios/nativ
 platform :ios, '12.4'
 install! 'cocoapods', :deterministic_uuids => false
 
+
 target 'STT' do
   config = use_native_modules!
 
@@ -25,7 +26,6 @@ target 'STT' do
     # An absolute path to your application root.
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
-  pod 'react-native-camera', :path => '../node_modules/react-native-camera'
   
   target 'STTTests' do
     inherit! :complete
@@ -41,4 +41,8 @@ target 'STT' do
     )
     __apply_Xcode_12_5_M1_post_install_workaround(installer)
   end
+
+
+  permissions_path = '../node_modules/react-native-permissions/ios'
+   pod 'Permission-Camera', :path => "#{permissions_path}/Camera"
 end

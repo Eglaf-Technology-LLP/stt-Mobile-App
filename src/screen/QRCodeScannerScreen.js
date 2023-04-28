@@ -1,7 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { StyleSheet, View, Dimensions, Text, Image, SafeAreaView, Platform, Alert, PermissionsAndroid, Vibration, Linking } from 'react-native';
+import { StyleSheet, View, Dimensions, Text, Image, SafeAreaView, Platform, Alert, PermissionsAndroid, Vibration, Linking  } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { ScrollView } from 'react-native-gesture-handler';
+import {request, PERMISSIONS} from 'react-native-permissions';
+
 // styles
 import MainStyle from '../Style/Styles';
 import axios from "axios";
@@ -18,9 +20,9 @@ import QRCodeScanner from 'react-native-qrcode-scanner';
 import { createQrCodeScanhistory, getQrcodestring, getProductarticleCombination } from '../app/Api/ScanHistoryApi/api';
 import Loader from '../components/Loader';
 // import Geolocation from '@react-native-community/geolocation';
-import Geolocation from 'react-native-geolocation-service';
+// import Geolocation from 'react-native-geolocation-service';
 import NetInfo from "@react-native-community/netinfo";
-import RNAndroidLocationEnabler from 'react-native-android-location-enabler';
+// import RNAndroidLocationEnabler from 'react-native-android-location-enabler';
 import { scanImageUploadFile } from '../app/Api/OtherApi/api'
 import { NetworkInfo } from "react-native-network-info";
 import moment from 'moment';
@@ -87,11 +89,16 @@ const QRCodeScannerScreen = ({ route }) => {
     }, []);
     const getOneTimeLocation = async (mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url, PersonalScanData) => {
         console.log("PersonalProductyId===?>", ProductID)
+        Alert.alert("90 TimeLocation ==> " + mapId);
         const res = await axios.get('https://geolocation-db.com/json/')
+        // Alert.alert("92 line",res ,"success")
         console.log("Praveen=>vxg", res.data)
         if (res.data !== null && res.data !== undefined && res.data !== "") {
+            Alert.alert("95 TimeLocation ==> " + res.data);
             let currentLatitude = `${res.data?.latitude}`;
             let currentLongitude = `${res.data?.longitude}`;
+            Alert.alert("98 currentLatitude ==> " + currentLongitude);
+            Alert.alert("99 currentLongitude ==> " + currentLongitude);
             CreateQrCodeScanhistory(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url, currentLatitude.toString(), currentLongitude.toString(), PersonalScanData)
         }
     }
@@ -278,123 +285,132 @@ const QRCodeScannerScreen = ({ route }) => {
         }
         setofflinehistoryData(temp)
     }
-    const onSuccess = async ({ data, image, type }) => {
-        if (coustomerSetting?.qrCodeScanAction === "vibrate") {
-            setTimeout(() => {
-                Vibration.vibrate()
-            }, 300);
-        }
-        else if (coustomerSetting?.qrCodeScanAction === "beep") {
-            audio.setVolume(1);
-            audio.play(success => {
-                console.log("success-", success)
-                if (success) {
-                } else {
-                }
-            });
-        }
-        else if (coustomerSetting?.qrCodeScanAction === "mute") {
-        }
-        if (data !== null && data !== "" && data !== undefined) {
-            setViewLoading(true)
-            SetopenCamera(false)
-            var regex = /[?&]([^=#]+)=([^&#]*)/g,
-                params = {},
-                match;
-            while ((match = regex.exec(data))) {
-                params[match[1]] = match[2]
-            }
-            const { mapId, render, maptarget } = params
-            let ScanImage = image
-            let Url = data
-            let temp = OfflineScanHistory;
-            let tep = {
-                userID: user?.id,
-                id: uuid.v4(),
-                Url: Url,
-                HistoryName: "URL" + (offlinehistoryData?.length + 1),
-                createdDate: (new Date())
-            }
-            temp.push(tep)
-            await mapDispatchToProps({ OfflineScanHistory: temp })
-            if (isConnected === true && coustomerSetting.isScanUrlOpen === true && mapId !== null && mapId !== undefined && mapId !== "") {
-                setViewLoading(true)
-                SetopenCamera(false)
-                // var regex = /[?&]([^=#]+)=([^&#]*)/g,
-                //     params = {},
-                //     match;
-                // while ((match = regex.exec(data))) {
-                //     params[match[1]] = match[2]
-                // }
-                // const { mapId, render, maptarget, } = params
-                console.log("mapId", mapId)
-                let Qrcodetype = "";
-                let QrcodeCombinationORdetails = "";
-                let Url = data;
-                if (maptarget !== null && maptarget !== undefined && maptarget !== "") {
-                    Qrcodetype = maptarget;
-                }
-                if (render !== null && render !== undefined && render !== "") {
-                    QrcodeCombinationORdetails = render;
-                }
-                if (maptarget === "article") {
-                    if (render === "details") {
-                        let ProductID = mapId;
-                        let combinationID = ""
-                        console.log("146")
-                        setproductID(mapId)
-                        setMapId(mapId)
-                        getOneTimeLocation(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url)
-                    }
-                    else if (render === "Combination") {
-                        setMapId(mapId)
-                        console.log("150")
-                        GetProductarticleCombinations(mapId, mapId, Qrcodetype, QrcodeCombinationORdetails, Url)
-                    }
-                }
-                else if (maptarget === "product") {
-                    setMapId(mapId)
-                    console.log("155")
-                    getProductid(mapId, mapId, Qrcodetype, QrcodeCombinationORdetails, Url)
-                }
-                else if (maptarget === "personal") {
-                    let ProductID = mapId;
-                    let combinationID = ""
-                    setproductID(mapId)
-                    setMapId(mapId)
-                    getProductidPersonal(mapId, mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url)
-
-                }
-                else {
-                    console.log("158")
-                    let ProductID = "";
-                    let combinationID = ""
-                    setMapId(mapId)
-                    setproductID('')
-                    // setViewLoading(false)
-                    getOneTimeLocation(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url)
-                }
-            }
-            else if (isConnected === false || coustomerSetting.isScanUrlOpen === false) {
-                setTimeout(() => {
-                    audio.pause();
-                    Vibration.cancel();
-                }, 300)
-                navigation.push('ScanDetail', { Url, ScanImage, tep })
-                SetopenCamera(true)
-                setViewLoading(false)
-            }
-            // navigation.push('ScanDetail', { Url,ProductID,Qrcodetype,QrcodeCombinationORdetails})
-            // CreateQrCodeScanhistory(ProductID, Qrcodetype, QrcodeCombinationORdetails, Url)
-            // getOneTimeLocation(ProductID, Qrcodetype, QrcodeCombinationORdetails, Url, data1)
-        }
-        else {
-            SetopenCamera(true)
-            setViewLoading(false)
-            Alert.alert("Qr Code Data Empty !")
-            navigation.push('MyHomes')
-        }
+    const onSuccessNew = ({ data, image }) => {
+        request(Platform.OS === 'ios' ? PERMISSIONS.IOS.CAMERA : PERMISSIONS.ANDROID.CAMERA).then((result) => {
+            setPermissionResult(data)
+            console.log(data)
+            alert(data)
+          });
+    
+        
     }
+    // const onSuccess = async ({ data, image, type }) => {
+    //     if (coustomerSetting?.qrCodeScanAction === "vibrate") {
+    //         setTimeout(() => {
+    //             Vibration.vibrate()
+    //         }, 300);
+    //     }
+    //     else if (coustomerSetting?.qrCodeScanAction === "beep") {
+    //         audio.setVolume(1);
+    //         audio.play(success => {
+    //             console.log("success-", success)
+    //             if (success) {
+    //             } else {
+    //             }
+    //         });
+    //     }
+    //     else if (coustomerSetting?.qrCodeScanAction === "mute") {
+    //     }
+    //     if (data !== null && data !== "" && data !== undefined) {
+    //         setViewLoading(true)
+    //         SetopenCamera(false)
+    //         var regex = /[?&]([^=#]+)=([^&#]*)/g,
+    //             params = {},
+    //             match;
+    //         while ((match = regex.exec(data))) {
+    //             params[match[1]] = match[2]
+    //         }
+    //         const { mapId, render, maptarget } = params
+    //         let ScanImage = image
+    //         let Url = data
+    //         let temp = OfflineScanHistory;
+    //         let tep = {
+    //             userID: user?.id,
+    //             id: uuid.v4(),
+    //             Url: Url,
+    //             HistoryName: "URL" + (offlinehistoryData?.length + 1),
+    //             createdDate: (new Date())
+    //         }
+    //         temp.push(tep)
+    //         await mapDispatchToProps({ OfflineScanHistory: temp })
+    //         if (isConnected === true && coustomerSetting.isScanUrlOpen === true && mapId !== null && mapId !== undefined && mapId !== "") {
+    //             setViewLoading(true)
+    //             SetopenCamera(false)
+    //             // var regex = /[?&]([^=#]+)=([^&#]*)/g,
+    //             //     params = {},
+    //             //     match;
+    //             // while ((match = regex.exec(data))) {
+    //             //     params[match[1]] = match[2]
+    //             // }
+    //             // const { mapId, render, maptarget, } = params
+    //             console.log("mapId", mapId)
+    //             let Qrcodetype = "";
+    //             let QrcodeCombinationORdetails = "";
+    //             let Url = data;
+    //             if (maptarget !== null && maptarget !== undefined && maptarget !== "") {
+    //                 Qrcodetype = maptarget;
+    //             }
+    //             if (render !== null && render !== undefined && render !== "") {
+    //                 QrcodeCombinationORdetails = render;
+    //             }
+    //             if (maptarget === "article") {
+    //                 if (render === "details") {
+    //                     let ProductID = mapId;
+    //                     let combinationID = ""
+    //                     console.log("146")
+    //                     setproductID(mapId)
+    //                     setMapId(mapId)
+    //                     getOneTimeLocation(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url)
+    //                 }
+    //                 else if (render === "Combination") {
+    //                     setMapId(mapId)
+    //                     console.log("150")
+    //                     GetProductarticleCombinations(mapId, mapId, Qrcodetype, QrcodeCombinationORdetails, Url)
+    //                 }
+    //             }
+    //             else if (maptarget === "product") {
+    //                 setMapId(mapId)
+    //                 console.log("155")
+    //                 getProductid(mapId, mapId, Qrcodetype, QrcodeCombinationORdetails, Url)
+    //             }
+    //             else if (maptarget === "personal") {
+    //                 let ProductID = mapId;
+    //                 let combinationID = ""
+    //                 setproductID(mapId)
+    //                 setMapId(mapId)
+    //                 getProductidPersonal(mapId, mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url)
+
+    //             }
+    //             else {
+    //                 console.log("158")
+    //                 let ProductID = "";
+    //                 let combinationID = ""
+    //                 setMapId(mapId)
+    //                 setproductID('')
+    //                 // setViewLoading(false)
+    //                 getOneTimeLocation(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url)
+    //             }
+    //         }
+    //         else if (isConnected === false || coustomerSetting.isScanUrlOpen === false) {
+    //             setTimeout(() => {
+    //                 audio.pause();
+    //                 Vibration.cancel();
+    //             }, 300)
+    //             navigation.push('ScanDetail', { Url, ScanImage, tep })
+    //             SetopenCamera(true)
+    //             setViewLoading(false)
+    //         }
+    //         // navigation.push('ScanDetail', { Url,ProductID,Qrcodetype,QrcodeCombinationORdetails})
+    //         // CreateQrCodeScanhistory(ProductID, Qrcodetype, QrcodeCombinationORdetails, Url)
+    //         // getOneTimeLocation(ProductID, Qrcodetype, QrcodeCombinationORdetails, Url, data1)
+    //     }
+    //     else {
+    //         SetopenCamera(true)
+    //         setViewLoading(false)
+    //         Alert.alert("Qr Code Data Empty !")
+    //         navigation.push('MyHomes')
+    //     }
+    // }
     const CreateQrCodeScanhistory = async (mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url, LatitudeObj, LongitudeObj, PersonalScanData) => {
         if (user !== null && user !== "" && user !== undefined) {
             console.log('user=>', user?.id)
@@ -452,9 +468,11 @@ const QRCodeScannerScreen = ({ route }) => {
         }
     }
     const barcodeRecognized = async ({ barcodes, image }) => {
+        Alert.alert("457 line barcodes length " + barcodes.length);
         // barcodes.map(async (Item) => {
         // console.log("Item=>", Item)
         if (barcodes.length > 0) {
+            Alert.alert("461 line barcodes data " + barcodes[0].rawData);
             let data = barcodes[0].rawData
             console.log("Itembarcodes=>", barcodes[0])
             if (coustomerSetting?.qrCodeScanAction === "vibrate") {
@@ -474,6 +492,7 @@ const QRCodeScannerScreen = ({ route }) => {
             else if (coustomerSetting?.qrCodeScanAction === "mute") {
             }
             if (data !== null && data !== "" && data !== undefined) {
+                // Alert.alert("479 Line",data ,"success")
                 setViewLoading(true)
                 SetopenCamera(false)
                 var regex = /[?&]([^=#]+)=([^&#]*)/g,
@@ -509,6 +528,9 @@ const QRCodeScannerScreen = ({ route }) => {
                     if (render !== null && render !== undefined && render !== "") {
                         QrcodeCombinationORdetails = render;
                     }
+                    Alert.alert("517 line barcodes maptarget " + maptarget);
+                    Alert.alert("518 line barcodes render " + render);
+                    Alert.alert("518 line barcodes render " + mapId);
                     if (maptarget === "article") {
                         if (render === "details") {
                             let ProductID = mapId;
@@ -568,10 +590,36 @@ const QRCodeScannerScreen = ({ route }) => {
             }
         }
     }
+
+    const onSuccess = (e) => {
+        Alert.alert(e.data)
+
+
+    };
     return (
         <SafeAreaView style={MainStyle.safeAreaView}>
             <Loader visible={viewLoading} />
-            {openCamera ? (
+            <RNCamera
+                        ref={cameraRef}
+                        style={{
+                            flex: 1,
+                            width: '100%',
+                            height: '100%',
+                        }}
+                        
+                        // barCodeTypes={[RNCamera.Constants.BarCodeType.qr]}
+                        detectedImageInEvent={true}
+                        // googleVisionBarcodeType={RNCamera.Constants.GoogleVisionBarcodeDetection.BarcodeType.QR_CODE}
+                        // googleVisionBarcodeType={RNCamera.Constants.GoogleVisionBarcodeDetection.BarcodeType.ALL}
+                        // onBarCodeRead={(e) => { onSuccess(e) }}
+                        onBarCodeRead={(e) => { onSuccessNew(e) }}
+
+                        // onGoogleVisionBarcodesDetected={(e) => { barcodeRecognized(e) }}
+                        reactivate={false}
+                        captureAudio={false}
+                    >
+                    </RNCamera>
+            {/* {openCamera ? (
                 <View
                     style={{
                         height: ScreenHeight,
@@ -579,6 +627,26 @@ const QRCodeScannerScreen = ({ route }) => {
                         position: 'absolute',
                         zIndex: 1000,
                     }}>
+
+                        {
+                            Platform.OS === "ios" ? 
+                            <QRCodeScanner
+                            onRead={onSuccess}
+                            reactivate={true}
+                            reactivateTimeout={2000}
+                            containerStyle={{
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                             }}
+                            cameraStyle={{
+                                width: '100%',
+                                height: '100%',
+        
+                            }}
+        
+                        />
+                             :
+                        
                     <RNCamera
                         ref={cameraRef}
                         style={{
@@ -586,19 +654,24 @@ const QRCodeScannerScreen = ({ route }) => {
                             width: '100%',
                             height: '100%',
                         }}
+                        
                         // barCodeTypes={[RNCamera.Constants.BarCodeType.qr]}
                         detectedImageInEvent={true}
-                        googleVisionBarcodeType={RNCamera.Constants.GoogleVisionBarcodeDetection.BarcodeType.QR_CODE}
+                        // googleVisionBarcodeType={RNCamera.Constants.GoogleVisionBarcodeDetection.BarcodeType.QR_CODE}
+                        // googleVisionBarcodeType={RNCamera.Constants.GoogleVisionBarcodeDetection.BarcodeType.ALL}
                         // onBarCodeRead={(e) => { onSuccess(e) }}
-                        onGoogleVisionBarcodesDetected={(e) => { barcodeRecognized(e) }}
+                        onBarCodeRead={(e) => { onSuccessNew(e) }}
+
+                        // onGoogleVisionBarcodesDetected={(e) => { barcodeRecognized(e) }}
                         reactivate={false}
                         captureAudio={false}
                     >
                     </RNCamera>
+                    }
                 </View>
             ) : (
                 <></>
-            )}
+            )} */}
             {/* <StatusBar backgroundColor={Color.themeColor} /> */}
             <Height height={50} />
             <MainTabScreen active='camera' />

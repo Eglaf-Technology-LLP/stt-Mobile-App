@@ -70,12 +70,13 @@ const MyReminders = ({ navigation }) => {
   // BottomSheet
   const [visible, setVisible] = useState(false);
   function toggle() {
-    setTimeout(
-      () => {
-        setVisible(visible => !visible);
-      },
-      Platform.OS === 'ios' ? 300 : 0,
-    );
+    setVisible(visible => !visible);
+    // setTimeout(
+    //   () => {
+    //     setVisible(visible => !visible);
+    //   },
+    //   Platform.OS === 'ios' ? 500 : 0,
+    // );
 
   }
   useEffect(() => {
@@ -418,7 +419,21 @@ const MyReminders = ({ navigation }) => {
                     />
                     <Text style={styles.filter1}>By Date</Text>
                   </TouchableOpacity>
-                  <TouchableOpacity style={styles.alignItems} onPress={() => { toggle(); closePopover(); }}>
+                  <TouchableOpacity style={styles.alignItems} onPress={() => {
+                    setTimeout(
+                      () => {
+                        closePopover();
+                      },
+                      Platform.OS === 'ios' ? 300 : 0,
+                    );
+                    setTimeout(
+                      () => {
+                        toggle();
+                      },
+                      Platform.OS === 'ios' ? 1000 : 0,
+                    ); 
+                   
+                  }}>
                     <AntDesign name={'copy1'} size={20} color={Color.themeblack} />
                     <Text style={styles.filter1}>Category</Text>
                   </TouchableOpacity>

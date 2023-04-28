@@ -9,7 +9,7 @@ import { List, Badge, Card, Divider, Caption, } from 'react-native-paper';
 // Navigator
 import { useSelector } from 'react-redux';
 import { DrawerContentScrollView, DrawerItem } from '@react-navigation/drawer';
-import {DrawerActions } from '@react-navigation/native';
+import { DrawerActions } from '@react-navigation/native';
 
 // icons
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -69,22 +69,6 @@ const DrawerContent = ({ props, route, }) => {
               <Caption numberOfLines={1}>{user?.email}</Caption>
             </View>
           </View>
-          <Divider />
-          <List.Section style={styles.ml10}>
-            <List.Item
-              title="Scanner 1"
-              titleStyle={styles.NewTitle}
-              left={props => (
-                <List.Icon {...props} icon="plus-circle" color={Color.greenbtn} />
-              )}
-              style={styles.sidebarItem}
-              onPress={() => {
-                navigation.push('Scanner1');
-                //props.navigation.push('AddNew');
-              }}
-            />
-          </List.Section>
-          <Divider />
           <Divider />
           <List.Section style={styles.ml10}>
             <List.Item

@@ -966,15 +966,10 @@ const ScanDetail = ({ route }) => {
                     <View style={styles.imgcontainer}>
                         {ScanImage !== null && ScanImage !== "" && ScanImage !== undefined ?
                             <View style={styles.qrcontainer}>
-                                {/* <Image
-                                    source={{ uri: Platform.OS === 'ios' ? ScanImage : ScanImage }}
-                                    style={styles.qrimage}
-                                /> */}
                                 <Image
                                     source={{
                                         uri: `data:image/jpg;base64,${ScanImage}`
                                     }}
-                                    // supportedOrientations
                                     style={styles.qrimage}
                                 />
                             </View>

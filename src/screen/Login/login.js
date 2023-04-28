@@ -80,12 +80,10 @@ const Login = ({ route }) => {
                     "FCMToken": FCMToken,
                     "Auth0ID": auth0user?.sub
                 };
-                Alert.alert(FCMToken);
                 console.log("LoginModel ->", JSON.stringify(LoginModel))
                 userLogin(JSON.stringify(LoginModel))
                     .then(async (res) => {
                         console.log("Login=>", res.data)
-                        Alert.alert(res?.data?.id);
                         if ((res?.data?.id !== null && res?.data?.id !== undefined && res?.data?.id !== "") ||
                             (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "")) {
                             if (res?.data?.id === null || res?.data?.id === undefined || res?.data?.id === "") {

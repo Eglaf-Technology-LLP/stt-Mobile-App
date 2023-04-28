@@ -69,8 +69,7 @@ import Registration from '../screen/Registration';
 import UpgradetoPremium from '../screen/UpgradetoPremium';
 import { Color, Shadow } from '../constants/Constants';
 import PersonalScan_Details from '../screen/PersonalScan_Details';
-import Scanner1 from '../screen/Scanner1';
-import Scanner2 from '../screen/Scanner2';
+
 // navigation
 const Stack = createStackNavigator();
 
@@ -183,8 +182,7 @@ const Alldrawerscreen = ({ navigation }) => {
         { name: 'RelatedProduct', comp: RelatedProduct },
         { name: 'PersonalScan_Details', comp: PersonalScan_Details },
         { name: 'UpgradetoPremium', comp: UpgradetoPremium },
-        { name: 'Scanner1', comp: Scanner1 },
-        { name: 'Scanner2', comp: Scanner2 },
+
 
     ];
     return (

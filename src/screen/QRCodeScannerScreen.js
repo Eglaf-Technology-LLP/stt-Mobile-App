@@ -282,11 +282,14 @@ const QRCodeScannerScreen = ({ route }) => {
         }
         setofflinehistoryData(temp)
     }
-    const onSuccess = async ({ data, image }) => {
+    const onSuccess = async ({ data, image, uri }) => {
         console.log("data===>", data)
         // alert(image)
         if (image) {
             alert("image")
+        }
+        if (uri) {
+            alert("imageUri")
         }
         if (coustomerSetting?.qrCodeScanAction === "vibrate") {
             setTimeout(() => {

@@ -86,19 +86,19 @@ const DrawerContent = ({ props, route, }) => {
           <Divider />
           <List.Section style={styles.ml10}>
             <List.Item
-              title="Add New"
+              title="Scanner 1"
               titleStyle={styles.NewTitle}
               left={props => (
                 <List.Icon {...props} icon="plus-circle" color={Color.greenbtn} />
               )}
               style={styles.sidebarItem}
               onPress={() => {
-                navigation.push('AddNew', { CItem, Subitem, ProductId });
+                navigation.push('AddNew');
                 //props.navigation.push('AddNew');
               }}
             />
           </List.Section>
-          <Divider />
+         
           <List.Section style={styles.ml10}>
             <List.Item
               title="My Wallet"

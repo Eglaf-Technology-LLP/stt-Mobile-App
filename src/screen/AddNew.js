@@ -363,11 +363,13 @@ const AddNew = ({ route }) => {
             const file = await DocumentPicker.pickMultiple({
                 type: [DocumentPicker.types.pdf, DocumentPicker.types.images],
                 copyTo: 'documentDirectory',
+                allowMultiSelection:true
             });
             if (file.length > 0) {
                 let StuffFileTemp = [];
                 for (let index = 0; index < file.length; index++) {
                     const element = file[index];
+                    console.log("Element===>",element)
                     const bitvalue = await RNFS.readFile(element.uri, "base64");
                     let dataModel = {
                         type: element.type,

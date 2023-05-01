@@ -283,9 +283,7 @@ const QRCodeScannerScreen = ({ route }) => {
         setofflinehistoryData(temp)
     }
     const onSuccess = async (data, image) => {
-        console.log("data===>", data)
         console.log("image===>", image)
-        alert("Image", image)
         if (coustomerSetting?.qrCodeScanAction === "vibrate") {
             setTimeout(() => {
                 Vibration.vibrate()
@@ -561,17 +559,20 @@ const QRCodeScannerScreen = ({ route }) => {
     }
     const takePicture = async ({ data }) => {
         console.log("Dateghszdfsj=>", data)
-        alert("Data", data)
-        if (cameraRef.current) {
-            const options = { quality: 0.5, base64: true };
-            const Image = await cameraRef.current.takePictureAsync(options);
-            console.log("data.uri", Image.uri);
-            alert("Image.uri", Image.uri)
-            if (Image) {
-                alert('success')
-                SetopenCamera(false)
-                onSuccess(data, Image.uri)
+        if (coustomerSetting.isScanUrlOpen === false) {
+            if (cameraRef.current) {
+                const options = { quality: 0.5, base64: true, pauseAfterCapture: true };
+                const Image = await cameraRef.current.takePictureAsync(options);
+                console.log("data.uri", Image.uri);
+                if (Image) {
+                    SetopenCamera(false)
+                    setViewLoading(true)
+                    onSuccess(data, Image.uri)
+                }
             }
+        }
+        else {
+            onSuccess(data, "")
         }
     };
     return (
@@ -588,6 +589,7 @@ const QRCodeScannerScreen = ({ route }) => {
                     // detectedImageInEvent={true}
                     // googleVisionBarcodeType={RNCamera.Constants.GoogleVisionBarcodeDetection.BarcodeType.ALL}
                     onBarCodeRead={takePicture}
+
                     ref={cameraRef}
                     // onGoogleVisionBarcodesDetected={(e) => { barcodeRecognized(e) }}
                     captureAudio={false}

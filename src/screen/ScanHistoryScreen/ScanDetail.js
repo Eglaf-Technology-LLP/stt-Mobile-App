@@ -1098,7 +1098,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         height: 200,
         width: 200,
-        transform: [{ rotate: '90deg' }]
+        // transform: [{ rotate: '90deg' }]
     },
     imgcontainer: {
         alignItems: 'center',

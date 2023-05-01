@@ -282,15 +282,10 @@ const QRCodeScannerScreen = ({ route }) => {
         }
         setofflinehistoryData(temp)
     }
-    const onSuccess = async ({ data, image, uri }) => {
+    const onSuccess = async (data, image) => {
         console.log("data===>", data)
-        // alert(image)
-        if (image) {
-            alert("image")
-        }
-        if (uri) {
-            alert("imageUri")
-        }
+        console.log("image===>", image)
+        alert("Image", image)
         if (coustomerSetting?.qrCodeScanAction === "vibrate") {
             setTimeout(() => {
                 Vibration.vibrate()
@@ -546,6 +541,7 @@ const QRCodeScannerScreen = ({ route }) => {
                     }
                 }
                 else if (isConnected === false || coustomerSetting.isScanUrlOpen === false) {
+                    SetopenCamera(false)
                     setTimeout(() => {
                         audio.pause();
                         Vibration.cancel();
@@ -563,6 +559,21 @@ const QRCodeScannerScreen = ({ route }) => {
             }
         }
     }
+    const takePicture = async ({ data }) => {
+        console.log("Dateghszdfsj=>", data)
+        alert("Data", data)
+        if (cameraRef.current) {
+            const options = { quality: 0.5, base64: true };
+            const Image = await cameraRef.current.takePictureAsync(options);
+            console.log("data.uri", Image.uri);
+            alert("Image.uri", Image.uri)
+            if (Image) {
+                alert('success')
+                SetopenCamera(false)
+                onSuccess(data, Image.uri)
+            }
+        }
+    };
     return (
         <SafeAreaView style={MainStyle.safeAreaView}>
             <Loader visible={viewLoading} />
@@ -574,9 +585,9 @@ const QRCodeScannerScreen = ({ route }) => {
                         height: '100%',
                     }}
                     barCodeTypes={[RNCamera.Constants.BarCodeType.qr]}
-                    detectedImageInEvent={true}
+                    // detectedImageInEvent={true}
                     // googleVisionBarcodeType={RNCamera.Constants.GoogleVisionBarcodeDetection.BarcodeType.ALL}
-                    onBarCodeRead={onSuccess}
+                    onBarCodeRead={takePicture}
                     ref={cameraRef}
                     // onGoogleVisionBarcodesDetected={(e) => { barcodeRecognized(e) }}
                     captureAudio={false}

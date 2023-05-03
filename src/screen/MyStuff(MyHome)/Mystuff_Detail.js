@@ -368,11 +368,9 @@ const Mystuff_Detail = ({ route }) => {
         setIsVisible1(true);
     }
     const downloadHistory = (url) => {
-        // console.log('fgbdhgUrl', url)
         let Url = baseURL + url.filePath
-        // console.log("hdgfdskghf", Url)
         const { config, fs } = RNFetchBlob;
-        let PictureDir = fs.dirs.PictureDir;
+        let PictureDir = Platform.OS == 'ios' ? fs.dirs.DocumentDir : fs.dirs.DownloadDir;
         let date = new Date();
         let options = {
             fileCache: true,
@@ -381,23 +379,20 @@ const Mystuff_Detail = ({ route }) => {
                 notification: true,
                 mediaScannable: true,
                 path: PictureDir + "/image_" + url.originalFileName,
-                // + Math.floor(date.getTime() + date.getSeconds() / 2),
-                // description: url.originalFileName,
                 description: "Image",
             },
         };
-        // ToastAndroid.show("Downloading", ToastAndroid.LONG);
         "ios" === Platform.OS ? Toast.show('Downloading', Toast.LONG) : ToastAndroid.show('Downloading', ToastAndroid.LONG);
         config(options)
             .fetch('GET', Url)
             .then((res) => {
                 console.log('res -> ', res);
-                // alert('Report Downloaded Successfully.');
-                // res.path();
                 if (Platform.OS === 'android') {
                     RNFetchBlob.android.addCompleteDownload(res.path, 'application/pdf');
                 }
-                // ToastAndroid.show("DownLoad SuccessFully", ToastAndroid.LONG);
+                else {
+                    RNFetchBlob.ios.previewDocument(res.path)
+                }
                 "ios" === Platform.OS ? Toast.show('DownLoad SuccessFully', Toast.LONG) : ToastAndroid.show('DownLoad SuccessFully', ToastAndroid.LONG);
             });
     }
@@ -565,28 +560,16 @@ const Mystuff_Detail = ({ route }) => {
     };
     const onDownload = async () => {
         try {
-
-            // if (Platform.OS === "android" &&
-            //   !(await hasAndroidPermission())) {
-            //   return;
-            // }
             const { config, fs } = RNFetchBlob;
-            let PictureDir = fs.dirs.DownloadDir;
-            // console.log("PictureDir", fs.dirs)
+            let PictureDir = Platform.OS == 'ios' ? fs.dirs.DocumentDir : fs.dirs.DownloadDir;
             console.log("PictureDir", PictureDir)
             const file_path = PictureDir + `/Qrcode_${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
-
             console.log("file_path", file_path)
             svg.toDataURL((data) => {
-                // console.log("data ", data)
                 fs.createFile(file_path, data, 'base64')
                     .then((rep) => {
                         console.log("rep", rep)
-                        // let savestring = 'QRCode saved to ' + rep ;
-                        // CameraRoll.save(file_path, 'photo')
-                        // ToastAndroid.show("QRCode saved", ToastAndroid.LONG);
                         "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG);
-                        // alert(JSON.stringify(rep));
                     })
                     .catch((error) => {
                         console.log("error-303", JSON.stringify(error))

@@ -1129,7 +1129,7 @@ const Product_Detail = ({ navigation, route }) => {
                       <View style={styles.btncontainer}>
                         <HorizontalButton
                           title={'Save'}
-                          height={85}
+                          height={80}
                           icon={'wallet'}
                           backgroundColor={Color.white}
                           color={Color.themeColor}
@@ -1139,7 +1139,7 @@ const Product_Detail = ({ navigation, route }) => {
                       <View style={styles.btncontainer}>
                         <HorizontalButton
                           title={'Share'}
-                          height={85}
+                          height={80}
                           icon={sharehidePass ? 'share-variant' : 'share-variant'}
                           backgroundColor={sharehidePass ? Color.white : Color.greybtn}
                           color={sharehidePass ? Color.greybtn : Color.white}
@@ -1149,7 +1149,7 @@ const Product_Detail = ({ navigation, route }) => {
                       <View style={styles.btncontainer}>
                         <HorizontalButton
                           title={'Qr Code'}
-                          height={85}
+                          height={80}
                           icon={'qrcode'}
                           backgroundColor={Color.white}
                           color={Color.black}

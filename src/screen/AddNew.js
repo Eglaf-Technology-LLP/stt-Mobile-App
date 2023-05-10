@@ -80,7 +80,6 @@ const AddNew = ({ route }) => {
     const [Url, setURL] = useState(route.params?.ScanURL);
     const [UrlName, setUrlName] = useState(route.params?.UrlName);
     const [Content, setContent] = useState(route.params?.Content);
-    console.log("ScanHistoryID", Url)
     const navigation = useNavigation();
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
     const [CItem, setCItem] = useState('');
@@ -300,7 +299,7 @@ const AddNew = ({ route }) => {
             // compressImageQuality: 0.7,
             includeBase64: true,
         }).then(image => {
-            console.log('hello333');
+            // console.log('hello333', image);
             let temp = [];
             temp.push(image);
             setDataPress('image', temp);
@@ -311,7 +310,7 @@ const AddNew = ({ route }) => {
     const choosePhotoFromLibrary = () => {
         ImagePicker.openPicker({
             multiple: true,
-            // compressImageQuality: 0.5,
+            // compressImageQuality: 0.7,
             mediaType: 'photo',
             includeBase64: true,
         }).then(async images => {
@@ -363,13 +362,13 @@ const AddNew = ({ route }) => {
             const file = await DocumentPicker.pickMultiple({
                 type: [DocumentPicker.types.pdf, DocumentPicker.types.images],
                 copyTo: 'documentDirectory',
-                allowMultiSelection:true
+                allowMultiSelection: true
             });
             if (file.length > 0) {
                 let StuffFileTemp = [];
                 for (let index = 0; index < file.length; index++) {
                     const element = file[index];
-                    console.log("Element===>",element)
+                    console.log("Element===>", element)
                     const bitvalue = await RNFS.readFile(element.uri, "base64");
                     let dataModel = {
                         type: element.type,
@@ -1056,7 +1055,7 @@ const AddNew = ({ route }) => {
                                                                 />
                                                                 : <Image
                                                                     resizeMode='contain'
-                                                                    source={{ uri: Platform.OS === 'ios' ? item.sourceURL : item.path }}
+                                                                    source={{ uri: Platform.OS === 'ios' ? item.sourceURL ? item.sourceURL : item.path : item.path }}
                                                                     style={styles.dealImage}
                                                                 />
                                                             }
@@ -1446,48 +1445,13 @@ const AddNew = ({ route }) => {
                                                                 />
                                                                 : <Image
                                                                     resizeMode='contain'
-                                                                    source={{ uri: Platform.OS === 'ios' ? item.sourceURL : item.path }}
+                                                                    source={{ uri: Platform.OS === 'ios' ? item.sourceURL ? item.sourceURL : item.path : item.path }}
                                                                     style={styles.dealImage}
                                                                 />
                                                             }
-                                                            {/* <Image
-                                                            source={{ uri: Platform.OS === 'ios' ? item.sourceURL : item.path }}
-                                                            style={styles.ProductImage}
-                                                        /> */}
                                                         </View>
-
-                                                    //         <View style={styles.docslide1} key={i}>
-                                                    //             {ProductID !== null && ProductID !== undefined && ProductID !== "" ?
-                                                    //                 <Ripple rippleContainerBorderRadius={100} onPress={() => { DeleteFileUplodFile(item, i) }} style={styles.docslide1deletebtn}>
-                                                    //                     <FontAwesome name="trash" size={20} color={Color.red} />
-                                                    //                 </Ripple>
-                                                    //                 : <Ripple rippleContainerBorderRadius={100} onPress={() => { RemoveFileUplodFile(i) }} style={styles.docslide1deletebtn}>
-                                                    //                     <FontAwesome name="trash" size={20} color={Color.red} />
-                                                    //                 </Ripple>}
-                                                    //             <Image
-                                                    //                 source={require('../assets/Images/pdf.png')}
-                                                    //                 style={styles.ProductImage}
-                                                    //             />
-                                                    //         </View>
                                                 ))
                                             }
-                                            {/* {
-                                                StuffFileUploadPdf.map((item, i) => (
-                                                    <View style={styles.docslide1} key={i}>
-                                                        {ProductID !== null && ProductID !== undefined && ProductID !== "" ?
-                                                            <Ripple rippleContainerBorderRadius={100} onPress={() => { DeleteFileUplodFile(item, i) }} style={styles.docslide1deletebtn}>
-                                                                <FontAwesome name="trash" size={20} color={Color.red} />
-                                                            </Ripple>
-                                                            : <Ripple rippleContainerBorderRadius={100} onPress={() => { RemoveFileUplodFile(i) }} style={styles.docslide1deletebtn}>
-                                                                <FontAwesome name="trash" size={20} color={Color.red} />
-                                                            </Ripple>}
-                                                        <Image
-                                                            source={require('../assets/Images/pdf.png')}
-                                                            style={styles.ProductImage}
-                                                        />
-                                                    </View>
-                                                ))
-                                            } */}
                                         </Swiper>
 
                                     </View>

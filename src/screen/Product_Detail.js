@@ -485,66 +485,101 @@ const Product_Detail = ({ navigation, route }) => {
   const downloadHistory = (url) => {
     console.log('fgbdhgUrl', url)
     let Url = baseURL + url.filePath
-    // console.log("hdgfdskghf", Url)
     const { config, fs } = RNFetchBlob;
-    let PictureDir = fs.dirs.DownloadDir;
+
+    let PictureDir = Platform.OS == 'ios'
+      ? fs.dirs.DocumentDir
+      : fs.dirs.DownloadDir;
     let date = new Date();
-    let options = {
+    // let options = {
+    //   fileCache: true,
+    //   addAndroidDownloads: {
+    //     //Related to the Android only
+    //     useDownloadManager: true,
+    //     notification: true,
+    //     mediaScannable: true,
+    //     path: PictureDir + '/' + url.originalFileName,
+    //     description: url.originalFileName,
+    //   },
+    // };
+    let configfb = {
       fileCache: true,
-      addAndroidDownloads: {
-        //Related to the Android only
-        useDownloadManager: true,
-        notification: true,
-        mediaScannable: true,
-        path: PictureDir + '/' + url.originalFileName,
-        // + Math.floor(date.getTime() + date.getSeconds() / 2),
-        description: url.originalFileName,
+      useDownloadManager: true,
+      notification: true,
+      mediaScannable: true,
+      path: PictureDir + '/' + url.originalFileName,
+      title: url.originalFileName,
+    }
+    const options = Platform.select({
+      ios: {
+        fileCache: true,
+        title: configfb.title,
+        path: configfb.path,
+        // appendExt: 'pdf',
       },
-    };
-    // ToastAndroid.show("Download Successfully", ToastAndroid.LONG);
-    config(options)
-      .fetch('GET', Url)
-      .then((res) => {
-        //Showing alert after successful downloading
-        console.log('res -> ', JSON.stringify(res));
-        // alert('Report Downloaded Successfully.');
-        // ToastAndroid.show("Download Successfully", ToastAndroid.LONG);
-        "ios" === Platform.OS ? Toast.show('Download Successfully', Toast.LONG) : ToastAndroid.show('Download Successfully', ToastAndroid.LONG);
-      });
-  }
-  const downloadHistorydoc = (url) => {
-    console.log('fgbdhgUrlfdgd', url)
-    let Url = baseURL + url.filePath
-    // console.log("hdgfdskghf", Url)
-    const { config, fs } = RNFetchBlob;
-    let PictureDir = fs.dirs.PictureDir;
-    let date = new Date();
-    let options = {
-      fileCache: true,
-      addAndroidDownloads: {
-        useDownloadManager: true,
-        notification: true,
-        mediaScannable: true,
-        path: PictureDir + "/image_" + url.originalFileName,
-        // + Math.floor(date.getTime() + date.getSeconds() / 2),
-        // description: url.originalFileName,
-        description: "Image",
-      },
-    };
-    // ToastAndroid.show("Downloading", ToastAndroid.LONG);
+      android: {
+        addAndroidDownloads: configfb
+      }
+    });
     "ios" === Platform.OS ? Toast.show('Downloading', Toast.LONG) : ToastAndroid.show('Downloading', ToastAndroid.LONG);
     config(options)
       .fetch('GET', Url)
       .then((res) => {
-        console.log('res -> ', res);
-        // alert('Report Downloaded Successfully.');
-        // res.path();
-        if (Platform.OS === 'android') {
-          RNFetchBlob.android.addCompleteDownload(res.path, 'application/pdf');
-        }
-        // ToastAndroid.show("DownLoad SuccessFully", ToastAndroid.LONG);
-        "ios" === Platform.OS ? Toast.show('DownLoad SuccessFully', Toast.LONG) : ToastAndroid.show('DownLoad SuccessFully', ToastAndroid.LONG);
+        console.log('res -> ', JSON.stringify(res));
+        "ios" === Platform.OS ? Toast.show('Download Successfully', Toast.LONG) : ToastAndroid.show('Download Successfully', ToastAndroid.LONG);
       });
+  }
+  const downloadHistorydoc = (url) => {
+    console.log('fgbdhgUrl', url)
+    if (url?.documentPath?.length > 0) {
+      let Url = baseURL + url.documentPath
+      const { config, fs } = RNFetchBlob;
+
+      let PictureDir = Platform.OS == 'ios'
+        ? fs.dirs.DocumentDir
+        : fs.dirs.DownloadDir;
+      let date = new Date();
+      // let options = {
+      //   fileCache: true,
+      //   addAndroidDownloads: {
+      //     //Related to the Android only
+      //     useDownloadManager: true,
+      //     notification: true,
+      //     mediaScannable: true,
+      //     path: PictureDir + '/' + url.originalFileName,
+      //     description: url.originalFileName,
+      //   },
+      // };
+      let configfb = {
+        fileCache: true,
+        useDownloadManager: true,
+        notification: true,
+        mediaScannable: true,
+        path: PictureDir + '/' + url.originalFileName,
+        title: url.originalFileName,
+      }
+      const options = Platform.select({
+        ios: {
+          fileCache: true,
+          title: configfb.title,
+          path: configfb.path,
+          // appendExt: 'pdf',
+        },
+        android: {
+          addAndroidDownloads: configfb
+        }
+      });
+      "ios" === Platform.OS ? Toast.show('Downloading', Toast.LONG) : ToastAndroid.show('Downloading', ToastAndroid.LONG);
+      config(options)
+        .fetch('GET', Url)
+        .then((res) => {
+          console.log('res -> ', JSON.stringify(res));
+          "ios" === Platform.OS ? Toast.show('Download Successfully', Toast.LONG) : ToastAndroid.show('Download Successfully', ToastAndroid.LONG);
+        });
+    }
+    else {
+      "ios" === Platform.OS ? Toast.show('Document not avilable', Toast.LONG) : ToastAndroid.show('Document not avilable', ToastAndroid.LONG);
+    }
   }
   const Certificatedownload = (url) => {
     console.log('fgbdhgUrl', url)
@@ -705,9 +740,6 @@ const Product_Detail = ({ navigation, route }) => {
     return v
 
   }
-  // const onFullScreenChanges = () => {
-
-  // }
   const VideoUrlEntry = (item) => {
     let temp = item
     console.log("temp=>", temp)
@@ -1243,11 +1275,9 @@ const Product_Detail = ({ navigation, route }) => {
                                           <View style={styles.mb10}>
                                             <List.Accordion
                                               title="Know more"
-                                              // style={styles.ExpandSubBox}
                                               style={[styles.ExpandSubBox, { borderColor: index === 0 ? expanded0 === true ? '#888' : Color.black : expanded === true ? '#888' : Color.black }, { borderWidth: index === 0 ? expanded0 === true ? 2 : 0 : expanded === true ? 2 : 0 }]}
                                               expanded={index === 0 ? expanded0 : expanded}
                                               onPress={() => handlePress(index)}
-                                              // titleStyle={styles.ExpandSubTitle}>
                                               titleStyle={[styles.ExpandSubTitle, { color: index === 0 ? expanded0 === true ? '#888' : Color.black : expanded === true ? '#888' : Color.black }]}>
                                               <View style={styles.KnowMoreWraper}>
                                                 <View style={styles.KnowMoreRow}>
@@ -1266,9 +1296,6 @@ const Product_Detail = ({ navigation, route }) => {
                                                               onLoad={() => { setPaused(true) }}
                                                               paused={ispaused}
                                                             />
-                                                            {/* <Image source={{ uri: 'https://i.ytimg.com/vi/iee2TATGMyI/hqdefault.jpg' }} style={styles.dealImage1}/> */}
-                                                            {/* <Video source={{ uri: baseURL + accordionVideotlist?.filePath }} pause={true} /> */}
-
                                                             <Text numberOfLines={2} style={styles.KnowMoreTitleVideo}>
                                                               {accordionVideotlist.originalFileName}
                                                             </Text>
@@ -1281,14 +1308,6 @@ const Product_Detail = ({ navigation, route }) => {
                                                                 color="#FF0000"
                                                               />
                                                             </TouchableOpacity>
-
-                                                            {/* <VideoPlayerModal
-                                                        visible={isGreenWashesModal}
-                                                        backdropOpacity={0.4}
-                                                        isYoutubleLink={VideoUrl.isYouTubeLink}
-                                                        onPressclose={GreenWashesModal}
-                                                        VedioUrl={{ uri: baseURL + VideoUrl?.filePath }}
-                                                      /> */}
                                                           </View>
                                                           :
                                                           <View style={styles.width50}>
@@ -1299,7 +1318,6 @@ const Product_Detail = ({ navigation, route }) => {
                                                             </Text>
                                                             <TouchableOpacity
                                                               style={styles.YoutubeModal}
-                                                              // onPress={() => { GreenWashesModal(), setVideoUrl(accordionVideotlist) }}>
                                                               onPress={() => { GreenWashesModal(), VideoUrlEntry(accordionVideotlist) }}>
                                                               <Ionicons
                                                                 name="ios-logo-youtube"
@@ -1307,17 +1325,6 @@ const Product_Detail = ({ navigation, route }) => {
                                                                 color="#FF0000"
                                                               />
                                                             </TouchableOpacity>
-
-                                                            {/* <VideoPlayerModal
-                                                        visible1={isGreenWashesModal}
-                                                        backdropOpacity={0.4}
-                                                        isYoutubleLink={VideoUrl.isYouTubeLink}
-                                                        onPressclose={GreenWashesModal}
-                                                        videoId={getVideoId(VideoUrl.youTubeLink)}
-                                                        play={playing}
-                                                        onChangeState={onStateChange}
-                                                        onFullScreenChange={status => console.log("Status=>", status)}
-                                                      /> */}
                                                           </View>
                                                       )) : <></>}
 
@@ -1429,19 +1436,23 @@ const Product_Detail = ({ navigation, route }) => {
                                           ProductDetails?.certificateDetail.length > 0 ?
                                             ProductDetails?.certificateDetail.map((certificat) => (
                                               console.log("certificat=.>", certificat),
-                                              <Ripple
-                                                rippleContainerBorderRadius={15}
-                                                style={styles.CertyImgBox}
-                                                onPress={() => { opencertificate(certificat); }}
-                                              >
-                                                <Image
-                                                  source={{ uri: config.contentUrl.concat("", certificat._LogoPath) }}
-                                                  // source={require('../assets/Images/C1.png')}
-                                                  style={styles.CertyImg}
-                                                />
-                                              </Ripple>
+                                              <View style={{ width: '45%', justifyContent: 'center', alignItems: 'center' }}>
+                                                <Ripple
+                                                  rippleContainerBorderRadius={15}
+                                                  style={styles.CertyImgBox}
+                                                  onPress={() => { opencertificate(certificat); }}
+                                                >
+                                                  <Image
+                                                    source={{ uri: config.contentUrl.concat("", certificat._LogoPath) }}
+                                                    // source={require('../assets/Images/C1.png')}
+                                                    style={styles.CertyImg}
+                                                  />
+                                                </Ripple>
+                                                <Text style={styles.KnowMoreTitleVideo}>{certificat?.name}</Text>
+                                              </View>
                                             )) : <></>}
                                       </View>
+
                                     </View>
                                     <Modal isVisible={iscertificate}>
                                       <View style={styles.certificatemodal}>
@@ -1898,13 +1909,14 @@ const Product_Detail = ({ navigation, route }) => {
         <MainTabScreen active='home' />
 
       </SafeAreaView >
-      {VideoUrl.isYouTubeLink === false ? <VideoPlayerModal
-        visible={isGreenWashesModal}
-        backdropOpacity={0.4}
-        isYoutubleLink={VideoUrl.isYouTubeLink}
-        onPressclose={GreenWashesModal}
-        VedioUrl={{ uri: baseURL + VideoUrl?.filePath }}
-      />
+      {VideoUrl.isYouTubeLink === false ?
+        <VideoPlayerModal
+          visible={isGreenWashesModal}
+          backdropOpacity={0.4}
+          isYoutubleLink={VideoUrl.isYouTubeLink}
+          onPressclose={GreenWashesModal}
+          VedioUrl={{ uri: baseURL + VideoUrl?.filePath }}
+        />
         : <VideoPlayerModal
           visible1={isGreenWashesModal}
           backdropOpacity={0.4}
@@ -2079,7 +2091,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   CertyImgBox: {
-    width: '45%',
+    width: '100%',
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: Color.white,

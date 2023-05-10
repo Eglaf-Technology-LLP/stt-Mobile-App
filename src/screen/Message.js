@@ -10,7 +10,8 @@ import {
     TouchableOpacity,
     Linking,
     Platform,
-    ScrollView
+    ScrollView,
+    KeyboardAvoidingView
 } from 'react-native';
 // import { ScrollView } from 'react-native-gesture-handler';
 // Styles
@@ -114,8 +115,8 @@ const Message = ({ route }) => {
                 setModalVisible(!isModalVisible);
             },
             Platform.OS === 'ios' ? 300 : 0,
-          );
-        
+        );
+
     };
     const GetProductDetlis = (ProductIDObj) => {
         console.log("ProductIDObj", ProductIDObj)
@@ -274,7 +275,11 @@ const Message = ({ route }) => {
         // }
     }
     return (
+
         <Provider>
+            {/* <KeyboardAvoidingView
+                // behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+                style={MainStyle.safeAreaView}> */}
             <SafeAreaView style={MainStyle.safeAreaView}>
                 <Loader visible={viewLoading} />
                 <View style={styles.header}>
@@ -406,7 +411,7 @@ const Message = ({ route }) => {
                 <View style={styles.sendmsgcontainer}>
                     <View style={styles.Textbox}>
                         <TextInput
-                            // onTouchStart={() => scrollViewRef.current.scrollToEnd({ animated: true })}
+                            // onTouchStart={() => scrollViewRef.current.scrollToEnd({ animated: false })}
                             multiline={true}
                             placeholder="Enter text here"
                             style={styles.textinput}
@@ -469,7 +474,9 @@ const Message = ({ route }) => {
                 <Height height={50} />
                 <MainTabScreen active='home' />
             </SafeAreaView>
-        </Provider>
+            {/* </KeyboardAvoidingView > */}
+        </Provider >
+
     );
 };
 

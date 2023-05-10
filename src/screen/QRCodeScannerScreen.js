@@ -374,6 +374,7 @@ const QRCodeScannerScreen = ({ route }) => {
                 }
             }
             else if (isConnected === false || coustomerSetting.isScanUrlOpen === false) {
+                // console.log("Praveen upadhyay")
                 setTimeout(() => {
                     audio.pause();
                     Vibration.cancel();

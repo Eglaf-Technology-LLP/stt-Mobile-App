@@ -17,10 +17,10 @@ export const VideoPlayerModal = props => {
   const { visible, onPressclose, videoId, play, onChangeState, VedioUrl, isYoutubleLink, backdropOpacity, visible1, onFullScreenChange } = props;
   const videoPlayer = useRef(null);
   const [duration, setDuration] = useState(0);
-  const [paused, setPaused] = useState(true);
+  const [paused, setPaused] = useState(false);
 
   const [currentTime, setCurrentTime] = useState(0);
-  const [playerState, setPlayerState] = useState(PLAYER_STATES.PAUSED);
+  const [playerState, setPlayerState] = useState(PLAYER_STATES.PLAYING);
   const [isLoading, setIsLoading] = useState(true);
   const [screenType, setScreenType] = useState('cover');
   const [isFullScreen, setIsFullScreen] = useState(false);
@@ -42,11 +42,11 @@ export const VideoPlayerModal = props => {
     videoPlayer?.current.seek(0);
     setCurrentTime(0);
     if (Platform.OS === 'android') {
-      setPlayerState(PLAYER_STATES.PAUSED);
-      setPaused(true);
+      setPlayerState(PLAYER_STATES.PLAYING);
+      setPaused(!paused)
     } else {
       setPlayerState(PLAYER_STATES.PLAYING);
-      setPaused(false);
+      setPaused(!paused)
     }
   };
   const onProgress = (data) => {
@@ -59,7 +59,7 @@ export const VideoPlayerModal = props => {
     setIsLoading(false);
   };
   const onLoadStart = () => setIsLoading(true);
-  const onEnd = () => setPlayerState(PLAYER_STATES.ENDED);
+  const onEnd = () => { setPlayerState(PLAYER_STATES.ENDED); setPaused(!paused) };
   const onSeeking = (currentVideoTime) => setCurrentTime(currentVideoTime);
   //Video Player Section End"
   console.log("isYoutubleLink", isYoutubleLink)
@@ -85,10 +85,21 @@ export const VideoPlayerModal = props => {
           //     isVisible={visible}  >
           visible && VedioUrl ?
             <View style={styles.bgModalNew}>
-              <View style={{
-                width: '100%',
-              }}>
-                <TouchableOpacity style={styles.posclose1} onPress={() => { onPressclose(), Orientation.lockToPortrait(), setIsFullScreen(false) }}>
+              <View
+                style={styles.bgModalInner}
+              // style={{
+              //   width: '100%',
+              // }}
+              >
+                <TouchableOpacity style={styles.posclose1} onPress={() => {
+                  onPressclose();
+                    Orientation.lockToPortrait();
+                    setIsFullScreen(false);
+                    videoPlayer?.current.seek(0);
+                  setCurrentTime(0);
+                  setPaused(false);
+                  setPlayerState(PLAYER_STATES.PLAYING)
+                }}>
                   <AntDesign name="close" size={24} color={Color.white} />
                 </TouchableOpacity>
                 <Video
@@ -121,49 +132,13 @@ export const VideoPlayerModal = props => {
               </View>
             </View>
             : <></>
-          // <View style={styles.bgModalNew}>
-          //   {visible ?
-          //     <View style={[{ marginHorizontal: isFullScreen ? 50 : 0 }]}>
-          //       <TouchableOpacity style={styles.posclose1} onPress={() => { onPressclose; Orientation.lockToPortrait(); }}>
-          //         <AntDesign name="close" size={24} color={Color.white} />
-          //       </TouchableOpacity>
-          //       <Video
-          //         onEnd={onEnd}
-          //         onLoad={onLoad}
-          //         onLoadStart={onLoadStart}
-          //         posterResizeMode={'cover'}
-          //         onProgress={onProgress}
-          //         paused={paused}
-          //         ref={(ref) => (videoPlayer.current = ref)}
-          //         resizeMode={'cover'}
-          //         source={VedioUrl}
-          //         style={styles.backgroundVideo}
-          //       />
-          //       <MediaControls
-          //         isFullScreen={isFullScreen}
-          //         duration={duration}
-          //         isLoading={isLoading}
-          //         progress={currentTime}
-          //         onFullScreen={onFullScreen}
-          //         onPaused={onPaused}
-          //         onReplay={onReplay}
-          //         onSeek={onSeek}
-          //         onSeeking={onSeeking}
-          //         mainColor="#333"
-          //         playerState={playerState}
-          //         style={isFullScreen ? styles.backgroundVideoFullScreen : styles.backgroundVideo}
-          //       // sliderStyle={isFullScreen ? { containerStyle: styles.mediaControls, thumbStyle: {}, trackStyle: {} } : { containerStyle: {}, thumbStyle: {}, trackStyle: {} }}
-          //       />
-          //     </View>
-          //     : <></>}
-          // </View>
           :
           isYoutubleLink === true ?
-            <View style={styles.flex1} >
-              <Modal
-                backdropOpacity={backdropOpacity}
-                isVisible={visible1}>
-                <View style={styles.bgModal}>
+            visible1 ?
+              <View style={styles.bgModal} >
+                <View
+                  style={styles.bgModalInner}
+                >
                   <TouchableOpacity style={styles.posclose1} onPress={onPressclose}>
                     <AntDesign name="close" size={24} color={Color.white} />
                   </TouchableOpacity>
@@ -176,8 +151,8 @@ export const VideoPlayerModal = props => {
                     onFullScreenChange={onFullScreenChange}
                   />
                 </View>
-              </Modal>
-            </View>
+              </View>
+              : <></>
             : <></>
       }
 
@@ -186,14 +161,24 @@ export const VideoPlayerModal = props => {
 };
 const styles = StyleSheet.create({
   bgModal: {
-    backgroundColor: 'transparent',
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    position: 'absolute',
+    zIndex: 99,
+    top: 0,
+    right: 0,
+    left: 0,
+    bottom: 0
+  },
+  bgModalInner: {
+    backgroundColor: 'rgba(0,0,0,0.6)',
     alignItems: 'center',
     overflow: 'hidden',
-    // borderRadius: 10,
+    borderRadius: 10,
     justifyContent: 'center',
-    paddingTop: 10,
-    paddingHorizontal: 6,
-    zIndex: -1,
+    width: "98%",
+    padding: 5
   },
   bgModalNew: {
     // backgroundColor: 'red',

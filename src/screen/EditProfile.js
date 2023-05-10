@@ -479,7 +479,7 @@ const EditProfile = ({ route, navigation }) => {
           <View styles={styles.ColInput}>
             <Text style={styles.labelInput}>Phone Number</Text>
             <TextInput
-              maxLength={10}
+              maxLength={14}
               placeholder="Please Enter Contact Number"
               style={styles.Textbox}
               value={ContactNumber}

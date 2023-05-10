@@ -368,31 +368,54 @@ const Mystuff_Detail = ({ route }) => {
         setIsVisible1(true);
     }
     const downloadHistory = (url) => {
+        console.log('fgbdhgUrl', url)
         let Url = baseURL + url.filePath
         const { config, fs } = RNFetchBlob;
-        let PictureDir = Platform.OS == 'ios' ? fs.dirs.DocumentDir : fs.dirs.DownloadDir;
+        let PictureDir = Platform.OS == 'ios'
+            ? fs.dirs.DocumentDir
+            : fs.dirs.DownloadDir;
         let date = new Date();
-        let options = {
+        // let options = {
+        //   fileCache: true,
+        //   addAndroidDownloads: {
+        //     //Related to the Android only
+        //     useDownloadManager: true,
+        //     notification: true,
+        //     mediaScannable: true,
+        //     path: PictureDir + '/' + url.originalFileName,
+        //     description: url.originalFileName,
+        //   },
+        // };
+        let configfb = {
             fileCache: true,
-            addAndroidDownloads: {
-                useDownloadManager: true,
-                notification: true,
-                mediaScannable: true,
-                path: PictureDir + "/image_" + url.originalFileName,
-                description: "Image",
+            useDownloadManager: true,
+            notification: true,
+            mediaScannable: true,
+            path: PictureDir + '/' + url.fileName,
+            title: url.fileName,
+        }
+        const options = Platform.select({
+            ios: {
+                fileCache: true,
+                title: configfb.title,
+                path: configfb.path,
+                appendExt: 'pdf',
             },
-        };
+            android: {
+                addAndroidDownloads: configfb
+            }
+        });
         "ios" === Platform.OS ? Toast.show('Downloading', Toast.LONG) : ToastAndroid.show('Downloading', ToastAndroid.LONG);
         config(options)
             .fetch('GET', Url)
             .then((res) => {
-                console.log('res -> ', res);
-                if (Platform.OS === 'android') {
-                    RNFetchBlob.android.addCompleteDownload(res.path, 'application/pdf');
-                }
-                else {
-                    RNFetchBlob.ios.previewDocument(res.path)
-                }
+                console.log('res -> ', JSON.stringify(res));
+                // if (Platform.OS === 'android') {
+                //     RNFetchBlob.android.addCompleteDownload(res.path, 'application/pdf');
+                // }
+                // else {
+                //     RNFetchBlob.ios.previewDocument(res.path)
+                // }
                 "ios" === Platform.OS ? Toast.show('DownLoad SuccessFully', Toast.LONG) : ToastAndroid.show('DownLoad SuccessFully', ToastAndroid.LONG);
             });
     }

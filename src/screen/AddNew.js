@@ -2111,6 +2111,7 @@ const styles = StyleSheet.create({
         fontFamily: 'Poppins-Medium',
         paddingTop: 0,
         paddingBottom: 0,
+        height: 46,
         width: '95%',
         color: Color.black,
     },

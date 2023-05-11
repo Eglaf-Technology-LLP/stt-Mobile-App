@@ -591,12 +591,11 @@ const Mystuff_Detail = ({ route }) => {
             svg.toDataURL((data) => {
                 fs.createFile(file_path, data, 'base64')
                     .then((rep) => {
-                        console.log("rep", rep)
+                        console.log('res -> ', JSON.stringify(rep));
                         "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG);
                     })
                     .catch((error) => {
                         console.log("error-303", JSON.stringify(error))
-                        alert(JSON.stringify(error));
                     });
             });
 

@@ -7,6 +7,7 @@ import {
   GetAllPackages,
   AddPackages,
   GetUserPackages,
+  CancelUserPackages,
 } from './constants';
 
 export const addPackages = async (body, userID, Token) => {
@@ -96,6 +97,26 @@ export const checkAddEnabled = async (userID, Token) => {
 export const getUserPackages = async (userID, Token) => {
   var url = baseURL + GetUserPackages;
   //   var url = 'https://a3e0-103-161-98-132.ngrok-free.app/' + GetUserPackages;
+  console.log('StorageApiurl==>', url);
+  const config = {
+    headers: {
+      'Content-Type': 'application/json',
+      userCompanyID: userID,
+      Authorization: 'Bearer ' + Token,
+    },
+  };
+  try {
+    const res = await Axios.get(url, config);
+    return res;
+  } catch (e) {
+    throw e.response;
+  }
+};
+
+export const userPackagescancel = async (userID, Token) => {
+  var url = baseURL + CancelUserPackages + userID;
+  // var url =
+  //   'https://8f06-103-161-98-132.ngrok-free.app/' + CancelUserPackages + userID;
   console.log('StorageApiurl==>', url);
   const config = {
     headers: {

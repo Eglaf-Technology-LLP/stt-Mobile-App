@@ -8,3 +8,5 @@ export const GetAllPackages = 'api/SystemPackage/AppGetAllPackageList';
 export const AddPackages = 'api/UserPackage/AppCreate';
 export const GetUserPackages =
   'api/UserCompany/AppGetUserCompanyDetailWithSystemPackageDetail';
+export const CancelUserPackages =
+  'api/UserPackage/AppUserPackageCancel?UserCompanyId=';

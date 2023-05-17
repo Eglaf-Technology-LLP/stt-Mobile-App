@@ -10,6 +10,7 @@ import {
   SafeAreaView,
   ScrollView,
   ToastAndroid,
+  Alert,
 } from 'react-native';
 import Toast from 'react-native-root-toast';
 // styles
@@ -23,10 +24,14 @@ import {Height} from '../components/Height';
 import BottomSheet from 'reanimated-bottom-sheet';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import {LeftIconButton, TextButton} from '../components/Button';
+import Ripple from 'react-native-material-ripple';
+import {Modal} from 'react-native-paper';
+import AntDesign from 'react-native-vector-icons/AntDesign';
 import {
   getAllPackages,
   addPackages,
   getUserPackages,
+  userPackagescancel,
 } from '../app/Api/PackagesApi/api';
 import {Switch} from 'react-native-paper';
 const UpgradetoPremium = () => {
@@ -53,8 +58,10 @@ const UpgradetoPremium = () => {
   const [selectionismonthly, setSelectionismonthly] = useState(true);
   const [selectionisYearly, setSelectionisYearly] = useState(false);
 
+  const [Cancelvisible, setCancelvisible] = useState(false);
   const [PackageDetailViewLoading, setPackageDetailViewLoading] =
     useState(false);
+  const [CencelViewLoading, setCencelViewLoading] = useState(false);
   const renderContent = () => (
     <View
       style={{
@@ -199,7 +206,7 @@ const UpgradetoPremium = () => {
     });
     return unsubscribe;
   }, []);
-  const GetPackageList = () => {
+  const GetPackageList = async () => {
     if (user?.id !== null && user?.id !== undefined && user?.id !== '') {
       setViewLoading(true);
       getAllPackages(user?.id, auth0Tokeninfo?.accessToken)
@@ -299,9 +306,55 @@ const UpgradetoPremium = () => {
       return 'N/A';
     }
   };
+
+  // const createTwoButtonAlert = () =>
+  //   Alert.alert('Alert Title', 'Are you sure you want to cancel the plan?', [
+  //     {
+  //       text: 'Cancel',
+  //       onPress: () => console.log('Cancel Pressed'),
+  //       style: 'cancel',
+  //     },
+  //     {text: 'OK', onPress: () => console.log('OK Pressed')},
+  //   ]);
+
+  const UserPackagescancel = () => {
+    setCencelViewLoading(true);
+    userPackagescancel(user?.id, auth0Tokeninfo?.accessToken)
+      .then(responce => {
+        console.log('cancel package===', responce?.data);
+        if (responce?.data) {
+          GetPackageList();
+          hideModal();
+          getUsrLoginPackageDetail();
+          setCencelViewLoading(false);
+          'ios' === Platform.OS
+            ? Toast.show('Package cancel successfull', Toast.LONG)
+            : ToastAndroid.show(
+                'Package cancel successfull',
+                ToastAndroid.LONG,
+              );
+        } else {
+          setCencelViewLoading(false);
+        }
+      })
+      .catch(err => {
+        setCencelViewLoading(false);
+        setpackageData(null);
+        console.log('PackageListError', err);
+      });
+  };
+  const hideModal = () => setCancelvisible(false);
+  const containerStyle = {
+    backgroundColor: 'white',
+    marginHorizontal: 10,
+    alignItems: 'center',
+    borderRadius: 10,
+  };
   return (
     <SafeAreaView style={styles.safeAreaView}>
-      <Loader visible={viewLoading || PackageDetailViewLoading} />
+      <Loader
+        visible={viewLoading || PackageDetailViewLoading || CencelViewLoading}
+      />
       <ScrollView style={{flex: 1}}>
         <View style={styles.contantcontainer}>
           <View style={styles.mainoplancontainer}>
@@ -363,6 +416,23 @@ const UpgradetoPremium = () => {
               </Text>
             </View>
           </View>
+          {/* {packageData?.userPackageDetail &&
+          packageData?.userPackageDetail?._id !== null &&
+          packageData?.userPackageDetail?._id !== '' &&
+          packageData?.userPackageDetail?._id !== undefined ? (
+            <TouchableOpacity
+              onPress={() => {
+                // createTwoButtonAlert();
+                setCancelvisible(true);
+              }}>
+              <View style={styles.Cancelplanetitlebtn}>
+                <Text style={styles.planetitlebtntext}>Cancel your plan</Text>
+              </View>
+            </TouchableOpacity>
+          ) : (
+            <></>
+          )} */}
+
           <View style={styles.planetitlebtn}>
             <Text style={styles.planetitlebtntext}>Choose your plan</Text>
           </View>
@@ -576,29 +646,48 @@ const UpgradetoPremium = () => {
                           {bytesToSize(item?.dataStorageCount)}
                         </Text>
                       </Text>
-                      <TouchableOpacity
-                        onPress={() => {
-                          setrenderItemdata(item);
-                          sheetRef.current.snapTo(1);
-                          setPrice(item?.monthlyPrice);
-                        }}
-                        style={[
-                          styles.planboxbtn,
-                          {
-                            backgroundColor:
-                              packageData?.systemPackageDetail?._id ===
-                              item?._id
-                                ? 'black'
-                                : firstboxColor,
-                          },
-                          //   {backgroundColor: firstboxColor},
-                        ]}>
-                        <Text style={[styles.planboxbtntext]}>
-                          {packageData?.systemPackageDetail?._id === item?._id
-                            ? 'continue'
-                            : 'Subscribe'}
-                        </Text>
-                      </TouchableOpacity>
+                      <View style={styles.btnrow}>
+                        <TouchableOpacity
+                          onPress={() => {
+                            setrenderItemdata(item);
+                            sheetRef.current.snapTo(1);
+                            setPrice(item?.monthlyPrice);
+                          }}
+                          style={[
+                            styles.planboxbtn,
+                            {
+                              backgroundColor:
+                                packageData?.systemPackageDetail?._id ===
+                                item?._id
+                                  ? 'black'
+                                  : firstboxColor,
+                            },
+                            //   {backgroundColor: firstboxColor},
+                          ]}>
+                          <Text style={[styles.planboxbtntext]}>
+                            {packageData?.systemPackageDetail?._id === item?._id
+                              ? 'continue'
+                              : 'Subscribe'}
+                          </Text>
+                        </TouchableOpacity>
+                        {packageData?.systemPackageDetail?._id === item?._id ? (
+                          <TouchableOpacity
+                            onPress={() => {
+                              setCancelvisible(true);
+                            }}
+                            style={[
+                              styles.planboxbtn,
+                              {
+                                backgroundColor: 'red',
+                              },
+                              //   {backgroundColor: firstboxColor},
+                            ]}>
+                            <Text style={[styles.planboxbtntext]}>cancel</Text>
+                          </TouchableOpacity>
+                        ) : (
+                          <></>
+                        )}
+                      </View>
                     </View>
                   );
                 })
@@ -649,10 +738,67 @@ const UpgradetoPremium = () => {
         initialSnap={0}
         renderContent={renderContent}
       />
+      <Modal
+        visible={Cancelvisible}
+        onDismiss={hideModal}
+        contentContainerStyle={containerStyle}>
+        <Ripple
+          rippleColor={Color.gray}
+          rippleSize={200}
+          rippleContainerBorderRadius={50}
+          onPress={hideModal}
+          style={styles.closebtn}>
+          <AntDesign name="close" size={19} color={Color.white} />
+        </Ripple>
+        <View style={{alignItems: 'center', paddingVertical: 15}}>
+          <Text
+            style={{
+              textAlign: 'center',
+              fontSize: 20,
+              fontFamily: 'Poppins-Medium',
+            }}>
+            {' '}
+            Are you sure you want to cancel the this plan?
+          </Text>
+
+          <View style={styles.btnrow}>
+            <View style={styles.modalbtn}>
+              <LeftIconButton
+                showLoader={false}
+                title={'Cancel'}
+                color={Color.white}
+                backgroundColor={Color.themepink}
+                onPress={() => {
+                  setCancelvisible(false);
+                }}
+              />
+            </View>
+            <View style={styles.modalbtn}>
+              <LeftIconButton
+                showLoader={false}
+                title={'Ok'}
+                color={Color.white}
+                backgroundColor={Color.themeColor}
+                onPress={() => {
+                  UserPackagescancel();
+                }}
+              />
+            </View>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 };
 const styles = StyleSheet.create({
+  modalbtn: {
+    marginHorizontal: 3,
+    marginVertical: 5,
+  },
+  btnrow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+  },
   mt2: {
     marginTop: 10,
   },
@@ -810,6 +956,15 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontFamily: 'Poppins-SemiBold',
     color: 'white',
+  },
+  Cancelplanetitlebtn: {
+    height: 40,
+    width: '100%',
+    marginVertical: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'red',
+    borderRadius: 3,
   },
   planetitlebtn: {
     height: 40,

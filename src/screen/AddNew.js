@@ -50,6 +50,8 @@ import DatePicker from 'react-native-neat-date-picker';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
 import Swiper from 'react-native-swiper';
 import { Badge, Modal, Button, List } from 'react-native-paper';
+import { getBottomSpace } from 'react-native-iphone-x-helper';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import Ripple from 'react-native-material-ripple';
 import { Popover, usePopover, PopoverController } from 'react-native-modal-popover';
 import SearchHeader from 'react-native-search-header';
@@ -985,11 +987,10 @@ const AddNew = ({ route }) => {
     }
     return (
         <SafeAreaView style={MainStyle.safeAreaView}>
-            <KeyboardAvoidingView
-                keyboardVerticalOffset={Platform.OS == 'android' ? dynamicSize(25) : 0}
-                style={{ flex: 1 }}
-            // behavior={Platform.OS == 'ios' ? 'padding' : 'height'}
-            >
+            <KeyboardAwareScrollView
+                keyboardShouldPersistTaps={'handled'}
+                contentContainerStyle={{ paddingBottom: getBottomSpace() }}>
+                <View style={styles.profileContainer}></View>
                 <Loader visible={viewLoading} />
                 <ScrollView>
                     <View>
@@ -1617,9 +1618,9 @@ const AddNew = ({ route }) => {
                     </View>
                 </BottomSheet>
                 {/* endBottomSheet */}
+            </KeyboardAwareScrollView>
+            <MainTabScreen active='home' />
 
-                <MainTabScreen active='home' />
-            </KeyboardAvoidingView>
         </SafeAreaView>
     );
 };

@@ -72,16 +72,16 @@ const QRCodeScannerScreen = ({ route }) => {
     const backButtonClick = () => {
         navigation.push('MyStuff');
     }
-    useEffect(() => {
-        request(Platform.OS === 'ios' ? PERMISSIONS.IOS.CAMERA : PERMISSIONS.ANDROID.CAMERA).then((result) => {
-        })
-        NetInfo.fetch().then((state) => {
-            setIsConnected(state.isInternetReachable);
-        });
-        NetInfo.addEventListener((state) => {
-            setIsConnected(state.isInternetReachable);
-        });
-    }, []);
+    // useEffect(() => {
+    // //     request(Platform.OS === 'ios' ? PERMISSIONS.IOS.CAMERA : PERMISSIONS.ANDROID.CAMERA).then((result) => {
+    // //     })
+    // //     NetInfo.fetch().then((state) => {
+    // //         setIsConnected(state.isInternetReachable);
+    // //     });
+    // //     NetInfo.addEventListener((state) => {
+    // //         setIsConnected(state.isInternetReachable);
+    // //     });
+    // }, []);
     useEffect(() => {
         offlinescanhistory()
         const unsubscribe = navigation.addListener('focus', () => {

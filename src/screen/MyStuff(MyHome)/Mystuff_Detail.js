@@ -569,20 +569,11 @@ const Mystuff_Detail = ({ route }) => {
         try {
             const { config, fs } = RNFetchBlob;
             let PictureDir = Platform.OS == 'ios' ? fs.dirs.DocumentDir : fs.dirs.DownloadDir;
-            console.log("PictureDir", PictureDir)
             const file_path = PictureDir + `/Qrcode_${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
-            console.log("file_path", file_path)
             svg.toDataURL((data) => {
-                // fs.createFile(file_path, data, 'base64')
-                //     .then((rep) => {
-                //         console.log('res -> ', JSON.stringify(rep));
-                //         "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG);
-                //     })
-                //     .catch((error) => {
-                //         console.log("error-303", JSON.stringify(error))
-                //     });
                 RNFS.writeFile(file_path, data, 'base64')
-                    .then(() => console.log('Image converted to jpg and saved at '));
+                    .then(() =>
+                        "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG));
             });
 
         } catch (error) {

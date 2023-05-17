@@ -36,6 +36,7 @@ import Modal from 'react-native-modal';
 import { List, Surface, Card } from 'react-native-paper';
 import MainTabScreen from '../appnavigation/MainTabScreen';
 import { Height } from '../components/Height';
+import RNFS from 'react-native-fs';
 // Styles
 import MainStyle from '../Style/Styles';
 // Constants
@@ -621,22 +622,39 @@ const Product_Detail = ({ navigation, route }) => {
       "ios" === Platform.OS ? Toast.show('Document not avilable', Toast.LONG) : ToastAndroid.show('Document not avilable', ToastAndroid.LONG);
     }
   }
+  // const onQrcodeDownload = async () => {
+  //   try {
+  //     const { config, fs } = RNFetchBlob;
+  //     let PictureDir = Platform.OS == 'ios' ? fs.dirs.DocumentDir : fs.dirs.DownloadDir;
+  //     const file_path = PictureDir + `/Qrcode_${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
+  //     svgitem.toDataURL((data) => {
+  //       console.log("data ", data)
+  //       fs.createFile(file_path, data, 'base64')
+  //         .then((rep) => {
+  //           console.log('res -> ', JSON.stringify(rep));
+  //           "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG);
+  //           toggleqrdownloadmodal()
+  //         })
+  //         .catch((error) => {
+  //           console.log("error-303", JSON.stringify(error))
+  //         });
+  //     });
+
+  //   } catch (error) {
+  //     console.log("error=", error)
+  //   }
+
+  // }
   const onQrcodeDownload = async () => {
     try {
       const { config, fs } = RNFetchBlob;
       let PictureDir = Platform.OS == 'ios' ? fs.dirs.DocumentDir : fs.dirs.DownloadDir;
       const file_path = PictureDir + `/Qrcode_${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
       svgitem.toDataURL((data) => {
-        console.log("data ", data)
-        fs.createFile(file_path, data, 'base64')
-          .then((rep) => {
-            console.log('res -> ', JSON.stringify(rep));
-            "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG);
-            toggleqrdownloadmodal()
-          })
-          .catch((error) => {
-            console.log("error-303", JSON.stringify(error))
-          });
+        RNFS.writeFile(file_path, data, 'base64')
+          .then(() =>
+            "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG));
+        toggleqrdownloadmodal();
       });
 
     } catch (error) {

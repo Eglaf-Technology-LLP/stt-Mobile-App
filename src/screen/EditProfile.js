@@ -40,6 +40,8 @@ import MainTabScreen from '../appnavigation/MainTabScreen';
 import { Height } from '../components/Height';
 import Pressable from 'react-native/Libraries/Components/Pressable/Pressable';
 import { checkArticleProductSavingCount, checkStorage } from '../app/Api/PackagesApi/api';
+import { getBottomSpace } from 'react-native-iphone-x-helper';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 const data = [
   { label: 'Male', value: 'Male' },
@@ -286,10 +288,9 @@ const EditProfile = ({ route, navigation }) => {
 
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
-      <KeyboardAvoidingView
-        keyboardVerticalOffset={Platform.OS == 'android' ? dynamicSize(25) : 0}
-        style={{ flex: 1 }}
-        behavior={Platform.OS == 'ios' ? 'padding' : 'height'}>
+      <KeyboardAwareScrollView
+        keyboardShouldPersistTaps={'handled'}
+        contentContainerStyle={{ paddingBottom: getBottomSpace() }}>
         <Loader visible={viewLoading} />
         <ScrollView
         // refreshControl={
@@ -519,8 +520,9 @@ const EditProfile = ({ route, navigation }) => {
           </View>
         </ScrollView>
         <Height height={50} />
-        <MainTabScreen active='home' />
-      </KeyboardAvoidingView>
+      </KeyboardAwareScrollView>
+      <MainTabScreen active='home' />
+
     </SafeAreaView>
   );
 };

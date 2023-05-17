@@ -39,6 +39,8 @@ import { deletemystuff, getMystuffByID } from '../app/Api/MyStuffApi/api';
 import { getQrcodestring, getProductarticleCombination } from '../app/Api/ScanHistoryApi/api';
 import Loader from '../components/Loader';
 import { dynamicSize } from '../constants/Responsive';
+import { getBottomSpace } from 'react-native-iphone-x-helper';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 // import {
 //     LeftIconButton,
 //     RoundIconButton,
@@ -280,11 +282,15 @@ const Message = ({ route }) => {
         <Provider>
             <SafeAreaView style={MainStyle.safeAreaView}>
                 <KeyboardAvoidingView
-                    keyboardVerticalOffset={Platform.OS == 'android' ? dynamicSize(25) : 0}
+                    // keyboardVerticalOffset={Platform.OS == 'android' ? dynamicSize(25) : 0}
+                    keyboardVerticalOffset={Platform.select({ ios: 100, android: 500 })}
                     style={{ flex: 1 }}
-                // behavior={Platform.OS == 'ios' ? 'padding' : 'height'}
+                    behavior={Platform.OS == 'ios' ? 'padding' : 'height'}
                 >
-                    <Loader visible={viewLoading} />
+                    {/* <KeyboardAwareScrollView
+                    keyboardShouldPersistTaps={'handled'}
+                    contentContainerStyle={{ paddingBottom: getBottomSpace() }}>
+                    <Loader visible={viewLoading} /> */}
                     <View style={styles.header}>
                         <View style={{ flex: 1 }}>
                             <View style={styles.Left_View}>
@@ -475,8 +481,10 @@ const Message = ({ route }) => {
                         </View>
                     </Modal>
                     <Height height={50} />
-                    <MainTabScreen active='home' />
+                    {/* </KeyboardAwareScrollView> */}
                 </KeyboardAvoidingView>
+                <MainTabScreen active='home' />
+
             </SafeAreaView>
             {/* </KeyboardAvoidingView > */}
         </Provider >
@@ -543,8 +551,8 @@ const styles = StyleSheet.create({
     sendmsgcontainer: {
         flexDirection: 'row',
         alignItems: 'flex-end',
-        marginVertical: 5,
-        backgroundColor: 'transparent'
+        marginVertical: 15,
+        backgroundColor: 'transparent',
     },
     sendiconcontainer: {
         backgroundColor: Color.themeColor,

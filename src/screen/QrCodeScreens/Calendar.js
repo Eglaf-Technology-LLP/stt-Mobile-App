@@ -34,10 +34,13 @@ import { LeftIconButton, TextButton } from '../../components/Button';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
+import RNFS from 'react-native-fs';
 import { getQrcodestrings, qrcodeTypesave, updateqrcodeTypestring, qrcodeTypeUpdate } from '../../app/Api/QrCodeApi/api';
 import { baseURL, frontURL } from '../../../config';
 import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
+import { getBottomSpace } from 'react-native-iphone-x-helper';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 const Calendar = ({ route }) => {
   const { items } = route.params;
@@ -48,7 +51,7 @@ const Calendar = ({ route }) => {
   }
   // CheckBox
   const [toggleCheckBox, setToggleCheckBox] = useState(false);
- 
+
   // end CheckBox
 
   // DatePicker
@@ -366,30 +369,13 @@ const Calendar = ({ route }) => {
 
   const onDownload = async () => {
     try {
-
-      // if (Platform.OS === "android" &&
-      //   !(await hasAndroidPermission())) {
-      //   return;
-      // }
       const { config, fs } = RNFetchBlob;
-      let PictureDir = fs.dirs.DownloadDir;
-      // console.log("PictureDir", fs.dirs)
-      const file_path = PictureDir + `/URL${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
+      let PictureDir = Platform.OS == 'ios' ? fs.dirs.DocumentDir : fs.dirs.DownloadDir;
+      const file_path = PictureDir + `/Qrcode_${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
       svg.toDataURL((data) => {
-        // console.log("data ", data)
-        fs.createFile(file_path, data, 'base64')
-          .then((rep) => {
-            console.log("rep", rep)
-            // let savestring = 'QRCode saved to ' + rep ;
-            // CameraRoll.save(file_path, 'photo')
-            // ToastAndroid.show("QRCode saved", ToastAndroid.LONG);
-            "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG);
-            // alert(JSON.stringify(rep));
-          })
-          .catch((error) => {
-            console.log("error-303", JSON.stringify(error))
-            alert(JSON.stringify(error));
-          });
+        RNFS.writeFile(file_path, data, 'base64')
+          .then(() =>
+            "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG));
       });
 
     } catch (error) {
@@ -399,31 +385,13 @@ const Calendar = ({ route }) => {
   }
   const onitemDownload = async () => {
     try {
-
-      // if (Platform.OS === "android" &&
-      //   !(await hasAndroidPermission())) {
-      //   return;
-      // }
       const { config, fs } = RNFetchBlob;
-      let PictureDir = fs.dirs.DownloadDir;
-      // console.log("PictureDir", fs.dirs)
-      const file_path = PictureDir + `/URL${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
+      let PictureDir = Platform.OS == 'ios' ? fs.dirs.DocumentDir : fs.dirs.DownloadDir;
+      const file_path = PictureDir + `/Qrcode_${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
       svgitem.toDataURL((data) => {
-        // console.log("data ", data)
-        fs.createFile(file_path, data, 'base64')
-          .then((rep) => {
-            console.log("rep", rep)
-            // let savestring = 'QRCode saved to ' + rep ;
-            // CameraRoll.save(file_path, 'photo')
-            // ToastAndroid.show("QRCode saved", ToastAndroid.LONG);
-            "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG);
-            // alert(JSON.stringify(rep));
-          })
-          .catch((error) => {
-            console.log("error-303", JSON.stringify(error))
-            alert(JSON.stringify(error));
-          });
-
+        RNFS.writeFile(file_path, data, 'base64')
+          .then(() =>
+            "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG));
       });
 
     } catch (error) {
@@ -447,61 +415,64 @@ const Calendar = ({ route }) => {
   // End DatePicker
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
-      <ScrollView>
-        <View style={styles.header}>
-          <Ripple
-            style={styles.backarrow}
-            onPress={backButtonClick}>
-            <AntDesign name="arrowleft" size={21} color={Color.black} />
-          </Ripple>
-          <View>
-            <View style={styles.icontext}>
-              <AntDesign name="calendar" size={21} color={Color.black} />
-              <Text style={styles.text}> Calendar</Text>
+      <KeyboardAwareScrollView
+        keyboardShouldPersistTaps={'handled'}
+        contentContainerStyle={{ paddingBottom: getBottomSpace() }}>
+        <ScrollView>
+          <View style={styles.header}>
+            <Ripple
+              style={styles.backarrow}
+              onPress={backButtonClick}>
+              <AntDesign name="arrowleft" size={21} color={Color.black} />
+            </Ripple>
+            <View>
+              <View style={styles.icontext}>
+                <AntDesign name="calendar" size={21} color={Color.black} />
+                <Text style={styles.text}> Calendar</Text>
+              </View>
+            </View>
+            <View style={styles.searchicons}>
+              <TouchableOpacity></TouchableOpacity>
             </View>
           </View>
-          <View style={styles.searchicons}>
-            <TouchableOpacity></TouchableOpacity>
-          </View>
-        </View>
-        <View>
-          <View style={styles.ColInput}>
-            <Text style={styles.labelInput}>QR Code Name</Text>
-            <TextInput
-              placeholder="Enter QR Code Name"
-              style={styles.Textbox}
-              value={QRcodeName}
-              onChange={(e) => { onChangeQrcodename(e) }}
-              maxLength={30}
-            />
-            {QRcodeNameError.length > 0 && <Text style={styles.errorText}>{QRcodeNameError}</Text>}
-            <Text style={{ ...numberoftext, right: 10 }}>{QRcodeName?.length}/30</Text>
-          </View>
-          <View style={styles.ColInput}>
-            <Text style={styles.labelInput}>
-              Enter below the Calendar contents
-            </Text>
-            <TextInput placeholder="Event Name"
-              style={styles.Textbox}
-              value={QRcodeEventName}
-              onChange={(e) => { onChangeEventname(e) }}
-              maxLength={30}
-            />
-            {QRcodeEventNameError.length > 0 && <Text style={styles.errorText}>{QRcodeEventNameError}</Text>}
-            <Text style={{ ...numberoftext, right: 10 }}>{QRcodeEventName?.length}/30</Text>
-            <View>
-              <View style={styles.Textbox1}>
-                <Text style={styles.labelInput}>Start</Text>
-                <TextInput editable={false} value={startDate} />
-                <Ripple
-                  rippleColor={Color.gray}
-                  rippleSize={200}
-                  style={styles.ripple}
-                  onPress={openDatePicker}>
-                  <AntDesign name="calendar" size={18} color={Color.white} />
-                </Ripple>
-              </View>
-              {/* <DatePicker
+          <View>
+            <View style={styles.ColInput}>
+              <Text style={styles.labelInput}>QR Code Name</Text>
+              <TextInput
+                placeholder="Enter QR Code Name"
+                style={styles.Textbox}
+                value={QRcodeName}
+                onChange={(e) => { onChangeQrcodename(e) }}
+                maxLength={30}
+              />
+              {QRcodeNameError.length > 0 && <Text style={styles.errorText}>{QRcodeNameError}</Text>}
+              <Text style={{ ...numberoftext, right: 10 }}>{QRcodeName?.length}/30</Text>
+            </View>
+            <View style={styles.ColInput}>
+              <Text style={styles.labelInput}>
+                Enter below the Calendar contents
+              </Text>
+              <TextInput placeholder="Event Name"
+                style={styles.Textbox}
+                value={QRcodeEventName}
+                onChange={(e) => { onChangeEventname(e) }}
+                maxLength={30}
+              />
+              {QRcodeEventNameError.length > 0 && <Text style={styles.errorText}>{QRcodeEventNameError}</Text>}
+              <Text style={{ ...numberoftext, right: 10 }}>{QRcodeEventName?.length}/30</Text>
+              <View>
+                <View style={styles.Textbox1}>
+                  <Text style={styles.labelInput}>Start</Text>
+                  <TextInput editable={false} value={startDate} />
+                  <Ripple
+                    rippleColor={Color.gray}
+                    rippleSize={200}
+                    style={styles.ripple}
+                    onPress={openDatePicker}>
+                    <AntDesign name="calendar" size={18} color={Color.white} />
+                  </Ripple>
+                </View>
+                {/* <DatePicker
                 isVisible={showDatePicker}
                 mode={'single'}
                 onCancel={onCancel}
@@ -509,29 +480,29 @@ const Calendar = ({ route }) => {
                 maxDate={new Date()}
                 onConfirm={onConfirm}
               /> */}
-              <DateTimePickerModal
-                date={new Date(startDateFinal)}
-                isVisible={showDatePicker}
-                maximumDate={new Date()}
-                mode="date"
-                onCancel={onCancel}
-                // format="DD-MM-YYYY"
-                onConfirm={onConfirm}
-              />
-            </View>
-            <View>
-              <View style={styles.Textbox1}>
-                <Text style={styles.labelInput}>End</Text>
-                <TextInput editable={false} value={endDate} />
-                <Ripple
-                  rippleColor={Color.gray}
-                  rippleSize={200}
-                  style={styles.ripple}
-                  onPress={openDatePickerEnd}>
-                  <AntDesign name="calendar" size={18} color={Color.white} />
-                </Ripple>
+                <DateTimePickerModal
+                  date={new Date(startDateFinal)}
+                  isVisible={showDatePicker}
+                  maximumDate={new Date()}
+                  mode="date"
+                  onCancel={onCancel}
+                  // format="DD-MM-YYYY"
+                  onConfirm={onConfirm}
+                />
               </View>
-              {/* <DatePicker
+              <View>
+                <View style={styles.Textbox1}>
+                  <Text style={styles.labelInput}>End</Text>
+                  <TextInput editable={false} value={endDate} />
+                  <Ripple
+                    rippleColor={Color.gray}
+                    rippleSize={200}
+                    style={styles.ripple}
+                    onPress={openDatePickerEnd}>
+                    <AntDesign name="calendar" size={18} color={Color.white} />
+                  </Ripple>
+                </View>
+                {/* <DatePicker
                 isVisible={showDatePickerEnd}
                 mode={'single'}
                 onCancel={onCancel}
@@ -539,153 +510,155 @@ const Calendar = ({ route }) => {
                 minDate={new Date()}
                 onConfirm={onConfirmEnd}
               /> */}
-              <DateTimePickerModal
-                date={new Date(endDateFinal)}
-                isVisible={showDatePickerEnd}
-                minDate={new Date()}
-                mode="date"
-                onCancel={onCancel}
-                // format="DD-MM-YYYY"
-                onConfirm={onConfirmEnd}
+                <DateTimePickerModal
+                  date={new Date(endDateFinal)}
+                  isVisible={showDatePickerEnd}
+                  minDate={new Date()}
+                  mode="date"
+                  onCancel={onCancel}
+                  // format="DD-MM-YYYY"
+                  onConfirm={onConfirmEnd}
+                />
+              </View>
+              <TextInput placeholder="Location"
+                style={styles.Textbox}
+                value={QrcodeLocation}
+                onChange={(e) => { onChangeLoction(e) }}
+                maxLength={30}
               />
-            </View>
-            <TextInput placeholder="Location"
-              style={styles.Textbox}
-              value={QrcodeLocation}
-              onChange={(e) => { onChangeLoction(e) }}
-              maxLength={30}
-            />
-            {QrcodeLocationError.length > 0 && <Text style={styles.errorText}>{QrcodeLocationError}</Text>}
-            <Text style={{ ...numberoftext, right: 10 }}>{QrcodeLocation?.length}/30</Text>
-            <View style={styles.checkboxcontainer}>
-              {/* <CheckBox
+              {QrcodeLocationError.length > 0 && <Text style={styles.errorText}>{QrcodeLocationError}</Text>}
+              <Text style={{ ...numberoftext, right: 10 }}>{QrcodeLocation?.length}/30</Text>
+              <View style={styles.checkboxcontainer}>
+                {/* <CheckBox
                 disabled={false}
                 value={toggleCheckBox}
                 onValueChange={newValue => setToggleCheckBox(newValue)}
               /> */}
-              <Checkbox.Android
-                status={toggleCheckBox ? 'checked' : 'unchecked'}
-                onPress={() => setToggleCheckBox(!toggleCheckBox)}
-                color={Color.pink}
-              />
-              <Text style={styles.labelInput2}>All Day Event</Text>
-            </View>
-            <View style={styles.textAreaContainer}>
-              <TextInput
-                multiline={true}
-                numberOfLines={4}
-                style={[styles.textArea, { textAlignVertical: 'top' }]}
-                underlineColorAndroid="transparent"
-                placeholder="Event Description"
-                onChange={(e) => { onChangedesctiption(e) }}
-                value={desctiption}
-                maxLength={300}
-              />
-              {desctiptionError.length > 0 && <Text style={{ color: "red" }}>{desctiptionError}</Text>}
-              <Text style={{ ...numberoftext, right: 10 }}>{desctiption?.length}/300</Text>
-            </View>
-          </View>
-          <View style={styles.ColInput1}>
-            {/* {items?._id !== null && items?._id !== undefined && items?._id !== "" ? */}
-            {(Qrcodetypedata?._id !== null && Qrcodetypedata?._id !== undefined) || (items?._id !== null && items?._id !== undefined && items?._id !== "") ?
-              <View style={styles.buttonContainer}>
-                <LeftIconButton
-                  title={'Update QR Code'}
-                  color={Color.white}
-                  backgroundColor={Color.themeColor}
-                  onPress={handleUpdatePress}
-                  showLoader={viewLoading}
+                <Checkbox.Android
+                  status={toggleCheckBox ? 'checked' : 'unchecked'}
+                  onPress={() => setToggleCheckBox(!toggleCheckBox)}
+                  color={Color.pink}
                 />
+                <Text style={styles.labelInput2}>All Day Event</Text>
               </View>
+              <View style={styles.textAreaContainer}>
+                <TextInput
+                  multiline={true}
+                  numberOfLines={4}
+                  style={[styles.textArea, { textAlignVertical: 'top' }]}
+                  underlineColorAndroid="transparent"
+                  placeholder="Event Description"
+                  onChange={(e) => { onChangedesctiption(e) }}
+                  value={desctiption}
+                  maxLength={300}
+                />
+                {desctiptionError.length > 0 && <Text style={{ color: "red" }}>{desctiptionError}</Text>}
+                <Text style={{ ...numberoftext, right: 10 }}>{desctiption?.length}/300</Text>
+              </View>
+            </View>
+            <View style={styles.ColInput1}>
+              {/* {items?._id !== null && items?._id !== undefined && items?._id !== "" ? */}
+              {(Qrcodetypedata?._id !== null && Qrcodetypedata?._id !== undefined) || (items?._id !== null && items?._id !== undefined && items?._id !== "") ?
+                <View style={styles.buttonContainer}>
+                  <LeftIconButton
+                    title={'Update QR Code'}
+                    color={Color.white}
+                    backgroundColor={Color.themeColor}
+                    onPress={handleUpdatePress}
+                    showLoader={viewLoading}
+                  />
+                </View>
 
-              : <View style={styles.buttonContainer}>
-                <LeftIconButton
-                  title={'Create QR Code'}
-                  color={Color.white}
-                  backgroundColor={Color.themeColor}
-                  onPress={handleSubmitPress}
-                  showLoader={viewLoading}
-                />
-              </View>
-            }
-          </View>
-          {
-            (Qrcodetypedata !== null && Qrcodetypedata !== undefined) || (items !== null && items !== undefined && items !== "") ?
-              <View style={styles.bgModal}>
-                <View style={styles.ModalBody}>
-                  <View style={styles.qrbackground}>
-                    {/* <Image
+                : <View style={styles.buttonContainer}>
+                  <LeftIconButton
+                    title={'Create QR Code'}
+                    color={Color.white}
+                    backgroundColor={Color.themeColor}
+                    onPress={handleSubmitPress}
+                    showLoader={viewLoading}
+                  />
+                </View>
+              }
+            </View>
+            {
+              (Qrcodetypedata !== null && Qrcodetypedata !== undefined) || (items !== null && items !== undefined && items !== "") ?
+                <View style={styles.bgModal}>
+                  <View style={styles.ModalBody}>
+                    <View style={styles.qrbackground}>
+                      {/* <Image
                       source={require('../../assets/Images/QRcode.png')}
                       style={styles.QRCodeImage}
                     /> */}
+                      {Qrcodetypedata !== null && Qrcodetypedata !== undefined ?
+                        <QRCode
+                          value={Qrcodetypedata?.codeString}
+                          size={160}
+                          getRef={(ref) => (svg = ref)}
+                        />
+                        : <QRCode
+                          value={items?.codeString}
+                          size={160}
+                          getRef={(ref) => (svgitem = ref)}
+                        />
+                      }
+                    </View>
+                  </View>
+                  <View style={styles.btnrow}>
                     {Qrcodetypedata !== null && Qrcodetypedata !== undefined ?
-                      <QRCode
-                        value={Qrcodetypedata?.codeString}
-                        size={160}
-                        getRef={(ref) => (svg = ref)}
-                      />
-                      : <QRCode
-                        value={items?.codeString}
-                        size={160}
-                        getRef={(ref) => (svgitem = ref)}
-                      />
+                      <>
+                        <View style={styles.buttonContainer3}>
+                          <LeftIconButton
+                            title={'Download'}
+                            icon={'download'}
+                            color={Color.white}
+                            backgroundColor={Color.themepink}
+                            showLoader={false}
+                            onPress={(e) => { onDownload(Qrcodetypedata?.codeString) }}
+                          />
+                        </View>
+                        <View style={styles.buttonContainer3}>
+                          <LeftIconButton
+                            title={'Share'}
+                            icon={'sharealt'}
+                            color={Color.white}
+                            backgroundColor={Color.greybtn}
+                            showLoader={false}
+                            onPress={(e) => { onShare(Qrcodetypedata?.codeString) }}
+                          />
+                        </View>
+                      </>
+                      : <>
+                        <View style={styles.buttonContainer3}>
+                          <LeftIconButton
+                            title={'Download'}
+                            icon={'download'}
+                            color={Color.white}
+                            backgroundColor={Color.themepink}
+                            showLoader={false}
+                            onPress={(e) => { onitemDownload(items?.codeString) }}
+                          />
+                        </View>
+                        <View style={styles.buttonContainer3}>
+                          <LeftIconButton
+                            title={'Share'}
+                            icon={'sharealt'}
+                            color={Color.white}
+                            backgroundColor={Color.greybtn}
+                            showLoader={false}
+                            onPress={(e) => { onShare(items?.codeString) }}
+                          />
+                        </View>
+                      </>
                     }
                   </View>
                 </View>
-                <View style={styles.btnrow}>
-                  {Qrcodetypedata !== null && Qrcodetypedata !== undefined ?
-                    <>
-                      <View style={styles.buttonContainer3}>
-                        <LeftIconButton
-                          title={'Download'}
-                          icon={'download'}
-                          color={Color.white}
-                          backgroundColor={Color.themepink}
-                          showLoader={false}
-                          onPress={(e) => { onDownload(Qrcodetypedata?.codeString) }}
-                        />
-                      </View>
-                      <View style={styles.buttonContainer3}>
-                        <LeftIconButton
-                          title={'Share'}
-                          icon={'sharealt'}
-                          color={Color.white}
-                          backgroundColor={Color.greybtn}
-                          showLoader={false}
-                          onPress={(e) => { onShare(Qrcodetypedata?.codeString) }}
-                        />
-                      </View>
-                    </>
-                    : <>
-                      <View style={styles.buttonContainer3}>
-                        <LeftIconButton
-                          title={'Download'}
-                          icon={'download'}
-                          color={Color.white}
-                          backgroundColor={Color.themepink}
-                          showLoader={false}
-                          onPress={(e) => { onitemDownload(items?.codeString) }}
-                        />
-                      </View>
-                      <View style={styles.buttonContainer3}>
-                        <LeftIconButton
-                          title={'Share'}
-                          icon={'sharealt'}
-                          color={Color.white}
-                          backgroundColor={Color.greybtn}
-                          showLoader={false}
-                          onPress={(e) => { onShare(items?.codeString) }}
-                        />
-                      </View>
-                    </>
-                  }
-                </View>
-              </View>
-              : <></>}
-        </View>
-      </ScrollView>
-      <Height height={50} />
+                : <></>}
+          </View>
+        </ScrollView>
+        <Height height={50} />
+      </KeyboardAwareScrollView>
       <MainTabScreen active='home' />
+
     </SafeAreaView>
   );
 };

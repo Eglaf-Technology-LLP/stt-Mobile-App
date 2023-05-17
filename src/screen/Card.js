@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   StyleSheet,
   View,
@@ -15,21 +15,23 @@ import {
   Platform,
   ToastAndroid,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {ScrollView} from 'react-native-gesture-handler';
-import {useSelector} from 'react-redux';
+import { useNavigation } from '@react-navigation/native';
+import { ScrollView } from 'react-native-gesture-handler';
+import { useSelector } from 'react-redux';
 import Ripple from 'react-native-material-ripple';
 // Constants
-import {Color} from '../constants/Constants';
+import { Color } from '../constants/Constants';
 // components
-import {RightIconButton} from '../components/Button';
+import { RightIconButton } from '../components/Button';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import {TextInput} from 'react-native-paper';
-import {TextInputMask} from 'react-native-masked-text';
+import { TextInput } from 'react-native-paper';
+import { TextInputMask } from 'react-native-masked-text';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import MainStyle from '../Style/Styles';
-import {addPackages} from '../app/Api/PackagesApi/api';
+import { addPackages } from '../app/Api/PackagesApi/api';
 import Toast from 'react-native-root-toast';
+import { getBottomSpace } from 'react-native-iphone-x-helper';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 // create a component
 const CURRENCY = 'GBP';
 let CARD_TOKEN = null;
@@ -70,15 +72,15 @@ function getCreditCardToken(creditCardData) {
     });
 }
 
-const Card = ({route}) => {
-  const {user, auth0Tokeninfo} = useSelector(state => state.userReducer);
+const Card = ({ route }) => {
+  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const [token, setToken] = useState('');
   const [number, setNumber] = React.useState('');
   const [holder, setHolder] = React.useState('');
   const [expiry, setExpiry] = React.useState('');
   const [cvv, setCvv] = React.useState('');
   console.log('item=====->', route.params);
-  const {totalPrice, packageID, Ismonthly} = route.params;
+  const { totalPrice, packageID, Ismonthly } = route.params;
 
   console.log('totalPrice->', totalPrice);
   console.log('packageID->', packageID);
@@ -159,9 +161,9 @@ const Card = ({route}) => {
             'ios' === Platform.OS
               ? Toast.show('Package upgrate successfull', Toast.LONG)
               : ToastAndroid.show(
-                  'Package upgrate successfull',
-                  ToastAndroid.LONG,
-                );
+                'Package upgrate successfull',
+                ToastAndroid.LONG,
+              );
 
             navigation.goBack();
           } else {
@@ -183,114 +185,118 @@ const Card = ({route}) => {
 
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
-      <ScrollView
-        contentContainerStyle={{
-          justifyContent: 'space-between',
-        }}>
-        <View style={styles.container}>
-          <View style={styles.header}>
-            <Ripple
-              onPress={() => {
-                backNaviagte();
-              }}
-              style={styles.backarrow}>
-              <AntDesign name="arrowleft" size={21} color={Color.black} />
-            </Ripple>
+      <KeyboardAwareScrollView
+        keyboardShouldPersistTaps={'handled'}
+        contentContainerStyle={{ paddingBottom: getBottomSpace() }}>
+        <ScrollView
+          contentContainerStyle={{
+            justifyContent: 'space-between',
+          }}>
+          <View style={styles.container}>
+            <View style={styles.header}>
+              <Ripple
+                onPress={() => {
+                  backNaviagte();
+                }}
+                style={styles.backarrow}>
+                <AntDesign name="arrowleft" size={21} color={Color.black} />
+              </Ripple>
 
-            <View style={styles.searchicons}>
-              <TouchableOpacity></TouchableOpacity>
+              <View style={styles.searchicons}>
+                <TouchableOpacity></TouchableOpacity>
+              </View>
             </View>
-          </View>
-          <View style={styles.maincontainer}>
-            <View style={styles.addmaincontainer}>
-              <Text style={styles.headertext}>Card Details : </Text>
-              {/* <Image
+            <View style={styles.maincontainer}>
+              <View style={styles.addmaincontainer}>
+                <Text style={styles.headertext}>Card Details : </Text>
+                {/* <Image
                 // source={require('../assets/Images/icon-256x256.png')}
                 source={require('../assets/Images/stripe-logo-blue.webp')}
                 style={styles.ImgStyle}
               /> */}
-              <View style={styles.textinputcontainer}>
-                <TextInput
-                  mode="flat"
-                  label="CREDIT CARD NUMBER"
-                  value={number}
-                  onChangeText={number => setNumber(number)}
-                  style={styles.textbox}
-                  underlineColor={Color.black}
-                  render={props => (
-                    <TextInputMask {...props} type={'credit-card'} />
-                  )}
-                  maxLength={19}
-                  activeUnderlineColor={Color.themeColor}
-                />
-              </View>
-              <View style={styles.textinputcontainer}>
-                <TextInput
-                  mode="flat"
-                  label="CARD HOLDER NAME"
-                  value={holder}
-                  onChangeText={holder => setHolder(holder)}
-                  style={styles.textbox}
-                  underlineColor={Color.black}
-                  activeUnderlineColor={Color.themeColor}
-                />
-              </View>
-              <View style={styles.suncontainer}>
-                <View style={styles.textinputcontainer2}>
+                <View style={styles.textinputcontainer}>
                   <TextInput
                     mode="flat"
-                    label="EXPIRY"
-                    value={expiry}
-                    mask="00/00"
-                    placeholder="MM/YY"
+                    label="CREDIT CARD NUMBER"
+                    value={number}
+                    onChangeText={number => setNumber(number)}
+                    style={styles.textbox}
+                    underlineColor={Color.black}
                     render={props => (
-                      <TextInputMask
-                        {...props}
-                        type={'datetime'}
-                        options={{
-                          format: 'MM/YY',
-                        }}
-                      />
+                      <TextInputMask {...props} type={'credit-card'} />
                     )}
-                    maxLength={5}
-                    onChangeText={expiry => setExpiry(expiry)}
+                    maxLength={19}
+                    activeUnderlineColor={Color.themeColor}
+                  />
+                </View>
+                <View style={styles.textinputcontainer}>
+                  <TextInput
+                    mode="flat"
+                    label="CARD HOLDER NAME"
+                    value={holder}
+                    onChangeText={holder => setHolder(holder)}
                     style={styles.textbox}
                     underlineColor={Color.black}
                     activeUnderlineColor={Color.themeColor}
                   />
                 </View>
-                <View style={styles.textinputcontainer2}>
-                  <TextInput
-                    mode="flat"
-                    label="CVV"
-                    value={cvv}
-                    mask="000"
-                    placeholder="000"
-                    maxLength={3}
-                    keyboardType="number-pad"
-                    onChangeText={cvv => setCvv(cvv)}
-                    style={styles.textbox}
-                    underlineColor={Color.black}
-                    activeUnderlineColor={Color.themeColor}
-                  />
+                <View style={styles.suncontainer}>
+                  <View style={styles.textinputcontainer2}>
+                    <TextInput
+                      mode="flat"
+                      label="EXPIRY"
+                      value={expiry}
+                      mask="00/00"
+                      placeholder="MM/YY"
+                      render={props => (
+                        <TextInputMask
+                          {...props}
+                          type={'datetime'}
+                          options={{
+                            format: 'MM/YY',
+                          }}
+                        />
+                      )}
+                      maxLength={5}
+                      onChangeText={expiry => setExpiry(expiry)}
+                      style={styles.textbox}
+                      underlineColor={Color.black}
+                      activeUnderlineColor={Color.themeColor}
+                    />
+                  </View>
+                  <View style={styles.textinputcontainer2}>
+                    <TextInput
+                      mode="flat"
+                      label="CVV"
+                      value={cvv}
+                      mask="000"
+                      placeholder="000"
+                      maxLength={3}
+                      keyboardType="number-pad"
+                      onChangeText={cvv => setCvv(cvv)}
+                      style={styles.textbox}
+                      underlineColor={Color.black}
+                      activeUnderlineColor={Color.themeColor}
+                    />
+                  </View>
                 </View>
               </View>
             </View>
           </View>
-        </View>
-        <View style={styles.buttonContainer}>
-          {loading ? (
-            <ActivityIndicator />
-          ) : (
-            <RightIconButton
-              title={'Pay' + ' ( £ ' + totalPrice + ' )'}
-              color={'white'}
-              backgroundColor={Color.themeColor}
-              onPress={onSubmit}
-            />
-          )}
-        </View>
-      </ScrollView>
+          <View style={styles.buttonContainer}>
+            {loading ? (
+              <ActivityIndicator />
+            ) : (
+              <RightIconButton
+                title={'Pay' + ' ( £ ' + totalPrice + ' )'}
+                color={'white'}
+                backgroundColor={Color.themeColor}
+                onPress={onSubmit}
+              />
+            )}
+          </View>
+        </ScrollView>
+      </KeyboardAwareScrollView>
     </SafeAreaView>
   );
 };

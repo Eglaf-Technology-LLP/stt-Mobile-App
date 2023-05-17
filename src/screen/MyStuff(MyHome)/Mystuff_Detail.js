@@ -60,6 +60,7 @@ import ImageView from "react-native-image-viewing";
 import { baseURL } from "../../../config";
 import QRCode from 'react-native-qrcode-svg';
 // import RNFetchBlob from 'rn-fetch-blob';
+import RNFS from 'react-native-fs';
 import { getQrcodestrings } from "../../app/Api/QrCodeApi/api";
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
@@ -375,17 +376,6 @@ const Mystuff_Detail = ({ route }) => {
             ? fs.dirs.DocumentDir
             : fs.dirs.DownloadDir;
         let date = new Date();
-        // let options = {
-        //   fileCache: true,
-        //   addAndroidDownloads: {
-        //     //Related to the Android only
-        //     useDownloadManager: true,
-        //     notification: true,
-        //     mediaScannable: true,
-        //     path: PictureDir + '/' + url.originalFileName,
-        //     description: url.originalFileName,
-        //   },
-        // };
         let configfb = {
             fileCache: true,
             useDownloadManager: true,
@@ -410,12 +400,6 @@ const Mystuff_Detail = ({ route }) => {
             .fetch('GET', Url)
             .then((res) => {
                 console.log('res -> ', JSON.stringify(res));
-                // if (Platform.OS === 'android') {
-                //     RNFetchBlob.android.addCompleteDownload(res.path, 'application/pdf');
-                // }
-                // else {
-                //     RNFetchBlob.ios.previewDocument(res.path)
-                // }
                 "ios" === Platform.OS ? Toast.show('DownLoad SuccessFully', Toast.LONG) : ToastAndroid.show('DownLoad SuccessFully', ToastAndroid.LONG);
             });
     }
@@ -589,14 +573,16 @@ const Mystuff_Detail = ({ route }) => {
             const file_path = PictureDir + `/Qrcode_${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
             console.log("file_path", file_path)
             svg.toDataURL((data) => {
-                fs.createFile(file_path, data, 'base64')
-                    .then((rep) => {
-                        console.log('res -> ', JSON.stringify(rep));
-                        "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG);
-                    })
-                    .catch((error) => {
-                        console.log("error-303", JSON.stringify(error))
-                    });
+                // fs.createFile(file_path, data, 'base64')
+                //     .then((rep) => {
+                //         console.log('res -> ', JSON.stringify(rep));
+                //         "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG);
+                //     })
+                //     .catch((error) => {
+                //         console.log("error-303", JSON.stringify(error))
+                //     });
+                RNFS.writeFile(file_path, data, 'base64')
+                    .then(() => console.log('Image converted to jpg and saved at '));
             });
 
         } catch (error) {

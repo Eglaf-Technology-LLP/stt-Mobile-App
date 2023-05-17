@@ -38,6 +38,7 @@ import { baseURL } from "../../config";
 import { deletemystuff, getMystuffByID } from '../app/Api/MyStuffApi/api';
 import { getQrcodestring, getProductarticleCombination } from '../app/Api/ScanHistoryApi/api';
 import Loader from '../components/Loader';
+import { dynamicSize } from '../constants/Responsive';
 // import {
 //     LeftIconButton,
 //     RoundIconButton,
@@ -277,202 +278,205 @@ const Message = ({ route }) => {
     return (
 
         <Provider>
-            {/* <KeyboardAvoidingView
-                // behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-                style={MainStyle.safeAreaView}> */}
             <SafeAreaView style={MainStyle.safeAreaView}>
-                <Loader visible={viewLoading} />
-                <View style={styles.header}>
-                    <View style={{ flex: 1 }}>
-                        <View style={styles.Left_View}>
-                            <Ripple
-                                onPress={backButtonClick}
-                                rippleContainerBorderRadius={50}
-                                style={styles.backarrow}
-                            >
-                                <AntDesign name="arrowleft" size={21} color="black" />
-                            </Ripple>
-                            {
-                                Productchat?.toUserCompanyDetail?.profilePicture ?
-                                    <Image
-                                        source={{ uri: baseURL + Productchat?.toUserCompanyDetail?.profilePicture }}
-                                        style={styles.ProfileImg}
-                                    />
-                                    : <Image
-                                        source={require('../assets/Images/Profile.png')}
-                                        style={styles.ProfileImg}
-                                    />
-                            }
-                            <View style={{ flex: 1 }}>
-                                <Text numberOfLines={2} style={styles.ContentTitle}>
-                                    {Productchat?.toUserCompanyDetail?.name}
-                                </Text>
-                                {/* <Text style={styles.onlinetext}>
+                <KeyboardAvoidingView
+                    keyboardVerticalOffset={Platform.OS == 'android' ? dynamicSize(25) : 0}
+                    style={{ flex: 1 }}
+                // behavior={Platform.OS == 'ios' ? 'padding' : 'height'}
+                >
+                    <Loader visible={viewLoading} />
+                    <View style={styles.header}>
+                        <View style={{ flex: 1 }}>
+                            <View style={styles.Left_View}>
+                                <Ripple
+                                    onPress={backButtonClick}
+                                    rippleContainerBorderRadius={50}
+                                    style={styles.backarrow}
+                                >
+                                    <AntDesign name="arrowleft" size={21} color="black" />
+                                </Ripple>
+                                {
+                                    Productchat?.toUserCompanyDetail?.profilePicture ?
+                                        <Image
+                                            source={{ uri: baseURL + Productchat?.toUserCompanyDetail?.profilePicture }}
+                                            style={styles.ProfileImg}
+                                        />
+                                        : <Image
+                                            source={require('../assets/Images/Profile.png')}
+                                            style={styles.ProfileImg}
+                                        />
+                                }
+                                <View style={{ flex: 1 }}>
+                                    <Text numberOfLines={2} style={styles.ContentTitle}>
+                                        {Productchat?.toUserCompanyDetail?.name}
+                                    </Text>
+                                    {/* <Text style={styles.onlinetext}>
                             </Text> */}
+                                </View>
                             </View>
                         </View>
+                        <View style={styles.Right_View}>
+                            <Ripple
+                                rippleContainerBorderRadius={50}
+                                ref={touchableRef}
+                                onPress={openPopover}
+                                style={styles.Width2}>
+                                <Entypo name="dots-three-vertical" size={24} color="black" />
+                            </Ripple>
+                        </View>
+                        <View>
+                            <Popover
+                                contentStyle={styles.content}
+                                arrowStyle={styles.arrow}
+                                placement="bottom"
+                                backgroundStyle={styles.background}
+                                onClose={closePopover}
+                                visible={popoverVisible}
+                                fromRect={popoverAnchorRect}
+                                supportedOrientations={['portrait', 'landscape']}>
+
+                                <View style={styles.flex5}>
+                                    <TouchableOpacity style={styles.iconcontainer}
+                                        onPress={() => {
+
+                                            // infopage(targetID);
+                                            // toggleModal()
+                                            GetProductDetlis(targetID)
+                                        }}>
+                                        <AntDesign name="infocirlce" size={18} color={Color.black} />
+                                        <Text style={[styles.text, { color: Color.black },]}>Info</Text>
+                                    </TouchableOpacity>
+                                    <TouchableOpacity style={styles.iconcontainer}
+                                        onPress={() => {
+                                            closePopover();
+                                            ClearChat(clearchat.roomID);
+                                        }}>
+                                        <AntDesign name="message1" size={18} color={Color.black} />
+                                        <Text style={[styles.text, { color: Color.black },]}>Clear Chat</Text>
+                                    </TouchableOpacity>
+                                </View>
+                            </Popover>
+                        </View>
                     </View>
-                    <View style={styles.Right_View}>
-                        <Ripple
-                            rippleContainerBorderRadius={50}
-                            ref={touchableRef}
-                            onPress={openPopover}
-                            style={styles.Width2}>
-                            <Entypo name="dots-three-vertical" size={24} color="black" />
+                    <ScrollView
+                        ref={scrollViewRef}
+                        onContentSizeChange={() => scrollViewRef.current.scrollToEnd({ animated: false })}
+                    >
+                        {Allchatmessage.length > 0 ?
+                            Allchatmessage.map((item, i) => (
+                                <View key={i}>
+                                    <View style={styles.aligncenter}>
+                                    </View>
+                                    {
+                                        item.fromUserCompanyId !== user?.id ?
+                                            <View style={styles.alignstart}>
+                                                <View style={styles.leftMessage} >
+                                                    {((item.description.split('.co').length - 1) > 0 || (item.description.split('http').length - 1) > 0 || (item.description.split('www.').length - 1) > 0) ?
+                                                        <Text style={styles.msgfontsize}
+                                                            onPress={() => { handelurl(item.description) }} >
+                                                            {item.description}
+                                                        </Text>
+                                                        :
+                                                        <Text style={styles.msgfontsize} selectable>
+                                                            {item.description}
+                                                        </Text>
+
+                                                    }
+                                                </View>
+                                                <Text style={styles.msgtime}> {moment(item.createdDate).format('hh:mm A')}</Text>
+                                            </View>
+                                            :
+                                            <View style={styles.alignend}>
+                                                <View style={styles.rightMessage}>
+                                                    {/* } {(item.description.split('.co').length - 1) === 0 */}
+                                                    {((item.description.split('.co').length - 1) > 0 || (item.description.split('http').length - 1) > 0 || (item.description.split('www.').length - 1) > 0) ?
+                                                        <Text style={[styles.msgfontsizeright, {}]}
+                                                            onPress={() => { handelurl(item.description) }} >
+                                                            {item.description}
+                                                        </Text>
+                                                        :
+                                                        <Text style={styles.msgfontsizeright} selectable>
+                                                            {item.description}
+                                                        </Text>
+
+                                                    }
+                                                </View>
+                                                <Text style={styles.msgtime}>{moment(item.createdDate).format('hh:mm A')}</Text>
+                                            </View>
+                                    }
+                                </View>
+                            ))
+                            :
+                            <Text style={styles.emptynotitext}>
+                                You have no new messages
+                            </Text>}
+                    </ScrollView>
+                    <View style={styles.sendmsgcontainer}>
+                        <View style={styles.Textbox}>
+                            <TextInput
+                                // onTouchStart={() => scrollViewRef.current.scrollToEnd({ animated: false })}
+                                multiline={true}
+                                placeholder="Enter text here"
+                                style={styles.textinput}
+                                value={description}
+                                onChange={(e) => {
+                                    setdescription(e.nativeEvent.text)
+                                    setdescriptionError('')
+                                }}
+                            />
+                        </View>
+                        <Ripple style={styles.sendiconcontainer} onPress={sendmessage} rippleContainerBorderRadius={10}>
+                            <Ionicons name="send" size={20} color={Color.white} />
                         </Ripple>
                     </View>
-                    <View>
-                        <Popover
-                            contentStyle={styles.content}
-                            arrowStyle={styles.arrow}
-                            placement="bottom"
-                            backgroundStyle={styles.background}
-                            onClose={closePopover}
-                            visible={popoverVisible}
-                            fromRect={popoverAnchorRect}
-                            supportedOrientations={['portrait', 'landscape']}>
-
-                            <View style={styles.flex5}>
-                                <TouchableOpacity style={styles.iconcontainer}
-                                    onPress={() => {
-
-                                        // infopage(targetID);
-                                        // toggleModal()
-                                        GetProductDetlis(targetID)
-                                    }}>
-                                    <AntDesign name="infocirlce" size={18} color={Color.black} />
-                                    <Text style={[styles.text, { color: Color.black },]}>Info</Text>
-                                </TouchableOpacity>
-                                <TouchableOpacity style={styles.iconcontainer}
-                                    onPress={() => {
-                                        closePopover();
-                                        ClearChat(clearchat.roomID);
-                                    }}>
-                                    <AntDesign name="message1" size={18} color={Color.black} />
-                                    <Text style={[styles.text, { color: Color.black },]}>Clear Chat</Text>
-                                </TouchableOpacity>
-                            </View>
-                        </Popover>
-                    </View>
-                </View>
-                <ScrollView
-                    ref={scrollViewRef}
-                    onContentSizeChange={() => scrollViewRef.current.scrollToEnd({ animated: false })}
-                >
-                    {Allchatmessage.length > 0 ?
-                        Allchatmessage.map((item, i) => (
-                            <View key={i}>
-                                <View style={styles.aligncenter}>
+                    <Modal isVisible={isModalVisible}>
+                        <View style={styles.containerStyle}>
+                            <View style={styles.modalheader}>
+                                <View style={styles.closeicon}>
+                                    <AntDesign
+                                        name="closecircle"
+                                        size={22}
+                                        color={Color.red}
+                                        onPress={toggleModal}
+                                    />
                                 </View>
-                                {
-                                    item.fromUserCompanyId !== user?.id ?
-                                        <View style={styles.alignstart}>
-                                            <View style={styles.leftMessage} >
-                                                {((item.description.split('.co').length - 1) > 0 || (item.description.split('http').length - 1) > 0 || (item.description.split('www.').length - 1) > 0) ?
-                                                    <Text style={styles.msgfontsize}
-                                                        onPress={() => { handelurl(item.description) }} >
-                                                        {item.description}
-                                                    </Text>
-                                                    :
-                                                    <Text style={styles.msgfontsize} selectable>
-                                                        {item.description}
-                                                    </Text>
-
-                                                }
-                                            </View>
-                                            <Text style={styles.msgtime}> {moment(item.createdDate).format('hh:mm A')}</Text>
-                                        </View>
-                                        :
-                                        <View style={styles.alignend}>
-                                            <View style={styles.rightMessage}>
-                                                {/* } {(item.description.split('.co').length - 1) === 0 */}
-                                                {((item.description.split('.co').length - 1) > 0 || (item.description.split('http').length - 1) > 0 || (item.description.split('www.').length - 1) > 0) ?
-                                                    <Text style={[styles.msgfontsizeright, {}]}
-                                                        onPress={() => { handelurl(item.description) }} >
-                                                        {item.description}
-                                                    </Text>
-                                                    :
-                                                    <Text style={styles.msgfontsizeright} selectable>
-                                                        {item.description}
-                                                    </Text>
-
-                                                }
-                                            </View>
-                                            <Text style={styles.msgtime}>{moment(item.createdDate).format('hh:mm A')}</Text>
-                                        </View>
+                            </View>
+                            <View style={styles.modalcontant}>
+                                {ProductDetails?.articleImage.length > 0 ?
+                                    <View style={styles.slide1}>
+                                        <Image
+                                            resizeMode='contain'
+                                            source={{ uri: baseURL + (ProductDetails?.articleImage[0]).filePath }}
+                                            style={styles.dealImage}
+                                        />
+                                    </View>
+                                    :
+                                    <View style={styles.ProductImageContainer}>
+                                        <Image
+                                            resizeMode='contain'
+                                            source={require("../assets/Images/noproduct.jpg")}
+                                            style={styles.dealImage}
+                                        />
+                                    </View>
                                 }
-                            </View>
-                        ))
-                        :
-                        <Text style={styles.emptynotitext}>
-                            You have no new messages
-                        </Text>}
-                </ScrollView>
-                <View style={styles.sendmsgcontainer}>
-                    <View style={styles.Textbox}>
-                        <TextInput
-                            // onTouchStart={() => scrollViewRef.current.scrollToEnd({ animated: false })}
-                            multiline={true}
-                            placeholder="Enter text here"
-                            style={styles.textinput}
-                            value={description}
-                            onChange={(e) => {
-                                setdescription(e.nativeEvent.text)
-                                setdescriptionError('')
-                            }}
-                        />
-                    </View>
-                    <Ripple style={styles.sendiconcontainer} onPress={sendmessage} rippleContainerBorderRadius={10}>
-                        <Ionicons name="send" size={20} color={Color.white} />
-                    </Ripple>
-                </View>
-                <Modal isVisible={isModalVisible}>
-                    <View style={styles.containerStyle}>
-                        <View style={styles.modalheader}>
-                            <View style={styles.closeicon}>
-                                <AntDesign
-                                    name="closecircle"
-                                    size={22}
-                                    color={Color.red}
-                                    onPress={toggleModal}
-                                />
-                            </View>
-                        </View>
-                        <View style={styles.modalcontant}>
-                            {ProductDetails?.articleImage.length > 0 ?
-                                <View style={styles.slide1}>
-                                    <Image
-                                        resizeMode='contain'
-                                        source={{ uri: baseURL + (ProductDetails?.articleImage[0]).filePath }}
-                                        style={styles.dealImage}
+                                <Text style={styles.ContentTitle}>{ProductDetails?.articleName ? ProductDetails?.articleName : "N/A"}</Text>
+                                <View style={styles.buttonContainer3}>
+                                    <LeftIconButton
+                                        // onPress={() => { onOpen(ProductDetails?.oldScanURL) }}
+                                        onPress={() => { onOpen(ProductDetails._id) }}
+                                        showLoader={false}
+                                        title={'Product Details'}
+                                        // icon={'folderopen'}
+                                        color={Color.white}
+                                        backgroundColor={Color.green}
                                     />
                                 </View>
-                                :
-                                <View style={styles.ProductImageContainer}>
-                                    <Image
-                                        resizeMode='contain'
-                                        source={require("../assets/Images/noproduct.jpg")}
-                                        style={styles.dealImage}
-                                    />
-                                </View>
-                            }
-                            <Text style={styles.ContentTitle}>{ProductDetails?.articleName ? ProductDetails?.articleName : "N/A"}</Text>
-                            <View style={styles.buttonContainer3}>
-                                <LeftIconButton
-                                    // onPress={() => { onOpen(ProductDetails?.oldScanURL) }}
-                                    onPress={() => { onOpen(ProductDetails._id) }}
-                                    showLoader={false}
-                                    title={'Product Details'}
-                                    // icon={'folderopen'}
-                                    color={Color.white}
-                                    backgroundColor={Color.green}
-                                />
                             </View>
                         </View>
-                    </View>
-                </Modal>
-                <Height height={50} />
-                <MainTabScreen active='home' />
+                    </Modal>
+                    <Height height={50} />
+                    <MainTabScreen active='home' />
+                </KeyboardAvoidingView>
             </SafeAreaView>
             {/* </KeyboardAvoidingView > */}
         </Provider >

@@ -202,17 +202,6 @@ const EditProfile = ({ route, navigation }) => {
       mediaType: 'photo',
       includeBase64: true,
     }).then(async images => {
-      // const result = [];
-      // for await (const image of images) {
-      //   const img = await ImagePicker.openCropper({
-      //     mediaType: 'photo',
-      //     path: image.path,
-      //     width: 300,
-      //     height: 300,
-      //     data:image.data
-      //   });
-      //   result.push(img.path);
-      // }
       setProfileImage(images);
       setVisible(false)
     }).catch(error => {
@@ -225,9 +214,9 @@ const EditProfile = ({ route, navigation }) => {
     let temp = []
     if (ProfileImage.data !== null && ProfileImage.data !== undefined && ProfileImage.data !== "") {
       let tep = {
-        'path': ProfileImage.path,
-        'sourceURL': ProfileImage.path,
-        'data': ProfileImage.data,
+        'path': ProfileImage?.path,
+        'sourceURL': ProfileImage?.path,
+        'data': ProfileImage?.data,
         'size': ProfileImage?.size
       }
       temp.push(tep)

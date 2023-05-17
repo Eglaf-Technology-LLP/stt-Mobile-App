@@ -283,14 +283,10 @@ const Message = ({ route }) => {
             <SafeAreaView style={MainStyle.safeAreaView}>
                 <KeyboardAvoidingView
                     // keyboardVerticalOffset={Platform.OS == 'android' ? dynamicSize(25) : 0}
-                    keyboardVerticalOffset={Platform.select({ ios: 100, android: 500 })}
+                    keyboardVerticalOffset={Platform.select({ ios: 80, android: 80 })}
                     style={{ flex: 1 }}
                     behavior={Platform.OS == 'ios' ? 'padding' : 'height'}
                 >
-                    {/* <KeyboardAwareScrollView
-                    keyboardShouldPersistTaps={'handled'}
-                    contentContainerStyle={{ paddingBottom: getBottomSpace() }}>
-                    <Loader visible={viewLoading} /> */}
                     <View style={styles.header}>
                         <View style={{ flex: 1 }}>
                             <View style={styles.Left_View}>
@@ -481,12 +477,9 @@ const Message = ({ route }) => {
                         </View>
                     </Modal>
                     <Height height={50} />
-                    {/* </KeyboardAwareScrollView> */}
                 </KeyboardAvoidingView>
                 <MainTabScreen active='home' />
-
             </SafeAreaView>
-            {/* </KeyboardAvoidingView > */}
         </Provider >
 
     );

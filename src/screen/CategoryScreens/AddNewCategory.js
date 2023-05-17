@@ -30,6 +30,8 @@ import { useSelector } from 'react-redux';
 import { checktegory, createCategory } from '../../app/Api/CategoryApi/api';
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
+import { getBottomSpace } from 'react-native-iphone-x-helper';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 const AddNewCategory = ({ route }) => {
   const navigation = useNavigation();
@@ -274,83 +276,87 @@ const AddNewCategory = ({ route }) => {
   }
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
-      <ScrollView>
-        <View>
-          <View style={styles.header}>
-            <Ripple
-              style={styles.backarrow}
-              onPress={backButtonClick}>
-              <AntDesign name="arrowleft" size={21} color="black" />
-            </Ripple>
-            <View>
-              <Text style={styles.icontext}>Add new category</Text>
-            </View>
-            <View style={styles.searchicons}>
-              <TouchableOpacity></TouchableOpacity>
-            </View>
-          </View>
-          <View style={styles.SubContainer}>
-            <View styles={styles.ColInput}>
-
-              <View style={styles.rowtextinput}>
-                <TextInput
-                  maxLength={30}
-                  placeholder="Main Category"
-                  style={styles.categorytextbox}
-                  placeholderTextColor={Color.gray}
-                  value={MainCategory}
-                  onChangeText={(e) => { onChangeMaincategory(e) }}
-                  onPress={MainCategoryError => setMainCategoryError("")}
-                />
-                <Text style={{ textAlign: "right", marginRight: 10, color: Color.red, fontSize: 11, fontFamily: 'Poppins-Medium' }}>{MainCategory.length}/30</Text>
-                {MainCategoryError.length > 0 &&
-                  <Text style={{ color: 'red', marginLeft: 6, fontSize: 11, position: 'absolute', bottom: 2 }}>{MainCategoryError}</Text>}
-
-              </View>
-            </View>
-            <View styles={styles.ColInput}>
-              <View style={styles.row}>
-                <Text style={styles.labelInput}>Sub Category</Text>
-                <TouchableOpacity style={styles.addmancategory} onPress={(e) => { SubCategoryaddClick(e) }}>
-                  <AntDesign name="pluscircle" size={21} color="green" />
-                </TouchableOpacity>
-              </View>
+      <KeyboardAwareScrollView
+        keyboardShouldPersistTaps={'handled'}
+        contentContainerStyle={{ paddingBottom: getBottomSpace() }}>
+        <ScrollView>
+          <View>
+            <View style={styles.header}>
+              <Ripple
+                style={styles.backarrow}
+                onPress={backButtonClick}>
+                <AntDesign name="arrowleft" size={21} color="black" />
+              </Ripple>
               <View>
-                {createSubCategoryUI()}
-                {
-                  isSubcategoryMaltiple === true ?
-                    <Text style={{ color: 'red', marginLeft: 6 }}>{'Sub Category name dublicate'}</Text>
-                    : <></>
-                }
-                {SubCategoryAddtimeError.length > 0 &&
-                  <Text style={{ color: 'red', marginLeft: 6, fontSize: 11, position: 'absolute', bottom: 2 }}>{SubCategoryAddtimeError}</Text>}
+                <Text style={styles.icontext}>Add new category</Text>
               </View>
+              <View style={styles.searchicons}>
+                <TouchableOpacity></TouchableOpacity>
+              </View>
+            </View>
+            <View style={styles.SubContainer}>
+              <View styles={styles.ColInput}>
 
+                <View style={styles.rowtextinput}>
+                  <TextInput
+                    maxLength={30}
+                    placeholder="Main Category"
+                    style={styles.categorytextbox}
+                    placeholderTextColor={Color.gray}
+                    value={MainCategory}
+                    onChangeText={(e) => { onChangeMaincategory(e) }}
+                    onPress={MainCategoryError => setMainCategoryError("")}
+                  />
+                  <Text style={{ textAlign: "right", marginRight: 10, color: Color.red, fontSize: 11, fontFamily: 'Poppins-Medium' }}>{MainCategory.length}/30</Text>
+                  {MainCategoryError.length > 0 &&
+                    <Text style={{ color: 'red', marginLeft: 6, fontSize: 11, position: 'absolute', bottom: 2 }}>{MainCategoryError}</Text>}
+
+                </View>
+              </View>
+              <View styles={styles.ColInput}>
+                <View style={styles.row}>
+                  <Text style={styles.labelInput}>Sub Category</Text>
+                  <TouchableOpacity style={styles.addmancategory} onPress={(e) => { SubCategoryaddClick(e) }}>
+                    <AntDesign name="pluscircle" size={21} color="green" />
+                  </TouchableOpacity>
+                </View>
+                <View>
+                  {createSubCategoryUI()}
+                  {
+                    isSubcategoryMaltiple === true ?
+                      <Text style={{ color: 'red', marginLeft: 6 }}>{'Sub Category name dublicate'}</Text>
+                      : <></>
+                  }
+                  {SubCategoryAddtimeError.length > 0 &&
+                    <Text style={{ color: 'red', marginLeft: 6, fontSize: 11, position: 'absolute', bottom: 2 }}>{SubCategoryAddtimeError}</Text>}
+                </View>
+
+              </View>
             </View>
           </View>
-        </View>
-        <View style={styles.btnrow}>
-          <View style={styles.buttonContainer}>
-            <LeftIconButton
-              showLoader={viewLoading}
-              title={'Save'}
-              color={Color.white}
-              backgroundColor={Color.themeColor}
-              onPress={(e) => { createCategoryvalid() }}
-            />
+          <View style={styles.btnrow}>
+            <View style={styles.buttonContainer}>
+              <LeftIconButton
+                showLoader={viewLoading}
+                title={'Save'}
+                color={Color.white}
+                backgroundColor={Color.themeColor}
+                onPress={(e) => { createCategoryvalid() }}
+              />
+            </View>
+            <View style={styles.buttonContainer}>
+              <LeftIconButton
+                showLoader={false}
+                title={'Cancel'}
+                color={Color.themeColor}
+                backgroundColor={Color.white}
+                onPress={(e) => { GoToCategory() }}
+              />
+            </View>
           </View>
-          <View style={styles.buttonContainer}>
-            <LeftIconButton
-              showLoader={false}
-              title={'Cancel'}
-              color={Color.themeColor}
-              backgroundColor={Color.white}
-              onPress={(e) => { GoToCategory() }}
-            />
-          </View>
-        </View>
-      </ScrollView>
-      <Height height={50} />
+        </ScrollView>
+        <Height height={50} />
+      </KeyboardAwareScrollView>
       <MainTabScreen active='home' />
     </SafeAreaView>
   );

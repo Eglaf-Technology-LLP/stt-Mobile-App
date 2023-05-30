@@ -48,6 +48,7 @@ import { Height } from '../../components/Height';
 import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
 import moment from 'moment';
+import RNFS from 'react-native-fs';
 // import {useClipboard} from '@react-native-community/clipboard';
 
 const MyQRCode = ({ route }) => {
@@ -245,33 +246,17 @@ const MyQRCode = ({ route }) => {
 
   const onitemDownload = async () => {
     try {
-
-      // if (Platform.OS === "android" &&
-      //   !(await hasAndroidPermission())) {
-      //   return;
-      // }
       const { config, fs } = RNFetchBlob;
-      let PictureDir = fs.dirs.DownloadDir;
-      // console.log("PictureDir", fs.dirs)
-      const file_path = PictureDir + `/URL${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
+      let PictureDir = Platform.OS == 'ios' ? fs.dirs.DocumentDir : fs.dirs.DownloadDir;
+      const file_path = PictureDir + `/Qrcode_${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
       svg.toDataURL((data) => {
-        // console.log("data ", data)
-        fs.createFile(file_path, data, 'base64')
-          .then((rep) => {
-            console.log("rep", rep)
-            // let savestring = 'QRCode saved to ' + rep ;
-            // CameraRoll.save(file_path, 'photo')
-            // show("QRCode saved ", ToastAndroid.LONG);
-            "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG);
-            // alert(JSON.stringify(rep));
-          })
-          .catch((error) => {
-            console.log("error-303", JSON.stringify(error))
-            alert(JSON.stringify(error));
-          });
+        RNFS.writeFile(file_path, data, 'base64')
+          .then(() =>
+            "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG));
       });
 
-    } catch (error) {
+    }
+    catch (error) {
       console.log("error=", error)
     }
 

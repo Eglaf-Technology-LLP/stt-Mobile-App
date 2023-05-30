@@ -112,6 +112,7 @@ const MyWallet = ({ navigation }) => {
       setViewLoading(true);
       getWalletProductList(user?.id, auth0Tokeninfo?.accessToken,)
         .then((res) => {
+          console.log("Responce===>", res.data)
           SetIsRefresh(false)
           setViewLoading(false);
           setProductList(res.data);

@@ -34,6 +34,8 @@ import Swiper from 'react-native-swiper';
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
 import { checkArticleProductSavingCount, checkStorage } from '../../app/Api/PackagesApi/api';
+import { getBottomSpace } from 'react-native-iphone-x-helper';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 const ContactandHelp = ({ navigation }) => {
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
@@ -207,223 +209,228 @@ const ContactandHelp = ({ navigation }) => {
   }, []);
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
-      <ScrollView
-        refreshControl={
-          <RefreshControl
-            // enabled={true}
-            refreshing={isRefresh}
-            onRefresh={onRefresh}
-          />
-        }>
-        <View style={styles.header}>
-          <Ripple
-            style={styles.backarrow}
-            onPress={backButtonClick}>
-            <AntDesign name="arrowleft" size={21} color={Color.black} />
-          </Ripple>
-          <View>
-            <Text style={styles.icontext}>Contact and Help</Text>
-          </View>
-          <View style={styles.searchicons}>
-            <TouchableOpacity></TouchableOpacity>
-          </View>
-        </View>
-        <View>
-          <View style={styles.ColInput}>
-            <Text style={styles.labelInput}>
-              STT GmbH
-            </Text>
-          </View>
-          <View style={styles.ColInput}>
-            <Text style={styles.labelInput}>
-              Stenten Berg STr 31
-            </Text>
-          </View>
-          <View style={styles.ColInput}>
-            <Text style={styles.labelInput}>
-              51702 Bergneustadt
-            </Text>
-          </View>
-          <View style={styles.ColInput}>
-            <Text style={styles.labelInput}>
-              Germany
-            </Text>
-          </View>
-          <View style={styles.ColInput}>
-            <Text style={styles.labelInput}>
-              Tel : +49 26311991984
-            </Text>
-          </View>
-          <View style={styles.ColInput}>
-            <Text style={styles.labelInput}>
-              Fax : +49 2631199198
-            </Text>
-          </View>
-          <View style={styles.ColInput}>
-            <Text style={styles.labelInput}>
-              Email : contact@QRcode-stt.com
-            </Text>
-          </View>
-          <Text style={styles.titletext}>Send us instant message</Text>
-          <View style={styles.ColInput}>
-            <Text style={styles.labelInput}>Name</Text>
-            <TextInput
-              placeholder="Enter Name"
-              onChangeText={(e) => { OnchangName(e) }}
-              value={name}
-              style={styles.Textbox}
+      <KeyboardAwareScrollView
+        keyboardShouldPersistTaps={'handled'}
+        contentContainerStyle={{ paddingBottom: getBottomSpace() }}>
+        <ScrollView
+          refreshControl={
+            <RefreshControl
+              // enabled={true}
+              refreshing={isRefresh}
+              onRefresh={onRefresh}
             />
+          }>
+          <View style={styles.header}>
+            <Ripple
+              style={styles.backarrow}
+              onPress={backButtonClick}>
+              <AntDesign name="arrowleft" size={21} color={Color.black} />
+            </Ripple>
+            <View>
+              <Text style={styles.icontext}>Contact and Help</Text>
+            </View>
+            <View style={styles.searchicons}>
+              <TouchableOpacity></TouchableOpacity>
+            </View>
           </View>
-          <View style={styles.ColInput}>
-            <Text style={styles.labelInput}>Email</Text>
-            <TextInput
-              placeholder="Enter Email"
-              onChangeText={(e) => { OnchangEmail(e) }}
-              value={email}
-              style={styles.Textbox} />
-          </View>
-          <View style={styles.ColInput}>
-            <Text style={styles.labelInput}>Subject</Text>
-            <TextInput
-              placeholder="Enter Subject"
-              onChangeText={(e) => { OnchangSubject(e) }}
-              value={subject}
-              style={styles.Textbox} />
-          </View>
-          <View style={styles.ColInput}>
-            <Text style={styles.labelInput}>Comment</Text>
-            <View style={styles.textAreaContainer}>
+          <View>
+            <View style={styles.ColInput}>
+              <Text style={styles.labelInput}>
+                STT GmbH
+              </Text>
+            </View>
+            <View style={styles.ColInput}>
+              <Text style={styles.labelInput}>
+                Stenten Berg STr 31
+              </Text>
+            </View>
+            <View style={styles.ColInput}>
+              <Text style={styles.labelInput}>
+                51702 Bergneustadt
+              </Text>
+            </View>
+            <View style={styles.ColInput}>
+              <Text style={styles.labelInput}>
+                Germany
+              </Text>
+            </View>
+            <View style={styles.ColInput}>
+              <Text style={styles.labelInput}>
+                Tel : +49 26311991984
+              </Text>
+            </View>
+            <View style={styles.ColInput}>
+              <Text style={styles.labelInput}>
+                Fax : +49 2631199198
+              </Text>
+            </View>
+            <View style={styles.ColInput}>
+              <Text style={styles.labelInput}>
+                Email : contact@QRcode-stt.com
+              </Text>
+            </View>
+            <Text style={styles.titletext}>Send us instant message</Text>
+            <View style={styles.ColInput}>
+              <Text style={styles.labelInput}>Name</Text>
               <TextInput
-                multiline={true}
-                value={comment}
-                onChangeText={(e) => { OnchangComment(e) }}
-                numberOfLines={6}
-                style={styles.textArea}
-                underlineColorAndroid="transparent"
-                placeholder="Enter Text Here..."
-                placeholderTextColor="grey"
+                placeholder="Enter Name"
+                onChangeText={(e) => { OnchangName(e) }}
+                value={name}
+                style={styles.Textbox}
               />
             </View>
-          </View>
-          <View style={styles.ColInput}>
-            <Text style={styles.labelInput}>Attach Files</Text>
-            <View style={styles.center}>
-              <Pressable
-                onPress={toggle}>
-                <View style={styles.Textbox3}>
-                  <Text style={styles.labelInput}>Upload File</Text>
-                  <Ripple
-                    onPress={toggle}
-                    rippleColor={Color.gray}
-                    rippleSize={200}
-                    rippleContainerBorderRadius={50}
-                    style={styles.ripple}>
-                    <AntDesign name="filetext1" size={19} color={Color.white} />
-                  </Ripple>
-                </View>
-              </Pressable>
+            <View style={styles.ColInput}>
+              <Text style={styles.labelInput}>Email</Text>
+              <TextInput
+                placeholder="Enter Email"
+                onChangeText={(e) => { OnchangEmail(e) }}
+                value={email}
+                style={styles.Textbox} />
             </View>
-          </View>
-          {HelpImage.length > 0 ?
-            <View style={styles.filestextbox}>
-              <View style={styles.subcontainer}>
-
-                <Swiper
-                  style={styles.wrapper}
-                  index={0}
-                  showsPagination={true}
-                  activeDotColor="#FFC833"
-                  automaticallyAdjustContentInsets={true}
-                  scrollsToTop={true}
-                  dotStyle={{
-                    borderRadius: 15,
-                    marginHorizontal: 15,
-                    padding: 0,
-                    margin: 0,
-                  }}>
-                  {
-                    HelpImage.map((item, i) => (
-                      // console.log("item=>34", item),
-                      <View style={styles.docslide1} key={i}>
-                        <Ripple rippleContainerBorderRadius={100} onPress={() => { RemoveHelpImage(i) }} style={styles.docslide1deletebtn}>
-                          <FontAwesome name="trash" size={20} color={Color.red} />
-                        </Ripple>
-                        {
-                          item.type !== "application/pdf" ?
-                            <Image
-                              source={{ uri: Platform.OS === 'ios' ? item.sourceURL : item.path }}
-                              style={styles.dealImage}
-                            />
-                            : <Image
-                              source={require('../../assets/Images/pdf.png')}
-                              style={styles.dealImage}
-                            />
-                        }
-                      </View>
-
-                    ))
-                  }
-                </Swiper>
-
+            <View style={styles.ColInput}>
+              <Text style={styles.labelInput}>Subject</Text>
+              <TextInput
+                placeholder="Enter Subject"
+                onChangeText={(e) => { OnchangSubject(e) }}
+                value={subject}
+                style={styles.Textbox} />
+            </View>
+            <View style={styles.ColInput}>
+              <Text style={styles.labelInput}>Comment</Text>
+              <View style={styles.textAreaContainer}>
+                <TextInput
+                  multiline={true}
+                  value={comment}
+                  onChangeText={(e) => { OnchangComment(e) }}
+                  numberOfLines={6}
+                  style={styles.textArea}
+                  underlineColorAndroid="transparent"
+                  placeholder="Enter Text Here..."
+                  placeholderTextColor="grey"
+                />
               </View>
             </View>
-            : <></>}
-          <View style={styles.ColInput1}>
-            <View style={styles.buttonContainer}>
-              <LeftIconButton
-                onPress={CreateContactAndHelp}
-                title={'Send'}
-                color={Color.white}
-                backgroundColor={Color.themeColor}
-                showLoader={viewLoading}
-              />
+            <View style={styles.ColInput}>
+              <Text style={styles.labelInput}>Attach Files</Text>
+              <View style={styles.center}>
+                <Pressable
+                  onPress={toggle}>
+                  <View style={styles.Textbox3}>
+                    <Text style={styles.labelInput}>Upload File</Text>
+                    <Ripple
+                      onPress={toggle}
+                      rippleColor={Color.gray}
+                      rippleSize={200}
+                      rippleContainerBorderRadius={50}
+                      style={styles.ripple}>
+                      <AntDesign name="filetext1" size={19} color={Color.white} />
+                    </Ripple>
+                  </View>
+                </Pressable>
+              </View>
+            </View>
+            {HelpImage.length > 0 ?
+              <View style={styles.filestextbox}>
+                <View style={styles.subcontainer}>
+
+                  <Swiper
+                    style={styles.wrapper}
+                    index={0}
+                    showsPagination={true}
+                    activeDotColor="#FFC833"
+                    automaticallyAdjustContentInsets={true}
+                    scrollsToTop={true}
+                    dotStyle={{
+                      borderRadius: 15,
+                      marginHorizontal: 15,
+                      padding: 0,
+                      margin: 0,
+                    }}>
+                    {
+                      HelpImage.map((item, i) => (
+                        // console.log("item=>34", item),
+                        <View style={styles.docslide1} key={i}>
+                          <Ripple rippleContainerBorderRadius={100} onPress={() => { RemoveHelpImage(i) }} style={styles.docslide1deletebtn}>
+                            <FontAwesome name="trash" size={20} color={Color.red} />
+                          </Ripple>
+                          {
+                            item.type !== "application/pdf" ?
+                              <Image
+                                source={{ uri: Platform.OS === 'ios' ? item.sourceURL : item.path }}
+                                style={styles.dealImage}
+                              />
+                              : <Image
+                                source={require('../../assets/Images/pdf.png')}
+                                style={styles.dealImage}
+                              />
+                          }
+                        </View>
+
+                      ))
+                    }
+                  </Swiper>
+
+                </View>
+              </View>
+              : <></>}
+            <View style={styles.ColInput1}>
+              <View style={styles.buttonContainer}>
+                <LeftIconButton
+                  onPress={CreateContactAndHelp}
+                  title={'Send'}
+                  color={Color.white}
+                  backgroundColor={Color.themeColor}
+                  showLoader={viewLoading}
+                />
+              </View>
             </View>
           </View>
-        </View>
-      </ScrollView>
-      {/* <Text style={{ textAlign: 'center', marginVertical: 10, color: 'gray' }}>
+        </ScrollView>
+        {/* <Text style={{ textAlign: 'center', marginVertical: 10, color: 'gray' }}>
         Copyright © 2021, STT.com, Inc.
       </Text> */}
-      <BottomSheet
-        visible={visible}
-        onBackButtonPress={toggle}
-        onBackdropPress={toggle}>
-        <View style={styles.bottomsheet}>
-          <View style={{ alignItems: 'center' }}>
-            <Text style={styles.text6}>Upload Photo</Text>
-            {/* <Text style={styles.panelSubtitle}>Choose Your Profile Picture</Text> */}
+        <BottomSheet
+          visible={visible}
+          onBackButtonPress={toggle}
+          onBackdropPress={toggle}>
+          <View style={styles.bottomsheet}>
+            <View style={{ alignItems: 'center' }}>
+              <Text style={styles.text6}>Upload Photo</Text>
+              {/* <Text style={styles.panelSubtitle}>Choose Your Profile Picture</Text> */}
+            </View>
+            <Button
+              mode="contained"
+              onPress={takePhotoFromCamera}
+              color="#01337C"
+              labelStyle={{ color: 'white', fontSize: 15 }}
+              style={styles.button1}
+              contentStyle={{ paddingVertical: 4 }}>
+              Take Photo
+            </Button>
+            <Button
+              mode="contained"
+              onPress={choosePhotoFromLibrary}
+              color="#01337C"
+              labelStyle={{ color: 'white', fontSize: 15 }}
+              style={styles.button1}
+              contentStyle={{ paddingVertical: 4 }}>
+              Choose from Library
+            </Button>
+            <Button
+              mode="contained"
+              color="#01337C"
+              onPress={toggle}
+              labelStyle={{ color: 'white', fontSize: 15 }}
+              style={styles.button1}
+              contentStyle={{ paddingVertical: 4 }}>
+              Cancel
+            </Button>
           </View>
-          <Button
-            mode="contained"
-            onPress={takePhotoFromCamera}
-            color="#01337C"
-            labelStyle={{ color: 'white', fontSize: 15 }}
-            style={styles.button1}
-            contentStyle={{ paddingVertical: 4 }}>
-            Take Photo
-          </Button>
-          <Button
-            mode="contained"
-            onPress={choosePhotoFromLibrary}
-            color="#01337C"
-            labelStyle={{ color: 'white', fontSize: 15 }}
-            style={styles.button1}
-            contentStyle={{ paddingVertical: 4 }}>
-            Choose from Library
-          </Button>
-          <Button
-            mode="contained"
-            color="#01337C"
-            onPress={toggle}
-            labelStyle={{ color: 'white', fontSize: 15 }}
-            style={styles.button1}
-            contentStyle={{ paddingVertical: 4 }}>
-            Cancel
-          </Button>
-        </View>
-      </BottomSheet>
-      <Height height={50} />
+        </BottomSheet>
+        <Height height={50} />
+      </KeyboardAwareScrollView>
       <MainTabScreen active='home' />
+
     </SafeAreaView>
   );
 };

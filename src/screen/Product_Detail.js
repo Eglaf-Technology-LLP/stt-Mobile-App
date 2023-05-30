@@ -36,6 +36,7 @@ import Modal from 'react-native-modal';
 import { List, Surface, Card } from 'react-native-paper';
 import MainTabScreen from '../appnavigation/MainTabScreen';
 import { Height } from '../components/Height';
+import RNFS from 'react-native-fs';
 // Styles
 import MainStyle from '../Style/Styles';
 // Constants
@@ -531,7 +532,7 @@ const Product_Detail = ({ navigation, route }) => {
   }
   const downloadHistorydoc = (url) => {
     console.log('fgbdhgUrl', url)
-    if (url?.documentPath?.length > 0) {
+    if (url?.documentPath?.length > 0 && url?.documentPath !== "/FilesUpload/fe66e0a5-bb21-4d7a-9b60-1d5832b1af01noimage.png") {
       let Url = baseURL + url.documentPath
       const { config, fs } = RNFetchBlob;
 
@@ -582,47 +583,84 @@ const Product_Detail = ({ navigation, route }) => {
     }
   }
   const Certificatedownload = (url) => {
-    console.log('fgbdhgUrl', url)
-    let Url = baseURL + url?.documentPath
-    // console.log("hdgfdskghf", Url)
-    if ((Url !== null && Url !== undefined && Url !== "") && (url?.name !== null && url?.name !== undefined && url?.name !== "")) {
+    console.log('fgbdhgUrldocument', url)
+    if (url?.documentPath?.length > 0 && url?.documentPath !== "/FilesUpload/fe66e0a5-bb21-4d7a-9b60-1d5832b1af01noimage.png") {
+      let Url = baseURL + url.documentPath
       const { config, fs } = RNFetchBlob;
-      let PictureDir = fs.dirs.DownloadDir;
+      let PictureDir = Platform.OS == 'ios'
+        ? fs.dirs.DocumentDir
+        : fs.dirs.DownloadDir;
       let date = new Date();
-      let options = {
+      let configfb = {
         fileCache: true,
-        addAndroidDownloads: {
-          useDownloadManager: true,
-          notification: true,
-          mediaScannable: true,
-          path: PictureDir + '/' + url.name + '.pdf',
-          // + Math.floor(date.getTime() + date.getSeconds() / 2),
-          description: url.name,
-          //Related to the Android only
-          // useDownloadManager: true,
-          // notification: true,
-          // mediaScannable: true,
-          // path: PictureDir + '/' + url.name,
-          // + Math.floor(date.getTime() + date.getSeconds() / 2),
-          // description: url.name,
+        useDownloadManager: true,
+        notification: true,
+        mediaScannable: true,
+        path: PictureDir + '/' + url.name + ".pdf",
+        title: url.name + ".pdf",
+      }
+      const options = Platform.select({
+        ios: {
+          fileCache: true,
+          title: configfb.title,
+          path: configfb.path,
+          // appendExt: 'pdf',
         },
-      };
-      // ToastAndroid.show("Downloading", ToastAndroid.LONG);
+        android: {
+          addAndroidDownloads: configfb
+        }
+      });
       "ios" === Platform.OS ? Toast.show('Downloading', Toast.LONG) : ToastAndroid.show('Downloading', ToastAndroid.LONG);
       config(options)
         .fetch('GET', Url)
         .then((res) => {
-          //Showing alert after successful downloading
           console.log('res -> ', JSON.stringify(res));
-          // alert('Report Downloaded Successfully.');
-          // ToastAndroid.show("Downloading Successfully", ToastAndroid.LONG);
-          "ios" === Platform.OS ? Toast.show('Downloading Successfully', Toast.LONG) : ToastAndroid.show('Downloading Successfully', ToastAndroid.LONG);
+          "ios" === Platform.OS ? Toast.show('Download Successfully', Toast.LONG) : ToastAndroid.show('Download Successfully', ToastAndroid.LONG);
         });
     }
     else {
-      // ToastAndroid.show("Document Not Found", ToastAndroid.LONG);
-      "ios" === Platform.OS ? Toast.show('Document Not Found', Toast.LONG) : ToastAndroid.show('Document Not Found', ToastAndroid.LONG);
+      "ios" === Platform.OS ? Toast.show('Document not avilable', Toast.LONG) : ToastAndroid.show('Document not avilable', ToastAndroid.LONG);
     }
+  }
+  // const onQrcodeDownload = async () => {
+  //   try {
+  //     const { config, fs } = RNFetchBlob;
+  //     let PictureDir = Platform.OS == 'ios' ? fs.dirs.DocumentDir : fs.dirs.DownloadDir;
+  //     const file_path = PictureDir + `/Qrcode_${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
+  //     svgitem.toDataURL((data) => {
+  //       console.log("data ", data)
+  //       fs.createFile(file_path, data, 'base64')
+  //         .then((rep) => {
+  //           console.log('res -> ', JSON.stringify(rep));
+  //           "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG);
+  //           toggleqrdownloadmodal()
+  //         })
+  //         .catch((error) => {
+  //           console.log("error-303", JSON.stringify(error))
+  //         });
+  //     });
+
+  //   } catch (error) {
+  //     console.log("error=", error)
+  //   }
+
+  // }
+  const onQrcodeDownload = async () => {
+    try {
+      const { config, fs } = RNFetchBlob;
+      let PictureDir = Platform.OS == 'ios' ? fs.dirs.DocumentDir : fs.dirs.DownloadDir;
+      const file_path = PictureDir + `/Qrcode_${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
+      svgitem.toDataURL((data) => {
+        RNFS.writeFile(file_path, data, 'base64')
+          .then(() =>
+            "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG));
+        toggleqrdownloadmodal();
+      });
+
+    } catch (error) {
+      console.log("error=", error)
+    }
+
   }
   const GetProductByCombination = (CombinationID) => {
     if (CombinationID != null && CombinationID != "" && CombinationID != "undefined") {
@@ -655,31 +693,6 @@ const Product_Detail = ({ navigation, route }) => {
     // else { setViewLoading(false); }
 
   }
-  // const OnHeartClick = () => {
-  //   if (user !== null && user !== "" && user !== undefined) {
-  //     if (Qrcodescannerdetails !== null && Qrcodescannerdetails !== undefined && Qrcodescannerdetails !== "") {
-  //       let iswislist = false;
-  //       if (Qrcodescannerdetails?.isMyWishList === false) {
-  //         iswislist = true;
-  //       }
-  //       updateQrCodeScanHistoryIsWishList(user?.id,iswislist, auth0Tokeninfo?.accessToken)
-  //         .then((res) => {
-  //           console.log("updatemy res.data", res.data)
-  //           if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
-  //             GetQrCodeScanhistory()
-  //           }
-
-  //         })
-  //         .catch((err) => {
-  //           console.log("156", err)
-  //         })
-  //     }
-
-  //   }
-  //   else {
-  //     console.log("usernotFound")
-  //   }
-  // }
   const _onselecttext = () => {
     let retval = "Select Combination";
     ProductDetails?.articleAttribute.map((variantItem, i) => {
@@ -749,35 +762,7 @@ const Product_Detail = ({ navigation, route }) => {
     GetProductDetlis(ProductID)
   }, []);
 
-  const onQrcodeDownload = async () => {
-    try {
-      const { config, fs } = RNFetchBlob;
-      let PictureDir = fs.dirs.DownloadDir;
-      // console.log("PictureDir", fs.dirs)
-      const file_path = PictureDir + `/Qrcode_${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
-      svgitem.toDataURL((data) => {
-        // console.log("data ", data)
-        fs.createFile(file_path, data, 'base64')
-          .then((rep) => {
-            console.log("rep", rep)
-            // let savestring = 'QRCode saved to ' + rep ;
-            // CameraRoll.save(file_path, 'photo')
-            // ToastAndroid.show("QRCode saved", ToastAndroid.LONG);
-            "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG);
-            // alert(JSON.stringify(rep));
-            toggleqrdownloadmodal()
-          })
-          .catch((error) => {
-            console.log("error-303", JSON.stringify(error))
-            alert(JSON.stringify(error));
-          });
-      });
 
-    } catch (error) {
-      console.log("error=", error)
-    }
-
-  }
   return (
     <>
       <SafeAreaView style={MainStyle.safeAreaView}>
@@ -1480,7 +1465,7 @@ const Product_Detail = ({ navigation, route }) => {
                                             />
                                           </View>}
                                         <View style={styles.btnrow}>
-                                          {certificateData?.documentPath !== null ?
+                                          {certificateData?.documentPath?.length > 0 && certificateData?.documentPath !== "/FilesUpload/fe66e0a5-bb21-4d7a-9b60-1d5832b1af01noimage.png" ?
                                             <View style={styles.modalbtn}>
                                               <LeftIconButton
                                                 showLoader={false}
@@ -1789,7 +1774,7 @@ const Product_Detail = ({ navigation, route }) => {
                               ProductDetails?.aarticleProductSegment[0]?.articleDocumentList.map((itemsObj1) => (
                                 <View>
                                   {itemsObj1.fileExtension === ".pdf" ?
-                                    <TouchableOpacity onPress={() => { downloadHistorydoc(itemsObj1) }}>
+                                    <TouchableOpacity onPress={() => { downloadHistory(itemsObj1) }}>
                                       <View style={styles.slide1}>
                                         <Image
                                           resizeMode='contain'
@@ -1879,7 +1864,7 @@ const Product_Detail = ({ navigation, route }) => {
                     icon={'download'}
                     color={Color.white}
                     backgroundColor={Color.ColorBlueBox}
-                    onPress={onQrcodeDownload}
+                    onPress={() => { onQrcodeDownload() }}
                   />
                 </View>
                 {/* <View style={styles.modalbtn}>

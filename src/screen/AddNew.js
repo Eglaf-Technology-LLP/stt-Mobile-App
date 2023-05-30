@@ -17,7 +17,8 @@ import {
     Linking,
     unstable_batchedUpdates,
     PermissionsAndroid,
-    ToastAndroid
+    ToastAndroid,
+    KeyboardAvoidingView
 } from 'react-native';
 import Toast from 'react-native-root-toast';
 import { ScrollView } from 'react-native-gesture-handler';
@@ -29,6 +30,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import DocumentPicker from 'react-native-document-picker';
+import { dynamicSize } from '../constants/Responsive';
 // components
 import {
     LeftIconButton,
@@ -48,6 +50,8 @@ import DatePicker from 'react-native-neat-date-picker';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
 import Swiper from 'react-native-swiper';
 import { Badge, Modal, Button, List } from 'react-native-paper';
+import { getBottomSpace } from 'react-native-iphone-x-helper';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import Ripple from 'react-native-material-ripple';
 import { Popover, usePopover, PopoverController } from 'react-native-modal-popover';
 import SearchHeader from 'react-native-search-header';
@@ -296,7 +300,7 @@ const AddNew = ({ route }) => {
             compressImageMaxHeight: 300,
             cropping: true,
             multiple: true,
-            // compressImageQuality: 0.7,
+            compressImageQuality: 0.7,
             includeBase64: true,
         }).then(image => {
             // console.log('hello333', image);
@@ -310,7 +314,7 @@ const AddNew = ({ route }) => {
     const choosePhotoFromLibrary = () => {
         ImagePicker.openPicker({
             multiple: true,
-            // compressImageQuality: 0.7,
+            compressImageQuality: 0.7,
             mediaType: 'photo',
             includeBase64: true,
         }).then(async images => {
@@ -344,7 +348,7 @@ const AddNew = ({ route }) => {
             compressImageMaxWidth: 300,
             compressImageMaxHeight: 300,
             cropping: true,
-            // compressImageQuality: 0.7,
+            compressImageQuality: 0.7,
             multiple: true,
             includeBase64: true,
         }).then(image => {
@@ -983,122 +987,126 @@ const AddNew = ({ route }) => {
     }
     return (
         <SafeAreaView style={MainStyle.safeAreaView}>
-            <Loader visible={viewLoading} />
-            <ScrollView>
-                <View>
-                    <View style={styles.header}>
-                        <Ripple
-                            style={styles.backarrow}
-                            onPress={backButtonClick}>
-                            <AntDesign name="arrowleft" size={21} color={Color.black} />
-                        </Ripple>
-                        <View style={styles.icontext}>
-                            {Content?.length > 0 || UrlName?.length > 0 ?
-                                ProductID !== null && ProductID !== undefined && ProductID !== '' ?
-                                    <Text style={styles.headertext}>Update Qr Code</Text>
-                                    : <Text style={styles.headertext}>Save Qr Code</Text>
-                                :
-                                ProductID !== null && ProductID !== undefined && ProductID !== '' ?
-                                    <Text style={styles.headertext}>Update to My Wallet</Text>
-                                    : <Text style={styles.headertext}>Save to My Wallet</Text>
-                            }
-                        </View>
-                        <View style={styles.searchicons}>
-                            <TouchableOpacity></TouchableOpacity>
-                        </View>
-                    </View>
+            <KeyboardAwareScrollView
+                keyboardShouldPersistTaps={'handled'}
+                contentContainerStyle={{ paddingBottom: getBottomSpace() }}>
+                <View style={styles.profileContainer}></View>
+                <Loader visible={viewLoading} />
+                <ScrollView>
                     <View>
-                        <View >
-                            <View style={styles.subcontainer}>
-                                <View style={styles.addimagecontainer}>
-                                    <Ripple
-                                        rippleContainerBorderRadius={100}
-                                        onPress={toggle}
-                                        style={styles.ripplecamera}>
-                                        <AntDesign name="camera" size={23} color={Color.black} />
-                                    </Ripple>
-                                    <Swiper
-                                        style={styles.wrapper}
-                                        index={0}
-                                        showsPagination={true}
-                                        activeDotColor="#FFC833"
-                                        automaticallyAdjustContentInsets={true}
-                                        scrollsToTop={true}
-                                        dotStyle={{
-                                            borderRadius: 15,
-                                            marginHorizontal: 15,
-                                            padding: 0,
-                                            margin: 0,
-                                        }}>
-                                        {
-                                            StuffImage.length > 0 ?
-                                                StuffImage.map((item, i) => {
-                                                    // console.log("PraveenItem=>",item)
-                                                    return <View style={styles.slide1} key={i}>
-                                                        {ProductID !== null && ProductID !== undefined && ProductID !== "" ?
-                                                            <Ripple rippleContainerBorderRadius={100} style={styles.imgdeletebtn} onPress={() => {
-                                                                DeleteStuffImage(item, i)
-                                                            }}>
-                                                                <AntDesign name="closecircle" size={23} color={Color.red} />
-                                                            </Ripple>
-                                                            : <Ripple rippleContainerBorderRadius={100} style={styles.imgdeletebtn} onPress={() => {
-                                                                RemoveStuffImage(i)
-                                                            }}>
-                                                                <AntDesign name="closecircle" size={23} color={Color.red} />
-                                                            </Ripple>}
-                                                        <TouchableOpacity onPress={() => { OpenFullImage(StuffImage) }}>
-                                                            {item.filePath !== null && item.filePath !== undefined && item.filePath !== "" ?
-                                                                <Image
-                                                                    resizeMode='contain'
-                                                                    source={{ uri: config.contentUrl.concat("", item.filePath) }}
-                                                                    style={styles.dealImage}
-                                                                />
-                                                                : <Image
-                                                                    resizeMode='contain'
-                                                                    source={{ uri: Platform.OS === 'ios' ? item.sourceURL ? item.sourceURL : item.path : item.path }}
-                                                                    style={styles.dealImage}
-                                                                />
-                                                            }
-                                                        </TouchableOpacity>
-                                                        <ImageView
-                                                            images={images}
-                                                            imageIndex={0}
-                                                            presentationStyle="overFullScreen"
-                                                            visible={isVisible}
-                                                            onRequestClose={onRequestClose}
-                                                        />
-                                                        {/* <Image
+                        <View style={styles.header}>
+                            <Ripple
+                                style={styles.backarrow}
+                                onPress={backButtonClick}>
+                                <AntDesign name="arrowleft" size={21} color={Color.black} />
+                            </Ripple>
+                            <View style={styles.icontext}>
+                                {Content?.length > 0 || UrlName?.length > 0 ?
+                                    ProductID !== null && ProductID !== undefined && ProductID !== '' ?
+                                        <Text style={styles.headertext}>Update Qr Code</Text>
+                                        : <Text style={styles.headertext}>Save Qr Code</Text>
+                                    :
+                                    ProductID !== null && ProductID !== undefined && ProductID !== '' ?
+                                        <Text style={styles.headertext}>Update to My Wallet</Text>
+                                        : <Text style={styles.headertext}>Save to My Wallet</Text>
+                                }
+                            </View>
+                            <View style={styles.searchicons}>
+                                <TouchableOpacity></TouchableOpacity>
+                            </View>
+                        </View>
+                        <View>
+                            <View >
+                                <View style={styles.subcontainer}>
+                                    <View style={styles.addimagecontainer}>
+                                        <Ripple
+                                            rippleContainerBorderRadius={100}
+                                            onPress={toggle}
+                                            style={styles.ripplecamera}>
+                                            <AntDesign name="camera" size={23} color={Color.black} />
+                                        </Ripple>
+                                        <Swiper
+                                            style={styles.wrapper}
+                                            index={0}
+                                            showsPagination={true}
+                                            activeDotColor="#FFC833"
+                                            automaticallyAdjustContentInsets={true}
+                                            scrollsToTop={true}
+                                            dotStyle={{
+                                                borderRadius: 15,
+                                                marginHorizontal: 15,
+                                                padding: 0,
+                                                margin: 0,
+                                            }}>
+                                            {
+                                                StuffImage.length > 0 ?
+                                                    StuffImage.map((item, i) => {
+                                                        // console.log("PraveenItem=>",item)
+                                                        return <View style={styles.slide1} key={i}>
+                                                            {ProductID !== null && ProductID !== undefined && ProductID !== "" ?
+                                                                <Ripple rippleContainerBorderRadius={100} style={styles.imgdeletebtn} onPress={() => {
+                                                                    DeleteStuffImage(item, i)
+                                                                }}>
+                                                                    <AntDesign name="closecircle" size={23} color={Color.red} />
+                                                                </Ripple>
+                                                                : <Ripple rippleContainerBorderRadius={100} style={styles.imgdeletebtn} onPress={() => {
+                                                                    RemoveStuffImage(i)
+                                                                }}>
+                                                                    <AntDesign name="closecircle" size={23} color={Color.red} />
+                                                                </Ripple>}
+                                                            <TouchableOpacity onPress={() => { OpenFullImage(StuffImage) }}>
+                                                                {item.filePath !== null && item.filePath !== undefined && item.filePath !== "" ?
+                                                                    <Image
+                                                                        resizeMode='contain'
+                                                                        source={{ uri: config.contentUrl.concat("", item.filePath) }}
+                                                                        style={styles.dealImage}
+                                                                    />
+                                                                    : <Image
+                                                                        resizeMode='contain'
+                                                                        source={{ uri: Platform.OS === 'ios' ? item.sourceURL ? item.sourceURL : item.path : item.path }}
+                                                                        style={styles.dealImage}
+                                                                    />
+                                                                }
+                                                            </TouchableOpacity>
+                                                            <ImageView
+                                                                images={images}
+                                                                imageIndex={0}
+                                                                presentationStyle="overFullScreen"
+                                                                visible={isVisible}
+                                                                onRequestClose={onRequestClose}
+                                                            />
+                                                            {/* <Image
                                                             source={{ uri: Platform.OS === 'ios' ? item.sourceURL : item.path }}
                                                             style={styles.dealImage}
                                                         /> */}
-                                                    </View>
-                                                })
-                                                : <>
-                                                    <Image
-                                                        resizeMode='contain'
-                                                        source={require("../assets/Images/noproduct.jpg")}
-                                                        style={styles.dealImage}
-                                                    />
-                                                    {/* <Text style={styles.addimgtext}>Add Image</Text> */}
-                                                </>
-                                        }
-                                    </Swiper>
+                                                        </View>
+                                                    })
+                                                    : <>
+                                                        <Image
+                                                            resizeMode='contain'
+                                                            source={require("../assets/Images/noproduct.jpg")}
+                                                            style={styles.dealImage}
+                                                        />
+                                                        {/* <Text style={styles.addimgtext}>Add Image</Text> */}
+                                                    </>
+                                            }
+                                        </Swiper>
+                                    </View>
                                 </View>
-                            </View>
-                            {StuffImageError.length > 0 && <Text style={styles.errorText}>{StuffImageError}</Text>}
+                                {StuffImageError.length > 0 && <Text style={styles.errorText}>{StuffImageError}</Text>}
 
-                            <View style={styles.ColInput}>
-                                <Text style={styles.labelInput}>Name</Text>
-                                <View style={styles.center}>
-                                    {/* <View style={styles.rowtextinput}> */}
-                                    <TextInput
-                                        value={StuffName}
-                                        onChangeText={(e) => { OnchangStuffName(e) }}
-                                        placeholder={Content?.length > 0 || UrlName?.length > 0 ? "Enter QR Code Name" : "Enter Product Name"}
-                                        style={styles.categorytextbox1}
-                                        maxLength={30}
-                                    />
-                                    {/* {ProductID !== null && ProductID !== undefined && ProductID !== '' ?
+                                <View style={styles.ColInput}>
+                                    <Text style={styles.labelInput}>Name</Text>
+                                    <View style={styles.center}>
+                                        {/* <View style={styles.rowtextinput}> */}
+                                        <TextInput
+                                            value={StuffName}
+                                            onChangeText={(e) => { OnchangStuffName(e) }}
+                                            placeholder={Content?.length > 0 || UrlName?.length > 0 ? "Enter QR Code Name" : "Enter Product Name"}
+                                            style={styles.categorytextbox1}
+                                            maxLength={30}
+                                        />
+                                        {/* {ProductID !== null && ProductID !== undefined && ProductID !== '' ?
                                         <View style={styles.rowtextinput}>
                                             <TextInput
                                                 value={StuffName}
@@ -1128,490 +1136,491 @@ const AddNew = ({ route }) => {
                                         />
                                     } */}
 
-                                    {/* </View> */}
+                                        {/* </View> */}
+                                    </View>
+                                    <View style={StuffNameError.length > 0 ? { flexDirection: 'row', justifyContent: 'space-between' } : <></>}>
+                                        {StuffNameError.length > 0 && <Text style={styles.errorText}>{StuffNameError}</Text>}
+                                        <Text style={{ ...numberoftext, right: 10 }}>{StuffName?.length}/30</Text>
+                                    </View>
                                 </View>
-                                <View style={StuffNameError.length > 0 ? { flexDirection: 'row', justifyContent: 'space-between' } : <></>}>
-                                    {StuffNameError.length > 0 && <Text style={styles.errorText}>{StuffNameError}</Text>}
-                                    <Text style={{ ...numberoftext, right: 10 }}>{StuffName?.length}/30</Text>
-                                </View>
-                            </View>
-                            {Content?.length > 0 || UrlName?.length > 0 ?
+                                {Content?.length > 0 || UrlName?.length > 0 ?
+                                    <View style={styles.ColInput}>
+                                        <Text style={styles.labelInput}>QR code content</Text>
+                                        <View style={styles.textArea}>
+                                            <TextInput
+                                                multiline={true}
+                                                numberOfLines={3}
+                                                value={Content}
+                                                editable={false}
+                                                placeholder="Enter QR code content"
+                                                // style={styles.categorytextbox1}
+                                                style={[styles.iosheight, { textAlignVertical: 'top' }]}
+                                            />
+                                        </View>
+                                    </View>
+                                    : <></>}
                                 <View style={styles.ColInput}>
-                                    <Text style={styles.labelInput}>QR code content</Text>
+                                    <Text style={styles.labelInput}>Category</Text>
+                                    <View style={styles.center}>
+                                        <View style={styles.rowtextinput}>
+                                            {
+                                                (CItem != null && CItem != undefined && CItem != "") ?
+                                                    <TextInput
+                                                        editable={false}
+                                                        value={CItem?.name + "/" + Subitem?.name}
+                                                        placeholder="Select Category"
+                                                        style={styles.categorytextbox}
+                                                    />
+                                                    : <TextInput
+                                                        editable={false}
+                                                        placeholder="Select Category"
+                                                        style={styles.categorytextbox}
+                                                    />
+                                            }
+                                            <TouchableOpacity style={styles.categoryIcon}
+                                                onPress={() => {
+                                                    navigation.push('MyStuffcategory', { "pageName": "AddNew" });
+                                                }}
+                                            >
+                                                <AntDesign name="copy1" size={20} color="white" />
+                                            </TouchableOpacity>
+                                        </View>
+                                        {/* </>} */}
+                                    </View>
+                                </View>
+                                <View style={styles.ColInput}>
+                                    <Text style={styles.labelInput}>Remark</Text>
+
                                     <View style={styles.textArea}>
                                         <TextInput
                                             multiline={true}
-                                            numberOfLines={3}
-                                            value={Content}
-                                            editable={false}
-                                            placeholder="Enter QR code content"
-                                            // style={styles.categorytextbox1}
+                                            numberOfLines={4}
+                                            value={StuffRemark}
+                                            onChangeText={(e) => { onchangeStuffRemark(e) }}
                                             style={[styles.iosheight, { textAlignVertical: 'top' }]}
+                                            underlineColorAndroid="transparent"
+                                            placeholder="Enter Text Here..."
+                                            placeholderTextColor="grey"
+                                            maxLength={600}
                                         />
+                                        <Text style={{ ...numberoftext }}>{StuffRemark.length}/600</Text>
                                     </View>
                                 </View>
-                                : <></>}
-                            <View style={styles.ColInput}>
-                                <Text style={styles.labelInput}>Category</Text>
-                                <View style={styles.center}>
-                                    <View style={styles.rowtextinput}>
-                                        {
-                                            (CItem != null && CItem != undefined && CItem != "") ?
-                                                <TextInput
-                                                    editable={false}
-                                                    value={CItem?.name + "/" + Subitem?.name}
-                                                    placeholder="Select Category"
-                                                    style={styles.categorytextbox}
-                                                />
-                                                : <TextInput
-                                                    editable={false}
-                                                    placeholder="Select Category"
-                                                    style={styles.categorytextbox}
-                                                />
-                                        }
-                                        <TouchableOpacity style={styles.categoryIcon}
-                                            onPress={() => {
-                                                navigation.push('MyStuffcategory', { "pageName": "AddNew" });
-                                            }}
-                                        >
-                                            <AntDesign name="copy1" size={20} color="white" />
-                                        </TouchableOpacity>
-                                    </View>
-                                    {/* </>} */}
-                                </View>
-                            </View>
-                            <View style={styles.ColInput}>
-                                <Text style={styles.labelInput}>Remark</Text>
-
-                                <View style={styles.textArea}>
-                                    <TextInput
-                                        multiline={true}
-                                        numberOfLines={4}
-                                        value={StuffRemark}
-                                        onChangeText={(e) => { onchangeStuffRemark(e) }}
-                                        style={[styles.iosheight, { textAlignVertical: 'top' }]}
-                                        underlineColorAndroid="transparent"
-                                        placeholder="Enter Text Here..."
-                                        placeholderTextColor="grey"
-                                        maxLength={600}
-                                    />
-                                    <Text style={{ ...numberoftext }}>{StuffRemark.length}/600</Text>
-                                </View>
-                            </View>
-                            {Content?.length > 0 || UrlName?.length > 0 ?
-                                <View style={styles.ColInput}>
-                                    <Text style={styles.labelInput}>Added Date</Text>
-                                    <Pressable onPress={openDatePicker2}>
-                                        <View style={styles.center}>
-                                            <View style={styles.Textbox1}>
-                                                <TextInput editable={false} value={AddedDate} />
-                                                <View style={{ flexDirection: 'row' }}>
-                                                    {AddedDate !== 'Select date' ?
+                                {Content?.length > 0 || UrlName?.length > 0 ?
+                                    <View style={styles.ColInput}>
+                                        <Text style={styles.labelInput}>Added Date</Text>
+                                        <Pressable onPress={openDatePicker2}>
+                                            <View style={styles.center}>
+                                                <View style={styles.Textbox1}>
+                                                    <TextInput editable={false} value={AddedDate} />
+                                                    <View style={{ flexDirection: 'row' }}>
+                                                        {AddedDate !== 'Select date' ?
+                                                            <Ripple
+                                                                rippleColor={Color.gray}
+                                                                rippleSize={200}
+                                                                rippleContainerBorderRadius={50}
+                                                                style={styles.cancelButton}
+                                                                onPress={() => { setfinalAddedDate(moment(new Date("0001-01-01 00:00:00")).format("YYYY-MM-DD")), setAddedDate('Select date') }}
+                                                            >
+                                                                <AntDesign name="close" size={15} color={Color.red} />
+                                                            </Ripple>
+                                                            : <></>}
                                                         <Ripple
                                                             rippleColor={Color.gray}
                                                             rippleSize={200}
+                                                            style={styles.calendarbtn}
                                                             rippleContainerBorderRadius={50}
-                                                            style={styles.cancelButton}
-                                                            onPress={() => { setfinalAddedDate(moment(new Date("0001-01-01 00:00:00")).format("YYYY-MM-DD")), setAddedDate('Select date') }}
-                                                        >
-                                                            <AntDesign name="close" size={15} color={Color.red} />
+                                                            onPress={openDatePicker2}>
+                                                            <AntDesign name="calendar" size={15} color={Color.white} />
                                                         </Ripple>
-                                                        : <></>}
-                                                    <Ripple
-                                                        rippleColor={Color.gray}
-                                                        rippleSize={200}
-                                                        style={styles.calendarbtn}
-                                                        rippleContainerBorderRadius={50}
-                                                        onPress={openDatePicker2}>
-                                                        <AntDesign name="calendar" size={15} color={Color.white} />
-                                                    </Ripple>
+                                                    </View>
                                                 </View>
                                             </View>
-                                        </View>
-                                    </Pressable>
-                                    <DateTimePickerModal
-                                        date={finalAddedDate === "0001-01-01" ? new Date() : new Date(finalAddedDate)}
-                                        isVisible={showDatePicker2}
-                                        // maximumDate={new Date()}
-                                        mode="date"
-                                        onCancel={onCancel}
-                                        // format="DD-MM-YYYY"
-                                        onConfirm={onConfirmAddedDate}
-                                    />
-                                </View>
-                                :
-                                <View style={styles.ColInput}>
-                                    <Text style={styles.labelInput}>Price and Warranty</Text>
-                                    <List.Accordion
-                                        style={styles.Textbox}
-                                        titleStyle={styles.MainTitle}
-                                        title="Price and Warranty"
-                                    >
-                                        <View style={styles.listextboxcontainer}>
-                                            <View style={styles.textboxrow}>
-                                                <View style={styles.listtextboxcontainer}>
-                                                    <TextInput
-                                                        placeholder="Enter Price"
-                                                        style={styles.listtextbox}
-                                                        value={StuffPrice}
-                                                        onChangeText={(e) => { OnchangStuffPrice(e) }}
-                                                        keyboardType='numeric'
-
-                                                    />
-                                                </View>
-                                                <View style={styles.listtextboxcontainer}>
-                                                    <Dropdown
-                                                        style={styles.dropdowntextbox}
-                                                        placeholderStyle={styles.placeholderStyle}
-                                                        selectedTextStyle={styles.selectedTextStyle}
-                                                        inputSearchStyle={styles.inputSearchStyle}
-                                                        iconStyle={styles.iconStyle}
-                                                        data={StuffCurrencyList}
-                                                        search={false}
-                                                        maxHeight={170}
-                                                        labelField="text"
-                                                        valueField="value"
-                                                        placeholder={!isFocus ? 'Select item' : '...'}
-                                                        searchPlaceholder="Search..."
-                                                        value={StuffCurrencyID}
-                                                        onFocus={() => setIsFocus(true)}
-                                                        onBlur={() => setIsFocus(false)}
-                                                        onChange={item => {
-                                                            console.log("valueitem=>", item)
-                                                            setStuffCurrencyIDError('')
-                                                            setStuffCurrencyID(item.value);
-                                                            setIsFocus(false);
-                                                        }}
-                                                    />
-                                                </View>
-                                            </View>
-                                            {StuffPriceError.length > 0 && <Text style={styles.errorText}>{StuffPriceError}</Text>}
-                                            {StuffCurrencyError.length > 0 && <Text style={styles.errorText}>{StuffCurrencyError}</Text>}
-                                            <View style={styles.textboxrow}>
-                                                <View style={styles.listtextboxcontainer}>
-                                                    <Text style={styles.textboxlabel}>Purchase Date</Text>
-                                                    <Pressable onPress={openDatePicker}>
-                                                        <View style={styles.listtextbox}>
-                                                            <TextInput editable={false} value={StuffPurchaseDate} />
-                                                            <View style={{ flexDirection: 'row' }}>
-                                                                {StuffPurchaseDate !== 'Select date' ?
-                                                                    <Ripple
-                                                                        rippleColor={Color.gray}
-                                                                        rippleSize={200}
-                                                                        rippleContainerBorderRadius={50}
-                                                                        style={styles.cancelButton}
-                                                                        onPress={() => { setFinalStuffPurchaseDate(moment(new Date("0001-01-01 00:00:00")).format("YYYY-MM-DD")), setStuffPurchaseDate('Select date') }}
-                                                                    >
-                                                                        <AntDesign name="close" size={15} color={Color.red} />
-                                                                    </Ripple>
-                                                                    : <></>}
-                                                                <Ripple
-                                                                    rippleColor={Color.gray}
-                                                                    rippleSize={200}
-                                                                    style={styles.calendarbtn}
-                                                                    rippleContainerBorderRadius={50}
-                                                                    onPress={openDatePicker}>
-                                                                    <AntDesign name="calendar" size={15} color={Color.white} />
-                                                                </Ripple>
-                                                            </View>
-                                                        </View>
-                                                    </Pressable>
-                                                    <DateTimePickerModal
-                                                        date={finalStuffPurchaseDate === "0001-01-01" ? new Date() : new Date(finalStuffPurchaseDate)}
-                                                        isVisible={showDatePicker}
-                                                        mode="date"
-                                                        onCancel={onCancel}
-                                                        onConfirm={onConfirmStuffPurchase}
-                                                    />
-                                                </View>
-                                                <View style={styles.listtextboxcontainer}>
-                                                    <Text style={styles.textboxlabel}>Warranty Expiry</Text>
-                                                    <Pressable onPress={openDatePicker1}>
-                                                        <View style={styles.listtextbox}>
-                                                            <TextInput editable={false} value={StuffExpiryDate} />
-                                                            <View style={{ flexDirection: 'row' }}>
-                                                                {StuffExpiryDate !== 'Select date' ?
-                                                                    <Ripple
-                                                                        rippleColor={Color.gray}
-                                                                        rippleSize={200}
-                                                                        rippleContainerBorderRadius={50}
-                                                                        style={styles.cancelButton}
-                                                                        onPress={() => { setFinalStuffExpiryDate(moment(new Date("0001-01-01 00:00:00")).format("YYYY-MM-DD")), setStuffExpiryDate('Select date') }}
-                                                                    >
-                                                                        <AntDesign name="close" size={15} color={Color.red} />
-                                                                    </Ripple>
-                                                                    : <></>}
-                                                                <Ripple
-                                                                    rippleColor={Color.gray}
-                                                                    rippleSize={200}
-                                                                    rippleContainerBorderRadius={50}
-                                                                    style={styles.calendarbtn}
-                                                                    onPress={openDatePicker1}>
-                                                                    <AntDesign name="calendar" size={15} color={Color.white} />
-                                                                </Ripple>
-                                                            </View>
-                                                        </View>
-                                                    </Pressable>
-                                                    <DateTimePickerModal
-                                                        date={finalStuffExpiryDate === "0001-01-01" ? new Date() : new Date(finalStuffExpiryDate)}
-                                                        isVisible={showDatePicker1}
-                                                        mode="date"
-                                                        onCancel={onCancel1}
-                                                        onConfirm={onConfirmExpiryDate}
-                                                    />
-                                                </View>
-
-                                            </View>
-                                        </View>
-                                    </List.Accordion>
-                                </View>
-                            }
-                            <View style={styles.ColInput}>
-                                <Text style={styles.labelInput}>Attach Files</Text>
-                                <View style={styles.center}>
-                                    <View style={styles.Textbox3}>
-
-                                        <Text style={styles.UploadFileStyle}>Upload File</Text>
-                                        <View style={styles.filerow}>
-                                            <Ripple
-                                                rippleColor={Color.gray}
-                                                rippleSize={200}
-                                                rippleContainerBorderRadius={50}
-                                                onPress={(e) => { choosePdfFileFromLibrary() }}
-                                                style={styles.ripple}>
-                                                <AntDesign name="filetext1" size={19} color={Color.white} />
-                                            </Ripple>
-                                            <Ripple
-                                                rippleColor={Color.gray}
-                                                rippleSize={200}
-                                                rippleContainerBorderRadius={50}
-                                                onPress={(e) => { takePhotoFromCameraUpload() }}
-                                                style={styles.ripple}>
-                                                <MaterialCommunityIcons name="camera" size={19} color={Color.white} />
-                                            </Ripple>
-                                        </View>
-                                    </View>
-                                </View>
-                            </View>
-                            {/* {(StuffFileUploadImage.length > 0 || StuffFileUploadPdf.length > 0) ? */}
-                            {StuffFileUploadImage.length > 0 ?
-                                <View style={styles.filestextbox}>
-                                    <View style={styles.subcontainer}>
-                                        <Swiper
-                                            style={styles.wrapper2}
-                                            index={0}
-                                            showsPagination={true}
-                                            activeDotColor="#FFC833"
-                                            automaticallyAdjustContentInsets={true}
-                                            scrollsToTop={true}
-                                            dotStyle={{
-                                                borderRadius: 15,
-                                                marginHorizontal: 15,
-                                                padding: 0,
-                                                margin: 0,
-                                            }}>
-                                            {
-                                                StuffFileUploadImage.map((item, i) => (
-                                                    // console.log("Item456=>", item),
-                                                    (item.type === "application/pdf" || item.fileExtension === ".pdf") ?
-
-                                                        <View style={styles.docslide1PDF} key={i}>
-                                                            {ProductID !== null && ProductID !== undefined && ProductID !== "" ?
-                                                                <Ripple rippleContainerBorderRadius={100} onPress={() => { DeleteFileUplodImage(item, i) }} style={styles.docslide1deletebtn}>
-                                                                    <FontAwesome name="trash" size={20} color={Color.red} />
-                                                                </Ripple>
-                                                                : <Ripple rippleContainerBorderRadius={100} onPress={() => { RemoveFileUplodImage(i) }} style={styles.docslide1deletebtn}>
-                                                                    <FontAwesome name="trash" size={20} color={Color.red} />
-                                                                </Ripple>}
-                                                            <Image
-                                                                source={require('../assets/Images/pdf.png')}
-                                                                style={styles.ProductImage}
-                                                            />
-                                                        </View>
-                                                        :
-                                                        <View style={styles.docslide1} key={i}>
-                                                            {ProductID !== null && ProductID !== undefined && ProductID !== "" ?
-                                                                <Ripple rippleContainerBorderRadius={100} onPress={() => { DeleteFileUplodImage(item, i) }} style={styles.docslide1deletebtn}>
-                                                                    <FontAwesome name="trash" size={20} color={Color.red} />
-                                                                </Ripple>
-                                                                : <Ripple rippleContainerBorderRadius={100} onPress={() => { RemoveFileUplodImage(i) }} style={styles.docslide1deletebtn}>
-                                                                    <FontAwesome name="trash" size={20} color={Color.red} />
-                                                                </Ripple>}
-                                                            {item.filePath !== null && item.filePath !== undefined && item.filePath !== "" ?
-                                                                <Image
-                                                                    resizeMode='contain'
-                                                                    source={{ uri: config.contentUrl.concat("", item.filePath) }}
-                                                                    style={styles.dealImage}
-                                                                />
-                                                                : <Image
-                                                                    resizeMode='contain'
-                                                                    source={{ uri: Platform.OS === 'ios' ? item.sourceURL ? item.sourceURL : item.path : item.path }}
-                                                                    style={styles.dealImage}
-                                                                />
-                                                            }
-                                                        </View>
-                                                ))
-                                            }
-                                        </Swiper>
-
-                                    </View>
-                                </View>
-                                : <></>}
-                            <View style={styles.subcontainer}>
-                                {ProductID !== null && ProductID !== undefined && ProductID !== '' ?
-                                    <View style={styles.buttonContainer}>
-                                        <RightIconButton
-                                            title={'Set Alarm'}
-                                            color={Color.white}
-                                            backgroundColor={Color.themepink}
-                                            icon={'clockcircle'}
-                                            onPress={() => { GoAddMyReminder(ProductID, CItem, Subitem) }}
+                                        </Pressable>
+                                        <DateTimePickerModal
+                                            date={finalAddedDate === "0001-01-01" ? new Date() : new Date(finalAddedDate)}
+                                            isVisible={showDatePicker2}
+                                            // maximumDate={new Date()}
+                                            mode="date"
+                                            onCancel={onCancel}
+                                            // format="DD-MM-YYYY"
+                                            onConfirm={onConfirmAddedDate}
                                         />
                                     </View>
-                                    : <></>
+                                    :
+                                    <View style={styles.ColInput}>
+                                        <Text style={styles.labelInput}>Price and Warranty</Text>
+                                        <List.Accordion
+                                            style={styles.Textbox}
+                                            titleStyle={styles.MainTitle}
+                                            title="Price and Warranty"
+                                        >
+                                            <View style={styles.listextboxcontainer}>
+                                                <View style={styles.textboxrow}>
+                                                    <View style={styles.listtextboxcontainer}>
+                                                        <TextInput
+                                                            placeholder="Enter Price"
+                                                            style={styles.listtextbox}
+                                                            value={StuffPrice}
+                                                            onChangeText={(e) => { OnchangStuffPrice(e) }}
+                                                            keyboardType='numeric'
+
+                                                        />
+                                                    </View>
+                                                    <View style={styles.listtextboxcontainer}>
+                                                        <Dropdown
+                                                            style={styles.dropdowntextbox}
+                                                            placeholderStyle={styles.placeholderStyle}
+                                                            selectedTextStyle={styles.selectedTextStyle}
+                                                            inputSearchStyle={styles.inputSearchStyle}
+                                                            iconStyle={styles.iconStyle}
+                                                            data={StuffCurrencyList}
+                                                            search={false}
+                                                            maxHeight={170}
+                                                            labelField="text"
+                                                            valueField="value"
+                                                            placeholder={!isFocus ? 'Select item' : '...'}
+                                                            searchPlaceholder="Search..."
+                                                            value={StuffCurrencyID}
+                                                            onFocus={() => setIsFocus(true)}
+                                                            onBlur={() => setIsFocus(false)}
+                                                            onChange={item => {
+                                                                console.log("valueitem=>", item)
+                                                                setStuffCurrencyIDError('')
+                                                                setStuffCurrencyID(item.value);
+                                                                setIsFocus(false);
+                                                            }}
+                                                        />
+                                                    </View>
+                                                </View>
+                                                {StuffPriceError.length > 0 && <Text style={styles.errorText}>{StuffPriceError}</Text>}
+                                                {StuffCurrencyError.length > 0 && <Text style={styles.errorText}>{StuffCurrencyError}</Text>}
+                                                <View style={styles.textboxrow}>
+                                                    <View style={styles.listtextboxcontainer}>
+                                                        <Text style={styles.textboxlabel}>Purchase Date</Text>
+                                                        <Pressable onPress={openDatePicker}>
+                                                            <View style={styles.listtextbox}>
+                                                                <TextInput editable={false} value={StuffPurchaseDate} />
+                                                                <View style={{ flexDirection: 'row' }}>
+                                                                    {StuffPurchaseDate !== 'Select date' ?
+                                                                        <Ripple
+                                                                            rippleColor={Color.gray}
+                                                                            rippleSize={200}
+                                                                            rippleContainerBorderRadius={50}
+                                                                            style={styles.cancelButton}
+                                                                            onPress={() => { setFinalStuffPurchaseDate(moment(new Date("0001-01-01 00:00:00")).format("YYYY-MM-DD")), setStuffPurchaseDate('Select date') }}
+                                                                        >
+                                                                            <AntDesign name="close" size={15} color={Color.red} />
+                                                                        </Ripple>
+                                                                        : <></>}
+                                                                    <Ripple
+                                                                        rippleColor={Color.gray}
+                                                                        rippleSize={200}
+                                                                        style={styles.calendarbtn}
+                                                                        rippleContainerBorderRadius={50}
+                                                                        onPress={openDatePicker}>
+                                                                        <AntDesign name="calendar" size={15} color={Color.white} />
+                                                                    </Ripple>
+                                                                </View>
+                                                            </View>
+                                                        </Pressable>
+                                                        <DateTimePickerModal
+                                                            date={finalStuffPurchaseDate === "0001-01-01" ? new Date() : new Date(finalStuffPurchaseDate)}
+                                                            isVisible={showDatePicker}
+                                                            mode="date"
+                                                            onCancel={onCancel}
+                                                            onConfirm={onConfirmStuffPurchase}
+                                                        />
+                                                    </View>
+                                                    <View style={styles.listtextboxcontainer}>
+                                                        <Text style={styles.textboxlabel}>Warranty Expiry</Text>
+                                                        <Pressable onPress={openDatePicker1}>
+                                                            <View style={styles.listtextbox}>
+                                                                <TextInput editable={false} value={StuffExpiryDate} />
+                                                                <View style={{ flexDirection: 'row' }}>
+                                                                    {StuffExpiryDate !== 'Select date' ?
+                                                                        <Ripple
+                                                                            rippleColor={Color.gray}
+                                                                            rippleSize={200}
+                                                                            rippleContainerBorderRadius={50}
+                                                                            style={styles.cancelButton}
+                                                                            onPress={() => { setFinalStuffExpiryDate(moment(new Date("0001-01-01 00:00:00")).format("YYYY-MM-DD")), setStuffExpiryDate('Select date') }}
+                                                                        >
+                                                                            <AntDesign name="close" size={15} color={Color.red} />
+                                                                        </Ripple>
+                                                                        : <></>}
+                                                                    <Ripple
+                                                                        rippleColor={Color.gray}
+                                                                        rippleSize={200}
+                                                                        rippleContainerBorderRadius={50}
+                                                                        style={styles.calendarbtn}
+                                                                        onPress={openDatePicker1}>
+                                                                        <AntDesign name="calendar" size={15} color={Color.white} />
+                                                                    </Ripple>
+                                                                </View>
+                                                            </View>
+                                                        </Pressable>
+                                                        <DateTimePickerModal
+                                                            date={finalStuffExpiryDate === "0001-01-01" ? new Date() : new Date(finalStuffExpiryDate)}
+                                                            isVisible={showDatePicker1}
+                                                            mode="date"
+                                                            onCancel={onCancel1}
+                                                            onConfirm={onConfirmExpiryDate}
+                                                        />
+                                                    </View>
+
+                                                </View>
+                                            </View>
+                                        </List.Accordion>
+                                    </View>
                                 }
-                            </View>
-                            <View style={styles.btnrow}>
-                                {ProductID !== null && ProductID !== undefined && ProductID !== '' ?
+                                <View style={styles.ColInput}>
+                                    <Text style={styles.labelInput}>Attach Files</Text>
+                                    <View style={styles.center}>
+                                        <View style={styles.Textbox3}>
+
+                                            <Text style={styles.UploadFileStyle}>Upload File</Text>
+                                            <View style={styles.filerow}>
+                                                <Ripple
+                                                    rippleColor={Color.gray}
+                                                    rippleSize={200}
+                                                    rippleContainerBorderRadius={50}
+                                                    onPress={(e) => { choosePdfFileFromLibrary() }}
+                                                    style={styles.ripple}>
+                                                    <AntDesign name="filetext1" size={19} color={Color.white} />
+                                                </Ripple>
+                                                <Ripple
+                                                    rippleColor={Color.gray}
+                                                    rippleSize={200}
+                                                    rippleContainerBorderRadius={50}
+                                                    onPress={(e) => { takePhotoFromCameraUpload() }}
+                                                    style={styles.ripple}>
+                                                    <MaterialCommunityIcons name="camera" size={19} color={Color.white} />
+                                                </Ripple>
+                                            </View>
+                                        </View>
+                                    </View>
+                                </View>
+                                {/* {(StuffFileUploadImage.length > 0 || StuffFileUploadPdf.length > 0) ? */}
+                                {StuffFileUploadImage.length > 0 ?
+                                    <View style={styles.filestextbox}>
+                                        <View style={styles.subcontainer}>
+                                            <Swiper
+                                                style={styles.wrapper2}
+                                                index={0}
+                                                showsPagination={true}
+                                                activeDotColor="#FFC833"
+                                                automaticallyAdjustContentInsets={true}
+                                                scrollsToTop={true}
+                                                dotStyle={{
+                                                    borderRadius: 15,
+                                                    marginHorizontal: 15,
+                                                    padding: 0,
+                                                    margin: 0,
+                                                }}>
+                                                {
+                                                    StuffFileUploadImage.map((item, i) => (
+                                                        // console.log("Item456=>", item),
+                                                        (item.type === "application/pdf" || item.fileExtension === ".pdf") ?
+
+                                                            <View style={styles.docslide1PDF} key={i}>
+                                                                {ProductID !== null && ProductID !== undefined && ProductID !== "" ?
+                                                                    <Ripple rippleContainerBorderRadius={100} onPress={() => { DeleteFileUplodImage(item, i) }} style={styles.docslide1deletebtn}>
+                                                                        <FontAwesome name="trash" size={20} color={Color.red} />
+                                                                    </Ripple>
+                                                                    : <Ripple rippleContainerBorderRadius={100} onPress={() => { RemoveFileUplodImage(i) }} style={styles.docslide1deletebtn}>
+                                                                        <FontAwesome name="trash" size={20} color={Color.red} />
+                                                                    </Ripple>}
+                                                                <Image
+                                                                    source={require('../assets/Images/pdf.png')}
+                                                                    style={styles.ProductImage}
+                                                                />
+                                                            </View>
+                                                            :
+                                                            <View style={styles.docslide1} key={i}>
+                                                                {ProductID !== null && ProductID !== undefined && ProductID !== "" ?
+                                                                    <Ripple rippleContainerBorderRadius={100} onPress={() => { DeleteFileUplodImage(item, i) }} style={styles.docslide1deletebtn}>
+                                                                        <FontAwesome name="trash" size={20} color={Color.red} />
+                                                                    </Ripple>
+                                                                    : <Ripple rippleContainerBorderRadius={100} onPress={() => { RemoveFileUplodImage(i) }} style={styles.docslide1deletebtn}>
+                                                                        <FontAwesome name="trash" size={20} color={Color.red} />
+                                                                    </Ripple>}
+                                                                {item.filePath !== null && item.filePath !== undefined && item.filePath !== "" ?
+                                                                    <Image
+                                                                        resizeMode='contain'
+                                                                        source={{ uri: config.contentUrl.concat("", item.filePath) }}
+                                                                        style={styles.dealImage}
+                                                                    />
+                                                                    : <Image
+                                                                        resizeMode='contain'
+                                                                        source={{ uri: Platform.OS === 'ios' ? item.sourceURL ? item.sourceURL : item.path : item.path }}
+                                                                        style={styles.dealImage}
+                                                                    />
+                                                                }
+                                                            </View>
+                                                    ))
+                                                }
+                                            </Swiper>
+
+                                        </View>
+                                    </View>
+                                    : <></>}
+                                <View style={styles.subcontainer}>
+                                    {ProductID !== null && ProductID !== undefined && ProductID !== '' ?
+                                        <View style={styles.buttonContainer}>
+                                            <RightIconButton
+                                                title={'Set Alarm'}
+                                                color={Color.white}
+                                                backgroundColor={Color.themepink}
+                                                icon={'clockcircle'}
+                                                onPress={() => { GoAddMyReminder(ProductID, CItem, Subitem) }}
+                                            />
+                                        </View>
+                                        : <></>
+                                    }
+                                </View>
+                                <View style={styles.btnrow}>
+                                    {ProductID !== null && ProductID !== undefined && ProductID !== '' ?
+                                        <View style={styles.buttonContainer3}>
+                                            <LeftIconButton
+                                                showLoader={viewLoading}
+                                                title={'Update'}
+                                                color={Color.white}
+                                                backgroundColor={Color.themeColor}
+                                                onPress={() => { Update(ProductID) }}
+                                            />
+                                        </View>
+                                        : <><View style={styles.buttonContainer3}>
+                                            <LeftIconButton
+                                                showLoader={viewLoading}
+                                                title={'SAVE'}
+                                                color={Color.white}
+                                                backgroundColor={Color.themeColor}
+                                                onPress={Submit}
+                                            />
+                                        </View></>
+                                    }
                                     <View style={styles.buttonContainer3}>
                                         <LeftIconButton
-                                            showLoader={viewLoading}
-                                            title={'Update'}
-                                            color={Color.white}
-                                            backgroundColor={Color.themeColor}
-                                            onPress={() => { Update(ProductID) }}
+                                            showLoader={false}
+                                            title={'Discard'}
+                                            // onPress={() => {
+                                            //     navigation.push('MyStuff', {});
+                                            // }}
+                                            onPress={backButtonClick}
+                                            color={Color.themeColor}
+                                            backgroundColor={Color.white}
                                         />
                                     </View>
-                                    : <><View style={styles.buttonContainer3}>
-                                        <LeftIconButton
-                                            showLoader={viewLoading}
-                                            title={'SAVE'}
-                                            color={Color.white}
-                                            backgroundColor={Color.themeColor}
-                                            onPress={Submit}
-                                        />
-                                    </View></>
-                                }
-                                <View style={styles.buttonContainer3}>
-                                    <LeftIconButton
-                                        showLoader={false}
-                                        title={'Discard'}
-                                        // onPress={() => {
-                                        //     navigation.push('MyStuff', {});
-                                        // }}
-                                        onPress={backButtonClick}
-                                        color={Color.themeColor}
-                                        backgroundColor={Color.white}
-                                    />
                                 </View>
-                            </View>
 
+                            </View>
                         </View>
                     </View>
-                </View>
-                <Height height={50} />
-            </ScrollView>
-            {/* modal */}
-            <Modal
-                visible={deletevisible}
-                onDismiss={hideModal}
-                contentContainerStyle={containerStyle}>
-                <Ripple
-                    rippleColor={Color.gray}
-                    rippleSize={200}
-                    rippleContainerBorderRadius={50}
-                    onPress={hideModal}
-                    style={styles.closebtn}>
-                    <AntDesign name="close" size={19} color={Color.white} />
-                </Ripple>
-                <View style={{ alignItems: 'center', paddingVertical: 20, }}>
-                    {/* <Image
+                    <Height height={50} />
+                </ScrollView>
+                {/* modal */}
+                <Modal
+                    visible={deletevisible}
+                    onDismiss={hideModal}
+                    contentContainerStyle={containerStyle}>
+                    <Ripple
+                        rippleColor={Color.gray}
+                        rippleSize={200}
+                        rippleContainerBorderRadius={50}
+                        onPress={hideModal}
+                        style={styles.closebtn}>
+                        <AntDesign name="close" size={19} color={Color.white} />
+                    </Ripple>
+                    <View style={{ alignItems: 'center', paddingVertical: 20, }}>
+                        {/* <Image
                         source={require('../assets/Images/qr.png')}
                         style={styles.qrcode}
                     /> */}
-                    <QRCode
-                        value={Qrcodetypedata?.codeString}
-                        size={160}
-                        getRef={(ref) => (svg = ref)}
-                    />
+                        <QRCode
+                            value={Qrcodetypedata?.codeString}
+                            size={160}
+                            getRef={(ref) => (svg = ref)}
+                        />
 
-                    <View style={styles.btnrow}>
-                        <View style={styles.modalbtn}>
-                            <LeftIconButton
-                                onPress={() => { onOpen(Qrcodetypedata?.codeString) }}
-                                title={'Open'}
-                                icon={'folderopen'}
-                                color={Color.white}
-                                backgroundColor={Color.themeblue}
-                                showLoader={viewLoading}
-                            />
-                        </View>
-                        <View style={styles.modalbtn}>
-                            <LeftIconButton
-                                onPress={() => { onDownload(Qrcodetypedata?.codeString) }}
-                                title={'Download'}
-                                icon={'download'}
-                                color={Color.white}
-                                backgroundColor={Color.themepink}
-                                showLoader={viewLoading}
-                            />
-                        </View>
-                        <View style={styles.modalbtn}>
-                            <LeftIconButton
-                                onPress={() => { onShareUrl(Qrcodetypedata?.codeString) }}
-                                title={'Share'}
-                                icon={'sharealt'}
-                                color={Color.white}
-                                backgroundColor={Color.themeColor}
-                                showLoader={viewLoading}
-                            />
+                        <View style={styles.btnrow}>
+                            <View style={styles.modalbtn}>
+                                <LeftIconButton
+                                    onPress={() => { onOpen(Qrcodetypedata?.codeString) }}
+                                    title={'Open'}
+                                    icon={'folderopen'}
+                                    color={Color.white}
+                                    backgroundColor={Color.themeblue}
+                                    showLoader={viewLoading}
+                                />
+                            </View>
+                            <View style={styles.modalbtn}>
+                                <LeftIconButton
+                                    onPress={() => { onDownload(Qrcodetypedata?.codeString) }}
+                                    title={'Download'}
+                                    icon={'download'}
+                                    color={Color.white}
+                                    backgroundColor={Color.themepink}
+                                    showLoader={viewLoading}
+                                />
+                            </View>
+                            <View style={styles.modalbtn}>
+                                <LeftIconButton
+                                    onPress={() => { onShareUrl(Qrcodetypedata?.codeString) }}
+                                    title={'Share'}
+                                    icon={'sharealt'}
+                                    color={Color.white}
+                                    backgroundColor={Color.themeColor}
+                                    showLoader={viewLoading}
+                                />
+                            </View>
                         </View>
                     </View>
-                </View>
-            </Modal>
-            {/* endmodal */}
-            {/* BottomSheet */}
-            <BottomSheet
-                visible={visible}
-                onBackButtonPress={toggle}
-                onBackdropPress={toggle}>
-                <View style={styles.bottomsheet}>
-                    <View style={{ alignItems: 'center' }}>
-                        <Text style={styles.text6}>Upload Photo</Text>
-                        {/* <Text style={styles.panelSubtitle}>Choose Your Profile Picture</Text> */}
+                </Modal>
+                {/* endmodal */}
+                {/* BottomSheet */}
+                <BottomSheet
+                    visible={visible}
+                    onBackButtonPress={toggle}
+                    onBackdropPress={toggle}>
+                    <View style={styles.bottomsheet}>
+                        <View style={{ alignItems: 'center' }}>
+                            <Text style={styles.text6}>Upload Photo</Text>
+                            {/* <Text style={styles.panelSubtitle}>Choose Your Profile Picture</Text> */}
+                        </View>
+                        <Button
+                            mode="contained"
+                            onPress={takePhotoFromCamera}
+                            color="#01337C"
+                            labelStyle={{ color: 'white', fontSize: 15 }}
+                            style={styles.button1}
+                            contentStyle={{ paddingVertical: 4 }}>
+                            Take Photo
+                        </Button>
+                        <Button
+                            mode="contained"
+                            onPress={choosePhotoFromLibrary}
+                            color="#01337C"
+                            labelStyle={{ color: 'white', fontSize: 15 }}
+                            style={styles.button1}
+                            contentStyle={{ paddingVertical: 4 }}>
+                            Choose from Library
+                        </Button>
+                        <Button
+                            mode="contained"
+                            color="#01337C"
+                            onPress={toggle}
+                            labelStyle={{ color: 'white', fontSize: 15 }}
+                            style={styles.button1}
+                            contentStyle={{ paddingVertical: 4 }}>
+                            Cancel
+                        </Button>
                     </View>
-                    <Button
-                        mode="contained"
-                        onPress={takePhotoFromCamera}
-                        color="#01337C"
-                        labelStyle={{ color: 'white', fontSize: 15 }}
-                        style={styles.button1}
-                        contentStyle={{ paddingVertical: 4 }}>
-                        Take Photo
-                    </Button>
-                    <Button
-                        mode="contained"
-                        onPress={choosePhotoFromLibrary}
-                        color="#01337C"
-                        labelStyle={{ color: 'white', fontSize: 15 }}
-                        style={styles.button1}
-                        contentStyle={{ paddingVertical: 4 }}>
-                        Choose from Library
-                    </Button>
-                    <Button
-                        mode="contained"
-                        color="#01337C"
-                        onPress={toggle}
-                        labelStyle={{ color: 'white', fontSize: 15 }}
-                        style={styles.button1}
-                        contentStyle={{ paddingVertical: 4 }}>
-                        Cancel
-                    </Button>
-                </View>
-            </BottomSheet>
-            {/* endBottomSheet */}
-
+                </BottomSheet>
+                {/* endBottomSheet */}
+            </KeyboardAwareScrollView>
             <MainTabScreen active='home' />
+
         </SafeAreaView>
     );
 };
@@ -2111,6 +2120,7 @@ const styles = StyleSheet.create({
         fontFamily: 'Poppins-Medium',
         paddingTop: 0,
         paddingBottom: 0,
+        height: 46,
         width: '95%',
         color: Color.black,
     },

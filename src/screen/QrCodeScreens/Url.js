@@ -36,6 +36,8 @@ import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
+import RNFS from 'react-native-fs';
+import Toast from 'react-native-root-toast';
 
 
 const Url = ({ route }) => {
@@ -98,7 +100,7 @@ const Url = ({ route }) => {
         setWebsiteaddressError("Please fill web site address")
         return;
       }
-      if (WebsiteaddressError==="Invalid") {
+      if (WebsiteaddressError === "Invalid") {
         setWebsiteaddressError("Invalid web site address")
         return;
       }
@@ -212,7 +214,7 @@ const Url = ({ route }) => {
       else {
         id = items?._id;
       }
-      if (WebsiteaddressError==="Invalid") {
+      if (WebsiteaddressError === "Invalid") {
         setWebsiteaddressError("Invalid web site address")
         return;
       }
@@ -292,30 +294,13 @@ const Url = ({ route }) => {
 
   const onDownload = async () => {
     try {
-
-      // if (Platform.OS === "android" &&
-      //   !(await hasAndroidPermission())) {
-      //   return;
-      // }
       const { config, fs } = RNFetchBlob;
-      let PictureDir = fs.dirs.DownloadDir;
-      // console.log("PictureDir", fs.dirs)
-      const file_path = PictureDir + `/URL${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
+      let PictureDir = Platform.OS == 'ios' ? fs.dirs.DocumentDir : fs.dirs.DownloadDir;
+      const file_path = PictureDir + `/Qrcode_${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
       svg.toDataURL((data) => {
-        // console.log("data ", data)
-        fs.createFile(file_path, data, 'base64')
-          .then((rep) => {
-            console.log("rep", rep)
-            // let savestring = 'QRCode saved to ' + rep ;
-            // CameraRoll.save(file_path, 'photo')
-            // ToastAndroid.show("QRCode saved", ToastAndroid.LONG);
-            "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG);
-            // alert(JSON.stringify(rep));
-          })
-          .catch((error) => {
-            console.log("error-303", JSON.stringify(error))
-            alert(JSON.stringify(error));
-          });
+        RNFS.writeFile(file_path, data, 'base64')
+          .then(() =>
+            "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG));
       });
 
     } catch (error) {
@@ -325,38 +310,13 @@ const Url = ({ route }) => {
   }
   const onitemDownload = async () => {
     try {
-
-      // if (Platform.OS === "android" &&
-      //   !(await hasAndroidPermission())) {
-      //   return;
-      // }
       const { config, fs } = RNFetchBlob;
-      let PictureDir = fs.dirs.DownloadDir;
-      // console.log("PictureDir", fs.dirs)
-      const file_path = PictureDir + `/URL${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
+      let PictureDir = Platform.OS == 'ios' ? fs.dirs.DocumentDir : fs.dirs.DownloadDir;
+      const file_path = PictureDir + `/Qrcode_${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
       svgitem.toDataURL((data) => {
-        // console.log("data ", data)
-        fs.createFile(file_path, data, 'base64')
-          .then((rep) => {
-            console.log("rep", rep)
-            // let savestring = 'QRCode saved to ' + rep ;
-            // CameraRoll.save(file_path, 'photo')
-            // ToastAndroid.show("QRCode saved", ToastAndroid.LONG);
-            "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG);
-            // alert(JSON.stringify(rep));
-          })
-          .catch((error) => {
-            console.log("error-303", JSON.stringify(error))
-            alert(JSON.stringify(error));
-          });
-        // RNFS.writeFile(file_path, data, 'base64')
-        //   .then((success) => {
-        //     console.log(success)
-        //     return CameraRoll.save(file_path, 'photo')
-        //   })
-        //   .then(() => {
-        //     ToastAndroid.show('QRCode saved to gallery', ToastAndroid.LONG);
-        //   });
+        RNFS.writeFile(file_path, data, 'base64')
+          .then(() =>
+            "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG));
       });
 
     } catch (error) {
@@ -648,7 +608,7 @@ const styles = StyleSheet.create({
     paddingVertical: Platform.OS === 'android' ? 10 : 15,
     fontFamily: 'Poppins-Medium',
     width: '95%',
-    maxHeight:200
+    maxHeight: 200
   },
 
   ModalBody: {

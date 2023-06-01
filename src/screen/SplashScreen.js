@@ -6,6 +6,7 @@ import * as Animatable from 'react-native-animatable';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useNavigation } from '@react-navigation/native';
 import { getCoustomerSetting } from '../app/Api/Setting/api';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { useDispatch, useSelector } from 'react-redux';
 const SplashScreen = () => {
@@ -45,10 +46,15 @@ const SplashScreen = () => {
   //     navigation.push('Login')
   //   }
   // }, []);
-  useEffect(() => {
+  useEffect(async () => {
+    let Splash = await AsyncStorage.getItem("SplashScreenShow");
     if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
       navigation.push("SideDrower")
-    } else {
+    }
+    else if (Splash === "SplashFalse") {
+      navigation.push('Login')
+    }
+    else {
       setTimeout(() => {
         console.log("user=", user)
         navigation.push('Welcome')

@@ -94,7 +94,7 @@ const Login = ({ route }) => {
                                     console.log("UpdateResponseUrlGetMethodData=>", resp?.data)
                                     console.log("auth0user 64->", auth0user)
                                     console.log("Credentials 65->", Credentials)
-
+                                    await AsyncStorage.setItem("SplashScreenShow", "SplashFalse");
                                     await mapDispatchToProps({ coustomerSetting: resp?.data })
                                     await mapDispatchToProps({ OfflineScanHistory: OfflineScanHistory ? OfflineScanHistory : [] })
                                     // await mapDispatchToProps({ OfflineScanHistory: [] })
@@ -179,7 +179,7 @@ const Login = ({ route }) => {
                     // gettoken()
                     handleSubmitPress(credentials)
                 })
-                .catch((error) => { setViewLoading(false) ;console.log(error)});
+                .catch((error) => { setViewLoading(false); console.log(error) });
         } catch (error) {
             setViewLoading(false)
             console.log("142")
@@ -208,8 +208,10 @@ const Login = ({ route }) => {
                     // gettoken()
                     handleSubmitPress(credentialsios)
                 })
-                .catch((error) => { setViewLoading(false) ;
-                    console.log(error)});
+                .catch((error) => {
+                    setViewLoading(false);
+                    console.log(error)
+                });
         } catch (error) {
             setViewLoading(false)
             console.log("error ", error)

@@ -12,6 +12,9 @@ const NotificationSetup = () => {
     messaging().setBackgroundMessageHandler(async remoteMessage => {
       console.log('HEADLESS BACKGROUND: ' + JSON.stringify(remoteMessage));
     });
+    messaging().onNotificationOpenedApp(async remoteMessage => {
+      console.log('HEADLESS zopend App: ' + JSON.stringify(remoteMessage));
+    });
     messaging()
       .getInitialNotification()
       .then((remoteMessage) => {
@@ -26,6 +29,7 @@ const NotificationSetup = () => {
           );
         }
       });
+
     if (token !== (await messaging().getToken())) {
       console.log("token ===>", await messaging().getToken());
       setToken(await messaging().getToken());
@@ -38,48 +42,32 @@ const NotificationSetup = () => {
 
     if (enabled) {
     }
+    else {
+      await messaging().requestPermission();
+    }
   };
 
   useEffect(() => {
-    
     const getMessage = async () => {
-       if (token != "") {
-     await AsyncStorage.setItem("FCMToken", token);
-      NotificationManager().configure(token);
-    }
-    setupCloudMessaging();
-    const unsubscribe = messaging().onMessage(async (remoteMessage) => {
-      console.log("remoteNotification2", remoteMessage);
-      NotificationManager().showNotification(
-        remoteMessage.messageId,
-        remoteMessage.notification.title,
-        remoteMessage.notification.body,
-        {},
-        {}
-      );
-    });
-    return unsubscribe;
+      if (token != "") {
+        await AsyncStorage.setItem("FCMToken", token);
+        NotificationManager().configure(token);
+      }
+      setupCloudMessaging();
+      const unsubscribe = messaging().onMessage(async (remoteMessage) => {
+        console.log("remoteNotification2", remoteMessage);
+        NotificationManager().showNotification(
+          remoteMessage.messageId,
+          remoteMessage.notification.title,
+          remoteMessage.notification.body,
+          {},
+          {}
+        );
+      });
+      return unsubscribe;
     };
     getMessage();
-    // console.log("FCMToken Rajani ==>", token);
-    // if (token != "") {
-    //   AsyncStorage.setItem("FCMToken", token);
-    //   NotificationManager().configure(token);
-    // }
-    // setupCloudMessaging();
-    // const unsubscribe = messaging().onMessage(async (remoteMessage) => {
-    //   console.log("remoteNotification2", remoteMessage);
-    //   NotificationManager().showNotification(
-    //     remoteMessage.messageId,
-    //     remoteMessage.notification.title,
-    //     remoteMessage.notification.body,
-    //     {},
-    //     {}
-    //   );
-    // });
-    // return unsubscribe;
   }, []);
-
   return <App fcmToken={token} />;
 };
 

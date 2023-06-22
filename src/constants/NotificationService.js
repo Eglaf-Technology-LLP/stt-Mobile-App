@@ -20,6 +20,7 @@ const NotificationManager = () => {
     data = {},
     option = {}
   ) => {
+    console.log("Pravbszdsfjins=>", title)
     return {
       id: id,
       autoCancel: true,
@@ -32,6 +33,7 @@ const NotificationManager = () => {
       priority: option.priority || "high",
       importance: option.importance || "high",
       data: data,
+      foreground: true,
     };
   };
   const buildIOSNotification = (id, title, message, data = {}, option = {}) => {
@@ -54,9 +56,12 @@ const NotificationManager = () => {
       playSound: true,
       soundName: "default",
       userInteraction: false,
-      channelId: 'default_notification_channel_id',
-       channelName: "My channel", // (required)
+      channelId: 1,
+      //channelId: RandomNumber,
+      // channelName: "My channel" + id, // (required)
     });
+
+
   };
   const cancelAllLocalNotification = () => {
     let isIOS = Platform.OS === 'ios'

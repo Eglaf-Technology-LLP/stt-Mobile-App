@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { StyleSheet, View, Dimensions, Text, Image, SafeAreaView, Platform, Alert, PermissionsAndroid, Vibration, Linking } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { ScrollView } from 'react-native-gesture-handler';
-import { request, PERMISSIONS } from 'react-native-permissions';
+// import { request, PERMISSIONS } from 'react-native-permissions';
 
 // styles
 import MainStyle from '../Style/Styles';

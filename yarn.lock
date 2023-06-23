@@ -7992,6 +7992,14 @@
     "jwt-decode" "^2.2.0"
     "url" "^0.11.0"
 
+"react-native-autoheight-webview@^1.6.5":
+  "integrity" "sha512-EJhzpiG7jD5euMxyLcb0CNqxB7Scw4qfNGO7JIptPYXVP9mNxTtCuzOvewai+KctR0SUtD4hmspNNDYxE6KiOQ=="
+  "resolved" "https://registry.npmjs.org/react-native-autoheight-webview/-/react-native-autoheight-webview-1.6.5.tgz"
+  "version" "1.6.5"
+  dependencies:
+    "deprecated-react-native-prop-types" "^2.3.0"
+    "prop-types" "^15.7.2"
+
 "react-native-btr@^2.2.0":
   "integrity" "sha512-a1r74i1oPvDteciFS0kj+4Y5K8OyC3HbDOvUzZCd6ftcv7xdNwEsCcAZIsW9h0YNJEb059AV4UneDL3+C8wDzA=="
   "resolved" "https://registry.npmjs.org/react-native-btr/-/react-native-btr-2.2.0.tgz"
@@ -8328,7 +8336,7 @@
     "prop-types" "^15.7.2"
     "shaka-player" "^2.5.9"
 
-"react-native-webview@^11.23.0", "react-native-webview@>=7.0.0":
+"react-native-webview@^11.23.0", "react-native-webview@>= 10.9.0", "react-native-webview@>=7.0.0":
   "integrity" "sha512-mGrgsMnYcQONvQy59xpBn87sKqkCsSkqIDRo+c2Ov4ISYl1j90wFBs+qViVJRWdoNHVuoCAZ4nZkJ65mhDpHhA=="
   "resolved" "https://registry.npmjs.org/react-native-webview/-/react-native-webview-11.23.0.tgz"
   "version" "11.23.0"
@@ -8456,7 +8464,7 @@
     "react-shallow-renderer" "^16.15.0"
     "scheduler" "^0.22.0"
 
-"react@*", "react@^16.0.0 || ^17.0.0 || ^18.0.0", "react@^16.11.0 || ^17", "react@^16.8.0 || ^17.0.0 || ^18.0.0", "react@^16.8.3 || ^17 || ^18", "react@^16.9.0", "react@^18.1.0", "react@>=16", "react@>=16.11.0", "react@>=16.13.1", "react@>=16.3.0", "react@>=16.6.3", "react@>=16.8.6", "react@>=17.0.0", "react@>16.0.0", "react@18.1.0", "react@18.2.0":
+"react@*", "react@^16.0.0 || ^17.0.0 || ^18.0.0", "react@^16.11.0 || ^17", "react@^16.8.0 || ^17.0.0 || ^18.0.0", "react@^16.8.3 || ^17 || ^18", "react@^16.9.0", "react@^18.1.0", "react@>= 16.8.0", "react@>=16", "react@>=16.11.0", "react@>=16.13.1", "react@>=16.3.0", "react@>=16.6.3", "react@>=16.8.6", "react@>=17.0.0", "react@>16.0.0", "react@18.1.0", "react@18.2.0":
   "integrity" "sha512-4oL8ivCz5ZEPyclFQXaNksK3adutVS8l2xzZU0cqEFrE9Sb7fC0EFK5uEk74wIreL1DERyjvsU915j1pcT2uEQ=="
   "resolved" "https://registry.npmjs.org/react/-/react-18.1.0.tgz"
   "version" "18.1.0"

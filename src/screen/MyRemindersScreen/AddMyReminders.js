@@ -35,7 +35,7 @@ import Ripple from 'react-native-material-ripple';
 // import DatePicker from 'react-native-neat-date-picker';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
 // Constants
-import { Color, Shadow, SIZES, numberoftext } from '../../constants/Constants';
+import { Color, Shadow, SIZES, numberoftext, mobileView } from '../../constants/Constants';
 import { useSelector } from 'react-redux';
 import Loader from '../../components/Loader';
 import { baseURL } from "../../../config";
@@ -427,128 +427,88 @@ const AddMyReminders = ({ navigation, route }) => {
                   <Text style={styles.prodname}>{ReminderDetails?.articleProductDetail?.articleName}</Text>
                 </View>
               }
-              {ReminderID === null || ReminderID === undefined || ReminderID === "" ?
-                <View styles={styles.ColInput}>
-                  <Text style={styles.labelInput}>Category</Text>
-                  <TextInput
-                    editable={false}
-                    placeholder="Category"
-                    value={CItem?.name + "/" + Subitem?.name}
-                    style={styles.Textbox} />
-                  {/* <Text style={styles.labelInput}>Category</Text>
-                <View style={styles.center}>
-                  <View style={styles.rowtextinput}>
+              <View style={styles.inputrow}>
+                {ReminderID === null || ReminderID === undefined || ReminderID === "" ?
+                  <View style={styles.ColInput}>
+                    <Text style={styles.labelInput}>Category</Text>
                     <TextInput
                       editable={false}
+                      placeholder="Category"
                       value={CItem?.name + "/" + Subitem?.name}
-                      placeholder="Select Category"
-                      style={styles.categorytextbox}
-                    />
-                    <TouchableOpacity style={styles.categoryIcon}
-                      onPress={(AddMyReminder) => {
-                        navigation.push('MyStuffcategory', { "PageName": "AddMyReminder" });
-                      }}
-                    >
-                      <AntDesign name="copy1" size={20} color="white" />
-                    </TouchableOpacity>
+                      style={styles.Textbox} />
                   </View>
-                </View> */}
-                </View>
-                :
-                <View styles={styles.ColInput}>
+                  :
+                  <View style={styles.ColInput}>
+                    <Text style={styles.labelInput}>Reminder</Text>
+                    <TextInput
+                      editable={false}
+                      placeholder="Category"
+                      value={CItem?.name + "/" + Subitem?.name}
+                      style={styles.Textbox} />
+                  </View>
+                }
+                <View style={{ paddingHorizontal: mobileView ? 0 : 10, }}></View>
+                <View style={[styles.ColInput,]}>
                   <Text style={styles.labelInput}>Reminder</Text>
                   <TextInput
-                    editable={false}
-                    placeholder="Category"
-                    value={CItem?.name + "/" + Subitem?.name}
+                    maxLength={30}
+                    placeholder="Add reminder name"
+                    value={name}
+                    onChangeText={(e) => { OnchangName(e) }}
                     style={styles.Textbox} />
+                  {NameError.length > 0 ? <Text style={{ color: 'red', marginLeft: 10 }}>{NameError}</Text> : <></>}
+                  <Text style={{ ...numberoftext, right: 10 }}>{name.length}/30</Text>
                 </View>
-              }
-              {/* {ReminderID === null || ReminderID === undefined || ReminderID === "" ?
-              <View styles={styles.ColInput}>
-                <Text style={styles.labelInput}>Select Product </Text>
-                <Dropdown
-                  style={styles.dropdown}
-                  placeholderStyle={styles.placeholderStyle}
-                  selectedTextStyle={styles.selectedTextStyle}
-                  inputSearchStyle={styles.inputSearchStyle}
-                  iconStyle={styles.iconStyle}
-                  data={ProductList}
-                  search={true}
-                  maxHeight={400}
-                  labelField="label"
-                  valueField="value"
-                  placeholder={!isFocus ? 'Select item' : '...'}
-                  searchPlaceholder="Search..."
-                  value={value}
-                  onFocus={() => setIsFocus(true)}
-                  onBlur={() => setIsFocus(false)}
-                  onChange={item => {
-                    setValue(item?.value)
-                    setName(item?.label)
-                    setProductImage(item?.articlePics)
-                    setIsFocus(false);
-                  }}
-                />
               </View>
-              : <></>} */}
-              <View styles={styles.ColInput}>
-                <Text style={styles.labelInput}>Reminder</Text>
-                <TextInput
-                  maxLength={30}
-                  placeholder="Add reminder name"
-                  value={name}
-                  onChangeText={(e) => { OnchangName(e) }}
-                  style={styles.Textbox} />
-                {NameError.length > 0 ? <Text style={{ color: 'red', marginLeft: 10 }}>{NameError}</Text> : <></>}
-                <Text style={{ ...numberoftext, right: 10 }}>{name.length}/30</Text>
-              </View>
-              <View>
-                <Text style={styles.labelInput}>Select Date</Text>
-                <Pressable onPress={showDatePicker}>
-                  <View style={styles.Textbox1}>
-                    <TextInput editable={false} value={DateObj} />
-                    <Ripple
-                      rippleColor={Color.gray}
-                      rippleSize={200}
-                      style={styles.ripple}
-                      onPress={showDatePicker}
-                    >
-                      <AntDesign name="calendar" size={18} color={Color.white} />
-                    </Ripple>
-                  </View>
-                </Pressable>
-                <DateTimePickerModal
-                  date={new Date(dateFinal)}
-                  isVisible={isDatePickerVisible}
-                  mode="date"
-                  locale="en_GB"
-                  onConfirm={handleConfirm}
-                  onCancel={hideDatePicker}
-                />
-              </View>
-              <View>
-                <Text style={styles.labelInput}>Select Time</Text>
-                <Pressable onPress={showTimePicker}>
-                  <View style={styles.Textbox1}>
+              <View style={styles.inputrow}>
+                <View style={styles.ColInput}>
+                  <Text style={styles.labelInput}>Select Date</Text>
+                  <Pressable onPress={showDatePicker}>
+                    <View style={styles.Textbox1}>
+                      <TextInput editable={false} value={DateObj} style={styles.inputtext} />
+                      <Ripple
+                        rippleColor={Color.gray}
+                        rippleSize={200}
+                        style={styles.ripple}
+                        onPress={showDatePicker}
+                      >
+                        <AntDesign name="calendar" size={18} color={Color.white} />
+                      </Ripple>
+                    </View>
+                  </Pressable>
+                  <DateTimePickerModal
+                    date={new Date(dateFinal)}
+                    isVisible={isDatePickerVisible}
+                    mode="date"
+                    locale="en_GB"
+                    onConfirm={handleConfirm}
+                    onCancel={hideDatePicker}
+                  />
+                </View>
+                <View style={{ paddingHorizontal: mobileView ? 0 : 10, }}></View>
+                <View style={styles.ColInput}>
+                  <Text style={styles.labelInput}>Select Time</Text>
+                  <Pressable onPress={showTimePicker}>
+                    <View style={styles.Textbox1}>
 
-                    <TextInput editable={false} value={TimeObj} />
-                    <Ripple
-                      rippleColor={Color.gray}
-                      rippleSize={200}
-                      style={styles.clockripple}
-                      onPress={showTimePicker}>
-                      <AntDesign name="clockcircleo" size={18} color={Color.white} />
-                    </Ripple>
-                  </View>
-                </Pressable>
-                <DateTimePickerModal
-                  date={new Date(timeFinal)}
-                  isVisible={isTimePickerVisible}
-                  mode="time"
-                  onConfirm={handleTimeConfirm}
-                  onCancel={hideTimePicker}
-                />
+                      <TextInput editable={false} value={TimeObj} style={styles.inputtext} />
+                      <Ripple
+                        rippleColor={Color.gray}
+                        rippleSize={200}
+                        style={styles.clockripple}
+                        onPress={showTimePicker}>
+                        <AntDesign name="clockcircleo" size={18} color={Color.white} />
+                      </Ripple>
+                    </View>
+                  </Pressable>
+                  <DateTimePickerModal
+                    date={new Date(timeFinal)}
+                    isVisible={isTimePickerVisible}
+                    mode="time"
+                    onConfirm={handleTimeConfirm}
+                    onCancel={hideTimePicker}
+                  />
+                </View>
               </View>
               <View style={{ marginTop: 20, }}>
                 <View style={styles.sizeboxes}>
@@ -623,6 +583,15 @@ const AddMyReminders = ({ navigation, route }) => {
   );
 };
 const styles = StyleSheet.create({
+  inputrow: {
+    flexDirection: mobileView ? 'column' : 'row',
+    flex: 1,
+  },
+  inputtext: {
+    color: Color.black,
+    fontFamily: 'Poppins-Medium',
+
+  },
   sizeLabelText_active: {
     color: Color.black,
     fontSize: 13,
@@ -661,7 +630,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 10,
-    paddingHorizontal: 15,
+    paddingHorizontal: mobileView ? 20 : 30,
     borderRadius: 20,
     backgroundColor: Color.white,
     marginRight: 10,
@@ -672,7 +641,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: Color.themepink,
     paddingVertical: 10,
-    paddingHorizontal: 15,
+    paddingHorizontal: mobileView ? 20 : 30,
     borderRadius: 50,
     ...Shadow,
     marginRight: 10,
@@ -702,8 +671,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
     flexDirection: "row",
-    alignSelf: 'center',
-    width: '95%',
     marginVertical: 5,
     backgroundColor: Color.white,
     borderRadius: 10,
@@ -711,6 +678,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     fontSize: 14,
     lineHeight: 20,
+    color: Color.black,
     paddingVertical: Platform.OS === 'android' ? 0 : 10,
     fontFamily: 'Poppins-Medium',
   },
@@ -740,8 +708,6 @@ const styles = StyleSheet.create({
     marginTop: 5
   },
   Textbox: {
-    width: '95%',
-    alignSelf: 'center',
     marginVertical: 5,
     backgroundColor: Color.white,
     borderRadius: 10,
@@ -766,10 +732,7 @@ const styles = StyleSheet.create({
     width: '85%',
   },
   ColInput: {
-    marginTop: 0,
-    marginBottom: 5,
-    marginHorizontal: 10,
-    alignContent: 'center',
+    flex: 1,
   },
   prodname: {
     // flex: 1,

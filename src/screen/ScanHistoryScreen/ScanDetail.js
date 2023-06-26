@@ -746,8 +746,7 @@ const ScanDetail = ({ route }) => {
                             <Text style={styles.textname}>{tep ? tep?.HistoryName : 'URL'}</Text>
                             <Text style={styles.textdatetime}>{moment(tep?.createdDate).format('DD-MM-YYYY') + " " + moment(tep?.createdDate).format('hh:mm A')}</Text>
                         </View>
-                        <View style={styles.heartcontainer}>
-                        </View>
+                       
                         <View style={styles.editcontainer}>
                             <View style={styles.hearticon}>
                                 <TouchableOpacity onPress={editnameshowModal}>
@@ -940,7 +939,7 @@ const ScanDetail = ({ route }) => {
                             </View> */}
                         {/* : */}
                         {mapID !== null && mapID !== undefined && mapID !== "" ?
-                            <View style={styles.btncontainer}>
+                            <View style={[styles.btncontainer, { marginRight: 0, }]}>
                                 <HorizontalButton
                                     title={'Save'}
                                     color={Color.themeColor}
@@ -951,7 +950,7 @@ const ScanDetail = ({ route }) => {
                                 />
                             </View>
                             :
-                            <View style={styles.btncontainer}>
+                            <View style={[styles.btncontainer, { marginRight: 0 }]}>
                                 <HorizontalButton
                                     title={'Save'}
                                     color={Color.themeColor}
@@ -1118,12 +1117,13 @@ const styles = StyleSheet.create({
     },
     btnMaincontainer: {
         flexDirection: 'row',
-        justifyContent: 'space-between',
-        marginHorizontal: 10,
-        flexWrap: 'wrap'
+        // justifyContent: 'space-between',
+        // marginHorizontal: 10,
+        // flexWrap: 'wrap'
     },
     btncontainer: {
-        width: '23%',
+        marginRight: 10,
+        flex: 1,
     },
     linktext: {
         fontFamily: 'Poppins-SemiBold',
@@ -1164,19 +1164,25 @@ const styles = StyleSheet.create({
         borderRadius: 5,
     },
     heartcontainer: {
-        width: '10%',
+
         alignItems: 'center',
     },
     editcontainer: {
-        width: '10%',
+
+        height: 40,
+        width: 40,
+        justifyContent:'center',
         alignItems: 'center',
     },
     name: {
-        width: '70%',
+        flex:1,
+        // width: '70%',
         paddingHorizontal: 10,
     },
     qricon: {
-        width: '10%',
+        height: 40,
+        width: 40,
+        justifyContent:'center',
         alignItems: 'center',
     },
     hearticon: {

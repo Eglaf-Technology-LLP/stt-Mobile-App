@@ -155,88 +155,88 @@ export const MyWalletitem = props => {
     item?.articleProductList.length > 0 ?
 
       <View style={styles.row}>
-        <View style={styles.row1}>
-          <Pressable
-            // style={({ pressed }) => [
-            //   {
-            //     backgroundColor: pressed
-            //       ? 'rgba(0, 0, 0,0.2)'
-            //       : 'white'
-            //   },
-            //   styles.qrcodemaincontainer
-            // ]} 
-            style={{ width: "48%", flexDirection: 'row', justifyContent: 'center', alignItems: 'center' }}
-            onPress={() => { onarrowiconPress(item?._id); }}>
-            <View style={[styles.Wbg2, { backgroundColor: item.backgroundColor ? item.backgroundColor : '#89CA00' }]}>
-              <Text style={styles.Wtext}>{(item.name.charAt(0))}</Text>
-            </View>
-            <View style={styles.Width5}>
-              <Text style={styles.title}>{item?.name}</Text>
-              <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 5 }}>
-                {/* <Text style={styles.subtitle}>{item?.name}</Text> */}
-                <Badge size={18} style={{ backgroundColor: Color.gray, marginBottom: 4 }}>
-                  {item?.articleProductList.length}
-                </Badge>
-              </View>
-            </View>
-          </Pressable >
-          <View style={styles.view}>
-            <ScrollView
-              horizontal={true}
-              contentContainerStyle={{ alignItems: 'center' }}
-              showsHorizontalScrollIndicator={false}>
-              {item.articleProductList !== null && item.articleProductList !== undefined && item.articleProductList !== "" ?
-                item?.articleProductList.map((Itemobg, key) => (
-                  <View style={[(key === 0 ? styles.whiteborder1 : styles.whiteborder)]}>
-                    <Image style={styles.image1}
-                      source={{ uri: config.contentUrl.concat("", Itemobg.articlePics) }} />
-                  </View>
-                )) : <></>}
-            </ScrollView>
+
+        <Pressable
+          // style={({ pressed }) => [
+          //   {
+          //     backgroundColor: pressed
+          //       ? 'rgba(0, 0, 0,0.2)'
+          //       : 'white'
+          //   },
+          //   styles.qrcodemaincontainer
+          // ]} 
+          style={{ width: "48%", flexDirection: 'row', justifyContent: 'center', alignItems: 'center' }}
+          onPress={() => { onarrowiconPress(item?._id); }}>
+          <View style={[styles.Wbg2, { backgroundColor: item.backgroundColor ? item.backgroundColor : '#89CA00' }]}>
+            <Text style={styles.Wtext}>{(item.name.charAt(0))}</Text>
           </View>
-          < Ripple
-            style={styles.Width2}
-            ref={touchableRef}
-            onPress={openPopover} >
-            <Entypo name="dots-three-vertical" size={20} color="black" />
-          </Ripple>
-          <View>
-            <Popover
-              contentStyle={styles.content}
-              arrowStyle={styles.arrow}
-              placement="bottom"
-              backgroundStyle={styles.background}
-              visible={popoverVisible}
-              onClose={closePopover}
-              fromRect={popoverAnchorRect}
-              supportedOrientations={['portrait', 'landscape']}>
-              <View style={styles.flex5}>
-
-                <TouchableOpacity style={styles.iconcontainer}
-                  onPress={() => {
-                    closePopover();
-                    onarrowiconPress(item._id);
-                  }}>
-                  <Entypo name="forward" size={18} color={Color.themeblue} />
-
-                  <Text style={styles.text}>Explore</Text>
-
-                </TouchableOpacity>
-                <Divider />
-                <TouchableOpacity style={styles.iconcontainer}
-                  onPress={() => {
-                    closePopover();
-                    onpressdelete(item);
-                  }}
-                >
-                  <FontAwesome name="trash" size={18} color={Color.red} />
-
-                  <Text style={styles.text}>Delete</Text>
-                </TouchableOpacity>
-              </View>
-            </Popover>
+          <View style={styles.Width5}>
+            <Text style={styles.title}>{item?.name}</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 5 }}>
+              {/* <Text style={styles.subtitle}>{item?.name}</Text> */}
+              <Badge size={18} style={{ backgroundColor: Color.gray, marginBottom: 4 }}>
+                {item?.articleProductList.length}
+              </Badge>
+            </View>
           </View>
+        </Pressable >
+        <View style={styles.view}>
+          <ScrollView
+            horizontal={true}
+            contentContainerStyle={{ alignItems: 'center' }}
+            showsHorizontalScrollIndicator={false}>
+            {item.articleProductList !== null && item.articleProductList !== undefined && item.articleProductList !== "" ?
+              item?.articleProductList.map((Itemobg, key) => (
+                <View style={[(key === 0 ? styles.whiteborder1 : styles.whiteborder)]}>
+                  <Image style={styles.image1}
+                    source={{ uri: config.contentUrl.concat("", Itemobg.articlePics) }} />
+                </View>
+              )) : <></>}
+          </ScrollView>
         </View>
+        < Ripple
+          style={styles.Width2}
+          ref={touchableRef}
+          onPress={openPopover} >
+          <Entypo name="dots-three-vertical" size={20} color="black" />
+        </Ripple>
+        <View>
+          <Popover
+            contentStyle={styles.content}
+            arrowStyle={styles.arrow}
+            placement="bottom"
+            backgroundStyle={styles.background}
+            visible={popoverVisible}
+            onClose={closePopover}
+            fromRect={popoverAnchorRect}
+            supportedOrientations={['portrait', 'landscape']}>
+            <View style={styles.flex5}>
+
+              <TouchableOpacity style={styles.iconcontainer}
+                onPress={() => {
+                  closePopover();
+                  onarrowiconPress(item._id);
+                }}>
+                <Entypo name="forward" size={18} color={Color.themeblue} />
+
+                <Text style={styles.text}>Explore</Text>
+
+              </TouchableOpacity>
+              <Divider />
+              <TouchableOpacity style={styles.iconcontainer}
+                onPress={() => {
+                  closePopover();
+                  onpressdelete(item);
+                }}
+              >
+                <FontAwesome name="trash" size={18} color={Color.red} />
+
+                <Text style={styles.text}>Delete</Text>
+              </TouchableOpacity>
+            </View>
+          </Popover>
+        </View>
+
       </View>
 
       : <></>
@@ -403,8 +403,8 @@ const styles = StyleSheet.create({
     width: 190,
   },
   Width2: {
-    width: '12%',
-    height: 30,
+    width: 40,
+    height: 40,
     justifyContent: 'center',
     alignItems: 'center',
     // paddingLeft: 9,
@@ -431,7 +431,8 @@ const styles = StyleSheet.create({
   row1: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    backgroundColor: 'pink'
+    // justifyContent: 'space-between',
   },
   row: {
     padding: 10,

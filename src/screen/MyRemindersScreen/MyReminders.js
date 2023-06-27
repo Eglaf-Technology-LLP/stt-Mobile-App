@@ -44,7 +44,7 @@ import { BottomSheet } from 'react-native-btr';
 import { Checkbox } from 'react-native-paper';
 // import CheckBox from '@react-native-community/checkbox';
 // Constants
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, mobileView, Shadow, SIZES } from '../../constants/Constants';
 import { useSelector } from 'react-redux';
 import { getallCategory } from '../../app/Api/CategoryApi/api';
 import { getallmyReminder, deletereminder } from '../../app/Api/MyReminderApi/api'
@@ -139,6 +139,8 @@ const MyReminders = ({ navigation }) => {
     backgroundColor: 'white',
     marginHorizontal: 30,
     borderRadius: 10,
+    width: mobileView ? '90%' : 400,
+        alignSelf:'center',
   };
   const GetCategoryList = () => {
     setCategoryList([]);
@@ -431,8 +433,8 @@ const MyReminders = ({ navigation }) => {
                         toggle();
                       },
                       Platform.OS === 'ios' ? 1000 : 0,
-                    ); 
-                   
+                    );
+
                   }}>
                     <AntDesign name={'copy1'} size={20} color={Color.themeblack} />
                     <Text style={styles.filter1}>Category</Text>
@@ -530,6 +532,7 @@ const MyReminders = ({ navigation }) => {
               <FlatList
                 keyboardDismissMode={'on-drag'}
                 data={ReminderList}
+                numColumns={mobileView ? 1 : 2}
                 renderItem={({ item }) => (
                   <MyReminderItem
                     item={item}

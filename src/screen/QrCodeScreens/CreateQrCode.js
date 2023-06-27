@@ -43,12 +43,6 @@ const CreateQrCode = ({ navigation }) => {
             <Text style={styles.icontext}>Create dynamic QR Code</Text>
           </View>
           <View style={styles.searchicons}>
-            {/* <TouchableOpacity
-              style={styles.filterbtn}
-              onPress={() => { navigation.push('CreateQrCode'); }}
-            >
-              <MaterialCommunityIcons name="qrcode-plus" size={30} color={Color.black} />
-            </TouchableOpacity> */}
           </View>
         </View>
         <View style={styles.LinksWrapper}>
@@ -63,6 +57,7 @@ const CreateQrCode = ({ navigation }) => {
               </View>
               <Text style={styles.SubTitle}>URL</Text>
             </Ripple>
+            <View style={{ paddingHorizontal: 5 }}></View>
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
@@ -73,16 +68,8 @@ const CreateQrCode = ({ navigation }) => {
               </View>
               <Text style={styles.SubTitle}>Text</Text>
             </Ripple>
-            {/* <Ripple
-              style={styles.WhiteBox}
-              onPress={() => {
-                navigation.push('Contact', {items});
-              }}>
-              <View>
-                <AntDesign name="contacts" size={30} color="#512D6D" />
-              </View>
-              <Text style={styles.SubTitle}>Contact</Text>
-            </Ripple> */}
+          </View>
+          <View style={styles.RowBox}>
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
@@ -93,6 +80,7 @@ const CreateQrCode = ({ navigation }) => {
               </View>
               <Text style={styles.SubTitle}>Email</Text>
             </Ripple>
+            <View style={{ paddingHorizontal: 5 }}></View>
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
@@ -103,6 +91,8 @@ const CreateQrCode = ({ navigation }) => {
               </View>
               <Text style={styles.SubTitle}>Phone</Text>
             </Ripple>
+          </View>
+          <View style={styles.RowBox}>
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
@@ -113,6 +103,7 @@ const CreateQrCode = ({ navigation }) => {
               </View>
               <Text style={styles.SubTitle}>SMS</Text>
             </Ripple>
+            <View style={{ paddingHorizontal: 5 }}></View>
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
@@ -123,26 +114,8 @@ const CreateQrCode = ({ navigation }) => {
               </View>
               <Text style={styles.SubTitle}>Calendar</Text>
             </Ripple>
-            {/* <Ripple
-              style={styles.WhiteBox}
-              onPress={() => {
-                navigation.push('Geo', { items });
-              }}>
-              <View>
-                <Ionicons name="location-sharp" size={30} color="#005A8D" />
-              </View>
-              <Text style={styles.SubTitle}>Geo</Text>
-            </Ripple> */}
-            {/* <Ripple
-              style={styles.WhiteBox}
-              onPress={() => {
-                navigation.push('SmartApp', { items });
-              }}>
-              <View>
-                <AntDesign name="mobile1" size={30} color="#E93B81" />
-              </View>
-              <Text style={styles.SubTitle}>Smart App</Text>
-            </Ripple> */}
+          </View>
+          <View style={styles.RowBox}>
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
@@ -153,6 +126,7 @@ const CreateQrCode = ({ navigation }) => {
               </View>
               <Text style={styles.SubTitle}>Wifi</Text>
             </Ripple>
+            <View style={{ paddingHorizontal: 5 }}></View>
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
@@ -168,7 +142,7 @@ const CreateQrCode = ({ navigation }) => {
       </ScrollView>
       <Height height={50} />
       <MainTabScreen active='home' />
-    </SafeAreaView>
+    </SafeAreaView >
   );
 };
 const styles = StyleSheet.create({
@@ -196,32 +170,20 @@ const styles = StyleSheet.create({
   RowBox: {
     alignContent: 'center',
     flexDirection: 'row',
-    flexWrap: 'wrap',
   },
 
   WhiteBox: {
     alignItems: 'center',
     height: 86,
-    width: '46%',
+    flex: 1 / 2,
     backgroundColor: 'white',
     borderRadius: 7,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 1,
-    },
-    shadowOpacity: 0.22,
-    shadowRadius: 2.22,
-    elevation: 4,
+    ...Shadow,
     marginBottom: 10,
     padding: 11,
-    marginRight: 8,
   },
   LinksWrapper: {
-    marginLeft: 22,
-    marginRight: 0,
-    marginTop: 10,
-    marginBottom: 10,
+    paddingHorizontal: 20,
   },
   BottomBar: {
     height: 60,

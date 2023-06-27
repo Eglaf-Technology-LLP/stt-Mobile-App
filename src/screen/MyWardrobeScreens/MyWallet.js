@@ -28,7 +28,7 @@ import Fabbutton from '../../components/Fabbutton';
 import { Button, Menu, Divider, Provider, Modal, RadioButton, List } from 'react-native-paper';
 import Ripple from 'react-native-material-ripple';
 import { Popover, usePopover } from 'react-native-modal-popover';
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, mobileView, Shadow, SIZES } from '../../constants/Constants';
 
 import { getWalletProductList, deleteWalletProduct } from '../../app/Api/MyWardrobApi/api'
 import config from '../../../config';
@@ -149,6 +149,8 @@ const MyWallet = ({ navigation }) => {
     backgroundColor: 'white',
     marginHorizontal: 30,
     borderRadius: 10,
+    width: mobileView ? '90%' : 400,
+    alignSelf:'center',
   };
   const DeleteWalletProduct = (walletCategoryId) => {
     if (walletCategoryId?._id != null && walletCategoryId?._id != "") {

@@ -19,7 +19,7 @@ import { Button, shadow } from 'react-native-paper';
 import Modal from 'react-native-modal';
 import Ripple from 'react-native-material-ripple';
 // Constants
-import { Color, SIZES, Shadow } from '../../constants/Constants';
+import { Color, SIZES, Shadow, mobileView, numberoftext } from '../../constants/Constants';
 // components
 import { LeftIconButton, TextButton } from '../../components/Button';
 // iconsList
@@ -234,69 +234,28 @@ const ContactandHelp = ({ navigation }) => {
             </View>
           </View>
           <View>
-            <View style={styles.ColInput}>
-              <Text style={styles.labelInput}>
-                STT GmbH
-              </Text>
-            </View>
-            <View style={styles.ColInput}>
-              <Text style={styles.labelInput}>
-                Stenten Berg STr 31
-              </Text>
-            </View>
-            <View style={styles.ColInput}>
-              <Text style={styles.labelInput}>
-                51702 Bergneustadt
-              </Text>
-            </View>
-            <View style={styles.ColInput}>
-              <Text style={styles.labelInput}>
-                Germany
-              </Text>
-            </View>
-            <View style={styles.ColInput}>
-              <Text style={styles.labelInput}>
-                Tel : +49 26311991984
-              </Text>
-            </View>
-            <View style={styles.ColInput}>
-              <Text style={styles.labelInput}>
-                Fax : +49 2631199198
-              </Text>
-            </View>
-            <View style={styles.ColInput}>
-              <Text style={styles.labelInput}>
-                Email : contact@QRcode-stt.com
-              </Text>
-            </View>
             <Text style={styles.titletext}>Send us instant message</Text>
-            <View style={styles.ColInput}>
-              <Text style={styles.labelInput}>Name</Text>
-              <TextInput
-                placeholder="Enter Name"
-                onChangeText={(e) => { OnchangName(e) }}
-                value={name}
-                style={styles.Textbox}
-              />
+            <View style={styles.inputcontainer}>
+              <View style={styles.ColInput}>
+                <Text style={styles.labelInput}>Name</Text>
+                <TextInput
+                  placeholder="Enter Name"
+                  onChangeText={(e) => { OnchangName(e) }}
+                  value={name}
+                  style={styles.Textbox}
+                />
+              </View>
+              <View style={styles.ColInput}>
+                <Text style={styles.labelInput}>Email*</Text>
+                <TextInput
+                  placeholder="Enter Email"
+                  onChangeText={(e) => { OnchangEmail(e) }}
+                  value={email}
+                  style={styles.Textbox} />
+              </View>
             </View>
             <View style={styles.ColInput}>
-              <Text style={styles.labelInput}>Email</Text>
-              <TextInput
-                placeholder="Enter Email"
-                onChangeText={(e) => { OnchangEmail(e) }}
-                value={email}
-                style={styles.Textbox} />
-            </View>
-            <View style={styles.ColInput}>
-              <Text style={styles.labelInput}>Subject</Text>
-              <TextInput
-                placeholder="Enter Subject"
-                onChangeText={(e) => { OnchangSubject(e) }}
-                value={subject}
-                style={styles.Textbox} />
-            </View>
-            <View style={styles.ColInput}>
-              <Text style={styles.labelInput}>Comment</Text>
+              <Text style={styles.labelInput}>Message*</Text>
               <View style={styles.textAreaContainer}>
                 <TextInput
                   multiline={true}
@@ -307,26 +266,9 @@ const ContactandHelp = ({ navigation }) => {
                   underlineColorAndroid="transparent"
                   placeholder="Enter Text Here..."
                   placeholderTextColor="grey"
+                  maxLength={600}
                 />
-              </View>
-            </View>
-            <View style={styles.ColInput}>
-              <Text style={styles.labelInput}>Attach Files</Text>
-              <View style={styles.center}>
-                <Pressable
-                  onPress={toggle}>
-                  <View style={styles.Textbox3}>
-                    <Text style={styles.labelInput}>Upload File</Text>
-                    <Ripple
-                      onPress={toggle}
-                      rippleColor={Color.gray}
-                      rippleSize={200}
-                      rippleContainerBorderRadius={50}
-                      style={styles.ripple}>
-                      <AntDesign name="filetext1" size={19} color={Color.white} />
-                    </Ripple>
-                  </View>
-                </Pressable>
+                  <Text style={{ ...numberoftext, right: 10 }}>{comment?.length}/600</Text>
               </View>
             </View>
             {HelpImage.length > 0 ?
@@ -435,16 +377,22 @@ const ContactandHelp = ({ navigation }) => {
   );
 };
 const styles = StyleSheet.create({
+  textAreaContainer: {
+    paddingHorizontal: 15
+  },
+  inputcontainer: {
+    flexDirection: mobileView ? 'column' : 'row',
+    marginTop: 10,
+  },
   titletext: {
     fontSize: 20,
-    fontFamily: 'Poppins-Medium',
+    marginTop: 10,
+    fontFamily: 'Poppins-Regular',
     color: Color.black,
-    marginLeft: 15,
+    textAlign: 'center'
   },
   Textbox3: {
-
-    paddingHorizontal: 10,
-    alignSelf: 'center',
+    marginHorizontal: 15,
     backgroundColor: 'white',
     borderRadius: 10,
     ...Shadow,
@@ -456,13 +404,13 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins-Medium',
     paddingTop: 7,
     paddingBottom: 7,
-    width: '95%',
     color: Color.black,
+    flex: 1,
   },
   buttonContainer: {
     paddingVertical: 20,
     paddingHorizontal: 20,
-    width: '30%',
+    width: mobileView ? '40%' : '20%',
   },
   ColInput1: {
     alignItems: 'flex-end',
@@ -472,13 +420,11 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: 'Poppins-Medium',
     borderRadius: 10,
-    alignSelf: 'center',
+    flex: 1,
+
     paddingHorizontal: 10,
-    paddingHorizontal: 10,
-    alignItems: 'flex-start',
     textAlignVertical: 'top',
     ...Shadow,
-    width: '95%',
     minHeight: 130,
     maxHeight: 160,
   },
@@ -492,8 +438,6 @@ const styles = StyleSheet.create({
     alignContent: 'center',
   },
   Textbox: {
-    width: '95%',
-    alignSelf: 'center',
     marginVertical: 5,
     backgroundColor: Color.white,
     borderRadius: 10,
@@ -503,12 +447,14 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     paddingVertical: Platform.OS === 'android' ? 10 : 15,
     fontFamily: 'Poppins-Medium',
+    marginHorizontal: 15,
   },
 
   ColInput: {
     marginTop: 0,
     marginBottom: 5,
-    marginHorizontal: 10,
+    // marginHorizontal: 10,
+    flex: 1,
     alignContent: 'center',
   },
   text: {
@@ -520,12 +466,6 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontFamily: 'Poppins-Bold',
     color: Color.black,
-  },
-  ColInput: {
-    marginTop: 0,
-    marginBottom: 5,
-    marginHorizontal: 10,
-    alignContent: 'center',
   },
 
   header: {

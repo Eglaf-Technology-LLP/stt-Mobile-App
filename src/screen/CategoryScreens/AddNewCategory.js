@@ -99,12 +99,12 @@ const AddNewCategory = ({ route }) => {
         </View>
         {
           i > 0 ?
-            <View style={styles.iconcontainer}>
-              <TouchableOpacity style={styles.addmancategory} onPress={(e) => { SubCategoryremoveClick(i) }}>
-                <FontAwesome name="trash" size={25} color="red" />
-              </TouchableOpacity>
-            </View>
-            : <View style={styles.iconcontainer}>
+
+            <TouchableOpacity style={styles.addmancategory} onPress={(e) => { SubCategoryremoveClick(i) }}>
+              <FontAwesome name="trash" size={25} color="red" />
+            </TouchableOpacity>
+
+            : <View >
             </View>
         }
 
@@ -385,13 +385,14 @@ const styles = StyleSheet.create({
     marginHorizontal: 7,
   },
   iconcontainer: {
-    width: '15%',
+    height: 40,
+    width: 40,
     flexDirection: 'row',
     justifyContent: 'flex-end',
     alignItems: 'center',
   },
   inputwidth: {
-    width: '85%',
+    flex: 1
   },
   Cancelbtntext: {
     color: Color.red,
@@ -452,7 +453,8 @@ const styles = StyleSheet.create({
     width: 35,
     ...Shadow,
     borderRadius: 4,
-    marginBottom: 20,
+    marginBottom: 16,
+    marginLeft: 20,
   },
 
   labelInput: {

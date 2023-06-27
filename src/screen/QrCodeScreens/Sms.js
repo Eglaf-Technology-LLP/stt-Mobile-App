@@ -544,8 +544,8 @@ const Sms = ({ route }) => {
 };
 const styles = StyleSheet.create({
   textArea: {
-    alignSelf: 'center',
-    width: '95%',
+    flex: 1,
+    marginHorizontal: 10,
     marginVertical: 5,
     backgroundColor: Color.white,
     borderRadius: 10,
@@ -648,25 +648,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     paddingVertical: Platform.OS === 'android' ? 10 : 15,
     fontFamily: 'Poppins-Medium',
-    width: '95%',
-    // alignSelf: 'center',
-    // marginVertical: 5,
-    // paddingHorizontal: 10,
-    // alignContent: 'center',
-    // backgroundColor: 'white',
-    // borderRadius: 10,
-    // shadowColor: Color.black,
-    // shadowOffset: { height: 0, width: 0 },
-    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    // elevation: Platform.OS === 'android' ? 3 : 3,
-    // paddingHorizontal: 20,
-    // fontSize: 14,
-    // fontFamily: 'Poppins-Medium',
-    // paddingTop: 10,
-    // paddingBottom: 10,
-    // width: '95%',
-    // color: Color.black,
+    flex: 1,
   },
 
   ModalBody: {

@@ -40,7 +40,7 @@ import { BottomSheet } from 'react-native-btr';
 // import CheckBox from '@react-native-community/checkbox';
 import { Checkbox } from 'react-native-paper';
 // Constants
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, mobileView, Shadow, SIZES } from '../../constants/Constants';
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
 // components
@@ -133,7 +133,7 @@ const MyStuff = ({ route }) => {
         setVisible(visible => !visible);
       },
       Platform.OS === 'ios' ? 1000 : 0,
-    ); 
+    );
   }
   const showModalDelete = (Items) => {
     setStuffDeleteItem(Items)
@@ -519,7 +519,7 @@ const MyStuff = ({ route }) => {
                           showsVerticalScrollIndicator={false}
                           showsHorizontalScrollIndicator={false}
                           data={CategoryList}
-                          numColumns={2} // set number of columns
+                          numColumns={mobileView ? 2 : 3} // set number of columns
                           columnWrapperStyle={styles.categoryrow} // space them out evenly
                           renderItem={({ item }, index) => (
                             <View style={styles.checkboxcontainer}>
@@ -581,10 +581,11 @@ const MyStuff = ({ route }) => {
               showsVerticalScrollIndicator={false}
               showsHorizontalScrollIndicator={false}
               data={ProductList}
-              numColumns={2} // set number of columns
-              columnWrapperStyle={styles.row} // space them out evenly
-              renderItem={({ item }) => (
+              numColumns={mobileView ? 2 : 3} // set number of columns
+              renderItem={({ item, index }) => (
                 <MyStuffItem
+                  // paddingRight={ 10}
+                  paddingRight={mobileView ? index % 2 == 0 ? 5 : 0 : (index + 1) % 3 == 0 ? 0 : 10}
                   item={item}
                   // onimagePress={() => {
                   //   //navigation.push('Mystuff_Detail', {});
@@ -683,7 +684,8 @@ const styles = StyleSheet.create({
     // flexDirection: 'row',
   },
   checkboxcontainer: {
-    width: '40%',
+    // width: '40%',
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     marginHorizontal: 17,

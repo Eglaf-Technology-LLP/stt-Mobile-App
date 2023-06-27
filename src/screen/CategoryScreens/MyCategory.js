@@ -31,7 +31,7 @@ import SearchHeader from 'react-native-search-header';
 import { useNavigation } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
 // Constants
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, mobileView, Shadow, SIZES } from '../../constants/Constants';
 import Loader from '../../components/Loader';
 import config from '../../../config';
 import { deleteallCategory, getallCategory, getallCategorywithsubCategory } from '../../app/Api/CategoryApi/api';
@@ -82,6 +82,8 @@ const MyCategory = ({ route }) => {
     // padding: 20,
     marginHorizontal: 30,
     borderRadius: 10,
+    width: mobileView ? '90%' : 400,
+    alignSelf:'center',
   };
 
   useEffect(() => {
@@ -326,7 +328,7 @@ const MyCategory = ({ route }) => {
                           }}
                         /> */}
                         {item.subCategoryModelList.map((subCategory) => (
-                          <List.Item style={styles.liststyle} title={subCategory.name} />
+                          <List.Item style={styles.listcontainer} titleStyle={styles.liststyle} title={subCategory.name} />
                         ))}
                       </List.Accordion>
                     ))
@@ -385,8 +387,16 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins-Medium',
     lineHeight: 23,
   },
+
+  listcontainer: {
+    height: 40,
+    paddingVertical:0,
+    justifyContent:'center',
+  },
   liststyle: {
-    paddingVertical: 0,
+
+    fontSize: 15,
+    fontFamily: 'Poppins-Medium',
     color: Color.black,
   },
   backarrow: {
@@ -418,6 +428,8 @@ const styles = StyleSheet.create({
   },
   color: {
     backgroundColor: Color.themebg,
+    // borderBottomWidth:0.4,
+    // borderColor:Color.ColorGrayBox,
 
   },
   delettext: {

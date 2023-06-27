@@ -16,7 +16,7 @@ import { ScrollView } from 'react-native-gesture-handler';
 import Ripple from 'react-native-material-ripple';
 import Toast from 'react-native-root-toast';
 // Constants
-import { Color, SIZES, Shadow } from '../../constants/Constants';
+import { Color, SIZES, Shadow, mobileView } from '../../constants/Constants';
 // components
 import { LeftIconButton, TextButton } from '../../components/Button';
 // iconsList
@@ -225,8 +225,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   newpassword: {
-    width: '95%',
-    alignSelf: 'center',
+    flex: 1,
     marginVertical: 5,
     backgroundColor: Color.white,
     borderRadius: 10,
@@ -238,19 +237,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins-Medium',
     flexDirection: 'row',
     alignItems: 'center',
-    // backgroundColor: 'white',
-    // borderRadius: 6,
-    // ...Shadow,
-    // paddingHorizontal: 20,
-    // fontSize: 14,
-    // lineHeight: 24,
-    // fontFamily: 'Poppins-Medium',
-    // width: '95%',
-    // justifyContent: 'space-between',
-    // alignSelf: 'center',
-    // flexDirection: 'row',
-    // alignItems: 'center',
-    // paddingVertical: Platform.OS === 'android' ? 0 : 15,
+    marginHorizontal: 10,
 
 
   },
@@ -265,7 +252,6 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     textAlignVertical: 'top',
     elevation: 2,
-    width: '90%',
   },
   ColInput: {
     marginTop: 0,
@@ -336,7 +322,7 @@ const styles = StyleSheet.create({
   buttonContainer: {
     paddingVertical: 20,
     paddingHorizontal: 20,
-    width: '80%',
+    width: mobileView ? '80%' : '40%',
   },
   textallow: {
     color: Color.black,
@@ -355,8 +341,8 @@ const styles = StyleSheet.create({
     alignContent: 'center',
   },
   Textbox: {
-    width: '95%',
-    alignSelf: 'center',
+    flex: 1,
+    marginHorizontal: 10,
     marginVertical: 5,
     backgroundColor: Color.white,
     borderRadius: 10,

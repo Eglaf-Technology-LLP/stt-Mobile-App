@@ -44,7 +44,7 @@ import { Badge, Modal, Button } from 'react-native-paper';
 import Ripple from 'react-native-material-ripple';
 import { getMystuffByID, updatemyMyWishList } from '../../app/Api/MyStuffApi/api';
 // Constants
-import { Color, Shadow, SIZES, numberoftext } from '../../constants/Constants';
+import { Color, Shadow, SIZES, numberoftext, mobileView } from '../../constants/Constants';
 // import { createQrCodeScanhistory } from '../app/Api/ScanHistoryApi/api';
 import { createQrCodeScanhistory, getByIDQrCodeScanhistory, getQrcodestring, updateQrCodeScanhistory, updateQrCodeScanHistoryhistoryName, updateQrCodeScanHistoryIsWishList, getProductarticleCombination } from '../../app/Api/ScanHistoryApi/api';
 import { baseURL } from '../../../config';
@@ -94,6 +94,8 @@ const ScanDetail = ({ route }) => {
     backgroundColor: 'white',
     marginHorizontal: 30,
     borderRadius: 10,
+    width: mobileView ? '90%' : 400,
+    alignSelf:'center',
   };
   useEffect(() => {
     NetInfo.fetch().then((state) => {

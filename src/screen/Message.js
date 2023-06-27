@@ -17,7 +17,7 @@ import {
 // Styles
 import MainStyle from '../Style/Styles';
 // Constants
-import { SIZES, Color } from '../constants/Constants';
+import { SIZES, Color, mobileView } from '../constants/Constants';
 // icon
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
@@ -486,6 +486,14 @@ const Message = ({ route }) => {
 };
 
 const styles = StyleSheet.create({
+    emptynotitext: {
+        fontSize: 15,
+        fontFamily: 'Poppins-Regular',
+        lineHeight: 20,
+        textAlign: 'center',
+        marginTop: 200,
+        color: Color.black
+    },
     text: {
         fontSize: 15,
         fontFamily: 'Poppins-Regular',
@@ -536,7 +544,7 @@ const styles = StyleSheet.create({
     textinput: {
         marginLeft: 6,
         marginRight: 6,
-        width: '95%',
+        // width: '95%',
         maxHeight: 150,
         minHeight: Platform.OS === 'ios' ? 45 : 45,
         backgroundColor: 'transparent'
@@ -554,6 +562,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         borderRadius: 10,
+        marginRight: 15,
     },
     Textbox: {
         marginHorizontal: 15,
@@ -567,10 +576,7 @@ const styles = StyleSheet.create({
         paddingHorizontal: 15,
         fontSize: 14,
         fontFamily: 'Poppins-Medium',
-        // backgroundColor: 'transparent',
-        // paddingTop: 10,
-        // paddingBottom: 10,
-        width: '75%',
+        flex: 1,
         color: Color.black,
         opacity: 0.7
     },
@@ -592,13 +598,14 @@ const styles = StyleSheet.create({
     },
     rightMessage: {
         backgroundColor: Color.themeColor,
-        marginVertical: 5,
+        marginTop: 10,
         paddingHorizontal: 10,
         paddingVertical: 7,
         borderTopRightRadius: 15,
         borderTopLeftRadius: 15,
         borderBottomRightRadius: 2,
         borderBottomLeftRadius: 15,
+        maxWidth: mobileView ? '80%' : '40%'
     },
     leftMessage: {
         backgroundColor: Color.white,
@@ -609,6 +616,7 @@ const styles = StyleSheet.create({
         borderTopLeftRadius: 15,
         borderBottomRightRadius: 15,
         borderBottomLeftRadius: 2,
+        maxWidth: mobileView ? '80%' : '40%'
     },
     msgdatetext: {
         fontSize: 11,

@@ -26,7 +26,7 @@ import Ripple from 'react-native-material-ripple';
 
 import { Popover, usePopover } from 'react-native-modal-popover';
 // Constants
-import { Color, Shadow, SIZES, numberoftext } from '../../constants/Constants';
+import { Color, Shadow, SIZES, numberoftext, mobileView } from '../../constants/Constants';
 // components
 import {
   LeftIconButton,
@@ -424,12 +424,14 @@ const MyQRCode = ({ route }) => {
           <View style={styles.SimilarData}>
             <FlatList
               keyboardDismissMode={'on-drag'}
+              contentContainerStyle={styles.SimilarData}
               data={ProductData}
+              numColumns={mobileView ? 1 : 2}
               renderItem={({ item, index }) => (
                 // item.qrCodeTypeDetail.map((Itembj) => {
                 //   console.log("Itembj=>400", Itembj)
                 // }),
-                <Qrcodeitem onPressQRcode={onPressQRcode} item={item} index={index} />
+                <Qrcodeitem paddingHorizontal={mobileView ? 0 : index % 2 === 0 ? 10 : 0} onPressQRcode={onPressQRcode} item={item} index={index} />
               )}
               keyExtractor={({ item }, index) => index.toString()}
             />
@@ -543,6 +545,9 @@ const MyQRCode = ({ route }) => {
   );
 };
 const styles = StyleSheet.create({
+  SimilarData: {
+    paddingHorizontal: 10,
+  },
   textallow: {
     fontSize: 14,
     fontFamily: 'Poppins-Medium',
@@ -659,7 +664,8 @@ const styles = StyleSheet.create({
   },
   containerStyle: {
     backgroundColor: 'white',
-
+    width: mobileView ? '90%' : 400,
+    alignSelf: 'center',
     borderRadius: 10,
   },
   modaltext: {

@@ -1,5 +1,5 @@
-import React, {useState, useEffect} from 'react';
-import {useNavigation} from '@react-navigation/native';
+import React, { useState, useEffect } from 'react';
+import { useNavigation } from '@react-navigation/native';
 import {
   StyleSheet,
   View,
@@ -15,17 +15,17 @@ import {
 import Toast from 'react-native-root-toast';
 // styles
 // Constants
-import {Color, Shadow, SIZES} from '../constants/Constants';
+import { Color, mobileView, Shadow, SIZES } from '../constants/Constants';
 // iconsList
 import Loader from '../components/Loader';
-import {useSelector} from 'react-redux';
+import { useSelector } from 'react-redux';
 import MainTabScreen from '../appnavigation/MainTabScreen';
-import {Height} from '../components/Height';
+import { Height } from '../components/Height';
 import BottomSheet from 'reanimated-bottom-sheet';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import {LeftIconButton, TextButton} from '../components/Button';
+import { LeftIconButton, TextButton } from '../components/Button';
 import Ripple from 'react-native-material-ripple';
-import {Modal} from 'react-native-paper';
+import { Modal } from 'react-native-paper';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import {
   getAllPackages,
@@ -33,11 +33,11 @@ import {
   getUserPackages,
   userPackagescancel,
 } from '../app/Api/PackagesApi/api';
-import {Switch} from 'react-native-paper';
+import { Switch } from 'react-native-paper';
 const UpgradetoPremium = () => {
   const navigation = useNavigation();
   const window = Dimensions.get('window');
-  const {user, auth0Tokeninfo} = useSelector(state => state.userReducer);
+  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   // console.log("kjxkjgxlcvb=>", auth0Tokeninfo);
   const sheetRef = React.useRef(null);
   const [viewLoading, setViewLoading] = useState(false);
@@ -72,7 +72,7 @@ const UpgradetoPremium = () => {
       <View style={styles.header}>
         <Text style={styles.headertext}>Google Play</Text>
       </View>
-      <View style={{padding: 15}}>
+      <View style={{ padding: 15 }}>
         <View style={styles.benefitscontainer}>
           <View style={styles.benefitsleftcontainer}>
             <Image
@@ -89,7 +89,7 @@ const UpgradetoPremium = () => {
           </View>
         </View>
         <View style={styles.pricecontainer}>
-          <Text style={[styles.pricetext, {fontSize: 15}]}>Starting today</Text>
+          <Text style={[styles.pricetext, { fontSize: 15 }]}>Starting today</Text>
           <View>
             <View style={styles.priceitemcontainer}>
               <Text style={styles.pricetext}>
@@ -135,14 +135,14 @@ const UpgradetoPremium = () => {
         <TouchableOpacity style={styles.cardcontainer}>
           <Image
             source={require('../assets/Images/mastercard.png')}
-            style={{height: 20, width: 30, marginRight: 10}}
+            style={{ height: 20, width: 30, marginRight: 10 }}
             resizeMode="contain"
           />
           <View>
-            <Text style={[styles.pricetext, {fontSize: 15}]}>
+            <Text style={[styles.pricetext, { fontSize: 15 }]}>
               Mastercard-1904
             </Text>
-            <Text style={[styles.simpletext, {color: Color.red}]}>
+            <Text style={[styles.simpletext, { color: Color.red }]}>
               Verify at pay.google.com
             </Text>
           </View>
@@ -159,12 +159,12 @@ const UpgradetoPremium = () => {
           />
         </TouchableOpacity>
         <TouchableOpacity
-          style={[styles.pricecontainer, {justifyContent: 'flex-start'}]}>
+          style={[styles.pricecontainer, { justifyContent: 'flex-start' }]}>
           <MaterialCommunityIcons
             name="information"
             color={Color.black}
             size={20}
-            style={{marginRight: 10}}
+            style={{ marginRight: 10 }}
           />
           <Text style={styles.simpledetail}>Contact Google Play</Text>
         </TouchableOpacity>
@@ -281,9 +281,9 @@ const UpgradetoPremium = () => {
             'ios' === Platform.OS
               ? Toast.show('Package upgrate successfull', Toast.LONG)
               : ToastAndroid.show(
-                  'Package upgrate successfull',
-                  ToastAndroid.LONG,
-                );
+                'Package upgrate successfull',
+                ToastAndroid.LONG,
+              );
           } else {
             setViewLoading(false);
           }
@@ -330,9 +330,9 @@ const UpgradetoPremium = () => {
           'ios' === Platform.OS
             ? Toast.show('Package cancel successfull', Toast.LONG)
             : ToastAndroid.show(
-                'Package cancel successfull',
-                ToastAndroid.LONG,
-              );
+              'Package cancel successfull',
+              ToastAndroid.LONG,
+            );
         } else {
           setCencelViewLoading(false);
         }
@@ -349,18 +349,20 @@ const UpgradetoPremium = () => {
     marginHorizontal: 10,
     alignItems: 'center',
     borderRadius: 10,
+    width: mobileView ? '90%' : 400,
+    alignSelf:'center',
   };
   return (
     <SafeAreaView style={styles.safeAreaView}>
       <Loader
         visible={viewLoading || PackageDetailViewLoading || CencelViewLoading}
       />
-      <ScrollView style={{flex: 1}}>
+      <ScrollView style={{ flex: 1 }}>
         <View style={styles.contantcontainer}>
           <View style={styles.mainoplancontainer}>
             <View style={styles.planeleftcontainet}>
               <Text style={styles.title}>Get</Text>
-              <Text style={[styles.title, {color: '#0573be'}]}>
+              <Text style={[styles.title, { color: '#0573be' }]}>
                 Scan to Tell
               </Text>
               <Text style={styles.title}>PREMIUM</Text>
@@ -476,149 +478,23 @@ const UpgradetoPremium = () => {
               </Text>
             </TouchableOpacity>
           </View> */}
-          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ width: mobileView ? 900 : '100%' }}>
             <View style={styles.planboxcontainer}>
               {packageListData?.length > 0 ? (
                 packageListData?.map((item, i) => {
-                  //   {
-                  //     return selectionismonthly ? (
-                  //       <>
-                  //         <View
-                  //           style={[
-                  //             styles.planboxitem,
-                  //             {borderColor: firstboxColor},
-                  //           ]}>
-                  //           <Height height={15} />
-                  //           <Text
-                  //             style={[
-                  //               styles.planboxtitle,
-                  //               {color: firstboxColor},
-                  //             ]}>
-                  //             {item?.packageName}
-                  //           </Text>
-                  //           <Text
-                  //             style={[
-                  //               styles.planboxtitle,
-                  //               {color: firstboxColor},
-                  //             ]}>
-                  //             {item?.monthlyPrice.toFixed(2)}£ / Month
-                  //           </Text>
-                  //           <Height height={15} />
-                  //           <Text style={styles.planboxsubtext}>
-                  //             {item?.annuallyPrice.toFixed(2)}£ / Annually (save
-                  //             20%)
-                  //           </Text>
-                  //           <Text style={styles.planboxsubtext}>
-                  //             Max items storage{' '}
-                  //             <Text
-                  //               style={{
-                  //                 fontFamily: 'Poppins-Bold',
-                  //                 color: Color.black,
-                  //               }}>
-                  //               {item?.articalSavingCount}
-                  //             </Text>
-                  //           </Text>
-                  //           <Text style={styles.planboxsubtext}>
-                  //             Cloud Storage{' '}
-                  //             <Text
-                  //               style={{
-                  //                 fontFamily: 'Poppins-Bold',
-                  //                 color: Color.black,
-                  //               }}>
-                  //               {bytesToSize(item?.dataStorageCount)}
-                  //               {/* {(item?.dataStorageCount / 1048576).toFixed(2)} MB */}
-                  //             </Text>
-                  //           </Text>
-                  //           <TouchableOpacity
-                  //             onPress={() => {
-                  //               setrenderItemdata(item),
-                  //                 sheetRef.current.snapTo(1),
-                  //                 setPrice(item?.monthlyPrice);
-                  //             }}
-                  //             style={[
-                  //               styles.planboxbtn,
-                  //               {backgroundColor: firstboxColor},
-                  //             ]}>
-                  //             <Text style={styles.planboxbtntext}>Subscribe</Text>
-                  //           </TouchableOpacity>
-                  //         </View>
-                  //       </>
-                  //     ) : (
-                  //       <>
-                  //         <View
-                  //           style={[
-                  //             styles.planboxitem,
-                  //             {borderColor: firstboxColor},
-                  //           ]}>
-                  //           <Height height={15} />
-                  //           <Text
-                  //             style={[
-                  //               styles.planboxtitle,
-                  //               {color: firstboxColor},
-                  //             ]}>
-                  //             {item?.packageName}
-                  //           </Text>
-                  //           <Text
-                  //             style={[
-                  //               styles.planboxtitle,
-                  //               {color: firstboxColor},
-                  //             ]}>
-                  //             {item?.monthlyPrice.toFixed(2)}£/ Annually
-                  //           </Text>
-                  //           <Height height={15} />
-                  //           <Text style={styles.planboxsubtext}>
-                  //             {item?.monthlyPrice.toFixed(2)}£/ Month
-                  //           </Text>
-                  //           <Text style={styles.planboxsubtext}>
-                  //             Max items storage{' '}
-                  //             <Text
-                  //               style={{
-                  //                 fontFamily: 'Poppins-Bold',
-                  //                 color: Color.black,
-                  //               }}>
-                  //               {item?.articalSavingCount}
-                  //             </Text>
-                  //           </Text>
-                  //           <Text style={styles.planboxsubtext}>
-                  //             Cloud Storage{' '}
-                  //             <Text
-                  //               style={{
-                  //                 fontFamily: 'Poppins-Bold',
-                  //                 color: Color.black,
-                  //               }}>
-                  //               {/* {(item?.dataStorageCount / 1048576).toFixed(2)} MB */}
-                  //               {bytesToSize(item?.dataStorageCount)}
-                  //             </Text>
-                  //           </Text>
-                  //           <TouchableOpacity
-                  //             onPress={() => {
-                  //               setrenderItemdata(item),
-                  //                 sheetRef.current.snapTo(1),
-                  //                 setPrice(item?.monthlyPrice);
-                  //             }}
-                  //             style={[
-                  //               styles.planboxbtn,
-                  //               {backgroundColor: firstboxColor},
-                  //             ]}>
-                  //             <Text style={styles.planboxbtntext}>Subscribe</Text>
-                  //           </TouchableOpacity>
-                  //         </View>
-                  //       </>
-                  //     );
-                  //   }
                   return (
                     <View
                       style={[
                         styles.planboxitem,
-                        {borderColor: firstboxColor},
+                        { borderColor: firstboxColor },
                       ]}>
                       <Height height={15} />
                       <Text
-                        style={[styles.planboxtitle, {color: firstboxColor}]}>
+                        style={[styles.planboxtitle, { color: firstboxColor }]}>
                         {item?.packageName}
                       </Text>
                       <Text
-                        style={[styles.planboxtitle, {color: firstboxColor}]}>
+                        style={[styles.planboxtitle, { color: firstboxColor }]}>
                         {item?.monthlyPrice.toFixed(2)}£ / Month
                       </Text>
                       <Height height={15} />
@@ -658,7 +534,7 @@ const UpgradetoPremium = () => {
                             {
                               backgroundColor:
                                 packageData?.systemPackageDetail?._id ===
-                                item?._id
+                                  item?._id
                                   ? 'black'
                                   : firstboxColor,
                             },
@@ -750,7 +626,7 @@ const UpgradetoPremium = () => {
           style={styles.closebtn}>
           <AntDesign name="close" size={19} color={Color.white} />
         </Ripple>
-        <View style={{alignItems: 'center', paddingVertical: 15}}>
+        <View style={{ alignItems: 'center', paddingVertical: 15 }}>
           <Text
             style={{
               textAlign: 'center',
@@ -901,7 +777,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#15ae57',
     alignItems: 'center',
     justifyContent: 'center',
-    transform: [{rotate: '45deg'}],
+    transform: [{ rotate: '45deg' }],
   },
   bestoffercontainertext: {
     fontSize: 12,
@@ -914,6 +790,7 @@ const styles = StyleSheet.create({
     height: 30,
     width: 120,
     ...Shadow,
+    borderRadius: 5,
     alignSelf: 'center',
     alignItems: 'center',
     justifyContent: 'center',
@@ -942,10 +819,12 @@ const styles = StyleSheet.create({
   },
   planboxcontainer: {
     flexDirection: 'row',
+    flex: 1,
   },
   planboxitem: {
     borderWidth: 1,
-    width: 250,
+    width: 300,
+    flex: 1,
     marginHorizontal: 5,
     padding: 5,
     flexDirection: 'column',

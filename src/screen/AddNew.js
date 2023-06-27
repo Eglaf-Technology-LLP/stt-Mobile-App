@@ -59,7 +59,7 @@ import { BottomSheet } from 'react-native-btr';
 import CheckBox from '@react-native-community/checkbox';
 import ImageView from "react-native-image-viewing";
 // Constants
-import { Color, numberoftext, Shadow, SIZES } from '../constants/Constants';
+import { Color, mobileView, numberoftext, Shadow, SIZES } from '../constants/Constants';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { articleProductcreate, getGenericListing, uploadFiles, createSegmentList, getAllArticleSegmentList, deleteUploadedFile } from '../app/Api/OtherApi/api';
@@ -193,6 +193,8 @@ const AddNew = ({ route }) => {
         marginHorizontal: 10,
         alignItems: "center",
         borderRadius: 10,
+        width: mobileView ? '90%' : 400,
+        alignSelf:'center',
     };
     const toggleModal = () => {
         setModalVisible(!isModalVisible);
@@ -1016,97 +1018,98 @@ const AddNew = ({ route }) => {
                             </View>
                         </View>
                         <View>
-                            <View >
-                                <View style={styles.subcontainer}>
-                                    <View style={styles.addimagecontainer}>
-                                        <Ripple
-                                            rippleContainerBorderRadius={100}
-                                            onPress={toggle}
-                                            style={styles.ripplecamera}>
-                                            <AntDesign name="camera" size={23} color={Color.black} />
-                                        </Ripple>
-                                        <Swiper
-                                            style={styles.wrapper}
-                                            index={0}
-                                            showsPagination={true}
-                                            activeDotColor="#FFC833"
-                                            automaticallyAdjustContentInsets={true}
-                                            scrollsToTop={true}
-                                            dotStyle={{
-                                                borderRadius: 15,
-                                                marginHorizontal: 15,
-                                                padding: 0,
-                                                margin: 0,
-                                            }}>
-                                            {
-                                                StuffImage.length > 0 ?
-                                                    StuffImage.map((item, i) => {
-                                                        // console.log("PraveenItem=>",item)
-                                                        return <View style={styles.slide1} key={i}>
-                                                            {ProductID !== null && ProductID !== undefined && ProductID !== "" ?
-                                                                <Ripple rippleContainerBorderRadius={100} style={styles.imgdeletebtn} onPress={() => {
-                                                                    DeleteStuffImage(item, i)
-                                                                }}>
-                                                                    <AntDesign name="closecircle" size={23} color={Color.red} />
-                                                                </Ripple>
-                                                                : <Ripple rippleContainerBorderRadius={100} style={styles.imgdeletebtn} onPress={() => {
-                                                                    RemoveStuffImage(i)
-                                                                }}>
-                                                                    <AntDesign name="closecircle" size={23} color={Color.red} />
-                                                                </Ripple>}
-                                                            <TouchableOpacity onPress={() => { OpenFullImage(StuffImage) }}>
-                                                                {item.filePath !== null && item.filePath !== undefined && item.filePath !== "" ?
-                                                                    <Image
-                                                                        resizeMode='contain'
-                                                                        source={{ uri: config.contentUrl.concat("", item.filePath) }}
-                                                                        style={styles.dealImage}
-                                                                    />
-                                                                    : <Image
-                                                                        resizeMode='contain'
-                                                                        source={{ uri: Platform.OS === 'ios' ? item.sourceURL ? item.sourceURL : item.path : item.path }}
-                                                                        style={styles.dealImage}
-                                                                    />
-                                                                }
-                                                            </TouchableOpacity>
-                                                            <ImageView
-                                                                images={images}
-                                                                imageIndex={0}
-                                                                presentationStyle="overFullScreen"
-                                                                visible={isVisible}
-                                                                onRequestClose={onRequestClose}
-                                                            />
-                                                            {/* <Image
+
+                            <View style={styles.subcontainer}>
+                                <View style={styles.addimagecontainer}>
+                                    <Ripple
+                                        rippleContainerBorderRadius={100}
+                                        onPress={toggle}
+                                        style={styles.ripplecamera}>
+                                        <AntDesign name="camera" size={23} color={Color.black} />
+                                    </Ripple>
+                                    <Swiper
+                                        style={styles.wrapper}
+                                        index={0}
+                                        showsPagination={true}
+                                        activeDotColor="#FFC833"
+                                        automaticallyAdjustContentInsets={true}
+                                        scrollsToTop={true}
+                                        dotStyle={{
+                                            borderRadius: 15,
+                                            marginHorizontal: 15,
+                                            padding: 0,
+                                            margin: 0,
+                                        }}>
+                                        {
+                                            StuffImage.length > 0 ?
+                                                StuffImage.map((item, i) => {
+                                                    // console.log("PraveenItem=>",item)
+                                                    return <View style={styles.slide1} key={i}>
+                                                        {ProductID !== null && ProductID !== undefined && ProductID !== "" ?
+                                                            <Ripple rippleContainerBorderRadius={100} style={styles.imgdeletebtn} onPress={() => {
+                                                                DeleteStuffImage(item, i)
+                                                            }}>
+                                                                <AntDesign name="closecircle" size={23} color={Color.red} />
+                                                            </Ripple>
+                                                            : <Ripple rippleContainerBorderRadius={100} style={styles.imgdeletebtn} onPress={() => {
+                                                                RemoveStuffImage(i)
+                                                            }}>
+                                                                <AntDesign name="closecircle" size={23} color={Color.red} />
+                                                            </Ripple>}
+                                                        <TouchableOpacity onPress={() => { OpenFullImage(StuffImage) }}>
+                                                            {item.filePath !== null && item.filePath !== undefined && item.filePath !== "" ?
+                                                                <Image
+                                                                    resizeMode='contain'
+                                                                    source={{ uri: config.contentUrl.concat("", item.filePath) }}
+                                                                    style={styles.dealImage}
+                                                                />
+                                                                : <Image
+                                                                    resizeMode='contain'
+                                                                    source={{ uri: Platform.OS === 'ios' ? item.sourceURL ? item.sourceURL : item.path : item.path }}
+                                                                    style={styles.dealImage}
+                                                                />
+                                                            }
+                                                        </TouchableOpacity>
+                                                        <ImageView
+                                                            images={images}
+                                                            imageIndex={0}
+                                                            presentationStyle="overFullScreen"
+                                                            visible={isVisible}
+                                                            onRequestClose={onRequestClose}
+                                                        />
+                                                        {/* <Image
                                                             source={{ uri: Platform.OS === 'ios' ? item.sourceURL : item.path }}
                                                             style={styles.dealImage}
                                                         /> */}
-                                                        </View>
-                                                    })
-                                                    : <>
-                                                        <Image
-                                                            resizeMode='contain'
-                                                            source={require("../assets/Images/noproduct.jpg")}
-                                                            style={styles.dealImage}
-                                                        />
-                                                        {/* <Text style={styles.addimgtext}>Add Image</Text> */}
-                                                    </>
-                                            }
-                                        </Swiper>
-                                    </View>
+                                                    </View>
+                                                })
+                                                : <>
+                                                    <Image
+                                                        resizeMode='contain'
+                                                        source={require("../assets/Images/noproduct.jpg")}
+                                                        style={styles.dealImage}
+                                                    />
+                                                    {/* <Text style={styles.addimgtext}>Add Image</Text> */}
+                                                </>
+                                        }
+                                    </Swiper>
                                 </View>
-                                {StuffImageError.length > 0 && <Text style={styles.errorText}>{StuffImageError}</Text>}
-
-                                <View style={styles.ColInput}>
-                                    <Text style={styles.labelInput}>Name</Text>
-                                    <View style={styles.center}>
-                                        {/* <View style={styles.rowtextinput}> */}
-                                        <TextInput
-                                            value={StuffName}
-                                            onChangeText={(e) => { OnchangStuffName(e) }}
-                                            placeholder={Content?.length > 0 || UrlName?.length > 0 ? "Enter QR Code Name" : "Enter Product Name"}
-                                            style={styles.categorytextbox1}
-                                            maxLength={30}
-                                        />
-                                        {/* {ProductID !== null && ProductID !== undefined && ProductID !== '' ?
+                            </View>
+                            {StuffImageError.length > 0 && <Text style={styles.errorText}>{StuffImageError}</Text>}
+                            <View style={styles.maincontentcontainer}>
+                                <View style={styles.inputrow}>
+                                    <View style={styles.ColInput}>
+                                        <Text style={styles.labelInput}>Name</Text>
+                                        <View style={styles.center}>
+                                            {/* <View style={styles.rowtextinput}> */}
+                                            <TextInput
+                                                value={StuffName}
+                                                onChangeText={(e) => { OnchangStuffName(e) }}
+                                                placeholder={Content?.length > 0 || UrlName?.length > 0 ? "Enter QR Code Name" : "Enter Product Name"}
+                                                style={styles.categorytextbox1}
+                                                maxLength={30}
+                                            />
+                                            {/* {ProductID !== null && ProductID !== undefined && ProductID !== '' ?
                                         <View style={styles.rowtextinput}>
                                             <TextInput
                                                 value={StuffName}
@@ -1136,58 +1139,60 @@ const AddNew = ({ route }) => {
                                         />
                                     } */}
 
-                                        {/* </View> */}
+                                            {/* </View> */}
+                                        </View>
+                                        <View style={StuffNameError.length > 0 ? { flexDirection: 'row', justifyContent: 'space-between' } : <></>}>
+                                            {StuffNameError.length > 0 && <Text style={styles.errorText}>{StuffNameError}</Text>}
+                                            <Text style={{ ...numberoftext, right: 10 }}>{StuffName?.length}/30</Text>
+                                        </View>
                                     </View>
-                                    <View style={StuffNameError.length > 0 ? { flexDirection: 'row', justifyContent: 'space-between' } : <></>}>
-                                        {StuffNameError.length > 0 && <Text style={styles.errorText}>{StuffNameError}</Text>}
-                                        <Text style={{ ...numberoftext, right: 10 }}>{StuffName?.length}/30</Text>
+                                   
+                                    <View style={{ paddingHorizontal: mobileView ? 0 : 10, }}></View>
+                                    <View style={styles.ColInput}>
+                                        <Text style={styles.labelInput}>Category</Text>
+                                        <View style={styles.center}>
+                                            <View style={styles.rowtextinput}>
+                                                {
+                                                    (CItem != null && CItem != undefined && CItem != "") ?
+                                                        <TextInput
+                                                            editable={false}
+                                                            value={CItem?.name + "/" + Subitem?.name}
+                                                            placeholder="Select Category"
+                                                            style={styles.categorytextbox}
+                                                        />
+                                                        : <TextInput
+                                                            editable={false}
+                                                            placeholder="Select Category"
+                                                            style={styles.categorytextbox}
+                                                        />
+                                                }
+                                                <TouchableOpacity style={styles.categoryIcon}
+                                                    onPress={() => {
+                                                        navigation.push('MyStuffcategory', { "pageName": "AddNew" });
+                                                    }}
+                                                >
+                                                    <AntDesign name="copy1" size={20} color="white" />
+                                                </TouchableOpacity>
+                                            </View>
+                                            {/* </>} */}
+                                        </View>
                                     </View>
                                 </View>
                                 {Content?.length > 0 || UrlName?.length > 0 ?
-                                    <View style={styles.ColInput}>
-                                        <Text style={styles.labelInput}>QR code content</Text>
-                                        <View style={styles.textArea}>
-                                            <TextInput
-                                                multiline={true}
-                                                numberOfLines={3}
-                                                value={Content}
-                                                editable={false}
-                                                placeholder="Enter QR code content"
-                                                // style={styles.categorytextbox1}
-                                                style={[styles.iosheight, { textAlignVertical: 'top' }]}
-                                            />
+                                        <View style={styles.ColInput}>
+                                            <Text style={styles.labelInput}>QR code content</Text>
+                                            <View style={styles.textArea}>
+                                                <TextInput
+                                                    multiline={true}
+                                                    numberOfLines={3}
+                                                    value={Content}
+                                                    editable={false}
+                                                    placeholder="Enter QR code content"
+                                                    style={[styles.iosheight, { textAlignVertical: 'top' }]}
+                                                />
+                                            </View>
                                         </View>
-                                    </View>
-                                    : <></>}
-                                <View style={styles.ColInput}>
-                                    <Text style={styles.labelInput}>Category</Text>
-                                    <View style={styles.center}>
-                                        <View style={styles.rowtextinput}>
-                                            {
-                                                (CItem != null && CItem != undefined && CItem != "") ?
-                                                    <TextInput
-                                                        editable={false}
-                                                        value={CItem?.name + "/" + Subitem?.name}
-                                                        placeholder="Select Category"
-                                                        style={styles.categorytextbox}
-                                                    />
-                                                    : <TextInput
-                                                        editable={false}
-                                                        placeholder="Select Category"
-                                                        style={styles.categorytextbox}
-                                                    />
-                                            }
-                                            <TouchableOpacity style={styles.categoryIcon}
-                                                onPress={() => {
-                                                    navigation.push('MyStuffcategory', { "pageName": "AddNew" });
-                                                }}
-                                            >
-                                                <AntDesign name="copy1" size={20} color="white" />
-                                            </TouchableOpacity>
-                                        </View>
-                                        {/* </>} */}
-                                    </View>
-                                </View>
+                                        : <></>}
                                 <View style={styles.ColInput}>
                                     <Text style={styles.labelInput}>Remark</Text>
 
@@ -1231,7 +1236,7 @@ const AddNew = ({ route }) => {
                                                             style={styles.calendarbtn}
                                                             rippleContainerBorderRadius={50}
                                                             onPress={openDatePicker2}>
-                                                            <AntDesign name="calendar" size={15} color={Color.white} />
+                                                            <AntDesign name="calendar" size={19} color={Color.white} />
                                                         </Ripple>
                                                     </View>
                                                 </View>
@@ -1625,6 +1630,13 @@ const AddNew = ({ route }) => {
     );
 };
 const styles = StyleSheet.create({
+    maincontentcontainer: {
+        paddingHorizontal: 10,
+    },
+    inputrow: {
+        flexDirection: mobileView ? 'column' : 'row',
+        flex: 1,
+    },
     iosheight: {
         minHeight: Platform.OS === 'ios' ? 100 : 100
     },
@@ -1641,18 +1653,17 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
     },
     filestextbox: {
-        width: '90%',
         paddingHorizontal: 10,
         marginVertical: 5,
         backgroundColor: 'white',
         borderRadius: 10,
-        alignSelf: 'center',
         justifyContent: 'space-around',
         elevation: 3,
         fontSize: 14,
         fontFamily: 'Poppins-Medium',
         paddingTop: 10,
         paddingBottom: 10,
+        marginHorizontal: 10,
     },
     slide1: {
         height: 180,
@@ -1671,11 +1682,7 @@ const styles = StyleSheet.create({
         backgroundColor: Color.white,
         justifyContent: 'center',
         borderRadius: 100,
-        shadowColor: Color.black,
-        shadowOffset: { height: 0, width: 0 },
-        shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        elevation: Platform.OS === 'android' ? 3 : 3,
+        ...Shadow,
     },
     imgdeletebtn: {
         position: 'absolute',
@@ -1695,13 +1702,12 @@ const styles = StyleSheet.create({
         color: Color.black,
     },
     center: {
-        alignItems: 'center',
+        // alignItems: 'center',
     },
     rowtextinput: {
         alignItems: 'center',
         justifyContent: 'space-between',
         flexDirection: 'row',
-        width: '95%',
     },
     addimgtext: {
         fontSize: 15,
@@ -1785,24 +1791,14 @@ const styles = StyleSheet.create({
         color: Color.black,
     },
     categorytextbox1: {
-
-        // shadowColor: Color.black,
-        // shadowOffset: { height: 0, width: 0 },
-        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        // elevation: Platform.OS === 'android' ? 3 : 3,
         ...Shadow,
         paddingHorizontal: 10,
         backgroundColor: 'white',
-        // borderTopLeftRadius: 10,
-        // borderBottomLeftRadius: 10,
         borderRadius: 10,
-
         fontSize: 14,
         fontFamily: 'Poppins-Medium',
         lineHeight: 17,
-
-        width: '95%',
+        flex: 1,
         height: 46,
         color: Color.black,
     },
@@ -1822,15 +1818,11 @@ const styles = StyleSheet.create({
 
 
     calendarbtn: {
-        height: 25,
-        width: 25,
+        height: 35,
+        width: 35,
+        alignSelf:'center',
         borderRadius: 50,
         backgroundColor: Color.themeColor,
-        // shadowColor: Color.black,
-        // shadowOffset: { height: 0, width: 0 },
-        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        // elevation: Platform.OS === 'android' ? 3 : 3,
         ...Shadow,
         flexDirection: 'row',
         alignItems: 'center',
@@ -1870,22 +1862,14 @@ const styles = StyleSheet.create({
     listextboxcontainer: {
 
         marginVertical: 5,
-        alignSelf: "center",
-        alignContent: 'center',
         backgroundColor: 'white',
         borderRadius: 10,
-        // shadowColor: Color.black,
-        // shadowOffset: { height: 0, width: 0 },
-        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        // elevation: Platform.OS === 'android' ? 3 : 3,
         ...Shadow,
         paddingHorizontal: 10,
         fontSize: 14,
         fontFamily: 'Poppins-Medium',
         paddingTop: 10,
         paddingBottom: 10,
-        width: '95%',
         color: Color.black,
     },
     textboxrow: {
@@ -1931,15 +1915,9 @@ const styles = StyleSheet.create({
     Textbox3: {
 
         paddingHorizontal: 10,
-        alignSelf: 'center',
         backgroundColor: 'white',
         borderRadius: 10,
         ...Shadow,
-        // shadowColor: Color.black,
-        // shadowOffset: { height: 0, width: 0 },
-        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        // elevation: Platform.OS === 'android' ? 3 : 3,
         paddingHorizontal: 10,
         fontSize: 14,
         alignItems: "center",
@@ -1948,7 +1926,6 @@ const styles = StyleSheet.create({
         fontFamily: 'Poppins-Medium',
         paddingTop: 6,
         paddingBottom: 6,
-        width: '95%',
         color: Color.black,
     },
     btnrow: {
@@ -1973,11 +1950,6 @@ const styles = StyleSheet.create({
         borderRadius: 50,
         backgroundColor: Color.themeColor,
         ...Shadow,
-        // shadowColor: Color.black,
-        // shadowOffset: { height: 0, width: 0 },
-        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        // elevation: Platform.OS === 'android' ? 3 : 3,
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
@@ -1988,28 +1960,17 @@ const styles = StyleSheet.create({
         fontFamily: 'Poppins-Medium',
         borderRadius: 10,
         paddingHorizontal: 10,
-        // alignItems: 'flex-start',
         ...Shadow,
-        alignSelf: 'center',
         textAlignVertical: 'top',
-        // shadowColor: Color.black,
-        // shadowOffset: { height: 0, width: 0 },
-        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        // elevation: Platform.OS === 'android' ? 3 : 3,
-        width: '95%',
     },
     subcontainer: {
         alignItems: "center",
     },
     dealImage: {
         height: 150,
-        // width: 150,
-        // height: 170,
         width: '100%',
         alignSelf: 'center',
         marginTop: 0,
-        // borderRadius: 5,
     },
 
     labelInput: {
@@ -2017,7 +1978,7 @@ const styles = StyleSheet.create({
         fontSize: SIZES.font15,
         fontFamily: 'Poppins-Medium',
         lineHeight: 18,
-        marginLeft: 15,
+        // marginLeft:5,
         marginVertical: 4,
         alignContent: 'center',
     },
@@ -2032,30 +1993,22 @@ const styles = StyleSheet.create({
     },
     Textbox: {
         paddingHorizontal: 10,
-        alignContent: 'center',
-        alignSelf: 'center',
         backgroundColor: 'white',
         borderRadius: 10,
-        // shadowColor: Color.black,
-        // shadowOffset: { height: 0, width: 0 },
-        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        // elevation: Platform.OS === 'android' ? 3 : 3,
         ...Shadow,
         paddingHorizontal: 5,
         fontSize: 14,
         fontFamily: 'Poppins-Medium',
         paddingTop: 5,
         paddingBottom: 5,
-        width: '95%',
         color: Color.black,
         overflow: Platform.OS === 'ios' ? 'visible' : 'hidden',
     },
     ColInput: {
-        marginTop: 0,
-        marginBottom: 5,
-        marginHorizontal: 10,
-        alignContent: 'center',
+        flex: 1,
+        marginBottom: 10,
+
+
     },
 
     headertext: {
@@ -2103,25 +2056,17 @@ const styles = StyleSheet.create({
         alignContent: 'center',
     },
     Textbox1: {
-        alignContent: 'center',
         backgroundColor: 'white',
         borderRadius: 10,
-        // shadowColor: Color.black,
-        // shadowOffset: { height: 0, width: 0 },
-        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        // elevation: Platform.OS === 'android' ? 3 : 3,
         ...Shadow,
         paddingHorizontal: 5,
         fontSize: 14,
-        alignItems: "center",
         justifyContent: "space-between",
         flexDirection: "row",
         fontFamily: 'Poppins-Medium',
         paddingTop: 0,
         paddingBottom: 0,
         height: 46,
-        width: '95%',
         color: Color.black,
     },
 });

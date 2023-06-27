@@ -20,7 +20,7 @@ import {
 
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Ripple from 'react-native-material-ripple';
-import { Color, Shadow, SIZES } from '../constants/Constants';
+import { Color, mobileView, Shadow, SIZES } from '../constants/Constants';
 import { useSelector } from 'react-redux'
 import { ScrollView } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
@@ -115,6 +115,8 @@ const Notification = ({ route }) => {
         backgroundColor: 'white',
         marginHorizontal: 30,
         borderRadius: 10,
+        width: mobileView ? '90%' : 400,
+        alignSelf:'center',
     };
     const Deletechat = async (roomID) => {
         setVisible1(false)

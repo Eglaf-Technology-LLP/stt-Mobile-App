@@ -18,7 +18,7 @@ import Ripple from 'react-native-material-ripple';
 import { Checkbox } from 'react-native-paper';
 
 // Constants
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, mobileView, Shadow, SIZES } from '../../constants/Constants';
 // components
 import { LeftIconButton, TextButton } from '../../components/Button';
 // iconsList
@@ -144,7 +144,6 @@ const styles = StyleSheet.create({
     ColInput: {
         marginTop: 0,
         marginBottom: 5,
-        marginHorizontal: 10,
         alignContent: 'center',
     },
 
@@ -201,7 +200,7 @@ const styles = StyleSheet.create({
     buttonContainer: {
         paddingVertical: 20,
         paddingHorizontal: 20,
-        width: '80%',
+        width: mobileView ? '80%' : '40%',
     },
     textallow: {
         color: Color.black,
@@ -230,8 +229,8 @@ const styles = StyleSheet.create({
         fontSize: 14,
         fontFamily: 'Poppins-Medium',
         paddingTop: 10,
+        borderRadius: 10,
         paddingBottom: 10,
-        width: '90%',
     },
 
     ModalBody: {

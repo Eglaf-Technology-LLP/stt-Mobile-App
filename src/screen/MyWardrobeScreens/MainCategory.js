@@ -35,7 +35,7 @@ import Ripple from 'react-native-material-ripple';
 import { Popover, usePopover } from 'react-native-modal-popover';
 import SearchHeader from 'react-native-search-header';
 // Constants
-import { Color, SIZES, Shadow } from '../../constants/Constants';
+import { Color, SIZES, Shadow, mobileView } from '../../constants/Constants';
 import { useSelector } from 'react-redux';
 import { deletemystuff, updatemyMyWishList } from '../../app/Api/MyStuffApi/api';
 import { walletproductdetails } from '../../app/Api/MyWardrobApi/api';
@@ -108,6 +108,8 @@ const MainCategory = ({ route }) => {
     backgroundColor: 'white',
     marginHorizontal: 30,
     borderRadius: 10,
+    width: mobileView ? '90%' : 400,
+    alignSelf:'center',
   };
   const handellsubcategory = (item) => {
     console.log("Item=>", item)
@@ -394,11 +396,12 @@ const MainCategory = ({ route }) => {
               showsVerticalScrollIndicator={false}
               showsHorizontalScrollIndicator={false}
               data={ProductData}
-              numColumns={2} // set number of columns
+              numColumns={mobileView ? 2 : 3} // set number of columns
               columnWrapperStyle={styles.row} // space them out evenly
-              renderItem={({ item }) => (
+              renderItem={({ item, index }) => (
                 <SavedProductItem
                   item={item}
+                  paddingRight={mobileView ? index % 2 == 0 ? 5 : 0 : (index + 1) % 3 == 0 ? 0 : 10}
                   onProductClick={OnClickMystuff_Detail}
                   onAlarmClick={(Productid, CItem, Subitem) => {
                     console.log("Productidzdfsfgd", Productid)

@@ -45,7 +45,7 @@ import SearchHeader from 'react-native-search-header';
 import { BottomSheet } from 'react-native-btr';
 import CheckBox from '@react-native-community/checkbox';
 // Constants
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, mobileView, Shadow, SIZES } from '../../constants/Constants';
 import config from '../../../config';
 import { useSelector } from 'react-redux'
 import Loader from '../../components/Loader';
@@ -109,6 +109,8 @@ const SaveProduct = ({ navigation, route }) => {
         marginHorizontal: 10,
         alignItems: "center",
         borderRadius: 10,
+        width: mobileView ? '90%' : 400,
+        alignSelf:'center',
     };
     //   endmodal
 

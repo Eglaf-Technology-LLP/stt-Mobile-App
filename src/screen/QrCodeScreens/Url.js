@@ -580,23 +580,6 @@ const styles = StyleSheet.create({
     alignContent: 'center',
   },
   Textbox: {
-    // marginTop: 0,
-    // marginBottom: 6,
-
-    // alignContent: 'center',
-    // backgroundColor: 'white',
-    // alignSelf: 'center',
-    // borderRadius: 10,
-    // shadowColor: Color.black,
-    // shadowOffset: { height: 0, width: 0 },
-    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    // elevation: Platform.OS === 'android' ? 3 : 3,
-    // paddingHorizontal: 20,
-    // fontSize: 16,
-    // fontWeight: '600',
-    // paddingTop: 10,
-    // paddingBottom: 10,
     marginHorizontal: 10,
     marginVertical: 5,
     backgroundColor: Color.white,
@@ -607,7 +590,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     paddingVertical: Platform.OS === 'android' ? 10 : 15,
     fontFamily: 'Poppins-Medium',
-    width: '95%',
+    
     maxHeight: 200
   },
 

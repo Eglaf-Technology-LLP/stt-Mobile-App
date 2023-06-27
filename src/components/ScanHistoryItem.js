@@ -76,20 +76,6 @@ export const ScanHistoryItem = props => {
                 <Text style={styles.title}>{item?.historyName}</Text>
                 <Text style={styles.subtext}>{moment(item?.scanDate).format('DD-MM-YYYY')} {moment(item?.scanDate).format('hh:mm A')} {item.url}</Text>
             </View>
-            <View style={styles.heartcontainer}>
-                {/* <View style={styles.hearticon}>
-                    {item?.isMyWishList === true ? (
-                        <TouchableOpacity onPress={OnHeartClick}>
-                            <AntDesign name="heart" size={20} color={Color.pink} />
-                        </TouchableOpacity>
-                    ) : (
-
-                        <TouchableOpacity onPress={OnHeartClick}>
-                            <AntDesign name="hearto" size={20} color={Color.pink} />
-                        </TouchableOpacity>
-                    )}
-                </View> */}
-            </View>
             <TouchableOpacity
                 style={styles.Width2}
                 ref={touchableRef}
@@ -178,14 +164,12 @@ export const ScanOfflineHistoryItem = props => {
         >
 
             <View style={[styles.qricon]}>
-                <MaterialCommunityIcons name="qrcode" size={20} color="black" />
+                <MaterialCommunityIcons name="qrcode" size={30} color="black" />
             </View>
 
             <View style={styles.name}>
                 <Text style={styles.title}>{item.HistoryName}</Text>
                 <Text numberOfLines={5} style={styles.subtext}>{moment(item?.createdDate).format('DD-MM-YYYY')} {moment(item?.createdDate).format('hh:mm A')} {item.Url}</Text>
-            </View>
-            <View style={styles.heartcontainer}>
             </View>
             <TouchableOpacity
                 style={styles.Width2}
@@ -306,15 +290,19 @@ const styles = StyleSheet.create({
         alignItems: "center",
     },
     Width2: {
-        width: '10%',
+        height: 50,
+        width: 50,
         alignItems: "center",
+        justifyContent: 'center',
     },
     name: {
-        width: '70%',
+        flex: 1,
     },
     qricon: {
-        width: '10%',
+        height: 50,
+        width: 50,
         alignItems: "center",
+        justifyContent: 'center'
     },
     hearticon: {
 

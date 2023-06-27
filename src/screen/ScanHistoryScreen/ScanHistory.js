@@ -45,7 +45,7 @@ import SearchHeader from 'react-native-search-header';
 import { BottomSheet } from 'react-native-btr';
 import CheckBox from '@react-native-community/checkbox';
 // Constants
-import { Color, Shadow, SIZES, numberoftext } from '../../constants/Constants';
+import { Color, Shadow, SIZES, numberoftext, mobileView } from '../../constants/Constants';
 import { deleteQrCodeScanHistory, getallQrCodeScanhistory, updateQrCodeScanHistoryIsWishList, updateQrCodeScanHistoryhistoryName } from '../../app/Api/ScanHistoryApi/api';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
@@ -86,6 +86,8 @@ const ScanHistory = ({ navigation }) => {
     backgroundColor: 'white',
     marginHorizontal: 30,
     borderRadius: 10,
+    width: mobileView ? '90%' : 400,
+    alignSelf:'center',
   };
   useEffect(() => {
     GetallQrCodeScanhistory();

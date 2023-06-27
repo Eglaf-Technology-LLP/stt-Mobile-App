@@ -28,7 +28,7 @@ import { Button, Menu, Divider, Provider, Modal, List, Snackbar } from 'react-na
 import Ripple from 'react-native-material-ripple';
 import { Popover, usePopover } from 'react-native-modal-popover';
 // Constants
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, mobileView, Shadow, SIZES } from '../../constants/Constants';
 import _ from 'lodash';
 import config from '../../../config';
 import Loader from '../../components/Loader';
@@ -90,6 +90,8 @@ const EditCategory = ({ route }) => {
     backgroundColor: 'white',
     marginHorizontal: 30,
     borderRadius: 10,
+    width: mobileView ? '90%' : 400,
+    alignSelf:'center',
   };
   const onChangeMaincategory = (event) => {
     setScategoryName(event);

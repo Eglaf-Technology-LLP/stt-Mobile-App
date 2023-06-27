@@ -271,11 +271,12 @@ export const MyReminderItem = props => {
   console.log('PraveenReminderItem', item)
 
   return (
-    <View style={{}}>
+    <View style={{flex:1}}>
       <View style={styles.bgwhite}>
         <Pressable style={{
           height: 80,
           width: 80,
+          borderRadius:10,
           backgroundColor:Color.ColorBlackBox,
         }} onPress={() => { onPressImage(item?.articleProductDetail?._id) }}>
           {item?.articleProductDetail.articlePics !== null && item?.articleProductDetail.articlePics !== undefined && item?.articleProductDetail.articlePics !== "" ?

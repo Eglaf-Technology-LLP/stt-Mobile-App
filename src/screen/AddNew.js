@@ -193,6 +193,8 @@ const AddNew = ({ route }) => {
         marginHorizontal: 10,
         alignItems: "center",
         borderRadius: 10,
+        width: mobileView ? '90%' : 400,
+        alignSelf:'center',
     };
     const toggleModal = () => {
         setModalVisible(!isModalVisible);

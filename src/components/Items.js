@@ -10,7 +10,7 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import { Divider, Badge } from 'react-native-paper';
-import { Color, Shadow, SIZES } from '../constants/Constants';
+import { Color, mobileView, Shadow, SIZES } from '../constants/Constants';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Entypo from 'react-native-vector-icons/Entypo';
@@ -102,43 +102,49 @@ export const Qrcodeitem = props => {
   const { item, onPressQRcode, index } = props;
 
   return (
-    <View style={styles.qrcodemaincontainer}>
-      <View style={styles.qrcodecontainer}>
-        <View style={styles.qrcodecodesrnumber}>
-          <Text style={styles.qrtext}>{index + 1}</Text>
-        </View>
-        <View style={styles.qrcodecodetext}>
-          <Text style={styles.qrtext}>{item?.name}</Text>
-        </View>
-        <View style={styles.qrcodecodetype}>
-          <Text style={styles.qrtext}>{item?.qrCodeType}</Text>
-        </View>
-        <View style={styles.qrcodecodetext}>
-          <Text style={styles.qrtext}>{moment(item?.createdDate).format('DD-MM-YYYY')}</Text>
-        </View>
-        {
-          (item?.codeString !== null && item?.codeString !== "" && item.codeString !== undefined) ?
-            <Pressable onPress={(e) => { onPressQRcode(item) }} style={styles.qrcodeimgcontainer}>
-              <Image
-                // source={item.Qrcode}
-                //source={require('../../assets/Images/QRcode.png')}
-                source={require('./../assets/Images/QRcode.png')}
-                resizeMode="cover"
-                style={styles.qrcodeimg}
-              />
-            </Pressable>
-            : <Pressable style={styles.qrcodeimgcontainer}>
-              <Image
-                source={require('./../assets/Images/QRcode.png')}
-                resizeMode="cover"
-                style={styles.qrcodeimg}
-              />
+    <>
+      <View style={[styles.qrcodemaincontainer, { flex: 1 }]}>
+        <View style={styles.qrcodecontainer}>
+          <View style={styles.qrcodecodesrnumber}>
+            <Text style={styles.qrtext}>{index + 1}</Text>
+          </View>
+          <View style={styles.qrcodecodetext}>
+            <Text style={styles.qrtext}>{item?.name}</Text>
+          </View>
+          <View style={styles.qrcodecodetype}>
+            <Text style={styles.qrtext}>{item?.qrCodeType}</Text>
+          </View>
+          <View style={styles.qrcodecodetext}>
+            <Text style={styles.qrtext}>{moment(item?.createdDate).format('DD-MM-YYYY')}</Text>
+          </View>
+          {
+            (item?.codeString !== null && item?.codeString !== "" && item.codeString !== undefined) ?
+              <Pressable onPress={(e) => { onPressQRcode(item) }} style={styles.qrcodeimgcontainer}>
+                <Image
+                  // source={item.Qrcode}
+                  //source={require('../../assets/Images/QRcode.png')}
+                  source={require('./../assets/Images/QRcode.png')}
+                  resizeMode="cover"
+                  style={styles.qrcodeimg}
+                />
+              </Pressable>
+              : <Pressable style={styles.qrcodeimgcontainer}>
+                <Image
+                  source={require('./../assets/Images/QRcode.png')}
+                  resizeMode="cover"
+                  style={styles.qrcodeimg}
+                />
 
-            </Pressable>
-        }
+              </Pressable>
+          }
 
-      </View>
-    </View >
+        </View>
+      </View >
+      {
+        props.paddingHorizontal ? <View style={{ paddingHorizontal: props.paddingHorizontal }}></View> : <></>
+      }
+
+    </>
   );
 };
 export const MyWalletitem = props => {
@@ -457,7 +463,6 @@ const styles = StyleSheet.create({
     width: '15%',
   },
   qrcodemaincontainer: {
-    marginHorizontal: 10,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -469,16 +474,15 @@ const styles = StyleSheet.create({
   },
   qrcodecontainer: {
     backgroundColor: Color.white,
-    paddingHorizontal: 10,
     paddingVertical: 5,
     height: 60,
     borderRadius: 4,
     ...Shadow,
-    marginHorizontal: 20,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    width: '100%',
+    paddingHorizontal: mobileView ? 10 : 20,
+    flex: 1,
     marginVertical: 4,
   },
   dataripple2: {

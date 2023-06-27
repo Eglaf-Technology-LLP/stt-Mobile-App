@@ -108,6 +108,8 @@ const MainCategory = ({ route }) => {
     backgroundColor: 'white',
     marginHorizontal: 30,
     borderRadius: 10,
+    width: mobileView ? '90%' : 400,
+    alignSelf:'center',
   };
   const handellsubcategory = (item) => {
     console.log("Item=>", item)

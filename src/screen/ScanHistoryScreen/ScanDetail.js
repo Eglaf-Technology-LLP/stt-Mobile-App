@@ -48,7 +48,7 @@ import Ripple from 'react-native-material-ripple';
 import axios from "axios";
 import { getMystuffByID, updatemyMyWishList } from '../../app/Api/MyStuffApi/api';
 // Constants
-import { Color, Shadow, SIZES, numberoftext } from '../../constants/Constants';
+import { Color, Shadow, SIZES, numberoftext, mobileView } from '../../constants/Constants';
 // import { createQrCodeScanhistory } from '../app/Api/ScanHistoryApi/api';
 import { createQrCodeScanhistory, getByIDQrCodeScanhistory, getQrcodestring, updateQrCodeScanhistory, updateQrCodeScanHistoryhistoryName, updateQrCodeScanHistoryIsWishList, getProductarticleCombination } from '../../app/Api/ScanHistoryApi/api';
 import { baseURL } from '../../../config';
@@ -115,6 +115,8 @@ const ScanDetail = ({ route }) => {
         backgroundColor: 'white',
         marginHorizontal: 30,
         borderRadius: 10,
+        width: mobileView ? '90%' : 400,
+        alignSelf:'center',
     };
     useEffect(() => {
         NetInfo.fetch().then((state) => {
@@ -746,7 +748,7 @@ const ScanDetail = ({ route }) => {
                             <Text style={styles.textname}>{tep ? tep?.HistoryName : 'URL'}</Text>
                             <Text style={styles.textdatetime}>{moment(tep?.createdDate).format('DD-MM-YYYY') + " " + moment(tep?.createdDate).format('hh:mm A')}</Text>
                         </View>
-                       
+
                         <View style={styles.editcontainer}>
                             <View style={styles.hearticon}>
                                 <TouchableOpacity onPress={editnameshowModal}>
@@ -1038,9 +1040,7 @@ const styles = StyleSheet.create({
         fontFamily: 'Poppins-SemiBold',
     },
     Textbox: {
-        marginHorizontal: 17,
         marginVertical: 5,
-        paddingHorizontal: 10,
         alignContent: 'center',
         backgroundColor: 'white',
         borderRadius: 6,
@@ -1050,7 +1050,6 @@ const styles = StyleSheet.create({
         fontFamily: 'Poppins-Medium',
         paddingTop: 10,
         paddingBottom: 10,
-        width: '90%',
         color: Color.black,
     },
     canclebtn: {
@@ -1083,7 +1082,8 @@ const styles = StyleSheet.create({
         elevation: Platform.OS === 'android' ? 3 : 3,
     },
     modaltext: {
-        padding: 10,
+        paddingHorizontal: 30,
+        paddingVertical: 10,
     },
     modaltexttext: {
         fontSize: 18,
@@ -1171,18 +1171,18 @@ const styles = StyleSheet.create({
 
         height: 40,
         width: 40,
-        justifyContent:'center',
+        justifyContent: 'center',
         alignItems: 'center',
     },
     name: {
-        flex:1,
+        flex: 1,
         // width: '70%',
         paddingHorizontal: 10,
     },
     qricon: {
         height: 40,
         width: 40,
-        justifyContent:'center',
+        justifyContent: 'center',
         alignItems: 'center',
     },
     hearticon: {

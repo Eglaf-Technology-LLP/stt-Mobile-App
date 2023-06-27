@@ -41,7 +41,7 @@ import Modal from 'react-native-modal';
 import { Modal as RNModal } from 'react-native-paper';
 import Swiper from 'react-native-swiper';
 // Constants
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, mobileView, Shadow, SIZES } from '../../constants/Constants';
 // components
 import {
     LeftIconButton,
@@ -131,6 +131,8 @@ const Mystuff_Detail = ({ route }) => {
         backgroundColor: 'white',
         marginHorizontal: 30,
         borderRadius: 10,
+        width: mobileView ? '90%' : 400,
+        alignSelf:'center',
     };
     const GetQrcodestring = (PID) => {
         if (user !== null && user !== "" && user !== undefined) {
@@ -792,7 +794,7 @@ const Mystuff_Detail = ({ route }) => {
                                     : <View style={styles.row}>
                                         {
                                             (ProductDetails?.purchaseDate != null && ProductDetails?.purchaseDate != "" && ProductDetails?.purchaseDate !== "0001-01-01T00:00:00Z") ?
-                                                <View style={styles.datetextbox}>
+                                                <View style={[styles.datetextbox,{marginRight:5,}]}>
                                                     <Text style={styles.labelInput}>Purchase Date</Text>
                                                     <Text style={styles.remarktext}>{moment(ProductDetails?.purchaseDate).format("DD-MM-YYYY")}</Text>
                                                 </View>
@@ -800,7 +802,7 @@ const Mystuff_Detail = ({ route }) => {
                                         }
                                         {
                                             (ProductDetails?.warrantyExpiryDate != null && ProductDetails?.warrantyExpiryDate != "" && ProductDetails?.warrantyExpiryDate !== "0001-01-01T00:00:00Z") ?
-                                                <View style={styles.datetextbox}>
+                                                <View style={[styles.datetextbox,{marginLeft:5,}]}>
                                                     <Text style={styles.labelInput}>Warranty Expiry Date</Text>
                                                     <Text style={styles.remarktext}>{moment(ProductDetails?.warrantyExpiryDate).format("DD-MM-YYYY")}</Text>
                                                 </View>
@@ -1158,7 +1160,8 @@ const styles = StyleSheet.create({
     },
     containerStyle: {
         backgroundColor: 'white',
-
+        width: mobileView ? '90%' : 400,
+        alignSelf: 'center',
         borderRadius: 10,
     },
     modalheader: {
@@ -1288,7 +1291,8 @@ const styles = StyleSheet.create({
         fontFamily: 'Poppins-Medium',
         paddingTop: 10,
         paddingBottom: 10,
-        width: '48%',
+        // width: '48%',
+        flex:1,
         height: 85,
     },
     textboxcontainer: {

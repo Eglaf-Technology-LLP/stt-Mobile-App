@@ -32,13 +32,15 @@ import { addPackages } from '../app/Api/PackagesApi/api';
 import Toast from 'react-native-root-toast';
 import { getBottomSpace } from 'react-native-iphone-x-helper';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import { STRIPE_PUBLISHABLE_KEY, Secret_key } from '../../config'
+
 // create a component
-const CURRENCY = 'GBP';
+// const CURRENCY = 'GBP';
 let CARD_TOKEN = null;
-const Secret_key =
-  'sk_test_51IShBwLf1y5vb1vR16wb8G9yN66a2D3RDYqBPetMO8kDXJccEydCJCelthoNfbJjL71Nj4aanfCji0aepdHjaAcG00KHQTBOPo';
-const STRIPE_PUBLISHABLE_KEY =
-  'pk_test_51IShBwLf1y5vb1vRLvlv8BUSoZxwRVHoKAuqwniF84FjjMrYfqSYS8UB5x3rta3EzhDLikLK7swfa1xkITBT4HyH000cfKHoWP';
+// const Secret_key =
+//   'sk_test_51IShBwLf1y5vb1vR16wb8G9yN66a2D3RDYqBPetMO8kDXJccEydCJCelthoNfbJjL71Nj4aanfCji0aepdHjaAcG00KHQTBOPo';
+// const STRIPE_PUBLISHABLE_KEY =
+//   'pk_test_51IShBwLf1y5vb1vRLvlv8BUSoZxwRVHoKAuqwniF84FjjMrYfqSYS8UB5x3rta3EzhDLikLK7swfa1xkITBT4HyH000cfKHoWP';
 
 function getCreditCardToken(creditCardData) {
   // alert()
@@ -71,7 +73,15 @@ function getCreditCardToken(creditCardData) {
       console.log(error);
     });
 }
-
+function subscribeUser(creditCardToken) {
+  return new Promise((resolve) => {
+    console.log('Credit card token\n', creditCardToken)
+    CARD_TOKEN = creditCardToken.id
+    setTimeout(() => {
+      resolve({ status: true })
+    }, 1000)
+  })
+};
 const Card = ({ route }) => {
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const [token, setToken] = useState('');
@@ -80,11 +90,12 @@ const Card = ({ route }) => {
   const [expiry, setExpiry] = React.useState('');
   const [cvv, setCvv] = React.useState('');
   console.log('item=====->', route.params);
-  const { totalPrice, packageID, Ismonthly } = route.params;
+  const { packageID, Ismonthly, selectedcurrencyitem, autorenewal } = route.params;
 
-  console.log('totalPrice->', totalPrice);
+
   console.log('packageID->', packageID);
   console.log('Ismonthly->', Ismonthly);
+  console.log('Ismonthly->', selectedcurrencyitem);
   const [loading, isLoading] = React.useState(false);
   const navigation = useNavigation();
 
@@ -120,12 +131,21 @@ const Card = ({ route }) => {
         cvc: cvv,
       };
       creditCardToken = await getCreditCardToken(CardInput);
+
       if (creditCardToken.error) {
-        alert('invalid information');
-        isLoading(false);
-        return;
+        alert('invalid information')
+        isLoading(false)
+        return
       }
-      AddPackage();
+      const { error } = await subscribeUser(creditCardToken)
+      console.log('error 141====?', error);
+      if (error) {
+        isLoading(false)
+        alert(error)
+      }
+      else {
+        AddPackage();
+      }
     } catch (e) {
       isLoading(false);
       console.log('e', e);
@@ -133,16 +153,54 @@ const Card = ({ route }) => {
     }
   };
 
+  // const charges = async () => {
+
+  //   try {
+
+  //     console.log('RG Card:', CARD_TOKEN);
+
+  //     const card = {
+  //       // amount: parseInt(totalPrice) * 100,
+  //       amount: 10000,
+  //       currency: 'GBP',
+  //       source: CARD_TOKEN,
+  //       description: 'Test Data'
+  //     }
+  //     console.log("card Model-> ", card)
+
+  //     return fetch('https://api.stripe.com/v1/charges', {
+  //       headers: {
+  //         // Use the correct MIME type for your server
+  //         Accept: 'application/json',
+  //         // Use the correct Content Type to send data to Stripe
+  //         'Content-Type': 'application/x-www-form-urlencoded',
+  //         // Use the Stripe publishable key as Bearer
+  //         Authorization: `Bearer ${Secret_key}`
+  //       },
+  //       // Use a proper HTTP method
+  //       method: 'post',
+  //       // Format the credit card data to a string of key-value pairs
+  //       // divided by &
+  //       body: Object.keys(card)
+  //         .map(key => key + '=' + card[key])
+  //         .join('&')
+  //     }).then(response => response.json())
+
+  //   } catch (error) {
+
+  //   }
+  // }
+
   const AddPackage = () => {
     console.log('call AddPackage');
-    if (packageID !== null && packageID !== undefined && packageID !== '') {
+    if (packageID !== null && packageID !== undefined && packageID !== '' && selectedcurrencyitem !== undefined && selectedcurrencyitem !== "" && selectedcurrencyitem !== null) {
       let PackageData = {
         systemPackageId: packageID,
         userCompanyID: user?.id,
         startDate: new Date(),
         endDate: new Date(),
         stripeSubscriptionId: 'sttapp',
-        price: totalPrice,
+        //price: "0",
         // monthCount: MonthCount,
         paymentStatus: 'paid',
         IsMonthly: Ismonthly,
@@ -151,8 +209,12 @@ const Card = ({ route }) => {
         cardexp_month: expiry.replace(/ /g, '')?.split('/')[0],
         cardexp_year: expiry.replace(/ /g, '')?.split('/')[1],
         cardcvc: cvv,
+        SystemPackagePriceId: selectedcurrencyitem.value,
+        Isautorenewal: autorenewal,
+        IsWeb: false
       };
       console.log('AddPackageModal==>,', PackageData);
+      console.log('auth0Tokeninfo?.accessToken==>,', auth0Tokeninfo?.accessToken);
       addPackages(PackageData, user?.id, auth0Tokeninfo?.accessToken)
         .then(responce => {
           console.log('PackageAddd====>', responce?.data);
@@ -168,9 +230,18 @@ const Card = ({ route }) => {
             navigation.goBack();
           } else {
             isLoading(false);
+            'ios' === Platform.OS
+              ? Toast.show('Package upgrate not successfull', Toast.LONG)
+              : ToastAndroid.show(
+                'Package upgrate not successfull',
+                ToastAndroid.LONG,
+              );
           }
         })
         .catch(err => {
+          'ios' === Platform.OS
+            ? Toast.show(err, Toast.LONG)
+            : ToastAndroid.show(err, ToastAndroid.LONG);
           isLoading(false);
           console.log('PackageListError', err);
         });
@@ -288,7 +359,7 @@ const Card = ({ route }) => {
               <ActivityIndicator />
             ) : (
               <RightIconButton
-                title={'Pay' + ' ( £ ' + totalPrice + ' )'}
+                title={'Pay' + " ( " + selectedcurrencyitem?.label + " " + selectedcurrencyitem?.otherName + " " + selectedcurrencyitem?.priceValue + " " + ")"}
                 color={'white'}
                 backgroundColor={Color.themeColor}
                 onPress={onSubmit}

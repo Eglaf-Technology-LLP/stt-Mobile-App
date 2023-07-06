@@ -42,31 +42,44 @@ const NotificationSetup = () => {
 
     if (enabled) {
     }
-    else {
-      await messaging().requestPermission();
-    }
   };
 
   useEffect(() => {
-    const getMessage = async () => {
-      if (token != "") {
-        await AsyncStorage.setItem("FCMToken", token);
-        NotificationManager().configure(token);
-      }
-      setupCloudMessaging();
-      const unsubscribe = messaging().onMessage(async (remoteMessage) => {
-        console.log("remoteNotification2", remoteMessage);
-        NotificationManager().showNotification(
-          remoteMessage.messageId,
-          remoteMessage.notification.title,
-          remoteMessage.notification.body,
-          {},
-          {}
-        );
-      });
-      return unsubscribe;
-    };
-    getMessage();
+    if (token != '') {
+      AsyncStorage.setItem('FCMToken', token);
+      NotificationManager().configure(token);
+    }
+    setupCloudMessaging();
+    const unsubscribe = messaging().onMessage(async remoteMessage => {
+      console.log('remoteNotification2', remoteMessage);
+      NotificationManager().showNotification(
+        remoteMessage.messageId,
+        remoteMessage.notification.title,
+        remoteMessage.notification.body,
+        {},
+        {},
+      );
+    });
+    return unsubscribe;
+    // const getMessage = async () => {
+    //   if (token != "") {
+    //     await AsyncStorage.setItem("FCMToken", token);
+    //     NotificationManager().configure(token);
+    //   }
+    //   setupCloudMessaging();
+    //   const unsubscribe = messaging().onMessage(async (remoteMessage) => {
+    //     console.log("remoteNotification2", remoteMessage);
+    //     NotificationManager().showNotification(
+    //       remoteMessage.messageId,
+    //       remoteMessage.notification.title,
+    //       remoteMessage.notification.body,
+    //       {},
+    //       {}
+    //     );
+    //   });
+    //   return unsubscribe;
+    // };
+    // getMessage();
   }, []);
   return <App fcmToken={token} />;
 };

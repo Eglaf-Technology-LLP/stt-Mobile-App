@@ -10,3 +10,4 @@ export const GetUserPackages =
   'api/UserCompany/AppGetUserCompanyDetailWithSystemPackageDetail';
 export const CancelUserPackages =
   'api/UserPackage/AppUserPackageCancel?UserCompanyId=';
+export const GetAllPackageListWithActivePackage = "api/SystemPackage/AppGetAllPackageListWithActivePackage?IsMonthly="

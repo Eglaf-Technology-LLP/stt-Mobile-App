@@ -417,8 +417,8 @@ const Message = ({ route }) => {
                         <View style={styles.Textbox}>
                             <TextInput
                                 // onTouchStart={() => scrollViewRef.current.scrollToEnd({ animated: false })}
-                                multiline={true}
-                                placeholder="Enter text here"
+                          multiline={description ? true : false}
+                                placeholder="Enter textssss here"
                                 style={styles.textinput}
                                 value={description}
                                 onChange={(e) => {
@@ -544,10 +544,11 @@ const styles = StyleSheet.create({
     textinput: {
         marginLeft: 6,
         marginRight: 6,
-        // width: '95%',
         maxHeight: 150,
         minHeight: Platform.OS === 'ios' ? 45 : 45,
-        backgroundColor: 'transparent'
+        flex:1,
+        paddingVertical:5,
+        textAlignVertical:'center',
     },
     sendmsgcontainer: {
         flexDirection: 'row',

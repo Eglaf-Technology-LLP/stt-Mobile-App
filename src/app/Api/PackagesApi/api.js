@@ -8,6 +8,7 @@ import {
   AddPackages,
   GetUserPackages,
   CancelUserPackages,
+  GetAllPackageListWithActivePackage
 } from './constants';
 
 export const addPackages = async (body, userID, Token) => {
@@ -46,6 +47,24 @@ export const checkStorage = async (userID, fileSize, Token) => {
 };
 export const getAllPackages = async (userID, Token) => {
   var url = baseURL + GetAllPackages;
+  console.log('StorageApiurl==>', url);
+  const config = {
+    headers: {
+      'Content-Type': 'application/json',
+      userCompanyID: userID,
+      Authorization: 'Bearer ' + Token,
+    },
+  };
+  try {
+    const res = await Axios.get(url, config);
+    return res;
+  } catch (e) {
+    throw e.response;
+  }
+};
+
+export const getAllPackageListWithActivePackage = async (userID, Token , ismonthly) => {
+  var url = baseURL + GetAllPackageListWithActivePackage + ismonthly;
   console.log('StorageApiurl==>', url);
   const config = {
     headers: {

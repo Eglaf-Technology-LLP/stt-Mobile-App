@@ -43,10 +43,13 @@ const ContactandHelp = ({ navigation }) => {
   const [viewLoading, setViewLoading] = useState(false);
   const [visible, setVisible] = useState(false);
   const [isRefresh, SetIsRefresh] = useState(false)
+  const [SendMessageSuccess, setSendMessageSuccess] = useState(false)
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [subject, setSubject] = useState("")
   const [comment, setComment] = useState("")
+  const [emailError, setEmailError] = useState("")
+  const [commentError, setCommentError] = useState("")
   const [HelpImage, setHelpImage] = useState([]);
   let RNFS = require("react-native-fs");
   const backButtonClick = () => {
@@ -60,12 +63,14 @@ const ContactandHelp = ({ navigation }) => {
   }
   const OnchangEmail = (e) => {
     setEmail(e);
+    setEmailError('')
   }
   const OnchangSubject = (e) => {
     setSubject(e);
   }
   const OnchangComment = (e) => {
     setComment(e);
+    setCommentError('')
   }
   const setDataPress = async (status, data) => {
     let TempData = []
@@ -155,22 +160,32 @@ const ContactandHelp = ({ navigation }) => {
   }
   const CreateContactAndHelp = () => {
     if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
-      setViewLoading(true)
-      console.log("user?.id=>", user?.id)
-      let temp = []
-      if (HelpImage.length > 0) {
-        HelpImage?.forEach((item, i) => {
-          if (item.data !== null && item.data !== undefined && item.data !== "") {
-            let tep = {
-              'path': item.path,
-              'sourceURL': item.path,
-              'data': item.data,
-              'size ': item?.size
-            }
-            temp.push(tep)
-          }
-        })
-        setViewLoading(true)
+      // setViewLoading(true)
+      // console.log("user?.id=>", user?.id)
+      // let temp = []
+      // if (HelpImage.length > 0) {
+      // HelpImage?.forEach((item, i) => {
+      //   if (item.data !== null && item.data !== undefined && item.data !== "") {
+      //     let tep = {
+      //       'path': item.path,
+      //       'sourceURL': item.path,
+      //       'data': item.data,
+      //       'size ': item?.size
+      //     }
+      //     temp.push(tep)
+      //   }
+      // })
+      // setViewLoading(true)
+      let Retable = true;
+      if (email?.trim()?.length == 0) {
+        setEmailError('Please enter your email')
+        Retable = false;
+      }
+      if (comment?.trim()?.length == 0) {
+        setCommentError('Please enter message')
+        Retable = false;
+      }
+      if (Retable == true) {
         var ContactHelpModel = {
           "UserCompanyID": user?.id,
           "name": name,
@@ -179,16 +194,18 @@ const ContactandHelp = ({ navigation }) => {
           "body": comment,
           // 'TargetID': user?.id,
           // 'TargerType': 'articleimage',
-          'attachFileList': temp,
+          // 'attachFileList': temp,
           // 'FilePathList': temp1
         }
+        console.log("ContactHelpModel===>", ContactHelpModel)
         contactAndHelp(user?.id, ContactHelpModel, auth0Tokeninfo?.accessToken)
           .then((res) => {
             console.log("res?.data=>45", res?.data)
             if (res?.data?.responseType === "Success") {
-              backButtonClick()
+              // backButtonClick()
               // ToastAndroid.show("Send by email successfully", ToastAndroid.LONG);
               "ios" === Platform.OS ? Toast.show('Send by email successfully', Toast.LONG) : ToastAndroid.show('Send by email successfully', ToastAndroid.LONG);
+              setSendMessageSuccess(true)
             }
             else if (res?.data.responseType === 'Storage Error') {
               alert(res?.data.message)
@@ -200,9 +217,10 @@ const ContactandHelp = ({ navigation }) => {
           })
       }
     }
-    else {
-      setViewLoading(false)
-    }
+    // }
+    // else {
+    //   setViewLoading(false)
+    // }
   }
   const onRefresh = React.useCallback(() => {
     // GetSequrity();
@@ -212,6 +230,7 @@ const ContactandHelp = ({ navigation }) => {
       <KeyboardAwareScrollView
         keyboardShouldPersistTaps={'handled'}
         contentContainerStyle={{ paddingBottom: getBottomSpace() }}>
+
         <ScrollView
           refreshControl={
             <RefreshControl
@@ -233,101 +252,112 @@ const ContactandHelp = ({ navigation }) => {
               <TouchableOpacity></TouchableOpacity>
             </View>
           </View>
-          <View>
-            <Text style={styles.titletext}>Send us instant message</Text>
-            <View style={styles.inputcontainer}>
-              <View style={styles.ColInput}>
-                <Text style={styles.labelInput}>Name</Text>
-                <TextInput
-                  placeholder="Enter Name"
-                  onChangeText={(e) => { OnchangName(e) }}
-                  value={name}
-                  style={styles.Textbox}
-                />
+          {SendMessageSuccess === false ?
+            <View>
+              <Text style={styles.titletext}>Send us instant message</Text>
+              <View style={styles.inputcontainer}>
+                <View style={styles.ColInput}>
+                  <Text style={styles.labelInput}>Name</Text>
+                  <TextInput
+                    placeholder="Enter Name"
+                    onChangeText={(e) => { OnchangName(e) }}
+                    value={name}
+                    style={styles.Textbox}
+                  />
+                </View>
+                <View style={styles.ColInput}>
+                  <Text style={styles.labelInput}>Email*</Text>
+                  <TextInput
+                    placeholder="Enter Email"
+                    onChangeText={(e) => { OnchangEmail(e) }}
+                    value={email}
+                    style={styles.Textbox} />
+                </View>
+
               </View>
+              {emailError.length > 0 && <Text style={styles.errorText}>{emailError}</Text>}
               <View style={styles.ColInput}>
-                <Text style={styles.labelInput}>Email*</Text>
-                <TextInput
-                  placeholder="Enter Email"
-                  onChangeText={(e) => { OnchangEmail(e) }}
-                  value={email}
-                  style={styles.Textbox} />
-              </View>
-            </View>
-            <View style={styles.ColInput}>
-              <Text style={styles.labelInput}>Message*</Text>
-              <View style={styles.textAreaContainer}>
-                <TextInput
-                  multiline={true}
-                  value={comment}
-                  onChangeText={(e) => { OnchangComment(e) }}
-                  numberOfLines={6}
-                  style={styles.textArea}
-                  underlineColorAndroid="transparent"
-                  placeholder="Enter Text Here..."
-                  placeholderTextColor="grey"
-                  maxLength={600}
-                />
+                <Text style={styles.labelInput}>Message*</Text>
+                <View style={styles.textAreaContainer}>
+                  <TextInput
+                    multiline={true}
+                    value={comment}
+                    onChangeText={(e) => { OnchangComment(e) }}
+                    numberOfLines={6}
+                    style={styles.textArea}
+                    underlineColorAndroid="transparent"
+                    placeholder="Enter Text Here..."
+                    placeholderTextColor="grey"
+                    maxLength={600}
+                  />
                   <Text style={{ ...numberoftext, right: 10 }}>{comment?.length}/600</Text>
-              </View>
-            </View>
-            {HelpImage.length > 0 ?
-              <View style={styles.filestextbox}>
-                <View style={styles.subcontainer}>
-
-                  <Swiper
-                    style={styles.wrapper}
-                    index={0}
-                    showsPagination={true}
-                    activeDotColor="#FFC833"
-                    automaticallyAdjustContentInsets={true}
-                    scrollsToTop={true}
-                    dotStyle={{
-                      borderRadius: 15,
-                      marginHorizontal: 15,
-                      padding: 0,
-                      margin: 0,
-                    }}>
-                    {
-                      HelpImage.map((item, i) => (
-                        // console.log("item=>34", item),
-                        <View style={styles.docslide1} key={i}>
-                          <Ripple rippleContainerBorderRadius={100} onPress={() => { RemoveHelpImage(i) }} style={styles.docslide1deletebtn}>
-                            <FontAwesome name="trash" size={20} color={Color.red} />
-                          </Ripple>
-                          {
-                            item.type !== "application/pdf" ?
-                              <Image
-                                source={{ uri: Platform.OS === 'ios' ? item.sourceURL : item.path }}
-                                style={styles.dealImage}
-                              />
-                              : <Image
-                                source={require('../../assets/Images/pdf.png')}
-                                style={styles.dealImage}
-                              />
-                          }
-                        </View>
-
-                      ))
-                    }
-                  </Swiper>
-
+                  {commentError.length > 0 && <Text style={styles.errorText}>{commentError}</Text>}
                 </View>
               </View>
-              : <></>}
-            <View style={styles.ColInput1}>
-              <View style={styles.buttonContainer}>
-                <LeftIconButton
-                  onPress={CreateContactAndHelp}
-                  title={'Send'}
-                  color={Color.white}
-                  backgroundColor={Color.themeColor}
-                  showLoader={viewLoading}
-                />
+
+              {HelpImage.length > 0 ?
+                <View style={styles.filestextbox}>
+                  <View style={styles.subcontainer}>
+
+                    <Swiper
+                      style={styles.wrapper}
+                      index={0}
+                      showsPagination={true}
+                      activeDotColor="#FFC833"
+                      automaticallyAdjustContentInsets={true}
+                      scrollsToTop={true}
+                      dotStyle={{
+                        borderRadius: 15,
+                        marginHorizontal: 15,
+                        padding: 0,
+                        margin: 0,
+                      }}>
+                      {
+                        HelpImage.map((item, i) => (
+                          // console.log("item=>34", item),
+                          <View style={styles.docslide1} key={i}>
+                            <Ripple rippleContainerBorderRadius={100} onPress={() => { RemoveHelpImage(i) }} style={styles.docslide1deletebtn}>
+                              <FontAwesome name="trash" size={20} color={Color.red} />
+                            </Ripple>
+                            {
+                              item.type !== "application/pdf" ?
+                                <Image
+                                  source={{ uri: Platform.OS === 'ios' ? item.sourceURL : item.path }}
+                                  style={styles.dealImage}
+                                />
+                                : <Image
+                                  source={require('../../assets/Images/pdf.png')}
+                                  style={styles.dealImage}
+                                />
+                            }
+                          </View>
+
+                        ))
+                      }
+                    </Swiper>
+
+                  </View>
+                </View>
+                : <></>}
+              <View style={styles.ColInput1}>
+                <View style={styles.buttonContainer}>
+                  <LeftIconButton
+                    onPress={CreateContactAndHelp}
+                    title={'Send'}
+                    color={Color.white}
+                    backgroundColor={Color.themeColor}
+                    showLoader={viewLoading}
+                  />
+                </View>
               </View>
             </View>
-          </View>
+            :
+            <View style={{ backgroundColor: Color.yellowbtn, padding: 10, margin: 20, borderRadius: 10 }}>
+              <Text style={styles.EmailSendSuccessMessage}>Thanks for your message, one of our repersentatives will contact you soon</Text>
+            </View>
+          }
         </ScrollView>
+
         {/* <Text style={{ textAlign: 'center', marginVertical: 10, color: 'gray' }}>
         Copyright © 2021, STT.com, Inc.
       </Text> */}
@@ -385,11 +415,12 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   titletext: {
-    fontSize: 20,
+    fontSize: SIZES.font18,
     marginTop: 10,
     fontFamily: 'Poppins-Regular',
     color: Color.black,
-    textAlign: 'center'
+    textAlign: 'center',
+    // marginHorizontal: 10
   },
   Textbox3: {
     marginHorizontal: 15,
@@ -563,6 +594,22 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     resizeMode: 'contain'
   },
+  errorText: {
+    color: Color.red,
+    fontSize: SIZES.font15,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 18,
+    marginLeft: 15,
+    marginVertical: 4,
+    alignContent: 'center',
+  },
+  EmailSendSuccessMessage: {
+    color: Color.black,
+    fontSize: SIZES.font15,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 18,
+    alignSelf: 'center'
+  }
 });
 
 export default ContactandHelp;

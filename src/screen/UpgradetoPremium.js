@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import {
   StyleSheet,
@@ -10,8 +10,8 @@ import {
   SafeAreaView,
   ScrollView,
   ToastAndroid,
-  Alert,
 } from 'react-native';
+import { Checkbox } from 'react-native-paper';
 import Toast from 'react-native-root-toast';
 // styles
 // Constants
@@ -32,8 +32,10 @@ import {
   addPackages,
   getUserPackages,
   userPackagescancel,
+  getAllPackageListWithActivePackage
 } from '../app/Api/PackagesApi/api';
 import { Switch } from 'react-native-paper';
+
 const UpgradetoPremium = () => {
   const navigation = useNavigation();
   const window = Dimensions.get('window');
@@ -44,6 +46,7 @@ const UpgradetoPremium = () => {
   const [packageListData, setpackageListData] = useState([]);
   const [packageData, setpackageData] = useState(null);
   const [renderItemdata, setrenderItemdata] = useState({});
+
   const [selection, setselection] = useState(1);
   const [Price, setPrice] = useState(0);
   const [endDate, setendDate] = useState(
@@ -62,6 +65,24 @@ const UpgradetoPremium = () => {
   const [PackageDetailViewLoading, setPackageDetailViewLoading] =
     useState(false);
   const [CencelViewLoading, setCencelViewLoading] = useState(false);
+
+  const useRefSelectpackage = useRef(null);
+  const [SelectpackageCurrency, setSelectpcakageCurrency] = useState([]);
+  const [autorenewal, setautorenewal] = useState(true);
+
+  const onchangeCurrency = (eitem) => {
+    let SelectpackageCurrencyTemp = [...SelectpackageCurrency];
+    SelectpackageCurrencyTemp.map((item) => {
+      if (item?.value === eitem.value) {
+        item.selected = true;
+      }
+      else {
+        item.selected = false;
+      }
+
+    })
+    setSelectpcakageCurrency(SelectpackageCurrencyTemp)
+  }
   const renderContent = () => (
     <View
       style={{
@@ -93,41 +114,39 @@ const UpgradetoPremium = () => {
           <View>
             <View style={styles.priceitemcontainer}>
               <Text style={styles.pricetext}>
-                {renderItemdata?.monthlyPrice}£ / Month{' '}
+                {
+                  renderItemdata?.packageName ? renderItemdata?.packageName : "N/A"
+                } {" "}
+                {selectionismonthly === true ? "Monthly :-" : "Yearly :-"}
               </Text>
-              <TouchableOpacity
-                style={styles.selectbn}
-                onPress={() => {
-                  setselection(1),
-                    setPrice(renderItemdata?.monthlyPrice),
-                    setendDate(new Date().setMonth(new Date().getMonth() + 1)),
-                    setMonthCount(1);
-                }}>
-                <Text style={styles.selectbntext}>
-                  {selection === 1 ? 'Selected' : 'Select'}
-                </Text>
-              </TouchableOpacity>
             </View>
-            <View style={styles.priceitemcontainer}>
-              <Text style={styles.pricetext}>
-                {renderItemdata?.annuallyPrice}£ / Year{' '}
-              </Text>
-              <TouchableOpacity
-                style={styles.selectbn}
-                onPress={() => {
-                  setselection(2),
-                    setPrice(renderItemdata?.annuallyPrice),
-                    setendDate(
-                      new Date().setFullYear(new Date().getFullYear() + 1),
-                    ),
-                    setMonthCount(12);
-                }}>
-                <Text style={styles.selectbntext}>
-                  {selection === 2 ? 'Selected' : 'Select'}
-                </Text>
-              </TouchableOpacity>
+
+            <View style={styles.rediobtnrow}>
+              {SelectpackageCurrency?.map((item, index) => {
+                return <View style={styles.radioButtonContainer} key={index}>
+                  <TouchableOpacity onPress={async () => {
+                    onchangeCurrency(item);
+                  }} style={[styles.radioButton, { borderColor: item?.selected ? '#98CFB6' : "#E6E6E6" }]}>
+                    {item?.selected ? <View style={styles.radioButtonIcon} /> : null}
+                  </TouchableOpacity>
+                  <TouchableOpacity onPress={async () => {
+                    onchangeCurrency(item);
+                  }} >
+                    <Text style={styles.pricetext}>{item?.label + " " + item?.otherName + " " + item?.priceValue}</Text>
+                  </TouchableOpacity>
+                </View>
+              })}
             </View>
           </View>
+        </View>
+
+        <View style={styles.checkboxContainer}>
+          <Checkbox
+            status={autorenewal ? 'checked' : 'unchecked'}
+            onPress={() => { setautorenewal(!autorenewal) }}
+            style={styles.checkbox}
+          />
+          <Text style={styles.label}> Your subscribed package auto renewal</Text>
         </View>
         <Text style={styles.simpledetail}>
           Cancel at any time in Subscriptions on Google play
@@ -175,17 +194,19 @@ const UpgradetoPremium = () => {
             backgroundColor={Color.themeColor}
             showLoader={false}
             onPress={() => {
-              let price =
-                selection === 1
-                  ? renderItemdata?.monthlyPrice
-                  : renderItemdata.annuallyPrice;
-              let packageid = renderItemdata?._id;
-              let ismonthly = selection === 1 ? true : false;
-              navigation.push('Card', {
-                totalPrice: price,
-                packageID: packageid,
-                Ismonthly: ismonthly,
-              });
+              let selectcurrencyitem = SelectpackageCurrency.find(x => x.selected === true);
+              if (selectcurrencyitem !== null && selectcurrencyitem !== undefined && selectcurrencyitem !== "") {
+                let packageid = renderItemdata?._id;
+                let ismonthly = selectionismonthly;
+                navigation.push('Card', {
+                  // totalPrice: 0,
+                  packageID: packageid,
+                  Ismonthly: ismonthly,
+                  selectedcurrencyitem: selectcurrencyitem,
+                  autorenewal: autorenewal
+
+                });
+              }
               //AddPackage(renderItemdata);
             }}
           />
@@ -196,20 +217,20 @@ const UpgradetoPremium = () => {
   useEffect(() => {
     sheetRef.current.snapTo(0);
     setrenderItemdata({});
-    GetPackageList();
-    getUsrLoginPackageDetail();
+    GetPackageList(false);
+    // getUsrLoginPackageDetail();
     const unsubscribe = navigation.addListener('focus', () => {
       GetPackageList();
-      getUsrLoginPackageDetail();
+      // getUsrLoginPackageDetail();
       sheetRef.current.snapTo(0);
       setrenderItemdata({});
     });
     return unsubscribe;
   }, []);
-  const GetPackageList = async () => {
+  const GetPackageList = async (ismonthly) => {
     if (user?.id !== null && user?.id !== undefined && user?.id !== '') {
       setViewLoading(true);
-      getAllPackages(user?.id, auth0Tokeninfo?.accessToken)
+      getAllPackageListWithActivePackage(user?.id, auth0Tokeninfo?.accessToken, ismonthly)
         .then(responce => {
           console.log('PackageListResponce===', responce?.data);
           if (
@@ -218,10 +239,17 @@ const UpgradetoPremium = () => {
             responce?.data !== ''
           ) {
             let packageDate = responce?.data;
-            let packageData = packageDate.filter(x => x.packageName !== 'Free');
-            setpackageListData(packageData);
+            // let packageData = packageDate.filter(x => x.packageName !== 'Free');
+            packageDate?.forEach(element => {
+              element?.currencyList.forEach(subelement => {
+                subelement.selected = false;
+              })
+              console.log('responce currencyList===>', responce?.data?.currencyList);
+            });
+            setpackageListData(responce?.data);
             setViewLoading(false);
           } else {
+            setpackageListData([])
             setViewLoading(false);
           }
         })
@@ -256,44 +284,44 @@ const UpgradetoPremium = () => {
         console.log('PackageListError', err);
       });
   };
-  const AddPackage = data => {
-    if (data !== null && data !== undefined && data !== '') {
-      setViewLoading(true);
-      let PackageData = {
-        systemPackageId: data?._id,
-        userCompanyID: user?.id,
-        startDate: new Date(),
-        endDate: new Date(endDate),
-        stripeSubscriptionId: 'sttapp',
-        price: Price,
-        monthCount: MonthCount,
-        paymentStatus: 'paid',
-        IsMonthly: selectionismonthly,
-      };
-      console.log('AddPackageModal==>,', PackageData);
-      addPackages(PackageData, user?.id, auth0Tokeninfo?.accessToken)
-        .then(responce => {
-          console.log('PackageAddd====>', responce?.data);
-          if (responce?.data?.responseType == 'Success') {
-            setViewLoading(false);
-            sheetRef.current.snapTo(0);
-            // ToastAndroid.show("Package upgrate successfull ", ToastAndroid.LONG);
-            'ios' === Platform.OS
-              ? Toast.show('Package upgrate successfull', Toast.LONG)
-              : ToastAndroid.show(
-                'Package upgrate successfull',
-                ToastAndroid.LONG,
-              );
-          } else {
-            setViewLoading(false);
-          }
-        })
-        .catch(err => {
-          setViewLoading(false);
-          console.log('PackageListError', err);
-        });
-    }
-  };
+  // const AddPackage = data => {
+  //   if (data !== null && data !== undefined && data !== '') {
+  //     setViewLoading(true);
+  //     let PackageData = {
+  //       systemPackageId: data?._id,
+  //       userCompanyID: user?.id,
+  //       startDate: new Date(),
+  //       endDate: new Date(endDate),
+  //       stripeSubscriptionId: 'sttapp',
+  //       price: Price,
+  //       monthCount: MonthCount,
+  //       paymentStatus: 'paid',
+  //       IsMonthly: selectionismonthly,
+  //     };
+  //     console.log('AddPackageModal==>,', PackageData);
+  //     addPackages(PackageData, user?.id, auth0Tokeninfo?.accessToken)
+  //       .then(responce => {
+  //         console.log('PackageAddd====>', responce?.data);
+  //         if (responce?.data?.responseType == 'Success') {
+  //           setViewLoading(false);
+  //           sheetRef.current.snapTo(0);
+  //           // ToastAndroid.show("Package upgrate successfull ", ToastAndroid.LONG);
+  //           'ios' === Platform.OS
+  //             ? Toast.show('Package upgrate successfull', Toast.LONG)
+  //             : ToastAndroid.show(
+  //               'Package upgrate successfull',
+  //               ToastAndroid.LONG,
+  //             );
+  //         } else {
+  //           setViewLoading(false);
+  //         }
+  //       })
+  //       .catch(err => {
+  //         setViewLoading(false);
+  //         console.log('PackageListError', err);
+  //       });
+  //   }
+  // };
 
   const bytesToSize = bytes => {
     if (bytes !== null && bytes !== '' && bytes !== undefined) {
@@ -325,7 +353,7 @@ const UpgradetoPremium = () => {
         if (responce?.data) {
           GetPackageList();
           hideModal();
-          getUsrLoginPackageDetail();
+          // getUsrLoginPackageDetail();
           setCencelViewLoading(false);
           'ios' === Platform.OS
             ? Toast.show('Package cancel successfull', Toast.LONG)
@@ -343,6 +371,8 @@ const UpgradetoPremium = () => {
         console.log('PackageListError', err);
       });
   };
+
+
   const hideModal = () => setCancelvisible(false);
   const containerStyle = {
     backgroundColor: 'white',
@@ -350,7 +380,7 @@ const UpgradetoPremium = () => {
     alignItems: 'center',
     borderRadius: 10,
     width: mobileView ? '90%' : 400,
-    alignSelf:'center',
+    alignSelf: 'center',
   };
   return (
     <SafeAreaView style={styles.safeAreaView}>
@@ -438,22 +468,23 @@ const UpgradetoPremium = () => {
           <View style={styles.planetitlebtn}>
             <Text style={styles.planetitlebtntext}>Choose your plan</Text>
           </View>
-          {/* <View style={styles.btnGroup}>
+          <View style={styles.btnGroup}>
             <TouchableOpacity
               style={[
                 styles.btn,
                 selectionismonthly === true
-                  ? {backgroundColor: '#0573be', ...Shadow.boxShadow}
+                  ? { backgroundColor: '#0573be', ...Shadow.boxShadow }
                   : null,
               ]}
-              onPress={() => {
+              onPress={async () => {
+                GetPackageList(true);
                 setSelectionismonthly(true);
                 setSelectionisYearly(false);
               }}>
               <Text
                 style={[
                   styles.btnText,
-                  selectionismonthly === true ? {color: 'white'} : null,
+                  selectionismonthly === true ? { color: 'white' } : null,
                 ]}>
                 Monthly
               </Text>
@@ -462,22 +493,23 @@ const UpgradetoPremium = () => {
               style={[
                 styles.btn,
                 selectionisYearly === true
-                  ? {backgroundColor: '#0573be', ...Shadow.boxShadow}
+                  ? { backgroundColor: '#0573be', ...Shadow.boxShadow }
                   : null,
               ]}
-              onPress={() => {
+              onPress={async () => {
+                await GetPackageList(true);
                 setSelectionismonthly(false);
                 setSelectionisYearly(true);
               }}>
               <Text
                 style={[
                   styles.btnText,
-                  selectionisYearly === true ? {color: 'white'} : null,
+                  selectionisYearly === true ? { color: 'white' } : null,
                 ]}>
                 Annually
               </Text>
             </TouchableOpacity>
-          </View> */}
+          </View>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ width: mobileView ? 900 : '100%' }}>
             <View style={styles.planboxcontainer}>
               {packageListData?.length > 0 ? (
@@ -493,14 +525,15 @@ const UpgradetoPremium = () => {
                         style={[styles.planboxtitle, { color: firstboxColor }]}>
                         {item?.packageName}
                       </Text>
-                      <Text
+                      {/* <Text
                         style={[styles.planboxtitle, { color: firstboxColor }]}>
-                        {item?.monthlyPrice.toFixed(2)}£ / Month
+                        {0 }£ / Month
                       </Text>
                       <Height height={15} />
                       <Text style={styles.planboxsubtext}>
-                        {item?.annuallyPrice.toFixed(2)}£/ Annually (save 20%)
-                      </Text>
+                        {0}£/ Annually (save 20%)
+                      </Text> */}
+
                       <Text style={styles.planboxsubtext}>
                         Max items storage{' '}
                         <Text
@@ -522,12 +555,30 @@ const UpgradetoPremium = () => {
                           {bytesToSize(item?.dataStorageCount)}
                         </Text>
                       </Text>
+                      {item?.currencyList?.length > 0 && item?.currencyList.map((subitem, index) => {
+                        return <>
+                          <Text style={styles.planboxsubtext}>{subitem?.label + " " + subitem?.otherName + " " + subitem?.priceValue}</Text>
+                        </>
+
+                      })}
+
                       <View style={styles.btnrow}>
                         <TouchableOpacity
-                          onPress={() => {
+                          onPress={async () => {
+                            await item?.currencyList.forEach((element, index) => {
+                              console.log("index==>", index)
+                              if (index === 0) {
+                                element.selected = true;
+                              }
+                              else {
+                                element.selected = false;
+                              }
+                            });
+                            setSelectpcakageCurrency(item?.currencyList)
                             setrenderItemdata(item);
-                            sheetRef.current.snapTo(1);
-                            setPrice(item?.monthlyPrice);
+                            console.log("item?.currencyList===>", item?.currencyList)
+                            await sheetRef.current.snapTo(1);
+                            // setPrice(item?.monthlyPrice);
                           }}
                           style={[
                             styles.planboxbtn,
@@ -570,36 +621,7 @@ const UpgradetoPremium = () => {
               ) : (
                 <></>
               )}
-              {/* <View style={[styles.planboxitem, { borderColor: secondboxColor }]}>
-                                <Height height={15} />
-                                <View style={styles.bestoffercontainer}>
-                                    <Text style={styles.bestoffercontainertext}>Best Offer</Text>
-                                </View>
-                                <Text style={[styles.planboxtitle, { color: secondboxColor }]}>PREMIUM</Text>
-                                <Text style={[styles.planboxtitle, { color: secondboxColor }]}>2.00€ / Month</Text>
-                                <Height height={15} />
-                                <Text style={styles.planboxsubtext}>21.6€ / Annually (save 10%)</Text>
-                                <Text style={styles.planboxsubtext}>Max items storage  <Text style={{ fontFamily: 'Poppins-Bold', color: Color.black }}>150</Text></Text>
-                                <Text style={styles.planboxsubtext}>Cloud Storage  <Text style={{ fontFamily: 'Poppins-Bold', color: Color.black }}>1GB</Text></Text>
-                                <TouchableOpacity
-                                    onPress={() => sheetRef.current.snapTo(1)}
-                                    style={[styles.planboxbtn, { backgroundColor: secondboxColor }]}>
-                                    <Text style={styles.planboxbtntext}>Subscribe</Text>
-                                </TouchableOpacity>
-                            </View>
-                            <View style={[styles.planboxitem, { borderColor: thirdboxColor }]}>
-                                <Height height={15} />
-                                <Text style={[styles.planboxtitle, { color: thirdboxColor }]}>CUSTOMIZED</Text>
-                                <Text style={[styles.planboxtitle, { color: thirdboxColor }]}>Tier based</Text>
-                                <Height height={15} />
-                                <Text style={styles.planboxsubtext}>Max items storage  <Text style={{ fontFamily: 'Poppins-Bold', color: Color.black }}>Unlimited</Text></Text>
-                                <Text style={styles.planboxsubtext}>Cloud storage  <Text style={{ fontFamily: 'Poppins-Bold', color: Color.black }}>Unlimited</Text></Text>
-                                <TouchableOpacity
-                                    onPress={() => sheetRef.current.snapTo(1)}
-                                    style={[styles.planboxbtn, { backgroundColor: thirdboxColor }]}>
-                                    <Text style={styles.planboxbtntext}>Contact us</Text>
-                                </TouchableOpacity>
-                            </View> */}
+
             </View>
           </ScrollView>
         </View>
@@ -667,6 +689,15 @@ const UpgradetoPremium = () => {
   );
 };
 const styles = StyleSheet.create({
+  checkbox: {
+    alignSelf: 'center',
+  },
+  label: {
+    margin: 8,
+  },
+  rediobtnrow: {
+    flexDirection: 'row',
+  },
   modalbtn: {
     marginHorizontal: 3,
     marginVertical: 5,
@@ -944,6 +975,32 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins-Medium',
     color: Color.black,
   },
+  radioButtonContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginRight: 5,
+  },
+  radioButton: {
+    height: 20,
+    width: 20,
+    backgroundColor: "#F8F8F8",
+    borderRadius: 10,
+    borderWidth: 1,
+    marginRight: 8,
+    borderColor: "#E6E6E6",
+    alignItems: "center",
+    justifyContent: "center"
+  },
+  radioButtonIcon: {
+    height: 14,
+    width: 14,
+    borderRadius: 7,
+    backgroundColor: "#98CFB6"
+  },
+  radioButtonText: {
+    fontSize: 16,
+    marginLeft: 16
+  }
 });
 
 export default UpgradetoPremium;

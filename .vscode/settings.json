@@ -1,13 +1,13 @@
-// {
-//   // "compile-hero.disable-compile-files-on-did-save-code": false
-//   //   "workbench.iconTheme": "material-icon-theme",
-//   "editor.formatOnSave": true,
-//   "eslint.enable": false,
-//   "[json]": {
-//     "editor.defaultFormatter": "esbenp.prettier-vscode"
-//   },
-//   "editor.defaultFormatter": "esbenp.prettier-vscode",
-//   "[javascript]": {
-//     "editor.defaultFormatter": "vscode.typescript-language-features"
-//   }
-// }
+{
+  // "compile-hero.disable-compile-files-on-did-save-code": false
+  //   "workbench.iconTheme": "material-icon-theme",
+  "editor.formatOnSave": true,
+  "eslint.enable": false,
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "[javascript]": {
+    "editor.defaultFormatter": "vscode.typescript-language-features"
+  }
+}

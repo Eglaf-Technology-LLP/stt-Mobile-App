@@ -3,6 +3,7 @@ import messaging from "@react-native-firebase/messaging";
 import React, { useEffect, useState } from "react";
 import App from "./App";
 import NotificationManager from "./src/constants/NotificationService";
+import PushNotification from "react-native-push-notification";
 
 const NotificationSetup = () => {
   const [token, setToken] = useState("");
@@ -42,31 +43,51 @@ const NotificationSetup = () => {
 
     if (enabled) {
     }
-    else {
-      await messaging().requestPermission();
-    }
   };
 
   useEffect(() => {
-    const getMessage = async () => {
-      if (token != "") {
-        await AsyncStorage.setItem("FCMToken", token);
-        NotificationManager().configure(token);
-      }
-      setupCloudMessaging();
-      const unsubscribe = messaging().onMessage(async (remoteMessage) => {
-        console.log("remoteNotification2", remoteMessage);
-        NotificationManager().showNotification(
-          remoteMessage.messageId,
-          remoteMessage.notification.title,
-          remoteMessage.notification.body,
-          {},
-          {}
-        );
-      });
-      return unsubscribe;
-    };
-    getMessage();
+    if (token != '') {
+      AsyncStorage.setItem('FCMToken', token);
+      NotificationManager().configure(token);
+    }
+    setupCloudMessaging();
+    const unsubscribe = messaging().onMessage(async remoteMessage => {
+      console.log('remoteNotification2', remoteMessage);
+      NotificationManager().showNotification(
+        remoteMessage.messageId,
+        remoteMessage.notification.title,
+        remoteMessage.notification.body,
+        {},
+        {},
+      );
+    });
+    PushNotification.createChannel(
+      {
+        channelId: "sound-channel-id",
+        channelName: `Sound channel`,
+      },
+      (created) => console.log(`createChannel 'sound-channel-id' returned '${created}'`)
+    );
+    return unsubscribe;
+    // const getMessage = async () => {
+    //   if (token != "") {
+    //     await AsyncStorage.setItem("FCMToken", token);
+    //     NotificationManager().configure(token);
+    //   }
+    //   setupCloudMessaging();
+    //   const unsubscribe = messaging().onMessage(async (remoteMessage) => {
+    //     console.log("remoteNotification2", remoteMessage);
+    //     NotificationManager().showNotification(
+    //       remoteMessage.messageId,
+    //       remoteMessage.notification.title,
+    //       remoteMessage.notification.body,
+    //       {},
+    //       {}
+    //     );
+    //   });
+    //   return unsubscribe;
+    // };
+    // getMessage();
   }, []);
   return <App fcmToken={token} />;
 };

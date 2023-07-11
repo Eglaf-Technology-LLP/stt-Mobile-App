@@ -246,7 +246,7 @@ const styles = StyleSheet.create({
     marginBottom: 0,
     marginHorizontal: 15,
     alignContent: 'center',
-    width: '30%',
+    width: 130,
   },
   Textbox: {
     marginRight: 15,
@@ -259,7 +259,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: 'Poppins-Medium',
     paddingVertical: 12,
-    width: '55%',
+   flex:1,
     color: Color.black,
   },
   passwordTextbox: {

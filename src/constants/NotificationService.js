@@ -56,7 +56,7 @@ const NotificationManager = () => {
       playSound: true,
       soundName: "default",
       userInteraction: false,
-      channelId: 1,
+      channelId: 'sound-channel-id',
       //channelId: RandomNumber,
       // channelName: "My channel" + id, // (required)
     });

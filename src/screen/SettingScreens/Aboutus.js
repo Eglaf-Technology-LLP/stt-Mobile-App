@@ -92,7 +92,7 @@ const Aboutus = ({ navigation }) => {
           </View>
         </View>
         <View style={{ marginHorizontal: 26 }}>
-          <Text style={styles.title}>STT</Text>
+          {/* <Text style={styles.title}>STT</Text> */}
           {/* <Text style={styles.text}>
             Lorem Ipsum is simply dummy text of the printing and typesetting
             industry. Lorem Ipsum has been the industry's standard dummy text
@@ -116,7 +116,7 @@ const Aboutus = ({ navigation }) => {
           </Text> */}
         </View>
       </ScrollView>
-      <Text style={{ textAlign: 'center', marginVertical: 10, color: 'gray' }}>Copyright © 2021, STT.com, Inc.</Text>
+      {/* <Text style={{ textAlign: 'center', marginVertical: 10, color: 'gray' }}>Copyright © 2021, STT.com, Inc.</Text> */}
       <Height height={50} />
       <MainTabScreen active='home' />
     </SafeAreaView>

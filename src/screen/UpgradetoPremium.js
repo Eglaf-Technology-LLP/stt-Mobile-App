@@ -217,10 +217,10 @@ const UpgradetoPremium = () => {
   useEffect(() => {
     sheetRef.current.snapTo(0);
     setrenderItemdata({});
-    GetPackageList(false);
+    GetPackageList(selectionismonthly);
     // getUsrLoginPackageDetail();
     const unsubscribe = navigation.addListener('focus', () => {
-      GetPackageList();
+      GetPackageList(selectionismonthly);
       // getUsrLoginPackageDetail();
       sheetRef.current.snapTo(0);
       setrenderItemdata({});
@@ -228,26 +228,29 @@ const UpgradetoPremium = () => {
     return unsubscribe;
   }, []);
   const GetPackageList = async (ismonthly) => {
+    console.log('ismonthly===', ismonthly);
+    setpackageListData([])
     if (user?.id !== null && user?.id !== undefined && user?.id !== '') {
       setViewLoading(true);
       getAllPackageListWithActivePackage(user?.id, auth0Tokeninfo?.accessToken, ismonthly)
         .then(responce => {
-          console.log('PackageListResponce===', responce?.data);
+
           if (
             responce?.data !== null &&
             responce?.data !== undefined &&
             responce?.data !== ''
           ) {
-            let packageDate = responce?.data;
+            //let packageDate = responce?.data;
             // let packageData = packageDate.filter(x => x.packageName !== 'Free');
-            packageDate?.forEach(element => {
-              element?.currencyList.forEach(subelement => {
-                subelement.selected = false;
-              })
-              console.log('responce currencyList===>', responce?.data?.currencyList);
-            });
+            // packageDate?.forEach(element => {
+            //   element?.currencyList.forEach(subelement => {
+            //     subelement.selected = false;
+            //   })
+
+            // });
             setpackageListData(responce?.data);
             setViewLoading(false);
+            console.log('PackageListResponce===', responce?.data);
           } else {
             setpackageListData([])
             setViewLoading(false);
@@ -351,7 +354,7 @@ const UpgradetoPremium = () => {
       .then(responce => {
         console.log('cancel package===', responce?.data);
         if (responce?.data) {
-          GetPackageList();
+          GetPackageList(selectionismonthly);
           hideModal();
           // getUsrLoginPackageDetail();
           setCencelViewLoading(false);
@@ -497,7 +500,7 @@ const UpgradetoPremium = () => {
                   : null,
               ]}
               onPress={async () => {
-                await GetPackageList(true);
+                await GetPackageList(false);
                 setSelectionismonthly(false);
                 setSelectionisYearly(true);
               }}>
@@ -510,7 +513,7 @@ const UpgradetoPremium = () => {
               </Text>
             </TouchableOpacity>
           </View>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ width: mobileView ? 900 : '100%' }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ width: mobileView ? 930 : '100%' }}>
             <View style={styles.planboxcontainer}>
               {packageListData?.length > 0 ? (
                 packageListData?.map((item, i) => {
@@ -592,12 +595,12 @@ const UpgradetoPremium = () => {
                             //   {backgroundColor: firstboxColor},
                           ]}>
                           <Text style={[styles.planboxbtntext]}>
-                            {packageData?.systemPackageDetail?._id === item?._id
+                            {item.isActive === true
                               ? 'continue'
                               : 'Subscribe'}
                           </Text>
                         </TouchableOpacity>
-                        {packageData?.systemPackageDetail?._id === item?._id ? (
+                        {item.isActive === true ? (
                           <TouchableOpacity
                             onPress={() => {
                               setCancelvisible(true);
@@ -855,7 +858,7 @@ const styles = StyleSheet.create({
   planboxitem: {
     borderWidth: 1,
     width: 300,
-    flex: 1,
+    // flex: 1,
     marginHorizontal: 5,
     padding: 5,
     flexDirection: 'column',

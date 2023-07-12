@@ -137,15 +137,16 @@ const Card = ({ route }) => {
         isLoading(false)
         return
       }
-      const { error } = await subscribeUser(creditCardToken)
-      console.log('error 141====?', error);
-      if (error) {
-        isLoading(false)
-        alert(error)
-      }
-      else {
-        AddPackage();
-      }
+      AddPackage();
+      // const { error } = await subscribeUser(creditCardToken)
+      // console.log('error 141====?', error);
+      // if (error) {
+      //   isLoading(false)
+      //   alert(error)
+      // }
+      // else {
+      //   AddPackage();
+      // }
     } catch (e) {
       isLoading(false);
       console.log('e', e);
@@ -213,8 +214,8 @@ const Card = ({ route }) => {
         Isautorenewal: autorenewal,
         IsWeb: false
       };
-      console.log('AddPackageModal==>,', PackageData);
-      console.log('auth0Tokeninfo?.accessToken==>,', auth0Tokeninfo?.accessToken);
+      // console.log('AddPackageModal==>,', PackageData);
+      // console.log('auth0Tokeninfo?.accessToken==>,', auth0Tokeninfo?.accessToken);
       addPackages(PackageData, user?.id, auth0Tokeninfo?.accessToken)
         .then(responce => {
           console.log('PackageAddd====>', responce?.data);

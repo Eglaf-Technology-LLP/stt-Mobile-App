@@ -78,7 +78,7 @@ const LeftIconButtonstyles = StyleSheet.create({
   },
   text: {
     color: Color.white,
-    fontSize: 14,
+    fontSize: 13,
     fontFamily: 'Poppins-Medium',
     lineHeight: 20,
   },
@@ -207,7 +207,7 @@ const RoundIconButtonStyle = StyleSheet.create({
   },
 });
 export const HorizontalButton = props => {
-  const { height, backgroundColor, title, color, icon, onPress, isShadow,icon1 } = props;
+  const { height, backgroundColor, title, color, icon, onPress, isShadow, icon1 } = props;
 
   return (
     <View style={HorizontalButtonStyle.container}>

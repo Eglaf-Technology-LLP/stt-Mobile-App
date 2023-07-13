@@ -124,6 +124,7 @@ const AddMyReminders = ({ navigation, route }) => {
     setDatePickerVisibility(false);
   };
   const showTimePicker = () => {
+    console.log("call===>")
     setTimePickerVisibility(true);
   };
   const hideTimePicker = () => {
@@ -243,12 +244,13 @@ const AddMyReminders = ({ navigation, route }) => {
           'alarmDate': dateFinal,
           "targetID": value,
           "targetType": 'ArticleProductAlarm',
-          "alarmTime": timeFinal,
+          "alarmTime": TimeObj,
           "repeatOptionDetail": alerm,
           "repeatOptionID": alerm?._id,
-          "isAlarmSet": true
+          "isAlarmSet": true,
+          "isOn": true
         }
-        console.log("407=>", Articlemodel)
+        console.log("407 create =>", Articlemodel)
       }
       createReminder(Articlemodel, user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
@@ -289,17 +291,19 @@ const AddMyReminders = ({ navigation, route }) => {
           'alarmDate': dateFinal,
           "targetID": ReminderDetails?.targetID,
           "targetType": 'ArticleProductAlarm',
-          "alarmTime": timeFinal,
+          "alarmTime": TimeObj,
           "repeatOptionDetail": alerm,
           "repeatOptionID": alerm?._id,
           'UUID': '123',
-          "isAlarmSet": true
+          "isAlarmSet": true,
+          "isOn": true
+
         }
-        // console.log("407=>", Articlemodel)
+        console.log("407 Update =>", Articlemodel)
       }
       updateReminder(Articlemodel, user?.id, ReminderID, auth0Tokeninfo?.accessToken)
         .then((res) => {
-          // console.log("updatemy res.data", res.data)
+          console.log("updatemy res.data", res.data)
           if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
             setViewLoading(false)
             backButtonClick();
@@ -329,10 +333,17 @@ const AddMyReminders = ({ navigation, route }) => {
             //setProductname()
             setCategory(res?.data?.articleProductDetail?.categorydetail);
             setsubcategory(res?.data?.articleProductDetail?.subCategoryDetail);
-            setTime(moment(res?.data?.alarmTime).format('hh:mm'));
+            // setTime(moment(res?.data?.alarmTime).format('hh:mm'));
+            setTime(res?.data?.alarmTime ? res?.data?.alarmTime : "00:00");
             setDate(moment(res?.data?.alarmDate).format('DD-MM-YYYY'));
             setdateFinal(res?.data?.alarmDate);
-            setTimeFinal(res?.data?.alarmTime);
+            // setTimeFinal(res?.data?.alarmTime);
+            const hh = res?.data?.alarmTime ? res?.data?.alarmTime.split(':')[0] : "00";
+            const mm = res?.data?.alarmTime ? res?.data?.alarmTime.split(':')[1] : "00";
+            const todaydate = moment(new Date()).format("YYYY-MM-DD");
+            const date1 = moment(todaydate).set("hour", hh).set("minute", mm);
+            setTimeFinal(date1 ? date1 : new Date());
+            setTime(res?.data?.alarmTime ? res?.data?.alarmTime : "00:00");
             setAlerm(res?.data?.repeatOptionDetail);
             setCItem1(res?.data?.articleProductDetail?.categorydetail);
             setSubitem1(res?.data?.articleProductDetail?.subCategoryDetail);
@@ -501,6 +512,7 @@ const AddMyReminders = ({ navigation, route }) => {
                       </Ripple>
                     </View>
                   </Pressable>
+                  <Text>{isTimePickerVisible === true ? "yes" : "no"}</Text>
                   <DateTimePickerModal
                     date={new Date(timeFinal)}
                     isVisible={isTimePickerVisible}

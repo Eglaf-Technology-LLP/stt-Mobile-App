@@ -72,16 +72,16 @@ const QRCodeScannerScreen = ({ route }) => {
     const backButtonClick = () => {
         navigation.push('MyStuff');
     }
-    // useEffect(() => {
-    // //     request(Platform.OS === 'ios' ? PERMISSIONS.IOS.CAMERA : PERMISSIONS.ANDROID.CAMERA).then((result) => {
-    // //     })
-    // //     NetInfo.fetch().then((state) => {
-    // //         setIsConnected(state.isInternetReachable);
-    // //     });
-    // //     NetInfo.addEventListener((state) => {
-    // //         setIsConnected(state.isInternetReachable);
-    // //     });
-    // }, []);
+    useEffect(() => {
+        // request(Platform.OS === 'ios' ? PERMISSIONS.IOS.CAMERA : PERMISSIONS.ANDROID.CAMERA).then((result) => {
+        // })
+        NetInfo.fetch().then((state) => {
+            setIsConnected(state.isInternetReachable);
+        });
+        NetInfo.addEventListener((state) => {
+            setIsConnected(state.isInternetReachable);
+        });
+    }, []);
     useEffect(() => {
         offlinescanhistory()
         const unsubscribe = navigation.addListener('focus', () => {
@@ -373,7 +373,7 @@ const QRCodeScannerScreen = ({ route }) => {
                     getOneTimeLocation(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url)
                 }
             }
-            else if (isConnected === false || coustomerSetting.isScanUrlOpen === false) {
+            else {
                 // console.log("Praveen upadhyay")
                 setTimeout(() => {
                     audio.pause();
@@ -560,20 +560,15 @@ const QRCodeScannerScreen = ({ route }) => {
     }
     const takePicture = async ({ data }) => {
         console.log("Dateghszdfsj=>", data)
-        if (coustomerSetting.isScanUrlOpen === false) {
-            if (cameraRef.current) {
-                const options = { quality: 0.5, base64: true, pauseAfterCapture: true };
-                const Image = await cameraRef.current.takePictureAsync(options);
-                console.log("data.uri", Image.uri);
-                if (Image) {
-                    SetopenCamera(false)
-                    setViewLoading(true)
-                    onSuccess(data, Image.uri)
-                }
+        if (cameraRef.current) {
+            const options = { quality: 0.5, base64: true, pauseAfterCapture: true };
+            const Image = await cameraRef.current.takePictureAsync(options);
+            console.log("data.uri", Image.uri);
+            if (Image) {
+                SetopenCamera(false)
+                setViewLoading(true)
+                onSuccess(data, Image.uri)
             }
-        }
-        else {
-            onSuccess(data, "")
         }
     };
     return (

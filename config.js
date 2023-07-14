@@ -1,18 +1,20 @@
 export default {
-  // apiUrl: "https://d731-103-238-104-202.ngrok.io/api/",
-  // contentUrl: "https://d731-103-238-104-202.ngrok.io/",
-  apiUrl: "https://stt-api-dev.eagletechsolutions.uk/api/",
-  // contentUrl: "https://stt-api-dev.eagletechsolutions.uk/",
-  contentUrl: "https://stt-api-stage.eagletechsolutions.uk/",
+  // apiUrl: "https://stt-api-dev.eagletechsolutions.uk/api/",
+  // contentUrl: "https://stt-api-stage.eagletechsolutions.uk/",
+  apiUrl: "https://api.qrcode-stt.com/api/",
+  contentUrl: "https://api.qrcode-stt.com/",
 
   // https://stt-api-dev.eagletechsolutions.uk/
 }
 // export const baseURL = 'https://stt-api-dev.eagletechsolutions.uk/'
-export const baseURL = 'https://stt-api-stage.eagletechsolutions.uk/'
-// export const baseURL = 'https://8f06-103-161-98-132.ngrok-free.app/'
-export const frontURL = "https://stt-temp.eagletechsolutions.uk/"
+// export const baseURL = 'https://stt-api-stage.eagletechsolutions.uk/'
 // export const frontURL = "https://stt-temp.eagletechsolutions.uk/"
 
+
+//Live Url 
+
+export const baseURL = 'https://api.qrcode-stt.com/'
+export const frontURL = "https://app.qrcode-stt.com/"
 
 // export const CURRENCY= "GBP";
 // //STT Test Live

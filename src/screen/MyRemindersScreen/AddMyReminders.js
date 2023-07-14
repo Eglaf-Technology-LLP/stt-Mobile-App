@@ -512,7 +512,6 @@ const AddMyReminders = ({ navigation, route }) => {
                       </Ripple>
                     </View>
                   </Pressable>
-                  <Text>{isTimePickerVisible === true ? "yes" : "no"}</Text>
                   <DateTimePickerModal
                     date={new Date(timeFinal)}
                     isVisible={isTimePickerVisible}

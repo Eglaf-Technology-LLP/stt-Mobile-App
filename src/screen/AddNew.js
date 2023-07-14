@@ -642,7 +642,7 @@ const AddNew = ({ route }) => {
         }
     }
     const DeleteStuffImage = (itemobj, i) => {
-        if (itemobj.filePath !== null && itemobj.filePath !== undefined && itemobj.filePath !== "") {
+        if (itemobj.filePath !== null && itemobj.filePath !== undefined && itemobj.filePath !== "" && itemobj?._id !== null && itemobj?._id !== undefined && itemobj?._id !== "") {
             setViewLoading(false);
             if (user !== null && user !== "" && user !== undefined) {
                 deleteUploadedFile(user?.id, itemobj?._id, auth0Tokeninfo?.accessToken)

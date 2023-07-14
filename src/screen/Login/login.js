@@ -165,7 +165,9 @@ const Login = ({ route }) => {
             auth0.webAuth
                 .authorize({
                     scope: 'openid profile email',
-                    audience: 'https://stt-api-stage.eagletechsolutions.uk/weatherforecast',
+                    // audience: 'https://stt-api-stage.eagletechsolutions.uk/weatherforecast',
+                    audience: 'https://api.qrcode-stt.com/weatherforecast',
+
                     // device: DeviceInfo.getUniqueID(),
                     prompt: "login"
                 })
@@ -194,7 +196,8 @@ const Login = ({ route }) => {
             auth0ios.webAuth
                 .authorize({
                     scope: 'openid profile email',
-                    audience: 'https://stt-api-stage.eagletechsolutions.uk/weatherforecast',
+                    // audience: 'https://stt-api-stage.eagletechsolutions.uk/weatherforecast',
+                    audience: 'https://api.qrcode-stt.com/weatherforecast',
                     // device: DeviceInfo.getUniqueID(),
                     prompt: "login"
                 })

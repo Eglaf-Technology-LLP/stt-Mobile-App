@@ -114,6 +114,7 @@ const AddMyReminders = ({ navigation, route }) => {
   const [DateObj, setDate] = React.useState(moment(new Date()).format('DD-MM-YYYY'));
   const [dateFinal, setdateFinal] = useState(moment(new Date()));
   const [TimeObj, setTime] = React.useState(moment(new Date()).format('hh:mm'));
+  const [ServerTime, setServerTime] = React.useState(moment(new Date()).utc().toString());
   const [timeFinal, setTimeFinal] = useState((new Date()))
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
   const [isTimePickerVisible, setTimePickerVisibility] = useState(false);
@@ -136,7 +137,10 @@ const AddMyReminders = ({ navigation, route }) => {
     setdateFinal(date)
   };
   const handleTimeConfirm = Time => {
+    console.log("Time======>", Time)
     setTime(moment(Time).format('hh:mm'));
+    setServerTime(moment(new Date(Time)).utc().toString());
+    console.log("setServerTime===>", moment(new Date(Time)).utc().toString())
     setTimeFinal(Time)
     hideTimePicker();
   };
@@ -248,7 +252,8 @@ const AddMyReminders = ({ navigation, route }) => {
           "repeatOptionDetail": alerm,
           "repeatOptionID": alerm?._id,
           "isAlarmSet": true,
-          "isOn": true
+          "isOn": true,
+          "DateTimeOffset": ServerTime
         }
         console.log("407 create =>", Articlemodel)
       }
@@ -296,7 +301,8 @@ const AddMyReminders = ({ navigation, route }) => {
           "repeatOptionID": alerm?._id,
           'UUID': '123',
           "isAlarmSet": true,
-          "isOn": true
+          "isOn": true,
+          "DateTimeOffset": ServerTime
 
         }
         console.log("407 Update =>", Articlemodel)
@@ -342,7 +348,9 @@ const AddMyReminders = ({ navigation, route }) => {
             const mm = res?.data?.alarmTime ? res?.data?.alarmTime.split(':')[1] : "00";
             const todaydate = moment(new Date()).format("YYYY-MM-DD");
             const date1 = moment(todaydate).set("hour", hh).set("minute", mm);
+            console.log("date1=====>", date1)
             setTimeFinal(date1 ? date1 : new Date());
+            setServerTime(moment(new Date(date1)).utc().toString())
             setTime(res?.data?.alarmTime ? res?.data?.alarmTime : "00:00");
             setAlerm(res?.data?.repeatOptionDetail);
             setCItem1(res?.data?.articleProductDetail?.categorydetail);

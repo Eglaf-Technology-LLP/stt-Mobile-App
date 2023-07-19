@@ -194,7 +194,7 @@ const AddNew = ({ route }) => {
         alignItems: "center",
         borderRadius: 10,
         width: mobileView ? '90%' : 400,
-        alignSelf:'center',
+        alignSelf: 'center',
     };
     const toggleModal = () => {
         setModalVisible(!isModalVisible);
@@ -642,7 +642,7 @@ const AddNew = ({ route }) => {
         }
     }
     const DeleteStuffImage = (itemobj, i) => {
-        if (itemobj.filePath !== null && itemobj.filePath !== undefined && itemobj.filePath !== "") {
+        if (itemobj.filePath !== null && itemobj.filePath !== undefined && itemobj.filePath !== "" && itemobj?._id !== null && itemobj?._id !== undefined && itemobj?._id !== "") {
             setViewLoading(false);
             if (user !== null && user !== "" && user !== undefined) {
                 deleteUploadedFile(user?.id, itemobj?._id, auth0Tokeninfo?.accessToken)
@@ -1143,10 +1143,10 @@ const AddNew = ({ route }) => {
                                         </View>
                                         <View style={StuffNameError.length > 0 ? { flexDirection: 'row', justifyContent: 'space-between' } : <></>}>
                                             {StuffNameError.length > 0 && <Text style={styles.errorText}>{StuffNameError}</Text>}
-                                            <Text style={{ ...numberoftext, right: 10 }}>{StuffName?.length}/30</Text>
+                                            <Text style={{ ...numberoftext, right: 10 }}>{StuffName?.length ? StuffName?.length : 0}/30</Text>
                                         </View>
                                     </View>
-                                   
+
                                     <View style={{ paddingHorizontal: mobileView ? 0 : 10, }}></View>
                                     <View style={styles.ColInput}>
                                         <Text style={styles.labelInput}>Category</Text>
@@ -1179,20 +1179,20 @@ const AddNew = ({ route }) => {
                                     </View>
                                 </View>
                                 {Content?.length > 0 || UrlName?.length > 0 ?
-                                        <View style={styles.ColInput}>
-                                            <Text style={styles.labelInput}>QR code content</Text>
-                                            <View style={styles.textArea}>
-                                                <TextInput
-                                                    multiline={true}
-                                                    numberOfLines={3}
-                                                    value={Content}
-                                                    editable={false}
-                                                    placeholder="Enter QR code content"
-                                                    style={[styles.iosheight, { textAlignVertical: 'top' }]}
-                                                />
-                                            </View>
+                                    <View style={styles.ColInput}>
+                                        <Text style={styles.labelInput}>QR code content</Text>
+                                        <View style={styles.textArea}>
+                                            <TextInput
+                                                multiline={true}
+                                                numberOfLines={3}
+                                                value={Content}
+                                                editable={false}
+                                                placeholder="Enter QR code content"
+                                                style={[styles.iosheight, { textAlignVertical: 'top' }]}
+                                            />
                                         </View>
-                                        : <></>}
+                                    </View>
+                                    : <></>}
                                 <View style={styles.ColInput}>
                                     <Text style={styles.labelInput}>Remark</Text>
 
@@ -1498,7 +1498,7 @@ const AddNew = ({ route }) => {
                                         : <><View style={styles.buttonContainer3}>
                                             <LeftIconButton
                                                 showLoader={viewLoading}
-                                                title={'SAVE'}
+                                                title={'Save'}
                                                 color={Color.white}
                                                 backgroundColor={Color.themeColor}
                                                 onPress={Submit}
@@ -1820,7 +1820,7 @@ const styles = StyleSheet.create({
     calendarbtn: {
         height: 35,
         width: 35,
-        alignSelf:'center',
+        alignSelf: 'center',
         borderRadius: 50,
         backgroundColor: Color.themeColor,
         ...Shadow,

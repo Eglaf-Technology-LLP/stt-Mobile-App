@@ -132,7 +132,7 @@ const Mystuff_Detail = ({ route }) => {
         marginHorizontal: 30,
         borderRadius: 10,
         width: mobileView ? '90%' : 400,
-        alignSelf:'center',
+        alignSelf: 'center',
     };
     const GetQrcodestring = (PID) => {
         if (user !== null && user !== "" && user !== undefined) {
@@ -794,7 +794,7 @@ const Mystuff_Detail = ({ route }) => {
                                     : <View style={styles.row}>
                                         {
                                             (ProductDetails?.purchaseDate != null && ProductDetails?.purchaseDate != "" && ProductDetails?.purchaseDate !== "0001-01-01T00:00:00Z") ?
-                                                <View style={[styles.datetextbox,{marginRight:5,}]}>
+                                                <View style={[styles.datetextbox, { marginRight: 5, }]}>
                                                     <Text style={styles.labelInput}>Purchase Date</Text>
                                                     <Text style={styles.remarktext}>{moment(ProductDetails?.purchaseDate).format("DD-MM-YYYY")}</Text>
                                                 </View>
@@ -802,7 +802,7 @@ const Mystuff_Detail = ({ route }) => {
                                         }
                                         {
                                             (ProductDetails?.warrantyExpiryDate != null && ProductDetails?.warrantyExpiryDate != "" && ProductDetails?.warrantyExpiryDate !== "0001-01-01T00:00:00Z") ?
-                                                <View style={[styles.datetextbox,{marginLeft:5,}]}>
+                                                <View style={[styles.datetextbox, { marginLeft: 5, }]}>
                                                     <Text style={styles.labelInput}>Warranty Expiry Date</Text>
                                                     <Text style={styles.remarktext}>{moment(ProductDetails?.warrantyExpiryDate).format("DD-MM-YYYY")}</Text>
                                                 </View>
@@ -901,12 +901,17 @@ const Mystuff_Detail = ({ route }) => {
                                         <Text style={styles.labelInput}>Reminder</Text>
                                         {
                                             ProductDetails?.alarmReminderList.map((itemsObj1) => {
+                                                const hh = itemsObj1?.alarmTime ? itemsObj1?.alarmTime.split(':')[0] : "00";
+                                                const mm = itemsObj1?.alarmTime ? itemsObj1?.alarmTime.split(':')[1] : "00";
+                                                const todaydate = moment(new Date()).format("YYYY-MM-DD");
+                                                const date1 = moment(todaydate).set("hour", hh).set("minute", mm);
+                                                console.log("date1=====>", date1)
                                                 console.log('639 =>', itemsObj1)
                                                 return <View style={styles.alarmbox}>
                                                     <View style={{ flex: 1 }}>
                                                         <Text numberOfLines={1} style={styles.remarktext}>{ProductDetails.articleName}</Text>
                                                         <Text numberOfLines={1} style={styles.remarktext}>{itemsObj1?.name !== null ? itemsObj1?.name : <>N/A</>} </Text>
-                                                        <Text><Text style={styles.remarktext}>Date:</Text> {moment(itemsObj1?.alarmDate).format('DD-MM-YYYY')}  <Text style={styles.remarktext}>Time:</Text> {moment(itemsObj1?.alarmTime).format('hh: mm ')}</Text>
+                                                        <Text><Text style={styles.remarktext}>Date:</Text> {moment(itemsObj1?.alarmDate).format('DD-MM-YYYY')}  <Text style={styles.remarktext}>Time:</Text> {moment(new Date(date1)).format('hh:mm A')}</Text>
                                                     </View>
                                                     <View>
                                                         <Ripple
@@ -1292,7 +1297,7 @@ const styles = StyleSheet.create({
         paddingTop: 10,
         paddingBottom: 10,
         // width: '48%',
-        flex:1,
+        flex: 1,
         height: 85,
     },
     textboxcontainer: {

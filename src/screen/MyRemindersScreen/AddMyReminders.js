@@ -113,7 +113,9 @@ const AddMyReminders = ({ navigation, route }) => {
   }
   const [DateObj, setDate] = React.useState(moment(new Date()).format('DD-MM-YYYY'));
   const [dateFinal, setdateFinal] = useState(moment(new Date()));
-  const [TimeObj, setTime] = React.useState(moment(new Date()).format('hh:mm'));
+  const [TimeObj, setTime] = React.useState(moment(new Date()).format('hh:mm A'));
+  const [TimeObj1, setTime1] = React.useState(moment(new Date()).format('HH:mm'));
+  const [ServerTime, setServerTime] = React.useState(moment(new Date()).utc().toString());
   const [timeFinal, setTimeFinal] = useState((new Date()))
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
   const [isTimePickerVisible, setTimePickerVisibility] = useState(false);
@@ -124,6 +126,7 @@ const AddMyReminders = ({ navigation, route }) => {
     setDatePickerVisibility(false);
   };
   const showTimePicker = () => {
+    console.log("call===>")
     setTimePickerVisibility(true);
   };
   const hideTimePicker = () => {
@@ -135,8 +138,12 @@ const AddMyReminders = ({ navigation, route }) => {
     setdateFinal(date)
   };
   const handleTimeConfirm = Time => {
-    setTime(moment(Time).format('hh:mm'));
-    setTimeFinal(Time)
+    console.log("Time======>", Time)
+    setTime(moment(Time).format('hh:mm A'));
+    setTime1(moment(Time).format('HH:mm'))
+    setServerTime(moment(new Date(Time)).utc().toString());
+    console.log("setServerTime===>", moment(new Date(Time)).utc().toString())
+    setTimeFinal(new Date(Time))
     hideTimePicker();
   };
   const cleremodel = () => {
@@ -243,12 +250,14 @@ const AddMyReminders = ({ navigation, route }) => {
           'alarmDate': dateFinal,
           "targetID": value,
           "targetType": 'ArticleProductAlarm',
-          "alarmTime": timeFinal,
+          "alarmTime": TimeObj1,
           "repeatOptionDetail": alerm,
           "repeatOptionID": alerm?._id,
-          "isAlarmSet": true
+          "isAlarmSet": true,
+          "isOn": true,
+          "DateTimeOffset": ServerTime
         }
-        console.log("407=>", Articlemodel)
+        console.log("407 create =>", Articlemodel)
       }
       createReminder(Articlemodel, user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
@@ -289,17 +298,20 @@ const AddMyReminders = ({ navigation, route }) => {
           'alarmDate': dateFinal,
           "targetID": ReminderDetails?.targetID,
           "targetType": 'ArticleProductAlarm',
-          "alarmTime": timeFinal,
+          "alarmTime": TimeObj1,
           "repeatOptionDetail": alerm,
           "repeatOptionID": alerm?._id,
           'UUID': '123',
-          "isAlarmSet": true
+          "isAlarmSet": true,
+          "isOn": true,
+          "DateTimeOffset": ServerTime
+
         }
-        // console.log("407=>", Articlemodel)
+        console.log("407 Update =>", Articlemodel)
       }
       updateReminder(Articlemodel, user?.id, ReminderID, auth0Tokeninfo?.accessToken)
         .then((res) => {
-          // console.log("updatemy res.data", res.data)
+          console.log("updatemy res.data", res.data)
           if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
             setViewLoading(false)
             backButtonClick();
@@ -329,10 +341,20 @@ const AddMyReminders = ({ navigation, route }) => {
             //setProductname()
             setCategory(res?.data?.articleProductDetail?.categorydetail);
             setsubcategory(res?.data?.articleProductDetail?.subCategoryDetail);
-            setTime(moment(res?.data?.alarmTime).format('hh:mm'));
+            // setTime(moment(res?.data?.alarmTime).format('hh:mm'));
+            setTime(res?.data?.alarmTime ? res?.data?.alarmTime : "00:00");
             setDate(moment(res?.data?.alarmDate).format('DD-MM-YYYY'));
             setdateFinal(res?.data?.alarmDate);
-            setTimeFinal(res?.data?.alarmTime);
+            // setTimeFinal(res?.data?.alarmTime);
+            const hh = res?.data?.alarmTime ? res?.data?.alarmTime.split(':')[0] : "00";
+            const mm = res?.data?.alarmTime ? res?.data?.alarmTime.split(':')[1] : "00";
+            const todaydate = moment(new Date()).format("YYYY-MM-DD");
+            const date1 = moment(todaydate).set("hour", hh).set("minute", mm);
+            console.log("date1=====>", new Date(date1))
+            setTimeFinal(date1 ? new Date(date1) : new Date());
+            setServerTime(moment(new Date(date1)).utc().toString())
+            setTime(res?.data?.alarmTime ? moment(new Date(date1)).format('hh:mm A') : "00:00");
+            setTime1(res?.data?.alarmTime ? moment(new Date(date1)).format('HH:mm') : moment(new Date()).format('HH:mm'))
             setAlerm(res?.data?.repeatOptionDetail);
             setCItem1(res?.data?.articleProductDetail?.categorydetail);
             setSubitem1(res?.data?.articleProductDetail?.subCategoryDetail);

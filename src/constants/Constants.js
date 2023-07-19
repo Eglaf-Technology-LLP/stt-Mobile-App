@@ -1,6 +1,6 @@
-import {Dimensions, NativeModules, Platform, StatusBar} from 'react-native';
-const {width, height} = Dimensions.get('window');
-const STANDARD_WIDTH = 400;
+import { Dimensions, NativeModules, Platform, StatusBar } from 'react-native';
+const { width, height } = Dimensions.get('window');
+const STANDARD_WIDTH = 500;
 export const CURRENT_WIDTH = width;
 export const CURRENT_HEIGHT = height;
 export const SCREN_HEIGHT = Dimensions.get('screen').height;

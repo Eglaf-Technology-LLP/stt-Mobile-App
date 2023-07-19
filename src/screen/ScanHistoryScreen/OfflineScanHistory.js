@@ -82,7 +82,7 @@ const OfflineScanHistory = ({ navigation }) => {
         marginHorizontal: 30,
         borderRadius: 10,
         width: mobileView ? '90%' : 400,
-        alignSelf:'center',
+        alignSelf: 'center',
     };
     useEffect(() => {
         NetInfo.fetch().then((state) => {
@@ -224,10 +224,11 @@ const OfflineScanHistory = ({ navigation }) => {
                     let Date = [];
                     let finalmindate = moment(minDate).format("DD-MM-YYYY")
                     let finalmaxdate = moment(maxDate).format("DD-MM-YYYY")
-                    if (moment(finalmaxdate, 'DD-MM-YYYY').valueOf() >= moment(finalmindate, 'DD-MM-YYYY').valueOf()) {
+                    // if (moment(finalmaxdate, 'DD-MM-YYYY').valueOf() >= moment(finalmindate, 'DD-MM-YYYY').valueOf()) {
+                    let hisrorydata = [...temp]
+                    for (let index = maxDate; moment(index).format("DD-MM-YYYY") >= finalmindate; index = moment(index).subtract(1, 'day')) {
                         let temp1 = []
-                        let hisrorydata = [...temp]
-                        let historuData = hisrorydata.filter(x => moment(x.createdDate).format("DD-MM-YYYY") === moment(maxDate).format("DD-MM-YYYY"))
+                        let historuData = hisrorydata.filter(x => moment(x.createdDate).format("DD-MM-YYYY") === moment(index).format("DD-MM-YYYY"))
                         temp1.push(historuData)
                         console.log("hisrorydata=>", temp1)
                         let currentDate = {
@@ -236,6 +237,18 @@ const OfflineScanHistory = ({ navigation }) => {
                         }
                         Date.push(currentDate)
                         maxDate = moment(maxDate).subtract(1, 'day')
+
+
+                        // }
+                        //     let historuData = hisrorydata.filter(x => moment(x.createdDate).format("DD-MM-YYYY") === moment(maxDate).format("DD-MM-YYYY"))
+                        //     temp1.push(historuData)
+                        //     console.log("hisrorydata=>", temp1)
+                        //     let currentDate = {
+                        //         currentDate: maxDate,
+                        //         qrCodeScanHistoryList: temp1
+                        //     }
+                        //     Date.push(currentDate)
+                        //     maxDate = moment(maxDate).subtract(1, 'day')
                     }
                     // console.log("minDatedata=>", Date)
                     setProductData(Date)

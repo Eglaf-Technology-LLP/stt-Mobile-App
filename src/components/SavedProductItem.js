@@ -269,15 +269,19 @@ export const MyStuffItem = props => {
 export const MyReminderItem = props => {
   const { item, onPressEdit, onPressRemove, onAlarmClick, onPressImage } = props;
   console.log('PraveenReminderItem', item)
-
+  const hh = item?.alarmTime ? item?.alarmTime.split(':')[0] : "00";
+  const mm = item?.alarmTime ? item?.alarmTime.split(':')[1] : "00";
+  const todaydate = moment(new Date()).format("YYYY-MM-DD");
+  const date1 = moment(todaydate).set("hour", hh).set("minute", mm);
+  console.log("date1=====>", date1)
   return (
-    <View style={{flex:1}}>
+    <View style={{ flex: 1 }}>
       <View style={styles.bgwhite}>
         <Pressable style={{
           height: 80,
           width: 80,
-          borderRadius:10,
-          backgroundColor:Color.ColorBlackBox,
+          borderRadius: 10,
+          backgroundColor: Color.ColorBlackBox,
         }} onPress={() => { onPressImage(item?.articleProductDetail?._id) }}>
           {item?.articleProductDetail.articlePics !== null && item?.articleProductDetail.articlePics !== undefined && item?.articleProductDetail.articlePics !== "" ?
             <Image
@@ -291,7 +295,7 @@ export const MyReminderItem = props => {
               style={styles.dealImage}
             />}
         </Pressable>
-        <View style={{ marginLeft: 10,flex:1 }}>
+        <View style={{ marginLeft: 10, flex: 1 }}>
           <Text style={styles.subtitle1}>{item?.articleProductDetail?.articleName}</Text>
           <Text style={styles.subtitletext}>{item?.articleProductDetail.categorydetail.name}/{item?.articleProductDetail.subCategoryDetail.name}</Text>
           <View style={styles.titlebg}>
@@ -301,7 +305,8 @@ export const MyReminderItem = props => {
             <Text style={styles.subtitletext}> {moment(item.alarmDate).format('DD-MM-YYYY')}</Text>
           </Text>
           <Text style={styles.subtitle1}>Time :
-            <Text style={styles.subtitletext}>{moment(item?.alarmTime).format('hh:mm A')}</Text>
+            <Text style={styles.subtitletext}>{moment(date1).format('hh:mm A')}</Text>
+            {/* <Text style={styles.subtitletext}>{item?.alarmTime ? item?.alarmTime : "00:00"}</Text> */}
           </Text>
           {/* <Text style={styles.subtitle1}> */}
 
@@ -435,7 +440,7 @@ const styles = StyleSheet.create({
   dealImage: {
     height: 80,
     width: 80,
-    borderRadius:10,
+    borderRadius: 10,
   },
   bgwhite: {
     backgroundColor: Color.white,

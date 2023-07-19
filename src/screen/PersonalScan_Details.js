@@ -145,23 +145,23 @@ const PersonalScan_Details = ({ route }) => {
     return (
         <SafeAreaView style={MainStyle.safeAreaView}>
             {PersonalDetails?.isPublished === true ?
-                <View>
+                <View style={{ flex: 1 }}>
                     {/* <Loader visible={viewLoading} /> */}
                     <View style={styles.maincontainer}>
-                        <ScrollView style={{ flex: 1 }}>
+                        <ScrollView>
                             <View style={styles.header}>
                                 <Ripple style={styles.backarrow} onPress={backButtonClick}>
                                     <AntDesign name="arrowleft" size={21} color={Color.black} />
                                 </Ripple>
-                                {PersonalDetails.qrCodeType === "Text" ?
+                                {PersonalDetails?.qrCodeType === "Text" ?
                                     <View style={styles.icontext}>
                                         <Text style={styles.headertext}>Text</Text>
                                     </View>
-                                    : PersonalDetails.qrCodeType === "Wifi" ?
+                                    : PersonalDetails?.qrCodeType === "Wifi" ?
                                         <View style={styles.icontext}>
                                             <Text style={styles.headertext}>Wifi</Text>
                                         </View>
-                                        : PersonalDetails.qrCodeType === "Calendar" ?
+                                        : PersonalDetails?.qrCodeType === "Calendar" ?
                                             <View style={styles.icontext}>
                                                 <Text style={styles.headertext}>Calender Event</Text>
                                             </View>
@@ -174,13 +174,13 @@ const PersonalScan_Details = ({ route }) => {
                                     <TouchableOpacity></TouchableOpacity>
                                 </View>
                             </View>
-                            {PersonalDetails.qrCodeType === "Text" && PersonalDetails?.desctiption?.length > 0 ?
+                            {PersonalDetails?.qrCodeType === "Text" && PersonalDetails?.desctiption?.length > 0 ?
                                 <View style={styles.linkcontainer}>
                                     <Text style={styles.linktext}>
                                         {PersonalDetails?.desctiption ? PersonalDetails?.desctiption : 'N/A'}
                                     </Text>
                                 </View>
-                                : PersonalDetails.qrCodeType === "Calendar" ?
+                                : PersonalDetails?.qrCodeType === "Calendar" ?
                                     <View style={styles.linkcontainer}>
                                         <View style={styles.row}>
                                             <View style={styles.labelIcon}>
@@ -228,7 +228,7 @@ const PersonalScan_Details = ({ route }) => {
                                             </View>
                                         </View>
                                     </View>
-                                    : PersonalDetails.qrCodeType === "Wifi" ?
+                                    : PersonalDetails?.qrCodeType === "Wifi" ?
                                         <View style={styles.linkcontainer}>
                                             <View style={styles.Column}>
                                                 <Text style={styles.labelInput}>{PersonalDetails?.subject ? PersonalDetails?.subject : 'N/A'}</Text>
@@ -251,7 +251,7 @@ const PersonalScan_Details = ({ route }) => {
                                                 <Text style={styles.remarktext}>Password</Text>
                                             </View>
                                         </View>
-                                        : PersonalDetails.qrCodeType === "MyQR" ?
+                                        : PersonalDetails?.qrCodeType === "MyQR" ?
                                             <View style={styles.linkcontainer}>
                                                 {PersonalDetails?.imagePath !== null && PersonalDetails?.imagePath !== undefined && PersonalDetails?.imagePath !== "" && PersonalDetails?.imagePath !== "/FilesUpload/fe66e0a5-bb21-4d7a-9b60-1d5832b1af01noimage.png" ?
                                                     <View style={{ alignItems: 'center' }} >
@@ -413,21 +413,20 @@ const PersonalScan_Details = ({ route }) => {
                     </View>
 
                     {/* <Fabbutton /> */}
-                    {PersonalDetails.qrCodeType === "Calendar" ?
+                    {PersonalDetails?.qrCodeType === "Calendar" ?
                         <TouchableOpacity style={styles.CalendarButton} onPress={() => OpenCalender()}>
                             <AntDesign name="calendar" size={25} color={Color.white} />
                         </TouchableOpacity>
-                        : PersonalDetails.qrCodeType === "Wifi" ?
+                        : PersonalDetails?.qrCodeType === "Wifi" ?
                             <TouchableOpacity style={styles.WifiButton} onPress={() => { OpenWifi() }}>
                                 <AntDesign name="wifi" size={30} color={Color.ColorBlueBox} />
                             </TouchableOpacity>
-                            : PersonalDetails.qrCodeType === "MyQR" ?
+                            : PersonalDetails?.qrCodeType === "MyQR" ?
                                 <TouchableOpacity style={styles.CalendarButton} onPress={() => { SaveContact() }}>
                                     <Ionicons name="person-add" size={25} color={Color.white} />
                                 </TouchableOpacity>
                                 : <></>}
                     <Height height={50} />
-                    <MainTabScreen active='home' />
                 </View>
                 :
                 <View>
@@ -438,6 +437,7 @@ const PersonalScan_Details = ({ route }) => {
                         style={styles.UnpublishImage}
                     />
                 </View>}
+            <MainTabScreen active='home' />
         </SafeAreaView>
     );
 };
@@ -531,7 +531,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'white',
         alignItems: 'center',
         justifyContent: 'center',
-        elevation: 6,
+        elevation: 0,
         paddingLeft: 10,
         paddingRight: 10,
         paddingVertical: 10,
@@ -544,6 +544,7 @@ const styles = StyleSheet.create({
     maincontainer: {
         flex: 1,
         paddingHorizontal: 15,
+        marginBottom: 15
     },
     Subject: {
         paddingVertical: 20,

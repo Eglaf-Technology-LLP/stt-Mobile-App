@@ -154,7 +154,8 @@ const Profile = ({ route, navigation }) => {
 
             <View style={styles.passwordTextbox}>
               {/* <Text>ZhfpoH OIHJP</Text> */}
-              <Text numberOfLines={2}>{user?.password?user?.password:<>*******</>}</Text>
+              {/* <Text numberOfLines={2}>{user?.password?user?.password:<>*******</>}</Text>*/}
+              <Text numberOfLines={2}>*******</Text>
             </View>
           </View>
           <View style={styles.ColInput}>
@@ -259,7 +260,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: 'Poppins-Medium',
     paddingVertical: 12,
-   flex:1,
+    flex: 1,
     color: Color.black,
   },
   passwordTextbox: {

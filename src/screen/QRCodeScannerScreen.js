@@ -335,42 +335,53 @@ const QRCodeScannerScreen = ({ route }) => {
                 if (render !== null && render !== undefined && render !== "") {
                     QrcodeCombinationORdetails = render;
                 }
-                if (maptarget === "article") {
-                    if (render === "details") {
+                if (mapId !== null && mapId !== undefined && mapId !== "") {
+                    if (maptarget === "article") {
+                        if (render === "details") {
+                            let ProductID = mapId;
+                            let combinationID = ""
+                            console.log("146")
+                            setproductID(mapId)
+                            setMapId(mapId)
+                            getOneTimeLocation(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url)
+                        }
+                        else if (render === "Combination") {
+                            setMapId(mapId)
+                            console.log("150")
+                            GetProductarticleCombinations(mapId, mapId, Qrcodetype, QrcodeCombinationORdetails, Url)
+                        }
+                    }
+                    else if (maptarget === "product") {
+                        setMapId(mapId)
+                        console.log("155")
+                        getProductid(mapId, mapId, Qrcodetype, QrcodeCombinationORdetails, Url)
+                    }
+                    else if (maptarget === "personal") {
                         let ProductID = mapId;
                         let combinationID = ""
-                        console.log("146")
                         setproductID(mapId)
                         setMapId(mapId)
+                        getProductidPersonal(mapId, mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url)
+
+                    }
+                    else {
+                        console.log("158")
+                        let ProductID = "";
+                        let combinationID = ""
+                        setMapId(mapId)
+                        setproductID('')
+                        // setViewLoading(false)
                         getOneTimeLocation(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url)
                     }
-                    else if (render === "Combination") {
-                        setMapId(mapId)
-                        console.log("150")
-                        GetProductarticleCombinations(mapId, mapId, Qrcodetype, QrcodeCombinationORdetails, Url)
-                    }
-                }
-                else if (maptarget === "product") {
-                    setMapId(mapId)
-                    console.log("155")
-                    getProductid(mapId, mapId, Qrcodetype, QrcodeCombinationORdetails, Url)
-                }
-                else if (maptarget === "personal") {
-                    let ProductID = mapId;
-                    let combinationID = ""
-                    setproductID(mapId)
-                    setMapId(mapId)
-                    getProductidPersonal(mapId, mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url)
-
                 }
                 else {
-                    console.log("158")
-                    let ProductID = "";
-                    let combinationID = ""
-                    setMapId(mapId)
-                    setproductID('')
-                    // setViewLoading(false)
-                    getOneTimeLocation(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url)
+                    setTimeout(() => {
+                        audio.pause();
+                        Vibration.cancel();
+                    }, 300)
+                    navigation.push('ScanDetail', { Url, ScanImage, tep })
+                    SetopenCamera(true)
+                    setViewLoading(false)
                 }
             }
             else {
@@ -406,8 +417,8 @@ const QRCodeScannerScreen = ({ route }) => {
                 'DeviceOS': Platform.OS === "ios" ? 'ios' : 'android',
                 'IsSavedToSTT': false,
                 'scanDate': new Date(),
-                'TargetID': mapId,
-                'TargetType': Qrcodetype,
+                'TargetID': mapId ? mapId : "",
+                'TargetType': Qrcodetype ? Qrcodetype : "",
                 'IsDeleted': false,
                 'CreatedBy': user?.id,
                 'UpdatedBy': user?.id,

@@ -113,7 +113,8 @@ const AddMyReminders = ({ navigation, route }) => {
   }
   const [DateObj, setDate] = React.useState(moment(new Date()).format('DD-MM-YYYY'));
   const [dateFinal, setdateFinal] = useState(moment(new Date()));
-  const [TimeObj, setTime] = React.useState(moment(new Date()).format('hh:mm'));
+  const [TimeObj, setTime] = React.useState(moment(new Date()).format('hh:mm A'));
+  const [TimeObj1, setTime1] = React.useState(moment(new Date()).format('HH:mm'));
   const [ServerTime, setServerTime] = React.useState(moment(new Date()).utc().toString());
   const [timeFinal, setTimeFinal] = useState((new Date()))
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
@@ -138,10 +139,11 @@ const AddMyReminders = ({ navigation, route }) => {
   };
   const handleTimeConfirm = Time => {
     console.log("Time======>", Time)
-    setTime(moment(Time).format('hh:mm'));
+    setTime(moment(Time).format('hh:mm A'));
+    setTime1(moment(Time).format('HH:mm'))
     setServerTime(moment(new Date(Time)).utc().toString());
     console.log("setServerTime===>", moment(new Date(Time)).utc().toString())
-    setTimeFinal(Time)
+    setTimeFinal(new Date(Time))
     hideTimePicker();
   };
   const cleremodel = () => {
@@ -248,7 +250,7 @@ const AddMyReminders = ({ navigation, route }) => {
           'alarmDate': dateFinal,
           "targetID": value,
           "targetType": 'ArticleProductAlarm',
-          "alarmTime": TimeObj,
+          "alarmTime": TimeObj1,
           "repeatOptionDetail": alerm,
           "repeatOptionID": alerm?._id,
           "isAlarmSet": true,
@@ -296,7 +298,7 @@ const AddMyReminders = ({ navigation, route }) => {
           'alarmDate': dateFinal,
           "targetID": ReminderDetails?.targetID,
           "targetType": 'ArticleProductAlarm',
-          "alarmTime": TimeObj,
+          "alarmTime": TimeObj1,
           "repeatOptionDetail": alerm,
           "repeatOptionID": alerm?._id,
           'UUID': '123',
@@ -348,10 +350,11 @@ const AddMyReminders = ({ navigation, route }) => {
             const mm = res?.data?.alarmTime ? res?.data?.alarmTime.split(':')[1] : "00";
             const todaydate = moment(new Date()).format("YYYY-MM-DD");
             const date1 = moment(todaydate).set("hour", hh).set("minute", mm);
-            console.log("date1=====>", date1)
-            setTimeFinal(date1 ? date1 : new Date());
+            console.log("date1=====>", new Date(date1))
+            setTimeFinal(date1 ? new Date(date1) : new Date());
             setServerTime(moment(new Date(date1)).utc().toString())
-            setTime(res?.data?.alarmTime ? res?.data?.alarmTime : "00:00");
+            setTime(res?.data?.alarmTime ? moment(new Date(date1)).format('hh:mm A') : "00:00");
+            setTime1(res?.data?.alarmTime ? moment(new Date(date1)).format('HH:mm') : moment(new Date()).format('HH:mm'))
             setAlerm(res?.data?.repeatOptionDetail);
             setCItem1(res?.data?.articleProductDetail?.categorydetail);
             setSubitem1(res?.data?.articleProductDetail?.subCategoryDetail);

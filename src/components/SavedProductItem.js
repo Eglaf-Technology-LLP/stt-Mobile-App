@@ -269,7 +269,11 @@ export const MyStuffItem = props => {
 export const MyReminderItem = props => {
   const { item, onPressEdit, onPressRemove, onAlarmClick, onPressImage } = props;
   console.log('PraveenReminderItem', item)
-
+  const hh = item?.alarmTime ? item?.alarmTime.split(':')[0] : "00";
+  const mm = item?.alarmTime ? item?.alarmTime.split(':')[1] : "00";
+  const todaydate = moment(new Date()).format("YYYY-MM-DD");
+  const date1 = moment(todaydate).set("hour", hh).set("minute", mm);
+  console.log("date1=====>", date1)
   return (
     <View style={{ flex: 1 }}>
       <View style={styles.bgwhite}>
@@ -301,8 +305,8 @@ export const MyReminderItem = props => {
             <Text style={styles.subtitletext}> {moment(item.alarmDate).format('DD-MM-YYYY')}</Text>
           </Text>
           <Text style={styles.subtitle1}>Time :
-            {/* <Text style={styles.subtitletext}>{moment(item?.alarmTime).format('hh:mm A')}</Text> */}
-            <Text style={styles.subtitletext}>{item?.alarmTime ? item?.alarmTime : "00:00"}</Text>
+            <Text style={styles.subtitletext}>{moment(date1).format('hh:mm A')}</Text>
+            {/* <Text style={styles.subtitletext}>{item?.alarmTime ? item?.alarmTime : "00:00"}</Text> */}
           </Text>
           {/* <Text style={styles.subtitle1}> */}
 

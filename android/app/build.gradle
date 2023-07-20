@@ -147,7 +147,8 @@ android {
          //Local
         //manifestPlaceholders = [auth0Domain: "dev-3yjin90z.us.auth0.com", auth0Scheme: "${applicationId}"]
         //Live
-        manifestPlaceholders = [auth0Domain: "dev-mse3vvjz8n3ob4gf.us.auth0.com", auth0Scheme: "${applicationId}"]
+        // manifestPlaceholders = [auth0Domain: "dev-mse3vvjz8n3ob4gf.us.auth0.com", auth0Scheme: "${applicationId}"]
+         manifestPlaceholders = [auth0Domain: "auth.qrcode-stt.com", auth0Scheme: "${applicationId}"]
         buildConfigField "boolean", "IS_NEW_ARCHITECTURE_ENABLED", isNewArchitectureEnabled().toString()
         
 

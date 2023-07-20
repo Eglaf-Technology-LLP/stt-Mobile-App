@@ -5,7 +5,8 @@ module.exports = {
   // audience: 'https://stt-api-stage.eagletechsolutions.uk/weatherforecast'
   //Live
   clientId: "t5cytf3laN3eCytOqVnakAFbUvR4q15Q",
-  domain: "dev-mse3vvjz8n3ob4gf.us.auth0.com",
+  // domain: "dev-mse3vvjz8n3ob4gf.us.auth0.com",
+  domain: "auth.qrcode-stt.com",
   audience: 'https://api.qrcode-stt.com/weatherforecast'
 
 };

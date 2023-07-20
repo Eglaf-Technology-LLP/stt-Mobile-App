@@ -22,7 +22,7 @@ const NotificationManager = () => {
   ) => {
     console.log("Pravbszdsfjins=>", title)
     return {
-      id: id,
+      // id: id,
       autoCancel: true,
       largeIcon: option.largeIcon || "ic_launcher",
       smallIcon: option.smallIcon || "ic_launcher",
@@ -32,8 +32,7 @@ const NotificationManager = () => {
       vibration: option.vibration || 300,
       priority: option.priority || "high",
       importance: option.importance || "high",
-      data: data,
-      foreground: true,
+      channelId: 'sound-channel-id',
     };
   };
   const buildIOSNotification = (id, title, message, data = {}, option = {}) => {
@@ -50,15 +49,13 @@ const NotificationManager = () => {
     var RandomNumber = Math.floor(Math.random() * 10000) + 1;
     PushNotification.localNotification({
       ...buildAndoidNotification(RandomNumber, title, message, data, option),
-      ...buildIOSNotification(RandomNumber, title, message, data, option),
+      // ...buildIOSNotification(RandomNumber, title, message, data, option),
+      id: RandomNumber,
       title: title || "",
       message: message || "",
       playSound: true,
       soundName: "default",
-      userInteraction: false,
-      channelId: 'sound-channel-id',
-      //channelId: RandomNumber,
-      // channelName: "My channel" + id, // (required)
+      // userInteraction: false,
     });
 
 

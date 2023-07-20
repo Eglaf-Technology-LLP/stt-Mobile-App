@@ -3,7 +3,8 @@
       <!-- <string name="com_auth0_domain">dev-3yjin90z.us.auth0.com</string>
     <string name="com_auth0_client_id">Mrv3Wd6tmEnvpkBOxyg8kYfpygFJh3EG</string> -->
 
-          <string name="com_auth0_domain">dev-mse3vvjz8n3ob4gf.us.auth0.com</string>
+          <!-- <string name="com_auth0_domain">dev-mse3vvjz8n3ob4gf.us.auth0.com</string> -->
+          <string name="com_auth0_domain">auth.qrcode-stt.com</string>
     <string name="com_auth0_client_id">bggNGs1pIV9U75TEeS2YIFY1vETWqOOK</string>
 
 </resources>

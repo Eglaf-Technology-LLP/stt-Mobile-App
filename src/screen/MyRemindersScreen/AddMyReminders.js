@@ -115,7 +115,7 @@ const AddMyReminders = ({ navigation, route }) => {
   const [dateFinal, setdateFinal] = useState(moment(new Date()));
   const [TimeObj, setTime] = React.useState(moment(new Date()).format('hh:mm A'));
   const [TimeObj1, setTime1] = React.useState(moment(new Date()).format('HH:mm'));
-  const [ServerTime, setServerTime] = React.useState(moment(new Date()).utc().toString());
+  const [ServerTime, setServerTime] = React.useState(moment(new Date()).utc());
   const [timeFinal, setTimeFinal] = useState((new Date()))
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
   const [isTimePickerVisible, setTimePickerVisibility] = useState(false);
@@ -141,8 +141,8 @@ const AddMyReminders = ({ navigation, route }) => {
     console.log("Time======>", Time)
     setTime(moment(Time).format('hh:mm A'));
     setTime1(moment(Time).format('HH:mm'))
-    setServerTime(moment(new Date(Time)).utc().toString());
-    console.log("setServerTime===>", moment(new Date(Time)).utc().toString())
+    setServerTime(moment(new Date(Time)).utc());
+    console.log("setServerTime===>", moment(new Date(Time)).utc())
     setTimeFinal(new Date(Time))
     hideTimePicker();
   };
@@ -255,7 +255,7 @@ const AddMyReminders = ({ navigation, route }) => {
           "repeatOptionID": alerm?._id,
           "isAlarmSet": true,
           "isOn": true,
-          "DateTimeOffset": ServerTime
+          "AlarmServerDateTime": ServerTime,
         }
         console.log("407 create =>", Articlemodel)
       }
@@ -272,7 +272,7 @@ const AddMyReminders = ({ navigation, route }) => {
           }
         })
         .catch((err) => {
-          // console.log(err)
+          console.log('err===>', err)
           setViewLoading(false);
         })
     }
@@ -304,8 +304,7 @@ const AddMyReminders = ({ navigation, route }) => {
           'UUID': '123',
           "isAlarmSet": true,
           "isOn": true,
-          "DateTimeOffset": ServerTime
-
+          "AlarmServerDateTime": ServerTime,
         }
         console.log("407 Update =>", Articlemodel)
       }
@@ -352,7 +351,7 @@ const AddMyReminders = ({ navigation, route }) => {
             const date1 = moment(todaydate).set("hour", hh).set("minute", mm);
             console.log("date1=====>", new Date(date1))
             setTimeFinal(date1 ? new Date(date1) : new Date());
-            setServerTime(moment(new Date(date1)).utc().toString())
+            setServerTime(moment(new Date(date1)).utc())
             setTime(res?.data?.alarmTime ? moment(new Date(date1)).format('hh:mm A') : "00:00");
             setTime1(res?.data?.alarmTime ? moment(new Date(date1)).format('HH:mm') : moment(new Date()).format('HH:mm'))
             setAlerm(res?.data?.repeatOptionDetail);

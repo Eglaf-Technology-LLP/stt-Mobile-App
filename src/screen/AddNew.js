@@ -74,6 +74,7 @@ import { set } from 'react-native-reanimated';
 import MainTabScreen from '../appnavigation/MainTabScreen';
 import { Height } from '../components/Height';
 import { base64image } from '../constants/Base64Image'
+import { DatePickerModal } from 'react-native-paper-dates';
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const AddNew = ({ route }) => {
@@ -90,7 +91,8 @@ const AddNew = ({ route }) => {
     const [Subitem, setSubitem] = useState('');
     const [CItem1, setCItem1] = useState('');
     const [Subitem1, setSubitem1] = useState('');
-    const [isdone, setisdone] = useState(false);
+    const [showMultiDate, setshowMultiDate] = useState(false);
+    const [Multidates, setMultidates] = useState([]);
     const [isRefresh, SetIsRefresh] = useState(false);
     const [viewLoading, setViewLoading] = useState(false);
     const [StuffName, setStuffName] = useState(UrlName);
@@ -152,6 +154,30 @@ const AddNew = ({ route }) => {
     const onRequestClose = () => setIsVisible(false);
     let RNFS = require("react-native-fs");
     let svg = useRef(null)
+    const WarentyExpairyList = [
+        {
+            "text": "Select Period",
+            "value": ""
+        },
+        {
+            "text": "Daily",
+            "value": "Daily"
+        },
+        {
+            "text": "Weekly",
+            "value": "Weekly"
+        },
+        {
+            "text": "Monthly",
+            "value": "Monthly"
+        },
+        {
+            "text": "Custom",
+            "value": "Custom"
+        }
+    ]
+    const [WarentyExpairyID, setWarentyExpairyID] = useState('');
+    const [WarentyExpairyIDError, setWarentyExpairyIDError] = useState('');
     useEffect(() => {
         GetpropsRenderdata();
     });
@@ -235,6 +261,14 @@ const AddNew = ({ route }) => {
         setAddedDate(moment(date2).format('DD-MM-YYYY'));
         setfinalAddedDate(date2)
     };
+    const onCancelMultidate = React.useCallback(() => {
+        setshowMultiDate(false);
+    }, [setshowMultiDate]);
+    const onConfirmMultiDate = React.useCallback((params) => {
+        setshowMultiDate(false);
+        setMultidates(params.dates);
+        console.log('[on-change-multi]', params.dates);
+    }, []);
     const GetCurrencyList = () => {
         if (user !== null && user !== "" && user !== undefined) {
             getGenericListing(user?.id, "Currency", auth0Tokeninfo?.accessToken)
@@ -558,6 +592,12 @@ const AddNew = ({ route }) => {
         //     setStuffPriceError('Please Enter Price')
         //     retval = false;
         // }
+        // if (finalStuffExpiryDate !== "0001-01-01 00:00:00") {
+        //     if (WarentyExpairyID === null || WarentyExpairyID === undefined || WarentyExpairyID === "") {
+        //         setWarentyExpairyIDError('Please select warrenty expairy type')
+        //         retval = false;
+        //     }
+        // }
         if (retval === true) {
             if (user !== null && user !== "" && user !== undefined) {
                 setViewLoading(true)
@@ -585,7 +625,10 @@ const AddNew = ({ route }) => {
                                 "isNameAndCatDisplay": true,
                                 "isPriceDisplay": true,
                                 "isArticleChatDisplay": false,
-                                "isRelatedProductDisplay": false
+                                "isRelatedProductDisplay": false,
+                                // "WarrantyExpiryType": WarentyExpairyID,
+                                // "WarrantyExpiryDateList": Multidates
+
                                 // "isArticleSegmentDisplay": true,
                                 // "isArticleSegmentImageDisplay": true,
                                 // "isArticleSegmentDescriptionDisplay": true,
@@ -724,77 +767,90 @@ const AddNew = ({ route }) => {
     const Update = (ProductObj) => {
         if (ProductObj != null && ProductObj != "" && ProductObj != "undefined")
             setViewLoading(true)
+        let retval = true
         // if (StuffImage.length <= 0) {
         //     setStuffImageError('Please Select Image')
         //     retval = false;
         // }
+        if (StuffName === null || StuffName === undefined || StuffName === "") {
+            setStuffNameError('Please Enter Your Name')
+            retval = false;
+        }
+        // if (finalStuffExpiryDate !== "0001-01-01 00:00:00") {
+        //     if (WarentyExpairyID === null || WarentyExpairyID === undefined || WarentyExpairyID === "") {
+        //         setWarentyExpairyIDError('Please select warrenty expairy type')
+        //         retval = false;
+        //     }
+        // }
+        if (retval) {
+            if (user !== null && user !== "" && user !== undefined) {
+                var Articlemodel = {
+                    '_id': ProductObj,
+                    "userCompanyID": user?.id,
+                    "articleName": StuffName,
+                    "categoryID": CItem?._id,
+                    "subCategoryID": Subitem?._id,
+                    "currencyID": StuffCurrencyID,
+                    "regularPrice": parseFloat(StuffPrice).toFixed(2),
+                    "sellPrice": parseFloat(StuffPrice).toFixed(2),
+                    "isProduct": true,
+                    "isCustomerWallet": true,
+                    "remarks": StuffRemark,
+                    "purchaseDate": finalStuffPurchaseDate,
+                    "warrantyExpiryDate": new Date(finalStuffExpiryDate),
+                    "isAlarmSet": ProductDetails.isAlarmSet,
+                    "qrCodeContent": Content,
+                    "oldScanURL": Url,
+                    "addedDate": finalAddedDate,
+                    "isArticleImageDisplay": true,
+                    "isArticleChatDisplay": false,
+                    "isNameAndCatDisplay": true,
+                    "isPriceDisplay": true,
+                    "isRelatedProductDisplay": false,
+                    // "WarrantyExpiryType": WarentyExpairyID,
+                    // "WarrantyExpiryDateList": Multidates,
+                    // "isArticleChatDisplay": true,
+                    // "isArticleDescriptionDisplay": true,
+                    // "isArticleDistanceDisplay": true,
+                    // "isArticleDocumentDisplay": true,
+                    // "isArticleImageDisplay": true,
+                    // "isArticleTypeDisplay": true,
+                    // "isArticleVideoDisplay": true,
+                    // "isArticleWebLinkDisplay": true,
+                    // "isCertificateDisplay": true,
+                    // "isCustomerWallet": true,
+                    // "isDeleted": false,
+                    // "isEnableMadeIndisplay": true,
+                    // 'isLabelDisplay': true,
 
+                    // "isProduct": true,
+                    // "isPublished": true,
+                    // "isRelatedProductDisplay": false,
+                    // "isArticleChatDisplay": false,
+                    // "isSKUDisplay": true,
+                    // "isShortDescriptionDisplay": true,
+                    // "isSizeTabelDisplay": true,
+                    // "isTravelDistanceEnable": true,
+                }
 
-        if (user !== null && user !== "" && user !== undefined) {
-            var Articlemodel = {
-                '_id': ProductObj,
-                "userCompanyID": user?.id,
-                "articleName": StuffName,
-                "categoryID": CItem?._id,
-                "subCategoryID": Subitem?._id,
-                "currencyID": StuffCurrencyID,
-                "regularPrice": parseFloat(StuffPrice).toFixed(2),
-                "sellPrice": parseFloat(StuffPrice).toFixed(2),
-                "isProduct": true,
-                "isCustomerWallet": true,
-                "remarks": StuffRemark,
-                "purchaseDate": finalStuffPurchaseDate,
-                "warrantyExpiryDate": new Date(finalStuffExpiryDate),
-                "isAlarmSet": ProductDetails.isAlarmSet,
-                "qrCodeContent": Content,
-                "oldScanURL": Url,
-                "addedDate": finalAddedDate,
-                "isArticleImageDisplay": true,
-                "isArticleChatDisplay": false,
-                "isNameAndCatDisplay": true,
-                "isPriceDisplay": true,
-                "isRelatedProductDisplay": false
-                // "isArticleChatDisplay": true,
-                // "isArticleDescriptionDisplay": true,
-                // "isArticleDistanceDisplay": true,
-                // "isArticleDocumentDisplay": true,
-                // "isArticleImageDisplay": true,
-                // "isArticleTypeDisplay": true,
-                // "isArticleVideoDisplay": true,
-                // "isArticleWebLinkDisplay": true,
-                // "isCertificateDisplay": true,
-                // "isCustomerWallet": true,
-                // "isDeleted": false,
-                // "isEnableMadeIndisplay": true,
-                // 'isLabelDisplay': true,
+                updateMyStuff(user?.id, Articlemodel, ProductObj, auth0Tokeninfo?.accessToken)
+                    .then((res) => {
+                        if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
+                            fileUploadLablePost(res.data?._id)
+                            GetAllArticleSegmentList(res.data?._id);
+                            setViewLoading(false)
+                            //    navigation.push('MyStuff');
+                            backButtonClick();
+                            cleremodel();
+                        }
+                        else {
+                            setViewLoading(false);
+                        }
 
-                // "isProduct": true,
-                // "isPublished": true,
-                // "isRelatedProductDisplay": false,
-                // "isArticleChatDisplay": false,
-                // "isSKUDisplay": true,
-                // "isShortDescriptionDisplay": true,
-                // "isSizeTabelDisplay": true,
-                // "isTravelDistanceEnable": true,
+                    })
+                    .catch((err) => {
+                    })
             }
-
-            updateMyStuff(user?.id, Articlemodel, ProductObj, auth0Tokeninfo?.accessToken)
-                .then((res) => {
-                    if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
-                        fileUploadLablePost(res.data?._id)
-                        GetAllArticleSegmentList(res.data?._id);
-                        setViewLoading(false)
-                        //    navigation.push('MyStuff');
-                        backButtonClick();
-                        cleremodel();
-                    }
-                    else {
-                        setViewLoading(false);
-                    }
-
-                })
-                .catch((err) => {
-                })
         }
     }
     const OnScanProduct = () => {
@@ -1374,6 +1430,60 @@ const AddNew = ({ route }) => {
                                                         />
                                                     </View>
 
+                                                </View>
+                                                <View style={styles.textboxrow}>
+                                                    {/* <View style={styles.listtextboxcontainer}>
+                                                        <TextInput
+                                                            placeholder="Enter Price"
+                                                            style={styles.listtextbox}
+                                                            value={StuffPrice}
+                                                            onChangeText={(e) => { OnchangStuffPrice(e) }}
+                                                            keyboardType='numeric'
+
+                                                        />
+                                                    </View> */}
+                                                    <View style={{ width: '100%' }}>
+                                                        <Dropdown
+                                                            style={styles.dropdowntextbox}
+                                                            placeholderStyle={styles.placeholderStyle}
+                                                            selectedTextStyle={styles.selectedTextStyle}
+                                                            inputSearchStyle={styles.inputSearchStyle}
+                                                            iconStyle={styles.iconStyle}
+                                                            data={WarentyExpairyList}
+                                                            search={false}
+                                                            maxHeight={170}
+                                                            labelField="text"
+                                                            valueField="value"
+                                                            placeholder={!isFocus ? 'Select item' : '...'}
+                                                            searchPlaceholder="Search..."
+                                                            value={WarentyExpairyID}
+                                                            onFocus={() => setIsFocus(true)}
+                                                            onBlur={() => setIsFocus(false)}
+                                                            onChange={item => {
+                                                                console.log("valueitem=>", item)
+                                                                setWarentyExpairyID(item.value);
+                                                                setIsFocus(false);
+                                                                if (item?.value === "Custom") {
+                                                                    setshowMultiDate(true)
+                                                                }
+                                                            }}
+                                                        />
+                                                        {/* <DateTimePickerModal
+                                                            isVisible={showMultiDate}
+                                                            mode="date"
+                                                            onCancel={onCancelMultidate}
+                                                            onConfirm={onConfirmMultiDate}
+                                                            selectMultiple={true}
+                                                        /> */}
+                                                        <DatePickerModal
+                                                            // locale="en"
+                                                            mode="multiple"
+                                                            visible={showMultiDate}
+                                                            onDismiss={onCancelMultidate}
+                                                            dates={Multidates}
+                                                            onConfirm={onConfirmMultiDate}
+                                                        />
+                                                    </View>
                                                 </View>
                                             </View>
                                         </List.Accordion>

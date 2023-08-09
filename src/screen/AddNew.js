@@ -119,6 +119,7 @@ const AddNew = ({ route }) => {
     // const [finalAddedDate, setfinalAddedDate] = useState((new Date()));
     // const [StuffExpiryDate, setStuffExpiryDate] = useState(moment(new Date("0001-01-01 00:00:00")).format('DD-MM-YYYY'));
     const [StuffExpiryDate, setStuffExpiryDate] = useState("Select date");
+    const [ServerTime, setServerTime] = React.useState(moment(new Date("0001-01-01 00:00:00")).format("YYYY-MM-DD"));
     const [finalStuffPurchaseDate, setFinalStuffPurchaseDate] = useState(moment(new Date("0001-01-01 00:00:00")).format("YYYY-MM-DD"));
     const [finalAddedDate, setfinalAddedDate] = useState(moment(new Date("0001-01-01 00:00:00")).format("YYYY-MM-DD"));
 
@@ -161,19 +162,19 @@ const AddNew = ({ route }) => {
         },
         {
             "text": "Daily",
-            "value": "Daily"
+            "value": "daily"
         },
         {
             "text": "Weekly",
-            "value": "Weekly"
+            "value": "weekly"
         },
         {
             "text": "Monthly",
-            "value": "Monthly"
+            "value": "monthly"
         },
         {
             "text": "Custom",
-            "value": "Custom"
+            "value": "custom"
         }
     ]
     const [WarentyExpairyID, setWarentyExpairyID] = useState('');
@@ -254,6 +255,7 @@ const AddNew = ({ route }) => {
     const onConfirmExpiryDate = date1 => {
         setShowDatePicker1(false);
         setStuffExpiryDate(moment(date1).format('DD-MM-YYYY'));
+        setServerTime(moment(new Date(date1)).utc());
         setFinalStuffExpiryDate(date1)
     };
     const onConfirmAddedDate = date2 => {
@@ -592,12 +594,21 @@ const AddNew = ({ route }) => {
         //     setStuffPriceError('Please Enter Price')
         //     retval = false;
         // }
-        // if (finalStuffExpiryDate !== "0001-01-01 00:00:00") {
-        //     if (WarentyExpairyID === null || WarentyExpairyID === undefined || WarentyExpairyID === "") {
-        //         setWarentyExpairyIDError('Please select warrenty expairy type')
-        //         retval = false;
-        //     }
-        // }
+        if (finalStuffExpiryDate !== "0001-01-01 00:00:00") {
+            if (WarentyExpairyID === null || WarentyExpairyID === undefined || WarentyExpairyID === "") {
+                setWarentyExpairyIDError('Please select warrenty expairy type')
+                retval = false;
+            }
+        }
+        else {
+            setWarentyExpairyID("")
+        }
+        if (WarentyExpairyID === "custom") {
+            if (Multidates?.length <= 0) {
+                setWarentyExpairyIDError('Please select atleast one custom date')
+                retval = false;
+            }
+        }
         if (retval === true) {
             if (user !== null && user !== "" && user !== undefined) {
                 setViewLoading(true)
@@ -626,9 +637,9 @@ const AddNew = ({ route }) => {
                                 "isPriceDisplay": true,
                                 "isArticleChatDisplay": false,
                                 "isRelatedProductDisplay": false,
-                                // "WarrantyExpiryType": WarentyExpairyID,
-                                // "WarrantyExpiryDateList": Multidates
-
+                                "WarrantyExpiryType": WarentyExpairyID,
+                                "WarrantyExpiryDateList": Multidates,
+                                "ArticleServerDateTime": ServerTime,
                                 // "isArticleSegmentDisplay": true,
                                 // "isArticleSegmentImageDisplay": true,
                                 // "isArticleSegmentDescriptionDisplay": true,
@@ -747,9 +758,19 @@ const AddNew = ({ route }) => {
                         setStuffPurchaseDate(moment(res.data?.purchaseDate).format("DD-MM-YYYY"))
                         setStuffExpiryDate(moment(res.data?.warrantyExpiryDate).format("DD-MM-YYYY"))
                         setFinalStuffPurchaseDate(moment(res.data?.purchaseDate).format("YYYY-MM-DD"))
+                        setServerTime(moment(new Date(res.data?.warrantyExpiryDate)).utc());
                         setFinalStuffExpiryDate(moment(res.data?.warrantyExpiryDate).format("YYYY-MM-DD"))
                         setfinalAddedDate(moment(res.data?.addedDate).format("YYYY-MM-DD"))
                         setAddedDate(moment(res.data?.addedDate).format("DD-MM-YYYY"))
+                        setWarentyExpairyID(res.data?.warrantyExpiryType)
+                        // setMultidates(res.data?.warrantyExpiryDateList)
+                        if (res.data?.warrantyExpiryDateList?.length > 0) {
+                            let temp = []
+                            res.data?.warrantyExpiryDateList?.map((item) => {
+                                temp.push(new Date(item))
+                            })
+                            setMultidates(temp)
+                        }
                         SetIsRefresh(false)
                         setViewLoading(false);
                     })
@@ -776,12 +797,21 @@ const AddNew = ({ route }) => {
             setStuffNameError('Please Enter Your Name')
             retval = false;
         }
-        // if (finalStuffExpiryDate !== "0001-01-01 00:00:00") {
-        //     if (WarentyExpairyID === null || WarentyExpairyID === undefined || WarentyExpairyID === "") {
-        //         setWarentyExpairyIDError('Please select warrenty expairy type')
-        //         retval = false;
-        //     }
-        // }
+        if (finalStuffExpiryDate !== "0001-01-01") {
+            if (WarentyExpairyID === null || WarentyExpairyID === undefined || WarentyExpairyID === "") {
+                setWarentyExpairyIDError('Please select warrenty expairy type')
+                retval = false;
+            }
+        }
+        else {
+            setWarentyExpairyID("")
+        }
+        if (WarentyExpairyID === "custom") {
+            if (Multidates?.length <= 0) {
+                setWarentyExpairyIDError('Please select atleast one custom date')
+                retval = false;
+            }
+        }
         if (retval) {
             if (user !== null && user !== "" && user !== undefined) {
                 var Articlemodel = {
@@ -807,8 +837,9 @@ const AddNew = ({ route }) => {
                     "isNameAndCatDisplay": true,
                     "isPriceDisplay": true,
                     "isRelatedProductDisplay": false,
-                    // "WarrantyExpiryType": WarentyExpairyID,
-                    // "WarrantyExpiryDateList": Multidates,
+                    "WarrantyExpiryType": WarentyExpairyID,
+                    "WarrantyExpiryDateList": Multidates,
+                    "ArticleServerDateTime": ServerTime,
                     // "isArticleChatDisplay": true,
                     // "isArticleDescriptionDisplay": true,
                     // "isArticleDistanceDisplay": true,
@@ -1429,7 +1460,7 @@ const AddNew = ({ route }) => {
                                                             onConfirm={onConfirmExpiryDate}
                                                         />
                                                     </View>
-
+                                                    {WarentyExpairyIDError.length > 0 && <Text style={styles.errorText}>{WarentyExpairyIDError}</Text>}
                                                 </View>
                                                 <View style={styles.textboxrow}>
                                                     {/* <View style={styles.listtextboxcontainer}>
@@ -1463,8 +1494,11 @@ const AddNew = ({ route }) => {
                                                                 console.log("valueitem=>", item)
                                                                 setWarentyExpairyID(item.value);
                                                                 setIsFocus(false);
-                                                                if (item?.value === "Custom") {
+                                                                if (item?.value === "custom") {
                                                                     setshowMultiDate(true)
+                                                                }
+                                                                else {
+                                                                    setMultidates([])
                                                                 }
                                                             }}
                                                         />

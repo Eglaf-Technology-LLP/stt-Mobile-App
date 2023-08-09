@@ -13,8 +13,11 @@ export default {
 
 //Live Url 
 
-export const baseURL = 'https://api.qrcode-stt.com/'
-export const frontURL = "https://app.qrcode-stt.com/"
+// export const baseURL = 'https://api.qrcode-stt.com/'
+// export const frontURL = "https://app.qrcode-stt.com/"
+
+export const baseURL = 'https://4bc5-103-238-106-176.ngrok-free.app/'
+export const frontURL = "https://4bc5-103-238-106-176.ngrok-free.app/"
 
 // export const CURRENCY= "GBP";
 // //STT Test Live

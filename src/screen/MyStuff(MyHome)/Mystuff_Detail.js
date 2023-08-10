@@ -40,6 +40,9 @@ import { Popover, usePopover } from 'react-native-modal-popover';
 import Modal from 'react-native-modal';
 import { Modal as RNModal } from 'react-native-paper';
 import Swiper from 'react-native-swiper';
+import { Dropdown } from 'react-native-element-dropdown';
+import { DatePickerModal, DefaultTheme } from 'react-native-paper-dates';
+
 // Constants
 import { Color, mobileView, Shadow, SIZES } from '../../constants/Constants';
 // components
@@ -50,9 +53,10 @@ import {
 import config from '../../../config';
 import { useSelector } from 'react-redux'
 import Loader from '../../components/Loader';
-
+import { Checkbox } from 'react-native-paper';
 import moment from "moment";
-import { deletemystuff, getMystuffByID } from '../../app/Api/MyStuffApi/api';
+import { deletemystuff, getMystuffByID, updateMyStuff, updateMyStuffNotification } from '../../app/Api/MyStuffApi/api';
+
 import { Snackbar } from 'react-native-paper';
 import { getQrcodestring, getProductarticleCombination } from '../../app/Api/ScanHistoryApi/api';
 import RNFetchBlob from 'rn-fetch-blob';
@@ -64,6 +68,7 @@ import RNFS from 'react-native-fs';
 import { getQrcodestrings } from "../../app/Api/QrCodeApi/api";
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
+import WarningModal from "../../components/WarningModal"
 
 const Mystuff_Detail = ({ route }) => {
     const [ProductID, setProductID] = useState(route.params.ProductID);
@@ -87,7 +92,40 @@ const Mystuff_Detail = ({ route }) => {
     const [productID, setproductID] = React.useState('');
     const [mapID, setMapId] = useState('')
     const [deletevisible, setdeletevisible] = React.useState(false);
+    const [toggleCheckBox, setToggleCheckBox] = useState(false);
+    const WarentyExpairyList = [
+        {
+            "text": "Select Period",
+            "value": ""
+        },
+        {
+            "text": "Daily",
+            "value": "daily"
+        },
+        {
+            "text": "Weekly",
+            "value": "weekly"
+        },
+        {
+            "text": "Monthly",
+            "value": "monthly"
+        },
+        {
+            "text": "Custom Date",
+            "value": "custom"
+        }
+    ]
+    const [WarentyExpairyID, setWarentyExpairyID] = useState('');
+    const [WarentyExpairyIDError, setWarentyExpairyIDError] = useState('');
+    const [Multidates, setMultidates] = useState([]);
+    const [showMultiDate, setshowMultiDate] = useState(false);
+    const [isFocus, setIsFocus] = useState(false);
+
+    const [success, setSuccess] = useState(false);
+    const [iserror, setIserror] = useState(false);
+    const [successdescription, setSuccessDescription] = useState('');
     const navigation = useNavigation();
+
     let svg = useRef(null)
     const {
         openPopover,
@@ -278,6 +316,17 @@ const Mystuff_Detail = ({ route }) => {
                 getMystuffByID(user?.id, ProductIDObj, auth0Tokeninfo?.accessToken)
                     .then((res) => {
                         console.log("resStuffDetalis=>", res.data)
+
+                        setWarentyExpairyID(res.data?.warrantyExpiryType);
+                        setToggleCheckBox(res.data?.isNotificationFire);
+                        // setMultidates(res.data?.warrantyExpiryDateList)
+                        if (res.data?.warrantyExpiryDateList?.length > 0) {
+                            let temp = []
+                            res.data?.warrantyExpiryDateList?.map((item) => {
+                                temp.push(new Date(item))
+                            })
+                            setMultidates(temp)
+                        }
                         setProductDetails(res.data)
                         if (res.data.oldScanURL !== null) {
                             getproductID(res.data?.oldScanURL)
@@ -600,8 +649,92 @@ const Mystuff_Detail = ({ route }) => {
         SetIsRefresh(true)
         GetProductDetlis(ProductID)
     }, []);
+
+
+    const onCancelMultidate = React.useCallback(() => {
+        setshowMultiDate(false);
+    }, [setshowMultiDate]);
+    const onConfirmMultiDate = React.useCallback((params) => {
+        setshowMultiDate(false);
+        setMultidates(params.dates);
+        var Articlemodel = {
+            '_id': ProductID,
+            "WarrantyExpiryType": WarentyExpairyID,
+            "WarrantyExpiryDateList": params.dates,
+            "IsNotificationFire": toggleCheckBox
+        }
+        UpdatenotNotification(Articlemodel);
+        console.log('[on-change-multi]', params.dates);
+    }, []);
+    const Update = () => {
+        if (user !== null && user !== "" && user !== undefined) {
+            var Articlemodel = {
+                '_id': ProductID,
+                "WarrantyExpiryType": "",
+                "WarrantyExpiryDateList": [],
+                "ArticleServerDateTime": new Date(),
+                "IsNotificationFire": false
+            }
+            console.log("Articlemodel===>", Articlemodel)
+            updateMyStuffNotification(user?.id, Articlemodel, ProductID, auth0Tokeninfo?.accessToken)
+                .then((res) => {
+                    if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
+                        onRefresh();
+                        setSuccess(false);
+                        setSuccessDescription("");
+                        Platform.OS === "ios" ? Toast.show('Your notification update successfully', Toast.LONG) : ToastAndroid.show('Your notification update successfully', ToastAndroid.LONG);
+                    }
+                    else {
+                        Platform.OS === "ios" ? Toast.show('Your Notification not Update', Toast.LONG) : ToastAndroid.show('Your Notification not Update', ToastAndroid.LONG);
+                        setSuccess(false);
+                    }
+                })
+                .catch((err) => {
+                    console.log("err====>", err)
+                    Platform.OS === "ios" ? Toast.show(err, Toast.LONG) : ToastAndroid.show(err, ToastAndroid.LONG);
+                })
+        }
+    }
+
+    const UpdatenotNotification = (Articlemodel) => {
+        if (user !== null && user !== "" && user !== undefined) {
+
+            console.log("Articlemodel===>", Articlemodel)
+            updateMyStuffNotification(user?.id, Articlemodel, ProductID, auth0Tokeninfo?.accessToken)
+                .then((res) => {
+                    if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
+                        onRefresh();
+                        setSuccess(false);
+                        setSuccessDescription("");
+                        Platform.OS === "ios" ? Toast.show('Your notification update successfully', Toast.LONG) : ToastAndroid.show('Your notification update successfully', ToastAndroid.LONG);
+                    }
+                    else {
+                        Platform.OS === "ios" ? Toast.show('Your Notification not Update', Toast.LONG) : ToastAndroid.show('Your Notification not Update', ToastAndroid.LONG);
+                        setSuccess(false);
+                    }
+                })
+                .catch((err) => {
+                    console.log("err====>", err)
+                    Platform.OS === "ios" ? Toast.show(err, Toast.LONG) : ToastAndroid.show(err, ToastAndroid.LONG);
+                })
+        }
+    }
+
     return (
         <SafeAreaView style={MainStyle.safeAreaView}>
+            <WarningModal
+                visible={success}
+                onClose={() => {
+                    setSuccess(false);
+                    setIserror(false);
+                    setSuccessDescription('');
+                }}
+                onsubmit={() => {
+                    console.log("call")
+                    Update()
+                }}
+                description={successdescription}
+            />
             <Loader visible={viewLoading} />
             <ScrollView
                 refreshControl={
@@ -810,6 +943,105 @@ const Mystuff_Detail = ({ route }) => {
                                         }
                                     </View>
                             }
+
+                            {
+                                ProductDetails ? <>
+                                    <View style={styles.checkboxcontainer}>
+                                        <Checkbox.Android
+                                            status={toggleCheckBox ? 'checked' : 'unchecked'}
+                                            onPress={() => {
+                                                if (toggleCheckBox === true) {
+                                                    setSuccess(true);
+                                                    setSuccessDescription("Once cancel, you will not be able to recover this notification ! ")
+                                                }
+                                                else {
+                                                    setMultidates([]);
+                                                    setWarentyExpairyID('');
+                                                    setToggleCheckBox(!toggleCheckBox)
+                                                }
+
+                                            }
+                                            }
+                                            color={Color.pink}
+                                        />
+                                        <Text style={styles.labelInput}>Notification</Text>
+                                    </View>
+                                    {
+                                        toggleCheckBox && (
+                                            <View style={styles.textboxrow}>
+                                                <View style={{ paddingHorizontal: 15, flex: 1 }}>
+                                                    <Dropdown
+                                                        style={styles.dropdowntextbox}
+                                                        placeholderStyle={styles.placeholderStyle}
+                                                        selectedTextStyle={styles.selectedTextStyle}
+                                                        inputSearchStyle={styles.inputSearchStyle}
+                                                        iconStyle={styles.iconStyle}
+                                                        data={WarentyExpairyList}
+                                                        search={false}
+                                                        maxHeight={170}
+                                                        labelField="text"
+                                                        valueField="value"
+                                                        placeholder={!isFocus ? 'Select item' : '...'}
+                                                        searchPlaceholder="Search..."
+                                                        value={WarentyExpairyID}
+                                                        onFocus={() => setIsFocus(true)}
+                                                        onBlur={() => setIsFocus(false)}
+                                                        onChange={item => {
+                                                            console.log("valueitem=>", item)
+                                                            // setMultidates([]);
+                                                            if (item?.value === "custom") {
+                                                                setshowMultiDate(true)
+                                                                setWarentyExpairyID(item.value);
+                                                                setIsFocus(false);
+                                                            }
+                                                            else {
+                                                                if (item.value !== null && item.value !== "" && item.value !== undefined) {
+                                                                    setIsFocus(false);
+                                                                    var Articlemodel = {
+                                                                        '_id': ProductID,
+                                                                        "WarrantyExpiryType": item.value,
+                                                                        "WarrantyExpiryDateList": [],
+                                                                        "IsNotificationFire": toggleCheckBox
+                                                                    }
+                                                                    setWarentyExpairyID(item.value);
+                                                                    UpdatenotNotification(Articlemodel);
+                                                                    setMultidates([]);
+                                                                }
+
+                                                            }
+                                                        }}
+                                                    />
+                                                    {/* <View style={styles.WarentyExpairycontainer}>
+                                                        {
+                                                            WarentyExpairyID === "custom" && Multidates.length > 0 && (
+                                                                Multidates.map((item1, index) => {
+                                                                    return (index + 1 === Multidates.length) ?
+                                                                        <Text style={styles.labelInput2} key={index}>{moment(item1).format("DD-MM-YYYY")}</Text>
+                                                                        : <Text style={styles.labelInput2} key={index}>{moment(item1).format("DD-MM-YYYY")},</Text>
+
+                                                                })
+                                                            )
+                                                        }
+                                                    </View> */}
+
+                                                    <DatePickerModal
+                                                        //locale="en"
+                                                        mode="multiple"
+                                                        visible={showMultiDate}
+                                                        onDismiss={onCancelMultidate}
+                                                        dates={Multidates}
+                                                        onConfirm={onConfirmMultiDate}
+                                                        label="Pick A Notification Date"
+                                                        titleStyle="Red"
+                                                    />
+                                                </View>
+                                            </View>
+                                        )
+                                    }
+
+                                </> : <></>
+                            }
+
                             {ProductDetails?.aarticleProductSegment[0]?.articleDocumentList.length > 0 ?
                                 <View style={styles.textboxcontainer}>
                                     <View style={styles.filestextbox}>
@@ -1079,6 +1311,39 @@ const Mystuff_Detail = ({ route }) => {
     );
 };
 const styles = StyleSheet.create({
+    WarentyExpairycontainer: {
+        flexDirection: "row",
+        flexWrap: "wrap",
+        paddingVertical: 10
+    },
+    dropdowntextbox: {
+        backgroundColor: Color.white,
+        borderWidth: 1,
+        borderColor: Color.gray,
+        borderRadius: 5,
+        paddingHorizontal: 10,
+        height: 40,
+        width: "100%",
+        marginVertical: 5,
+    },
+    textboxrow: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+    },
+    labelInput2: {
+        color: Color.black,
+        fontSize: SIZES.font15,
+        fontFamily: 'Poppins-Medium',
+        lineHeight: 26,
+        marginLeft: 10,
+    },
+    checkboxcontainer: {
+        width: '90%',
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginHorizontal: 17,
+        marginVertical: 5,
+    },
     editiconbtn: {
         height: 40,
         width: 40,

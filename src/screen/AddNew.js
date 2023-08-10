@@ -56,7 +56,8 @@ import Ripple from 'react-native-material-ripple';
 import { Popover, usePopover, PopoverController } from 'react-native-modal-popover';
 import SearchHeader from 'react-native-search-header';
 import { BottomSheet } from 'react-native-btr';
-import CheckBox from '@react-native-community/checkbox';
+// import CheckBox from '@react-native-community/checkbox';
+import { Checkbox } from 'react-native-paper';
 import ImageView from "react-native-image-viewing";
 // Constants
 import { Color, mobileView, numberoftext, Shadow, SIZES } from '../constants/Constants';
@@ -104,6 +105,7 @@ const AddNew = ({ route }) => {
     const [StuffRemarkError, setStuffRemarkError] = useState('');
     const [StuffPrice, setStuffPrice] = useState(0);
     const [StuffPriceError, setStuffPriceError] = useState('');
+    const [toggleCheckBox, setToggleCheckBox] = useState(false);
     // const [StuffPurchaseDate, setStuffPurchaseDate] = useState(moment(new Date()).format('DD-MM-YYYY'));
     // const [AddedDate, setAddedDate] = useState(moment(new Date()).format('DD-MM-YYYY'));
     // const [StuffPurchaseDate, setStuffPurchaseDate] = useState(moment(new Date("0001-01-01 00:00:00")).format('DD-MM-YYYY'));
@@ -270,6 +272,7 @@ const AddNew = ({ route }) => {
         setshowMultiDate(false);
         setMultidates(params.dates);
         console.log('[on-change-multi]', params.dates);
+        console.log('[on-change-multi]', params);
     }, []);
     const GetCurrencyList = () => {
         if (user !== null && user !== "" && user !== undefined) {
@@ -640,6 +643,7 @@ const AddNew = ({ route }) => {
                                 "WarrantyExpiryType": WarentyExpairyID,
                                 "WarrantyExpiryDateList": Multidates,
                                 "ArticleServerDateTime": ServerTime,
+                                "IsNotificationFire": toggleCheckBox
                                 // "isArticleSegmentDisplay": true,
                                 // "isArticleSegmentImageDisplay": true,
                                 // "isArticleSegmentDescriptionDisplay": true,
@@ -762,7 +766,8 @@ const AddNew = ({ route }) => {
                         setFinalStuffExpiryDate(moment(res.data?.warrantyExpiryDate).format("YYYY-MM-DD"))
                         setfinalAddedDate(moment(res.data?.addedDate).format("YYYY-MM-DD"))
                         setAddedDate(moment(res.data?.addedDate).format("DD-MM-YYYY"))
-                        setWarentyExpairyID(res.data?.warrantyExpiryType)
+                        setWarentyExpairyID(res.data?.warrantyExpiryType);
+                        setToggleCheckBox(res.data?.isNotificationFire);
                         // setMultidates(res.data?.warrantyExpiryDateList)
                         if (res.data?.warrantyExpiryDateList?.length > 0) {
                             let temp = []
@@ -840,6 +845,7 @@ const AddNew = ({ route }) => {
                     "WarrantyExpiryType": WarentyExpairyID,
                     "WarrantyExpiryDateList": Multidates,
                     "ArticleServerDateTime": ServerTime,
+                    "IsNotificationFire": toggleCheckBox
                     // "isArticleChatDisplay": true,
                     // "isArticleDescriptionDisplay": true,
                     // "isArticleDistanceDisplay": true,
@@ -1462,66 +1468,83 @@ const AddNew = ({ route }) => {
                                                     </View>
                                                     {WarentyExpairyIDError.length > 0 && <Text style={styles.errorText}>{WarentyExpairyIDError}</Text>}
                                                 </View>
-                                                <View style={styles.textboxrow}>
-                                                    {/* <View style={styles.listtextboxcontainer}>
-                                                        <TextInput
-                                                            placeholder="Enter Price"
-                                                            style={styles.listtextbox}
-                                                            value={StuffPrice}
-                                                            onChangeText={(e) => { OnchangStuffPrice(e) }}
-                                                            keyboardType='numeric'
 
-                                                        />
-                                                    </View> */}
-                                                    <View style={{ width: '100%' }}>
-                                                        <Dropdown
-                                                            style={styles.dropdowntextbox}
-                                                            placeholderStyle={styles.placeholderStyle}
-                                                            selectedTextStyle={styles.selectedTextStyle}
-                                                            inputSearchStyle={styles.inputSearchStyle}
-                                                            iconStyle={styles.iconStyle}
-                                                            data={WarentyExpairyList}
-                                                            search={false}
-                                                            maxHeight={170}
-                                                            labelField="text"
-                                                            valueField="value"
-                                                            placeholder={!isFocus ? 'Select item' : '...'}
-                                                            searchPlaceholder="Search..."
-                                                            value={WarentyExpairyID}
-                                                            onFocus={() => setIsFocus(true)}
-                                                            onBlur={() => setIsFocus(false)}
-                                                            onChange={item => {
-                                                                console.log("valueitem=>", item)
-                                                                setWarentyExpairyID(item.value);
-                                                                setIsFocus(false);
-                                                                if (item?.value === "custom") {
-                                                                    setshowMultiDate(true)
-                                                                }
-                                                                else {
-                                                                    setMultidates([])
-                                                                }
-                                                            }}
-                                                        />
-                                                        {/* <DateTimePickerModal
-                                                            isVisible={showMultiDate}
-                                                            mode="date"
-                                                            onCancel={onCancelMultidate}
-                                                            onConfirm={onConfirmMultiDate}
-                                                            selectMultiple={true}
-                                                        /> */}
-                                                        <DatePickerModal
-                                                            // locale="en"
-                                                            mode="multiple"
-                                                            visible={showMultiDate}
-                                                            onDismiss={onCancelMultidate}
-                                                            dates={Multidates}
-                                                            onConfirm={onConfirmMultiDate}
-                                                        />
-                                                    </View>
-                                                </View>
+
                                             </View>
                                         </List.Accordion>
                                     </View>
+                                }
+                                {/* {
+                                    StuffExpiryDate !== "Select date" && (
+                                       
+                                    )} */}
+                                <View style={styles.checkboxcontainer}>
+                                    <Checkbox.Android
+                                        status={toggleCheckBox ? 'checked' : 'unchecked'}
+                                        onPress={() => { setMultidates([]); setWarentyExpairyID(""); setToggleCheckBox(!toggleCheckBox) }}
+                                        color={Color.pink}
+                                    />
+                                    <Text style={styles.labelInput}>Notification</Text>
+                                </View>
+                                {
+                                    toggleCheckBox && (
+                                        <View style={styles.textboxrow}>
+                                            <View style={{ width: '100%' }}>
+                                                <Dropdown
+                                                    style={styles.dropdowntextbox}
+                                                    placeholderStyle={styles.placeholderStyle}
+                                                    selectedTextStyle={styles.selectedTextStyle}
+                                                    inputSearchStyle={styles.inputSearchStyle}
+                                                    iconStyle={styles.iconStyle}
+                                                    data={WarentyExpairyList}
+                                                    search={false}
+                                                    maxHeight={170}
+                                                    labelField="text"
+                                                    valueField="value"
+                                                    placeholder={!isFocus ? 'Select item' : '...'}
+                                                    searchPlaceholder="Search..."
+                                                    value={WarentyExpairyID}
+                                                    onFocus={() => setIsFocus(true)}
+                                                    onBlur={() => setIsFocus(false)}
+                                                    onChange={item => {
+                                                        console.log("valueitem=>", item)
+                                                        // setMultidates([]);
+                                                        setWarentyExpairyID(item.value);
+                                                        setIsFocus(false);
+                                                        if (item?.value === "custom") {
+                                                            setshowMultiDate(true)
+                                                        }
+                                                        else {
+                                                            setMultidates([])
+                                                        }
+                                                    }}
+                                                />
+                                                {/* <View style={styles.WarentyExpairycontainer}>
+                                                    {
+                                                        WarentyExpairyID === "custom" && Multidates.length > 0 && (
+                                                            Multidates.map((item1, index) => {
+                                                                return (index + 1 === Multidates.length) ?
+                                                                    <Text style={styles.labelInput2} key={index}>{moment(item1).format("DD-MM-YYYY")}</Text>
+                                                                    : <Text style={styles.labelInput2} key={index}>{moment(item1).format("DD-MM-YYYY")},</Text>
+
+                                                            })
+                                                        )
+                                                    }
+                                                </View> */}
+
+
+                                                <DatePickerModal
+                                                    //locale="en"
+                                                    mode="multiple"
+                                                    visible={showMultiDate}
+                                                    onDismiss={onCancelMultidate}
+                                                    dates={Multidates}
+                                                    onConfirm={onConfirmMultiDate}
+                                                    label="Pick A Notification Date"
+                                                />
+                                            </View>
+                                        </View>
+                                    )
                                 }
                                 <View style={styles.ColInput}>
                                     <Text style={styles.labelInput}>Attach Files</Text>
@@ -1770,10 +1793,29 @@ const AddNew = ({ route }) => {
             </KeyboardAwareScrollView>
             <MainTabScreen active='home' />
 
-        </SafeAreaView>
+        </SafeAreaView >
     );
 };
 const styles = StyleSheet.create({
+    WarentyExpairycontainer: {
+        flexDirection: "row",
+        flexWrap: "wrap",
+        paddingVertical: 10
+    },
+    labelInput2: {
+        color: Color.black,
+        fontSize: SIZES.font15,
+        fontFamily: 'Poppins-Medium',
+        lineHeight: 26,
+        marginLeft: 10,
+    },
+    checkboxcontainer: {
+        width: '90%',
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginHorizontal: 17,
+        marginVertical: 5,
+    },
     maincontentcontainer: {
         paddingHorizontal: 10,
     },

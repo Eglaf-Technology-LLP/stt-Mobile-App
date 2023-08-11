@@ -60,7 +60,7 @@ import { BottomSheet } from 'react-native-btr';
 import { Checkbox } from 'react-native-paper';
 import ImageView from "react-native-image-viewing";
 // Constants
-import { Color, mobileView, numberoftext, Shadow, SIZES } from '../constants/Constants';
+import { Color, fontFamily, mobileView, numberoftext, Shadow, SIZES } from '../constants/Constants';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { articleProductcreate, getGenericListing, uploadFiles, createSegmentList, getAllArticleSegmentList, deleteUploadedFile } from '../app/Api/OtherApi/api';
@@ -175,7 +175,7 @@ const AddNew = ({ route }) => {
             "value": "monthly"
         },
         {
-            "text": "Custom",
+            "text": "Custom Date",
             "value": "custom"
         }
     ]
@@ -1367,10 +1367,15 @@ const AddNew = ({ route }) => {
                                                     </View>
                                                     <View style={styles.listtextboxcontainer}>
                                                         <Dropdown
+                                                            containerStyle={{
+                                                                ...Shadow,
+                                                                overflow: 'hidden',
+                                                                borderRadius: 10,
+                                                            }}
                                                             style={styles.dropdowntextbox}
                                                             placeholderStyle={styles.placeholderStyle}
                                                             selectedTextStyle={styles.selectedTextStyle}
-                                                            inputSearchStyle={styles.inputSearchStyle}
+                                                            itemTextStyle={styles.itemTextStyle}
                                                             iconStyle={styles.iconStyle}
                                                             data={StuffCurrencyList}
                                                             search={false}
@@ -1491,10 +1496,15 @@ const AddNew = ({ route }) => {
                                         <View style={styles.textboxrow}>
                                             <View style={{ width: '100%' }}>
                                                 <Dropdown
+                                                    containerStyle={{
+                                                        ...Shadow,
+                                                        overflow: 'hidden',
+                                                        borderRadius: 10,
+                                                    }}
                                                     style={styles.dropdowntextbox}
                                                     placeholderStyle={styles.placeholderStyle}
                                                     selectedTextStyle={styles.selectedTextStyle}
-                                                    inputSearchStyle={styles.inputSearchStyle}
+                                                    itemTextStyle={styles.itemTextStyle}
                                                     iconStyle={styles.iconStyle}
                                                     data={WarentyExpairyList}
                                                     search={false}
@@ -1797,6 +1807,18 @@ const AddNew = ({ route }) => {
     );
 };
 const styles = StyleSheet.create({
+    itemTextStyle: {
+        color: Color.black,
+        fontSize: SIZES.font14,
+        fontFamily: 'Poppins-Regular',
+        lineHeight: 20,
+    },
+    selectedTextStyle: {
+        color: Color.black,
+        fontSize: SIZES.font14,
+        fontFamily: 'Poppins-Regular',
+        lineHeight: 20,
+    },
     WarentyExpairycontainer: {
         flexDirection: "row",
         flexWrap: "wrap",
@@ -1810,10 +1832,8 @@ const styles = StyleSheet.create({
         marginLeft: 10,
     },
     checkboxcontainer: {
-        width: '90%',
         flexDirection: 'row',
         alignItems: 'center',
-        marginHorizontal: 17,
         marginVertical: 5,
     },
     maincontentcontainer: {
@@ -1887,9 +1907,6 @@ const styles = StyleSheet.create({
     MainTitle: {
         color: Color.black,
     },
-    center: {
-        // alignItems: 'center',
-    },
     rowtextinput: {
         alignItems: 'center',
         justifyContent: 'space-between',
@@ -1925,16 +1942,9 @@ const styles = StyleSheet.create({
         height: 250,
         width: "100%",
         ...Shadow,
-        // shadowColor: Color.black,
-        // shadowOffset: { height: 0, width: 0 },
-        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        // elevation: Platform.OS === 'android' ? 3 : 3,
         marginVertical: 10,
         borderRadius: 0,
         paddingVertical: 15,
-        // alignItems: 'center',
-        // justifyContent: "center",
     },
     qrcode: {
         height: 180,
@@ -2026,12 +2036,12 @@ const styles = StyleSheet.create({
     },
     dropdowntextbox: {
         backgroundColor: Color.white,
-        borderWidth: 1,
-        borderColor: Color.gray,
-        borderRadius: 5,
+        borderRadius: 10,
         paddingHorizontal: 10,
-        height: 40,
+        width: "100%",
         marginVertical: 5,
+        ...Shadow,
+        height: 46,
     },
     listtextbox: {
         backgroundColor: Color.white,
@@ -2163,9 +2173,7 @@ const styles = StyleSheet.create({
         color: Color.black,
         fontSize: SIZES.font15,
         fontFamily: 'Poppins-Medium',
-        lineHeight: 18,
-        // marginLeft:5,
-        marginVertical: 4,
+        marginTop: 3,
         alignContent: 'center',
     },
     UploadFileStyle: {

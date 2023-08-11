@@ -44,7 +44,7 @@ import { Dropdown } from 'react-native-element-dropdown';
 import { DatePickerModal, DefaultTheme } from 'react-native-paper-dates';
 
 // Constants
-import { Color, mobileView, Shadow, SIZES } from '../../constants/Constants';
+import { Color, fontFamily, mobileView, Shadow, SIZES } from '../../constants/Constants';
 // components
 import {
     LeftIconButton,
@@ -971,10 +971,16 @@ const Mystuff_Detail = ({ route }) => {
                                             <View style={styles.textboxrow}>
                                                 <View style={{ paddingHorizontal: 15, flex: 1 }}>
                                                     <Dropdown
+                                                        containerStyle={{
+                                                            ...Shadow,
+                                                            overflow: 'hidden',
+                                                            borderRadius: 10,
+                                                        }}
                                                         style={styles.dropdowntextbox}
                                                         placeholderStyle={styles.placeholderStyle}
                                                         selectedTextStyle={styles.selectedTextStyle}
                                                         inputSearchStyle={styles.inputSearchStyle}
+                                                        itemTextStyle={styles.itemTextStyle}
                                                         iconStyle={styles.iconStyle}
                                                         data={WarentyExpairyList}
                                                         search={false}
@@ -1311,6 +1317,18 @@ const Mystuff_Detail = ({ route }) => {
     );
 };
 const styles = StyleSheet.create({
+    itemTextStyle: {
+        color: Color.black,
+        fontSize: SIZES.font14,
+        fontFamily: 'Poppins-Regular',
+        lineHeight: 20,
+    },
+    selectedTextStyle: {
+        color: Color.black,
+        fontSize: SIZES.font14,
+        fontFamily: 'Poppins-Regular',
+        lineHeight: 20,
+    },
     WarentyExpairycontainer: {
         flexDirection: "row",
         flexWrap: "wrap",
@@ -1318,13 +1336,14 @@ const styles = StyleSheet.create({
     },
     dropdowntextbox: {
         backgroundColor: Color.white,
-        borderWidth: 1,
-        borderColor: Color.gray,
         borderRadius: 5,
         paddingHorizontal: 10,
-        height: 40,
+        height: 46,
         width: "100%",
         marginVertical: 5,
+        ...Shadow,
+        fontFamily: fontFamily.ProximaAB,
+        color: Color.black
     },
     textboxrow: {
         flexDirection: "row",

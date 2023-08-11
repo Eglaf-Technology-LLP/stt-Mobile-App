@@ -280,7 +280,7 @@ const Card = ({ route }) => {
             </View>
             <View style={styles.maincontainer}>
               <View style={styles.addmaincontainer}>
-                <Text style={styles.headertext}>Card Details : </Text>
+                <Text style={styles.headertext}>Card Details</Text>
                 {/* <Image
                 // source={require('../assets/Images/icon-256x256.png')}
                 source={require('../assets/Images/stripe-logo-blue.webp')}
@@ -384,6 +384,7 @@ const styles = StyleSheet.create({
   },
   textbox: {
     backgroundColor: 'transparent',
+    fontFamily: 'Poppins-Regular',
   },
   suncontainer: {
     justifyContent: 'space-between',
@@ -403,6 +404,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginVertical: 20,
     alignItems: 'center',
+    padding: 20,
   },
   radiobtn: {
     flexDirection: 'row',
@@ -425,9 +427,10 @@ const styles = StyleSheet.create({
   headertext: {
     fontSize: 18,
     color: Color.black,
-    fontFamily: '',
+    fontFamily: 'Poppins-SemiBold',
     marginLeft: 10,
     lineHeight: 24,
+    marginTop: 10,
   },
   header: {
     flexDirection: 'row',

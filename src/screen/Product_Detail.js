@@ -75,6 +75,7 @@ import { color } from 'react-native-reanimated';
 import QRCode from 'react-native-qrcode-svg';
 import moment from 'moment';
 import { frontURL } from "../../config"
+import { Html } from '../components/HtmlCkeditor';
 
 
 
@@ -772,188 +773,6 @@ const Product_Detail = ({ navigation, route }) => {
     GetProductDetlis(ProductID)
   }, []);
 
-
-  const [height, setHeight] = useState(0);
-  const webViewScript = `
-    setTimeout(function() { 
-      window.ReactNativeWebView.postMessage(document.documentElement.scrollHeight); 
-    }, 500);
-    true; // note: this is required, or you'll sometimes get silent failures
-  `;
-  const HTML = `
-  <!DOCTYPE html>\n
-  <html>
-    <head>
-      <title>Context Menu</title>
-      <meta http-equiv="content-type" content="text/html; charset=utf-8">
-      <meta name="viewport" content="width=320, user-scalable=no">
-      <style type="text/css">
-      html{
-        padding: 10px 10px;
-      }
-      body{
-        font-size:10px;
-        background-color:transparent;
-     
-      }
-      .image.image_resized {
-        max-width: 100%;
-        display: block;
-        box-sizing: border-box;
-      }
-      
-     .image.image_resized img {
-        width: 100%;
-      }
-    .image.image_resized>figcaption {
-        display: block;
-      }
-      .image-style-align-left,
-       .image-style-align-right {
-        clear: none;
-      }
-      .image-style-align-right {
-        float: right;
-      }
-     .image-style-align-left {
-        float: left;
-      }
-p+.image-style-align-left,
- p+.image-style-align-right,
-p+.image-style-side {
-  margin-top: 0;
-}
-
-.image-inline.image-style-align-left,
-.image-inline.image-style-align-right {
-  margin-top: 10px;
-  margin-bottom: 10px;
-}
-
-.image-inline.image-style-align-left {
-  margin-right: 0px  ;
-}
-.table {
-  margin: 0.9em auto;
-  display: block;
-  overflow-x: auto;
-}
-.table table {
-  border-collapse: collapse;
-  border-spacing: 0;
-  width: 100%;
-  height: 100%;
-  border: 1px double hsl(0, 0%, 70%);
-}
-.table table td,
-.table table th {
-  min-width: 2em;
-  padding: .4em;
-  border: 1px solid hsl(0, 0%, 75%);
-}
-.table table th {
-  font-weight: bold;
-  background: hsla(0, 0%, 0%, 5%);
-}
-[dir="rtl"] .table th {
-  text-align: right;
-}
-[dir="ltr"] .table th {
-  text-align: left;
-}
-.table>figcaption {
-  display: table-caption;
-  caption-side: top;
-  word-break: break-word;
-  text-align: center;
-  padding: .6em;
-  font-size: .75em;
-  outline-offset: -1px;
-}
-.table .ck-table-resized {
-  table-layout: fixed;
-}
-.table table {
-  overflow: hidden;
-}
-.table td,
-.table th {
-  position: relative;
-}
-      </style>
-     
-    </head>
-    <body>
-     ${ProductDetails?.shortDescription}
-    </body>
-  </html>
-  `;
-
-
-  const onError = ({ nativeEvent }) =>
-    console.error('WebView error: ', nativeEvent);
-
-  const onMessage = event => {
-    const { data } = event.nativeEvent;
-    let messageData;
-    // maybe parse stringified JSON
-    try {
-      messageData = JSON.parse(data);
-    } catch (e) {
-      console.log(e.message);
-    }
-    if (typeof messageData === 'object') {
-      const { url } = messageData;
-      // check if this message concerns us
-      if (url && url.startsWith('http')) {
-        Linking.openURL(url).catch(error =>
-          console.error('An error occurred', error),
-        );
-      }
-    }
-  };
-
-
-  const onWidthLoadStart = () => console.log('width on load start');
-
-  const onWidthLoad = () => console.log('width on load');
-
-  const onWidthLoadEnd = () => console.log('width on load end');
-  const onShouldStartLoadWithRequest = result => {
-    console.log(result);
-    return true;
-  };
-
-  const inlineBodyStyle = `
-    body {
-        display:inline-block;
-    }
-`;
-
-  const [{ widthStyle, heightStyle }, setStyle] = useState({
-    heightStyle: null,
-    widthStyle: inlineBodyStyle,
-  });
-
-  const [{ widthScript, heightScript }, setScript] = useState({
-    heightScript: autoDetectLinkScript,
-    widthScript: null,
-  });
-  const autoDetectLinkScript = `
-  (function() {
-    var links = document.querySelectorAll('a[href]');
-    if (links) {
-      for (var index = 0; index < links.length; index++) {
-        links[index].addEventListener('click', function(event) {
-          event.preventDefault();
-          window.ReactNativeWebView.postMessage(JSON.stringify({ url: this.href }));
-        });
-      }
-    }
-  })();
-  `;
-
-  const [widthSize, setWidthSize] = useState({ height: 0, width: 0 });
   return (
     <>
       <SafeAreaView style={MainStyle.safeAreaView}>
@@ -975,11 +794,6 @@ p+.image-style-side {
                     style={styles.backarrow}>
                     <AntDesign name="arrowleft" size={21} color={Color.black} />
                   </Ripple>
-                  {/* <View>
-                  <View style={styles.icontext}>
-                    <Text style={styles.text}> Product information</Text>
-                  </View>
-                </View> */}
                   <View style={styles.searchicons}>
                     <TouchableOpacity></TouchableOpacity>
                   </View>
@@ -1030,14 +844,6 @@ p+.image-style-side {
                                         </View>
                                       </TouchableOpacity>
                                   }
-                                  {/* <TouchableOpacity onPress={() => { OpenFullImage(articleImage, index) }}>
-                                <View style={styles.slide1}>
-                                  <Image
-                                    source={{ uri: baseURL + itemsObj1.filePath }}
-                                    style={styles.dealImage}
-                                  />
-                                </View>
-                              </TouchableOpacity> */}
                                   <ImageView
                                     images={images}
                                     imageIndex={currentImageIndex}
@@ -1072,14 +878,6 @@ p+.image-style-side {
                                       </TouchableOpacity>
                                     </>
                                 }
-                                {/* <TouchableOpacity onPress={() => { OpenFullImage1(Combinationdetails.attributeImagePath) }}>
-                              <View style={styles.slide1}>
-                                <Image
-                                  source={{ uri: config.contentUrl.concat("", Combinationdetails.attributeImagePath) }}
-                                  style={styles.dealImage}
-                                />
-                              </View>
-                            </TouchableOpacity> */}
                                 <ImageView
                                   images={images}
                                   imageIndex={0}
@@ -1113,49 +911,15 @@ p+.image-style-side {
                               <MaterialCommunityIcons name="share-variant" size={20} color={Color.black} />
                             </TouchableOpacity>
                           </View>
-                          {/* <View style={styles.editiconbtn}>
-                        {ProductDetails?.isMyWishList !== true ?
-                          <TouchableOpacity
-                            onPress={() => {
-                              // OnHeartClickMyStuffItem(ProductDetails),
-                              setWishlist(!Wishlist)
-                            }}>
-                            <MaterialCommunityIcons
-                              name={Wishlist ? 'heart' : 'heart-outline'}
-                              size={20}
-                              color={Color.pink} />
-                          </TouchableOpacity>
-                          : <TouchableOpacity
-                            onPress={() => {
-                              // OnHeartClickMyStuffItem(ProductDetails),
-                              setWishlist(!Wishlist)
-                            }}>
-                            <MaterialCommunityIcons
-                              name={Wishlist ? 'heart-outline' : 'heart'}
-                              size={20}
-                              color={Color.pink} />
-                          </TouchableOpacity>
-                        }
-                      </View> */}
                           <View style={styles.editiconbtn}>
                             <TouchableOpacity onPress={(e) => { GotoSaveProduct(ProductDetails) }}>
                               <MaterialCommunityIcons name="wallet" size={20} color={Color.themeColor} />
                             </TouchableOpacity>
                           </View>
-                          {/* <View style={styles.editiconbtn}>
-                        <TouchableOpacity
-                          onPress={() => console.log("Pressed")}>
-                          <FontAwesome name="qrcode" size={20} color={Color.greybtn} />
-                        </TouchableOpacity>
-                      </View> */}
                           <View style={styles.editiconbtn}>
                             <TouchableOpacity
                               onPress={() => { toggleModal(); closePopover(); }}
                             >
-                              {/* <Image
-                            source={require('../assets/Images/size-chart-icon.jpg')}
-                            style={styles.tableicon}
-                          /> */}
                               <FontAwesome name="file-text" size={20} color={Color.themeblue} />
                             </TouchableOpacity>
                           </View>
@@ -1198,45 +962,6 @@ p+.image-style-side {
                           </TouchableOpacity>
                           : <></>}
                       </View>
-                      {/* {ProductDetails?.isArticleTypeDisplay === true ?
-                    <View style={styles.textboxvontainer}>
-                      {ProductDetails?.articleAttribute !== null ? ProductDetails?.articleAttribute.map((Attribute, i) => (
-                        <View style={{ width: '48%' }}>
-                          <Text style={styles.sizeText}>{Attribute.attributeName}</Text>
-                          <Dropdown
-                            style={styles.Textbox}
-                            containerStyle={styles.containerStyle}
-                            // style={[styles.dropdown, isFocus && {borderColor: 'blue'}]}
-                            placeholderStyle={styles.placeholderStyle}
-                            selectedTextStyle={styles.selectedTextStyle}
-                            inputSearchStyle={styles.inputSearchStyle}
-                            iconStyle={styles.iconStyle}
-                            selectedTextProps={false}
-                            data={Attribute?.articleAttributeValue}
-                            // data={AttributeValue}
-                            search={false}
-                            maxHeight={200}
-                            labelField="value"
-                            valueField="label"
-                            placeholder={!isColor ? 'Select item' : '...'}
-                            searchPlaceholder="Search..."
-                            value={color}
-                            // onFocus={() => setIsColor(true)}
-                            // onBlur={() => setIsColor(false)}
-                            renderItem={renderItem}
-                            onChange={item => {
-                              renderItem
-                              setIsColor(false);
-                            }}
-
-                          />
-
-                        </View>
-                      )) : <></>}
-
-
-                    </View>
-                    : <></>} */}
                       {
                         ProductDetails?.isArticleTypeDisplay === true ?
                           AttributeCombination.length > 0 ?
@@ -1307,33 +1032,6 @@ p+.image-style-side {
 
                     </View>
                     <View style={styles.btnMaincontainer}>
-                      {/* <View style={styles.btncontainer}>
-                    {ProductDetails?.isMyWishList !== true ?
-                      <HorizontalButton
-                        title={'Wishlist'}
-                        height={85}
-                        icon={Wishlist ? 'heart' : 'heart-outline'}
-                        backgroundColor={Wishlist ? Color.pink : Color.white}
-                        color={Wishlist ? Color.white : Color.pink}
-                        onPress={(e) => {
-                          //  OnHeartClickMyStuffItem(ProductDetails),
-                          setWishlist(!Wishlist)
-                        }}
-                      />
-                      : <HorizontalButton
-                        title={'Wishlist'}
-                        height={85}
-                        icon={Wishlist ? 'heart-outline' : 'heart'}
-                        backgroundColor={Wishlist ? Color.white : Color.pink}
-                        color={Wishlist ? Color.pink : Color.white}
-                        onPress={(e) => {
-                          //  OnHeartClickMyStuffItem(ProductDetails),
-                          setWishlist(!Wishlist)
-                        }}
-                      />
-
-                    }
-                  </View> */}
                       <View style={styles.btncontainer}>
                         <HorizontalButton
                           title={'Save'}
@@ -1366,77 +1064,13 @@ p+.image-style-side {
                       </View>
                     </View>
                     <View style={[styles.shortDescriptionContainer, { flex: 1, alignItems: 'center' }]}>
-                      {/* <WebView
-                        ref={webviewRef}
-                        style={{ width: '100%', height: '100%' }}
-                        source={{ html: HTML }}
-                        automaticallyAdjustContentInsets={true}
-                        onCustomMenuSelection={(webViewEvent) => {
-                          const { label, key, selectedText } = webViewEvent.nativeEvent;
-                          setSelectionInfo(webViewEvent.nativeEvent)
-                          // clearing the selection by sending a message. This would need a script on the source page to listen to the message.
-                          webviewRef.current?.postMessage(JSON.stringify({ what: 'clearSelection' }))
-                        }}
-                      /> */}
                       {
                         ProductDetails?.isShortDescriptionDisplay == true && ProductDetails?.shortDescription !== null && ProductDetails?.shortDescription !== undefined && ProductDetails?.shortDescription !== "" ?
-                          <AutoHeightWebView
-                            onHeightUpdated={height => console.log(height)}
-                            hasIframe={true}
-                            /*
-                            if set to false may cause some layout issues (width of container not fit for screen) on android
-                            if set to true may cause some layout issues (smaller font size) on iOS
-                            */
-                            // scalesPageToFit={Platform.OS === 'android' ? true : false}
-                            enableBaseUrl={true}
-                            heightOffset={1}
-                            style={{ width: Dimensions.get('window').width - 15, marginTop: 35, opacity: 0.99, minHeight: 1 }}
-                            enableAnimation={true}
-                            animationDuration={255}
-                            source={{ html: HTML }}
-                            files={[{
-                              href: 'cssfileaddress',
-                              type: 'text/css',
-                              rel: 'stylesheet'
-                            }]}
-                            customScript={`document.body.style.background = 'transparent';`}
-                            onError={() => console.log('on error')}
-                            onLoad={() => console.log('on load')}
-                            onLoadStart={() => console.log('on load start')}
-                            onLoadEnd={() => console.log('on load end')}
-                            // only on iOS
-                            onShouldStartLoadWithRequest={result => {
-                              console.log(result)
-                              return true;
-                            }}
-                            customStyle={` p { font-size: 12px; } `}
+                          <Html
+                            htmlData={ProductDetails?.shortDescription}
                           />
                           : <></>
                       }
-                      {/* <WebView
-                        source={{ html: HTML }}
-                        automaticallyAdjustContentInsets={true}
-                        scrollEnabled={false}
-                        onMessage={event => {
-                          console.log('event.nativeEvent.data', event.nativeEvent.data)
-                          setHeight(parseInt(event.nativeEvent.data));
-                        }}
-                        style={{
-                          height: height,
-                          backgroundColor:'red'
-                        }}
-                        javaScriptEnabled={true}
-                        injectedJavaScript={webViewScript}
-                        domStorageEnabled={true}
-                        useWebKit={true}
-                      /> */}
-                      {/* {ProductDetails?.isShortDescriptionDisplay==true&&ProductDetails?.shortDescription !== null && ProductDetails?.shortDescription !== undefined && ProductDetails?.shortDescription !== "" ?
-                        <RenderHtml
-                          contentWidth={contentWidth}
-                          // source={{ html: ProductDetails?.shortDescription }}
-                          source={{ html: ProductDetails?.shortDescription }}
-                        />
-                        : <Text style={styles.DetailParagraph}></Text>} */}
                     </View>
                     <View>
                       <Surface style={styles.surface}>
@@ -1502,149 +1136,12 @@ p+.image-style-side {
                                         </View>
                                         : <></>}
                                       {ListDetails.isArticleSegmentDescriptionDisplay === true && ListDetails?.description?.length > 0 ?
+
                                         <View style={styles.DescWrapper}>
+
                                           {ListDetails.description !== null && ListDetails.description !== undefined && ListDetails.description !== "" ?
-                                            // <RenderHtml
-                                            //   source={{ html: ListDetails?.description }}
-                                            // />
-                                            <AutoHeightWebView
-                                              onHeightUpdated={height => console.log(height)}
-                                              hasIframe={true}
-                                              /*
-                                              if set to false may cause some layout issues (width of container not fit for screen) on android
-                                              if set to true may cause some layout issues (smaller font size) on iOS
-                                              */
-                                              // scalesPageToFit={Platform.OS === 'android' ? true : false}
-                                              enableBaseUrl={true}
-                                              heightOffset={1}
-                                              style={{ width: Dimensions.get('window').width - 15, marginTop: 35, opacity: 0.99, minHeight: 1 }}
-                                              enableAnimation={true}
-                                              animationDuration={255}
-                                              source={{
-                                                html: `
-                                            <!DOCTYPE html>\n
-                                            <html>
-                                              <head>
-                                                <title>Context Menu</title>
-                                                <meta http-equiv="content-type" content="text/html; charset=utf-8">
-                                                <meta name="viewport" content="width=320, user-scalable=no">
-                                                <style type="text/css">
-                                                html{
-                                                  padding: 10px 10px;
-                                                }
-                                                body{
-                                                  font-size:10px;
-                                                  background-color:transparent;
-                                               
-                                                }
-                                                .image.image_resized {
-                                                  max-width: 100%;
-                                                  display: block;
-                                                  box-sizing: border-box;
-                                                }
-                                                
-                                               .image.image_resized img {
-                                                  width: 100%;
-                                                }
-                                              .image.image_resized>figcaption {
-                                                  display: block;
-                                                }
-                                                .image-style-align-left,
-                                                 .image-style-align-right {
-                                                  clear: none;
-                                                }
-                                                .image-style-align-right {
-                                                  float: right;
-                                                }
-                                               .image-style-align-left {
-                                                  float: left;
-                                                }
-                                          p+.image-style-align-left,
-                                           p+.image-style-align-right,
-                                          p+.image-style-side {
-                                            margin-top: 0;
-                                          }
-                                          
-                                          .image-inline.image-style-align-left,
-                                          .image-inline.image-style-align-right {
-                                            margin-top: 10px;
-                                            margin-bottom: 10px;
-                                          }
-                                          
-                                          .image-inline.image-style-align-left {
-                                            margin-right: 0px  ;
-                                          }
-                                          .table {
-                                            margin: 0.9em auto;
-                                            display: block;
-                                            overflow-x: auto;
-                                          }
-                                          .table table {
-                                            border-collapse: collapse;
-                                            border-spacing: 0;
-                                            width: 100%;
-                                            height: 100%;
-                                            border: 1px double hsl(0, 0%, 70%);
-                                          }
-                                          .table table td,
-                                          .table table th {
-                                            min-width: 2em;
-                                            padding: .4em;
-                                            border: 1px solid hsl(0, 0%, 75%);
-                                          }
-                                          .table table th {
-                                            font-weight: bold;
-                                            background: hsla(0, 0%, 0%, 5%);
-                                          }
-                                          [dir="rtl"] .table th {
-                                            text-align: right;
-                                          }
-                                          [dir="ltr"] .table th {
-                                            text-align: left;
-                                          }
-                                          .table>figcaption {
-                                            display: table-caption;
-                                            caption-side: top;
-                                            word-break: break-word;
-                                            text-align: center;
-                                            padding: .6em;
-                                            font-size: .75em;
-                                            outline-offset: -1px;
-                                          }
-                                          .table .ck-table-resized {
-                                            table-layout: fixed;
-                                          }
-                                          .table table {
-                                            overflow: hidden;
-                                          }
-                                          .table td,
-                                          .table th {
-                                            position: relative;
-                                          }
-                                                </style>
-                                               
-                                              </head>
-                                              <body>
-                                               ${ListDetails?.description}
-                                              </body>
-                                            </html>
-                                            ` }}
-                                              files={[{
-                                                href: 'cssfileaddress',
-                                                type: 'text/css',
-                                                rel: 'stylesheet'
-                                              }]}
-                                              customScript={`document.body.style.background = 'transparent';`}
-                                              onError={() => console.log('on error')}
-                                              onLoad={() => console.log('on load')}
-                                              onLoadStart={() => console.log('on load start')}
-                                              onLoadEnd={() => console.log('on load end')}
-                                              // only on iOS
-                                              onShouldStartLoadWithRequest={result => {
-                                                console.log(result)
-                                                return true;
-                                              }}
-                                              customStyle={` p { font-size: 12px; } `}
+                                            <Html
+                                              htmlData={ListDetails?.description}
                                             />
                                             : <Text style={styles.DetailParagraph}></Text>}
                                         </View>

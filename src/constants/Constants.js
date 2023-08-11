@@ -7,6 +7,7 @@ export const SCREN_HEIGHT = Dimensions.get('screen').height;
 
 export const Color = {
   // theme
+  lightblue: '#1FBDCF',
   themeColor: '#05A473',
   themebg: '#F2F2F2',
   themepink: '#fe507f',
@@ -113,6 +114,20 @@ export const inputdesign = {
   lineHeight: 20,
   paddingVertical: Platform.OS === 'android' ? 10 : 15,
   fontFamily: 'Poppins-Medium',
+}
+
+export const fontFamily = {
+  poppinsM: Platform.OS == 'android' ? 'ProximaNova-Regular' : 'Proxima Nova Regular',
+  poppinsR: Platform.OS == 'android' ? 'ProximaNova-Regular' : 'Proxima Nova Regular',
+  poppinsS: Platform.OS == 'android' ? 'Proxima-Nova-Bold' : 'Proxima Nova Bold',
+  ProximaAB: Platform.OS == 'android' ? 'Proxima-Nova-Bold' : 'Proxima Nova Bold',
+  ProximaAL: Platform.OS == 'android' ? 'ProximaNova-Regular' : 'Proxima Nova Regular',
+  ProximaAT: Platform.OS == 'android' ? 'Proxima-Nova-Thin' : 'Proxima Nova Thin',
+  ProximaBlack: Platform.OS == 'android' ? 'Proxima-Nova-Black' : 'Proxima Nova Black',
+  ProximaBold: Platform.OS == 'android' ? 'Proxima-Nova-Bold' : 'Proxima Nova Bold',
+  ProximaExtraBold: Platform.OS == 'android' ? 'Proxima-Nova-Extrabold' : 'Proxima Nova Extrabold',
+  ProximaT: Platform.OS == 'android' ? 'Proxima-Nova-Thin' : 'Proxima Nova Thin',
+  ProximaR: Platform.OS == 'android' ? 'ProximaNova-Regular' : 'Proxima Nova Regular'
 }
 
 export const mobileView = CURRENT_WIDTH < STANDARD_WIDTH;

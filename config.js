@@ -4,6 +4,9 @@ export default {
   apiUrl: "https://api.qrcode-stt.com/api/",
   contentUrl: "https://api.qrcode-stt.com/",
 
+  // apiUrl: "https://61d5-103-81-93-160.ngrok-free.app/api/",
+  // contentUrl: "https://61d5-103-81-93-160.ngrok-free.app/",
+
   // https://stt-api-dev.eagletechsolutions.uk/
 }
 // export const baseURL = 'https://stt-api-dev.eagletechsolutions.uk/'
@@ -15,6 +18,8 @@ export default {
 
 export const baseURL = 'https://api.qrcode-stt.com/'
 export const frontURL = "https://app.qrcode-stt.com/"
+
+
 
 // export const CURRENCY= "GBP";
 // //STT Test Live

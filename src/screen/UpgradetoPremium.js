@@ -513,7 +513,7 @@ const UpgradetoPremium = () => {
               </Text>
             </TouchableOpacity>
           </View>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ width: mobileView ? 930 : '100%' }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={mobileView || { width: '100%' }}>
             <View style={styles.planboxcontainer}>
               {packageListData?.length > 0 ? (
                 packageListData?.map((item, i) => {
@@ -522,6 +522,8 @@ const UpgradetoPremium = () => {
                       style={[
                         styles.planboxitem,
                         { borderColor: firstboxColor },
+                        mobileView || { flex: 1 },
+                        mobileView && { width: 300, },
                       ]}>
                       <Height height={15} />
                       <Text
@@ -857,7 +859,7 @@ const styles = StyleSheet.create({
   },
   planboxitem: {
     borderWidth: 1,
-    width: 300,
+
     // flex: 1,
     marginHorizontal: 5,
     padding: 5,

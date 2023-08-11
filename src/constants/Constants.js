@@ -1,5 +1,13 @@
+import { Dimensions, NativeModules, Platform, StatusBar } from 'react-native';
+const { width, height } = Dimensions.get('window');
+const STANDARD_WIDTH = 500;
+export const CURRENT_WIDTH = width;
+export const CURRENT_HEIGHT = height;
+export const SCREN_HEIGHT = Dimensions.get('screen').height;
+
 export const Color = {
   // theme
+  lightblue: '#1FBDCF',
   themeColor: '#05A473',
   themebg: '#F2F2F2',
   themepink: '#fe507f',
@@ -30,6 +38,7 @@ export const Color = {
   lightyellowbtn: '#FFE978',
   lightredbtn: '#FDA8A3',
   lightgreenbtn: '#ABC672',
+  darkblack: '#000',
   lightgreybtn: '#C5C5C5',
 };
 export const keyboardType = {
@@ -83,27 +92,42 @@ export const SIZES = {
 
 };
 export const Shadow = {
-    shadowColor: Platform.OS === 'android' ? Color.black : '#949494',
-    shadowOffset: {height: 0, width: 0},
-    shadowOpacity: Platform.OS === 'android' ? 1 : 0.5,
-    shadowRadius: Platform.OS === 'android' ? 10 : 4,
-    elevation: Platform.OS === 'android' ? 5 : 0,
-  
-};
- export const numberoftext ={
-  textAlign: "right", 
-  marginTop:5,
-  marginRight: 10, color: Color.red, fontSize: 11,fontFamily:'Poppins-Medium' 
- }
+  shadowColor: Platform.OS === 'android' ? Color.black : '#949494',
+  shadowOffset: { height: 0, width: 0 },
+  shadowOpacity: Platform.OS === 'android' ? 1 : 0.5,
+  shadowRadius: Platform.OS === 'android' ? 10 : 4,
+  elevation: Platform.OS === 'android' ? 5 : 0,
 
- export const inputdesign ={
+};
+export const numberoftext = {
+  textAlign: "right",
+  marginTop: 5,
+  marginRight: 10, color: Color.red, fontSize: 11, fontFamily: 'Poppins-Medium'
+}
+export const inputdesign = {
   marginVertical: 5,
-  backgroundColor:Color.white,
+  backgroundColor: Color.white,
   borderRadius: 10,
-...Shadow,
+  ...Shadow,
   paddingHorizontal: 10,
   fontSize: 14,
-  lineHeight:20,
-  paddingVertical:Platform.OS === 'android' ? 10 : 15,
+  lineHeight: 20,
+  paddingVertical: Platform.OS === 'android' ? 10 : 15,
   fontFamily: 'Poppins-Medium',
- }
+}
+
+export const fontFamily = {
+  poppinsM: Platform.OS == 'android' ? 'ProximaNova-Regular' : 'Proxima Nova Regular',
+  poppinsR: Platform.OS == 'android' ? 'ProximaNova-Regular' : 'Proxima Nova Regular',
+  poppinsS: Platform.OS == 'android' ? 'Proxima-Nova-Bold' : 'Proxima Nova Bold',
+  ProximaAB: Platform.OS == 'android' ? 'Proxima-Nova-Bold' : 'Proxima Nova Bold',
+  ProximaAL: Platform.OS == 'android' ? 'ProximaNova-Regular' : 'Proxima Nova Regular',
+  ProximaAT: Platform.OS == 'android' ? 'Proxima-Nova-Thin' : 'Proxima Nova Thin',
+  ProximaBlack: Platform.OS == 'android' ? 'Proxima-Nova-Black' : 'Proxima Nova Black',
+  ProximaBold: Platform.OS == 'android' ? 'Proxima-Nova-Bold' : 'Proxima Nova Bold',
+  ProximaExtraBold: Platform.OS == 'android' ? 'Proxima-Nova-Extrabold' : 'Proxima Nova Extrabold',
+  ProximaT: Platform.OS == 'android' ? 'Proxima-Nova-Thin' : 'Proxima Nova Thin',
+  ProximaR: Platform.OS == 'android' ? 'ProximaNova-Regular' : 'Proxima Nova Regular'
+}
+
+export const mobileView = CURRENT_WIDTH < STANDARD_WIDTH;

@@ -11,7 +11,9 @@ import {
   TextInput,
   Alert,
   Platform,
+  ToastAndroid,
 } from 'react-native';
+import Toast from 'react-native-root-toast';
 import { ScrollView } from 'react-native-gesture-handler';
 // styles
 import MainStyle from '../../Style/Styles';
@@ -26,13 +28,17 @@ import { Button, Menu, Divider, Provider, Modal, List, Snackbar } from 'react-na
 import Ripple from 'react-native-material-ripple';
 import { Popover, usePopover } from 'react-native-modal-popover';
 // Constants
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, mobileView, Shadow, SIZES } from '../../constants/Constants';
 import _ from 'lodash';
 import config from '../../../config';
 import Loader from '../../components/Loader';
 import { deleteCategory, updateCategory } from '../../app/Api/CategoryApi/api';
 import { useNavigation } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
+
+
 const EditCategory = ({ route }) => {
   const navigation = useNavigation();
 
@@ -44,6 +50,7 @@ const EditCategory = ({ route }) => {
   const [viewLoading, setViewLoading] = useState(false);
   const [SubCategoryAddtimeError, setSubCategoryAddtimeError] = useState('');
   const [categoryName, setScategoryName] = useState(CategoryItem?.name)
+  const [deletevisible, setdeletevisible] = React.useState(false);
 
   const [Issnackbar, setIssnackbar] = React.useState(false);
   const onToggleSnackBar = () => setIssnackbar(!Issnackbar);
@@ -67,6 +74,25 @@ const EditCategory = ({ route }) => {
   const backButtonClick = () => {
     navigation.goBack()
   }
+  const showModalDelete = () => {
+    setTimeout(
+      () => {
+        setdeletevisible(true)
+      },
+      Platform.OS === 'ios' ? 300 : 0,
+    );
+
+  }
+  const hideModalDelete = () => {
+    setdeletevisible(false)
+  }
+  const containerStyle = {
+    backgroundColor: 'white',
+    marginHorizontal: 30,
+    borderRadius: 10,
+    width: mobileView ? '90%' : 400,
+    alignSelf:'center',
+  };
   const onChangeMaincategory = (event) => {
     setScategoryName(event);
   }
@@ -280,7 +306,7 @@ const EditCategory = ({ route }) => {
     setsubcategorylistnew([]);
     setSubCategoryAddtimeError('')
     setViewLoading(false);
-    navigation.navigate('MyCategory');
+    navigation.push('MyCategory');
 
   }
   const onDeleteCategory = () => {
@@ -291,41 +317,28 @@ const EditCategory = ({ route }) => {
       if (user !== null && user !== "" && user !== undefined) {
         // setViewLoading(false);
         console.log("user=>", user?.id)
-        Alert.alert(
-          "Delete" + ' ' + CategoryItem?.name,
-          "Are You Sure Delete" + ' ' + CategoryItem?.name,
-          [
-            {
-              text: "Cancel",
-              onPress: () => console.log("Cancel Pressed"),
-              style: "cancel"
-            },
-            {
-              text: "OK", onPress: () => {
-                setViewLoading(true),
-                  deleteCategory(user?.id, CategoryID, auth0Tokeninfo?.accessToken)
-                    .then((res) => {
-                      setViewLoading(false);
-                      console.log("res.data Delete Category =", res.data)
-                      if (res.data) {
-                        onCancelCategory()
-                        setSnackbarMessage('Deleted Successfilly')
-                        setIssnackbar(true);
-                      }
-                      else {
-                        setSnackbarMessage('File Not Deleted')
-                        setIssnackbar(true);
-                      }
-
-                    })
-                    .catch((err) => {
-                      console.log(err)
-                      setViewLoading(false);
-                    })
+        setViewLoading(true),
+          deleteCategory(user?.id, CategoryID, auth0Tokeninfo?.accessToken)
+            .then((res) => {
+              setViewLoading(false);
+              console.log("res.data Delete Category =", res.data)
+              if (res.data) {
+                onCancelCategory()
+                // setSnackbarMessage('Deleted Successfilly')
+                // setIssnackbar(true);
+                "ios" === Platform.OS ? Toast.show('Deleted Successfilly', Toast.LONG) : ToastAndroid.show('Deleted Successfilly', ToastAndroid.LONG);
               }
-            }
-          ]
-        );
+              else {
+                // setSnackbarMessage('File Not Deleted')
+                // setIssnackbar(true);
+                "ios" === Platform.OS ? Toast.show('File Not Deleted', Toast.LONG) : ToastAndroid.show('File Not Deleted', ToastAndroid.LONG);
+              }
+
+            })
+            .catch((err) => {
+              console.log(err)
+              setViewLoading(false);
+            })
       }
       else {
         setViewLoading(false);
@@ -369,7 +382,7 @@ const EditCategory = ({ route }) => {
     }
     else {
 
-      navigation.navigate('MyCategory');
+      navigation.push('MyCategory');
     }
 
   }
@@ -399,7 +412,7 @@ const EditCategory = ({ route }) => {
                 <Text style={styles.Wtext}>{categoryName.charAt(0).toUpperCase()}</Text>
               </View>
               <TextInput style={styles.Wifetext}
-              multiline={true}
+                multiline={true}
                 value={categoryName}
                 onChangeText={(e) => { onChangeMaincategory(e) }}
               />
@@ -414,8 +427,8 @@ const EditCategory = ({ route }) => {
                 <View style={styles.row3} key={item._id}>
                   <View style={styles.row1}>
                     <TextInput
-                    multiline={true}
-                    style={styles.WifeSubtext}
+                      multiline={true}
+                      style={styles.WifeSubtext}
                       value={item.name}
                       onChangeText={(e) => { onChangeSubcategory(e, item._id) }} />
                     {/* {item.name}</Text> */}
@@ -466,22 +479,46 @@ const EditCategory = ({ route }) => {
               title={'Delete'}
               color={Color.white}
               backgroundColor={Color.red}
-              onPress={(e) => { onDeleteCategory() }}
+              onPress={(e) => { showModalDelete() }}
             />
           </View>
         </View>
-        <Snackbar
-          visible={Issnackbar}
-          onDismiss={onDismissSnackBar}
-          action={{
-            //label: 'Undo',
-            onPress: () => {
-              // Do something
-            },
-          }}>
-          {SnackbarMessage}
-        </Snackbar>
       </ScrollView>
+      <Modal
+        visible={deletevisible}
+        onDismiss={hideModalDelete}
+        contentContainerStyle={containerStyle}>
+        <View>
+          <View style={styles.modalheader}>
+            <Text style={styles.modalheadertext}>Delete {CategoryItem?.name} ?</Text>
+          </View>
+          <View style={styles.modaltext}>
+            <Text style={styles.modaltexttext}>do you want to delete {CategoryItem?.name} ?</Text>
+            <View style={styles.flexbutton}>
+              <Ripple style={styles.canclebtn} onPress={hideModalDelete}>
+                <Text style={styles.textcolor}>Cancel</Text>
+              </Ripple>
+              <Ripple style={styles.okbtn} onPress={() => { onDeleteCategory(), hideModalDelete() }}
+              >
+                <Text style={styles.textcolor}>OK</Text>
+              </Ripple>
+            </View>
+          </View>
+        </View>
+      </Modal>
+      <Height height={50} />
+      <MainTabScreen active='home' />
+      <Snackbar
+        visible={Issnackbar}
+        onDismiss={onDismissSnackBar}
+        action={{
+          //label: 'Undo',
+          onPress: () => {
+            // Do something
+          },
+        }}>
+        {SnackbarMessage}
+      </Snackbar>
     </SafeAreaView>
   );
 };
@@ -498,7 +535,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
-   ...Shadow,
+    ...Shadow,
     paddingLeft: 10,
     paddingRight: 10,
     paddingVertical: 10,
@@ -577,8 +614,8 @@ const styles = StyleSheet.create({
   },
   Textbox1: {
     borderBottomWidth: 0.5,
-    marginVertical: Platform.OS === 'android' ? 20 :0,
-    paddingVertical: Platform.OS === 'android' ? 5 :15,
+    marginVertical: Platform.OS === 'android' ? 20 : 0,
+    paddingVertical: Platform.OS === 'android' ? 5 : 15,
   },
   addmancategory1: {
     width: '20%',
@@ -598,14 +635,14 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     color: Color.themeblack,
     marginLeft: 20,
-    width:'80%',
+    width: '80%',
   },
   Wifetext: {
     fontSize: SIZES.font20,
     // paddingVertical: Platform.OS === 'android' ? 15 :15,
     color: Color.green,
     marginLeft: 10,
-    width:'65%',
+    width: '65%',
   },
   addmancategory: {
     backgroundColor: '#C0C0C0',
@@ -631,7 +668,7 @@ const styles = StyleSheet.create({
   row1: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: Platform.OS === 'android' ? 5 :20,
+    paddingVertical: Platform.OS === 'android' ? 5 : 20,
   },
   row: {
     paddingHorizontal: 15,
@@ -706,6 +743,69 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: Color.white,
     height: '100%',
+  },
+  modaltext: {
+    padding: 15,
+  },
+  modalheader: {
+    backgroundColor: 'red',
+    padding: 10,
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
+  },
+  modaltexttext: {
+    fontSize: 15,
+    color: 'black',
+    fontFamily: 'Poppins-Regular',
+    lineHeight: 19,
+  },
+
+  modalheadertext: {
+    fontSize: 16,
+    color: Color.white,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 19,
+  },
+  flexbutton: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    marginTop: 20,
+  },
+  canclebtn: {
+    backgroundColor: Color.gray,
+    marginHorizontal: 5,
+    height: 35,
+    paddingHorizontal: 10,
+    ...Shadow,
+    // shadowColor: Color.black,
+    // shadowOffset: { height: 0, width: 0 },
+    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    // elevation: Platform.OS === 'android' ? 3 : 3,
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  okbtn: {
+    backgroundColor: Color.gray,
+    marginHorizontal: 5,
+    height: 35,
+    paddingHorizontal: 10,
+    ...Shadow,
+    // shadowColor: Color.black,
+    // shadowOffset: { height: 0, width: 0 },
+    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    // elevation: Platform.OS === 'android' ? 3 : 3,
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  textcolor: {
+    color: Color.black,
+    fontSize: SIZES.font15,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 22,
   },
 });
 

@@ -6,11 +6,14 @@ import {
   Image,
   FlatList,
   TouchableOpacity,
+  ToastAndroid,
   SafeAreaView,
   SearchBar,
+  Platform,
   Alert,
   RefreshControl
 } from 'react-native';
+import Toast from 'react-native-root-toast';
 import { ScrollView } from 'react-native-gesture-handler';
 
 // styles
@@ -25,13 +28,17 @@ import Fabbutton from '../../components/Fabbutton';
 import { Button, Menu, Divider, Provider, Modal, RadioButton, List } from 'react-native-paper';
 import Ripple from 'react-native-material-ripple';
 import { Popover, usePopover } from 'react-native-modal-popover';
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, mobileView, Shadow, SIZES } from '../../constants/Constants';
+
 import { getWalletProductList, deleteWalletProduct } from '../../app/Api/MyWardrobApi/api'
 import config from '../../../config';
 // import { set } from 'lodash';
 import { useSelector } from 'react-redux';
 import Loader from '../../components/Loader';
 import { Badge, Snackbar } from 'react-native-paper';
+
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
 
 const MyWallet = ({ navigation }) => {
   const backButtonClick = () => {
@@ -48,6 +55,8 @@ const MyWallet = ({ navigation }) => {
   const [viewLoading, setViewLoading] = useState(false);
   const [SortColumnType, setSortColumnType] = useState('Desc');
   const [SortColumn, setSortColumn] = useState('addeddate');
+  const [deletevisible, setdeletevisible] = React.useState(false);
+  const [WalletDeleteItem, setWalletDeleteItem] = React.useState("");
 
   useEffect(() => {
     GetProductList();
@@ -68,17 +77,9 @@ const MyWallet = ({ navigation }) => {
     touchableRef,
     popoverAnchorRect,
   } = usePopover();
-
-  const [visible1, setVisible1] = React.useState(false);
-  const showModal = () => setVisible1(true);
-  const hideModal = () => setVisible1(false);
-  const containerStyle = {
-    backgroundColor: 'white',
-    marginHorizontal: 30,
-    borderRadius: 10,
-  };
   const [filteredData, setFilteredData] = useState([]);
   const handleClick = () => {
+    closePopover();
     let ProductDataTempobj = [...filteredData]
     let ProductDataobj = [...ProductList]
     console.log("value", value)
@@ -99,7 +100,8 @@ const MyWallet = ({ navigation }) => {
     else {
       setProductList(ProductDataobj)
     }
-    closePopover()
+
+    // closePopover()
     return;
 
   }
@@ -110,6 +112,7 @@ const MyWallet = ({ navigation }) => {
       setViewLoading(true);
       getWalletProductList(user?.id, auth0Tokeninfo?.accessToken,)
         .then((res) => {
+          console.log("Responce===>", res.data)
           SetIsRefresh(false)
           setViewLoading(false);
           setProductList(res.data);
@@ -128,44 +131,46 @@ const MyWallet = ({ navigation }) => {
     }
 
   }
+  const showModalDelete = (Items) => {
+    setWalletDeleteItem(Items)
+    setTimeout(
+      () => {
+        setdeletevisible(true)
+      },
+      Platform.OS === 'ios' ? 300 : 0,
+    );
+    // setdeletevisible(true)
+  }
+  const hideModalDelete = () => {
+    setdeletevisible(false)
+    setWalletDeleteItem(null)
+  }
+  const containerStyle = {
+    backgroundColor: 'white',
+    marginHorizontal: 30,
+    borderRadius: 10,
+    width: mobileView ? '90%' : 400,
+    alignSelf:'center',
+  };
   const DeleteWalletProduct = (walletCategoryId) => {
-    hideModal()
-    // console.log('ReminderIDdfkjgn', walletCategoryId)
     if (walletCategoryId?._id != null && walletCategoryId?._id != "") {
       if (user !== null && user !== "" && user !== undefined) {
-        // console.log("user=>", user?.id)
-        Alert.alert(
-          "Delete" + ' ' + walletCategoryId?.name,
-          "Are You Sure Delete" + ' ' + walletCategoryId?.name,
-          [
-            {
-              text: "Cancel",
-              onPress: () => console.log("Cancel Pressed"),
-              style: "cancel"
-            },
-            {
-              text: "OK", onPress: () => {
-                setViewLoading(true);
-                deleteWalletProduct(user?.id, walletCategoryId?._id, auth0Tokeninfo?.accessToken)
-                  .then((res) => {
-                    console.log("res.data=>", res.data)
-                    setViewLoading(false);
-                    if (res?.data?.responseType === "Success") {
-                      GetProductList();
-                      setSnackbarMessage("Your Product is Delete ");
-                      setsnackbar(true);
-                    }
-                  })
-                  .catch((err) => {
-                    setViewLoading(false);
-                    // Alert.alert(err.data.status)
-                    console.log(err)
-                  })
-              }
+        setViewLoading(true);
+        deleteWalletProduct(user?.id, walletCategoryId?._id, auth0Tokeninfo?.accessToken)
+          .then((res) => {
+            console.log("res.data=>", res.data)
+            setViewLoading(false);
+            if (res?.data?.responseType === "Success") {
+              GetProductList();
+              // setSnackbarMessage("Your Product is Delete ");
+              // setsnackbar(true);
+              "ios" === Platform.OS ? Toast.show('Your Product is Delete', Toast.LONG) : ToastAndroid.show('Your Product is Delete', ToastAndroid.LONG);
             }
-          ]
-        );
-
+          })
+          .catch((err) => {
+            setViewLoading(false);
+            console.log(err)
+          })
       }
     }
   }
@@ -224,12 +229,12 @@ const MyWallet = ({ navigation }) => {
                       <Text style={styles.subtext}>Alphabet</Text>
                     </View>
                     <View style={styles.flexrow}>
-                      <FontAwesome
+                      {/* <FontAwesome
                         name="sort-amount-asc"
                         size={16}
                         color="grey"
                         style={styles.iconmargin}
-                      />
+                      /> */}
                       <FontAwesome
                         name="sort-amount-desc"
                         size={16}
@@ -250,21 +255,21 @@ const MyWallet = ({ navigation }) => {
                         color="grey"
                         style={styles.iconmargin}
                       />
-                      <FontAwesome
+                      {/* <FontAwesome
                         name="sort-amount-desc"
                         size={16}
                         color="grey"
                         style={styles.iconmargin}
-                      />
+                      /> */}
                     </View>
                   </View>
                 </RadioButton.Group>
                 <View style={styles.flex5}></View>
                 <View style={styles.flex1}>
-                  <Ripple style={styles.btn3Container}>
+                  <Ripple style={styles.btn3Container} onPress={closePopover}>
                     <Text style={styles.textallow}>CANCEL</Text>
                   </Ripple>
-                  <Ripple style={styles.btn3Container} onPress={handleClick}>
+                  <Ripple style={styles.btn3Container} onPress={() => { handleClick(); }}>
                     <Text style={styles.textallow}>OK</Text>
                   </Ripple>
                 </View>
@@ -278,9 +283,9 @@ const MyWallet = ({ navigation }) => {
 
               renderItem={({ item }) => <MyWalletitem item={item}
                 onarrowiconPress={(WalletProductDetails) => {
-                  navigation.navigate('MainCategory', { WalletProductDetails });
+                  navigation.push('MainCategory', { WalletProductDetails });
                 }}
-                onpressdelete={(walletCategoryId) => { DeleteWalletProduct(walletCategoryId) }}
+                onpressdelete={(walletCategoryId) => { showModalDelete(walletCategoryId) }}
               />}
 
               keyExtractor={({ item }, index) => index.toString()}
@@ -288,30 +293,32 @@ const MyWallet = ({ navigation }) => {
           </View>
         </View>
       </ScrollView>
-      <Fabbutton />
+
       <Modal
-        visible={visible1}
-        onDismiss={hideModal}
+        visible={deletevisible}
+        onDismiss={hideModalDelete}
         contentContainerStyle={containerStyle}>
         <View>
           <View style={styles.modalheader}>
-            <Text style={styles.modalheadertext}>Delete ?</Text>
+            <Text style={styles.modalheadertext}>Delete {WalletDeleteItem?.name} ?</Text>
           </View>
           <View style={styles.modaltext}>
-            <Text style={styles.modaltexttext}>
-              do you want to delete all category?
-            </Text>
+            <Text style={styles.modaltexttext}>do you want to delete {WalletDeleteItem?.name} ?</Text>
             <View style={styles.flexbutton}>
-              <Ripple style={styles.canclebtn} onPress={hideModal}>
+              <Ripple style={styles.canclebtn} onPress={hideModalDelete}>
                 <Text style={styles.textcolor}>Cancel</Text>
               </Ripple>
-              <Ripple style={styles.okbtn} onPress={hideModal}>
+              <Ripple style={styles.okbtn} onPress={() => { DeleteWalletProduct(WalletDeleteItem), hideModalDelete() }}
+              >
                 <Text style={styles.textcolor}>OK</Text>
               </Ripple>
             </View>
           </View>
         </View>
       </Modal>
+      <Fabbutton />
+      <Height height={50} />
+      <MainTabScreen active='wallet' />
       <Snackbar
         visible={snackbar}
         onDismiss={onDismissSnackBar}
@@ -327,57 +334,6 @@ const MyWallet = ({ navigation }) => {
   );
 };
 const styles = StyleSheet.create({
-  okbtn: {
-    backgroundColor: Color.gray,
-    marginHorizontal: 5,
-    height: 30,
-    width: 50,
-    borderRadius: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  canclebtn: {
-    backgroundColor: Color.gray,
-    marginHorizontal: 5,
-    height: 30,
-    width: 70,
-    borderRadius: 6,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  textcolor: {
-    color: Color.themeblack,
-    fontSize: 15,
-    fontFamily: 'Poppins-Regular',
-    lineHeight: 19,
-  },
-  modaltexttext: {
-    fontSize: 15,
-    color: 'black',
-    fontFamily: 'Poppins-Regular',
-    lineHeight: 19,
-  },
-
-  modalheadertext: {
-    fontSize: 16,
-    color: Color.white,
-    fontFamily: 'Poppins-Medium',
-    lineHeight: 19,
-  },
-  flexbutton: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    marginTop: 15,
-  },
-  modaltext: {
-    padding: 15,
-  },
-  modalheader: {
-    backgroundColor: 'red',
-    padding: 10,
-    borderTopLeftRadius: 10,
-    borderTopRightRadius: 10,
-  },
   // FILTER
   textallow: {
     fontSize: 13,
@@ -418,7 +374,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: 'center',
     justifyContent: 'center',
-   ...Shadow,
+    ...Shadow,
     height: 40,
     width: 80,
     borderRadius: 10,
@@ -459,12 +415,16 @@ const styles = StyleSheet.create({
   },
   btn3Container: {
     marginHorizontal: 8,
+    height: 30,
+    alignItems: 'flex-end',
+    justifyContent: 'center',
+    paddingHorizontal: 10,
   },
   flex1: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
-    marginHorizontal: 20,
-    marginVertical: 10,
+    // marginHorizontal: 20,
+    marginTop: 6,
   },
   FilterBy: {
     fontSize: SIZES.font18,
@@ -508,6 +468,69 @@ const styles = StyleSheet.create({
   },
   SimilarData: {
     backgroundColor: Color.white,
+  },
+  modaltext: {
+    padding: 15,
+  },
+  modalheader: {
+    backgroundColor: 'red',
+    padding: 10,
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
+  },
+  modaltexttext: {
+    fontSize: 15,
+    color: 'black',
+    fontFamily: 'Poppins-Regular',
+    lineHeight: 19,
+  },
+
+  modalheadertext: {
+    fontSize: 16,
+    color: Color.white,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 19,
+  },
+  flexbutton: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    marginTop: 20,
+  },
+  canclebtn: {
+    backgroundColor: Color.gray,
+    marginHorizontal: 5,
+    height: 35,
+    paddingHorizontal: 10,
+    ...Shadow,
+    // shadowColor: Color.black,
+    // shadowOffset: { height: 0, width: 0 },
+    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    // elevation: Platform.OS === 'android' ? 3 : 3,
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  okbtn: {
+    backgroundColor: Color.gray,
+    marginHorizontal: 5,
+    height: 35,
+    paddingHorizontal: 10,
+    ...Shadow,
+    // shadowColor: Color.black,
+    // shadowOffset: { height: 0, width: 0 },
+    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    // elevation: Platform.OS === 'android' ? 3 : 3,
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  textcolor: {
+    color: Color.black,
+    fontSize: SIZES.font15,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 22,
   },
 });
 

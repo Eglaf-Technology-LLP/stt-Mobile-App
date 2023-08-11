@@ -19,15 +19,11 @@ import { ScrollView } from 'react-native-gesture-handler';
 // styles
 import MainStyle from '../../Style/Styles';
 // iconsList
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
-import Entypo from 'react-native-vector-icons/Entypo';
-import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import Ionicons from 'react-native-vector-icons/Ionicons';
-
-import { MyReminderItem } from '../../components/SavedProductItem';
-import Fabbutton from '../../components/Fabbutton';
 import config from '../../../config';
+
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
 // components
 import {
   LeftIconButton,
@@ -35,18 +31,18 @@ import {
   RoundIconButton,
 } from '../../components/Button';
 import moment from 'moment';
-import { Badge } from 'react-native-paper';
 import Ripple from 'react-native-material-ripple';
-import { Dropdown } from 'react-native-element-dropdown';
 // import DatePicker from 'react-native-neat-date-picker';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
 // Constants
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES, numberoftext, mobileView } from '../../constants/Constants';
 import { useSelector } from 'react-redux';
 import Loader from '../../components/Loader';
 import { baseURL } from "../../../config";
 import { getProductList, createReminder, updateReminder, getAlermDetails, getRemindertupeList, getProductListByCategory } from '../../app/Api/MyReminderApi/api'
 import Pressable from 'react-native/Libraries/Components/Pressable/Pressable';
+import { getBottomSpace } from 'react-native-iphone-x-helper';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 const AddMyReminders = ({ navigation, route }) => {
 
@@ -61,11 +57,14 @@ const AddMyReminders = ({ navigation, route }) => {
   const [RemindertypeList, setRemindertypeList] = useState([]);
   const [viewLoading, setViewLoading] = useState(false);
   const [isRefresh, SetIsRefresh] = useState(false)
+  const [Productname, setProductname] = useState('');
   const [name, setName] = useState('');
+  const [NameError, setNameError] = useState('');
   const [category, setCategory] = useState(ReminderDetails?.articleProductDetail?.categorydetail)
   const [ReminderTypeID, setReminderTypeID] = useState('');
   const [subcategory, setsubcategory] = useState(ReminderDetails?.articleProductDetail?.subCategoryDetail);
   const [alerm, setAlerm] = useState('')
+  console.log("setAlerm", alerm)
   const [CItem, setCItem] = useState('');
   const [Subitem, setSubitem] = useState('');
   const [CItem1, setCItem1] = useState('');
@@ -106,14 +105,17 @@ const AddMyReminders = ({ navigation, route }) => {
     }
   }
   const gotoAddNew = (ProductId) => {
-    navigation.navigate('MyReminders', { ProductId });
+    navigation.push('MyReminders', { ProductId });
   }
   const OnchangName = (e) => {
+    setNameError('')
     setName(e);
   }
   const [DateObj, setDate] = React.useState(moment(new Date()).format('DD-MM-YYYY'));
   const [dateFinal, setdateFinal] = useState(moment(new Date()));
-  const [TimeObj, setTime] = React.useState(moment(new Date()).format('hh:mm'));
+  const [TimeObj, setTime] = React.useState(moment(new Date()).format('hh:mm A'));
+  const [TimeObj1, setTime1] = React.useState(moment(new Date()).format('HH:mm'));
+  const [ServerTime, setServerTime] = React.useState(moment(new Date()).utc());
   const [timeFinal, setTimeFinal] = useState((new Date()))
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
   const [isTimePickerVisible, setTimePickerVisibility] = useState(false);
@@ -124,19 +126,24 @@ const AddMyReminders = ({ navigation, route }) => {
     setDatePickerVisibility(false);
   };
   const showTimePicker = () => {
+    console.log("call===>")
     setTimePickerVisibility(true);
   };
   const hideTimePicker = () => {
     setTimePickerVisibility(false);
   };
   const handleConfirm = date => {
+    hideDatePicker();
     setDate(moment(date).format('DD-MM-YYYY'));
     setdateFinal(date)
-    hideDatePicker();
   };
   const handleTimeConfirm = Time => {
-    setTime(moment(Time).format('hh:mm'));
-    setTimeFinal(Time)
+    console.log("Time======>", Time)
+    setTime(moment(Time).format('hh:mm A'));
+    setTime1(moment(Time).format('HH:mm'))
+    setServerTime(moment(new Date(Time)).utc());
+    console.log("setServerTime===>", moment(new Date(Time)).utc())
+    setTimeFinal(new Date(Time))
     hideTimePicker();
   };
   const cleremodel = () => {
@@ -180,7 +187,6 @@ const AddMyReminders = ({ navigation, route }) => {
       }
     });
     setRemindertypeList(AllRemindertypeList);
-    debugger;
   }
   const GetProductList = (ID) => {
     setProductList([]);
@@ -201,7 +207,8 @@ const AddMyReminders = ({ navigation, route }) => {
                   articlePics: element.imagePath
                 }
                 if (value === tep.value) {
-                  setName(element.articleProductName)
+                  // setName(element.articleProductName)
+                  setProductname(element.articleProductName)
                   setProductImage(element.imagePath)
                 }
                 temp.push(tep)
@@ -232,27 +239,29 @@ const AddMyReminders = ({ navigation, route }) => {
     // console.log("364")
     let retval = true;
     if (name === '' || name === undefined || name === undefined) {
+      setNameError("Please Enter Reminder Name")
       retval = false;
     }
     if (retval === true) {
       if (user !== null && user !== "" && user !== undefined) {
-
         var Articlemodel = {
           "UserCompanyID": user?.id,
           "name": name,
           'alarmDate': dateFinal,
           "targetID": value,
           "targetType": 'ArticleProductAlarm',
-          "alarmTime": timeFinal,
+          "alarmTime": TimeObj1,
           "repeatOptionDetail": alerm,
           "repeatOptionID": alerm?._id,
-          "isAlarmSet": true
+          "isAlarmSet": true,
+          "isOn": true,
+          "AlarmServerDateTime": ServerTime,
         }
-        console.log("407=>", Articlemodel)
+        console.log("407 create =>", Articlemodel)
       }
       createReminder(Articlemodel, user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
-          // console.log("updatemy res.data", res.data)
+          console.log("updatemy res.data", res.data)
           if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
             setViewLoading(false)
             cleremodel();
@@ -263,8 +272,12 @@ const AddMyReminders = ({ navigation, route }) => {
           }
         })
         .catch((err) => {
-          // console.log(err)
+          console.log('err===>', err)
+          setViewLoading(false);
         })
+    }
+    else {
+      setViewLoading(false)
     }
 
   }
@@ -273,11 +286,11 @@ const AddMyReminders = ({ navigation, route }) => {
     setViewLoading(true)
     let retval = true;
     if (name === '' || name === undefined || name === undefined) {
+      setNameError("Please Enter Reminder Name")
       retval = false;
     }
     if (retval === true) {
       if (user !== null && user !== "" && user !== undefined) {
-
         var Articlemodel = {
           "_id": ReminderID,
           "UserCompanyID": user?.id,
@@ -285,17 +298,19 @@ const AddMyReminders = ({ navigation, route }) => {
           'alarmDate': dateFinal,
           "targetID": ReminderDetails?.targetID,
           "targetType": 'ArticleProductAlarm',
-          "alarmTime": timeFinal,
+          "alarmTime": TimeObj1,
           "repeatOptionDetail": alerm,
           "repeatOptionID": alerm?._id,
           'UUID': '123',
-          "isAlarmSet": true
+          "isAlarmSet": true,
+          "isOn": true,
+          "AlarmServerDateTime": ServerTime,
         }
-        // console.log("407=>", Articlemodel)
+        console.log("407 Update =>", Articlemodel)
       }
       updateReminder(Articlemodel, user?.id, ReminderID, auth0Tokeninfo?.accessToken)
         .then((res) => {
-          // console.log("updatemy res.data", res.data)
+          console.log("updatemy res.data", res.data)
           if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
             setViewLoading(false)
             backButtonClick();
@@ -307,6 +322,7 @@ const AddMyReminders = ({ navigation, route }) => {
         })
         .catch((err) => {
           // console.log(err)
+          setViewLoading(false);
         })
     }
 
@@ -321,12 +337,23 @@ const AddMyReminders = ({ navigation, route }) => {
           .then((res) => {
             setReminderDetails(res?.data);
             setName(res?.data?.name);
+            //setProductname()
             setCategory(res?.data?.articleProductDetail?.categorydetail);
             setsubcategory(res?.data?.articleProductDetail?.subCategoryDetail);
-            setTime(moment(res?.data?.alarmTime).format('hh:mm'));
+            // setTime(moment(res?.data?.alarmTime).format('hh:mm'));
+            setTime(res?.data?.alarmTime ? res?.data?.alarmTime : "00:00");
             setDate(moment(res?.data?.alarmDate).format('DD-MM-YYYY'));
             setdateFinal(res?.data?.alarmDate);
-            setTimeFinal(res?.data?.alarmTime);
+            // setTimeFinal(res?.data?.alarmTime);
+            const hh = res?.data?.alarmTime ? res?.data?.alarmTime.split(':')[0] : "00";
+            const mm = res?.data?.alarmTime ? res?.data?.alarmTime.split(':')[1] : "00";
+            const todaydate = moment(new Date()).format("YYYY-MM-DD");
+            const date1 = moment(todaydate).set("hour", hh).set("minute", mm);
+            console.log("date1=====>", new Date(date1))
+            setTimeFinal(date1 ? new Date(date1) : new Date());
+            setServerTime(moment(new Date(date1)).utc())
+            setTime(res?.data?.alarmTime ? moment(new Date(date1)).format('hh:mm A') : "00:00");
+            setTime1(res?.data?.alarmTime ? moment(new Date(date1)).format('HH:mm') : moment(new Date()).format('HH:mm'))
             setAlerm(res?.data?.repeatOptionDetail);
             setCItem1(res?.data?.articleProductDetail?.categorydetail);
             setSubitem1(res?.data?.articleProductDetail?.subCategoryDetail);
@@ -343,252 +370,249 @@ const AddMyReminders = ({ navigation, route }) => {
     }
   }
   const onRefresh = React.useCallback(() => {
-    GetProductList(route.params.CItem);
+    // GetProductList(route.params.CItem);
     GetRemindertypeList();
-    GetAlermDetails();
-    cleremodel()
+    // GetAlermDetails();
+    // cleremodel()
   }, []);
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
-      <Loader visible={viewLoading} />
-      <ScrollView
-        refreshControl={
-          <RefreshControl
-            // enabled={true}
-            refreshing={isRefresh}
-            onRefresh={onRefresh}
-          />
-        }>
+      <KeyboardAwareScrollView
+        keyboardShouldPersistTaps={'handled'}
+        contentContainerStyle={{ paddingBottom: getBottomSpace() }}>
+        <Loader visible={viewLoading} />
+        <ScrollView
+          refreshControl={
+            <RefreshControl
+              // enabled={true}
+              refreshing={isRefresh}
+              onRefresh={onRefresh}
+            />
+          }>
 
-        <View>
-          <View style={styles.header}>
-            <Ripple
-              style={styles.backarrow}
-              onPress={backButtonClick}>
-              <AntDesign name="arrowleft" size={21} color="black" />
-            </Ripple>
-            <View>
-              {ReminderID !== null && ReminderID !== undefined && ReminderID !== "" ?
-                <Text style={styles.icontext}> Edit Reminder</Text>
-                :
-                <Text style={styles.icontext}> Add Reminder</Text>
-              }
-            </View>
-            <View style={styles.searchicons}>
-              <TouchableOpacity></TouchableOpacity>
-            </View>
-          </View>
-          <View style={styles.container}>
-            {ReminderID === null || ReminderID === undefined || ReminderID === "" ?
-              <View style={{ alignItems: 'center' }} >
-                <View style={styles.dealImagecontainer}>
-                  <Image
-                    source={{ uri: baseURL + ProductImage }}
-                    style={styles.dealImage}
-                  />
-                </View>
-              </View>
-              : <View style={{ alignItems: 'center' }}>
-                <View style={styles.dealImagecontainer}>
-                  <Image
-                    source={{ uri: config.contentUrl.concat("", ReminderDetails?.articleProductDetail?.articlePics) }}
-                    style={styles.dealImage}
-                  />
-                </View>
-                <Text style={styles.prodname}>{ReminderDetails?.articleProductDetail?.articleName}</Text>
-              </View>
-            }
-            {ReminderID === null || ReminderID === undefined || ReminderID === "" ?
-              <View style={styles.ColInput}>
-                <Text style={styles.labelInput}>Category</Text>
-                <View style={styles.center}>
-                  <View style={styles.rowtextinput}>
-                    {/* {
-                      (CItem != null && CItem != undefined && CItem != "") ? */}
-                    <TextInput
-                      editable={false}
-                      value={CItem?.name + "/" + Subitem?.name}
-                      placeholder="Select Category"
-                      style={styles.categorytextbox}
-                    />
-                    {/* : <TextInput
-                          editable={false}
-                          placeholder="Select Category"
-                          style={styles.Textbox}
-                        />
-                    } */}
-                    <TouchableOpacity style={styles.categoryIcon}
-                      onPress={(AddMyReminder) => {
-                        navigation.navigate('MyStuffcategory', { "PageName": "AddMyReminder" });
-                      }}
-                    >
-                      <AntDesign name="copy1" size={20} color="white" />
-                    </TouchableOpacity>
-                  </View>
-                </View>
-              </View>
-              :
-              <View styles={styles.ColInput}>
-                <Text style={styles.labelInput}>Category</Text>
-                <TextInput
-                  editable={false}
-                  placeholder="Category"
-                  value={CItem?.name + "/" + Subitem?.name}
-                  style={styles.Textbox} />
-              </View>
-            }
-            {ReminderID === null || ReminderID === undefined || ReminderID === "" ?
-              <View styles={styles.ColInput}>
-                <Text style={styles.labelInput}>Select Product</Text>
-                <Dropdown
-                  style={styles.dropdown}
-                  placeholderStyle={styles.placeholderStyle}
-                  selectedTextStyle={styles.selectedTextStyle}
-                  inputSearchStyle={styles.inputSearchStyle}
-                  iconStyle={styles.iconStyle}
-                  data={ProductList}
-                  search={true}
-                  maxHeight={400}
-                  labelField="label"
-                  valueField="value"
-                  placeholder={!isFocus ? 'Select item' : '...'}
-                  searchPlaceholder="Search..."
-                  value={value}
-                  onFocus={() => setIsFocus(true)}
-                  onBlur={() => setIsFocus(false)}
-                  onChange={item => {
-                    setValue(item?.value)
-                    setName(item?.label)
-                    setProductImage(item?.articlePics)
-                    setIsFocus(false);
-                  }}
-                />
-              </View>
-              : <></>}
-            <View styles={styles.ColInput}>
-              <Text style={styles.labelInput}>Add Name</Text>
-              <TextInput
-                placeholder="Add Name"
-                value={name}
-                onChangeText={(e) => { OnchangName(e) }}
-                style={styles.Textbox} />
-            </View>
-            <View>
-              <Text style={styles.labelInput}>Select Date</Text>
-              <Pressable onPress={showDatePicker}>
-                <View style={styles.Textbox1}>
-                  <TextInput editable={false} value={DateObj} />
-                  <Ripple
-                    rippleColor={Color.gray}
-                    rippleSize={200}
-                    style={styles.ripple}
-                    onPress={showDatePicker}
-                  >
-                    <AntDesign name="calendar" size={18} color={Color.white} />
-                  </Ripple>
-                </View>
-              </Pressable>
-              <DateTimePickerModal
-                date={new Date(dateFinal)}
-                isVisible={isDatePickerVisible}
-                mode="date"
-                locale="en_GB"
-                onConfirm={handleConfirm}
-                onCancel={hideDatePicker}
-              />
-            </View>
-            <View>
-              <Text style={styles.labelInput}>Select Time</Text>
-              <Pressable onPress={showTimePicker}>
-                <View style={styles.Textbox1}>
-
-                  <TextInput editable={false} value={TimeObj} />
-                  <Ripple
-                    rippleColor={Color.gray}
-                    rippleSize={200}
-                    style={styles.clockripple}
-                    onPress={showTimePicker}>
-                    <AntDesign name="clockcircleo" size={18} color={Color.white} />
-                  </Ripple>
-                </View>
-              </Pressable>
-              <DateTimePickerModal
-                date={new Date(timeFinal)}
-                isVisible={isTimePickerVisible}
-                mode="time"
-                onConfirm={handleTimeConfirm}
-                onCancel={hideTimePicker}
-              />
-            </View>
-            <View style={{ marginTop: 20, }}>
-              <View style={styles.sizeboxes}>
-                {
-                  RemindertypeList.length > 0 ?
-                    RemindertypeList.map((itemsObj1) => {
-                      if (alerm?._id === itemsObj1?._id) {
-                        if (itemsObj1.isDefault === false) {
-                          itemsObj1.isDefault = true;
-                        }
-                      }
-                      else {
-                        itemsObj1.isDefault = false;
-                      }
-                      return <View style={itemsObj1.isDefault === true ? styles.ActiveBackground : ''}>
-                        <TouchableOpacity
-                          disabled={itemsObj1.isDefault === true}
-                          style={itemsObj1.isDefault === false ? styles.roundBox : ''}
-                          onPress={() => { OnReminderClick(itemsObj1) }}>
-                          <Text style={[styles.sizeLabelText_active, itemsObj1.isDefault === true ? styles.activetext : '']}>{itemsObj1.name}</Text>
-                        </TouchableOpacity>
-                      </View>
-                    })
-                    : <></>
+          <View>
+            <View style={styles.header}>
+              <Ripple
+                style={styles.backarrow}
+                onPress={backButtonClick}>
+                <AntDesign name="arrowleft" size={21} color="black" />
+              </Ripple>
+              <View>
+                {ReminderID !== null && ReminderID !== undefined && ReminderID !== "" ?
+                  <Text style={styles.icontext}> Edit Reminder</Text>
+                  :
+                  <Text style={styles.icontext}> Add Reminder</Text>
                 }
               </View>
+              <View style={styles.searchicons}>
+                <TouchableOpacity></TouchableOpacity>
+              </View>
             </View>
-            <View style={styles.btnrow}>
-              {ReminderID !== null && ReminderID !== undefined && ReminderID !== "" ?
-                <View style={styles.buttonContainer}>
-                  <LeftIconButton
-                    showLoader={viewLoading}
-                    onPress={UpdateReminder}
-                    title={'Update'}
-                    color={Color.white}
-                    backgroundColor={Color.themeColor}
-                  />
+            <View style={styles.container}>
+              {ReminderID === null || ReminderID === undefined || ReminderID === "" ?
+                <View style={{ alignItems: 'center' }} >
+                  <View style={styles.dealImagecontainer}>
+                    {ProductImage !== null && ProductImage !== undefined && ProductImage !== "" ?
+                      <Image
+                        resizeMode='contain'
+                        source={{ uri: baseURL + ProductImage }}
+                        style={styles.dealImage}
+                      />
+                      : <Image
+                        resizeMode='contain'
+                        source={require("../../assets/Images/noproduct.jpg")}
+                        style={styles.dealImage}
+                      />
+                    }
+                  </View>
+                  <Text style={styles.prodname}>{Productname}</Text>
                 </View>
                 :
-                < View style={styles.buttonContainer}>
-                  <LeftIconButton
-                    showLoader={viewLoading}
-                    onPress={(e) => { CreateAlerm(e) }}
-                    // onPress={CreateAlerm}
-                    title={'Save'}
-                    color={Color.white}
-                    backgroundColor={Color.themeColor}
-                  />
+                <View
+                  style={{
+                    alignItems: 'center',
+                  }}>
+                  <View style={styles.dealImagecontainer}>
+                    {ReminderDetails?.articleProductDetail?.articlePics !== null && ReminderDetails?.articleProductDetail?.articlePics !== undefined && ReminderDetails?.articleProductDetail?.articlePics !== "" ?
+                      <Image
+                        source={{ uri: config.contentUrl.concat("", ReminderDetails?.articleProductDetail?.articlePics) }}
+                        style={styles.dealImage}
+                      />
+                      : <Image
+                        resizeMode='contain'
+                        source={require("../../assets/Images/noproduct.jpg")}
+                        style={styles.dealImage}
+                      />
+                    }
+                  </View>
+                  <Text style={styles.prodname}>{ReminderDetails?.articleProductDetail?.articleName}</Text>
                 </View>
               }
-              <View style={styles.buttonContainer}>
-                <LeftIconButton
-                  showLoader={false}
-                  title={'Discard'}
-                  // onPress={() => {
-                  //   navigation.navigate('AddNew', {});
-                  // }}
-                  onPress={backButtonClick}
-                  color={Color.themeColor}
-                  backgroundColor={Color.white}
-                />
+              <View style={styles.inputrow}>
+                {ReminderID === null || ReminderID === undefined || ReminderID === "" ?
+                  <View style={styles.ColInput}>
+                    <Text style={styles.labelInput}>Category</Text>
+                    <TextInput
+                      editable={false}
+                      placeholder="Category"
+                      value={CItem?.name + "/" + Subitem?.name}
+                      style={styles.Textbox} />
+                  </View>
+                  :
+                  <View style={styles.ColInput}>
+                    <Text style={styles.labelInput}>Reminder</Text>
+                    <TextInput
+                      editable={false}
+                      placeholder="Category"
+                      value={CItem?.name + "/" + Subitem?.name}
+                      style={styles.Textbox} />
+                  </View>
+                }
+                <View style={{ paddingHorizontal: mobileView ? 0 : 10, }}></View>
+                <View style={[styles.ColInput,]}>
+                  <Text style={styles.labelInput}>Reminder</Text>
+                  <TextInput
+                    maxLength={30}
+                    placeholder="Add reminder name"
+                    value={name}
+                    onChangeText={(e) => { OnchangName(e) }}
+                    style={styles.Textbox} />
+                  {NameError.length > 0 ? <Text style={{ color: 'red', marginLeft: 10 }}>{NameError}</Text> : <></>}
+                  <Text style={{ ...numberoftext, right: 10 }}>{name.length}/30</Text>
+                </View>
+              </View>
+              <View style={styles.inputrow}>
+                <View style={styles.ColInput}>
+                  <Text style={styles.labelInput}>Select Date</Text>
+                  <Pressable onPress={showDatePicker}>
+                    <View style={styles.Textbox1}>
+                      <TextInput editable={false} value={DateObj} style={styles.inputtext} />
+                      <Ripple
+                        rippleColor={Color.gray}
+                        rippleSize={200}
+                        style={styles.ripple}
+                        onPress={showDatePicker}
+                      >
+                        <AntDesign name="calendar" size={18} color={Color.white} />
+                      </Ripple>
+                    </View>
+                  </Pressable>
+                  <DateTimePickerModal
+                    date={new Date(dateFinal)}
+                    isVisible={isDatePickerVisible}
+                    mode="date"
+                    locale="en_GB"
+                    onConfirm={handleConfirm}
+                    onCancel={hideDatePicker}
+                  />
+                </View>
+                <View style={{ paddingHorizontal: mobileView ? 0 : 10, }}></View>
+                <View style={styles.ColInput}>
+                  <Text style={styles.labelInput}>Select Time</Text>
+                  <Pressable onPress={showTimePicker}>
+                    <View style={styles.Textbox1}>
+
+                      <TextInput editable={false} value={TimeObj} style={styles.inputtext} />
+                      <Ripple
+                        rippleColor={Color.gray}
+                        rippleSize={200}
+                        style={styles.clockripple}
+                        onPress={showTimePicker}>
+                        <AntDesign name="clockcircleo" size={18} color={Color.white} />
+                      </Ripple>
+                    </View>
+                  </Pressable>
+                  <DateTimePickerModal
+                    date={new Date(timeFinal)}
+                    isVisible={isTimePickerVisible}
+                    mode="time"
+                    onConfirm={handleTimeConfirm}
+                    onCancel={hideTimePicker}
+                  />
+                </View>
+              </View>
+              <View style={{ marginTop: 20, }}>
+                <View style={styles.sizeboxes}>
+                  {
+                    RemindertypeList.length > 0 ?
+                      RemindertypeList.map((itemsObj1) => {
+                        if (alerm?._id === itemsObj1?._id) {
+                          if (itemsObj1.isDefault === false) {
+                            itemsObj1.isDefault = true;
+                          }
+                        }
+                        else {
+                          itemsObj1.isDefault = false;
+                        }
+                        return <View style={itemsObj1.isDefault === true ? styles.ActiveBackground : ''}>
+                          <TouchableOpacity
+                            // disabled={itemsObj1.isDefault === true}
+                            style={itemsObj1.isDefault === false ? styles.roundBox : ''}
+                            onPress={() => { OnReminderClick(itemsObj1) }}>
+                            <Text style={[styles.sizeLabelText_active, itemsObj1.isDefault === true ? styles.activetext : '']}>{itemsObj1.name}</Text>
+                          </TouchableOpacity>
+                        </View>
+                      })
+                      : <></>
+                  }
+                </View>
+              </View>
+              <View style={styles.btnrow}>
+                {ReminderID !== null && ReminderID !== undefined && ReminderID !== "" ?
+                  <View style={styles.buttonContainer}>
+                    <LeftIconButton
+                      showLoader={viewLoading}
+                      onPress={UpdateReminder}
+                      title={'Update'}
+                      color={Color.white}
+                      backgroundColor={Color.themeColor}
+                    />
+                  </View>
+                  :
+                  < View style={styles.buttonContainer}>
+                    <LeftIconButton
+                      showLoader={viewLoading}
+                      onPress={(e) => { CreateAlerm(e) }}
+                      // onPress={CreateAlerm}
+                      title={'Save'}
+                      color={Color.white}
+                      backgroundColor={Color.themeColor}
+                    />
+                  </View>
+                }
+                <View style={styles.buttonContainer}>
+                  <LeftIconButton
+                    showLoader={false}
+                    title={'Discard'}
+                    // onPress={() => {
+                    //   navigation.push('AddNew', {});
+                    // }}
+                    onPress={backButtonClick}
+                    color={Color.themeColor}
+                    backgroundColor={Color.white}
+                  />
+                </View>
               </View>
             </View>
           </View>
-        </View>
-      </ScrollView>
+        </ScrollView>
+        <Height height={50} />
+      </KeyboardAwareScrollView>
+      <MainTabScreen active='home' />
+
     </SafeAreaView >
   );
 };
 const styles = StyleSheet.create({
+  inputrow: {
+    flexDirection: mobileView ? 'column' : 'row',
+    flex: 1,
+  },
+  inputtext: {
+    color: Color.black,
+    fontFamily: 'Poppins-Medium',
+
+  },
   sizeLabelText_active: {
     color: Color.black,
     fontSize: 13,
@@ -609,8 +633,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   buttonContainer: {
-    // width: '25%',
+    width: '40%',
     marginHorizontal: 7,
+    marginTop: 20,
   },
   sizeboxes: {
     marginHorizontal: 8,
@@ -626,7 +651,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 10,
-    paddingHorizontal: 15,
+    paddingHorizontal: mobileView ? 20 : 30,
     borderRadius: 20,
     backgroundColor: Color.white,
     marginRight: 10,
@@ -637,9 +662,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: Color.themepink,
     paddingVertical: 10,
-    paddingHorizontal: 15,
+    paddingHorizontal: mobileView ? 20 : 30,
     borderRadius: 50,
-   ...Shadow,
+    ...Shadow,
     marginRight: 10,
     marginBottom: 20,
   },
@@ -664,19 +689,18 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   Textbox1: {
-     alignItems: "center",
+    alignItems: "center",
     justifyContent: "space-between",
     flexDirection: "row",
-     alignSelf: 'center',
-    width: '95%',
     marginVertical: 5,
-    backgroundColor:Color.white,
-    borderRadius:10,
-  ...Shadow,
+    backgroundColor: Color.white,
+    borderRadius: 10,
+    ...Shadow,
     paddingHorizontal: 10,
     fontSize: 14,
-    lineHeight:20,
-    paddingVertical:Platform.OS === 'android' ? 10 : 10,
+    lineHeight: 20,
+    color: Color.black,
+    paddingVertical: Platform.OS === 'android' ? 0 : 10,
     fontFamily: 'Poppins-Medium',
   },
   labelInput: {
@@ -705,8 +729,6 @@ const styles = StyleSheet.create({
     marginTop: 5
   },
   Textbox: {
-    width: '95%',
-    alignSelf: 'center',
     marginVertical: 5,
     backgroundColor: Color.white,
     borderRadius: 10,
@@ -731,24 +753,24 @@ const styles = StyleSheet.create({
     width: '85%',
   },
   ColInput: {
-    marginTop: 0,
-    marginBottom: 5,
-    marginHorizontal: 10,
-    alignContent: 'center',
+    flex: 1,
   },
   prodname: {
-    flex: 1,
-    flexWrap: "wrap",
+    // flex: 1,
+    // flexWrap: "wrap",
+    textAlign: 'center',
     fontSize: 18,
     color: 'black',
+    marginTop: 10,
     fontFamily: 'Poppins-Medium',
   },
   dealImagecontainer: {
-    height: 100,
-    width: 100,
+    height: 110,
+    width: 110,
+    alignItems: 'center',
+    justifyContent: 'center',
     backgroundColor: 'white',
     borderRadius: 10,
-    marginRight: 30,
     // marginLeft:5,
     shadowColor: 'black',
     shadowOffset: {

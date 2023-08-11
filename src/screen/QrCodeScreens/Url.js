@@ -1,4 +1,4 @@
-import React, { useState, useEffect , useRef} from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   StyleSheet,
   View,
@@ -20,7 +20,7 @@ import { Button } from 'react-native-paper';
 import Modal from 'react-native-modal';
 import Ripple from 'react-native-material-ripple';
 // Constants
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES, numberoftext } from '../../constants/Constants';
 // components
 import { LeftIconButton, TextButton } from '../../components/Button';
 // iconsList
@@ -29,13 +29,17 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
-import { getQrcodestring, qrcodeTypesave, updateqrcodeTypestring, qrcodeTypeUpdate } from '../../app/Api/QrCodeApi/api';
-import { baseURL } from '../../../config';
-// import RNFS from "react-native-fs";
-// import CameraRoll from "@react-native-community/cameraroll";
+import { getQrcodestrings, qrcodeTypesave, updateqrcodeTypestring, qrcodeTypeUpdate } from '../../app/Api/QrCodeApi/api';
+import { baseURL, frontURL } from '../../../config';
 import moment from 'moment';
 import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
+import RNFS from 'react-native-fs';
+import Toast from 'react-native-root-toast';
+
+
 const Url = ({ route }) => {
   const { items } = route.params;
   console.log('items', items)
@@ -67,9 +71,17 @@ const Url = ({ route }) => {
 
   const onChangeWebsite = (e) => {
     setWebsiteaddressError('')
+    if (
+      !new RegExp("(https?://)?([\\da-z.-]+)\\.([a-z.]{2,6})[/\\w .-]*/?").test(e.nativeEvent.text)
+    ) {
+      setWebsiteaddressError("Invalid");
+      setWebsiteaddress(e.nativeEvent.text);
+    } else {
+      setWebsiteaddress(e.nativeEvent.text);
+    }
     // setQrcodetypedata(null)
     // console.log("text=>", e.nativeEvent.text)
-    setWebsiteaddress(e.nativeEvent.text)
+    // setWebsiteaddress(e.nativeEvent.text)
   }
   const onChangeQrcodename = (e) => {
     setQRcodeNameError('')
@@ -86,6 +98,10 @@ const Url = ({ route }) => {
       }
       if (!Websiteaddress) {
         setWebsiteaddressError("Please fill web site address")
+        return;
+      }
+      if (WebsiteaddressError === "Invalid") {
+        setWebsiteaddressError("Invalid web site address")
         return;
       }
 
@@ -111,7 +127,8 @@ const Url = ({ route }) => {
         "Organization": "",
         "Address": "",
         "Email": "",
-        "IsMobileApp": true
+        "IsMobileApp": true,
+        "IsPublished": true,
 
       }
       console.log("qrcodeTypeModel ,", JSON.stringify(qrcodeTypeModel))
@@ -137,7 +154,7 @@ const Url = ({ route }) => {
   const Qrcodestringadd = (PID) => {
 
     // let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID;
-    let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID + '&render=details&maptarget=personal';
+    let url = frontURL + 'PersonalQrCodedetails?mapId=' + PID + '&render=details&maptarget=personal';
     let Qrcodestring = {
       _id: PID,
       UserCompanyID: user?.id,
@@ -166,7 +183,7 @@ const Url = ({ route }) => {
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
       console.log("user=>", user?.id)
-      getQrcodestring(user?.id, PID, auth0Tokeninfo?.accessToken,)
+      getQrcodestrings(user?.id, PID, auth0Tokeninfo?.accessToken,)
         .then((res) => {
           setViewLoading(false)
           console.log("My Qrcoddestring-", res.data)
@@ -197,6 +214,10 @@ const Url = ({ route }) => {
       else {
         id = items?._id;
       }
+      if (WebsiteaddressError === "Invalid") {
+        setWebsiteaddressError("Invalid web site address")
+        return;
+      }
       console.log("Qrcode id =", id)
       let qrcodeTypeModelUpdate = {
         "_id": id,
@@ -221,7 +242,8 @@ const Url = ({ route }) => {
         "Organization": "",
         "Address": "",
         "Email": "",
-        "IsMobileApp": true
+        "IsMobileApp": true,
+        "IsPublished": true,
       }
       console.log("qrcodeTypeModel ,", JSON.stringify(qrcodeTypeModelUpdate))
       setViewLoading(true)
@@ -272,29 +294,13 @@ const Url = ({ route }) => {
 
   const onDownload = async () => {
     try {
-
-      // if (Platform.OS === "android" &&
-      //   !(await hasAndroidPermission())) {
-      //   return;
-      // }
       const { config, fs } = RNFetchBlob;
-      let PictureDir = fs.dirs.DownloadDir;
-      // console.log("PictureDir", fs.dirs)
-      const file_path = PictureDir + `/URL${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
+      let PictureDir = Platform.OS == 'ios' ? fs.dirs.DocumentDir : fs.dirs.DownloadDir;
+      const file_path = PictureDir + `/Qrcode_${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
       svg.toDataURL((data) => {
-        // console.log("data ", data)
-        fs.createFile(file_path, data, 'base64')
-          .then((rep) => {
-            console.log("rep" , rep)
-            // let savestring = 'QRCode saved to ' + rep ;
-            // CameraRoll.save(file_path, 'photo')
-            ToastAndroid.show( "QRCode saved", ToastAndroid.LONG);
-            // alert(JSON.stringify(rep));
-          })
-          .catch((error) => {
-            console.log("error-303",JSON.stringify(error))
-            alert(JSON.stringify(error));
-          });
+        RNFS.writeFile(file_path, data, 'base64')
+          .then(() =>
+            "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG));
       });
 
     } catch (error) {
@@ -304,37 +310,13 @@ const Url = ({ route }) => {
   }
   const onitemDownload = async () => {
     try {
-
-      // if (Platform.OS === "android" &&
-      //   !(await hasAndroidPermission())) {
-      //   return;
-      // }
       const { config, fs } = RNFetchBlob;
-      let PictureDir = fs.dirs.DownloadDir;
-      // console.log("PictureDir", fs.dirs)
-      const file_path = PictureDir + `/URL${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
+      let PictureDir = Platform.OS == 'ios' ? fs.dirs.DocumentDir : fs.dirs.DownloadDir;
+      const file_path = PictureDir + `/Qrcode_${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
       svgitem.toDataURL((data) => {
-        // console.log("data ", data)
-        fs.createFile(file_path, data, 'base64')
-          .then((rep) => {
-            console.log("rep" , rep)
-            // let savestring = 'QRCode saved to ' + rep ;
-            // CameraRoll.save(file_path, 'photo')
-            ToastAndroid.show( "QRCode saved", ToastAndroid.LONG);
-            // alert(JSON.stringify(rep));
-          })
-          .catch((error) => {
-            console.log("error-303",JSON.stringify(error))
-            alert(JSON.stringify(error));
-          });
-        // RNFS.writeFile(file_path, data, 'base64')
-        //   .then((success) => {
-        //     console.log(success)
-        //     return CameraRoll.save(file_path, 'photo')
-        //   })
-        //   .then(() => {
-        //     ToastAndroid.show('QRCode saved to gallery', ToastAndroid.LONG);
-        //   });
+        RNFS.writeFile(file_path, data, 'base64')
+          .then(() =>
+            "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG));
       });
 
     } catch (error) {
@@ -384,19 +366,23 @@ const Url = ({ route }) => {
               style={styles.Textbox}
               value={QRcodeName}
               onChange={(e) => { onChangeQrcodename(e) }}
+              maxLength={30}
             />
-            {QRcodeNameError.length > 0 && <Text style={{ color: "red" }}>{QRcodeNameError}</Text>}
+            {QRcodeNameError.length > 0 && <Text style={styles.errorText}>{QRcodeNameError}</Text>}
+            <Text style={{ ...numberoftext, right: 10 }}>{QRcodeName?.length}/30</Text>
           </View>
 
           <View style={styles.ColInput}>
             <Text style={styles.labelInput}>Enter web site address below</Text>
             <TextInput
+              multiline={true}
+              numberOfLines={3}
               value={Websiteaddress}
               placeholder="Enter web site address below"
-              style={styles.Textbox}
+              style={[styles.Textbox, { textAlignVertical: 'top' }]}
               onChange={(e) => { onChangeWebsite(e) }}
             />
-            {WebsiteaddressError.length > 0 && <Text>{WebsiteaddressError}</Text>}
+            {WebsiteaddressError.length > 0 && <Text style={styles.errorText}>{WebsiteaddressError}</Text>}
           </View>
 
           <View style={styles.ColInput1}>
@@ -501,6 +487,8 @@ const Url = ({ route }) => {
               : <></>}
         </View>
       </ScrollView>
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView >
   );
 };
@@ -592,34 +580,18 @@ const styles = StyleSheet.create({
     alignContent: 'center',
   },
   Textbox: {
-    // marginTop: 0,
-    // marginBottom: 6,
-   
-    // alignContent: 'center',
-    // backgroundColor: 'white',
-    // alignSelf: 'center',
-    // borderRadius: 10,
-    // shadowColor: Color.black,
-    // shadowOffset: { height: 0, width: 0 },
-    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    // elevation: Platform.OS === 'android' ? 3 : 3,
-    // paddingHorizontal: 20,
-    // fontSize: 16,
-    // fontWeight: '600',
-    // paddingTop: 10,
-    // paddingBottom: 10,
     marginHorizontal: 10,
     marginVertical: 5,
-    backgroundColor:Color.white,
+    backgroundColor: Color.white,
     borderRadius: 10,
-  ...Shadow,
+    ...Shadow,
     paddingHorizontal: 10,
     fontSize: 14,
-    lineHeight:20,
-    paddingVertical:Platform.OS === 'android' ? 10 : 15,
+    lineHeight: 20,
+    paddingVertical: Platform.OS === 'android' ? 10 : 15,
     fontFamily: 'Poppins-Medium',
-    width: '95%',
+    
+    maxHeight: 200
   },
 
   ModalBody: {
@@ -628,6 +600,15 @@ const styles = StyleSheet.create({
   QRCodeImage: {
     height: 160,
     width: 160,
+  },
+  errorText: {
+    color: Color.red,
+    fontSize: SIZES.font15,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 18,
+    marginLeft: 15,
+    marginVertical: 4,
+    alignContent: 'center',
   },
 });
 

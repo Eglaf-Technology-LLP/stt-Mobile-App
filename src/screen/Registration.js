@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState,useEffect } from 'react';
 import {
   StyleSheet,
   View,
@@ -22,8 +22,14 @@ import FontAwesome from 'react-native-vector-icons/FontAwesome';
 
 const Registration = ({ navigation }) => {
   const Registration2 = () => {
-    navigation.navigate('Registration2');
+    navigation.push('Registration2');
   };
+  useEffect(() => {
+    console.log("ShowSlider ", "Praveen Upadhayay")
+    // console.log("user ", user)
+    // console.log("accessToken", accessToken)
+  
+}, [])
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
       <View style={styles.container}>

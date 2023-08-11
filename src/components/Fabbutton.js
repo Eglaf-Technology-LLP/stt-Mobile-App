@@ -1,4 +1,4 @@
-import * as React from 'react';
+import React, { useState } from 'react';
 import { FAB, Portal, Provider } from 'react-native-paper';
 import { Color } from '../constants/Constants';
 import { useNavigation } from '@react-navigation/native';
@@ -17,26 +17,28 @@ import {
 const Fabbutton = ({ }) => {
   const navigation = useNavigation();
   const MyQRCode = () => {
-    navigation.navigate('EditCategory');
+    navigation.push('EditCategory');
   };
   const [state, setState] = React.useState({ open: false });
 
   const onStateChange = ({ open }) => setState({ open });
 
   const { open } = state;
-
+  const [CItem, setCItem] = useState(null)
+  const [Subitem, setSubitem] = useState(null)
   return (
     <Provider>
       <Portal>
         <FAB.Group
+          style={{bottom:55}}
           // small={true}
           open={open}
           fabStyle={{
             backgroundColor: Color.pink,
             height: 55,
             width: 55,
-            alignItems:'center',
-            justifyContent:'center',
+            alignItems: 'center',
+            justifyContent: 'center',
           }}
           icon={open ? 'window-close' : 'plus'}
           actions={[
@@ -45,7 +47,7 @@ const Fabbutton = ({ }) => {
               labelTextColor: Color.black,
               icon: 'qrcode',
               label: 'QR Code',
-              onPress: () => navigation.navigate("MyQRCode"),
+              onPress: () => navigation.push("CreateQrCode"),
             },
             {
 
@@ -54,9 +56,9 @@ const Fabbutton = ({ }) => {
                 source={require('../assets/Images/stuff.png')}
                 style={{ height: 25, width: 25, }}
               /></View>,
-              label: 'My Home',
+              label: 'My Stuff',
               labelTextColor: Color.black,
-              onPress: () => navigation.navigate("MyStuff"),
+              onPress: () => navigation.push('AddNew', { CItem, Subitem }),
             },
           ]}
           onStateChange={onStateChange}

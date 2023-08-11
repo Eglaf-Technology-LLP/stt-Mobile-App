@@ -1,5 +1,5 @@
 //import liraries
-import React, {Component, useState} from 'react';
+import React, { Component, useState } from 'react';
 import {
   View,
   Text,
@@ -9,32 +9,17 @@ import {
   ScrollView,
   TouchableOpacity,
 } from 'react-native';
-import {Divider, Badge} from 'react-native-paper';
-import {Color, SIZES} from '../constants/Constants';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import AntDesign from 'react-native-vector-icons/AntDesign';
-import {Popover, usePopover} from 'react-native-modal-popover';
-import Ripple from 'react-native-material-ripple';
-import {useNavigation} from '@react-navigation/native';
-// components
-import {
-  LeftIconButton,
-  TextButton,
-  RoundIconButton,
-} from '../components/Button';
-import {Item} from 'react-native-paper/lib/typescript/components/List/List';
-import CheckBox from '@react-native-community/checkbox';
-import {Colors} from 'react-native/Libraries/NewAppScreen';
+import { Divider, Badge } from 'react-native-paper';
+import { Color, SIZES } from '../constants/Constants';
+import { Checkbox } from 'react-native-paper';
 
 // create a component
 
 export const Card = props => {
-  const {item, value, onValueChange,backgroundColor} = props;
+  const { item, value, onValueChange, backgroundColor } = props;
   return (
     <View style={styles.whitebg}>
-      <View style={[styles.card, {backgroundColor: item.backgroundColor}]} >
+      <View style={[styles.card, { backgroundColor: item.backgroundColor }]} >
         <View>
           <Text style={styles.cardnumber}>
             **** **** **** {item.last4number}
@@ -56,11 +41,16 @@ export const Card = props => {
       </View>
 
       <View style={styles.checkboxcontainer}>
-        <CheckBox
+        {/* <CheckBox
           tintColors={{true: Color.themeColor}}
           disabled={false}
           value={value}
           onValueChange={onValueChange}
+        /> */}
+        <Checkbox.Android
+          status={value ? 'checked' : 'unchecked'}
+          onPress={onValueChange}
+          color={Color.pink}
         />
         <Text style={styles.labelInput}>Set as default payment method</Text>
       </View>

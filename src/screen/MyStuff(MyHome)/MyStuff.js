@@ -6,6 +6,7 @@ import {
   Text,
   Image,
   FlatList,
+  ToastAndroid,
   TouchableOpacity,
   StatusBar,
   SafeAreaView,
@@ -17,8 +18,9 @@ import {
   Alert,
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
+import { Modal } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
-
+import Toast from 'react-native-root-toast';
 // styles
 import MainStyle from '../../Style/Styles';
 // iconsList
@@ -35,9 +37,12 @@ import Ripple from 'react-native-material-ripple';
 import { Popover, usePopover } from 'react-native-modal-popover';
 import SearchHeader from 'react-native-search-header';
 import { BottomSheet } from 'react-native-btr';
-import CheckBox from '@react-native-community/checkbox';
+// import CheckBox from '@react-native-community/checkbox';
+import { Checkbox } from 'react-native-paper';
 // Constants
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, mobileView, Shadow, SIZES } from '../../constants/Constants';
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
 // components
 import {
   LeftIconButton,
@@ -45,13 +50,13 @@ import {
   TextButton,
   RoundIconButton,
 } from '../../components/Button';
-
 import config from '../../../config';
 // import { set } from 'lodash';
 import { useSelector } from 'react-redux';
 import { deletemystuff, getallmystuff, updatemyMyWishList } from '../../app/Api/MyStuffApi/api';
 import { getallCategory } from '../../app/Api/CategoryApi/api';
 import SaveProduct from '../ScanHistoryScreen/SaveProduct';
+import { set } from 'react-native-reanimated';
 
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
@@ -61,6 +66,7 @@ const MyStuff = ({ route }) => {
   console.log("User54=>", user?.id)
   console.log("auth0Tokeninfo=>", auth0Tokeninfo?.accessToken)
   const [Issnackbar, setIssnackbar] = React.useState(false);
+  const [Isassending, setIsassending] = React.useState(false);
   const onToggleSnackBar = () => setIssnackbar(!Issnackbar);
   const onDismissSnackBar = () => setIssnackbar(false);
   // BottomSheet
@@ -91,13 +97,14 @@ const MyStuff = ({ route }) => {
   const [selectedCategoryList, setselectedCategoryList] = useState([]);
   const [SelectedAllCategory, setSelectedAllCategory] = useState(false);
   const [SnackbarMessage, setSnackbarMessage] = useState('');
+  const [deletevisible, setdeletevisible] = React.useState(false);
+  const [StuffDeleteItem, setStuffDeleteItem] = React.useState("");
 
   useEffect(() => {
     GetProductList();
   }, [searchStringProduct]);
-
   useEffect(() => {
-    //GetProductList();
+    GetProductList();
     GetCategoryList();
     const unsubscribe = navigation.addListener('focus', () => {
       GetProductList();
@@ -107,18 +114,52 @@ const MyStuff = ({ route }) => {
     return unsubscribe;
     //GetProductList();
   }, []);
-
-
-
   const toggle = () => {
-    setVisible(visible => !visible);
+    // setTimeout(
+    //   () => {
+    //     setVisible(visible => !visible);
+    //   },
+    //   Platform.OS === 'ios' ? 300 : 0,
+    // );
+    // closePopover();
+    setTimeout(
+      () => {
+        closePopover();
+      },
+      Platform.OS === 'ios' ? 300 : 0,
+    );
+    setTimeout(
+      () => {
+        setVisible(visible => !visible);
+      },
+      Platform.OS === 'ios' ? 1000 : 0,
+    );
   }
+  const showModalDelete = (Items) => {
+    setStuffDeleteItem(Items)
+    setTimeout(
+      () => {
+        setdeletevisible(true)
+      },
+      Platform.OS === 'ios' ? 300 : 0,
+    );
+
+  }
+  const hideModalDelete = () => {
+    setdeletevisible(false)
+    setStuffDeleteItem(null)
+  }
+  const containerStyle = {
+    backgroundColor: 'white',
+    marginHorizontal: 30,
+    borderRadius: 10,
+  };
   const backButtonClick = () => {
     navigation.goBack()
   }
   const GoAddMyReminder = (Productid, CItem, Subitem) => {
     console.log("CItem=>", CItem)
-    navigation.navigate('AddMyReminders', { Productid, CItem, Subitem });
+    navigation.push('AddMyReminders', { Productid, CItem, Subitem });
   }
   const GetProductList = async () => {
     setProductList([]);
@@ -152,11 +193,11 @@ const MyStuff = ({ route }) => {
     setSelectedAllCategory(false);
 
     if (user !== null && user !== "" && user !== undefined) {
-      setViewLoading(true);
+      // setViewLoading(true);
       // console.log("user=>", user?.id)
       getallCategory(user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
-          setViewLoading(false);
+          // setViewLoading(false);
           setCategoryList(res.data);
           SetIsRefresh(false)
         })
@@ -164,7 +205,7 @@ const MyStuff = ({ route }) => {
           setCategoryList([]);
           console.log(err)
           SetIsRefresh(false)
-          setViewLoading(false);
+          // setViewLoading(false);
         })
     }
     else {
@@ -172,7 +213,6 @@ const MyStuff = ({ route }) => {
       setViewLoading(false);
     }
   }
-
   const OnHeartClickMyStuffItem = (ItemObj) => {
     try {
       // console.log("ItemObj =", ItemObj)
@@ -191,14 +231,19 @@ const MyStuff = ({ route }) => {
               // console.log("updatemy res.data", res.data)
               if (res.data?.responseType === "Success") {
                 GetProductList();
-                setSnackbarMessage("update wishlist");
-                setIssnackbar(true);
+                // setSnackbarMessage("update wishlist");
+                // setIssnackbar(true);
                 setViewLoading(false);
+                "ios" === Platform.OS ? Toast.show('update wishlist', Toast.LONG) : ToastAndroid.show('update wishlist', ToastAndroid.LONG);
+
+
               }
               else {
                 setSnackbarMessage(" not update wishlist");
-                setIssnackbar(true);
                 setViewLoading(false);
+                // setIssnackbar(true);
+                "ios" === Platform.OS ? Toast.show(' not update wishlist', Toast.LONG) : ToastAndroid.show(' not update wishlist', ToastAndroid.LONG);
+
               }
 
             })
@@ -213,7 +258,6 @@ const MyStuff = ({ route }) => {
     }
 
   };
-
   const CategorycheckBoxupdate = (item) => {
     // console.log("CategoryIds=>",CategoryIds)
     let CategoryIds = [...selectedCategoryList];
@@ -237,7 +281,6 @@ const MyStuff = ({ route }) => {
       setSelectedAllCategory(false);
     }
   }
-
   const setAllcategory = () => {
     let EmptyArray = [];
     let CategoryIds = [...selectedCategoryList];
@@ -261,17 +304,24 @@ const MyStuff = ({ route }) => {
     }
 
   }
-
   const ApplyCategory = () => {
     GetProductList();
     setVisible(false);
   }
-  const FilterByDate = () => {
+  const FilterByDateascending = () => {
     let ProductDataobj = [...ProductList]
-    // console.log("ProductDataobj", ProductDataobj)
     if (ProductDataobj.length > 0) {
       let Data = ProductDataobj?.sort((a, b) => a?.updatedDate.localeCompare(b?.updatedDate)).reverse()
       setProductList(Data)
+      setIsassending(false)
+    }
+  }
+  const FilterByDateDecending = () => {
+    let ProductDataobj = [...ProductList]
+    if (ProductDataobj.length > 0) {
+      let Data = ProductDataobj?.sort((a, b) => a?.updatedDate.localeCompare(b?.updatedDate))
+      setProductList(Data)
+      setIsassending(true)
     }
   }
   const DiscardCategory = () => {
@@ -288,52 +338,34 @@ const MyStuff = ({ route }) => {
   const DeleteMyStuff = (ProductID) => {
     if (ProductID?._id != null && ProductID?._id != "") {
       if (user !== null && user !== "" && user !== undefined) {
-        // console.log("user=>", user?.id)
-        Alert.alert(
-          "Delete " + ' ' + ProductID?.articleName,
-          "Are You Sure Delete " + ' ' + ProductID?.articleName,
-          [
-            {
-              text: "Cancel",
-              // onPress: () => console.log("Cancel Pressed"),
-              style: "cancel"
-            },
-            {
-              text: "OK", onPress: () => {
-                setViewLoading(true)
-                deletemystuff(user?.id, ProductID?._id, auth0Tokeninfo?.accessToken)
-                  .then((res) => {
-                    // console.log("res.data=>", res.data)
-                    setViewLoading(false);
-                    if (res?.data?.responseType === "Success") {
-                      GetProductList();
-                      setSnackbarMessage("Your Product is Delete ");
-                      setIssnackbar(true);
-                    }
-
-                  })
-                  .catch((err) => {
-                    setViewLoading(false);
-                    Alert.alert(err.data.status)
-                    console.log(err)
-                  })
-              }
+        setViewLoading(true)
+        deletemystuff(user?.id, ProductID?._id, auth0Tokeninfo?.accessToken)
+          .then((res) => {
+            setViewLoading(false);
+            if (res?.data?.responseType === "Success") {
+              GetProductList();
+              // setSnackbarMessage("Your Product is Delete ");
+              // setIssnackbar(true);
+              "ios" === Platform.OS ? Toast.show('Your Product is Delete', Toast.LONG) : ToastAndroid.show('Your Product is Delete', ToastAndroid.LONG);
             }
-          ]
-        );
+
+          })
+          .catch((err) => {
+            setViewLoading(false);
+            Alert.alert(err.data.status)
+            console.log(err)
+          })
       }
     }
   }
-
-
   const OnClickMystuff_Detail = (ProductID) => {
     // console.log("StuffDetails=>", ProductID)
-    navigation.navigate('Mystuff_Detail', { ProductID });
+    navigation.push('Mystuff_Detail', { ProductID });
   }
-  const OnClickMyStuff_Edit = (ProductId) => {
+  const OnClickMyStuff_Edit = (ProductId, Content, ScanURL) => {
     // console.log('OnClickMyStuff_Edit', ProductId)
-    // navigation.navigate('SaveProduct', { ProductId })
-    navigation.navigate('AddNew', { ProductId })
+    // navigation.push('SaveProduct', { ProductId })
+    navigation.push('AddNew', { ProductId, Content, ScanURL })
   }
   const onRefresh = React.useCallback(() => {
     // SetIsRefresh(true)
@@ -361,7 +393,7 @@ const MyStuff = ({ route }) => {
         //   `react-native`,
         //   `javascript`,
         // ]}
-        onHide={()=>{
+        onHide={() => {
           // setsearchStringProduct("")
           // console.log(`Hide Search Header`);
           let ProductDataobj = [...ProductListData]
@@ -419,7 +451,7 @@ const MyStuff = ({ route }) => {
               </TouchableOpacity>
               <View>
                 <TouchableOpacity
-                  style={styles.filterbtn}
+                  style={[styles.filterbtn, { backgroundColor: selectedCategoryList?.length > 0 ? Color.darkgray : Color.white }]}
                   ref={touchableRef}
                   onPress={openPopover}>
                   <AntDesign name="filter" size={18} color="red" />
@@ -435,15 +467,15 @@ const MyStuff = ({ route }) => {
                   onClose={closePopover}
                   fromRect={popoverAnchorRect}
                   supportedOrientations={['portrait', 'landscape']}>
-                  <TouchableOpacity style={styles.alignItems} onPress={() => { FilterByDate(); closePopover(); }}>
+                  <TouchableOpacity style={styles.alignItems} onPress={() => { Isassending ? FilterByDateascending() : FilterByDateDecending(); closePopover(); }}>
                     <MaterialCommunityIcons
-                      name="sort"
+                      name={Isassending ? "sort-ascending" : "sort-descending"}
                       size={20}
                       color={Color.greybtn}
                     />
                     <Text style={styles.filter1}>By Date</Text>
                   </TouchableOpacity>
-                  <TouchableOpacity style={styles.alignItems} onPress={() => { toggle(); closePopover(); }}>
+                  <TouchableOpacity style={styles.alignItems} onPress={() => { toggle(); }}>
                     <AntDesign name="copy1" size={18} color={Color.themepink} />
                     <Text style={styles.filter1}>Category</Text>
                   </TouchableOpacity>
@@ -458,10 +490,17 @@ const MyStuff = ({ route }) => {
                         <Text style={styles.complaintitletext}>Select Category</Text>
 
                         <View style={styles.selectallboxcontainer}>
-                          <CheckBox
+                          {/* <CheckBox
                             disabled={false}
                             value={SelectedAllCategory}
                             onValueChange={(e) => setAllcategory()}
+                          /> */}
+                          <Checkbox.Android
+                            status={SelectedAllCategory ? 'checked' : 'unchecked'}
+                            onPress={() => {
+                              setAllcategory()
+                            }}
+                            color={Color.pink}
                           />
                           <Text style={styles.labelInput}>Select All</Text>
                         </View>
@@ -480,14 +519,21 @@ const MyStuff = ({ route }) => {
                           showsVerticalScrollIndicator={false}
                           showsHorizontalScrollIndicator={false}
                           data={CategoryList}
-                          numColumns={2} // set number of columns
+                          numColumns={mobileView ? 2 : 3} // set number of columns
                           columnWrapperStyle={styles.categoryrow} // space them out evenly
                           renderItem={({ item }, index) => (
                             <View style={styles.checkboxcontainer}>
-                              <CheckBox
+                              {/* <CheckBox
                                 disabled={false}
                                 value={item.isDeleted}
                                 onValueChange={(e) => { CategorycheckBoxupdate(item) }}
+                              /> */}
+                              <Checkbox.Android
+                                status={item.isDeleted ? 'checked' : 'unchecked'}
+                                onPress={(e) => {
+                                  CategorycheckBoxupdate(item)
+                                }}
+                                color={Color.pink}
                               />
                               <Text style={styles.labelInput}>{item.name}</Text>
                             </View>
@@ -535,29 +581,31 @@ const MyStuff = ({ route }) => {
               showsVerticalScrollIndicator={false}
               showsHorizontalScrollIndicator={false}
               data={ProductList}
-              numColumns={2} // set number of columns
-              columnWrapperStyle={styles.row} // space them out evenly
-              renderItem={({ item }) => (
+              numColumns={mobileView ? 2 : 3} // set number of columns
+              renderItem={({ item, index }) => (
                 <MyStuffItem
+                  // paddingRight={ 10}
+                  paddingRight={mobileView ? index % 2 == 0 ? 5 : 0 : (index + 1) % 3 == 0 ? 0 : 10}
                   item={item}
                   // onimagePress={() => {
-                  //   //navigation.navigate('Mystuff_Detail', {});
+                  //   //navigation.push('Mystuff_Detail', {});
                   // }}
                   onimagePress={OnClickMystuff_Detail}
                   onimage1Press={() => {
-                    navigation.navigate('QrCode_Detail', {});
+                    navigation.push('QrCode_Detail', {});
                   }}
                   onAlarmClick={GoAddMyReminder}
                   onproEditClick={OnClickMyStuff_Edit}
 
                   onqrEditClick={(ProductId) => {
                     // console.log('OnClickMyStuff_Edit', ProductId)
-                    navigation.navigate('SaveQrCode', { ProductId });
+                    navigation.push('SaveQrCode', { ProductId });
                   }}
                   // OnHeartClickMyStuffItem={
                   //   OnHeartClickMyStuffItem
                   // }
-                  onDeleteClick={DeleteMyStuff}
+                  // onDeleteClick={DeleteMyStuff}
+                  onDeleteClick={(Items) => showModalDelete(Items)}
                 />
               )}
               keyExtractor={({ item }, index) => index.toString()}
@@ -566,7 +614,32 @@ const MyStuff = ({ route }) => {
           </View>
         </View>
       </ScrollView >
+
+      <Modal
+        visible={deletevisible}
+        onDismiss={hideModalDelete}
+        contentContainerStyle={containerStyle}>
+        <View>
+          <View style={styles.modalheader}>
+            <Text style={styles.modalheadertext}>Delete {StuffDeleteItem?.articleName} ?</Text>
+          </View>
+          <View style={styles.modaltext}>
+            <Text style={styles.modaltexttext}>do you want to delete {StuffDeleteItem?.articleName} ?</Text>
+            <View style={styles.flexbutton}>
+              <Ripple style={styles.canclebtn} onPress={hideModalDelete}>
+                <Text style={styles.textcolor}>Cancel</Text>
+              </Ripple>
+              <Ripple style={styles.okbtn} onPress={() => { DeleteMyStuff(StuffDeleteItem), hideModalDelete() }}
+              >
+                <Text style={styles.textcolor}>OK</Text>
+              </Ripple>
+            </View>
+          </View>
+        </View>
+      </Modal>
       <Fabbutton />
+      <Height height={50} />
+      <MainTabScreen active='home' />
       <Snackbar
         duration={500}
         visible={Issnackbar}
@@ -580,6 +653,7 @@ const MyStuff = ({ route }) => {
         {SnackbarMessage}
       </Snackbar>
     </SafeAreaView >
+
   );
 };
 const styles = StyleSheet.create({
@@ -610,7 +684,8 @@ const styles = StyleSheet.create({
     // flexDirection: 'row',
   },
   checkboxcontainer: {
-    width: '40%',
+    // width: '40%',
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     marginHorizontal: 17,
@@ -842,7 +917,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: 'center',
     justifyContent: 'center',
-   ...Shadow,
+    ...Shadow,
     height: 40,
     width: 80,
     borderRadius: 10,
@@ -927,7 +1002,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
-  ...Shadow,
+    ...Shadow,
     paddingLeft: 10,
     paddingRight: 10,
     paddingVertical: 10,
@@ -941,6 +1016,69 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     marginTop: 6,
 
+  },
+  modaltext: {
+    padding: 15,
+  },
+  modalheader: {
+    backgroundColor: 'red',
+    padding: 10,
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
+  },
+  modaltexttext: {
+    fontSize: 15,
+    color: 'black',
+    fontFamily: 'Poppins-Regular',
+    lineHeight: 19,
+  },
+
+  modalheadertext: {
+    fontSize: 16,
+    color: Color.white,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 19,
+  },
+  flexbutton: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    marginTop: 20,
+  },
+  canclebtn: {
+    backgroundColor: Color.gray,
+    marginHorizontal: 5,
+    height: 35,
+    paddingHorizontal: 10,
+    ...Shadow,
+    // shadowColor: Color.black,
+    // shadowOffset: { height: 0, width: 0 },
+    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    // elevation: Platform.OS === 'android' ? 3 : 3,
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  okbtn: {
+    backgroundColor: Color.gray,
+    marginHorizontal: 5,
+    height: 35,
+    paddingHorizontal: 10,
+    ...Shadow,
+    // shadowColor: Color.black,
+    // shadowOffset: { height: 0, width: 0 },
+    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
+    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
+    // elevation: Platform.OS === 'android' ? 3 : 3,
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  textcolor: {
+    color: Color.black,
+    fontSize: SIZES.font15,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 22,
   },
 });
 

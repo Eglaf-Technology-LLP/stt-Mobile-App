@@ -164,7 +164,7 @@ const QrCode_Detail = ({ }) => {
                             <View style={styles.editiconbtn}>
                                 <TouchableOpacity
                                     onPress={() => {
-                                        navigation.navigate('SaveQrCode');
+                                        navigation.push('SaveQrCode');
                                     }}>
                                     <MaterialIcons name="mode-edit" size={20} color={Color.themeblue} />
                                 </TouchableOpacity>
@@ -275,7 +275,7 @@ const QrCode_Detail = ({ }) => {
                                     <View style={styles.flex}>
                                         <Ripple
                                             onPress={() => {
-                                                navigation.navigate('EditReminders', {});
+                                                navigation.push('EditReminders', {});
                                             }}
                                             style={styles.editbtn}>
                                             <Text style={styles.btntext}>Edit</Text>

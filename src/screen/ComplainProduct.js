@@ -16,50 +16,73 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import { useNavigation } from '@react-navigation/native';
 import { LeftIconButton } from '../components/Button';
 import { useSelector } from 'react-redux'
-import config from '../../config';
+import MainTabScreen from '../appnavigation/MainTabScreen';
+import { Height } from '../components/Height';
 import Loader from '../components/Loader';
+import { baseURL } from '../../config'
 import { createchat, getroomid } from '../app/Api/ChatApi/api';
+import { Platform } from 'react-native';
 const ComplainProduct = ({ route, navigation }) => {
   // console.log("ComplainProduct", route?.params)
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
-  const { ProductDetails } = route?.params
+  const { ProductDetails, Url } = route?.params
+  console.log("UrlComplaint text=>", Url)
   const [viewLoading, setViewLoading] = useState(false);
   const [description, setdescription] = useState('')
   const [descriptionError, setdescriptionError] = useState('')
   const [roominfo, setroominfo] = useState(null)
+  // const [TargetTypeData, setTargetTypeData] = useState("")
+  // console.log("TargetTypeData=>", TargetTypeData)
   const backButtonClick = () => {
     navigation.goBack()
   }
   useEffect(() => {
-    Getroominfo();
+    TargetType();
   }, [])
+  // useEffect(() => {
+  //   Getroominfo();
+  // }, [TargetTypeData])
+
+  const TargetType = () => {
+    var regex = /[?&]([^=#]+)=([^&#]*)/g,
+      params = {},
+      match;
+    while ((match = regex.exec(Url))) {
+      params[match[1]] = match[2]
+      // console.log(match[1], match[2])
+    }
+    const { mapId, render, maptarget } = params
+    let Data = maptarget + 'chat';
+    // setTargetTypeData(maptarget + render + 'chat')
+    Getroominfo(Data,mapId);
+  }
 
   const OnChangeDescription = (item) => {
     setdescriptionError('')
-    if (item.nativeEvent.text.length > 300) {
-      // setdescription(item.nativeEvent.text)
-      setdescriptionError('Can not write more than 30 words')
-    }
-    else {
-      setdescription(item.nativeEvent.text)
-    }
+    // if (item.nativeEvent.text.length > 300) {
+    //   // setdescription(item.nativeEvent.text)
+    //   setdescriptionError('Can not write more than 300 words')
+    // }
+    // else {
+    setdescription(item.nativeEvent.text)
+    // }
   }
-  const Getroominfo = async () => {
+  const Getroominfo = async (Data,mapId) => {
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
       console.log("user?.id", user?.id)
       console.log("ProductDetails?.userCompanyID", ProductDetails?.userCompanyID)
       console.log("ProductDetails?._id", ProductDetails?._id)
-      await getroomid(user?.id, ProductDetails?.userCompanyID, ProductDetails?._id, "ArticleProductChat", "", auth0Tokeninfo?.accessToken)
+      await getroomid(user?.id, ProductDetails?.userCompanyID, ProductDetails?._id, Data, "", auth0Tokeninfo?.accessToken,mapId)
         .then((res) => {
-          console.log("res", res.data)
+          console.log("resjxhf=>", res.data?.roomID)
           if (res.data?.roomID !== null) {
             setViewLoading(false);
             setroominfo(res.data?.roomID)
           }
           else {
 
-            // Alert.alert("your complain is not submit ")
+            Alert.alert("your complain is not submit ")
             navigation.goBack()
           }
         })
@@ -71,7 +94,7 @@ const ComplainProduct = ({ route, navigation }) => {
     }
   }
   const Complaintheproduct = () => {
-    navigation.navigate('ComplainProduct');
+    navigation.push('ComplainProduct');
   };
 
   const sendComplain = () => {
@@ -89,7 +112,7 @@ const ComplainProduct = ({ route, navigation }) => {
         "fromUserCompanyId": user?.id,
         "toUserCompanyId": ProductDetails?.userCompanyID,
         "description": description,
-        "isRead": false,
+        // "isRead": true,
         "createdBy": user?.id,
         "updatedBy": user?.id,
         "createdDate": new Date(),
@@ -103,7 +126,7 @@ const ComplainProduct = ({ route, navigation }) => {
           setViewLoading(false)
           console.log("chates=>", res.data)
           Alert.alert("Your messsge has been send")
-          // navigation.navigate('Notification')
+          // navigation.push('Notification')
           navigation.goBack()
           // backButtonClick
         })
@@ -139,17 +162,20 @@ const ComplainProduct = ({ route, navigation }) => {
             <View style={styles.productbg}>
               <Text style={styles.producttext}>{ProductDetails?.articleName}</Text>
               <View style={styles.imgcontainer}>
-                {/* <Image
-                  source={require('../assets/Images/Product/prod-1.png')}
-                  style={styles.dealImage}
-                /> */}
                 {
                   ProductDetails != null ?
                     <Image
-                      source={{ uri: config.contentUrl.concat("", ProductDetails?.articleImage[0].filePath) }}
+                      resizeMode='contain'
+                      // source={{ uri: config.contentUrl.concat("", ProductDetails?.articleImage[0].filePath) }}
+                      source={{ uri: baseURL + ProductDetails?.articleImage[0]?.filePath }}
                       style={styles.dealImage}
                     />
-                    : <></>
+                    :
+                    <Image
+                      resizeMode='contain'
+                      source={require('../assets/Images/noproduct.jpg')}
+                      style={styles.dealImage}
+                    />
                 }
               </View>
             </View>
@@ -158,8 +184,9 @@ const ComplainProduct = ({ route, navigation }) => {
             <View style={styles.textArea}>
               <TextInput
                 multiline={true}
-                numberOfLines={15}
-                style={{textAlignVertical:'top',fontSize:18}}
+                // numberOfLines={5}
+                maxLength={300}
+                style={{ textAlignVertical: 'top', fontSize: 18, minHeight: Platform.OS === 'ios' ? 100 : 100 }}
                 underlineColorAndroid="transparent"
                 placeholder="Write about the product"
                 placeholderTextColor="grey"
@@ -185,6 +212,8 @@ const ComplainProduct = ({ route, navigation }) => {
           </View>
         </View>
       </ScrollView>
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </View>
   );
 };

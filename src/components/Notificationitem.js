@@ -19,10 +19,12 @@ import { Popover, usePopover } from 'react-native-modal-popover';
 import Ripple from 'react-native-material-ripple';
 import { baseURL } from "../../config";
 import moment from 'moment';
+import { useSelector } from 'react-redux';
 // create a component
 export const Notificationitem = props => {
+    const { user } = useSelector(state => state.userReducer);
     const { item, onPressMessage, onreplypress, onopenpress, ondeletepress } = props;
-    console.log('itemPraveen=>',item)
+    console.log('itemPraveen=>', item)
     const {
         openPopover,
         closePopover,
@@ -34,9 +36,9 @@ export const Notificationitem = props => {
     return (
         <Pressable
             onPress={() => { onPressMessage(item) }}
-            style={styles.Notifi_Main_View}>
+            style={[styles.Notifi_Main_View, { backgroundColor: item.chatMessageDetail._id !== null ? (item.chatMessageDetail.fromUserCompanyId !== user?.id) && (item.chatMessageDetail.isRead === false) ? 'lightblue' : 'white' : 'white' }]}>
             <View style={styles.Notifi_Content}>
-                <View style={styles.Left_View}>
+           
                     {
                         item?.profilePicture ?
                             <Image
@@ -50,18 +52,25 @@ export const Notificationitem = props => {
                             />
                     }
 
-                </View>
+       
                 <View style={styles.Center_View}>
                     <Text style={styles.ContentTitle}>
                         {item.name}
                     </Text>
-                    {item?.chatMessageDetail?.description!==null?
-                    <Text style={styles.ContentText}>
-                        {item?.chatMessageDetail?.description}
-                    </Text>
-                    :<></>}
+                    {item?.chatMessageDetail?.description !== null ?
+                        <Text numberOfLines={1} style={styles.ContentText}>
+                            {item?.chatMessageDetail?.description}
+                        </Text>
+                        : <></>}
+                    <View style={styles.Notifi_Content}>
+                        <View style={styles.Center_View}>
+                            {item?.chatMessageDetail?.updatedDate !== '0001-01-01T00:00:00' ?
+                                <Text style={styles.LabelText}>{(moment(item?.chatMessageDetail?.createdDate).calendar()).split("Today at")}</Text>
+                                : <></>}
+                        </View>
+                    </View>
                 </View>
-                <View style={styles.Right_View}>
+           
                     <Ripple
                         rippleContainerBorderRadius={50}
                         style={styles.Width2}
@@ -111,19 +120,19 @@ export const Notificationitem = props => {
                         </Popover>
                     </View>
 
-                </View>
+              
             </View>
-            <View style={styles.Notifi_Content}>
-                <View style={styles.Center_View}>
-                   {item?.chatMessageDetail?.updatedDate!=='0001-01-01T00:00:00'?
-                    <Text style={styles.LabelText}>{(moment(item?.chatMessageDetail?.createdDate).calendar()).split("Today at")}</Text>
-                    :<></>}
-                </View>
-            </View>
+
         </Pressable>
     );
 };
 const styles = StyleSheet.create({
+
+    LabelText:{
+        fontSize: 10,
+        fontWeight:'600',
+        color:Color.black,
+    },
     background: {
         backgroundColor: 'rgba(0, 0, 0, 0.41)',
     },
@@ -132,8 +141,8 @@ const styles = StyleSheet.create({
         borderTopColor: 'white',
     },
     Width2: {
-        height: 35,
-        width: 35,
+        height: 40,
+        width: 40,
         alignItems: "center",
         justifyContent: 'center',
 
@@ -171,7 +180,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'white',
         alignItems: 'center',
         justifyContent: 'center',
-     ...Shadow,
+        ...Shadow,
         paddingLeft: 10,
         paddingRight: 10,
         paddingVertical: 10,
@@ -205,9 +214,10 @@ const styles = StyleSheet.create({
         marginVertical: 13,
     },
     ProfileImg: {
-        height: 45,
-        width: 45,
+        height: 50,
+        width: 50,
         borderRadius: 80,
+        marginRight:10,
         elevation: 5,
     },
     ContentText: {
@@ -220,7 +230,7 @@ const styles = StyleSheet.create({
         color: Color.black,
         fontFamily: 'Poppins-Medium',
         fontSize: 14,
-        marginTop:5
+        marginTop: 5
     },
     TimeText: {
         color: Color.black,
@@ -266,20 +276,16 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
     },
     Left_View: {
-        width: '15%',
         marginRight: 5,
         alignItems: 'flex-start',
         marginTop: 10,
     },
     Center_View: {
-        width: '75%',
+        flex: 1,
         marginRight: 5,
     },
     Right_View: {
-        width: '10%',
-        marginLeft: 5,
-        alignItems: 'flex-end',
-        marginTop: 10,
+     
     },
 
     MainContainer: {

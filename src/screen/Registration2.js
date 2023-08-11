@@ -21,10 +21,10 @@ import { useNavigation } from '@react-navigation/native';
 const Registration2 = ({ route }) => {
   let navigation = useNavigation();
   const InAppRegistration = () => {
-    navigation.navigate('InAppRegistration');
+    navigation.push('InAppRegistration');
   };
   const Gotologin = () => {
-    navigation.navigate('Login');
+    navigation.push('Login');
   }
 
   return (

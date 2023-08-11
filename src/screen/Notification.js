@@ -3,6 +3,7 @@ import { useEffect, useState, useRef } from 'react';
 import {
     Image,
     ImageBackground,
+    SafeAreaView,
     StyleSheet,
     Text,
     View,
@@ -14,26 +15,25 @@ import {
     Picker,
     RefreshControl,
     Alert,
+    Platform,
 } from 'react-native';
-import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
-import Feather from 'react-native-vector-icons/Feather';
+
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import Entypo from 'react-native-vector-icons/Entypo';
 import Ripple from 'react-native-material-ripple';
-import { SliderBox } from 'react-native-image-slider-box';
-import { Color, Shadow, SIZES } from '../constants/Constants';
+import { Color, mobileView, Shadow, SIZES } from '../constants/Constants';
 import { useSelector } from 'react-redux'
 import { ScrollView } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
 import { Popover, usePopover } from 'react-native-modal-popover';
 import { Notificationitem } from '../components/Notificationitem';
 import { Button, Paragraph, Dialog, Modal, Provider, Divider } from 'react-native-paper';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import Loader from '../components/Loader';
 // styles
 import MainStyle from '../Style/Styles';
 import { getallchatlist, deleteChat, isReadMessege } from '../app/Api/ChatApi/api';
+import MainTabScreen from '../appnavigation/MainTabScreen';
+import { Height } from '../components/Height';
+
 const wait = timeout => {
     return new Promise(resolve => setTimeout(resolve, timeout));
 };
@@ -53,9 +53,16 @@ const Notification = ({ route }) => {
     } = usePopover();
     const [Productchat, setProductchat] = useState([]);
     const [visible1, setVisible1] = React.useState(false);
+    
     const showModal = (item) => {
         setChatId(item)
-        setVisible1(true);
+        setTimeout(
+            () => {
+                setVisible1(true);
+            },
+            Platform.OS === 'ios' ? 300 : 0,
+        );
+
     }
     const hideModal = () => setVisible1(false);
     const [refreshing, setRefreshing] = React.useState(false);
@@ -82,17 +89,24 @@ const Notification = ({ route }) => {
             await isReadMessege(user?.id, item?.roomID, auth0Tokeninfo?.accessToken)
                 .then((res) => {
                     console.log("resProductchatdata", res.data)
+                    setViewLoading(false)
                 })
                 .catch((err) => { })
+            setViewLoading(false)
+        }
+        else {
+            setViewLoading(false)
         }
         console.log("roomitem=", item)
         let roomId = item?.roomID;
         let targetID = item?.chatMessageRoomDetail?.targetID;
         console.log("roomId", roomId)
         if (roomId !== null) {
-            navigation.navigate('Message', { roomId: roomId, targetID: targetID });
+            setViewLoading(false)
+            navigation.push('Message', { roomId: roomId, targetID: targetID });
         }
         else {
+            setViewLoading(false)
             Alert.alert("please contact administrator");
         }
 
@@ -101,25 +115,9 @@ const Notification = ({ route }) => {
         backgroundColor: 'white',
         marginHorizontal: 30,
         borderRadius: 10,
+        width: mobileView ? '90%' : 400,
+        alignSelf:'center',
     };
-
-    const Getproductchat = async () => {
-        if (user !== null && user !== "" && user !== undefined) {
-            setViewLoading(true);
-            await getallchatlist(user?.id, auth0Tokeninfo?.accessToken)
-                .then((res) => {
-                    console.log("resProductchat", res.data)
-                    setProductchat(res.data)
-                    setViewLoading(false);
-                    setRefreshing(false)
-                })
-                .catch((err) => {
-                    setProductchat([])
-                    setViewLoading(false);
-                    setRefreshing(false)
-                })
-        }
-    }
     const Deletechat = async (roomID) => {
         setVisible1(false)
         console.log('chatId=>', roomID)
@@ -144,6 +142,23 @@ const Notification = ({ route }) => {
         else {
             setViewLoading(false);
             setRefreshing(false)
+        }
+    }
+    const Getproductchat = async () => {
+        if (user !== null && user !== "" && user !== undefined) {
+            setViewLoading(true);
+            await getallchatlist(user?.id, auth0Tokeninfo?.accessToken)
+                .then((res) => {
+                    console.log("resProductchat", res.data)
+                    setProductchat(res.data)
+                    setViewLoading(false);
+                    setRefreshing(false)
+                })
+                .catch((err) => {
+                    setProductchat([])
+                    setViewLoading(false);
+                    setRefreshing(false)
+                })
         }
     }
     return (
@@ -180,8 +195,8 @@ const Notification = ({ route }) => {
                                         GotoMessage(item);
                                     }}
                                     ondeletepress={(item) => {
-                                        showModal(item?.chatMessageDetail);
-                                        console.log("item=>", item)
+                                        showModal(item);
+                                        console.log("itemk;lfdjbn=>", item)
                                     }} />
                             )}
                             keyExtractor={({ item }, index) => index.toString()}
@@ -212,6 +227,8 @@ const Notification = ({ route }) => {
                     </View>
                 </View>
             </Modal>
+            <Height height={50} />
+            <MainTabScreen active='home' />
         </SafeAreaView>
     );
 };

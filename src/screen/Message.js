@@ -9,13 +9,15 @@ import {
     Image,
     TouchableOpacity,
     Linking,
-    Platform
+    Platform,
+    ScrollView,
+    KeyboardAvoidingView
 } from 'react-native';
-import { ScrollView } from 'react-native-gesture-handler';
+// import { ScrollView } from 'react-native-gesture-handler';
 // Styles
 import MainStyle from '../Style/Styles';
 // Constants
-import { SIZES, Color } from '../constants/Constants';
+import { SIZES, Color, mobileView } from '../constants/Constants';
 // icon
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
@@ -28,61 +30,53 @@ import Ripple from 'react-native-material-ripple';
 import { Popover, usePopover } from 'react-native-modal-popover';
 import { useSelector } from 'react-redux'
 import { useNavigation } from '@react-navigation/native';
-import { getallchatlist, getallchatmessage, createchat, clearChat } from '../app/Api/ChatApi/api';
+import MainTabScreen from '../appnavigation/MainTabScreen';
+import { Height } from '../components/Height';
+import Modal from 'react-native-modal';
+import { getallchatlist, getallchatmessage, createchat, clearChat, isReadMessege } from '../app/Api/ChatApi/api';
 import { baseURL } from "../../config";
+import { deletemystuff, getMystuffByID } from '../app/Api/MyStuffApi/api';
+import { getQrcodestring, getProductarticleCombination } from '../app/Api/ScanHistoryApi/api';
 import Loader from '../components/Loader';
+import { dynamicSize } from '../constants/Responsive';
+import { getBottomSpace } from 'react-native-iphone-x-helper';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+// import {
+//     LeftIconButton,
+//     RoundIconButton,
+// } from '../components/Button';
 // components
 import { LeftIconButton } from '../components/Button';
 import moment from 'moment';
 import { Provider } from 'react-native-paper';
-// import { LogBox , AppState } from "react-native";
 const Message = ({ route }) => {
-    const { roomId, targetID } = route.params;
-    console.log("trgetId=>", targetID)
+    const [roomId, setroomId] = useState(route.params.roomId)
+    const [targetID, settargetID] = useState(route.params.targetID)
     const navigation = useNavigation();
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
     const [interval, setintervalobj] = React.useState(null);
-    // useEffect(() => {
-    //     const subscription = AppState.addEvenListener('change', ()=>{})
-    //     return () => {
-    //       subscription.remove()
-    //     }
-    //    }, [])
-    useEffect(() => {
-        Getchatlistbyroomid();
-        console.log("roomId", roomId)
-        console.log("targetID", targetID)
-        const unsubscribe = navigation.addListener('focus', () => {
-            setintervalobj(interval)
-            const interval1 = setInterval(() => {
-                Getchatlistbyroomid();
-            }, 10000);
-            setintervalobj(interval1)
-        });
-        return () => clearInterval(interval);
-    }, [])
+    const [isModalVisible, setModalVisible] = useState(false);
     const [Productchat, setProductchat] = useState([]);
     const [Allchatmessage, setAllchatmessage] = useState([]);
     const [clearchat, setClearChat] = useState('');
-    console.log("Clearchat", clearchat)
     const [refreshing, setRefreshing] = React.useState(false);
     const [viewLoading, setViewLoading] = useState(false);
     const [description, setdescription] = useState('')
     const [descriptionError, setdescriptionError] = useState('')
-
-
+    const [ProductDetails, setProductDetails] = useState(null)
+    const [CombinationID, setCombinationID] = React.useState(null);
+    const [productID, setproductID] = React.useState(null);
+    const [mapID, setMapId] = useState(null)
     const scrollViewRef = useRef();
-    // const [contentChange, setcontentChange] = useState('')
-
     const backButtonClick = () => {
-        clearInterval(interval);
+        // clearInterval(interval);
         navigation.goBack()
 
     }
     const infopage = (ProductID) => {
         console.log('ProductId=>', ProductID)
-        clearInterval(interval);
-        navigation.navigate('Mystuff_Detail', { ProductID });
+        // clearInterval(interval);
+        navigation.push('Mystuff_Detail', { ProductID });
     }
     const handelurl = (item) => {
         if (item.slice(0, 4) === 'http') {
@@ -99,50 +93,87 @@ const Message = ({ route }) => {
         touchableRef,
         popoverAnchorRect,
     } = usePopover();
+    useEffect(() => {
+        Getchatlistbyroomid();
+        console.log("roomId", roomId)
+        console.log("targetID", targetID)
+        const unsubscribe = navigation.addListener('focus', () => {
+            Getchatlistbyroomid();
+            // setintervalobj(interval)
+            // const interval1 = setInterval(() => {
+            //     Getchatlistbyroomid();
+            //     isReadMessege(user?.id, roomId, auth0Tokeninfo?.accessToken)
+            //         .then((res) => {
+            //         })
+            //         .catch((err) => { })
+            // }, 1000);
+            // setintervalobj(interval1)
+        });
+        // return () => clearInterval(interval);
+        return unsubscribe();
+    }, [])
+    const toggleModal = () => {
+        setTimeout(
+            () => {
+                setModalVisible(!isModalVisible);
+            },
+            Platform.OS === 'ios' ? 300 : 0,
+        );
+
+    };
+    const GetProductDetlis = (ProductIDObj) => {
+        console.log("ProductIDObj", ProductIDObj)
+        if (ProductIDObj != null && ProductIDObj != "" && ProductIDObj != "undefined") {
+            setViewLoading(true);
+            if (user !== null && user !== "" && user !== undefined) {
+                console.log("user=>", user?.id)
+                getMystuffByID(user?.id, ProductIDObj, auth0Tokeninfo?.accessToken)
+                    .then((res) => {
+                        console.log("resStuffDetalis=>", res.data)
+                        setProductDetails(res.data)
+                        closePopover();
+                        toggleModal()
+                        setViewLoading(false);
+
+                    })
+                    .catch((err) => {
+                        console.log(err)
+                    })
+            }
+            else {
+                setViewLoading(false);
+            }
+        }
+        else {
+            setViewLoading(false);
+        }
+
+    }
     const Getchatlistbyroomid = async () => {
-        // setcontentChange('')
         if (user !== null && user !== "" && user !== undefined) {
-            // setViewLoading(true);
             await getallchatmessage(user?.id, roomId, auth0Tokeninfo?.accessToken)
                 .then((res) => {
-                    console.log("resProductchat", res.data)
+                    setViewLoading(false);
                     let Data = res.data?.chatList?.sort((a, b) => Date.parse(a?.createdDate) - Date.parse(b?.createdDate))
                     setProductchat(res.data)
-                    console.log("chat data =", Data)
                     setAllchatmessage(Data)
+                    setTimeout(() => {
+                        Getchatlistbyroomid()
+                        isReadMessege(user?.id, roomId, auth0Tokeninfo?.accessToken)
+                            .then((res) => {
+                            })
+                            .catch((err) => { })
+                    }, 1000);
                     if (Data.length > 0) {
                         Data.map((item) => (
-                            console.log("item=>", item),
                             setClearChat(item)
                         ))
                     }
-                    console.log("resProductchat After date", Data)
-                    setViewLoading(false);
-                    setRefreshing(false)
-                    let temp = [];
-                    // if (Data !== null && Data !== undefined) {
-                    //     Data.map((item) => {
-                    //         const messageModel = {
-                    //             _id: res.data.?_id,
-                    //             text: item.message,
-                    //             createdAt: item.createdDate,
-                    //             user: {
-                    //                 _id: item.fromUserID,
-                    //                 email: email,
-                    //                 // avatar: config.contentUrl + oppositeUserId?.imagePath
-
-                    //             }
-                    //         }
-                    //         temp.push(messageModel)
-                    //     })
-                    // }
-                    // setAllchatmessage(temp)
                 })
                 .catch((err) => {
                     setProductchat([])
                     setAllchatmessage([])
                     setViewLoading(false);
-                    setRefreshing(false)
                 })
         }
     }
@@ -161,7 +192,7 @@ const Message = ({ route }) => {
                 "fromUserCompanyId": user?.id,
                 "toUserCompanyId": Productchat?.toUserCompanyDetail?._id,
                 "description": description,
-                "isRead": false,
+                // "isRead": false,
                 "createdBy": user?.id,
                 "updatedBy": user?.id,
                 "createdDate": new Date(),
@@ -186,12 +217,12 @@ const Message = ({ route }) => {
         }
     }
     const ScrollViewChanges = () => {
-        setcontentChange(() => scrollViewRef.current.scrollToEnd({ animated: true }))
+        scrollViewRef.current.scrollToEnd({ animated: false })
     }
     const ClearChat = async (roomID) => {
         console.log('chatId=>', roomID)
         if (roomID !== null && roomID !== undefined && roomID !== "") {
-            setViewLoading(true);
+            // setViewLoading(true);
             await clearChat(user?.id, roomID, auth0Tokeninfo?.accessToken)
                 .then((res) => {
                     console.log("resProductchatDelete", res.data)
@@ -199,177 +230,270 @@ const Message = ({ route }) => {
                         Getchatlistbyroomid();
                     }
                     else {
-                        setRefreshing(false)
+
                         setViewLoading(false);
                     }
                 })
                 .catch((err) => {
                     setViewLoading(false);
-                    setRefreshing(false)
+
                 })
         }
         else {
             setViewLoading(false);
-            setRefreshing(false)
+
         }
     }
+    const onOpen = (ProductID) => {
+        // clearInterval(interval)
+        toggleModal()
+        navigation.push('Product_Detail', { ProductID })
+        // if (mapID !== null && mapID !== undefined && mapID !== "") {
+        //     if (productID !== null && productID !== "" && productID !== undefined) {
+        //         let ProductID = productID;
+        //         let combinationID = CombinationID;
+        //         let url = Url
+        //         console.log("ProductID=>302", ProductID)
+        //         console.log("combinationID=>325", combinationID)
+        //         // setProductDetails("")
+        //         // setproductID("")
+        //         navigation.push('Product_Detail', { ProductID, combinationID, url })
+        //     }
+        //     else {
+        //         let ProductID = null;
+        //         let url = Url
+        //         let combinationID = CombinationID;
+        //         // setProductDetails("")
+        //         // setproductID("")
+        //         navigation.push('Product_Detail', { ProductID, combinationID, url })
+        //     }
+        // }
+        // else {
+        //     if (Url.slice(0, 4) === 'http') {
+        //         Linking.openURL(Url);
+        //     }
+        //     else {
+        //         Linking.openURL("https://" + Url)
+        //     }
+        // }
+    }
     return (
+
         <Provider>
             <SafeAreaView style={MainStyle.safeAreaView}>
-                <Loader visible={viewLoading} />
-
-                <View style={styles.header}>
-                    <View style={{ flex: 1 }}>
-                        <View style={styles.Left_View}>
-                            <Ripple
-                                onPress={backButtonClick}
-                                rippleContainerBorderRadius={50}
-                                style={styles.backarrow}
-                            >
-                                <AntDesign name="arrowleft" size={21} color="black" />
-                            </Ripple>
-                            {
-                                Productchat?.toUserCompanyDetail?.profilePicture ?
-                                    <Image
-                                        source={{ uri: baseURL + Productchat?.toUserCompanyDetail?.profilePicture }}
-                                        style={styles.ProfileImg}
-                                    />
-                                    : <Image
-                                        source={require('../assets/Images/Profile.png')}
-                                        style={styles.ProfileImg}
-                                    />
-                            }
-                            <View style={{ flex: 1 }}>
-                                <Text numberOfLines={2} style={styles.ContentTitle}>
-                                    {Productchat?.toUserCompanyDetail?.name}
-                                </Text>
-                                {/* <Text style={styles.onlinetext}>
+                <KeyboardAvoidingView
+                    // keyboardVerticalOffset={Platform.OS == 'android' ? dynamicSize(25) : 0}
+                    keyboardVerticalOffset={Platform.select({ ios: 80, android: 80 })}
+                    style={{ flex: 1 }}
+                    behavior={Platform.OS == 'ios' ? 'padding' : 'height'}
+                >
+                    <View style={styles.header}>
+                        <View style={{ flex: 1 }}>
+                            <View style={styles.Left_View}>
+                                <Ripple
+                                    onPress={backButtonClick}
+                                    rippleContainerBorderRadius={50}
+                                    style={styles.backarrow}
+                                >
+                                    <AntDesign name="arrowleft" size={21} color="black" />
+                                </Ripple>
+                                {
+                                    Productchat?.toUserCompanyDetail?.profilePicture ?
+                                        <Image
+                                            source={{ uri: baseURL + Productchat?.toUserCompanyDetail?.profilePicture }}
+                                            style={styles.ProfileImg}
+                                        />
+                                        : <Image
+                                            source={require('../assets/Images/Profile.png')}
+                                            style={styles.ProfileImg}
+                                        />
+                                }
+                                <View style={{ flex: 1 }}>
+                                    <Text numberOfLines={2} style={styles.ContentTitle}>
+                                        {Productchat?.toUserCompanyDetail?.name}
+                                    </Text>
+                                    {/* <Text style={styles.onlinetext}>
                             </Text> */}
+                                </View>
                             </View>
                         </View>
+                        <View style={styles.Right_View}>
+                            <Ripple
+                                rippleContainerBorderRadius={50}
+                                ref={touchableRef}
+                                onPress={openPopover}
+                                style={styles.Width2}>
+                                <Entypo name="dots-three-vertical" size={24} color="black" />
+                            </Ripple>
+                        </View>
+                        <View>
+                            <Popover
+                                contentStyle={styles.content}
+                                arrowStyle={styles.arrow}
+                                placement="bottom"
+                                backgroundStyle={styles.background}
+                                onClose={closePopover}
+                                visible={popoverVisible}
+                                fromRect={popoverAnchorRect}
+                                supportedOrientations={['portrait', 'landscape']}>
+
+                                <View style={styles.flex5}>
+                                    <TouchableOpacity style={styles.iconcontainer}
+                                        onPress={() => {
+
+                                            // infopage(targetID);
+                                            // toggleModal()
+                                            GetProductDetlis(targetID)
+                                        }}>
+                                        <AntDesign name="infocirlce" size={18} color={Color.black} />
+                                        <Text style={[styles.text, { color: Color.black },]}>Info</Text>
+                                    </TouchableOpacity>
+                                    <TouchableOpacity style={styles.iconcontainer}
+                                        onPress={() => {
+                                            closePopover();
+                                            ClearChat(clearchat.roomID);
+                                        }}>
+                                        <AntDesign name="message1" size={18} color={Color.black} />
+                                        <Text style={[styles.text, { color: Color.black },]}>Clear Chat</Text>
+                                    </TouchableOpacity>
+                                </View>
+                            </Popover>
+                        </View>
                     </View>
-                    <View style={styles.Right_View}>
-                        <Ripple
-                            rippleContainerBorderRadius={50}
-                            ref={touchableRef}
-                            onPress={openPopover}
-                            style={styles.Width2}>
-                            <Entypo name="dots-three-vertical" size={24} color="black" />
+                    <ScrollView
+                        ref={scrollViewRef}
+                        onContentSizeChange={() => scrollViewRef.current.scrollToEnd({ animated: false })}
+                    >
+                        {Allchatmessage.length > 0 ?
+                            Allchatmessage.map((item, i) => (
+                                <View key={i}>
+                                    <View style={styles.aligncenter}>
+                                    </View>
+                                    {
+                                        item.fromUserCompanyId !== user?.id ?
+                                            <View style={styles.alignstart}>
+                                                <View style={styles.leftMessage} >
+                                                    {((item.description.split('.co').length - 1) > 0 || (item.description.split('http').length - 1) > 0 || (item.description.split('www.').length - 1) > 0) ?
+                                                        <Text style={styles.msgfontsize}
+                                                            onPress={() => { handelurl(item.description) }} >
+                                                            {item.description}
+                                                        </Text>
+                                                        :
+                                                        <Text style={styles.msgfontsize} selectable>
+                                                            {item.description}
+                                                        </Text>
+
+                                                    }
+                                                </View>
+                                                <Text style={styles.msgtime}> {moment(item.createdDate).format('hh:mm A')}</Text>
+                                            </View>
+                                            :
+                                            <View style={styles.alignend}>
+                                                <View style={styles.rightMessage}>
+                                                    {/* } {(item.description.split('.co').length - 1) === 0 */}
+                                                    {((item.description.split('.co').length - 1) > 0 || (item.description.split('http').length - 1) > 0 || (item.description.split('www.').length - 1) > 0) ?
+                                                        <Text style={[styles.msgfontsizeright, {}]}
+                                                            onPress={() => { handelurl(item.description) }} >
+                                                            {item.description}
+                                                        </Text>
+                                                        :
+                                                        <Text style={styles.msgfontsizeright} selectable>
+                                                            {item.description}
+                                                        </Text>
+
+                                                    }
+                                                </View>
+                                                <Text style={styles.msgtime}>{moment(item.createdDate).format('hh:mm A')}</Text>
+                                            </View>
+                                    }
+                                </View>
+                            ))
+                            :
+                            <Text style={styles.emptynotitext}>
+                                You have no new messages
+                            </Text>}
+                    </ScrollView>
+                    <View style={styles.sendmsgcontainer}>
+                        <View style={styles.Textbox}>
+                            <TextInput
+                                // onTouchStart={() => scrollViewRef.current.scrollToEnd({ animated: false })}
+                          multiline={description ? true : false}
+                                placeholder="Enter textssss here"
+                                style={styles.textinput}
+                                value={description}
+                                onChange={(e) => {
+                                    setdescription(e.nativeEvent.text)
+                                    setdescriptionError('')
+                                }}
+                            />
+                        </View>
+                        <Ripple style={styles.sendiconcontainer} onPress={sendmessage} rippleContainerBorderRadius={10}>
+                            <Ionicons name="send" size={20} color={Color.white} />
                         </Ripple>
                     </View>
-                    <View>
-                        <Popover
-                            contentStyle={styles.content}
-                            arrowStyle={styles.arrow}
-                            placement="bottom"
-                            backgroundStyle={styles.background}
-                            onClose={closePopover}
-                            visible={popoverVisible}
-                            fromRect={popoverAnchorRect}
-                            supportedOrientations={['portrait', 'landscape']}>
-
-                            <View style={styles.flex5}>
-                                <TouchableOpacity style={styles.iconcontainer}
-                                    onPress={() => {
-                                        closePopover();
-                                        infopage(targetID);
-                                    }}>
-                                    <AntDesign name="infocirlce" size={18} color={Color.black} />
-                                    <Text style={[styles.text, { color: Color.black },]}>Info</Text>
-                                </TouchableOpacity>
-                                <TouchableOpacity style={styles.iconcontainer}
-                                    onPress={() => {
-                                        closePopover();
-                                        ClearChat(clearchat.roomID);
-                                    }}>
-                                    <AntDesign name="message1" size={18} color={Color.black} />
-                                    <Text style={[styles.text, { color: Color.black },]}>Clear Chat</Text>
-                                </TouchableOpacity>
-                            </View>
-                        </Popover>
-                    </View>
-                </View>
-                <ScrollView
-
-                    ref={scrollViewRef}
-                    // onContentSizeChange={contentChange}
-                    onContentSizeChange={() => scrollViewRef.current.scrollToEnd({ animated: true })}
-                >
-                    {Allchatmessage.length > 0 && !viewLoading ?
-                        Allchatmessage.map((item, i) => (
-                            <View key={i}>
-                                <View style={styles.aligncenter}>
+                    <Modal isVisible={isModalVisible}>
+                        <View style={styles.containerStyle}>
+                            <View style={styles.modalheader}>
+                                <View style={styles.closeicon}>
+                                    <AntDesign
+                                        name="closecircle"
+                                        size={22}
+                                        color={Color.red}
+                                        onPress={toggleModal}
+                                    />
                                 </View>
-                                {
-                                    item.fromUserCompanyId !== user?.id ?
-                                        <View style={styles.alignstart}>
-                                            <View style={styles.leftMessage} >
-                                                {/* <Text style={styles.msgfontsize}>
-                                                    {item.description}
-                                                </Text> */}
-                                                {(item.description.split('.').length - 1) === 0 ?
-                                                    <Text style={styles.msgfontsize} selectable>
-                                                        {item.description}
-                                                    </Text>
-                                                    :
-                                                    <Text style={styles.msgfontsize}
-                                                        onPress={() => { handelurl(item.description) }} >
-                                                        {item.description}
-                                                    </Text>
-
-                                                }
-                                            </View>
-                                            <Text style={styles.msgtime}> {moment(item.createdDate).format('hh:mm A')}</Text>
-                                        </View>
-                                        :
-                                        <View style={styles.alignend}>
-                                            <View style={styles.rightMessage}>
-                                                {(item.description.split('.').length - 1) === 0 ?
-                                                    <Text style={styles.msgfontsizeright} selectable>
-                                                        {item.description}
-                                                    </Text>
-                                                    :
-                                                    <Text style={[styles.msgfontsizeright, {}]}
-                                                        onPress={() => { handelurl(item.description) }} >
-                                                        {item.description}
-                                                    </Text>
-
-                                                }
-                                            </View>
-                                            <Text style={styles.msgtime}>{moment(item.createdDate).format('hh:mm A')}</Text>
-                                        </View>
-                                }
                             </View>
-                        ))
-                        :
-                        <Text style={styles.emptynotitext}>
-                            You have no new messages
-                        </Text>}
-                </ScrollView>
-                <View style={styles.sendmsgcontainer}>
-                    <View style={styles.Textbox}>
-                        <TextInput
-                            // onTouchStart={() => scrollViewRef.current.scrollToEnd({ animated: true })}
-                            multiline={true}
-                            placeholder="Enter text here"
-                            style={styles.textinput}
-                            value={description}
-                            onChange={(e) => {
-                                setdescription(e.nativeEvent.text)
-                                setdescriptionError('')
-                            }}
-                        />
-                    </View>
-                    <Ripple style={styles.sendiconcontainer} onPress={sendmessage} rippleContainerBorderRadius={10}>
-                        <Ionicons name="send" size={20} color={Color.white} />
-                    </Ripple>
-                </View>
+                            <View style={styles.modalcontant}>
+                                {ProductDetails?.articleImage.length > 0 ?
+                                    <View style={styles.slide1}>
+                                        <Image
+                                            resizeMode='contain'
+                                            source={{ uri: baseURL + (ProductDetails?.articleImage[0]).filePath }}
+                                            style={styles.dealImage}
+                                        />
+                                    </View>
+                                    :
+                                    <View style={styles.ProductImageContainer}>
+                                        <Image
+                                            resizeMode='contain'
+                                            source={require("../assets/Images/noproduct.jpg")}
+                                            style={styles.dealImage}
+                                        />
+                                    </View>
+                                }
+                                <Text style={styles.ContentTitle}>{ProductDetails?.articleName ? ProductDetails?.articleName : "N/A"}</Text>
+                                <View style={styles.buttonContainer3}>
+                                    <LeftIconButton
+                                        // onPress={() => { onOpen(ProductDetails?.oldScanURL) }}
+                                        onPress={() => { onOpen(ProductDetails._id) }}
+                                        showLoader={false}
+                                        title={'Product Details'}
+                                        // icon={'folderopen'}
+                                        color={Color.white}
+                                        backgroundColor={Color.green}
+                                    />
+                                </View>
+                            </View>
+                        </View>
+                    </Modal>
+                    <Height height={50} />
+                </KeyboardAvoidingView>
+                <MainTabScreen active='home' />
             </SafeAreaView>
-        </Provider>
+        </Provider >
+
     );
 };
 
 const styles = StyleSheet.create({
+    emptynotitext: {
+        fontSize: 15,
+        fontFamily: 'Poppins-Regular',
+        lineHeight: 20,
+        textAlign: 'center',
+        marginTop: 200,
+        color: Color.black
+    },
     text: {
         fontSize: 15,
         fontFamily: 'Poppins-Regular',
@@ -420,16 +544,17 @@ const styles = StyleSheet.create({
     textinput: {
         marginLeft: 6,
         marginRight: 6,
-        width: '95%',
         maxHeight: 150,
-        minHeight:Platform.OS === 'ios' ? 45 : 45,
-        backgroundColor: 'transparent'
+        minHeight: Platform.OS === 'ios' ? 45 : 45,
+        flex:1,
+        paddingVertical:5,
+        textAlignVertical:'center',
     },
     sendmsgcontainer: {
         flexDirection: 'row',
         alignItems: 'flex-end',
-        marginVertical: 5,
-        backgroundColor: 'transparent'
+        marginVertical: 15,
+        backgroundColor: 'transparent',
     },
     sendiconcontainer: {
         backgroundColor: Color.themeColor,
@@ -438,6 +563,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         borderRadius: 10,
+        marginRight: 15,
     },
     Textbox: {
         marginHorizontal: 15,
@@ -451,20 +577,17 @@ const styles = StyleSheet.create({
         paddingHorizontal: 15,
         fontSize: 14,
         fontFamily: 'Poppins-Medium',
-        // backgroundColor: 'transparent',
-        // paddingTop: 10,
-        // paddingBottom: 10,
-        width: '75%',
+        flex: 1,
         color: Color.black,
         opacity: 0.7
     },
     msgfontsize: {
-        fontSize: 13,
+        fontSize: 14,
         fontFamily: 'Poppins-Regular',
 
     },
     msgfontsizeright: {
-        fontSize: 13,
+        fontSize: 14,
         color: Color.white,
         fontFamily: 'Poppins-Regular',
     },
@@ -476,13 +599,14 @@ const styles = StyleSheet.create({
     },
     rightMessage: {
         backgroundColor: Color.themeColor,
-        marginVertical: 5,
+        marginTop: 10,
         paddingHorizontal: 10,
         paddingVertical: 7,
         borderTopRightRadius: 15,
         borderTopLeftRadius: 15,
         borderBottomRightRadius: 2,
         borderBottomLeftRadius: 15,
+        maxWidth: mobileView ? '80%' : '40%'
     },
     leftMessage: {
         backgroundColor: Color.white,
@@ -493,6 +617,7 @@ const styles = StyleSheet.create({
         borderTopLeftRadius: 15,
         borderBottomRightRadius: 15,
         borderBottomLeftRadius: 2,
+        maxWidth: mobileView ? '80%' : '40%'
     },
     msgdatetext: {
         fontSize: 11,
@@ -549,6 +674,48 @@ const styles = StyleSheet.create({
         paddingVertical: 8,
         paddingRight: 15,
     },
+    containerStyle: {
+        backgroundColor: 'white',
+
+        borderRadius: 10,
+    },
+    modalheader: {
+        // backgroundColor: Color.gray,
+        paddingHorizontal: 6,
+        paddingVertical: 20,
+        borderTopLeftRadius: 10,
+        borderTopRightRadius: 10,
+        alignItems: 'center',
+    },
+    modalcontant: {
+        alignItems: 'center',
+
+    },
+    buttonContainer3: {
+        marginVertical: 10,
+    },
+    closeicon: {
+        position: 'absolute',
+        right: 8,
+        top: 8,
+    },
+    dealImage: {
+        width: 240,
+        height: 240,
+        alignSelf: 'center',
+        justifyContent: 'center',
+        overflow: 'hidden',
+        // borderRadius:20
+    },
+    slide1: {
+        width: 240,
+        height: 240,
+        borderRadius: 20,
+        marginVertical: 10,
+    },
+    prodname: {
+
+    }
 
 });
 export default Message;

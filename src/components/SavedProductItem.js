@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { Divider, Badge } from 'react-native-paper';
 import moment from 'moment';
-import { Color, Shadow, SIZES } from '../constants/Constants';
+import { Color, mobileView, Shadow, SIZES } from '../constants/Constants';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
@@ -52,59 +52,60 @@ export const SavedProductItem = props => {
   // };
 
   return (
-    <Pressable style={styles.dataripple} onPress={() => { onProductClick(item?.articleProductID) }}>
-      <View style={styles.similarSubBox}>
-        {item.imagePath !== null && item.imagePath !== undefined && item.imagePath !== "" ?
-          <Image
-            // source={item.image}
-            source={{ uri: config.contentUrl.concat("", item.imagePath) }}
-            resizeMode="contain"
-            style={styles.similarmainimg}
-          />
-          : <Image
-            source={require("../assets/Images/noproduct.jpg")}
-            resizeMode="contain"
-            style={styles.similarmainimg}
-          />}
-        <Text numberOfLines={2} style={styles.similarItemText}>
-          {item?.name}
-        </Text>
-        <Text numberOfLines={1} style={styles.subcategorytext}>
-          {item?.categoryName}/{item?.subCategoryName}
-        </Text>
-        <View style={styles.remarkbox}>
-          {/* <Text style={styles.remarkTitle}>Remark Text</Text> */}
-          <Text numberOfLines={3} style={styles.remarksubtitle}>{item.remarks}</Text>
-        </View>
-        <View style={styles.alarmicon}>
-          <TouchableOpacity
-            ref={touchableRef}
-            onPress={openPopover}>
-            <Entypo name="dots-three-vertical" size={20} color={Color.black} />
-          </TouchableOpacity>
-        </View>
-        <Popover
-          contentStyle={styles.content}
-          arrowStyle={styles.arrow}
-          placement="bottom"
-          backgroundStyle={styles.background}
-          visible={popoverVisible}
-          onClose={closePopover}
-          fromRect={popoverAnchorRect}
-          supportedOrientations={['portrait', 'landscape']}>
-          <View >
-            <TouchableOpacity onPress={() => { onDeleteClick(item); closePopover(); }} style={styles.delete}>
-              <FontAwesome name="trash" size={19} color={Color.red} />
-              <Text style={styles.textfontsize}>Delete</Text>
+    <View style={{ paddingRight: props.paddingRight, flex: mobileView ? 1 / 2 : 1 / 3, }}>
+      <Pressable style={styles.dataripple} onPress={() => { onProductClick(item?.articleProductID, item?.qrCodeContent, item?.oldScanURL) }}>
+        <View style={styles.similarSubBox}>
+          {item.imagePath !== null && item.imagePath !== undefined && item.imagePath !== "" ?
+            <Image
+              // source={item.image}
+              source={{ uri: config.contentUrl.concat("", item.imagePath) }}
+              resizeMode="contain"
+              style={styles.similarmainimg}
+            />
+            : <Image
+              source={require("../assets/Images/noproduct.jpg")}
+              resizeMode="contain"
+              style={styles.similarmainimg}
+            />}
+          <Text numberOfLines={2} style={styles.similarItemText}>
+            {item?.name}
+          </Text>
+          <Text numberOfLines={1} style={styles.subcategorytext}>
+            {item?.categoryName}/{item?.subCategoryName}
+          </Text>
+          <View style={styles.remarkbox}>
+            {/* <Text style={styles.remarkTitle}>Remark Text</Text> */}
+            <Text numberOfLines={3} style={styles.remarksubtitle}>{item.remarks}</Text>
+          </View>
+          <View style={styles.alarmicon}>
+            <TouchableOpacity
+              ref={touchableRef}
+              onPress={openPopover}>
+              <Entypo name="dots-three-vertical" size={20} color={Color.black} />
             </TouchableOpacity>
           </View>
-          <View>
-            <TouchableOpacity onPress={() => { onEditClick(item?.articleProductID); closePopover(); }} style={styles.edit}>
-              <MaterialIcons name="edit" size={19} color={Color.themeblue} />
-              <Text style={styles.textfontsize}>Edit</Text>
-            </TouchableOpacity>
-          </View>
-          {/* <View>
+          <Popover
+            contentStyle={styles.content}
+            arrowStyle={styles.arrow}
+            placement="bottom"
+            backgroundStyle={styles.background}
+            visible={popoverVisible}
+            onClose={closePopover}
+            fromRect={popoverAnchorRect}
+            supportedOrientations={['portrait', 'landscape']}>
+            <View>
+              <TouchableOpacity onPress={() => { onEditClick(item?.articleProductID, item?.qrCodeContent, item?.oldScanURL); closePopover(); }} style={styles.edit}>
+                <MaterialIcons name="edit" size={19} color={Color.themeblue} />
+                <Text style={styles.textfontsize}>Edit</Text>
+              </TouchableOpacity>
+            </View>
+            <View >
+              <TouchableOpacity onPress={() => { onDeleteClick(item); closePopover(); }} style={styles.delete}>
+                <FontAwesome name="trash" size={19} color={Color.red} />
+                <Text style={styles.textfontsize}>Delete</Text>
+              </TouchableOpacity>
+            </View>
+            {/* <View>
             <TouchableOpacity
               onPress={() => { onAlarmClick(item?._id); closePopover(); }}
               style={styles.alarm}>
@@ -112,25 +113,25 @@ export const SavedProductItem = props => {
               <Text style={styles.textfontsize}>Alarm</Text>
             </TouchableOpacity>
           </View> */}
-          {item?.isAlarmSet===true ?
-          <View>
-            <TouchableOpacity
-              onPress={() => { onAlarmClick(item?.articleProductID,{"name":item.categoryName ,"_id":item.categoryID},{"name":item.subCategoryName ,"_id":item.subCategoryID}); closePopover(); }}
-              style={styles.alarm}>
-              <Ionicons name="alarm" size={19} color={Color.themeColor} />
-              <Text style={styles.textfontsize}>Alarm</Text>
-            </TouchableOpacity>
-          </View>
-          :<View>
-          <TouchableOpacity
-            onPress={() => { onAlarmClick(item?.articleProductID,{"name":item.categoryName ,"_id":item.categoryID},{"name":item.subCategoryName ,"_id":item.subCategoryID}); closePopover(); }}
-            style={styles.alarm}>
-            <Ionicons name="alarm" size={19} color={"gray"} />
-            <Text style={styles.textfontsize}>Alarm</Text>
-          </TouchableOpacity>
-        </View>}
-        </Popover>
-        {/* <View style={styles.hearticon}>
+            {item?.isAlarmSet === true ?
+              <View>
+                <TouchableOpacity
+                  onPress={() => { onAlarmClick(item?.articleProductID, { "name": item.categoryName, "_id": item.categoryID }, { "name": item.subCategoryName, "_id": item.subCategoryID }); closePopover(); }}
+                  style={styles.alarm}>
+                  <Ionicons name="alarm" size={19} color={Color.themeColor} />
+                  <Text style={styles.textfontsize}>Alarm</Text>
+                </TouchableOpacity>
+              </View>
+              : <View>
+                <TouchableOpacity
+                  onPress={() => { onAlarmClick(item?.articleProductID, { "name": item.categoryName, "_id": item.categoryID }, { "name": item.subCategoryName, "_id": item.subCategoryID }); closePopover(); }}
+                  style={styles.alarm}>
+                  <Ionicons name="alarm" size={19} color={"gray"} />
+                  <Text style={styles.textfontsize}>Alarm</Text>
+                </TouchableOpacity>
+              </View>}
+          </Popover>
+          {/* <View style={styles.hearticon}>
           {item.isMyWishList === false ? (
             <TouchableOpacity onPress={() => { OnHeartClick(item) }}>
               <AntDesign name="hearto" size={20} color={Color.pink} />
@@ -141,14 +142,15 @@ export const SavedProductItem = props => {
             </TouchableOpacity>
           )}
         </View> */}
-      </View>
-    </Pressable>
+        </View>
+      </Pressable>
+    </View>
   );
 };
 export const MyStuffItem = props => {
   const { item, onDeleteClick, onimage1Press, onproEditClick, onqrEditClick, onimagePress, onAlarmClick, OnHeartClickMyStuffItem } = props;
   const [HeartActive, setHeartActive] = useState(true);
-  console.log("IyemsArticalePics=>",item)
+  console.log("IyemsArticalePics=>", item)
   const {
     openPopover,
     closePopover,
@@ -158,58 +160,59 @@ export const MyStuffItem = props => {
   } = usePopover();
   let FullPath = `${config.contentUrl + item.articlePics}`;
   return (
-    <View style={styles.dataripple}>
-      <View style={styles.similarSubBox}>
-        {/* <Image
-          source={item.image}
-          resizeMode="contain"
-          style={styles.similarmainimg}
-        /> */}
-        {(item.articlePics !== null && item.articlePics !== "" && item.articlePics !== undefined) ? (
-          <Ripple onPress={() => { onimagePress(item._id) }}>
-            <View>
-              <Image
-                source={{ uri: FullPath }}
-                resizeMode="contain"
-                style={styles.similarmainimg}
-                onError={(e) => {
-                  e.target.onerror = null
-                  e.target.src = '../assets/Images/noproduct.jpg'
-                }}
-              />
-            </View>
-          </Ripple>
-        ) : (
+    <View style={{ paddingRight: props.paddingRight, flex: mobileView ? 1 / 2 : 1 / 3, }}>
 
-          <Ripple onPress={() => { onimagePress(item._id) }}>
-            <View>
-              <Image
-                source={require("../assets/Images/noproduct.jpg")}
-                resizeMode="contain"
-                style={styles.similarmainimg}
-              />
-            </View>
-          </Ripple>
-          // <Ripple onPress={onimage1Press}>
-          //   <View>
-          //     <Image
-          //       source={require("../assets/Images/noproduct.jpg")}
-          //       resizeMode="contain"
-          //       style={styles.similarmainimg}
-          //     />
-          //   </View>
-          // </Ripple>
-        )}
-        <Text numberOfLines={2} style={styles.similarItemText}>
-          {item.articleName}
-        </Text>
-        <Text numberOfLines={1} style={styles.subcategorytext}>
-          {/* {item.category}/{item.subcategory} : {item.prodcolor} */}
-          {item.categorydetail.name}/{item.subCategoryDetail.name}
-        </Text>
-        <View style={styles.remarkbox}>
-          {/* <Text style={styles.remarkTitle}>Remark Text</Text> */}
-          <Text numberOfLines={3} ellipsizeMode='tail' style={styles.remarksubtitle}>{item.remarks}</Text>
+      <View style={styles.dataripple}>
+        <View style={styles.similarSubBox}>
+          {(item.articlePics !== null && item.articlePics !== "" && item.articlePics !== undefined) ? (
+            <Ripple onPress={() => { onimagePress(item._id) }}>
+              <View>
+                <Image
+                  source={{ uri: FullPath }}
+                  resizeMode="contain"
+                  style={styles.similarmainimg}
+                  onError={(e) => {
+                    e.target.onerror = null
+                    e.target.src = '../assets/Images/noproduct.jpg'
+                  }}
+                />
+              </View>
+            </Ripple>
+          ) : (
+
+            <Ripple onPress={() => { onimagePress(item._id) }}>
+              <View>
+                <Image
+                  source={require("../assets/Images/noproduct.jpg")}
+                  resizeMode="contain"
+                  style={styles.similarmainimg}
+                />
+              </View>
+            </Ripple>
+          )}
+          <Text numberOfLines={2} style={styles.similarItemText}>
+            {item.articleName}
+          </Text>
+          <Text numberOfLines={1} style={styles.subcategorytext}>
+            {item.categorydetail.name}/{item.subCategoryDetail.name}
+          </Text>
+          <View style={styles.remarkbox}>
+            <Text numberOfLines={3} ellipsizeMode='tail' style={styles.remarksubtitle}>{item.remarks}</Text>
+          </View>
+
+          {/* <View style={styles.hearticon}>
+          {item.isMyWishList === false ? (
+            <TouchableOpacity onPress={(e) => { OnHeartClickMyStuffItem(item) }}>
+              <AntDesign name="hearto" size={20} color={Color.pink} />
+            </TouchableOpacity>
+          ) : (
+            <TouchableOpacity onPress={(e) => { OnHeartClickMyStuffItem(item) }}>
+              <AntDesign name="heart" size={20} color={Color.pink} />
+            </TouchableOpacity>
+          )}
+        </View> */}
+
+
         </View>
         <View style={styles.alarmicon}>
           <TouchableOpacity
@@ -228,77 +231,58 @@ export const MyStuffItem = props => {
           fromRect={popoverAnchorRect}
           supportedOrientations={['portrait', 'landscape']}>
           <View>
-            <TouchableOpacity onPress={() => { onproEditClick(item._id); closePopover(); }} style={styles.edit}>
+            <TouchableOpacity onPress={() => { onproEditClick(item._id, item?.qrCodeContent, item?.oldScanURL); closePopover(); }} style={styles.edit}>
               <MaterialIcons name="edit" size={18} color={Color.themeblue} />
               <Text style={styles.textfontsize}>Edit</Text>
             </TouchableOpacity>
           </View>
-
-          {/* {item.image ? (
-            <View>
-              <TouchableOpacity onPress={() => { onproEditClick(item._id); closePopover(); }} style={styles.edit}>
-                <MaterialIcons name="edit" size={18} color={Color.themeblue} />
-                <Text style={styles.textfontsize}>Edit</Text>
-              </TouchableOpacity>
-            </View>
-          ) : (
-            <View>
-              <TouchableOpacity onPress={() => { onqrEditClick(item._id); closePopover(); }} style={styles.edit}>
-                <MaterialIcons name="edit" size={18} color={Color.themeblue} />
-                <Text style={styles.textfontsize}>Edit</Text>
-              </TouchableOpacity>
-            </View>
-          )} */}
           <View >
             <TouchableOpacity onPress={() => { onDeleteClick(item); closePopover(); }} style={styles.delete}>
               <FontAwesome name="trash" size={19} color={Color.red} />
               <Text style={styles.textfontsize}>Delete</Text>
             </TouchableOpacity>
           </View>
-          {item?.isAlarmSet===true ?
-          <View>
-            <TouchableOpacity
-              onPress={() => { onAlarmClick(item?._id,item.categorydetail,item.subCategoryDetail); closePopover(); }}
-              style={styles.alarm}>
-              <Ionicons name="alarm" size={19} color={Color.themeColor} />
-              <Text style={styles.textfontsize}>Alarm</Text>
-            </TouchableOpacity>
-          </View>
-          :<View>
-          <TouchableOpacity
-            onPress={() => { onAlarmClick(item?._id,item.categorydetail,item.subCategoryDetail); closePopover(); }}
-            style={styles.alarm}>
-            <Ionicons name="alarm" size={19} color={"gray"} />
-            <Text style={styles.textfontsize}>Alarm</Text>
-          </TouchableOpacity>
-        </View>}
+          {item?.isAlarmSet === true ?
+            <View>
+              <TouchableOpacity
+                onPress={() => { onAlarmClick(item?._id, item.categorydetail, item.subCategoryDetail); closePopover(); }}
+                style={styles.alarm}>
+                <Ionicons name="alarm" size={19} color={Color.themeColor} />
+                <Text style={styles.textfontsize}>Alarm</Text>
+              </TouchableOpacity>
+            </View>
+            : <View>
+              <TouchableOpacity
+                onPress={() => { onAlarmClick(item?._id, item.categorydetail, item.subCategoryDetail); closePopover(); }}
+                style={styles.alarm}>
+                <Ionicons name="alarm" size={19} color={"gray"} />
+                <Text style={styles.textfontsize}>Alarm</Text>
+              </TouchableOpacity>
+            </View>}
         </Popover>
-        {/* <View style={styles.hearticon}>
-          {item.isMyWishList === false ? (
-            <TouchableOpacity onPress={(e) => { OnHeartClickMyStuffItem(item) }}>
-              <AntDesign name="hearto" size={20} color={Color.pink} />
-            </TouchableOpacity>
-          ) : (
-            <TouchableOpacity onPress={(e) => { OnHeartClickMyStuffItem(item) }}>
-              <AntDesign name="heart" size={20} color={Color.pink} />
-            </TouchableOpacity>
-          )}
-        </View> */}
-
-
       </View>
+
     </View>
   );
 };
 
 export const MyReminderItem = props => {
-  const { item, onPressEdit, onPressRemove, onAlarmClick } = props;
+  const { item, onPressEdit, onPressRemove, onAlarmClick, onPressImage } = props;
   console.log('PraveenReminderItem', item)
-
+  const hh = item?.alarmTime ? item?.alarmTime.split(':')[0] : "00";
+  const mm = item?.alarmTime ? item?.alarmTime.split(':')[1] : "00";
+  const todaydate = moment(new Date()).format("YYYY-MM-DD");
+  const date1 = moment(todaydate).set("hour", hh).set("minute", mm);
+  console.log("date1=====>", date1)
   return (
-    <View style={{}}>
+    <View style={{ flex: 1 }}>
       <View style={styles.bgwhite}>
-        <View style={{ width: "22%" }}>
+        <Pressable style={{
+          height: 80,
+          width: 80,
+          borderRadius: 10,
+          backgroundColor: Color.ColorBlackBox,
+        }} onPress={() => { onPressImage(item?.articleProductDetail?._id) }}>
           {item?.articleProductDetail.articlePics !== null && item?.articleProductDetail.articlePics !== undefined && item?.articleProductDetail.articlePics !== "" ?
             <Image
               // source={require('../assets/Images/Product/prod-1.png')}
@@ -310,14 +294,22 @@ export const MyReminderItem = props => {
               // resizeMode="contain"
               style={styles.dealImage}
             />}
-        </View>
-        <View style={{ width: "75%", marginLeft: 20 }}>
-          <Text style={styles.title}>{item?.articleProductDetail?.articleName}</Text>
-          <Text style={styles.subtitle1}>{item?.name} :
+        </Pressable>
+        <View style={{ marginLeft: 10, flex: 1 }}>
+          <Text style={styles.subtitle1}>{item?.articleProductDetail?.articleName}</Text>
+          <Text style={styles.subtitletext}>{item?.articleProductDetail.categorydetail.name}/{item?.articleProductDetail.subCategoryDetail.name}</Text>
+          <View style={styles.titlebg}>
+            <Text style={[styles.subtitle1, { color: Color.white }]}>{item?.name}</Text>
+          </View>
+          <Text style={styles.subtitle1}>Date :
             <Text style={styles.subtitletext}> {moment(item.alarmDate).format('DD-MM-YYYY')}</Text>
           </Text>
+          <Text style={styles.subtitle1}>Time :
+            <Text style={styles.subtitletext}>{moment(date1).format('hh:mm A')}</Text>
+            {/* <Text style={styles.subtitletext}>{item?.alarmTime ? item?.alarmTime : "00:00"}</Text> */}
+          </Text>
           {/* <Text style={styles.subtitle1}> */}
-          <Text style={styles.subtitletext}>{item?.articleProductDetail.categorydetail.name}/{item?.articleProductDetail.subCategoryDetail.name}</Text>
+
           {/* </Text> */}
           <View style={styles.flexrow}>
             <TouchableOpacity style={styles.editbtn} onPress={() => { onPressEdit(item?._id) }}>
@@ -336,6 +328,13 @@ export const MyReminderItem = props => {
 };
 // define your styles
 const styles = StyleSheet.create({
+  titlebg: {
+    backgroundColor: Color.green,
+    padding: 5,
+    alignSelf: 'flex-start',
+    borderRadius: 2,
+    marginVertical: 2,
+  },
   textfontsize: {
     fontSize: 14,
     fontFamily: 'Poppins-Regular',
@@ -439,8 +438,9 @@ const styles = StyleSheet.create({
     marginLeft: 4,
   },
   dealImage: {
-    height: 90,
+    height: 80,
     width: 80,
+    borderRadius: 10,
   },
   bgwhite: {
     backgroundColor: Color.white,
@@ -450,9 +450,9 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     padding: 10,
     shadowColor: 'black',
-   
+
     marginHorizontal: 2,
-   ...Shadow,
+    ...Shadow,
   },
   // component
   remarksubtitle: {
@@ -471,36 +471,27 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#cacaca',
     height: 70,
-    width: 160,
     marginBottom: 6,
     marginTop: 5,
+    marginHorizontal: 10,
+    width: '100%'
   },
   alarmicon: {
     backgroundColor: 'white',
     ...Shadow,
-    // shadowColor: Color.black,
-    // shadowOffset: { height: 0, width: 0 },
-    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    // elevation: Platform.OS === 'android' ? 3 : 3,
     height: 35,
     width: 35,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 50,
     position: 'absolute',
-    top: 0,
-    right: 5,
+    top: 10,
+    right: 10,
     zIndex: 1000,
     alignItems: 'center',
   },
   hearticon: {
     backgroundColor: 'white',
-    // shadowColor: Color.black,
-    // shadowOffset: { height: 0, width: 0 },
-    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    // elevation: Platform.OS === 'android' ? 3 : 3,
     ...Shadow,
     height: 35,
     width: 35,
@@ -537,25 +528,21 @@ const styles = StyleSheet.create({
   similarmainimg: {
     width: 140,
     marginHorizontal: 13,
-    borderRadius: 5,
+    // borderRadius: 5,
     height: 140,
     marginBottom: 5,
   },
   dataripple: {
     backgroundColor: 'white',
-    width: '48%',
-    marginBottom: 10,
+    // flex: 1,
+    paddingHorizontal: 10,
     borderRadius: 8,
-    paddingTop: 10,
-    paddingBottom: 5,
-    paddingHorizontal: 5,
-    marginHorizontal: 3,
-    alignItems: 'center',
     justifyContent: 'center',
-    // elevation: 1,
+    paddingHorizontal: 5,
     borderColor: '#CACACA',
     borderWidth: 0.5,
-    height: 320
+    height: 320,
+    marginBottom: 10,
 
   },
   similarSubBox: {

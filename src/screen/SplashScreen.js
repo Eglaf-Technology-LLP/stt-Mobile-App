@@ -6,6 +6,7 @@ import * as Animatable from 'react-native-animatable';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useNavigation } from '@react-navigation/native';
 import { getCoustomerSetting } from '../app/Api/Setting/api';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { useDispatch, useSelector } from 'react-redux';
 const SplashScreen = () => {
@@ -15,7 +16,7 @@ const SplashScreen = () => {
   const [showSlider, setShowSlider] = useState(false)
   // const mapDispatchToProps = (value) => {
   //   dispatch({ type: 'update_redux', payload: value });
-   
+
   // };
   const zoomOut = {
     0: {
@@ -28,26 +29,38 @@ const SplashScreen = () => {
       scale: 1,
     },
   };
-  useEffect(() => {
-    const unsubscribe = navigation.addListener('focus', () => {
+  // useEffect(() => {
+  //   // const unsubscribe = navigation.addListener('focus', () => {
+  //   //   setTimeout(() => {
+  //   //     console.log("user=", user)
+  //   //     if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
+  //   //       navigation.push("SideDrower")
+  //   //     } else {
+  //   //       navigation.push('Login')
+  //   //     }
+  //   //   }, 300);
+  //   // });
+  //   if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
+  //     navigation.push("SideDrower")
+  //   } else {
+  //     navigation.push('Login')
+  //   }
+  // }, []);
+  useEffect(async () => {
+    let Splash = await AsyncStorage.getItem("SplashScreenShow");
+    if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
+      navigation.push("SideDrower")
+    }
+    else if (Splash === "SplashFalse") {
+      navigation.push('Login')
+    }
+    else {
       setTimeout(() => {
         console.log("user=", user)
-        if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
-        //   getCoustomerSetting(user?.id, auth0Tokeninfo?.accessToken)
-        //   .then(async(resp) => {
-        //     console.log("UpdateResponseUrlGetMethodError=>", resp?.data)
-        //     await mapDispatchToProps({ openFirstPage: resp?.data?.openingAPPNextPage })
-        //  })
-        //  .catch((error) => {
-        //       console.log("UpdateResponseUrlGetMethodError=>", error?.data)
-        //   })
-          navigation.navigate("SideDrower")
-        } else {
-          navigation.navigate('Login')
-        }
-      }, 2000);
-    });
-  }, []);
+        navigation.push('Welcome')
+      }, 5000);
+    }
+  }, [])
   // useEffect(() => {
   //   GetCoustomerSetting();
   //   const unsubscribe = navigation.addListener('focus', () => {

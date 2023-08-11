@@ -12,16 +12,14 @@ import {
     RefreshControl
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
-import CheckBox from '@react-native-community/checkbox';
 
 // styles
 import MainStyle from '../../Style/Styles';
 // iconsList
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
-import Entypo from 'react-native-vector-icons/Entypo';
 import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
 import { Button, Menu, Divider, Provider, Modal, List } from 'react-native-paper';
 import Ripple from 'react-native-material-ripple';
 import { Popover, usePopover } from 'react-native-modal-popover';
@@ -53,7 +51,7 @@ const MyStuffcategory = ({ route }) => {
 
     const handlePress5 = () => setExpanded5(!expanded5);
     //   const handlePressTShirt = () => {
-    //     navigation.navigate('EditCategory');
+    //     navigation.push('EditCategory');
     //   };
     const [isRefresh, SetIsRefresh] = useState(false)
     const [expanded, setExpanded] = React.useState(true);
@@ -151,7 +149,7 @@ const MyStuffcategory = ({ route }) => {
         navigation.navigate('AddNew', { CItem, Subitem });
     }
     const AddMyReminderCategory = (CItem, Subitem) => {
-        navigation.navigate('AddMyReminders', { CItem, Subitem });
+        navigation.push('AddMyReminders', { CItem, Subitem });
     }
     const onRefresh = React.useCallback(() => {
         SetIsRefresh(true)
@@ -184,7 +182,7 @@ const MyStuffcategory = ({ route }) => {
                                 <View>
                                     <TouchableOpacity
                                         onPress={() => {
-                                            navigation.navigate('AddNewCategory', {});
+                                            navigation.push('AddNewCategory', {});
                                         }}>
                                         <Feather
                                             name="plus"
@@ -223,7 +221,7 @@ const MyStuffcategory = ({ route }) => {
                                                         </View> */}
                                                         {/* <Text style={styles.liststyle}>{subCategory.name}</Text> */}
                                                         {
-                                                            route.params.pageName==="AddNew" ?
+                                                            route.params.pageName === "AddNew" ?
                                                                 <View>
                                                                     <TouchableOpacity onPress={(e) => { CategorycheckBoxupdate(item, subCategory) }}>
                                                                         <Text style={styles.liststyle}>{subCategory.name}</Text>
@@ -249,6 +247,8 @@ const MyStuffcategory = ({ route }) => {
                 </ScrollView>
 
             </Provider>
+            <Height height={50} />
+            <MainTabScreen active='home' />
         </SafeAreaView>
 
 
@@ -279,7 +279,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'white',
         alignItems: 'center',
         justifyContent: 'center',
-       ...Shadow,
+        ...Shadow,
         paddingLeft: 10,
         paddingRight: 10,
         paddingVertical: 10,

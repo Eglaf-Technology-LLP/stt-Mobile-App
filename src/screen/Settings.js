@@ -10,8 +10,6 @@ import {
   Image,
   RefreshControl,
 } from 'react-native';
-import moment from 'moment';
-
 import { ScrollView } from 'react-native-gesture-handler';
 // Styles
 import MainStyle from '../Style/Styles';
@@ -19,38 +17,28 @@ import MainStyle from '../Style/Styles';
 import { SIZES, Color } from '../constants/Constants';
 // icon
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
-import Entypo from 'react-native-vector-icons/Entypo';
 import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import { Button, Menu, Divider, Modal, List } from 'react-native-paper';
+import { List } from 'react-native-paper';
 import { Switch } from 'react-native-paper';
 import Ripple from 'react-native-material-ripple';
-import { Dropdown } from 'react-native-element-dropdown';
-import DateTimePickerModal from 'react-native-modal-datetime-picker';
 import { baseURL } from "../../config";
 import { useSelector, useDispatch } from 'react-redux';
 import { updatePushNotification, updateIsScanURL, updateUponFistPage, updateUponScan, getCoustomerSetting } from '../app/Api/Setting/api';
-// components
-import {
-  LeftIconButton,
-  RoundButton,
-  RoundIconButton,
-} from '../components/Button';
-
-import { Provider } from 'react-native-paper';
 import SimpleLineIcons from 'react-native-vector-icons/SimpleLineIcons';
 import Loader from '../components/Loader';
+import MainTabScreen from '../appnavigation/MainTabScreen';
+import { Height } from '../components/Height';
 
 const wait = timeout => {
   return new Promise(resolve => setTimeout(resolve, timeout));
 };
 
 const Settings = ({ route, navigation }) => {
-  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
-  // console.log('user?.id=>fdgf',auth0Tokeninfo)
+  const { user, auth0Tokeninfo, openFirstPage } = useSelector(state => state.userReducer);
+  console.log('user?.id=>fdgf', openFirstPage)
   const backButtonClick = () => {
     navigation.goBack()
   }
@@ -58,7 +46,7 @@ const Settings = ({ route, navigation }) => {
   const [viewLoading, setViewLoading] = useState(false);
   const [isRefresh, SetIsRefresh] = useState(false)
   const [text, setText] = React.useState('');
-  const [selectedValue, setSelectedValue] = useState('');
+  const [selectedValue, setSelectedValue] = useState(openFirstPage?.length > 0 ? openFirstPage : "");
   // const [selectedValue1, setSelectedValue1] = useState('');
   console.log('setSelectedValue', selectedValue)
   const [selectedValueUponScan, setSelectedValueUponScan] = useState('');
@@ -93,8 +81,8 @@ const Settings = ({ route, navigation }) => {
   const onToggleSwitchTouch = () => {
     setIsSwitchOnHome(false);
     setIsSwitchOnCamera(false)
-    setSelectedValue('touch');
-    UpdateUponFistPage('touch');
+    setSelectedValue('touchtoscan');
+    UpdateUponFistPage('touchtoscan');
   }
   const onToggleSwitchMute = () => {
     setIsSwitchOnWeep(false)
@@ -118,7 +106,7 @@ const Settings = ({ route, navigation }) => {
   const onToggleSwitchnotification = () => setIsSwitchOnnotification(!isSwitchOnnotification);
   const [refreshing, setRefreshing] = React.useState(false);
   const handlePressTShirt = () => {
-    navigation.navigate('EditCategory');
+    navigation.push('EditCategory');
   };
   const mapDispatchToProps = (value) => {
     dispatch({ type: 'update_redux', payload: value });
@@ -191,7 +179,7 @@ const Settings = ({ route, navigation }) => {
           console.log("UpdateFirstPageResponse=>", res?.data)
           if (res?.data?.responseType === "Success") {
             GetCoustomerSetting()
-         }
+          }
         })
         .catch((error) => {
           console.log("UpdateFirstPageError=>", error)
@@ -220,8 +208,9 @@ const Settings = ({ route, navigation }) => {
       console.log('user?.id=>', user?.id)
       setViewLoading(true);
       getCoustomerSetting(user?.id, auth0Tokeninfo?.accessToken)
-        .then(async(res) => {
+        .then(async (res) => {
           setViewLoading(false);
+          await mapDispatchToProps({ coustomerSetting: res?.data })
           console.log("UpdateResponseUrlGetMethod", res?.data)
           setIsSwitchOnnotification(res?.data?.isAllowPushNotification)
           setIsSwitchOnurl(res?.data?.isScanUrlOpen)
@@ -288,7 +277,7 @@ const Settings = ({ route, navigation }) => {
           <Ripple
             style={styles.Bgwhite}
             onPress={() => {
-              navigation.navigate('ChangePassword', {});
+              navigation.push('ChangePassword', {});
             }}>
             <View style={styles.spacebetween}>
               <View style={styles.row}>
@@ -303,7 +292,7 @@ const Settings = ({ route, navigation }) => {
           <Ripple
             style={styles.Bgwhite}
             onPress={() => {
-              navigation.navigate('PaymentMethod', {});
+              navigation.push('PaymentMethod', {});
             }}>
             <View style={styles.spacebetween}>
               <View style={styles.row}>
@@ -382,7 +371,7 @@ const Settings = ({ route, navigation }) => {
               style={styles.Bgwhite1}>
               <View>
                 {
-                  selectedValue === 'touch' ?
+                  selectedValue === 'touchtoscan' ?
                     <View>
                       <View style={styles.row2}>
                         <View style={styles.row}>
@@ -722,7 +711,7 @@ const Settings = ({ route, navigation }) => {
           <Ripple
             style={styles.Bgwhite}
             onPress={() => {
-              navigation.navigate('Aboutus', {});
+              navigation.push('Aboutus', {});
             }}>
             <View style={styles.spacebetween}>
               <View style={styles.row}>
@@ -737,7 +726,7 @@ const Settings = ({ route, navigation }) => {
           <Ripple
             style={styles.Bgwhite}
             onPress={() => {
-              navigation.navigate('ContactandHelp', {});
+              navigation.push('ContactandHelp', {});
             }}>
             <View style={styles.spacebetween}>
               <View style={styles.row}>
@@ -751,6 +740,8 @@ const Settings = ({ route, navigation }) => {
           </Ripple>
         </View>
       </ScrollView>
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView >
   );
 };

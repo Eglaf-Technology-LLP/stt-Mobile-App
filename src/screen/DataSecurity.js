@@ -1,5 +1,5 @@
 /* eslint-disable react-native/no-inline-styles */
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   StyleSheet,
   View,
@@ -8,29 +8,25 @@ import {
   TouchableOpacity,
   RefreshControl
 } from 'react-native';
-import {ScrollView} from 'react-native-gesture-handler';
+import { ScrollView } from 'react-native-gesture-handler';
 // Styles
 import MainStyle from '../Style/Styles';
 // Constants
-import {SIZES, Color, Shadow} from '../constants/Constants';
+import { SIZES, Color, Shadow } from '../constants/Constants';
 // icon
-import Ionicons from 'react-native-vector-icons/Ionicons';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
-import Entypo from 'react-native-vector-icons/Entypo';
 import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Ripple from 'react-native-material-ripple';
-// components
-import {LeftIconButton} from '../components/Button';
-
-import {Provider} from 'react-native-paper';
+import { Provider } from 'react-native-paper';
 import { useSelector } from 'react-redux';
 import { getDataSequrity } from '../app/Api/Setting/api';
-import RNFetchBlob from 'rn-fetch-blob';
 import RenderHtml from 'react-native-render-html';
-const DataSecurity = ({route, navigation}) => {
+import MainTabScreen from '../appnavigation/MainTabScreen';
+import { Height } from '../components/Height';
+
+const DataSecurity = ({ route, navigation }) => {
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   console.log("kjxkjgxlcvb=>", auth0Tokeninfo)
   const [viewLoading, setViewLoading] = useState(false);
@@ -38,7 +34,7 @@ const DataSecurity = ({route, navigation}) => {
   const [DataSequrityDetail, setDataSequrityDetail] = useState('');
 
   const backButtonClick = () => {
- navigation.goBack()
+    navigation.goBack()
   }
   useEffect(() => {
     let isMounted = true;
@@ -56,7 +52,7 @@ const DataSecurity = ({route, navigation}) => {
       setViewLoading(true);
       getDataSequrity(user?.id, 'DataSecurity', auth0Tokeninfo?.accessToken)
         .then((res) => {
-          console.log("Aboutus=>",res?.data)
+          console.log("Aboutus=>", res?.data)
           setDataSequrityDetail(res?.data);
           SetIsRefresh(false)
           setViewLoading(false);
@@ -77,13 +73,13 @@ const DataSecurity = ({route, navigation}) => {
     <Provider>
       <SafeAreaView style={MainStyle.safeAreaView}>
         <ScrollView
-        refreshControl={
-          <RefreshControl
-            // enabled={true}
-            refreshing={isRefresh}
-            onRefresh={onRefresh}
-          />
-        }>
+          refreshControl={
+            <RefreshControl
+              // enabled={true}
+              refreshing={isRefresh}
+              onRefresh={onRefresh}
+            />
+          }>
           <View style={styles.header}>
             <Ripple
               style={styles.backarrow}
@@ -109,12 +105,12 @@ const DataSecurity = ({route, navigation}) => {
                   <Text style={styles.MainHeading}> cybercell@STTAPP.com</Text>
                 </Text> */}
                 {DataSequrityDetail?._id !== null || DataSequrityDetail?._id !== undefined || DataSequrityDetail?._id !== "" ?
-            <View>
-              <RenderHtml
-               source={{ html: DataSequrityDetail?.fullDescription }}
-              />
-             </View>
-            : <></>}
+                  <View>
+                    <RenderHtml
+                      source={{ html: DataSequrityDetail?.fullDescription }}
+                    />
+                  </View>
+                  : <></>}
               </View>
               <View>
                 {/* <Text style={styles.MainHeading}>Disclaimers</Text>
@@ -174,6 +170,8 @@ const DataSecurity = ({route, navigation}) => {
             </View>
           </View>
         </ScrollView>
+        <Height height={50} />
+        <MainTabScreen active='home' />
       </SafeAreaView>
     </Provider>
   );

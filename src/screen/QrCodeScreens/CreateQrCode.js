@@ -3,12 +3,7 @@ import {
   StyleSheet,
   View,
   Text,
-  Image,
-  FlatList,
-  TouchableOpacity,
   SafeAreaView,
-  TextInput,
-  Alert,
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 // styles
@@ -22,126 +17,120 @@ import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 // components
-import { LeftIconButton } from '../../components/Button';
-import { Button, Menu, Divider, Provider, Modal, List } from 'react-native-paper';
 import Ripple from 'react-native-material-ripple';
-import { Popover, usePopover } from 'react-native-modal-popover';
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
 // Constants
-import { Color, SIZES } from '../../constants/Constants';
+// import { Color, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES } from '../../constants/Constants';
 
 const CreateQrCode = ({ navigation }) => {
   const [items, setitems] = useState(null)
+  const backButtonClick = () => {
+    navigation.goBack()
+  }
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
+
       <ScrollView>
+        <View style={styles.header}>
+          <Ripple
+            style={styles.backarrow}
+            onPress={backButtonClick}>
+            <AntDesign name="arrowleft" size={21} color={Color.black} />
+          </Ripple>
+          <View>
+            <Text style={styles.icontext}>Create dynamic QR Code</Text>
+          </View>
+          <View style={styles.searchicons}>
+          </View>
+        </View>
         <View style={styles.LinksWrapper}>
           <View style={styles.RowBox}>
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('Url', {items});
+                navigation.push('Url', { items });
               }}>
               <View>
                 <Entypo name="link" size={30} color="#3DB2FF" />
               </View>
               <Text style={styles.SubTitle}>URL</Text>
             </Ripple>
+            <View style={{ paddingHorizontal: 5 }}></View>
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('TextPage', {items});
+                navigation.push('TextPage', { items });
               }}>
               <View>
                 <Feather name="file-text" size={30} color="#F43B86" />
               </View>
               <Text style={styles.SubTitle}>Text</Text>
             </Ripple>
-            {/* <Ripple
-              style={styles.WhiteBox}
-              onPress={() => {
-                navigation.navigate('Contact', {items});
-              }}>
-              <View>
-                <AntDesign name="contacts" size={30} color="#512D6D" />
-              </View>
-              <Text style={styles.SubTitle}>Contact</Text>
-            </Ripple> */}
+          </View>
+          <View style={styles.RowBox}>
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('Email', {items});
+                navigation.push('Email', { items });
               }}>
               <View>
                 <MaterialIcons name="email" size={30} color="#185ADB" />
               </View>
               <Text style={styles.SubTitle}>Email</Text>
             </Ripple>
+            <View style={{ paddingHorizontal: 5 }}></View>
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('Sms', {});
-              }}>
-              <View>
-                <FontAwesome5 name="sms" size={30} color="#39A2DB" />
-              </View>
-              <Text style={styles.SubTitle}>SMS</Text>
-            </Ripple>
-            <Ripple
-              style={styles.WhiteBox}
-              onPress={() => {
-                navigation.navigate('Calendar', {items});
-              }}>
-              <View>
-                <AntDesign name="calendar" size={30} color="#A3A847" />
-              </View>
-              <Text style={styles.SubTitle}>Calendar</Text>
-            </Ripple>
-            <Ripple
-              style={styles.WhiteBox}
-              onPress={() => {
-                navigation.navigate('Geo', {items});
-              }}>
-              <View>
-                <Ionicons name="location-sharp" size={30} color="#005A8D" />
-              </View>
-              <Text style={styles.SubTitle}>Geo</Text>
-            </Ripple>
-            <Ripple
-              style={styles.WhiteBox}
-              onPress={() => {
-                navigation.navigate('SmartApp', {items});
-              }}>
-              <View>
-                <AntDesign name="mobile1" size={30} color="#E93B81" />
-              </View>
-              <Text style={styles.SubTitle}>Smart App</Text>
-            </Ripple>
-            <Ripple
-              style={styles.WhiteBox}
-              onPress={() => {
-                navigation.navigate('Wifi', {items});
-              }}>
-              <View>
-                <Feather name="wifi" size={30} color="#F7A440" />
-              </View>
-              <Text style={styles.SubTitle}>Wifi</Text>
-            </Ripple>
-
-            <Ripple
-              style={styles.WhiteBox}
-              onPress={() => {
-                navigation.navigate('Phone', {items});
+                navigation.push('Phone', { items });
               }}>
               <View>
                 <Feather name="phone-call" size={30} color="#04009A" />
               </View>
               <Text style={styles.SubTitle}>Phone</Text>
             </Ripple>
-
+          </View>
+          <View style={styles.RowBox}>
             <Ripple
               style={styles.WhiteBox}
               onPress={() => {
-                navigation.navigate('MyQr', {items});
+                navigation.push('Sms', {});
+              }}>
+              <View>
+                <FontAwesome5 name="sms" size={30} color="#39A2DB" />
+              </View>
+              <Text style={styles.SubTitle}>SMS</Text>
+            </Ripple>
+            <View style={{ paddingHorizontal: 5 }}></View>
+            <Ripple
+              style={styles.WhiteBox}
+              onPress={() => {
+                navigation.push('Calendar', { items });
+              }}>
+              <View>
+                <AntDesign name="calendar" size={30} color="#A3A847" />
+              </View>
+              <Text style={styles.SubTitle}>Calendar</Text>
+            </Ripple>
+          </View>
+          <View style={styles.RowBox}>
+            <Ripple
+              style={styles.WhiteBox}
+              onPress={() => {
+                navigation.push('Wifi', { items });
+              }}>
+              <View>
+                <Feather name="wifi" size={30} color="#F7A440" />
+              </View>
+              <Text style={styles.SubTitle}>Wifi</Text>
+            </Ripple>
+            <View style={{ paddingHorizontal: 5 }}></View>
+            <Ripple
+              style={styles.WhiteBox}
+              onPress={() => {
+                navigation.push('MyQr', { items });
               }}>
               <View>
                 <Ionicons name="qr-code-outline" size={30} color="#325288" />
@@ -151,7 +140,9 @@ const CreateQrCode = ({ navigation }) => {
           </View>
         </View>
       </ScrollView>
-    </SafeAreaView>
+      <Height height={50} />
+      <MainTabScreen active='home' />
+    </SafeAreaView >
   );
 };
 const styles = StyleSheet.create({
@@ -179,32 +170,20 @@ const styles = StyleSheet.create({
   RowBox: {
     alignContent: 'center',
     flexDirection: 'row',
-    flexWrap: 'wrap',
   },
 
   WhiteBox: {
     alignItems: 'center',
     height: 86,
-    width: '46%',
+    flex: 1 / 2,
     backgroundColor: 'white',
     borderRadius: 7,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 1,
-    },
-    shadowOpacity: 0.22,
-    shadowRadius: 2.22,
-    elevation: 4,
+    ...Shadow,
     marginBottom: 10,
     padding: 11,
-    marginRight: 8,
   },
   LinksWrapper: {
-    marginLeft: 22,
-    marginRight: 0,
-    marginTop: 10,
-    marginBottom: 10,
+    paddingHorizontal: 20,
   },
   BottomBar: {
     height: 60,
@@ -244,6 +223,31 @@ const styles = StyleSheet.create({
   TopContent: {
     marginTop: SIZES.radius,
     marginHorizontal: 10,
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingLeft: 16,
+    paddingVertical: 10,
+    paddingRight: 15,
+  },
+  backarrow: {
+    backgroundColor: 'white',
+    alignItems: 'center',
+    justifyContent: 'center',
+    ...Shadow,
+    paddingLeft: 10,
+    paddingRight: 10,
+    paddingVertical: 10,
+    borderRadius: 8,
+  },
+  icontext: {
+    fontSize: 18,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 25,
+    textAlign: 'center',
+    color: Color.black,
   },
 });
 

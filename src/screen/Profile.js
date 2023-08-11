@@ -33,13 +33,11 @@ import { useSelector } from 'react-redux';
 import Loader from '../components/Loader';
 // components
 import {
-  LeftIconButton,
-  RoundButton,
   RoundIconButton,
 } from '../components/Button';
-
-import { Provider } from 'react-native-paper';
-import { getUserDetail } from '../app/Api/Setting/api'
+import MainTabScreen from '../appnavigation/MainTabScreen';
+import { Height } from '../components/Height';
+import Pressable from 'react-native/Libraries/Components/Pressable/Pressable';
 
 const Profile = ({ route, navigation }) => {
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
@@ -61,7 +59,7 @@ const Profile = ({ route, navigation }) => {
   // }, []);
   const UpdateProfile = (UserId) => {
     console.log('UserId')
-    navigation.navigate('EditProfile', { UserId })
+    navigation.push('EditProfile', { UserId })
   }
   // const GetUserDetails = () => {
   //   setUserDetails('');
@@ -89,7 +87,7 @@ const Profile = ({ route, navigation }) => {
   //   }
   // }
   const onRefresh = React.useCallback(() => {
-    SetIsRefresh(true)
+    // SetIsRefresh(true)
   }, []);
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
@@ -112,15 +110,19 @@ const Profile = ({ route, navigation }) => {
             <Text style={styles.icontext}>Profile </Text>
           </View>
           <View>
-            <RoundIconButton
+            {/* <RoundIconButton
               icon={'account-edit'}
               color={Color.themeColor}
               onPress={(userDetails) => UpdateProfile(userDetails._id)
                 //   {
-                //   navigation.navigate((userId) =>{'EditProfile', {userId}});
+                //   navigation.push((userId) =>{'EditProfile', {userId}});
                 // }
               }
-            />
+            /> */}
+            <Pressable style={styles.editbtn} onPress={(userDetails) => UpdateProfile(userDetails._id)}>
+              <MaterialIcons name="edit" size={18} color={Color.white} />
+              <Text style={styles.edittext}>Edit</Text>
+            </Pressable>
           </View>
         </View>
         <View>
@@ -150,13 +152,14 @@ const Profile = ({ route, navigation }) => {
           <View style={styles.ColInput}>
             <Text style={styles.labelInput}>Password</Text>
 
-            <View style={styles.Textbox}>
+            <View style={styles.passwordTextbox}>
               {/* <Text>ZhfpoH OIHJP</Text> */}
-              <Text numberOfLines={2}>{user?.password}</Text>
+              {/* <Text numberOfLines={2}>{user?.password?user?.password:<>*******</>}</Text>*/}
+              <Text numberOfLines={2}>*******</Text>
             </View>
           </View>
           <View style={styles.ColInput}>
-            <Text numberOfLines={1} style={styles.labelInput}>Phone number</Text>
+            <Text style={styles.labelInput}>Phone number</Text>
 
             <View style={styles.Textbox}>
               {/* <Text>+49 151 8619 954</Text> */}
@@ -181,6 +184,8 @@ const Profile = ({ route, navigation }) => {
           </View>
         </View>
       </ScrollView>
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView>
   );
 };
@@ -242,7 +247,7 @@ const styles = StyleSheet.create({
     marginBottom: 0,
     marginHorizontal: 15,
     alignContent: 'center',
-    width: '30%',
+    width: 130,
   },
   Textbox: {
     marginRight: 15,
@@ -250,6 +255,20 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     alignContent: 'center',
     backgroundColor: 'white',
+    borderRadius: 6,
+    ...Shadow,
+    fontSize: 14,
+    fontFamily: 'Poppins-Medium',
+    paddingVertical: 12,
+    flex: 1,
+    color: Color.black,
+  },
+  passwordTextbox: {
+    marginRight: 15,
+    marginVertical: 5,
+    paddingHorizontal: 10,
+    alignContent: 'center',
+    backgroundColor: Color.green,
     borderRadius: 6,
     ...Shadow,
     fontSize: 14,
@@ -275,7 +294,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
-   ...Shadow,
+    ...Shadow,
     paddingLeft: 10,
     paddingRight: 10,
     paddingVertical: 10,
@@ -285,6 +304,24 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontFamily: 'Poppins-Medium',
     color: Color.black,
+  },
+  editbtn: {
+    backgroundColor: Color.themeblue,
+    flexDirection: "row",
+    alignItems: 'center',
+    justifyContent: 'center',
+    ...Shadow,
+    height: 30,
+    paddingHorizontal: 8,
+    marginHorizontal: 5,
+    borderRadius: 6,
+  },
+  edittext: {
+    color: Color.white,
+    fontFamily: 'Poppins-Medium',
+    fontSize: 13,
+    lineHeight: 18,
+    marginLeft: 4,
   },
 });
 export default Profile;

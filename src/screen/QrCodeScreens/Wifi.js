@@ -13,31 +13,32 @@ import {
   PermissionsAndroid,
   ToastAndroid
 } from 'react-native';
+import Toast from 'react-native-root-toast';
 // styles
 import MainStyle from '../../Style/Styles';
 import { ScrollView } from 'react-native-gesture-handler';
-import { Button } from 'react-native-paper';
-import Modal from 'react-native-modal';
 import Ripple from 'react-native-material-ripple';
 import { Dropdown } from 'react-native-element-dropdown';
-import CheckBox from '@react-native-community/checkbox';
+// import CheckBox from '@react-native-community/checkbox';
 // Constants
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES, numberoftext } from '../../constants/Constants';
 // components
 import { LeftIconButton, TextButton } from '../../components/Button';
-
 import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
-
-import { getQrcodestring, qrcodeTypesave, updateqrcodeTypestring, getallWifiType, qrcodeTypeUpdate } from '../../app/Api/QrCodeApi/api';
-import { baseURL } from '../../../config';
+import { getQrcodestrings, qrcodeTypesave, updateqrcodeTypestring, getallWifiType, qrcodeTypeUpdate } from '../../app/Api/QrCodeApi/api';
+import { baseURL, frontURL } from '../../../config';
 import moment from 'moment';
 import QRCode from 'react-native-qrcode-svg';
+import { Checkbox } from 'react-native-paper';
 import RNFetchBlob from 'rn-fetch-blob';
-
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
+import RNFS from 'react-native-fs';
+import { getBottomSpace } from 'react-native-iphone-x-helper';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 const Wifi = ({ route }) => {
   const { items } = route.params;
   const navigation = useNavigation();
@@ -45,6 +46,7 @@ const Wifi = ({ route }) => {
   const backButtonClick = () => {
     navigation.goBack()
   }
+
   const [value, setValue] = useState(null);
   const [isFocus, setIsFocus] = useState(false);
   const [WifiTypeList, setWifiTypeList] = useState([]);
@@ -77,6 +79,7 @@ const Wifi = ({ route }) => {
   };
   // CheckBox
   const [toggleCheckBox, setToggleCheckBox] = useState(false);
+  console.log('toggleCheckBox', toggleCheckBox)
   // end CheckBox
 
   useEffect(() => {
@@ -172,7 +175,8 @@ const Wifi = ({ route }) => {
         "Organization": "",
         "Address": "",
         "Email": "",
-        "IsMobileApp": true
+        "IsMobileApp": true,
+        "IsPublished": true,
 
       }
       console.log("qrcodeTypeModel ,", JSON.stringify(qrcodeTypeModel))
@@ -198,7 +202,7 @@ const Wifi = ({ route }) => {
   const Qrcodestringadd = (PID) => {
 
     // let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID;
-    let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID + '&render=details&maptarget=personal';
+    let url = frontURL + 'PersonalQrCodedetails?mapId=' + PID + '&render=details&maptarget=personal';
     let Qrcodestring = {
       _id: PID,
       UserCompanyID: user?.id,
@@ -227,7 +231,7 @@ const Wifi = ({ route }) => {
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
       console.log("user=>", user?.id)
-      getQrcodestring(user?.id, PID, auth0Tokeninfo?.accessToken,)
+      getQrcodestrings(user?.id, PID, auth0Tokeninfo?.accessToken,)
         .then((res) => {
           setViewLoading(false)
           console.log("My Qrcoddestring-", res.data)
@@ -278,7 +282,8 @@ const Wifi = ({ route }) => {
         "Organization": "",
         "Address": "",
         "Email": "",
-        "IsMobileApp": true
+        "IsMobileApp": true,
+        "IsPublished": true,
 
       }
       console.log("qrcodeTypeModel ,", JSON.stringify(qrcodeTypeModel))
@@ -338,29 +343,13 @@ const Wifi = ({ route }) => {
 
   const onDownload = async () => {
     try {
-
-      // if (Platform.OS === "android" &&
-      //   !(await hasAndroidPermission())) {
-      //   return;
-      // }
       const { config, fs } = RNFetchBlob;
-      let PictureDir = fs.dirs.DownloadDir;
-      // console.log("PictureDir", fs.dirs)
-      const file_path = PictureDir + `/URL${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
+      let PictureDir = Platform.OS == 'ios' ? fs.dirs.DocumentDir : fs.dirs.DownloadDir;
+      const file_path = PictureDir + `/Qrcode_${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
       svg.toDataURL((data) => {
-        // console.log("data ", data)
-        fs.createFile(file_path, data, 'base64')
-          .then((rep) => {
-            console.log("rep", rep)
-            // let savestring = 'QRCode saved to ' + rep ;
-            // CameraRoll.save(file_path, 'photo')
-            ToastAndroid.show("QRCode saved", ToastAndroid.LONG);
-            // alert(JSON.stringify(rep));
-          })
-          .catch((error) => {
-            console.log("error-303", JSON.stringify(error))
-            alert(JSON.stringify(error));
-          });
+        RNFS.writeFile(file_path, data, 'base64')
+          .then(() =>
+            "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG));
       });
 
     } catch (error) {
@@ -370,37 +359,13 @@ const Wifi = ({ route }) => {
   }
   const onitemDownload = async () => {
     try {
-
-      // if (Platform.OS === "android" &&
-      //   !(await hasAndroidPermission())) {
-      //   return;
-      // }
       const { config, fs } = RNFetchBlob;
-      let PictureDir = fs.dirs.DownloadDir;
-      // console.log("PictureDir", fs.dirs)
-      const file_path = PictureDir + `/URL${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
+      let PictureDir = Platform.OS == 'ios' ? fs.dirs.DocumentDir : fs.dirs.DownloadDir;
+      const file_path = PictureDir + `/Qrcode_${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
       svgitem.toDataURL((data) => {
-        // console.log("data ", data)
-        fs.createFile(file_path, data, 'base64')
-          .then((rep) => {
-            console.log("rep", rep)
-            // let savestring = 'QRCode saved to ' + rep ;
-            // CameraRoll.save(file_path, 'photo')
-            ToastAndroid.show("QRCode saved", ToastAndroid.LONG);
-            // alert(JSON.stringify(rep));
-          })
-          .catch((error) => {
-            console.log("error-303", JSON.stringify(error))
-            alert(JSON.stringify(error));
-          });
-        // RNFS.writeFile(file_path, data, 'base64')
-        //   .then((success) => {
-        //     console.log(success)
-        //     return CameraRoll.save(file_path, 'photo')
-        //   })
-        //   .then(() => {
-        //     ToastAndroid.show('QRCode saved to gallery', ToastAndroid.LONG);
-        //   });
+        RNFS.writeFile(file_path, data, 'base64')
+          .then(() =>
+            "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG));
       });
 
     } catch (error) {
@@ -423,9 +388,9 @@ const Wifi = ({ route }) => {
   }
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        style={styles.container}>
+      <KeyboardAwareScrollView
+        keyboardShouldPersistTaps={'handled'}
+        contentContainerStyle={{ paddingBottom: getBottomSpace() }}>
         <ScrollView>
           <View style={styles.header}>
             <Ripple
@@ -443,6 +408,7 @@ const Wifi = ({ route }) => {
               <TouchableOpacity></TouchableOpacity>
             </View>
           </View>
+
           <View>
             <View style={styles.ColInput}>
               <Text style={styles.labelInput}>QR Code Name</Text>
@@ -451,8 +417,10 @@ const Wifi = ({ route }) => {
                 style={styles.Textbox}
                 value={QRcodeName}
                 onChange={(e) => { onChangeQrcodename(e) }}
+                maxLength={30}
               />
-              {QRcodeNameError.length > 0 && <Text style={{ color: "red" }}>{QRcodeNameError}</Text>}
+              {QRcodeNameError.length > 0 && <Text style={styles.errorText}>{QRcodeNameError}</Text>}
+              <Text style={{ ...numberoftext, right: 10 }}>{QRcodeName?.length}/30</Text>
             </View>
             <View style={styles.ColInput}>
               <Text style={styles.labelInput}>
@@ -464,16 +432,16 @@ const Wifi = ({ route }) => {
                 value={Networkname}
                 onChange={(e) => { onChangeNetworkname(e) }}
               />
-              {NetworknameError.length > 0 && <Text style={{ color: "red" }}>{NetworknameError}</Text>}
+              {NetworknameError.length > 0 && <Text style={styles.errorText}>{NetworknameError}</Text>}
               <TextInput placeholder="Password"
                 style={styles.Textbox}
                 value={WifiPassword}
                 onChange={(e) => { onChangeWifiPassword(e) }}
               />
-              {WifiPasswordError.length > 0 && <Text style={{ color: "red" }}>{WifiPasswordError}</Text>}
+              {WifiPasswordError.length > 0 && <Text style={styles.errorText}>{WifiPasswordError}</Text>}
               <View style={styles.container}>
                 <Dropdown
-                  style={[styles.Textbox,{paddingVertical:10}]}
+                  style={[styles.Textbox, { paddingVertical: 10 }]}
                   // style={[styles.dropdown, isFocus && {borderColor: 'blue'}]}
                   placeholderStyle={styles.placeholderStyle}
                   selectedTextStyle={styles.selectedTextStyle}
@@ -495,13 +463,18 @@ const Wifi = ({ route }) => {
                     setIsFocus(false);
                   }}
                 />
-                {WifiTypeError.length > 0 && <Text style={{ color: "red" }}>{WifiTypeError}</Text>}
+                {WifiTypeError.length > 0 && <Text style={styles.errorText}>{WifiTypeError}</Text>}
               </View>
               <View style={styles.checkboxcontainer}>
-                <CheckBox
-                  disabled={false}
-                  value={toggleCheckBox}
-                  onValueChange={newValue => setToggleCheckBox(newValue)}
+                {/* <CheckBox
+                disabled={false}
+                value={toggleCheckBox}
+                onValueChange={newValue => {setToggleCheckBox(newValue)}}
+              /> */}
+                <Checkbox.Android
+                  status={toggleCheckBox ? 'checked' : 'unchecked'}
+                  onPress={() => setToggleCheckBox(!toggleCheckBox)}
+                  color={Color.pink}
                 />
                 <Text style={styles.labelInput}>Hidden</Text>
               </View>
@@ -605,7 +578,9 @@ const Wifi = ({ route }) => {
                 : <></>}
           </View>
         </ScrollView>
-      </KeyboardAvoidingView>
+      </KeyboardAwareScrollView>
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView>
   );
 };
@@ -652,7 +627,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
-   ...Shadow,
+    ...Shadow,
     paddingLeft: 10,
     paddingRight: 10,
     paddingVertical: 10,
@@ -716,31 +691,17 @@ const styles = StyleSheet.create({
     alignContent: 'center',
   },
   Textbox: {
-    // alignSelf: 'center',
-    // marginVertical: 5,
-    // paddingHorizontal: 10,
-    // alignContent: 'center',
-    // backgroundColor: 'white',
-    // borderRadius: 6,
-    // elevation: 2,
-    // paddingHorizontal: 20,
-    // fontSize: 14,
-    // fontFamily: 'Poppins-Medium',
-    // paddingTop: 10,
-    // paddingBottom: 10,
-    // width: '95%',
-    // color: Color.black,
     marginHorizontal: 10,
     marginVertical: 5,
-    backgroundColor:Color.white,
+    backgroundColor: Color.white,
     borderRadius: 10,
-  ...Shadow,
+    ...Shadow,
     paddingHorizontal: 10,
     fontSize: 14,
-    lineHeight:20,
-    paddingVertical:Platform.OS === 'android' ? 10 : 15,
+    lineHeight: 20,
+    paddingVertical: Platform.OS === 'android' ? 10 : 15,
     fontFamily: 'Poppins-Medium',
-    width: '95%',
+    flex:1,
   },
 
   ModalBody: {
@@ -749,6 +710,15 @@ const styles = StyleSheet.create({
   QRCodeImage: {
     height: 160,
     width: 160,
+  },
+  errorText: {
+    color: Color.red,
+    fontSize: SIZES.font15,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 18,
+    marginLeft: 15,
+    marginVertical: 4,
+    alignContent: 'center',
   },
 });
 

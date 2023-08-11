@@ -173,7 +173,7 @@ const EditReminders = ({ navigation }) => {
 
             </View>
             <View styles={styles.ColInput}>
-              <Text style={styles.labelInput}>Add Name</Text>
+              <Text style={styles.labelInput}>Reminder</Text>
               <TextInput editable={false} placeholder="Fabricon" placeholderTextColor={Color.black} style={styles.Textbox} />
             </View>
             <View styles={styles.ColInput}>

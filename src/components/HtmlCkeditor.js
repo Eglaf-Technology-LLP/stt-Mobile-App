@@ -1,0 +1,160 @@
+//import liraries
+import React, { useState, useEffect } from 'react';
+import { Dimensions, Linking } from 'react-native';
+import AutoHeightWebView from 'react-native-autoheight-webview';
+export const Html = props => {
+    console.log(props, 'props===>')
+    const HTML = htmldata => {
+        let html1 = `<!DOCTYPE html>\n
+    <html>
+      <head>
+        <title>Context Menu</title>
+        <meta http-equiv="content-type" content="text/html; charset=utf-8">
+        <meta name="viewport" content="width=320, user-scalable=no">
+        <style type="text/css">
+        html{
+          padding: 10px 10px;
+        }
+        body{
+          font-size:10px;
+          background-color:transparent;
+       
+        }
+        .image.image_resized {
+          max-width: 100%;
+          display: block;
+          box-sizing: border-box;
+        }
+        
+       .image.image_resized img {
+          width: 100%;
+        }
+      .image.image_resized>figcaption {
+          display: block;
+        }
+        .ckeditor-text-new img {
+          width: 100%;
+        }
+        .image-style-align-left,
+         .image-style-align-right {
+          clear: none;
+        }
+        .image-style-align-right {
+          float: right;
+        }
+       .image-style-align-left {
+          float: left;
+        }
+  p+.image-style-align-left,
+   p+.image-style-align-right,
+  p+.image-style-side {
+    margin-top: 0;
+  }
+  
+  .image-inline.image-style-align-left,
+  .image-inline.image-style-align-right {
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+  
+  .image-inline.image-style-align-left {
+    margin-right: 0px  ;
+  }
+  .table {
+    margin: 0.9em auto;
+    display: block;
+    overflow-x: auto;
+  }
+  .table table {
+    border-collapse: collapse;
+    border-spacing: 0;
+    width: 100%;
+    height: 100%;
+    border: 1px double hsl(0, 0%, 70%);
+  }
+  .table table td,
+  .table table th {
+    min-width: 2em;
+    padding: .4em;
+    border: 1px solid hsl(0, 0%, 75%);
+  }
+  .table table th {
+    font-weight: bold;
+    background: hsla(0, 0%, 0%, 5%);
+  }
+  [dir="rtl"] .table th {
+    text-align: right;
+  }
+  [dir="ltr"] .table th {
+    text-align: left;
+  }
+  .table>figcaption {
+    display: table-caption;
+    caption-side: top;
+    word-break: break-word;
+    text-align: center;
+    padding: .6em;
+    font-size: .75em;
+    outline-offset: -1px;
+  }
+  .table .ck-table-resized {
+    table-layout: fixed;
+  }
+  .table table {
+    overflow: hidden;
+  }
+  .table td,
+  .table th {
+    position: relative;
+  }
+        </style>
+       
+      </head>
+      <body>
+      <div class='ckeditor-text-new'>
+       ${htmldata}
+       </div>
+      </body>
+    </html>
+    `
+        return html1
+    };
+    return (
+
+        <AutoHeightWebView
+            onHeightUpdated={height => console.log(height)}
+            hasIframe={true}
+            /*
+            if set to false may cause some layout issues (width of container not fit for screen) on android
+            if set to true may cause some layout issues (smaller font size) on iOS
+            */
+            // scalesPageToFit={Platform.OS === 'android' ? true : false}
+            enableBaseUrl={true}
+            heightOffset={1}
+            style={{ width: Dimensions.get('window').width - 15, marginTop: 35, opacity: 0.99, minHeight: 1 }}
+            enableAnimation={true}
+            animationDuration={255}
+            source={{
+                html: HTML(props.htmlData)
+            }}
+            files={[{
+                href: 'cssfileaddress',
+                type: 'text/css',
+                rel: 'stylesheet'
+            }]}
+            customScript={`document.body.style.background = 'transparent';`}
+            onError={() => console.log('on error')}
+            onLoad={() => console.log('on load')}
+            onLoadStart={() => console.log('on load start')}
+            onLoadEnd={() => console.log('on load end')}
+            // only on iOS
+            onShouldStartLoadWithRequest={result => {
+                console.log(result)
+                return true;
+            }}
+            customStyle={` p { font-size: 12px; } `}
+        />
+
+
+    );
+};

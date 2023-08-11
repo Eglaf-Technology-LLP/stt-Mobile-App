@@ -9,23 +9,20 @@ import {
   TextInput,
   Image,
   RefreshControl,
-  Platform
+  Platform,
+  KeyboardAvoidingView
 } from 'react-native';
 import moment from 'moment';
+import { dynamicSize } from '../constants/Responsive';
 
 import { ScrollView } from 'react-native-gesture-handler';
 // Styles
 import MainStyle from '../Style/Styles';
 // Constants
-import { SIZES, Color, Shadow } from '../constants/Constants';
+import { SIZES, Color, Shadow, numberoftext } from '../constants/Constants';
 // icon
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
-import Entypo from 'react-native-vector-icons/Entypo';
-import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Ripple from 'react-native-material-ripple';
 import { Dropdown } from 'react-native-element-dropdown';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
@@ -34,12 +31,17 @@ import ImagePicker from 'react-native-image-crop-picker';
 // components
 import { LeftIconButton } from '../components/Button';
 import { Button } from 'react-native-paper';
-import { Provider } from 'react-native-paper';
 import { baseURL } from "../../config";
 import { useSelector, useDispatch } from 'react-redux';
 import Loader from '../components/Loader';
 import { updateUserDetails, getUserDetail } from '../app/Api/Setting/api'
 import { uploadFiles } from '../app/Api/OtherApi/api'
+import MainTabScreen from '../appnavigation/MainTabScreen';
+import { Height } from '../components/Height';
+import Pressable from 'react-native/Libraries/Components/Pressable/Pressable';
+import { checkArticleProductSavingCount, checkStorage } from '../app/Api/PackagesApi/api';
+import { getBottomSpace } from 'react-native-iphone-x-helper';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 const data = [
   { label: 'Male', value: 'Male' },
@@ -47,7 +49,7 @@ const data = [
 ];
 
 const EditProfile = ({ route, navigation }) => {
-  const { user , auth0Tokeninfo} = useSelector(state => state.userReducer);
+  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const dispatch = useDispatch();
   const [visible, setVisible] = useState(false);
   const [ProfileImage, setProfileImage] = useState(user?.profilePicture);
@@ -63,7 +65,7 @@ const EditProfile = ({ route, navigation }) => {
   const [ProfilefNameError, setProfilefNameError] = useState('')
   const [ProfilelNameError, setProfilelNameError] = useState('')
   const [ContactNumberError, setContactNumberError] = useState('')
-  const [Datefinal, setDateFinal] = useState(new Date())
+  const [Datefinal, setDateFinal] = useState(new Date(user?.dob))
   const [userDetails, setUserDetails] = useState('')
   // DatePicker
   const [DateObj, setDate] = React.useState(
@@ -73,7 +75,7 @@ const EditProfile = ({ route, navigation }) => {
     setVisible(visible => !visible);
   }
   const backButtonClick = () => {
-   navigation.goBack()
+    navigation.goBack()
   }
   const showDatePicker = () => {
     setDatePickerVisibility(true);
@@ -90,8 +92,17 @@ const EditProfile = ({ route, navigation }) => {
     setProfileEmail(e);
   }
   const onchangeContactNumber = (e) => {
-    setContactNumber(e);
     setContactNumberError('')
+    // const reg = /^[0]?[789]\d{9}$/;
+    let reg = /^[0-9]+$/;
+    if (reg.test(e) === false) {
+      setContactNumberError("Please Enter Valid Number")
+      setContactNumber(e)
+    }
+    else {
+      setContactNumber(e);
+    }
+    // setContactNumber(e);
   }
   const hideDatePicker = () => {
     setDatePickerVisibility(false);
@@ -112,8 +123,8 @@ const EditProfile = ({ route, navigation }) => {
     setProfilelName('')
   }
   const handleConfirm = date => {
-    setDate(moment(date).format('YYYY-MM-DD'));
     hideDatePicker();
+    setDate(moment(date).format('DD-MM-YYYY'));
     setDateFinal(date)
     console.log('final', Datefinal)
   };
@@ -124,14 +135,14 @@ const EditProfile = ({ route, navigation }) => {
       setProfilefNameError('Please Enter Your First Name')
       retval = false;
     }
-    if (ProfilelName === null || ProfilelName === undefined || ProfilelName === "") {
-      setProfilelNameError('Please Enter Your Last Name')
-      retval = false;
-    }
-    if (ContactNumber === null || ContactNumber === undefined || ContactNumber === "") {
-      setContactNumberError('Please Enter Contact Number')
-      retval = false;
-    }
+    // if (ProfilelName === null || ProfilelName === undefined || ProfilelName === "") {
+    //   setProfilelNameError('Please Enter Your Last Name')
+    //   retval = false;
+    // }
+    // if (ContactNumber === null || ContactNumber === undefined || ContactNumber === "") {
+    //   setContactNumberError('Please Enter Contact Number')
+    //   retval = false;
+    // }
     if (retval === true) {
       if (user !== null && user !== "" && user !== undefined) {
         setViewLoading(true)
@@ -191,17 +202,6 @@ const EditProfile = ({ route, navigation }) => {
       mediaType: 'photo',
       includeBase64: true,
     }).then(async images => {
-      // const result = [];
-      // for await (const image of images) {
-      //   const img = await ImagePicker.openCropper({
-      //     mediaType: 'photo',
-      //     path: image.path,
-      //     width: 300,
-      //     height: 300,
-      //     data:image.data
-      //   });
-      //   result.push(img.path);
-      // }
       setProfileImage(images);
       setVisible(false)
     }).catch(error => {
@@ -214,10 +214,10 @@ const EditProfile = ({ route, navigation }) => {
     let temp = []
     if (ProfileImage.data !== null && ProfileImage.data !== undefined && ProfileImage.data !== "") {
       let tep = {
-        'path': ProfileImage.path,
-        'sourceURL': ProfileImage.path,
-        'data': ProfileImage.data,
-        'size ': ProfileImage?.size
+        'path': ProfileImage?.path,
+        'sourceURL': ProfileImage?.path,
+        'data': ProfileImage?.data,
+        'size': ProfileImage?.size
       }
       temp.push(tep)
       let UploadModel = {
@@ -227,21 +227,20 @@ const EditProfile = ({ route, navigation }) => {
         'FilePathList': []
       }
       let jsonStrigyfimodel = JSON.stringify(UploadModel)
-      // console.log('datafg', jsonStrigyfimodel)
       uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
-          // console.log('UploadProfileSrver', res?.data)
           if (res?.data.responseType === 'Success') {
             GetUserDetails();
-            // navigation.navigate('Profile');
-            // cleremodel();
           }
-        });
+          else if (res?.data.responseType === 'Storage Error') {
+            alert(res?.data.message)
+          }
+        }).catch(() => {
+
+        })
     }
     else {
       GetUserDetails();
-      // navigation.navigate('Profile');
-      // cleremodel();
     }
   }
   const GetUserDetails = () => {
@@ -255,7 +254,7 @@ const EditProfile = ({ route, navigation }) => {
           setViewLoading(false);
           console.log('resData', res.data)
           mapDispatchToProps({ user: res.data })
-          navigation.navigate('Profile');
+          navigation.push('Profile');
           cleremodel();
         })
         .catch((err) => {
@@ -278,149 +277,156 @@ const EditProfile = ({ route, navigation }) => {
 
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
-      <Loader visible={viewLoading} />
-      <ScrollView
-      // refreshControl={
-      //   <RefreshControl
-      //     // enabled={true}
-      //     refreshing={isRefresh}
-      //     onRefresh={onRefresh}
-      //   />
-      // }
-      >
-        <View style={styles.header}>
-          <Ripple
-            style={styles.backarrow}
-            onPress={backButtonClick}>
-            <AntDesign name="arrowleft" size={21} color="black" />
-          </Ripple>
-          <View>
-            <Text style={styles.icontext}>Profile </Text>
+      <KeyboardAwareScrollView
+        keyboardShouldPersistTaps={'handled'}
+        contentContainerStyle={{ paddingBottom: getBottomSpace() }}>
+        <Loader visible={viewLoading} />
+        <ScrollView
+        // refreshControl={
+        //   <RefreshControl
+        //     // enabled={true}
+        //     refreshing={isRefresh}
+        //     onRefresh={onRefresh}
+        //   />
+        // }
+        >
+          <View style={styles.header}>
+            <Ripple
+              style={styles.backarrow}
+              onPress={backButtonClick}>
+              <AntDesign name="arrowleft" size={21} color="black" />
+            </Ripple>
+            <View>
+              <Text style={styles.icontext}>Profile </Text>
+            </View>
+            <View style={styles.searchicons}>
+              <TouchableOpacity></TouchableOpacity>
+            </View>
           </View>
-          <View style={styles.searchicons}>
-            <TouchableOpacity></TouchableOpacity>
-          </View>
-        </View>
-        <View styles={styles.FormView}>
-          <View style={styles.ColInput1}>
-            <View style={styles.Textbox2}>
-              {/* <Image
+          <View styles={styles.FormView}>
+            <View style={styles.ColInput1}>
+              <View style={styles.Textbox2}>
+                {/* <Image
                 source={require('../assets/Images/profile-2.jpg')}
                 style={styles.mainimg}
               /> */}
-              {ProfileImage.data === null || ProfileImage.data === undefined || ProfileImage.data === "" ?
-                <Image
-                  source={{ uri: baseURL + ProfileImage }}
-                  style={styles.mainimg}
-                />
-                : <Image
-                  source={{ uri: Platform.OS === 'ios' ? item.sourceURL : ProfileImage.path }}
-                  style={styles.mainimg}
-                />
-              }
-              <TouchableOpacity onPress={toggle} style={styles.iconcontainer}>
-                <Ionicons name="camera" size={21} color={Color.white} />
-              </TouchableOpacity>
-            </View>
-          </View>
-
-          <BottomSheet
-            visible={visible}
-            onBackButtonPress={toggle}
-            onBackdropPress={toggle}>
-            <View style={styles.bottomsheet}>
-              <View style={{ alignItems: 'center' }}>
-                <Text style={styles.text6}>Upload Photo</Text>
-                {/* <Text style={styles.panelSubtitle}>Choose Your Profile Picture</Text> */}
-              </View>
-              <Button
-                mode="contained"
-                onPress={takePhotoFromCamera}
-                color="#01337C"
-                labelStyle={{ color: 'white', fontSize: 15 }}
-                style={styles.button1}
-                contentStyle={{ paddingVertical: 4 }}>
-                Take Photo
-              </Button>
-              <Button
-                mode="contained"
-                onPress={choosePhotoFromLibrary}
-                color="#01337C"
-                labelStyle={{ color: 'white', fontSize: 15 }}
-                style={styles.button1}
-                contentStyle={{ paddingVertical: 4 }}>
-                Choose from Library
-              </Button>
-              <Button
-                mode="contained"
-                color="#01337C"
-
-                labelStyle={{ color: 'white', fontSize: 15 }}
-                style={styles.button1}
-                contentStyle={{ paddingVertical: 4 }}>
-                Cancel
-              </Button>
-            </View>
-          </BottomSheet>
-          <View styles={styles.ColInput}>
-            <Text style={styles.labelInput}>First Name </Text>
-            <TextInput
-              placeholder="Enter your First Name"
-              style={styles.Textbox}
-              value={ProfilefName}
-              onChangeText={(e) => { onchangeProfilefName(e) }}
-            />
-          </View>
-          {ProfilefNameError.length > 0 && <Text style={styles.errorText}>{ProfilefNameError}</Text>}
-          <View styles={styles.ColInput}>
-            <Text style={styles.labelInput}>Last Name</Text>
-            <TextInput
-              placeholder="Enter your Last Name"
-              style={styles.Textbox}
-              value={ProfilelName}
-              onChangeText={(e) => { onchangeProfilelName(e) }}
-            />
-          </View>
-          {ProfilelNameError.length > 0 && <Text style={styles.errorText}>{ProfilelNameError}</Text>}
-          <View styles={styles.ColInput}>
-            <Text style={styles.labelInput}>Gender</Text>
-            <View style={styles.SelectBox}>
-              <View style={styles.container}>
-                <Dropdown
-                  style={[styles.Textbox,{paddingVertical:8}]}
-                  //   style={[styles.dropdown, isFocus && {borderColor: 'blue'}]}
-                  placeholderStyle={styles.placeholderStyle}
-                  selectedTextStyle={styles.selectedTextStyle}
-                  inputSearchStyle={styles.inputSearchStyle}
-                  iconStyle={styles.iconStyle}
-                  data={data}
-                  search={false}
-                  maxHeight={110}
-                  labelField="label"
-                  valueField="value"
-                  placeholder={!isFocus ? 'Select item' : '...'}
-                  searchPlaceholder="Search..."
-                  value={value}
-                  onFocus={() => setIsFocus(true)}
-                  onBlur={() => setIsFocus(false)}
-                  onChange={item => {
-                    setValue(item.value);
-                    setIsFocus(false);
-                  }}
-                />
+                {ProfileImage.data === null || ProfileImage.data === undefined || ProfileImage.data === "" ?
+                  <Image
+                    source={{ uri: baseURL + ProfileImage }}
+                    style={styles.mainimg}
+                  />
+                  : <Image
+                    source={{ uri: Platform.OS === 'ios' ? item.sourceURL : ProfileImage.path }}
+                    style={styles.mainimg}
+                  />
+                }
+                <TouchableOpacity onPress={toggle} style={styles.iconcontainer}>
+                  <Ionicons name="camera" size={21} color={Color.white} />
+                </TouchableOpacity>
               </View>
             </View>
-          </View>
-          <View styles={styles.ColInput}>
-            <Text style={styles.labelInput}>Email</Text>
-            <TextInput placeholder="Enter your Email"
-              style={styles.Textbox}
-              editable={false}
-              value={ProfileEmail}
-              onChangeText={(e) => { onchangeEmail(e) }}
-            />
-          </View>
-          {/* <View styles={styles.ColInput}>
+
+            <BottomSheet
+              visible={visible}
+              onBackButtonPress={toggle}
+              onBackdropPress={toggle}>
+              <View style={styles.bottomsheet}>
+                <View style={{ alignItems: 'center' }}>
+                  <Text style={styles.text6}>Upload Photo</Text>
+                  {/* <Text style={styles.panelSubtitle}>Choose Your Profile Picture</Text> */}
+                </View>
+                <Button
+                  mode="contained"
+                  onPress={takePhotoFromCamera}
+                  color="#01337C"
+                  labelStyle={{ color: 'white', fontSize: 15 }}
+                  style={styles.button1}
+                  contentStyle={{ paddingVertical: 4 }}>
+                  Take Photo
+                </Button>
+                <Button
+                  mode="contained"
+                  onPress={choosePhotoFromLibrary}
+                  color="#01337C"
+                  labelStyle={{ color: 'white', fontSize: 15 }}
+                  style={styles.button1}
+                  contentStyle={{ paddingVertical: 4 }}>
+                  Choose from Library
+                </Button>
+                <Button
+                  mode="contained"
+                  color="#01337C"
+
+                  labelStyle={{ color: 'white', fontSize: 15 }}
+                  style={styles.button1}
+                  contentStyle={{ paddingVertical: 4 }}>
+                  Cancel
+                </Button>
+              </View>
+            </BottomSheet>
+            <View styles={styles.ColInput}>
+              <Text style={styles.labelInput}>First Name </Text>
+              <TextInput
+                maxLength={30}
+                placeholder="Please Enter Your First Name"
+                style={styles.Textbox}
+                value={ProfilefName}
+                onChangeText={(e) => { onchangeProfilefName(e) }}
+              />
+              <Text style={{ ...numberoftext, right: 10 }}>{ProfilefName.length}/30</Text>
+            </View>
+            {ProfilefNameError.length > 0 && <Text style={styles.errorText}>{ProfilefNameError}</Text>}
+            <View styles={styles.ColInput}>
+              <Text style={styles.labelInput}>Last Name</Text>
+              <TextInput
+                maxLength={30}
+                placeholder="Please Enter Your Last Name"
+                style={styles.Textbox}
+                value={ProfilelName}
+                onChangeText={(e) => { onchangeProfilelName(e) }}
+              />
+              <Text style={{ ...numberoftext, right: 10 }}>{ProfilelName.length}/30</Text>
+            </View>
+            {ProfilelNameError.length > 0 && <Text style={styles.errorText}>{ProfilelNameError}</Text>}
+            <View styles={styles.ColInput}>
+              <Text style={styles.labelInput}>Gender</Text>
+              <View style={styles.SelectBox}>
+                <View style={styles.container}>
+                  <Dropdown
+                    style={[styles.Textbox, { paddingVertical: 8 }]}
+                    //   style={[styles.dropdown, isFocus && {borderColor: 'blue'}]}
+                    placeholderStyle={styles.placeholderStyle}
+                    selectedTextStyle={styles.selectedTextStyle}
+                    inputSearchStyle={styles.inputSearchStyle}
+                    iconStyle={styles.iconStyle}
+                    data={data}
+                    search={false}
+                    maxHeight={110}
+                    labelField="label"
+                    valueField="value"
+                    placeholder={!isFocus ? 'Select gender' : '...'}
+                    searchPlaceholder="Search..."
+                    value={value}
+                    onFocus={() => setIsFocus(true)}
+                    onBlur={() => setIsFocus(false)}
+                    onChange={item => {
+                      setValue(item.value);
+                      setIsFocus(false);
+                    }}
+                  />
+                </View>
+              </View>
+            </View>
+            <View styles={styles.ColInput}>
+              <Text style={styles.labelInput}>Email</Text>
+              <TextInput placeholder="Please Enter Your Email"
+                style={styles.Textbox}
+                editable={false}
+                value={ProfileEmail}
+                onChangeText={(e) => { onchangeEmail(e) }}
+              />
+            </View>
+            {/* <View styles={styles.ColInput}>
             <Text style={styles.labelInput}>Your BirthDate</Text>
 
             <View style={styles.Textbox1}>
@@ -443,59 +449,69 @@ const EditProfile = ({ route, navigation }) => {
               onConfirm={onConfirm}
             />
           </View> */}
-          <View styles={styles.ColInput}>
-            <Text style={styles.labelInput}>Your BirthDate</Text>
+            <View styles={styles.ColInput}>
+              <Text style={styles.labelInput}>Birth date</Text>
+              <Pressable onPress={showDatePicker}>
+                <View style={styles.Textbox1}>
+                  <TextInput style={{ color: Color.black, }} editable={false} value={DateObj} />
+                  <Ripple
+                    rippleColor={Color.gray}
+                    rippleSize={200}
+                    style={styles.ripple}
+                    onPress={showDatePicker}>
+                    <AntDesign name="calendar" size={18} color={Color.white} />
+                  </Ripple>
+                </View>
+              </Pressable>
+              <DateTimePickerModal
+                date={moment(Datefinal).format('YYYY-MM-DD') === "0001-01-01" ? new Date() : new Date(Datefinal)}
+                isVisible={isDatePickerVisible}
+                mode="date"
+                locale="en_GB"
+                onConfirm={handleConfirm}
+                onCancel={hideDatePicker}
+              />
+            </View>
+            <View styles={styles.ColInput}>
+              <Text style={styles.labelInput}>Phone Number</Text>
+              <TextInput
+                maxLength={14}
+                placeholder="Please Enter Contact Number"
+                style={styles.Textbox}
+                value={ContactNumber}
+                // keyboardType = 'phone-pad'
+                keyboardType='number-pad'
+                // keyboardType = 'decimal-pad'
+                onChangeText={(e) => { onchangeContactNumber(e) }}
+              />
+            </View>
+            {ContactNumberError.length > 0 && <Text style={styles.errorText}>{ContactNumberError}</Text>}
+            <View style={styles.btnrow}>
+              <View style={styles.buttonContainer}>
+                <LeftIconButton
+                  showLoader={false}
+                  title={'Save'}
+                  onPress={EditUserProfile}
+                  color={Color.white}
+                  backgroundColor={Color.themeColor}
+                />
+              </View>
+              <View style={styles.buttonContainer}>
+                <LeftIconButton
+                  showLoader={false}
+                  title={'Discard'}
+                  onPress={() => navigation.push('Profile', {})}
+                  color={Color.themeColor}
+                  backgroundColor={Color.white}
+                />
+              </View>
+            </View>
+          </View>
+        </ScrollView>
+        <Height height={50} />
+      </KeyboardAwareScrollView>
+      <MainTabScreen active='home' />
 
-            <View style={styles.Textbox1}>
-              <TextInput editable={false} value={DateObj} />
-              <Ripple
-                rippleColor={Color.gray}
-                rippleSize={200}
-                style={styles.ripple}
-                onPress={showDatePicker}>
-                <AntDesign name="calendar" size={18} color={Color.white} />
-              </Ripple>
-            </View>
-            <DateTimePickerModal
-              isVisible={isDatePickerVisible}
-              mode="date"
-              locale="en_GB"
-              onConfirm={handleConfirm}
-              onCancel={hideDatePicker}
-            />
-          </View>
-          <View styles={styles.ColInput}>
-            <Text style={styles.labelInput}>Phone Number</Text>
-            <TextInput
-              placeholder="Enter your Phone Number"
-              style={styles.Textbox}
-              value={ContactNumber}
-              onChangeText={(e) => { onchangeContactNumber(e) }}
-            />
-          </View>
-          {ContactNumberError.length > 0 && <Text style={styles.errorText}>{ContactNumberError}</Text>}
-          <View style={styles.btnrow}>
-            <View style={styles.buttonContainer}>
-              <LeftIconButton
-                showLoader={false}
-                title={'Save'}
-                onPress={EditUserProfile}
-                color={Color.white}
-                backgroundColor={Color.themeColor}
-              />
-            </View>
-            <View style={styles.buttonContainer}>
-              <LeftIconButton
-                showLoader={false}
-                title={'Discard'}
-                onPress={() => navigation.navigate('Profile', {})}
-                color={Color.themeColor}
-                backgroundColor={Color.white}
-              />
-            </View>
-          </View>
-        </View>
-      </ScrollView>
     </SafeAreaView>
   );
 };
@@ -578,7 +594,7 @@ const styles = StyleSheet.create({
     alignContent: 'center',
     backgroundColor: 'white',
     borderRadius: 10,
-    paddingVertical:Platform.OS === 'ios' ? 10 : 1,
+    paddingVertical: Platform.OS === 'ios' ? 10 : 1,
     ...Shadow,
     fontSize: 14,
     fontFamily: 'Poppins-Medium',
@@ -604,34 +620,18 @@ const styles = StyleSheet.create({
     alignContent: 'center',
   },
   Textbox: {
-    // marginHorizontal: 17,
-    // marginVertical: 5,
-    // paddingHorizontal: 10,
-    // alignContent: 'center',
-    // backgroundColor: 'white',
-    // borderRadius: 10,
-    // shadowColor: Color.black,
-    // shadowOffset: { height: 0, width: 0 },
-    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    // elevation: Platform.OS === 'android' ? 3 : 3,
-    // paddingHorizontal: 20,
-    // fontSize: 14,
-    // fontFamily: 'Poppins-Medium',
-    // paddingTop: 10,
-    // paddingBottom: 10,
-    width: '90%',
+    flex:1,
+    marginHorizontal:15,
     color: Color.black,
     marginVertical: 5,
-    alignSelf:'center',
-  backgroundColor:Color.white,
-  borderRadius: 10,
-...Shadow,
-  paddingHorizontal: 10,
-  fontSize: 14,
-  lineHeight:20,
-  paddingVertical:Platform.OS === 'android' ? 10 : 15,
-  fontFamily: 'Poppins-Medium',
+    backgroundColor: Color.white,
+    borderRadius: 10,
+    ...Shadow,
+    paddingHorizontal: 10,
+    fontSize: 14,
+    lineHeight: 20,
+    paddingVertical: Platform.OS === 'android' ? 10 : 15,
+    fontFamily: 'Poppins-Medium',
   },
   ColInput: {
     marginTop: 0,
@@ -651,7 +651,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
-...Shadow,
+    ...Shadow,
     paddingLeft: 10,
     paddingRight: 10,
     paddingVertical: 10,
@@ -662,7 +662,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins-Medium',
     color: Color.black,
     lineHeight: 28,
-    marginRight:20
+    marginRight: 20
   },
 });
 export default EditProfile;

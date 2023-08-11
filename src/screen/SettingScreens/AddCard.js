@@ -14,16 +14,17 @@ import { ScrollView } from 'react-native-gesture-handler';
 import { Button } from 'react-native-paper';
 import Modal from 'react-native-modal';
 import Ripple from 'react-native-material-ripple';
-import CheckBox from '@react-native-community/checkbox';
+// import CheckBox from '@react-native-community/checkbox';
+import { Checkbox } from 'react-native-paper';
+
 // Constants
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, mobileView, Shadow, SIZES } from '../../constants/Constants';
 // components
 import { LeftIconButton, TextButton } from '../../components/Button';
 // iconsList
-import Entypo from 'react-native-vector-icons/Entypo';
-import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
 
 const AddCard = ({ navigation }) => {
     // CheckBox
@@ -82,10 +83,15 @@ const AddCard = ({ navigation }) => {
                         />
                     </View>
                     <View style={styles.checkboxcontainer}>
-                        <CheckBox
+                        {/* <CheckBox
                             disabled={false}
                             value={toggleCheckBox}
                             onValueChange={newValue => setToggleCheckBox(newValue)}
+                        /> */}
+                        <Checkbox.Android
+                            status={toggleCheckBox ? 'checked' : 'unchecked'}
+                            onPress={() => setToggleCheckBox(!toggleCheckBox)}
+                            color={Color.pink}
                         />
                         <Text style={styles.labelInput2}>Set as default payment method</Text>
                     </View>
@@ -101,6 +107,9 @@ const AddCard = ({ navigation }) => {
                     </View>
                 </View>
             </ScrollView>
+
+            <Height height={50} />
+            <MainTabScreen active='home' />
         </SafeAreaView>
     );
 };
@@ -135,7 +144,6 @@ const styles = StyleSheet.create({
     ColInput: {
         marginTop: 0,
         marginBottom: 5,
-        marginHorizontal: 10,
         alignContent: 'center',
     },
 
@@ -151,7 +159,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'white',
         alignItems: 'center',
         justifyContent: 'center',
-      ...Shadow,
+        ...Shadow,
         paddingLeft: 10,
         paddingRight: 10,
         paddingVertical: 10,
@@ -192,7 +200,7 @@ const styles = StyleSheet.create({
     buttonContainer: {
         paddingVertical: 20,
         paddingHorizontal: 20,
-        width: '80%',
+        width: mobileView ? '80%' : '40%',
     },
     textallow: {
         color: Color.black,
@@ -221,8 +229,8 @@ const styles = StyleSheet.create({
         fontSize: 14,
         fontFamily: 'Poppins-Medium',
         paddingTop: 10,
+        borderRadius: 10,
         paddingBottom: 10,
-        width: '90%',
     },
 
     ModalBody: {

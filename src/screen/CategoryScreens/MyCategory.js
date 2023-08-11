@@ -11,7 +11,8 @@ import {
   SearchBar,
   TextInput,
   ScrollView,
-  Pressable
+  Pressable,
+  Platform
 } from 'react-native';
 // import { ScrollView } from 'react-native-gesture-handler';
 
@@ -30,10 +31,12 @@ import SearchHeader from 'react-native-search-header';
 import { useNavigation } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
 // Constants
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, mobileView, Shadow, SIZES } from '../../constants/Constants';
 import Loader from '../../components/Loader';
 import config from '../../../config';
 import { deleteallCategory, getallCategory, getallCategorywithsubCategory } from '../../app/Api/CategoryApi/api';
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
 
 const MyCategory = ({ route }) => {
   const navigation = useNavigation();
@@ -49,7 +52,14 @@ const MyCategory = ({ route }) => {
   const onToggleSnackBar = () => setIssnackbar(!Issnackbar);
   const onDismissSnackBar = () => setIssnackbar(false);
   const [SnackbarMessage, setSnackbarMessage] = useState('');
-  const showModal = () => setVisible1(true);
+  const showModal = () => {
+    setTimeout(
+      () => {
+        setVisible1(true)
+      },
+      Platform.OS === 'ios' ? 300 : 0,
+    );
+  };
   const hideModal = () => setVisible1(false);
   const searchHeaderRef = React.useRef(null);
   const backButtonClick = () => {
@@ -64,7 +74,7 @@ const MyCategory = ({ route }) => {
   } = usePopover();
 
   const handlePressEditCategory = (CategoryItem) => {
-    navigation.navigate('EditCategory', { CategoryItem });
+    navigation.push('EditCategory', { CategoryItem });
   };
 
   const containerStyle = {
@@ -72,6 +82,8 @@ const MyCategory = ({ route }) => {
     // padding: 20,
     marginHorizontal: 30,
     borderRadius: 10,
+    width: mobileView ? '90%' : 400,
+    alignSelf:'center',
   };
 
   useEffect(() => {
@@ -227,7 +239,7 @@ const MyCategory = ({ route }) => {
                 </TouchableOpacity>
                 <TouchableOpacity
                   onPress={() => {
-                    navigation.navigate('AddNewCategory', {});
+                    navigation.push('AddNewCategory', {});
                   }}>
                   <Feather
                     name="plus"
@@ -270,7 +282,7 @@ const MyCategory = ({ route }) => {
                         title="Edit"
                         style={styles.sidebarItem}>
                         <View style={{ flex: 1 }}>
-                          <ScrollView style={{flex:1,flexGrow:1, height: 300, zIndex: 1 }} >
+                          <ScrollView style={{ flex: 1, flexGrow: 1, height: 300, zIndex: 1 }} >
                             {
                               CategoryList.length > 0 ?
                                 CategoryList.map((item, i) => (
@@ -312,11 +324,11 @@ const MyCategory = ({ route }) => {
                           style={styles.liststyle}
                           title={item.name}
                           onPress={() => {
-                            navigation.navigate('HomeScreen');
+                            navigation.push('HomeScreen');
                           }}
                         /> */}
                         {item.subCategoryModelList.map((subCategory) => (
-                          <List.Item style={styles.liststyle} title={subCategory.name} />
+                          <List.Item style={styles.listcontainer} titleStyle={styles.liststyle} title={subCategory.name} />
                         ))}
                       </List.Accordion>
                     ))
@@ -361,6 +373,8 @@ const MyCategory = ({ route }) => {
         }}>
         {SnackbarMessage}
       </Snackbar>
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView >
 
 
@@ -373,8 +387,16 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins-Medium',
     lineHeight: 23,
   },
+
+  listcontainer: {
+    height: 40,
+    paddingVertical:0,
+    justifyContent:'center',
+  },
   liststyle: {
-    paddingVertical: 0,
+
+    fontSize: 15,
+    fontFamily: 'Poppins-Medium',
     color: Color.black,
   },
   backarrow: {
@@ -406,6 +428,8 @@ const styles = StyleSheet.create({
   },
   color: {
     backgroundColor: Color.themebg,
+    // borderBottomWidth:0.4,
+    // borderColor:Color.ColorGrayBox,
 
   },
   delettext: {

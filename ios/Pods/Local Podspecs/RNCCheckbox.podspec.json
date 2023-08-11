@@ -1,6 +1,6 @@
 {
   "name": "RNCCheckbox",
-  "version": "0.5.9",
+  "version": "0.5.14",
   "summary": "React Native Checkbox native modules for Android , iOS and Windows",
   "license": "MIT",
   "authors": "Nicholas Lee <nicholaslee119@gmail.com>",
@@ -15,6 +15,9 @@
   },
   "source_files": "ios/**/*.{h,m}",
   "dependencies": {
+    "BEMCheckBox": [
+      "~> 1.4"
+    ],
     "React-Core": [
 
     ]

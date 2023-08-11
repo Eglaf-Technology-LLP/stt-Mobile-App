@@ -5,7 +5,9 @@ export const mapStateToProps = (state) => {
         user: store.user,
         isSurvey: store.isSurvey,
         auth0Tokeninfo:store.auth0Tokeninfo,
-        auth0User:auth0User
+        coustomerSetting: store.coustomerSetting,
+        auth0User:auth0User,
+        
     }
 };
 //data set

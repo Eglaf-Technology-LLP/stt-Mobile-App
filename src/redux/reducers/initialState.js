@@ -3,5 +3,6 @@ export const initialState = {
     // accessToken:null,
     isSurvey: false,
     auth0User: null,
-    auth0Tokeninfo: null
+    auth0Tokeninfo: null,
+    coustomerSetting: null,
 }

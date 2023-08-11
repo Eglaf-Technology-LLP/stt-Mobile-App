@@ -87,7 +87,16 @@ const MyWishList = ({ }) => {
     }
     // modal
     const [deletevisible, setdeletevisible] = React.useState(false);
-    const showModal = () => setdeletevisible(true);
+    const showModal = () => {
+        setTimeout(
+            () => {
+                setdeletevisible(true)
+            },
+            Platform.OS === 'ios' ? 300 : 0,
+          );
+       
+    
+    };
     const hideModal = () => setdeletevisible(false);
     const containerStyle = {
         backgroundColor: 'white',
@@ -102,7 +111,7 @@ const MyWishList = ({ }) => {
     const searchHeaderRef = React.useRef(null);
     const OnClickProduct_Detail = (ProductID) => {
         console.log('PraveenUpadhyay', ProductID)
-        navigation.navigate('Product_Detail', { ProductID });
+        navigation.push('Product_Detail', { ProductID });
     }
     useEffect(() => {
         GetProductList();
@@ -338,7 +347,7 @@ const MyWishList = ({ }) => {
                     </View>
                 </View>
             </ScrollView>
-            <Fabbutton />
+            
             {/* modal */}
             <Modal
                 visible={deletevisible}
@@ -403,7 +412,7 @@ const MyWishList = ({ }) => {
             >
                 {SnackbarMessage}
             </Snackbar>
-
+            <Fabbutton />
         </SafeAreaView >
     );
 };

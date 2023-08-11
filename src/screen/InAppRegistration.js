@@ -157,7 +157,7 @@ const InAppRegistration = ({ route }) => {
                 }
                 else if (res.data?.responseType === "Success") {
                     Alert.alert("your account has been credited")
-                    navigation.navigate('Login');
+                    navigation.push('Login');
                 }
 
             })

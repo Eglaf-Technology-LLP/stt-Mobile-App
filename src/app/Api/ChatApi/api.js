@@ -55,9 +55,9 @@ export const updateQrCodeScanhistory = async (userID, body, SID, Token) => {
     }
 }
 
-export const getroomid = async (FuserID, TuserID, targetId, targetType, roomId, Token) => {
-    var url = baseURL + Getroomid + FuserID + "&toUserCompanyId=" + TuserID + "&targetId=" + targetId + "&targetType=" + targetType + "&roomId=" + roomId;
-    console.log("userid =>", FuserID)
+export const getroomid = async (FuserID, TuserID, targetId, targetType, roomId, Token, mapId) => {
+    var url = baseURL + Getroomid + FuserID + "&toUserCompanyId=" + TuserID + "&targetId=" + targetId + "&targetType=" + targetType + "&roomId=" + roomId + "&qrCodeId=" + mapId;
+    console.log("userid =>", url)
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -75,8 +75,8 @@ export const getroomid = async (FuserID, TuserID, targetId, targetType, roomId, 
 
 export const getallchatmessage = async (userID, roomid, Token) => {
     var url = baseURL + Getallchatmessage + roomid;
-    console.log("chatToken = ", Token)
-    console.log("userid =>", userID)
+    // console.log("chatToken = ", Token)
+    // console.log("userid =>", userID)
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -107,7 +107,7 @@ export const deleteChat = async (userID, roomID, Token) => {
         throw e.response
     }
 }
-export const clearChat = async (userID,roomID,Token) => {
+export const clearChat = async (userID, roomID, Token) => {
     var url = baseURL + ClearChat + roomID
     const config = {
         headers: {
@@ -125,8 +125,8 @@ export const clearChat = async (userID,roomID,Token) => {
 }
 export const isReadMessege = async (userID, roomid, Token) => {
     var url = baseURL + IsReadMessege + roomid;
-    console.log("chatTokenUrl = ", url)
-    console.log("chatTokenRoomid = ", roomid)
+    // console.log("chatTokenUrl = ", url)
+    // console.log("chatTokenRoomid = ", roomid)
     const config = {
         headers: {
             'Content-Type': 'application/json',

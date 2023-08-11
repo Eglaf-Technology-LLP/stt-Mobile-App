@@ -17,8 +17,10 @@ import {
     Linking,
     unstable_batchedUpdates,
     PermissionsAndroid,
-    ToastAndroid
+    ToastAndroid,
+    KeyboardAvoidingView
 } from 'react-native';
+import Toast from 'react-native-root-toast';
 import { ScrollView } from 'react-native-gesture-handler';
 import moment from 'moment';
 // styles
@@ -28,6 +30,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import DocumentPicker from 'react-native-document-picker';
+import { dynamicSize } from '../constants/Responsive';
 // components
 import {
     LeftIconButton,
@@ -47,42 +50,53 @@ import DatePicker from 'react-native-neat-date-picker';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
 import Swiper from 'react-native-swiper';
 import { Badge, Modal, Button, List } from 'react-native-paper';
+import { getBottomSpace } from 'react-native-iphone-x-helper';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import Ripple from 'react-native-material-ripple';
 import { Popover, usePopover, PopoverController } from 'react-native-modal-popover';
 import SearchHeader from 'react-native-search-header';
 import { BottomSheet } from 'react-native-btr';
-import CheckBox from '@react-native-community/checkbox';
+// import CheckBox from '@react-native-community/checkbox';
+import { Checkbox } from 'react-native-paper';
 import ImageView from "react-native-image-viewing";
 // Constants
-import { Color, numberoftext, Shadow, SIZES } from '../constants/Constants';
+import { Color, fontFamily, mobileView, numberoftext, Shadow, SIZES } from '../constants/Constants';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { articleProductcreate, getGenericListing, uploadFiles, createSegmentList, getAllArticleSegmentList, deleteUploadedFile } from '../app/Api/OtherApi/api';
 import { getMystuffByID, updateMyStuff } from '../app/Api/MyStuffApi/api';
 import AddMyReminders from './MyRemindersScreen/AddMyReminders';
 import { frontURL } from "../../config"
-import { creatercodeTypestring, getQrcodestring, updateqrcodescanhistoryissavedtoSTTwallet } from "../app/Api/QrCodeApi/api"
+import { creatercodeTypestring, getQrcodestrings, updateqrcodescanhistoryissavedtoSTTwallet } from "../app/Api/QrCodeApi/api"
 import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
-import { updateQrCodeScanHistoryIsWishList } from '../app/Api/ScanHistoryApi/api';
+import { checkArticleProductSavingCount, checkStorage } from '../app/Api/PackagesApi/api';
 import { set } from 'react-native-reanimated';
+import MainTabScreen from '../appnavigation/MainTabScreen';
+import { Height } from '../components/Height';
+import { base64image } from '../constants/Base64Image'
+import { DatePickerModal } from 'react-native-paper-dates';
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 
 const AddNew = ({ route }) => {
-    const [ProductID, setProductID] = useState(route.params.ProductId);
-    const [OnScanProductDetail, setOnScanProductDetail] = useState(route.params.ProductDetail);
-    const { SID } = route.params;
-    // console.log("ScanHistoryID", SID)
+    const [ProductID, setProductID] = useState(route.params?.ProductId);
+    // console.log("setProductIDcdfvfb=>", ProductID)
+    const [OnScanProductDetail, setOnScanProductDetail] = useState(route.params?.ProductDetail);
+    const [SId, setSId] = useState(route.params?.SID);
+    const [Url, setURL] = useState(route.params?.ScanURL);
+    const [UrlName, setUrlName] = useState(route.params?.UrlName);
+    const [Content, setContent] = useState(route.params?.Content);
     const navigation = useNavigation();
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
     const [CItem, setCItem] = useState('');
     const [Subitem, setSubitem] = useState('');
     const [CItem1, setCItem1] = useState('');
     const [Subitem1, setSubitem1] = useState('');
-    const [isdone, setisdone] = useState(false);
+    const [showMultiDate, setshowMultiDate] = useState(false);
+    const [Multidates, setMultidates] = useState([]);
     const [isRefresh, SetIsRefresh] = useState(false);
     const [viewLoading, setViewLoading] = useState(false);
-    const [StuffName, setStuffName] = useState('');
+    const [StuffName, setStuffName] = useState(UrlName);
     const [StuffNameError, setStuffNameError] = useState('');
     const [SelectCategory, setSelectCategorye] = useState(null);
     const [Selectsubcategory, setSelectsubcategory] = useState(null);
@@ -91,16 +105,36 @@ const AddNew = ({ route }) => {
     const [StuffRemarkError, setStuffRemarkError] = useState('');
     const [StuffPrice, setStuffPrice] = useState(0);
     const [StuffPriceError, setStuffPriceError] = useState('');
-    const [StuffPurchaseDate, setStuffPurchaseDate] = useState(moment(new Date()).format('DD-MM-YYYY'));
-    const [StuffExpiryDate, setStuffExpiryDate] = useState(moment(new Date()).format('DD-MM-YYYY'));
-    const [finalStuffPurchaseDate, setFinalStuffPurchaseDate] = useState((new Date()));
-    const [finalStuffExpiryDate, setFinalStuffExpiryDate] = useState((new Date()));
+    const [toggleCheckBox, setToggleCheckBox] = useState(false);
+    // const [StuffPurchaseDate, setStuffPurchaseDate] = useState(moment(new Date()).format('DD-MM-YYYY'));
+    // const [AddedDate, setAddedDate] = useState(moment(new Date()).format('DD-MM-YYYY'));
+    // const [StuffPurchaseDate, setStuffPurchaseDate] = useState(moment(new Date("0001-01-01 00:00:00")).format('DD-MM-YYYY'));
+    // const [AddedDate, setAddedDate] = useState(moment(new Date("0001-01-01 00:00:00")).format('DD-MM-YYYY'));
+
+    const [StuffPurchaseDate, setStuffPurchaseDate] = useState("Select date");
+    const [AddedDate, setAddedDate] = useState("Select date");
+    // let  myDate = new Date();
+    //   myDate.setFullYear(myDate.getFullYear() + 2);
+    //   console.log("97",myDate);
+    // const [StuffExpiryDate, setStuffExpiryDate] = useState(moment(new Date().setFullYear(new Date().getFullYear() + 2)).format('DD-MM-YYYY'));
+    // const [finalStuffPurchaseDate, setFinalStuffPurchaseDate] = useState((new Date()));
+    // const [finalAddedDate, setfinalAddedDate] = useState((new Date()));
+    // const [StuffExpiryDate, setStuffExpiryDate] = useState(moment(new Date("0001-01-01 00:00:00")).format('DD-MM-YYYY'));
+    const [StuffExpiryDate, setStuffExpiryDate] = useState("Select date");
+    const [ServerTime, setServerTime] = React.useState(moment(new Date("0001-01-01 00:00:00")).format("YYYY-MM-DD"));
+    const [finalStuffPurchaseDate, setFinalStuffPurchaseDate] = useState(moment(new Date("0001-01-01 00:00:00")).format("YYYY-MM-DD"));
+    const [finalAddedDate, setfinalAddedDate] = useState(moment(new Date("0001-01-01 00:00:00")).format("YYYY-MM-DD"));
+
+    const [finalStuffExpiryDate, setFinalStuffExpiryDate] = useState(moment(new Date("0001-01-01 00:00:00")).format("YYYY-MM-DD"));
+    // const [finalStuffExpiryDate, setFinalStuffExpiryDate] = useState((new Date().setFullYear(new Date().getFullYear() + 2)));
     const [StuffPurchaseDateError, setStuffPurchaseDateError] = useState('');
     const [StuffExpiryDateError, setStuffExpiryDateError] = useState('');
     const [StuffCurrencyList, setStuffCurrencyList] = useState([]);
     const [StuffCurrencyID, setStuffCurrencyID] = useState('');
     const [StuffCurrencyError, setStuffCurrencyIDError] = useState('');
-    const [StuffImage, setStuffImage] = useState([]);
+    // const [StuffImage, setStuffImage] = useState([]);
+    // console.log("setStuffImage=>",StuffImage)
+    const [StuffImage, setStuffImage] = useState(Content?.length > 0 || UrlName?.length > 0 ? [{ "path": "https://www.dummies.com/wp-content/uploads/324172.image0.jpg", data: base64image, size: 24381 }] : []);
     const [Qrcodetypedata, setQrcodetypedata] = useState([]);
     const [StuffImage1, setStuffImage1] = useState([]);
     const [StuffFileUploadImage, setStuffFileUploadImage] = useState([]);
@@ -115,6 +149,7 @@ const AddNew = ({ route }) => {
     const [isModalVisible, setModalVisible] = useState(false);
     const [showDatePicker, setShowDatePicker] = useState(false);
     const [showDatePicker1, setShowDatePicker1] = useState(false);
+    const [showDatePicker2, setShowDatePicker2] = useState(false);
     const [visible, setVisible] = useState(false);
     const [ProductDetails, setProductDetails] = useState(null)
     const [images, setImages] = useState([]);
@@ -122,6 +157,30 @@ const AddNew = ({ route }) => {
     const onRequestClose = () => setIsVisible(false);
     let RNFS = require("react-native-fs");
     let svg = useRef(null)
+    const WarentyExpairyList = [
+        {
+            "text": "Select Period",
+            "value": ""
+        },
+        {
+            "text": "Daily",
+            "value": "daily"
+        },
+        {
+            "text": "Weekly",
+            "value": "weekly"
+        },
+        {
+            "text": "Monthly",
+            "value": "monthly"
+        },
+        {
+            "text": "Custom Date",
+            "value": "custom"
+        }
+    ]
+    const [WarentyExpairyID, setWarentyExpairyID] = useState('');
+    const [WarentyExpairyIDError, setWarentyExpairyIDError] = useState('');
     useEffect(() => {
         GetpropsRenderdata();
     });
@@ -135,7 +194,7 @@ const AddNew = ({ route }) => {
         GetProductDetlis(ProductID);
     }, [ProductID]);
     const GoAddMyReminder = (Productid, CItem, Subitem) => {
-        navigation.navigate('AddMyReminders', { Productid, CItem, Subitem });
+        navigation.push('AddMyReminders', { Productid, CItem, Subitem });
     }
     const GetpropsRenderdata = () => {
         if (route.params.CItem != null && route.params.CItem != undefined && route.params.CItem != "" || route.params.Subitem != null && route.params.Subitem != undefined && route.params.Subitem != "") {
@@ -163,6 +222,8 @@ const AddNew = ({ route }) => {
         marginHorizontal: 10,
         alignItems: "center",
         borderRadius: 10,
+        width: mobileView ? '90%' : 400,
+        alignSelf: 'center',
     };
     const toggleModal = () => {
         setModalVisible(!isModalVisible);
@@ -171,7 +232,12 @@ const AddNew = ({ route }) => {
         setShowDatePicker(true);
     };
     const openDatePicker1 = () => {
+        // console.log("Praveen")
         setShowDatePicker1(true);
+    };
+    const openDatePicker2 = () => {
+        // console.log("Praveen")
+        setShowDatePicker2(true);
     };
     const onCancel = () => {
         setShowDatePicker(false);
@@ -180,31 +246,48 @@ const AddNew = ({ route }) => {
         setShowDatePicker1(false);
     };
     const onConfirmStuffPurchase = date => {
-        setStuffPurchaseDate(moment(date).format('DD-MM-YYYY'));
-        setFinalStuffPurchaseDate(date)
         setShowDatePicker(false);
+        setStuffPurchaseDate(moment(date).format('DD-MM-YYYY'));
+        // let myDate = new Date(date);
+        // myDate.setFullYear(myDate.getFullYear() + 2);
+        // setStuffExpiryDate(moment(myDate).format('DD-MM-YYYY'))
+        // setFinalStuffExpiryDate(myDate);
+        setFinalStuffPurchaseDate(date)
     };
     const onConfirmExpiryDate = date1 => {
-        // console.log("Date1=>", date1)
-        setStuffExpiryDate(moment(date1).format('DD-MM-YYYY'));
-        setFinalStuffExpiryDate(date1)
         setShowDatePicker1(false);
+        setStuffExpiryDate(moment(date1).format('DD-MM-YYYY'));
+        setServerTime(moment(new Date(date1)).utc());
+        setFinalStuffExpiryDate(date1)
     };
+    const onConfirmAddedDate = date2 => {
+        setShowDatePicker2(false);
+        setAddedDate(moment(date2).format('DD-MM-YYYY'));
+        setfinalAddedDate(date2)
+    };
+    const onCancelMultidate = React.useCallback(() => {
+        setshowMultiDate(false);
+    }, [setshowMultiDate]);
+    const onConfirmMultiDate = React.useCallback((params) => {
+        setshowMultiDate(false);
+        setMultidates(params.dates);
+        console.log('[on-change-multi]', params.dates);
+        console.log('[on-change-multi]', params);
+    }, []);
     const GetCurrencyList = () => {
-        // setViewLoading(true);
         if (user !== null && user !== "" && user !== undefined) {
-            // setViewLoading(true);
             getGenericListing(user?.id, "Currency", auth0Tokeninfo?.accessToken)
                 .then((res) => {
                     SetIsRefresh(false)
-                    // setViewLoading(false);
                     if (res.data.length > 0) {
                         let temp = [];
+                        let fixed = {
+                            "text": "Select currency",
+                            "value": ""
+                        }
+                        temp.push(fixed)
                         for (let index = 0; index < res.data.length; index++) {
                             const element = res.data[index];
-                            if (element?.isDefault === true) {
-                                setStuffCurrencyID(element._id)
-                            }
                             let tep = {
                                 "text": element?.name,
                                 "value": element?._id
@@ -213,17 +296,13 @@ const AddNew = ({ route }) => {
                         }
                         setStuffCurrencyList(temp);
                     }
-
-                    console.log("res.data=>dfshof", res.data)
                 })
                 .catch((err) => {
-                    // setViewLoading(false);
                     SetIsRefresh(false)
                     setStuffCurrencyList([]);
                 })
         }
         else {
-            // setViewLoading(false);
             SetIsRefresh(false)
         }
     }
@@ -231,7 +310,6 @@ const AddNew = ({ route }) => {
         setVisible(visible => !visible);
     }
     const setDataPress = async (status, data) => {
-        // setStuffCurrencyIDError('')
         let tempdata = [];
         let StuffImageTemp = [...StuffImage];
         if (status != 'error') {
@@ -255,10 +333,9 @@ const AddNew = ({ route }) => {
         }
         setStuffImage(tempdata);
         setVisible(false);
-        //setStuffImage(StuffImageTemp);
     };
     const takePhotoFromCamera = () => {
-        // setStuffCurrencyIDError('')
+        console.log('hello');
         ImagePicker.openCamera({
             compressImageMaxWidth: 300,
             compressImageMaxHeight: 300,
@@ -267,11 +344,10 @@ const AddNew = ({ route }) => {
             compressImageQuality: 0.7,
             includeBase64: true,
         }).then(image => {
+            // console.log('hello333', image);
             let temp = [];
             temp.push(image);
             setDataPress('image', temp);
-            // console.log('272image', image)
-
         }).catch(error => {
             setDataPress('error', error);
         });
@@ -279,23 +355,14 @@ const AddNew = ({ route }) => {
     const choosePhotoFromLibrary = () => {
         ImagePicker.openPicker({
             multiple: true,
-            compressImageQuality: 0.5,
+            compressImageQuality: 0.7,
             mediaType: 'photo',
             includeBase64: true,
         }).then(async images => {
             const result = [];
-            // for await (const image of images) {
-            //     const img = await ImagePicker.openCropper({
-            //         mediaType: 'photo',
-            //         path: image.path,
-            //         width: 300,
-            //         height: 300,
-            //     });
-            //     result.push(img);
-            // }
             setDataPress('image', images);
         }).catch(error => {
-            // console.log("error:-", error)
+            console.log("error:-", error)
         });
     };
     const setDataPressFileUploadImage = async (status, data) => {
@@ -323,6 +390,7 @@ const AddNew = ({ route }) => {
             compressImageMaxHeight: 300,
             cropping: true,
             compressImageQuality: 0.7,
+            multiple: true,
             includeBase64: true,
         }).then(image => {
             let temp = [];
@@ -339,22 +407,20 @@ const AddNew = ({ route }) => {
             const file = await DocumentPicker.pickMultiple({
                 type: [DocumentPicker.types.pdf, DocumentPicker.types.images],
                 copyTo: 'documentDirectory',
+                allowMultiSelection: true
             });
             if (file.length > 0) {
-                // var RNFS = require('react-native-fs');
-                // for (let index = 0; index < file.length; index++) {
-                //     StuffFileTemp.push(file[index])
-                // }
                 let StuffFileTemp = [];
                 for (let index = 0; index < file.length; index++) {
                     const element = file[index];
-                    // console.log('élement', element)
+                    console.log("Element===>", element)
                     const bitvalue = await RNFS.readFile(element.uri, "base64");
                     let dataModel = {
                         type: element.type,
                         data: bitvalue,
                         uri: element.uri,
-                        path: element.fileCopyUri
+                        path: element.fileCopyUri,
+                        size: element.size
                     };
                     StuffFileTemp.push(dataModel);
                 }
@@ -363,84 +429,75 @@ const AddNew = ({ route }) => {
 
         } catch (error) {
             if (DocumentPicker.isCancel(error)) {
-                // The user canceled the document picker.
             } else {
-                //throw error;
             }
         }
     };
-    //File upload  End
     const OnchangStuffName = (e) => {
         setStuffName(e);
         setStuffNameError('')
     }
     const OnchangStuffPrice = (e) => {
-        setStuffPrice(e);
+        console.log("e=395", e)
+        if (e) {
+            setStuffPrice(e);
+        }
+        else {
+            setStuffPrice(0)
+        }
         setStuffPriceError('')
     }
     const onchangeStuffRemark = (e) => {
-        // console.log('evenet,', e)
-        // if (e.length >= 300) {
-        //     alert("Can not write more than 300 words")
-        // }
-        // else {
         setStuffRemark(e);
         setStuffRemarkError('')
-        // }
     }
     const fileUploadLablePost = (LabelIDObj) => {
         let retval = true;
-        // if (StuffImage === null || StuffImage === undefined || StuffImage === "") {
-        //     setStuffImageError('Please Select Image')
-        //     retval = false;
-        // }
         if (retval === true) {
             let temp = []
             let temp1 = []
             if (StuffImage.length > 0) {
                 StuffImage?.forEach((item, i) => {
+                    console.log("byteStoragesdfsafg=====>", item?.size)
                     if (item.data !== null && item.data !== undefined && item.data !== "") {
-
                         let tep = {
                             'path': item.path,
                             'sourceURL': item.path,
                             'data': item.data,
-                            'size ': item?.size
+                            'size': item.size
                         }
+                        // console.log("fileUpload te===>",tep)
                         temp.push(tep)
                     }
                     else {
                         if (ProductID !== null && ProductID !== undefined && ProductID !== "") {
-                            // navigation.navigate('MyStuff');
-                            // cleremodel();
                         }
                         else {
                             temp1.push(item.fileName)
                         }
-                        // navigation.navigate('MyStuff');
-                        // cleremodel();
                     }
-                    // console.log('temp1', temp1)
                 })
+                let UploadModel = {
+                    'TargetID': LabelIDObj,
+                    'TargerType': 'articleimage',
+                    'FileList': temp,
+                    'FilePathList': temp1
+                }
+                let jsonStrigyfimodel = JSON.stringify(UploadModel)
+                // console.log("fileUpload te===>jsonStrigyfimodel",jsonStrigyfimodel)
+                uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
+                    .then((res) => {
+                        if (res?.data.responseType === 'Success') {
+                            setProductID(LabelIDObj)
+                        }
+                        else if (res?.data.responseType === 'Storage Error') {
+                            alert(res?.data.message)
+                        }
+                    })
+                    .catch((err) => {
+                        console.log("fileUploadError===>", err)
+                    })
             }
-            // console.log('temp', temp)
-            let UploadModel = {
-                'TargetID': LabelIDObj,
-                'TargerType': 'articleimage',
-                'FileList': temp,
-                'FilePathList': temp1
-            }
-            let jsonStrigyfimodel = JSON.stringify(UploadModel)
-            // console.log('fileupload', jsonStrigyfimodel)
-            uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
-                .then((res) => {
-                    // console.log('UploadfileSrver', res?.data)
-                    if (res?.data.responseType === 'Success') {
-                        // navigation.navigate('MyStuff');
-                        // cleremodel();
-                        setProductID(LabelIDObj)
-                    }
-                });
         }
     }
     const cleremodel = () => {
@@ -458,14 +515,13 @@ const AddNew = ({ route }) => {
         setStuffPurchaseDate(new (Date))
         setStuffExpiryDate(new (Date))
     }
-
     const UpdateQrCodeScanHistoryIsSavedToSTTWallet = () => {
         if (user !== null && user !== "" && user !== undefined) {
-            if (SID !== null && SID !== undefined && SID !== "") {
+            if (SId !== null && SId !== undefined && SId !== "") {
                 setViewLoading(true);
-                updateqrcodescanhistoryissavedtoSTTwallet(user?.id, SID, true, auth0Tokeninfo?.accessToken,)
+                updateqrcodescanhistoryissavedtoSTTwallet(user?.id, SId, true, auth0Tokeninfo?.accessToken,)
                     .then((res) => {
-                        console.log("ScanHistory=>", res.data)
+                        // console.log("ScanHistory=>", res.data)
                         setViewLoading(false)
                     })
                     .catch((err) => {
@@ -482,7 +538,7 @@ const AddNew = ({ route }) => {
     const QrCodeGenerate = (PID) => {
         // let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID;
         let url = frontURL + 'productdetails?mapId=' + PID + '&render=details&maptarget=article';
-        console.log("qrcose string url = ", url)
+        // console.log("qrcose string url = ", url)
         let Qrcodestring = {
             UserCompanyID: user?.id,
             TargetType: "ArticleQrCode",
@@ -510,28 +566,20 @@ const AddNew = ({ route }) => {
     const GetQrcodestring = (PID) => {
         if (user !== null && user !== "" && user !== undefined) {
             if (PID !== null && PID !== undefined && PID !== "") {
-                // setViewLoading(true);
-                // console.log("user=>", user?.id)
-                getQrcodestring(user?.id, PID, auth0Tokeninfo?.accessToken,)
+                getQrcodestrings(user?.id, PID, auth0Tokeninfo?.accessToken,)
                     .then((res) => {
-                        //    console.log("My Qrcoddestring-", res.data)
                         setProductID(PID)
                         setQrcodetypedata(res.data)
-                        // setViewLoading(false)
                     })
                     .catch((err) => {
-                        // setViewLoading(false);
                         SetIsRefresh(false)
-                        // console.log("My Stuff=>", err)
+                        console.log("My Stuff=>", err)
                     })
-            }
-            else {
-                // setViewLoading(false)
             }
         }
     }
     const Submit = () => {
-        setViewLoading(true)
+        console.log("Url====>fds", Url)
         let retval = true;
         // if (StuffImage.length <= 0) {
         //     setStuffImageError('Please Select Image')
@@ -549,50 +597,93 @@ const AddNew = ({ route }) => {
         //     setStuffPriceError('Please Enter Price')
         //     retval = false;
         // }
+        if (finalStuffExpiryDate !== "0001-01-01 00:00:00") {
+            if (WarentyExpairyID === null || WarentyExpairyID === undefined || WarentyExpairyID === "") {
+                setWarentyExpairyIDError('Please select warrenty expairy type')
+                retval = false;
+            }
+        }
+        else {
+            setWarentyExpairyID("")
+        }
+        if (WarentyExpairyID === "custom") {
+            if (Multidates?.length <= 0) {
+                setWarentyExpairyIDError('Please select atleast one custom date')
+                retval = false;
+            }
+        }
         if (retval === true) {
             if (user !== null && user !== "" && user !== undefined) {
-                var Articlemodel = {
-                    "UserCompanyID": user?.id,
-                    "ArticleName": StuffName,
-                    "CategoryID": CItem?._id,
-                    "SubCategoryID": Subitem?._id,
-                    "CurrencyID": StuffCurrencyID,
-                    "RegularPrice": StuffPrice,
-                    "SellPrice": StuffPrice,
-                    "IsProduct": true,
-                    "IsCustomerWallet": true,
-                    "Remarks": StuffRemark,
-                    "purchaseDate": finalStuffPurchaseDate,
-                    "warrantyExpiryDate": finalStuffExpiryDate,
-                    // "isArticleSegmentDisplay": true,
-                    // "isArticleSegmentImageDisplay": true,
-                    // "isArticleSegmentDescriptionDisplay": true,
-                    // "isArticleSegmentVideoDisplay": true,
-                    // "isArticleSegmentWebLinkDisplay": true,
-                    // "isArticleSegmentDocumentDisplay": true,
-                    // "isPublished": true,
-                }
-            }
-            articleProductcreate(Articlemodel, user?.id, auth0Tokeninfo?.accessToken)
-                .then((res) => {
-                    setViewLoading(true)
-                    if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
-                        if (SID !== null && SID !== undefined && SID !== "") {
-                            UpdateQrCodeScanHistoryIsSavedToSTTWallet()
+                setViewLoading(true)
+                checkArticleProductSavingCount(user?.id, auth0Tokeninfo?.accessToken)
+                    .then((PackageResponce) => {
+                        console.log("PackageResponce", PackageResponce?.data)
+                        if (PackageResponce?.data === true) {
+                            var Articlemodel = {
+                                "UserCompanyID": user?.id,
+                                "ArticleName": StuffName,
+                                "CategoryID": CItem?._id,
+                                "SubCategoryID": Subitem?._id,
+                                "CurrencyID": StuffCurrencyID,
+                                "RegularPrice": parseFloat(StuffPrice).toFixed(2),
+                                "SellPrice": parseFloat(StuffPrice).toFixed(2),
+                                "IsProduct": true,
+                                "IsCustomerWallet": true,
+                                "Remarks": StuffRemark,
+                                "purchaseDate": finalStuffPurchaseDate,
+                                "warrantyExpiryDate": new Date(finalStuffExpiryDate),
+                                "qrCodeContent": Content,
+                                "oldScanURL": Url,
+                                "addedDate": finalAddedDate,
+                                "isArticleImageDisplay": true,
+                                "isNameAndCatDisplay": true,
+                                "isPriceDisplay": true,
+                                "isArticleChatDisplay": false,
+                                "isRelatedProductDisplay": false,
+                                "WarrantyExpiryType": WarentyExpairyID,
+                                "WarrantyExpiryDateList": Multidates,
+                                "ArticleServerDateTime": ServerTime,
+                                "IsNotificationFire": toggleCheckBox
+                                // "isArticleSegmentDisplay": true,
+                                // "isArticleSegmentImageDisplay": true,
+                                // "isArticleSegmentDescriptionDisplay": true,
+                                // "isArticleSegmentVideoDisplay": true,
+                                // "isArticleSegmentWebLinkDisplay": true,
+                                // "isArticleSegmentDocumentDisplay": true,
+                                // "isPublished": true,
+                            }
+                            console.log("Articlemodel=>", Articlemodel)
+                            articleProductcreate(Articlemodel, user?.id, auth0Tokeninfo?.accessToken)
+                                .then((res) => {
+                                    setViewLoading(true)
+                                    if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
+                                        if (SId !== null && SId !== undefined && SId !== "") {
+                                            UpdateQrCodeScanHistoryIsSavedToSTTWallet()
+                                        }
+                                        fileUploadLablePost(res.data?._id);
+                                        CreateSegmentList(res.data?._id)
+                                        QrCodeGenerate(res.data?._id)
+                                        setViewLoading(false)
+                                    }
+                                    else {
+                                        setViewLoading(false);
+                                    }
+                                })
+                                .catch((err) => {
+                                    setViewLoading(false);
+                                    console.log("PraveenError=>", err)
+                                })
                         }
-                        fileUploadLablePost(res.data?._id);
-                        CreateSegmentList(res.data?._id)
-                        QrCodeGenerate(res.data?._id)
-                        setViewLoading(false)
-                    }
-                    else {
-                        setViewLoading(false);
-                    }
-
-                })
-                .catch((err) => {
-                    // console.log(err)
-                })
+                        else {
+                            setViewLoading(false)
+                            alert("Please Upgrate your Package")
+                        }
+                    })
+                    .catch((err) => {
+                        SetIsRefresh(false)
+                        console.log("My Stuff=>", err)
+                    })
+            }
         }
         else {
             setViewLoading(false)
@@ -609,7 +700,7 @@ const AddNew = ({ route }) => {
         }
     }
     const DeleteStuffImage = (itemobj, i) => {
-        if (itemobj.filePath !== null && itemobj.filePath !== undefined && itemobj.filePath !== "") {
+        if (itemobj.filePath !== null && itemobj.filePath !== undefined && itemobj.filePath !== "" && itemobj?._id !== null && itemobj?._id !== undefined && itemobj?._id !== "") {
             setViewLoading(false);
             if (user !== null && user !== "" && user !== undefined) {
                 deleteUploadedFile(user?.id, itemobj?._id, auth0Tokeninfo?.accessToken)
@@ -625,32 +716,6 @@ const AddNew = ({ route }) => {
             RemoveStuffImage(i)
         }
     }
-    // const RemoveFileUplodFile = (i) => {
-    //     let StuffFileUploadPdflist = [...StuffFileUploadPdf];
-    //     if (StuffFileUploadPdflist.length > 0 && i > -1) {
-    //         StuffFileUploadPdflist.splice(i, 1);
-    //         setStuffFileUploadPdf(StuffFileUploadPdflist);
-    //     }
-    // }
-    // const DeleteFileUplodFile = (itemobj, i) => {
-    //     console.log('itemobjDelete', itemobj)
-    //     if (itemobj.filePath !== null && itemobj.filePath !== undefined && itemobj.filePath !== "") {
-    //         setViewLoading(false);
-    //         if (user !== null && user !== "" && user !== undefined) {
-    //             deleteUploadedFile(user?.id, itemobj?._id, auth0Tokeninfo?.accessToken)
-    //                 .then((res) => {
-    //                     console.log('DeleteRes.data=>', res.data)
-    //                     setViewLoading(false);
-    //                     if (res.data.responseType === "Success") {
-    //                         RemoveFileUplodFile(i)
-    //                     }
-    //                 })
-    //         }
-    //     }
-    //     else {
-    //         RemoveFileUplodFile(i)
-    //     }
-    // }
     const RemoveFileUplodImage = (i) => {
         let StuffFileUploadImageList = [...StuffFileUploadImage];
         if (StuffFileUploadImageList.length > 0 && i > -1) {
@@ -691,11 +756,26 @@ const AddNew = ({ route }) => {
                         setStuffRemark(res.data?.remarks)
                         setStuffFileUploadImage(res.data?.aarticleProductSegment[0].articleDocumentList)
                         setStuffCurrencyID(res.data?.currencyDetail._id)
-                        setStuffPrice(res.data?.regularPrice.toString())
+                        console.log("price", parseFloat(res.data?.regularPrice).toFixed(2))
+                        // setStuffPrice(res.data?.regularPrice.toString())
+                        setStuffPrice(parseFloat(res.data?.regularPrice).toFixed(2))
                         setStuffPurchaseDate(moment(res.data?.purchaseDate).format("DD-MM-YYYY"))
                         setStuffExpiryDate(moment(res.data?.warrantyExpiryDate).format("DD-MM-YYYY"))
-                        setFinalStuffPurchaseDate(res.data?.purchaseDate)
-                        setFinalStuffExpiryDate(res.data?.warrantyExpiryDate)
+                        setFinalStuffPurchaseDate(moment(res.data?.purchaseDate).format("YYYY-MM-DD"))
+                        setServerTime(moment(new Date(res.data?.warrantyExpiryDate)).utc());
+                        setFinalStuffExpiryDate(moment(res.data?.warrantyExpiryDate).format("YYYY-MM-DD"))
+                        setfinalAddedDate(moment(res.data?.addedDate).format("YYYY-MM-DD"))
+                        setAddedDate(moment(res.data?.addedDate).format("DD-MM-YYYY"))
+                        setWarentyExpairyID(res.data?.warrantyExpiryType);
+                        setToggleCheckBox(res.data?.isNotificationFire);
+                        // setMultidates(res.data?.warrantyExpiryDateList)
+                        if (res.data?.warrantyExpiryDateList?.length > 0) {
+                            let temp = []
+                            res.data?.warrantyExpiryDateList?.map((item) => {
+                                temp.push(new Date(item))
+                            })
+                            setMultidates(temp)
+                        }
                         SetIsRefresh(false)
                         setViewLoading(false);
                     })
@@ -713,66 +793,101 @@ const AddNew = ({ route }) => {
     const Update = (ProductObj) => {
         if (ProductObj != null && ProductObj != "" && ProductObj != "undefined")
             setViewLoading(true)
+        let retval = true
         // if (StuffImage.length <= 0) {
         //     setStuffImageError('Please Select Image')
         //     retval = false;
         // }
-        if (user !== null && user !== "" && user !== undefined) {
-            var Articlemodel = {
-                '_id': ProductObj,
-                "userCompanyID": user?.id,
-                "articleName": StuffName,
-                "categoryID": CItem?._id,
-                "subCategoryID": Subitem?._id,
-                "currencyID": StuffCurrencyID,
-                "regularPrice": StuffPrice,
-                "sellPrice": StuffPrice,
-                "isProduct": true,
-                "isCustomerWallet": true,
-                "remarks": StuffRemark,
-                "purchaseDate": finalStuffPurchaseDate,
-                "warrantyExpiryDate": finalStuffExpiryDate,
-                "isAlarmSet": ProductDetails.isAlarmSet,
-                // "isArticleChatDisplay": true,
-                // "isArticleDescriptionDisplay": true,
-                // "isArticleDistanceDisplay": true,
-                // "isArticleDocumentDisplay": true,
-                // "isArticleImageDisplay": true,
-                // "isArticleTypeDisplay": true,
-                // "isArticleVideoDisplay": true,
-                // "isArticleWebLinkDisplay": true,
-                // "isCertificateDisplay": true,
-                // "isCustomerWallet": true,
-                // "isDeleted": false,
-                // "isEnableMadeIndisplay": true,
-                // 'isLabelDisplay': true,
-                // "isNameAndCatDisplay": true,
-                // "isPriceDisplay": true,
-                // "isProduct": true,
-                // "isPublished": true,
-                // "isRelatedProductDisplay": true,
-                // "isSKUDisplay": true,
-                // "isShortDescriptionDisplay": true,
-                // "isSizeTabelDisplay": true,
-                // "isTravelDistanceEnable": true,
+        if (StuffName === null || StuffName === undefined || StuffName === "") {
+            setStuffNameError('Please Enter Your Name')
+            retval = false;
+        }
+        if (finalStuffExpiryDate !== "0001-01-01") {
+            if (WarentyExpairyID === null || WarentyExpairyID === undefined || WarentyExpairyID === "") {
+                setWarentyExpairyIDError('Please select warrenty expairy type')
+                retval = false;
             }
-            updateMyStuff(user?.id, Articlemodel, ProductObj, auth0Tokeninfo?.accessToken)
-                .then((res) => {
-                    if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
-                        fileUploadLablePost(res.data?._id)
-                        GetAllArticleSegmentList(res.data?._id);
-                        setViewLoading(false)
-                        //    navigation.navigate('MyStuff');
-                        backButtonClick();
-                        cleremodel();
-                    }
-                    else {
-                        setViewLoading(false);
-                    }
+        }
+        else {
+            setWarentyExpairyID("")
+        }
+        if (WarentyExpairyID === "custom") {
+            if (Multidates?.length <= 0) {
+                setWarentyExpairyIDError('Please select atleast one custom date')
+                retval = false;
+            }
+        }
+        if (retval) {
+            if (user !== null && user !== "" && user !== undefined) {
+                var Articlemodel = {
+                    '_id': ProductObj,
+                    "userCompanyID": user?.id,
+                    "articleName": StuffName,
+                    "categoryID": CItem?._id,
+                    "subCategoryID": Subitem?._id,
+                    "currencyID": StuffCurrencyID,
+                    "regularPrice": parseFloat(StuffPrice).toFixed(2),
+                    "sellPrice": parseFloat(StuffPrice).toFixed(2),
+                    "isProduct": true,
+                    "isCustomerWallet": true,
+                    "remarks": StuffRemark,
+                    "purchaseDate": finalStuffPurchaseDate,
+                    "warrantyExpiryDate": new Date(finalStuffExpiryDate),
+                    "isAlarmSet": ProductDetails.isAlarmSet,
+                    "qrCodeContent": Content,
+                    "oldScanURL": Url,
+                    "addedDate": finalAddedDate,
+                    "isArticleImageDisplay": true,
+                    "isArticleChatDisplay": false,
+                    "isNameAndCatDisplay": true,
+                    "isPriceDisplay": true,
+                    "isRelatedProductDisplay": false,
+                    "WarrantyExpiryType": WarentyExpairyID,
+                    "WarrantyExpiryDateList": Multidates,
+                    "ArticleServerDateTime": ServerTime,
+                    "IsNotificationFire": toggleCheckBox
+                    // "isArticleChatDisplay": true,
+                    // "isArticleDescriptionDisplay": true,
+                    // "isArticleDistanceDisplay": true,
+                    // "isArticleDocumentDisplay": true,
+                    // "isArticleImageDisplay": true,
+                    // "isArticleTypeDisplay": true,
+                    // "isArticleVideoDisplay": true,
+                    // "isArticleWebLinkDisplay": true,
+                    // "isCertificateDisplay": true,
+                    // "isCustomerWallet": true,
+                    // "isDeleted": false,
+                    // "isEnableMadeIndisplay": true,
+                    // 'isLabelDisplay': true,
 
-                })
-                .catch((err) => {
-                })
+                    // "isProduct": true,
+                    // "isPublished": true,
+                    // "isRelatedProductDisplay": false,
+                    // "isArticleChatDisplay": false,
+                    // "isSKUDisplay": true,
+                    // "isShortDescriptionDisplay": true,
+                    // "isSizeTabelDisplay": true,
+                    // "isTravelDistanceEnable": true,
+                }
+
+                updateMyStuff(user?.id, Articlemodel, ProductObj, auth0Tokeninfo?.accessToken)
+                    .then((res) => {
+                        if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
+                            fileUploadLablePost(res.data?._id)
+                            GetAllArticleSegmentList(res.data?._id);
+                            setViewLoading(false)
+                            //    navigation.push('MyStuff');
+                            backButtonClick();
+                            cleremodel();
+                        }
+                        else {
+                            setViewLoading(false);
+                        }
+
+                    })
+                    .catch((err) => {
+                    })
+            }
         }
     }
     const OnScanProduct = () => {
@@ -783,15 +898,15 @@ const AddNew = ({ route }) => {
             // setSubitem1(OnScanProductDetail?.subCategoryDetail)
             setStuffImage(OnScanProductDetail?.articleImage)
             setStuffRemark(OnScanProductDetail?.remarks)
-            setStuffCurrencyID(OnScanProductDetail?.currencyDetail._id)
-            setStuffPrice(OnScanProductDetail?.regularPrice.toString())
-            setStuffPurchaseDate(moment(OnScanProductDetail?.purchaseDate).format("DD-MM-YYYY"))
-            setStuffExpiryDate(moment(OnScanProductDetail?.warrantyExpiryDate).format("DD-MM-YYYY"))
-            setFinalStuffPurchaseDate(OnScanProductDetail?.purchaseDate)
-            setFinalStuffExpiryDate(OnScanProductDetail?.warrantyExpiryDate)
+            // setStuffCurrencyID(OnScanProductDetail?.currencyDetail._id)
+            // setStuffPrice(OnScanProductDetail?.regularPrice.toString())
+            // setStuffPurchaseDate(moment(OnScanProductDetail?.purchaseDate).format("DD-MM-YYYY"))
+            // setStuffExpiryDate(moment(OnScanProductDetail?.warrantyExpiryDate).format("DD-MM-YYYY"))
+            // setFinalStuffPurchaseDate(OnScanProductDetail?.purchaseDate)
+            console.log("OnScanProductDetail?.warrantyExpiryDate", OnScanProductDetail?.remarks)
+            // setFinalStuffExpiryDate(OnScanProductDetail?.warrantyExpiryDate)
         }
     }
-    //segment List And document Upload
     const CreateSegmentList = (ArticleproductId) => {
         // console.log('ArticleproductId', ArticleproductId)
         let retval = true;
@@ -817,14 +932,10 @@ const AddNew = ({ route }) => {
         if (user !== null && user !== "" && user !== undefined) {
             getAllArticleSegmentList(user?.id, ProductObj, auth0Tokeninfo?.accessToken)
                 .then((res) => {
-                    // console.log('allSegmentList', res.data)
                     if (res.data.length > 0) {
-                        // setarticleSegmentList(res.data);
                         var first = res.data[0];
                         if (first != null && first !== undefined) {
                             SegmentDocumentUpload(first._id);
-                            // SegmentImageUpload(first._id);
-                            // console.log('First', first?._id)
                         }
                     }
                 })
@@ -840,105 +951,46 @@ const AddNew = ({ route }) => {
             let temp1 = []
             if (StuffFileUploadImage.length > 0) {
                 StuffFileUploadImage?.forEach((item, i) => {
-                    // console.log('item=>', item.data)
+                    console.log("")
                     if (item.data !== null && item?.data !== undefined && item.data !== "") {
-                        console.log("item?.size", item?.size)
                         let tep = {
                             'path': item.path,
                             'sourceURL': item.path,
                             'data': item.data,
-                            'size ': item?.size
+                            'size': item?.size
 
                         }
                         temp.push(tep)
-                        // console.log('tep',tep)
                     }
                     else {
                         if (ProductID !== null && ProductID !== undefined && ProductID !== "") {
-                            // navigation.navigate('MyStuff');
-                            // cleremodel();
                         }
                         else {
                             temp1.push(item.fileName)
                         }
-                        // navigation.navigate('MyStuff');
-                        // cleremodel();
                     }
-                    // console.log('temp1',temp1)
                 })
+                let UploadModel = {
+                    'TargetID': LabelIDObj,
+                    'TargerType': 'ArticleSegmentDocument',
+                    'FileList': temp,
+                    'FilePathList': temp1
+                }
+                let jsonStrigyfimodel = JSON.stringify(UploadModel)
+                uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
+                    .then((res) => {
+                        if (res?.data.responseType === 'Success') {
+                        }
+                        else if (res?.data.responseType === 'Storage Error') {
+                            alert(res?.data.message)
+                        }
+                    })
+                    .catch(() => {
+
+                    })
             }
-            // console.log('tempfb', temp)
-            let UploadModel = {
-                'TargetID': LabelIDObj,
-                'TargerType': 'ArticleSegmentDocument',
-                'FileList': temp,
-                'FilePathList': temp1
-            }
-            let jsonStrigyfimodel = JSON.stringify(UploadModel)
-            // console.log('datafgvxbcvxb', jsonStrigyfimodel)
-            uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
-                .then((res) => {
-                    // console.log('DocumentUploadfileSrver', res?.data)
-                    if (res?.data.responseType === 'Success') {
-                        // navigation.navigate('MyStuff');
-                        // cleremodel();
-                    }
-                });
         }
     }
-    // const SegmentImageUpload = (LabelIDObj) => {
-    //     let retval = true;
-    //     console.log('LabelIDObj', LabelIDObj)
-    //     if (StuffFileUploadImage.length === 0) {
-    //         retval = false;
-    //     }
-    //     if (retval === true) {
-    //         let temp = []
-    //         let temp1 = []
-    //         if (StuffFileUploadImage.length > 0) {
-    //             StuffFileUploadImage?.forEach((item, i) => {
-    //                 if (item.data !== null && item.data !== undefined && item.data !== "") {
-    //                     console.log('item=>', item)
-    //                     let tep = {
-    //                         'path': item.path,
-    //                         'sourceURL': item.path,
-    //                         'data': item.data
-    //                     }
-    //                     temp.push(tep)
-    //                 }
-    //                 else {
-    //                     if (ProductID !== null && ProductID !== undefined && ProductID !== "") {
-    //                         // navigation.navigate('MyStuff');
-    //                         // cleremodel();
-    //                     }
-    //                     else {
-    //                         temp1.push(item.fileName)
-    //                     }
-    //                     // navigation.navigate('MyStuff');
-    //                     // cleremodel();
-    //                 }
-    //                 console.log('temp1', temp1)
-    //             })
-    //         }
-    //         console.log('temp', temp)
-    //         let UploadModel = {
-    //             'TargetID': LabelIDObj,
-    //             'TargerType': 'ArticleSegmentImage',
-    //             'FileList': temp,
-    //             'FilePathList': temp1
-    //         }
-    //         let jsonStrigyfimodel = JSON.stringify(UploadModel)
-    //         console.log('datafg', jsonStrigyfimodel)
-    //         uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
-    //             .then((res) => {
-    //                 console.log('UploadfileSrver', res?.data)
-    //                 if (res?.data.responseType === 'Success') {
-    //                     // navigation.navigate('MyStuff');
-    //                     // cleremodel();
-    //                 }
-    //             });
-    //     }
-    // }
     const OpenFullImage = (img) => {
         let Images = []
         if (img !== null) {
@@ -1000,7 +1052,8 @@ const AddNew = ({ route }) => {
                         // console.log("rep", rep)
                         // let savestring = 'QRCode saved to ' + rep ;
                         // CameraRoll.save(file_path, 'photo')
-                        ToastAndroid.show("QRCode saved", ToastAndroid.LONG);
+                        // ToastAndroid.show("QRCode saved", ToastAndroid.LONG);
+                        "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG);
                         // alert(JSON.stringify(rep));
                     })
                     .catch((error) => {
@@ -1029,27 +1082,36 @@ const AddNew = ({ route }) => {
     }
     return (
         <SafeAreaView style={MainStyle.safeAreaView}>
-            <Loader visible={viewLoading} />
-            <ScrollView>
-                <View>
-                    <View style={styles.header}>
-                        <Ripple
-                            style={styles.backarrow}
-                            onPress={backButtonClick}>
-                            <AntDesign name="arrowleft" size={21} color={Color.black} />
-                        </Ripple>
-                        <View style={styles.icontext}>
-                            {ProductID !== null && ProductID !== undefined && ProductID !== '' ?
-                                <Text style={styles.headertext}>Update to My Wallet</Text>
-                                : <Text style={styles.headertext}>Save to My Wallet</Text>
-                            }
-                        </View>
-                        <View style={styles.searchicons}>
-                            <TouchableOpacity></TouchableOpacity>
-                        </View>
-                    </View>
+            <KeyboardAwareScrollView
+                keyboardShouldPersistTaps={'handled'}
+                contentContainerStyle={{ paddingBottom: getBottomSpace() }}>
+                <View style={styles.profileContainer}></View>
+                <Loader visible={viewLoading} />
+                <ScrollView>
                     <View>
-                        <View >
+                        <View style={styles.header}>
+                            <Ripple
+                                style={styles.backarrow}
+                                onPress={backButtonClick}>
+                                <AntDesign name="arrowleft" size={21} color={Color.black} />
+                            </Ripple>
+                            <View style={styles.icontext}>
+                                {Content?.length > 0 || UrlName?.length > 0 ?
+                                    ProductID !== null && ProductID !== undefined && ProductID !== '' ?
+                                        <Text style={styles.headertext}>Update Qr Code</Text>
+                                        : <Text style={styles.headertext}>Save Qr Code</Text>
+                                    :
+                                    ProductID !== null && ProductID !== undefined && ProductID !== '' ?
+                                        <Text style={styles.headertext}>Update to My Wallet</Text>
+                                        : <Text style={styles.headertext}>Save to My Wallet</Text>
+                                }
+                            </View>
+                            <View style={styles.searchicons}>
+                                <TouchableOpacity></TouchableOpacity>
+                            </View>
+                        </View>
+                        <View>
+
                             <View style={styles.subcontainer}>
                                 <View style={styles.addimagecontainer}>
                                     <Ripple
@@ -1074,6 +1136,7 @@ const AddNew = ({ route }) => {
                                         {
                                             StuffImage.length > 0 ?
                                                 StuffImage.map((item, i) => {
+                                                    // console.log("PraveenItem=>",item)
                                                     return <View style={styles.slide1} key={i}>
                                                         {ProductID !== null && ProductID !== undefined && ProductID !== "" ?
                                                             <Ripple rippleContainerBorderRadius={100} style={styles.imgdeletebtn} onPress={() => {
@@ -1089,11 +1152,13 @@ const AddNew = ({ route }) => {
                                                         <TouchableOpacity onPress={() => { OpenFullImage(StuffImage) }}>
                                                             {item.filePath !== null && item.filePath !== undefined && item.filePath !== "" ?
                                                                 <Image
+                                                                    resizeMode='contain'
                                                                     source={{ uri: config.contentUrl.concat("", item.filePath) }}
                                                                     style={styles.dealImage}
                                                                 />
                                                                 : <Image
-                                                                    source={{ uri: Platform.OS === 'ios' ? item.sourceURL : item.path }}
+                                                                    resizeMode='contain'
+                                                                    source={{ uri: Platform.OS === 'ios' ? item.sourceURL ? item.sourceURL : item.path : item.path }}
                                                                     style={styles.dealImage}
                                                                 />
                                                             }
@@ -1113,6 +1178,7 @@ const AddNew = ({ route }) => {
                                                 })
                                                 : <>
                                                     <Image
+                                                        resizeMode='contain'
                                                         source={require("../assets/Images/noproduct.jpg")}
                                                         style={styles.dealImage}
                                                     />
@@ -1123,12 +1189,20 @@ const AddNew = ({ route }) => {
                                 </View>
                             </View>
                             {StuffImageError.length > 0 && <Text style={styles.errorText}>{StuffImageError}</Text>}
-
-                            <View style={styles.ColInput}>
-                                <Text style={styles.labelInput}>Name</Text>
-                                <View style={styles.center}>
-                                    {/* <View style={styles.rowtextinput}> */}
-                                    {ProductID !== null && ProductID !== undefined && ProductID !== '' ?
+                            <View style={styles.maincontentcontainer}>
+                                <View style={styles.inputrow}>
+                                    <View style={styles.ColInput}>
+                                        <Text style={styles.labelInput}>Name</Text>
+                                        <View style={styles.center}>
+                                            {/* <View style={styles.rowtextinput}> */}
+                                            <TextInput
+                                                value={StuffName}
+                                                onChangeText={(e) => { OnchangStuffName(e) }}
+                                                placeholder={Content?.length > 0 || UrlName?.length > 0 ? "Enter QR Code Name" : "Enter Product Name"}
+                                                style={styles.categorytextbox1}
+                                                maxLength={30}
+                                            />
+                                            {/* {ProductID !== null && ProductID !== undefined && ProductID !== '' ?
                                         <View style={styles.rowtextinput}>
                                             <TextInput
                                                 value={StuffName}
@@ -1156,456 +1230,646 @@ const AddNew = ({ route }) => {
                                             style={styles.categorytextbox1}
                                             maxLength={30}
                                         />
-                                    }
+                                    } */}
 
-                                    {/* </View> */}
-                                </View>
-                                <Text style={{ ...numberoftext,right:10}}>{StuffName.length}/30</Text>
-                            </View>
-                            {StuffNameError.length > 0 && <Text style={styles.errorText}>{StuffNameError}</Text>}
-                            <View style={styles.ColInput}>
-                                <Text style={styles.labelInput}>Category</Text>
-                                <View style={styles.center}>
-                                    <View style={styles.rowtextinput}>
-                                        {
-                                            (CItem != null && CItem != undefined && CItem != "") ?
-                                                <TextInput
-                                                    editable={false}
-                                                    value={CItem?.name + "/" + Subitem?.name}
-                                                    placeholder="Select Category"
-                                                    style={styles.categorytextbox}
-                                                />
-                                                : <TextInput
-                                                    editable={false}
-                                                    placeholder="Select Category"
-                                                    style={styles.categorytextbox}
-                                                />
-                                        }
-                                        <TouchableOpacity style={styles.categoryIcon}
-                                            onPress={() => {
-                                                navigation.navigate('MyStuffcategory', { "pageName": "AddNew" });
-                                            }}
-                                        >
-                                            <AntDesign name="copy1" size={20} color="white" />
-                                        </TouchableOpacity>
+                                            {/* </View> */}
+                                        </View>
+                                        <View style={StuffNameError.length > 0 ? { flexDirection: 'row', justifyContent: 'space-between' } : <></>}>
+                                            {StuffNameError.length > 0 && <Text style={styles.errorText}>{StuffNameError}</Text>}
+                                            <Text style={{ ...numberoftext, right: 10 }}>{StuffName?.length ? StuffName?.length : 0}/30</Text>
+                                        </View>
                                     </View>
-                                    {/* </>} */}
-                                </View>
-                            </View>
-                            <View style={styles.ColInput}>
-                                <Text style={styles.labelInput}>Remark</Text>
 
-                                <View style={styles.textArea}>
-                                    <TextInput
-                                        multiline={true}
-                                        numberOfLines={4}
-                                        value={StuffRemark}
-                                        onChangeText={(e) => { onchangeStuffRemark(e) }}
-                                        style={[styles.iosheight,{ textAlignVertical: 'top' }]}
-                                        underlineColorAndroid="transparent"
-                                        placeholder="Enter Text Here..."
-                                        placeholderTextColor="grey"
-                                        maxLength={600}
-                                    />
-                                    <Text style={{...numberoftext}}>{StuffRemark.length}/600</Text>
-                                </View>
-                            </View>
-                            <View style={styles.ColInput}>
-                                <Text style={styles.labelInput}>Price and Warranty</Text>
-                                <List.Accordion
-                                    style={styles.Textbox}
-                                    titleStyle={styles.MainTitle}
-                                    title="Price and Warranty"
-                                >
-                                    <View style={styles.listextboxcontainer}>
-                                        <View style={styles.textboxrow}>
-                                            <View style={styles.listtextboxcontainer}>
-                                                <TextInput
-                                                    placeholder="0.00"
-                                                    style={styles.listtextbox}
-                                                    value={StuffPrice}
-                                                    onChangeText={(e) => { OnchangStuffPrice(e) }}
-                                                    keyboardType='numeric'
-
-                                                />
+                                    <View style={{ paddingHorizontal: mobileView ? 0 : 10, }}></View>
+                                    <View style={styles.ColInput}>
+                                        <Text style={styles.labelInput}>Category</Text>
+                                        <View style={styles.center}>
+                                            <View style={styles.rowtextinput}>
+                                                {
+                                                    (CItem != null && CItem != undefined && CItem != "") ?
+                                                        <TextInput
+                                                            editable={false}
+                                                            value={CItem?.name + "/" + Subitem?.name}
+                                                            placeholder="Select Category"
+                                                            style={styles.categorytextbox}
+                                                        />
+                                                        : <TextInput
+                                                            editable={false}
+                                                            placeholder="Select Category"
+                                                            style={styles.categorytextbox}
+                                                        />
+                                                }
+                                                <TouchableOpacity style={styles.categoryIcon}
+                                                    onPress={() => {
+                                                        navigation.push('MyStuffcategory', { "pageName": "AddNew" });
+                                                    }}
+                                                >
+                                                    <AntDesign name="copy1" size={20} color="white" />
+                                                </TouchableOpacity>
                                             </View>
-                                            <View style={styles.listtextboxcontainer}>
+                                            {/* </>} */}
+                                        </View>
+                                    </View>
+                                </View>
+                                {Content?.length > 0 || UrlName?.length > 0 ?
+                                    <View style={styles.ColInput}>
+                                        <Text style={styles.labelInput}>QR code content</Text>
+                                        <View style={styles.textArea}>
+                                            <TextInput
+                                                multiline={true}
+                                                numberOfLines={3}
+                                                value={Content}
+                                                editable={false}
+                                                placeholder="Enter QR code content"
+                                                style={[styles.iosheight, { textAlignVertical: 'top' }]}
+                                            />
+                                        </View>
+                                    </View>
+                                    : <></>}
+                                <View style={styles.ColInput}>
+                                    <Text style={styles.labelInput}>Remark</Text>
+
+                                    <View style={styles.textArea}>
+                                        <TextInput
+                                            multiline={true}
+                                            numberOfLines={4}
+                                            value={StuffRemark}
+                                            onChangeText={(e) => { onchangeStuffRemark(e) }}
+                                            style={[styles.iosheight, { textAlignVertical: 'top' }]}
+                                            underlineColorAndroid="transparent"
+                                            placeholder="Enter Text Here..."
+                                            placeholderTextColor="grey"
+                                            maxLength={600}
+                                        />
+                                        <Text style={{ ...numberoftext }}>{StuffRemark.length}/600</Text>
+                                    </View>
+                                </View>
+                                {Content?.length > 0 || UrlName?.length > 0 ?
+                                    <View style={styles.ColInput}>
+                                        <Text style={styles.labelInput}>Added Date</Text>
+                                        <Pressable onPress={openDatePicker2}>
+                                            <View style={styles.center}>
+                                                <View style={styles.Textbox1}>
+                                                    <TextInput editable={false} value={AddedDate} />
+                                                    <View style={{ flexDirection: 'row' }}>
+                                                        {AddedDate !== 'Select date' ?
+                                                            <Ripple
+                                                                rippleColor={Color.gray}
+                                                                rippleSize={200}
+                                                                rippleContainerBorderRadius={50}
+                                                                style={styles.cancelButton}
+                                                                onPress={() => { setfinalAddedDate(moment(new Date("0001-01-01 00:00:00")).format("YYYY-MM-DD")), setAddedDate('Select date') }}
+                                                            >
+                                                                <AntDesign name="close" size={15} color={Color.red} />
+                                                            </Ripple>
+                                                            : <></>}
+                                                        <Ripple
+                                                            rippleColor={Color.gray}
+                                                            rippleSize={200}
+                                                            style={styles.calendarbtn}
+                                                            rippleContainerBorderRadius={50}
+                                                            onPress={openDatePicker2}>
+                                                            <AntDesign name="calendar" size={19} color={Color.white} />
+                                                        </Ripple>
+                                                    </View>
+                                                </View>
+                                            </View>
+                                        </Pressable>
+                                        <DateTimePickerModal
+                                            date={finalAddedDate === "0001-01-01" ? new Date() : new Date(finalAddedDate)}
+                                            isVisible={showDatePicker2}
+                                            // maximumDate={new Date()}
+                                            mode="date"
+                                            onCancel={onCancel}
+                                            // format="DD-MM-YYYY"
+                                            onConfirm={onConfirmAddedDate}
+                                        />
+                                    </View>
+                                    :
+                                    <View style={styles.ColInput}>
+                                        <Text style={styles.labelInput}>Price and Warranty</Text>
+                                        <List.Accordion
+                                            style={styles.Textbox}
+                                            titleStyle={styles.MainTitle}
+                                            title="Price and Warranty"
+                                        >
+                                            <View style={styles.listextboxcontainer}>
+                                                <View style={styles.textboxrow}>
+                                                    <View style={styles.listtextboxcontainer}>
+                                                        <TextInput
+                                                            placeholder="Enter Price"
+                                                            style={styles.listtextbox}
+                                                            value={StuffPrice}
+                                                            onChangeText={(e) => { OnchangStuffPrice(e) }}
+                                                            keyboardType='numeric'
+
+                                                        />
+                                                    </View>
+                                                    <View style={styles.listtextboxcontainer}>
+                                                        <Dropdown
+                                                            containerStyle={{
+                                                                ...Shadow,
+                                                                overflow: 'hidden',
+                                                                borderRadius: 10,
+                                                            }}
+                                                            style={styles.dropdowntextbox}
+                                                            placeholderStyle={styles.placeholderStyle}
+                                                            selectedTextStyle={styles.selectedTextStyle}
+                                                            itemTextStyle={styles.itemTextStyle}
+                                                            iconStyle={styles.iconStyle}
+                                                            data={StuffCurrencyList}
+                                                            search={false}
+                                                            maxHeight={170}
+                                                            labelField="text"
+                                                            valueField="value"
+                                                            placeholder={!isFocus ? 'Select item' : '...'}
+                                                            searchPlaceholder="Search..."
+                                                            value={StuffCurrencyID}
+                                                            onFocus={() => setIsFocus(true)}
+                                                            onBlur={() => setIsFocus(false)}
+                                                            onChange={item => {
+                                                                console.log("valueitem=>", item)
+                                                                setStuffCurrencyIDError('')
+                                                                setStuffCurrencyID(item.value);
+                                                                setIsFocus(false);
+                                                            }}
+                                                        />
+                                                    </View>
+                                                </View>
+                                                {StuffPriceError.length > 0 && <Text style={styles.errorText}>{StuffPriceError}</Text>}
+                                                {StuffCurrencyError.length > 0 && <Text style={styles.errorText}>{StuffCurrencyError}</Text>}
+                                                <View style={styles.textboxrow}>
+                                                    <View style={styles.listtextboxcontainer}>
+                                                        <Text style={styles.textboxlabel}>Purchase Date</Text>
+                                                        <Pressable onPress={openDatePicker}>
+                                                            <View style={styles.listtextbox}>
+                                                                <TextInput editable={false} value={StuffPurchaseDate} />
+                                                                <View style={{ flexDirection: 'row' }}>
+                                                                    {StuffPurchaseDate !== 'Select date' ?
+                                                                        <Ripple
+                                                                            rippleColor={Color.gray}
+                                                                            rippleSize={200}
+                                                                            rippleContainerBorderRadius={50}
+                                                                            style={styles.cancelButton}
+                                                                            onPress={() => { setFinalStuffPurchaseDate(moment(new Date("0001-01-01 00:00:00")).format("YYYY-MM-DD")), setStuffPurchaseDate('Select date') }}
+                                                                        >
+                                                                            <AntDesign name="close" size={15} color={Color.red} />
+                                                                        </Ripple>
+                                                                        : <></>}
+                                                                    <Ripple
+                                                                        rippleColor={Color.gray}
+                                                                        rippleSize={200}
+                                                                        style={styles.calendarbtn}
+                                                                        rippleContainerBorderRadius={50}
+                                                                        onPress={openDatePicker}>
+                                                                        <AntDesign name="calendar" size={15} color={Color.white} />
+                                                                    </Ripple>
+                                                                </View>
+                                                            </View>
+                                                        </Pressable>
+                                                        <DateTimePickerModal
+                                                            date={finalStuffPurchaseDate === "0001-01-01" ? new Date() : new Date(finalStuffPurchaseDate)}
+                                                            isVisible={showDatePicker}
+                                                            mode="date"
+                                                            onCancel={onCancel}
+                                                            onConfirm={onConfirmStuffPurchase}
+                                                        />
+                                                    </View>
+                                                    <View style={styles.listtextboxcontainer}>
+                                                        <Text style={styles.textboxlabel}>Warranty Expiry</Text>
+                                                        <Pressable onPress={openDatePicker1}>
+                                                            <View style={styles.listtextbox}>
+                                                                <TextInput editable={false} value={StuffExpiryDate} />
+                                                                <View style={{ flexDirection: 'row' }}>
+                                                                    {StuffExpiryDate !== 'Select date' ?
+                                                                        <Ripple
+                                                                            rippleColor={Color.gray}
+                                                                            rippleSize={200}
+                                                                            rippleContainerBorderRadius={50}
+                                                                            style={styles.cancelButton}
+                                                                            onPress={() => { setFinalStuffExpiryDate(moment(new Date("0001-01-01 00:00:00")).format("YYYY-MM-DD")), setStuffExpiryDate('Select date') }}
+                                                                        >
+                                                                            <AntDesign name="close" size={15} color={Color.red} />
+                                                                        </Ripple>
+                                                                        : <></>}
+                                                                    <Ripple
+                                                                        rippleColor={Color.gray}
+                                                                        rippleSize={200}
+                                                                        rippleContainerBorderRadius={50}
+                                                                        style={styles.calendarbtn}
+                                                                        onPress={openDatePicker1}>
+                                                                        <AntDesign name="calendar" size={15} color={Color.white} />
+                                                                    </Ripple>
+                                                                </View>
+                                                            </View>
+                                                        </Pressable>
+                                                        <DateTimePickerModal
+                                                            date={finalStuffExpiryDate === "0001-01-01" ? new Date() : new Date(finalStuffExpiryDate)}
+                                                            isVisible={showDatePicker1}
+                                                            mode="date"
+                                                            onCancel={onCancel1}
+                                                            onConfirm={onConfirmExpiryDate}
+                                                        />
+                                                    </View>
+                                                    {WarentyExpairyIDError.length > 0 && <Text style={styles.errorText}>{WarentyExpairyIDError}</Text>}
+                                                </View>
+
+
+                                            </View>
+                                        </List.Accordion>
+                                    </View>
+                                }
+                                {/* {
+                                    StuffExpiryDate !== "Select date" && (
+                                       
+                                    )} */}
+                                <View style={styles.checkboxcontainer}>
+                                    <Checkbox.Android
+                                        status={toggleCheckBox ? 'checked' : 'unchecked'}
+                                        onPress={() => { setMultidates([]); setWarentyExpairyID(""); setToggleCheckBox(!toggleCheckBox) }}
+                                        color={Color.pink}
+                                    />
+                                    <Text style={styles.labelInput}>Notification</Text>
+                                </View>
+                                {
+                                    toggleCheckBox && (
+                                        <View style={styles.textboxrow}>
+                                            <View style={{ width: '100%' }}>
                                                 <Dropdown
+                                                    containerStyle={{
+                                                        ...Shadow,
+                                                        overflow: 'hidden',
+                                                        borderRadius: 10,
+                                                    }}
                                                     style={styles.dropdowntextbox}
                                                     placeholderStyle={styles.placeholderStyle}
                                                     selectedTextStyle={styles.selectedTextStyle}
-                                                    inputSearchStyle={styles.inputSearchStyle}
+                                                    itemTextStyle={styles.itemTextStyle}
                                                     iconStyle={styles.iconStyle}
-                                                    data={StuffCurrencyList}
+                                                    data={WarentyExpairyList}
                                                     search={false}
                                                     maxHeight={170}
                                                     labelField="text"
                                                     valueField="value"
                                                     placeholder={!isFocus ? 'Select item' : '...'}
                                                     searchPlaceholder="Search..."
-                                                    value={StuffCurrencyID}
+                                                    value={WarentyExpairyID}
                                                     onFocus={() => setIsFocus(true)}
                                                     onBlur={() => setIsFocus(false)}
                                                     onChange={item => {
                                                         console.log("valueitem=>", item)
-                                                        setStuffCurrencyIDError('')
-                                                        setStuffCurrencyID(item.value);
+                                                        // setMultidates([]);
+                                                        setWarentyExpairyID(item.value);
                                                         setIsFocus(false);
+                                                        if (item?.value === "custom") {
+                                                            setshowMultiDate(true)
+                                                        }
+                                                        else {
+                                                            setMultidates([])
+                                                        }
                                                     }}
                                                 />
-                                            </View>
-                                        </View>
-                                        {StuffPriceError.length > 0 && <Text style={styles.errorText}>{StuffPriceError}</Text>}
-                                        {StuffCurrencyError.length > 0 && <Text style={styles.errorText}>{StuffCurrencyError}</Text>}
-                                        <View style={styles.textboxrow}>
-                                            <View style={styles.listtextboxcontainer}>
-                                                <Text style={styles.textboxlabel}>Purchase Date</Text>
-                                                <Pressable onPress={openDatePicker}>
-                                                    <View style={styles.listtextbox}>
-                                                        <TextInput editable={false} value={StuffPurchaseDate} />
-                                                        <Ripple
-                                                            rippleColor={Color.gray}
-                                                            rippleSize={200}
-                                                            style={styles.calendarbtn}
-                                                            rippleContainerBorderRadius={50}
-                                                            onPress={openDatePicker}>
-                                                            <AntDesign name="calendar" size={15} color={Color.white} />
-                                                        </Ripple>
-                                                    </View>
-                                                </Pressable>
-                                                <DateTimePickerModal
-                                                    date={new Date(finalStuffPurchaseDate)}
-                                                    isVisible={showDatePicker}
-                                                    maximumDate={new Date()}
-                                                    mode="date"
-                                                    onCancel={onCancel}
-                                                    // format="DD-MM-YYYY"
-                                                    onConfirm={onConfirmStuffPurchase}
+                                                {/* <View style={styles.WarentyExpairycontainer}>
+                                                    {
+                                                        WarentyExpairyID === "custom" && Multidates.length > 0 && (
+                                                            Multidates.map((item1, index) => {
+                                                                return (index + 1 === Multidates.length) ?
+                                                                    <Text style={styles.labelInput2} key={index}>{moment(item1).format("DD-MM-YYYY")}</Text>
+                                                                    : <Text style={styles.labelInput2} key={index}>{moment(item1).format("DD-MM-YYYY")},</Text>
+
+                                                            })
+                                                        )
+                                                    }
+                                                </View> */}
+
+
+                                                <DatePickerModal
+                                                    //locale="en"
+                                                    mode="multiple"
+                                                    visible={showMultiDate}
+                                                    onDismiss={onCancelMultidate}
+                                                    dates={Multidates}
+                                                    onConfirm={onConfirmMultiDate}
+                                                    label="Pick A Notification Date"
                                                 />
                                             </View>
-                                            <View style={styles.listtextboxcontainer}>
-                                                <Text style={styles.textboxlabel}>Warranty Expiry Date</Text>
-                                                <Pressable onPress={openDatePicker1}>
-                                                    <View style={styles.listtextbox}>
-                                                        <TextInput editable={false} value={StuffExpiryDate} />
-                                                        <Ripple
-                                                            rippleColor={Color.gray}
-                                                            rippleSize={200}
-                                                            rippleContainerBorderRadius={50}
-                                                            style={styles.calendarbtn}
-                                                            onPress={openDatePicker1}>
-                                                            <AntDesign name="calendar" size={15} color={Color.white} />
-                                                        </Ripple>
-                                                    </View>
-                                                </Pressable>
-                                                <DateTimePickerModal
-                                                    date={new Date(finalStuffExpiryDate)}
-                                                    isVisible={showDatePicker1}
-                                                    minimumDate={new Date(finalStuffExpiryDate)}
-                                                    mode="date"
-                                                    onCancel={onCancel1}
-                                                    // format="DD-MM-YYYY"
-                                                    onConfirm={onConfirmExpiryDate}
-                                                />
-                                            </View>
-
                                         </View>
-                                    </View>
-                                </List.Accordion>
-                            </View>
-                            <View style={styles.ColInput}>
-                                <Text style={styles.labelInput}>Attach Files</Text>
-                                <View style={styles.center}>
-                                    <View style={styles.Textbox3}>
+                                    )
+                                }
+                                <View style={styles.ColInput}>
+                                    <Text style={styles.labelInput}>Attach Files</Text>
+                                    <View style={styles.center}>
+                                        <View style={styles.Textbox3}>
 
-                                        <Text style={styles.labelInput}>Upload File</Text>
-                                        <View style={styles.filerow}>
-                                            <Ripple
-                                                rippleColor={Color.gray}
-                                                rippleSize={200}
-                                                rippleContainerBorderRadius={50}
-                                                onPress={(e) => { choosePdfFileFromLibrary() }}
-                                                style={styles.ripple}>
-                                                <AntDesign name="filetext1" size={19} color={Color.white} />
-                                            </Ripple>
-                                            <Ripple
-                                                rippleColor={Color.gray}
-                                                rippleSize={200}
-                                                rippleContainerBorderRadius={50}
-                                                onPress={(e) => { takePhotoFromCameraUpload() }}
-                                                style={styles.ripple}>
-                                                <MaterialCommunityIcons name="camera" size={19} color={Color.white} />
-                                            </Ripple>
+                                            <Text style={styles.UploadFileStyle}>Upload File</Text>
+                                            <View style={styles.filerow}>
+                                                <Ripple
+                                                    rippleColor={Color.gray}
+                                                    rippleSize={200}
+                                                    rippleContainerBorderRadius={50}
+                                                    onPress={(e) => { choosePdfFileFromLibrary() }}
+                                                    style={styles.ripple}>
+                                                    <AntDesign name="filetext1" size={19} color={Color.white} />
+                                                </Ripple>
+                                                <Ripple
+                                                    rippleColor={Color.gray}
+                                                    rippleSize={200}
+                                                    rippleContainerBorderRadius={50}
+                                                    onPress={(e) => { takePhotoFromCameraUpload() }}
+                                                    style={styles.ripple}>
+                                                    <MaterialCommunityIcons name="camera" size={19} color={Color.white} />
+                                                </Ripple>
+                                            </View>
                                         </View>
                                     </View>
                                 </View>
-                            </View>
-                            {/* {(StuffFileUploadImage.length > 0 || StuffFileUploadPdf.length > 0) ? */}
-                            {StuffFileUploadImage.length > 0 ?
-                                <View style={styles.filestextbox}>
-                                    <View style={styles.subcontainer}>
-                                        <Swiper
-                                            style={styles.wrapper2}
-                                            index={0}
-                                            showsPagination={true}
-                                            activeDotColor="#FFC833"
-                                            automaticallyAdjustContentInsets={true}
-                                            scrollsToTop={true}
-                                            dotStyle={{
-                                                borderRadius: 15,
-                                                marginHorizontal: 15,
-                                                padding: 0,
-                                                margin: 0,
-                                            }}>
-                                            {
-                                                StuffFileUploadImage.map((item, i) => (
-                                                    // console.log("Item456=>", item),
-                                                    <View style={styles.docslide1} key={i}>
-                                                        {ProductID !== null && ProductID !== undefined && ProductID !== "" ?
-                                                            <Ripple rippleContainerBorderRadius={100} onPress={() => { DeleteFileUplodImage(item, i) }} style={styles.docslide1deletebtn}>
-                                                                <FontAwesome name="trash" size={20} color={Color.red} />
-                                                            </Ripple>
-                                                            : <Ripple rippleContainerBorderRadius={100} onPress={() => { RemoveFileUplodImage(i) }} style={styles.docslide1deletebtn}>
-                                                                <FontAwesome name="trash" size={20} color={Color.red} />
-                                                            </Ripple>}
-                                                        {
-                                                            (item.type === "application/pdf" || item.fileExtension === ".pdf") ?
+                                {/* {(StuffFileUploadImage.length > 0 || StuffFileUploadPdf.length > 0) ? */}
+                                {StuffFileUploadImage.length > 0 ?
+                                    <View style={styles.filestextbox}>
+                                        <View style={styles.subcontainer}>
+                                            <Swiper
+                                                style={styles.wrapper2}
+                                                index={0}
+                                                showsPagination={true}
+                                                activeDotColor="#FFC833"
+                                                automaticallyAdjustContentInsets={true}
+                                                scrollsToTop={true}
+                                                dotStyle={{
+                                                    borderRadius: 15,
+                                                    marginHorizontal: 15,
+                                                    padding: 0,
+                                                    margin: 0,
+                                                }}>
+                                                {
+                                                    StuffFileUploadImage.map((item, i) => (
+                                                        // console.log("Item456=>", item),
+                                                        (item.type === "application/pdf" || item.fileExtension === ".pdf") ?
+
+                                                            <View style={styles.docslide1PDF} key={i}>
+                                                                {ProductID !== null && ProductID !== undefined && ProductID !== "" ?
+                                                                    <Ripple rippleContainerBorderRadius={100} onPress={() => { DeleteFileUplodImage(item, i) }} style={styles.docslide1deletebtn}>
+                                                                        <FontAwesome name="trash" size={20} color={Color.red} />
+                                                                    </Ripple>
+                                                                    : <Ripple rippleContainerBorderRadius={100} onPress={() => { RemoveFileUplodImage(i) }} style={styles.docslide1deletebtn}>
+                                                                        <FontAwesome name="trash" size={20} color={Color.red} />
+                                                                    </Ripple>}
                                                                 <Image
                                                                     source={require('../assets/Images/pdf.png')}
                                                                     style={styles.ProductImage}
                                                                 />
-                                                                : item.filePath !== null && item.filePath !== undefined && item.filePath !== "" ?
+                                                            </View>
+                                                            :
+                                                            <View style={styles.docslide1} key={i}>
+                                                                {ProductID !== null && ProductID !== undefined && ProductID !== "" ?
+                                                                    <Ripple rippleContainerBorderRadius={100} onPress={() => { DeleteFileUplodImage(item, i) }} style={styles.docslide1deletebtn}>
+                                                                        <FontAwesome name="trash" size={20} color={Color.red} />
+                                                                    </Ripple>
+                                                                    : <Ripple rippleContainerBorderRadius={100} onPress={() => { RemoveFileUplodImage(i) }} style={styles.docslide1deletebtn}>
+                                                                        <FontAwesome name="trash" size={20} color={Color.red} />
+                                                                    </Ripple>}
+                                                                {item.filePath !== null && item.filePath !== undefined && item.filePath !== "" ?
                                                                     <Image
+                                                                        resizeMode='contain'
                                                                         source={{ uri: config.contentUrl.concat("", item.filePath) }}
                                                                         style={styles.dealImage}
                                                                     />
                                                                     : <Image
-                                                                        source={{ uri: Platform.OS === 'ios' ? item.sourceURL : item.path }}
+                                                                        resizeMode='contain'
+                                                                        source={{ uri: Platform.OS === 'ios' ? item.sourceURL ? item.sourceURL : item.path : item.path }}
                                                                         style={styles.dealImage}
                                                                     />
-                                                        }
-                                                        {/* <Image
-                                                            source={{ uri: Platform.OS === 'ios' ? item.sourceURL : item.path }}
-                                                            style={styles.ProductImage}
-                                                        /> */}
-                                                    </View>
+                                                                }
+                                                            </View>
+                                                    ))
+                                                }
+                                            </Swiper>
 
-                                                    //         <View style={styles.docslide1} key={i}>
-                                                    //             {ProductID !== null && ProductID !== undefined && ProductID !== "" ?
-                                                    //                 <Ripple rippleContainerBorderRadius={100} onPress={() => { DeleteFileUplodFile(item, i) }} style={styles.docslide1deletebtn}>
-                                                    //                     <FontAwesome name="trash" size={20} color={Color.red} />
-                                                    //                 </Ripple>
-                                                    //                 : <Ripple rippleContainerBorderRadius={100} onPress={() => { RemoveFileUplodFile(i) }} style={styles.docslide1deletebtn}>
-                                                    //                     <FontAwesome name="trash" size={20} color={Color.red} />
-                                                    //                 </Ripple>}
-                                                    //             <Image
-                                                    //                 source={require('../assets/Images/pdf.png')}
-                                                    //                 style={styles.ProductImage}
-                                                    //             />
-                                                    //         </View>
-                                                ))
-                                            }
-                                            {/* {
-                                                StuffFileUploadPdf.map((item, i) => (
-                                                    <View style={styles.docslide1} key={i}>
-                                                        {ProductID !== null && ProductID !== undefined && ProductID !== "" ?
-                                                            <Ripple rippleContainerBorderRadius={100} onPress={() => { DeleteFileUplodFile(item, i) }} style={styles.docslide1deletebtn}>
-                                                                <FontAwesome name="trash" size={20} color={Color.red} />
-                                                            </Ripple>
-                                                            : <Ripple rippleContainerBorderRadius={100} onPress={() => { RemoveFileUplodFile(i) }} style={styles.docslide1deletebtn}>
-                                                                <FontAwesome name="trash" size={20} color={Color.red} />
-                                                            </Ripple>}
-                                                        <Image
-                                                            source={require('../assets/Images/pdf.png')}
-                                                            style={styles.ProductImage}
-                                                        />
-                                                    </View>
-                                                ))
-                                            } */}
-                                        </Swiper>
-
+                                        </View>
                                     </View>
+                                    : <></>}
+                                <View style={styles.subcontainer}>
+                                    {ProductID !== null && ProductID !== undefined && ProductID !== '' ?
+                                        <View style={styles.buttonContainer}>
+                                            <RightIconButton
+                                                title={'Set Alarm'}
+                                                color={Color.white}
+                                                backgroundColor={Color.themepink}
+                                                icon={'clockcircle'}
+                                                onPress={() => { GoAddMyReminder(ProductID, CItem, Subitem) }}
+                                            />
+                                        </View>
+                                        : <></>
+                                    }
                                 </View>
-                                : <></>}
-                            <View style={styles.subcontainer}>
-                                {ProductID !== null && ProductID !== undefined && ProductID !== '' ?
-                                    <View style={styles.buttonContainer}>
-                                        <RightIconButton
-                                            title={'Set Alarm'}
-                                            color={Color.white}
-                                            backgroundColor={Color.themepink}
-                                            icon={'clockcircle'}
-                                            onPress={() => { GoAddMyReminder(ProductID, CItem, Subitem) }}
-                                        />
-                                    </View>
-                                    : <></>
-                                }
-                            </View>
-                            <View style={styles.btnrow}>
-                                {ProductID !== null && ProductID !== undefined && ProductID !== '' ?
+                                <View style={styles.btnrow}>
+                                    {ProductID !== null && ProductID !== undefined && ProductID !== '' ?
+                                        <View style={styles.buttonContainer3}>
+                                            <LeftIconButton
+                                                showLoader={viewLoading}
+                                                title={'Update'}
+                                                color={Color.white}
+                                                backgroundColor={Color.themeColor}
+                                                onPress={() => { Update(ProductID) }}
+                                            />
+                                        </View>
+                                        : <><View style={styles.buttonContainer3}>
+                                            <LeftIconButton
+                                                showLoader={viewLoading}
+                                                title={'Save'}
+                                                color={Color.white}
+                                                backgroundColor={Color.themeColor}
+                                                onPress={Submit}
+                                            />
+                                        </View></>
+                                    }
                                     <View style={styles.buttonContainer3}>
                                         <LeftIconButton
-                                            showLoader={viewLoading}
-                                            title={'Update'}
-                                            color={Color.white}
-                                            backgroundColor={Color.themeColor}
-                                            onPress={() => { Update(ProductID) }}
+                                            showLoader={false}
+                                            title={'Discard'}
+                                            // onPress={() => {
+                                            //     navigation.push('MyStuff', {});
+                                            // }}
+                                            onPress={backButtonClick}
+                                            color={Color.themeColor}
+                                            backgroundColor={Color.white}
                                         />
                                     </View>
-                                    : <><View style={styles.buttonContainer3}>
-                                        <LeftIconButton
-                                            showLoader={viewLoading}
-                                            title={'SAVE'}
-                                            color={Color.white}
-                                            backgroundColor={Color.themeColor}
-                                            onPress={Submit}
-                                        />
-                                    </View></>
-                                }
-                                <View style={styles.buttonContainer3}>
-                                    <LeftIconButton
-                                        showLoader={false}
-                                        title={'Discard'}
-                                        // onPress={() => {
-                                        //     navigation.navigate('MyStuff', {});
-                                        // }}
-                                        onPress={backButtonClick}
-                                        color={Color.themeColor}
-                                        backgroundColor={Color.white}
-                                    />
                                 </View>
-                            </View>
 
+                            </View>
                         </View>
                     </View>
-                </View>
-            </ScrollView>
-            {/* modal */}
-            <Modal
-                visible={deletevisible}
-                onDismiss={hideModal}
-                contentContainerStyle={containerStyle}>
-                <Ripple
-                    rippleColor={Color.gray}
-                    rippleSize={200}
-                    rippleContainerBorderRadius={50}
-                    onPress={hideModal}
-                    style={styles.closebtn}>
-                    <AntDesign name="close" size={19} color={Color.white} />
-                </Ripple>
-                <View style={{ alignItems: 'center', paddingVertical: 20, }}>
-                    {/* <Image
+                    <Height height={50} />
+                </ScrollView>
+                {/* modal */}
+                <Modal
+                    visible={deletevisible}
+                    onDismiss={hideModal}
+                    contentContainerStyle={containerStyle}>
+                    <Ripple
+                        rippleColor={Color.gray}
+                        rippleSize={200}
+                        rippleContainerBorderRadius={50}
+                        onPress={hideModal}
+                        style={styles.closebtn}>
+                        <AntDesign name="close" size={19} color={Color.white} />
+                    </Ripple>
+                    <View style={{ alignItems: 'center', paddingVertical: 20, }}>
+                        {/* <Image
                         source={require('../assets/Images/qr.png')}
                         style={styles.qrcode}
                     /> */}
-                    <QRCode
-                        value={Qrcodetypedata?.codeString}
-                        size={160}
-                        getRef={(ref) => (svg = ref)}
-                    />
+                        <QRCode
+                            value={Qrcodetypedata?.codeString}
+                            size={160}
+                            getRef={(ref) => (svg = ref)}
+                        />
 
-                    <View style={styles.btnrow}>
-                        <View style={styles.modalbtn}>
-                            <LeftIconButton
-                                onPress={() => { onOpen(Qrcodetypedata?.codeString) }}
-                                title={'Open'}
-                                icon={'folderopen'}
-                                color={Color.white}
-                                backgroundColor={Color.themeblue}
-                                showLoader={viewLoading}
-                            />
-                        </View>
-                        <View style={styles.modalbtn}>
-                            <LeftIconButton
-                                onPress={() => { onDownload(Qrcodetypedata?.codeString) }}
-                                title={'Download'}
-                                icon={'download'}
-                                color={Color.white}
-                                backgroundColor={Color.themepink}
-                                showLoader={viewLoading}
-                            />
-                        </View>
-                        <View style={styles.modalbtn}>
-                            <LeftIconButton
-                                onPress={() => { onShareUrl(Qrcodetypedata?.codeString) }}
-                                title={'Share'}
-                                icon={'sharealt'}
-                                color={Color.white}
-                                backgroundColor={Color.themeColor}
-                                showLoader={viewLoading}
-                            />
+                        <View style={styles.btnrow}>
+                            <View style={styles.modalbtn}>
+                                <LeftIconButton
+                                    onPress={() => { onOpen(Qrcodetypedata?.codeString) }}
+                                    title={'Open'}
+                                    icon={'folderopen'}
+                                    color={Color.white}
+                                    backgroundColor={Color.themeblue}
+                                    showLoader={viewLoading}
+                                />
+                            </View>
+                            <View style={styles.modalbtn}>
+                                <LeftIconButton
+                                    onPress={() => { onDownload(Qrcodetypedata?.codeString) }}
+                                    title={'Download'}
+                                    icon={'download'}
+                                    color={Color.white}
+                                    backgroundColor={Color.themepink}
+                                    showLoader={viewLoading}
+                                />
+                            </View>
+                            <View style={styles.modalbtn}>
+                                <LeftIconButton
+                                    onPress={() => { onShareUrl(Qrcodetypedata?.codeString) }}
+                                    title={'Share'}
+                                    icon={'sharealt'}
+                                    color={Color.white}
+                                    backgroundColor={Color.themeColor}
+                                    showLoader={viewLoading}
+                                />
+                            </View>
                         </View>
                     </View>
-                </View>
-            </Modal>
-            {/* endmodal */}
-            {/* BottomSheet */}
-            <BottomSheet
-                visible={visible}
-                onBackButtonPress={toggle}
-                onBackdropPress={toggle}>
-                <View style={styles.bottomsheet}>
-                    <View style={{ alignItems: 'center' }}>
-                        <Text style={styles.text6}>Upload Photo</Text>
-                        {/* <Text style={styles.panelSubtitle}>Choose Your Profile Picture</Text> */}
+                </Modal>
+                {/* endmodal */}
+                {/* BottomSheet */}
+                <BottomSheet
+                    visible={visible}
+                    onBackButtonPress={toggle}
+                    onBackdropPress={toggle}>
+                    <View style={styles.bottomsheet}>
+                        <View style={{ alignItems: 'center' }}>
+                            <Text style={styles.text6}>Upload Photo</Text>
+                            {/* <Text style={styles.panelSubtitle}>Choose Your Profile Picture</Text> */}
+                        </View>
+                        <Button
+                            mode="contained"
+                            onPress={takePhotoFromCamera}
+                            color="#01337C"
+                            labelStyle={{ color: 'white', fontSize: 15 }}
+                            style={styles.button1}
+                            contentStyle={{ paddingVertical: 4 }}>
+                            Take Photo
+                        </Button>
+                        <Button
+                            mode="contained"
+                            onPress={choosePhotoFromLibrary}
+                            color="#01337C"
+                            labelStyle={{ color: 'white', fontSize: 15 }}
+                            style={styles.button1}
+                            contentStyle={{ paddingVertical: 4 }}>
+                            Choose from Library
+                        </Button>
+                        <Button
+                            mode="contained"
+                            color="#01337C"
+                            onPress={toggle}
+                            labelStyle={{ color: 'white', fontSize: 15 }}
+                            style={styles.button1}
+                            contentStyle={{ paddingVertical: 4 }}>
+                            Cancel
+                        </Button>
                     </View>
-                    <Button
-                        mode="contained"
-                        onPress={takePhotoFromCamera}
-                        color="#01337C"
-                        labelStyle={{ color: 'white', fontSize: 15 }}
-                        style={styles.button1}
-                        contentStyle={{ paddingVertical: 4 }}>
-                        Take Photo
-                    </Button>
-                    <Button
-                        mode="contained"
-                        onPress={choosePhotoFromLibrary}
-                        color="#01337C"
-                        labelStyle={{ color: 'white', fontSize: 15 }}
-                        style={styles.button1}
-                        contentStyle={{ paddingVertical: 4 }}>
-                        Choose from Library
-                    </Button>
-                    <Button
-                        mode="contained"
-                        color="#01337C"
-                        onPress={toggle}
-                        labelStyle={{ color: 'white', fontSize: 15 }}
-                        style={styles.button1}
-                        contentStyle={{ paddingVertical: 4 }}>
-                        Cancel
-                    </Button>
-                </View>
-            </BottomSheet>
-            {/* endBottomSheet */}
-        </SafeAreaView>
+                </BottomSheet>
+                {/* endBottomSheet */}
+            </KeyboardAwareScrollView>
+            <MainTabScreen active='home' />
+
+        </SafeAreaView >
     );
 };
 const styles = StyleSheet.create({
-    iosheight:{
-minHeight:Platform.OS === 'ios' ? 100 :100  },
+    itemTextStyle: {
+        color: Color.black,
+        fontSize: SIZES.font14,
+        fontFamily: 'Poppins-Regular',
+        lineHeight: 20,
+    },
+    selectedTextStyle: {
+        color: Color.black,
+        fontSize: SIZES.font14,
+        fontFamily: 'Poppins-Regular',
+        lineHeight: 20,
+    },
+    WarentyExpairycontainer: {
+        flexDirection: "row",
+        flexWrap: "wrap",
+        paddingVertical: 10
+    },
+    labelInput2: {
+        color: Color.black,
+        fontSize: SIZES.font15,
+        fontFamily: 'Poppins-Medium',
+        lineHeight: 26,
+        marginLeft: 10,
+    },
+    checkboxcontainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginVertical: 5,
+    },
+    maincontentcontainer: {
+        paddingHorizontal: 10,
+    },
+    inputrow: {
+        flexDirection: mobileView ? 'column' : 'row',
+        flex: 1,
+    },
+    iosheight: {
+        minHeight: Platform.OS === 'ios' ? 100 : 100
+    },
     docslide1: {
         height: 180,
         width: 150,
         alignSelf: 'center',
         justifyContent: 'center',
-        backgroundColor: '#fafafa',
-        borderRadius: 10,
+    },
+    docslide1PDF: {
+        height: 150,
+        width: 150,
+        alignSelf: 'center',
+        justifyContent: 'center',
     },
     filestextbox: {
-        width: '90%',
         paddingHorizontal: 10,
         marginVertical: 5,
         backgroundColor: 'white',
         borderRadius: 10,
-        alignSelf: 'center',
         justifyContent: 'space-around',
         elevation: 3,
         fontSize: 14,
         fontFamily: 'Poppins-Medium',
         paddingTop: 10,
         paddingBottom: 10,
+        marginHorizontal: 10,
     },
     slide1: {
         height: 180,
@@ -1624,11 +1888,7 @@ minHeight:Platform.OS === 'ios' ? 100 :100  },
         backgroundColor: Color.white,
         justifyContent: 'center',
         borderRadius: 100,
-        shadowColor: Color.black,
-        shadowOffset: { height: 0, width: 0 },
-        shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        elevation: Platform.OS === 'android' ? 3 : 3,
+        ...Shadow,
     },
     imgdeletebtn: {
         position: 'absolute',
@@ -1647,14 +1907,10 @@ minHeight:Platform.OS === 'ios' ? 100 :100  },
     MainTitle: {
         color: Color.black,
     },
-    center: {
-        alignItems: 'center',
-    },
     rowtextinput: {
         alignItems: 'center',
         justifyContent: 'space-between',
         flexDirection: 'row',
-        width: '95%',
     },
     addimgtext: {
         fontSize: 15,
@@ -1686,16 +1942,9 @@ minHeight:Platform.OS === 'ios' ? 100 :100  },
         height: 250,
         width: "100%",
         ...Shadow,
-        // shadowColor: Color.black,
-        // shadowOffset: { height: 0, width: 0 },
-        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        // elevation: Platform.OS === 'android' ? 3 : 3,
         marginVertical: 10,
         borderRadius: 0,
         paddingVertical: 15,
-        // alignItems: 'center',
-        // justifyContent: "center",
     },
     qrcode: {
         height: 180,
@@ -1709,8 +1958,8 @@ minHeight:Platform.OS === 'ios' ? 100 :100  },
         // width: '15%',
         height: 60,
         width: 60,
-        alignItems:'center',
-        justifyContent:'center',
+        alignItems: 'center',
+        justifyContent: 'center',
         alignItems: 'flex-end',
     },
     qrimage: {
@@ -1738,23 +1987,14 @@ minHeight:Platform.OS === 'ios' ? 100 :100  },
         color: Color.black,
     },
     categorytextbox1: {
-
-        shadowColor: Color.black,
-        shadowOffset: { height: 0, width: 0 },
-        shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        elevation: Platform.OS === 'android' ? 3 : 3,
+        ...Shadow,
         paddingHorizontal: 10,
         backgroundColor: 'white',
-        // borderTopLeftRadius: 10,
-        // borderBottomLeftRadius: 10,
         borderRadius: 10,
-
         fontSize: 14,
         fontFamily: 'Poppins-Medium',
         lineHeight: 17,
-
-        width: '95%',
+        flex: 1,
         height: 46,
         color: Color.black,
     },
@@ -1774,19 +2014,18 @@ minHeight:Platform.OS === 'ios' ? 100 :100  },
 
 
     calendarbtn: {
-        height: 28,
-        width: 28,
+        height: 35,
+        width: 35,
+        alignSelf: 'center',
         borderRadius: 50,
         backgroundColor: Color.themeColor,
-        // shadowColor: Color.black,
-        // shadowOffset: { height: 0, width: 0 },
-        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        // elevation: Platform.OS === 'android' ? 3 : 3,
         ...Shadow,
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
+    },
+    cancelButton: {
+        paddingHorizontal: 10, paddingTop: 5
     },
     textboxlabel: {
         color: Color.black,
@@ -1797,12 +2036,12 @@ minHeight:Platform.OS === 'ios' ? 100 :100  },
     },
     dropdowntextbox: {
         backgroundColor: Color.white,
-        borderWidth: 1,
-        borderColor: Color.gray,
-        borderRadius: 5,
+        borderRadius: 10,
         paddingHorizontal: 10,
-        height: 40,
+        width: "100%",
         marginVertical: 5,
+        ...Shadow,
+        height: 46,
     },
     listtextbox: {
         backgroundColor: Color.white,
@@ -1819,22 +2058,14 @@ minHeight:Platform.OS === 'ios' ? 100 :100  },
     listextboxcontainer: {
 
         marginVertical: 5,
-        alignSelf: "center",
-        alignContent: 'center',
         backgroundColor: 'white',
         borderRadius: 10,
-        // shadowColor: Color.black,
-        // shadowOffset: { height: 0, width: 0 },
-        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        // elevation: Platform.OS === 'android' ? 3 : 3,
         ...Shadow,
         paddingHorizontal: 10,
         fontSize: 14,
         fontFamily: 'Poppins-Medium',
         paddingTop: 10,
         paddingBottom: 10,
-        width: '95%',
         color: Color.black,
     },
     textboxrow: {
@@ -1842,9 +2073,10 @@ minHeight:Platform.OS === 'ios' ? 100 :100  },
         justifyContent: "space-between",
     },
     ProductImage: {
-        width: '100%',
-        height: 250,
-        marginTop: 0,
+        width: 130,
+        // backgroundColor:'red',
+        height: 200,
+        margin: 0,
         alignSelf: 'center',
         justifyContent: 'center',
         resizeMode: 'contain',
@@ -1879,15 +2111,9 @@ minHeight:Platform.OS === 'ios' ? 100 :100  },
     Textbox3: {
 
         paddingHorizontal: 10,
-        alignSelf: 'center',
         backgroundColor: 'white',
         borderRadius: 10,
         ...Shadow,
-        // shadowColor: Color.black,
-        // shadowOffset: { height: 0, width: 0 },
-        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        // elevation: Platform.OS === 'android' ? 3 : 3,
         paddingHorizontal: 10,
         fontSize: 14,
         alignItems: "center",
@@ -1896,7 +2122,6 @@ minHeight:Platform.OS === 'ios' ? 100 :100  },
         fontFamily: 'Poppins-Medium',
         paddingTop: 6,
         paddingBottom: 6,
-        width: '95%',
         color: Color.black,
     },
     btnrow: {
@@ -1921,11 +2146,6 @@ minHeight:Platform.OS === 'ios' ? 100 :100  },
         borderRadius: 50,
         backgroundColor: Color.themeColor,
         ...Shadow,
-        // shadowColor: Color.black,
-        // shadowOffset: { height: 0, width: 0 },
-        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        // elevation: Platform.OS === 'android' ? 3 : 3,
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
@@ -1936,33 +2156,28 @@ minHeight:Platform.OS === 'ios' ? 100 :100  },
         fontFamily: 'Poppins-Medium',
         borderRadius: 10,
         paddingHorizontal: 10,
-        // alignItems: 'flex-start',
         ...Shadow,
-        alignSelf: 'center',
         textAlignVertical: 'top',
-        // shadowColor: Color.black,
-        // shadowOffset: { height: 0, width: 0 },
-        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        // elevation: Platform.OS === 'android' ? 3 : 3,
-        width: '95%',
     },
     subcontainer: {
         alignItems: "center",
     },
     dealImage: {
-        // height: 150,
-        // width: 150,
-        height: 170,
-        width: 200,
+        height: 150,
+        width: '100%',
         alignSelf: 'center',
         marginTop: 0,
-        borderRadius: 5,
-        resizeMode: 'contain'
     },
 
     labelInput: {
         color: Color.black,
+        fontSize: SIZES.font15,
+        fontFamily: 'Poppins-Medium',
+        marginTop: 3,
+        alignContent: 'center',
+    },
+    UploadFileStyle: {
+        color: Color.lightGray,
         fontSize: SIZES.font15,
         fontFamily: 'Poppins-Medium',
         lineHeight: 18,
@@ -1972,30 +2187,22 @@ minHeight:Platform.OS === 'ios' ? 100 :100  },
     },
     Textbox: {
         paddingHorizontal: 10,
-        alignContent: 'center',
-        alignSelf: 'center',
         backgroundColor: 'white',
         borderRadius: 10,
-        // shadowColor: Color.black,
-        // shadowOffset: { height: 0, width: 0 },
-        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        // elevation: Platform.OS === 'android' ? 3 : 3,
         ...Shadow,
         paddingHorizontal: 5,
         fontSize: 14,
         fontFamily: 'Poppins-Medium',
         paddingTop: 5,
         paddingBottom: 5,
-        width: '95%',
         color: Color.black,
-        overflow:Platform.OS === 'ios' ? 'visible' :'hidden',
+        overflow: Platform.OS === 'ios' ? 'visible' : 'hidden',
     },
     ColInput: {
-        marginTop: 0,
-        marginBottom: 5,
-        marginHorizontal: 10,
-        alignContent: 'center',
+        flex: 1,
+        marginBottom: 10,
+
+
     },
 
     headertext: {
@@ -2041,6 +2248,20 @@ minHeight:Platform.OS === 'ios' ? 100 :100  },
         marginLeft: 15,
         marginVertical: 4,
         alignContent: 'center',
+    },
+    Textbox1: {
+        backgroundColor: 'white',
+        borderRadius: 10,
+        ...Shadow,
+        paddingHorizontal: 5,
+        fontSize: 14,
+        justifyContent: "space-between",
+        flexDirection: "row",
+        fontFamily: 'Poppins-Medium',
+        paddingTop: 0,
+        paddingBottom: 0,
+        height: 46,
+        color: Color.black,
     },
 });
 

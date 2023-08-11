@@ -1,4 +1,4 @@
-import React, { useState, useEffect , useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   StyleSheet,
   View,
@@ -12,6 +12,7 @@ import {
   PermissionsAndroid,
   ToastAndroid
 } from 'react-native';
+import Toast from 'react-native-root-toast';
 // styles
 import MainStyle from '../../Style/Styles';
 import { ScrollView } from 'react-native-gesture-handler';
@@ -19,22 +20,26 @@ import { Button } from 'react-native-paper';
 import Modal from 'react-native-modal';
 import Ripple from 'react-native-material-ripple';
 // Constants
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES, numberoftext } from '../../constants/Constants';
 // components
 import { LeftIconButton, TextButton } from '../../components/Button';
 // iconsList
-import Entypo from 'react-native-vector-icons/Entypo';
-import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
-import { getQrcodestring, qrcodeTypesave, qrcodeTypeUpdate, updateqrcodeTypestring } from '../../app/Api/QrCodeApi/api';
-import { baseURL } from '../../../config';
+import { getQrcodestrings, qrcodeTypesave, qrcodeTypeUpdate, updateqrcodeTypestring } from '../../app/Api/QrCodeApi/api';
+import { baseURL, frontURL } from '../../../config';
 import moment from 'moment';
 import QRCode from 'react-native-qrcode-svg';
+import RNFS from 'react-native-fs';
 import RNFetchBlob from 'rn-fetch-blob';
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
+import { getBottomSpace } from 'react-native-iphone-x-helper';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+
+
 const Email = ({ route }) => {
 
   const { items } = route.params;
@@ -99,7 +104,7 @@ const Email = ({ route }) => {
         return;
       }
       if (!MyEmail) {
-        setMyEmail("Please fill Email address")
+        setMyEmailError("Please fill Email address")
         return;
       }
 
@@ -125,7 +130,8 @@ const Email = ({ route }) => {
         "Organization": "",
         "Address": "",
         "Email": MyEmail,
-        "IsMobileApp": true
+        "IsMobileApp": true,
+        "IsPublished": true,
 
       }
       console.log("qrcodeTypeModel ,", JSON.stringify(qrcodeTypeModel))
@@ -148,7 +154,7 @@ const Email = ({ route }) => {
   const Qrcodestringadd = (PID) => {
 
     // let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID;
-    let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID + '&render=details&maptarget=personal';
+    let url = frontURL + 'PersonalQrCodedetails?mapId=' + PID + '&render=details&maptarget=personal';
     let Qrcodestring = {
       _id: PID,
       UserCompanyID: user?.id,
@@ -177,7 +183,7 @@ const Email = ({ route }) => {
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
       console.log("user=>", user?.id)
-      getQrcodestring(user?.id, PID, auth0Tokeninfo?.accessToken,)
+      getQrcodestrings(user?.id, PID, auth0Tokeninfo?.accessToken,)
         .then((res) => {
           setViewLoading(false)
           console.log("My Qrcoddestring-", res.data)
@@ -200,7 +206,7 @@ const Email = ({ route }) => {
         return;
       }
       if (!MyEmail) {
-        setMyEmail("Please fill Email address")
+        setMyEmailError("Please fill Email address")
         return;
       }
       let id = "";
@@ -233,7 +239,8 @@ const Email = ({ route }) => {
         "Organization": "",
         "Address": "",
         "Email": MyEmail,
-        "IsMobileApp": true
+        "IsMobileApp": true,
+        "IsPublished": true,
 
       }
       console.log("qrcodeTypeModel ,", JSON.stringify(qrcodeTypeModelUpdate))
@@ -287,29 +294,13 @@ const Email = ({ route }) => {
 
   const onDownload = async () => {
     try {
-
-      // if (Platform.OS === "android" &&
-      //   !(await hasAndroidPermission())) {
-      //   return;
-      // }
       const { config, fs } = RNFetchBlob;
-      let PictureDir = fs.dirs.DownloadDir;
-      // console.log("PictureDir", fs.dirs)
-      const file_path = PictureDir + `/URL${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
+      let PictureDir = Platform.OS == 'ios' ? fs.dirs.DocumentDir : fs.dirs.DownloadDir;
+      const file_path = PictureDir + `/Qrcode_${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
       svg.toDataURL((data) => {
-        // console.log("data ", data)
-        fs.createFile(file_path, data, 'base64')
-          .then((rep) => {
-            console.log("rep", rep)
-            // let savestring = 'QRCode saved to ' + rep ;
-            // CameraRoll.save(file_path, 'photo')
-            ToastAndroid.show("QRCode saved", ToastAndroid.LONG);
-            // alert(JSON.stringify(rep));
-          })
-          .catch((error) => {
-            console.log("error-303", JSON.stringify(error))
-            alert(JSON.stringify(error));
-          });
+        RNFS.writeFile(file_path, data, 'base64')
+          .then(() =>
+            "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG));
       });
 
     } catch (error) {
@@ -319,29 +310,13 @@ const Email = ({ route }) => {
   }
   const onitemDownload = async () => {
     try {
-
-      // if (Platform.OS === "android" &&
-      //   !(await hasAndroidPermission())) {
-      //   return;
-      // }
       const { config, fs } = RNFetchBlob;
-      let PictureDir = fs.dirs.DownloadDir;
-      // console.log("PictureDir", fs.dirs)
-      const file_path = PictureDir + `/URL${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
+      let PictureDir = Platform.OS == 'ios' ? fs.dirs.DocumentDir : fs.dirs.DownloadDir;
+      const file_path = PictureDir + `/Qrcode_${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
       svgitem.toDataURL((data) => {
-        // console.log("data ", data)
-        fs.createFile(file_path, data, 'base64')
-          .then((rep) => {
-            console.log("rep", rep)
-            // let savestring = 'QRCode saved to ' + rep ;
-            // CameraRoll.save(file_path, 'photo')
-            ToastAndroid.show("QRCode saved", ToastAndroid.LONG);
-            // alert(JSON.stringify(rep));
-          })
-          .catch((error) => {
-            console.log("error-303", JSON.stringify(error))
-            alert(JSON.stringify(error));
-          });
+        RNFS.writeFile(file_path, data, 'base64')
+          .then(() =>
+            "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG));
       });
 
     } catch (error) {
@@ -364,193 +339,189 @@ const Email = ({ route }) => {
   }
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
-      <ScrollView>
-        <View style={styles.header}>
-          <Ripple
-            style={styles.backarrow}
-            onPress={backButtonClick}>
-            <AntDesign name="arrowleft" size={21} color={Color.black} />
-          </Ripple>
+      <KeyboardAwareScrollView
+        keyboardShouldPersistTaps={'handled'}
+        contentContainerStyle={{ paddingBottom: getBottomSpace() }}>
+        <ScrollView>
+          <View style={styles.header}>
+            <Ripple
+              style={styles.backarrow}
+              onPress={backButtonClick}>
+              <AntDesign name="arrowleft" size={21} color={Color.black} />
+            </Ripple>
+            <View>
+              <View style={styles.icontext}>
+                <MaterialIcons name="email" size={26} color={Color.black} />
+                <Text style={styles.text}> Email</Text>
+              </View>
+            </View>
+            <View style={styles.searchicons}>
+              <TouchableOpacity></TouchableOpacity>
+            </View>
+          </View>
           <View>
-            <View style={styles.icontext}>
-              <MaterialIcons name="email" size={26} color={Color.black} />
-              <Text style={styles.text}> Email</Text>
-            </View>
-          </View>
-          <View style={styles.searchicons}>
-            <TouchableOpacity></TouchableOpacity>
-          </View>
-        </View>
-        <View>
-          <View style={styles.ColInput}>
-            <Text style={styles.labelInput}>QR Code Name</Text>
-            <TextInput
-              placeholder="Enter QR Code Name"
-              style={styles.Textbox}
-              value={QRcodeName}
-              onChange={(e) => { onChangeQrcodename(e) }}
-            />
-            {QRcodeNameError.length > 0 && <Text style={{ color: "red" }}>{QRcodeNameError}</Text>}
-          </View>
-          <View style={styles.ColInput}>
-            <Text style={styles.labelInput}>
-              Enter below the Email contents
-            </Text>
-            <TextInput placeholder="Email"
-              style={styles.Textbox}
-              value={MyEmail}
-              onChange={(e) => { onChangeMyEmail(e) }} />
-            {MyEmailError.length > 0 && <Text style={{ color: "red" }}>{MyEmailError}</Text>}
-            <TextInput placeholder="Subject" style={styles.Textbox}
-              value={Emailsubject}
-              onChange={(e) => { onChangeEmailsubject(e) }} />
-            {EmailsubjectError.length > 0 && <Text style={{ color: "red" }}>{EmailsubjectError}</Text>}
-            <View style={styles.textAreaContainer}>
+            <View style={styles.ColInput}>
+              <Text style={styles.labelInput}>QR Code Name</Text>
               <TextInput
-                multiline={true}
-                numberOfLines={6}
-                style={styles.textArea}
-                underlineColorAndroid="transparent"
-                placeholder="Body"
-                placeholderTextColor="grey"
-                onChange={(e) => { onChangedesctiption(e) }}
-                value={desctiption}
+                placeholder="Enter QR Code Name"
+                style={styles.Textbox}
+                value={QRcodeName}
+                onChange={(e) => { onChangeQrcodename(e) }}
+                maxLength={30}
               />
-              {desctiptionError.length > 0 && <Text style={{ color: "red" }}>{desctiptionError}</Text>}
+              {QRcodeNameError.length > 0 && <Text style={styles.errorText}>{QRcodeNameError}</Text>}
+              <Text style={{ ...numberoftext, right: 10 }}>{QRcodeName?.length}/30</Text>
             </View>
-          </View>
-          <View style={styles.ColInput1}>
-            <View style={styles.buttonContainer}>
-              {
-                (Qrcodetypedata?._id !== null && Qrcodetypedata?._id !== undefined) || (items?._id !== null && items?._id !== undefined && items?._id !== "") ?
-                  <LeftIconButton
-                    title={'Update QR Code'}
-                    color={Color.white}
-                    onPress={handleSupdatePress}
-                    backgroundColor={Color.themeColor}
-                    showLoader={viewLoading}
-                  />
-                  : <LeftIconButton
-                    title={'Create QR Code'}
-                    color={Color.white}
-                    onPress={handleSubmitPress}
-                    backgroundColor={Color.themeColor}
-                    showLoader={viewLoading}
-                  />
-
-              }
-
+            <View style={styles.ColInput}>
+              <Text style={styles.labelInput}>
+                Enter below the Email contents
+              </Text>
+              <TextInput placeholder="Email"
+                style={styles.Textbox}
+                value={MyEmail}
+                onChange={(e) => { onChangeMyEmail(e) }} />
+              {MyEmailError.length > 0 && <Text style={styles.errorText}>{MyEmailError}</Text>}
+              <TextInput placeholder="Subject" style={styles.Textbox}
+                value={Emailsubject}
+                onChange={(e) => { onChangeEmailsubject(e) }} maxLength={30} />
+              {EmailsubjectError.length > 0 && <Text style={styles.errorText}>{EmailsubjectError}</Text>}
+              <Text style={{ ...numberoftext, right: 10 }}>{Emailsubject?.length}/30</Text>
+              <View style={styles.textAreaContainer}>
+                <TextInput
+                  multiline={true}
+                  numberOfLines={6}
+                  style={[styles.textArea, { textAlignVertical: 'top' }]}
+                  underlineColorAndroid="transparent"
+                  placeholder="Body"
+                  placeholderTextColor="grey"
+                  onChange={(e) => { onChangedesctiption(e) }}
+                  value={desctiption}
+                  maxLength={300}
+                />
+                {desctiptionError.length > 0 && <Text style={styles.errorText}>{desctiptionError}</Text>}
+                <Text style={{ ...numberoftext, right: 10 }}>{desctiption?.length}/300</Text>
+              </View>
             </View>
-          </View>
-          {
-            (Qrcodetypedata !== null && Qrcodetypedata !== undefined) || (items !== null && items !== undefined && items !== "") ?
-              <View style={styles.bgModal}>
-                <View style={styles.ModalBody}>
-                  <View style={styles.qrbackground}>
-                    {/* <Image
+            <View style={styles.ColInput1}>
+              <View style={styles.buttonContainer}>
+                {
+                  (Qrcodetypedata?._id !== null && Qrcodetypedata?._id !== undefined) || (items?._id !== null && items?._id !== undefined && items?._id !== "") ?
+                    <LeftIconButton
+                      title={'Update QR Code'}
+                      color={Color.white}
+                      onPress={handleSupdatePress}
+                      backgroundColor={Color.themeColor}
+                      showLoader={viewLoading}
+                    />
+                    : <LeftIconButton
+                      title={'Create QR Code'}
+                      color={Color.white}
+                      onPress={handleSubmitPress}
+                      backgroundColor={Color.themeColor}
+                      showLoader={viewLoading}
+                    />
+
+                }
+
+              </View>
+            </View>
+            {
+              (Qrcodetypedata !== null && Qrcodetypedata !== undefined) || (items !== null && items !== undefined && items !== "") ?
+                <View style={styles.bgModal}>
+                  <View style={styles.ModalBody}>
+                    <View style={styles.qrbackground}>
+                      {/* <Image
                       source={require('../../assets/Images/QRcode.png')}
                       style={styles.QRCodeImage}
                     /> */}
 
+                      {Qrcodetypedata !== null && Qrcodetypedata !== undefined ?
+                        <QRCode
+                          value={Qrcodetypedata?.codeString}
+                          size={160}
+                          getRef={(ref) => (svg = ref)}
+                        />
+                        : <QRCode
+                          value={items?.codeString}
+                          size={160}
+                          getRef={(ref) => (svgitem = ref)}
+                        />
+                      }
+                    </View>
+                  </View>
+                  <View style={styles.btnrow}>
                     {Qrcodetypedata !== null && Qrcodetypedata !== undefined ?
-                      <QRCode
-                        value={Qrcodetypedata?.codeString}
-                        size={160}
-                        getRef={(ref) => (svg = ref)}
-                      />
-                      : <QRCode
-                        value={items?.codeString}
-                        size={160}
-                        getRef={(ref) => (svgitem = ref)}
-                      />
+                      <>
+                        <View style={styles.buttonContainer3}>
+                          <LeftIconButton
+                            title={'Download'}
+                            icon={'download'}
+                            color={Color.white}
+                            backgroundColor={Color.themepink}
+                            showLoader={false}
+                            onPress={(e) => { onDownload(Qrcodetypedata?.codeString) }}
+                          />
+                        </View>
+                        <View style={styles.buttonContainer3}>
+                          <LeftIconButton
+                            title={'Share'}
+                            icon={'sharealt'}
+                            color={Color.white}
+                            backgroundColor={Color.greybtn}
+                            showLoader={false}
+                            onPress={(e) => { onShare(Qrcodetypedata?.codeString) }}
+                          />
+                        </View>
+                      </>
+                      : <>
+                        <View style={styles.buttonContainer3}>
+                          <LeftIconButton
+                            title={'Download'}
+                            icon={'download'}
+                            color={Color.white}
+                            backgroundColor={Color.themepink}
+                            showLoader={false}
+                            onPress={(e) => { onitemDownload(items?.codeString) }}
+                          />
+                        </View>
+                        <View style={styles.buttonContainer3}>
+                          <LeftIconButton
+                            title={'Share'}
+                            icon={'sharealt'}
+                            color={Color.white}
+                            backgroundColor={Color.greybtn}
+                            showLoader={false}
+                            onPress={(e) => { onShare(items?.codeString) }}
+                          />
+                        </View>
+                      </>
                     }
                   </View>
                 </View>
-                <View style={styles.btnrow}>
-                  {Qrcodetypedata !== null && Qrcodetypedata !== undefined ?
-                    <>
-                      <View style={styles.buttonContainer3}>
-                        <LeftIconButton
-                          title={'Download'}
-                          icon={'download'}
-                          color={Color.white}
-                          backgroundColor={Color.themepink}
-                          showLoader={false}
-                          onPress={(e) => { onDownload(Qrcodetypedata?.codeString) }}
-                        />
-                      </View>
-                      <View style={styles.buttonContainer3}>
-                        <LeftIconButton
-                          title={'Share'}
-                          icon={'sharealt'}
-                          color={Color.white}
-                          backgroundColor={Color.greybtn}
-                          showLoader={false}
-                          onPress={(e) => { onShare(Qrcodetypedata?.codeString) }}
-                        />
-                      </View>
-                    </>
-                    : <>
-                      <View style={styles.buttonContainer3}>
-                        <LeftIconButton
-                          title={'Download'}
-                          icon={'download'}
-                          color={Color.white}
-                          backgroundColor={Color.themepink}
-                          showLoader={false}
-                          onPress={(e) => { onitemDownload(items?.codeString) }}
-                        />
-                      </View>
-                      <View style={styles.buttonContainer3}>
-                        <LeftIconButton
-                          title={'Share'}
-                          icon={'sharealt'}
-                          color={Color.white}
-                          backgroundColor={Color.greybtn}
-                          showLoader={false}
-                          onPress={(e) => { onShare(items?.codeString) }}
-                        />
-                      </View>
-                    </>
-                  }
-                </View>
-              </View>
-              : <></>}
-        </View>
-      </ScrollView>
+                : <></>}
+          </View>
+        </ScrollView>
+
+        <Height height={50} />
+      </KeyboardAwareScrollView>
+      <MainTabScreen active='home' />
+
     </SafeAreaView>
   );
 };
 const styles = StyleSheet.create({
   textArea: {
-    alignSelf: 'center',
-    width: '95%',
+    flex:1,
     marginVertical: 5,
-    backgroundColor:Color.white,
+    backgroundColor: Color.white,
     borderRadius: 10,
-  ...Shadow,
+    ...Shadow,
+    marginHorizontal:10,
     paddingHorizontal: 10,
     fontSize: 14,
-    lineHeight:20,
-    minHeight:Platform.OS === 'android' ? 100 : 100,
+    lineHeight: 20,
+    minHeight: Platform.OS === 'android' ? 100 : 100,
     fontFamily: 'Poppins-Medium',
-    // backgroundColor: 'white',
-    // fontSize: 14,
-    // fontFamily: 'Poppins-Medium',
-    // borderRadius: 10,
-    // alignSelf: 'center',
-    // marginVertical: 5,
-    // paddingHorizontal: 10,
-    // paddingHorizontal: 10,
-    // alignItems: 'flex-start',
-    // textAlignVertical: 'top',
-    // color: Color.black,
-    // shadowColor: Color.black,
-    // shadowOffset: { height: 0, width: 0 },
-    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    // elevation: Platform.OS === 'android' ? 3 : 3,
-    // width: '95%',
   },
   ColInput: {
     marginTop: 0,
@@ -634,35 +605,17 @@ const styles = StyleSheet.create({
     alignContent: 'center',
   },
   Textbox: {
-    // marginVertical: 5,
-    // paddingHorizontal: 10,
-    // alignContent: 'center',
-    // alignSelf: 'center',
-    // backgroundColor: 'white',
-    // borderRadius: 10,
-    // shadowColor: Color.black,
-    // shadowOffset: { height: 0, width: 0 },
-    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    // elevation: Platform.OS === 'android' ? 3 : 3,
-    // paddingHorizontal: 20,
-    // fontSize: 14,
-    // fontFamily: 'Poppins-Medium',
-    // paddingTop: 10,
-    // paddingBottom: 10,
-    // width: '95%',
-    // color: Color.black,
     marginHorizontal: 10,
     marginVertical: 5,
-    backgroundColor:Color.white,
+    backgroundColor: Color.white,
     borderRadius: 10,
-  ...Shadow,
+    ...Shadow,
     paddingHorizontal: 10,
     fontSize: 14,
-    lineHeight:20,
-    paddingVertical:Platform.OS === 'android' ? 10 : 15,
+    lineHeight: 20,
+    paddingVertical: Platform.OS === 'android' ? 10 : 15,
     fontFamily: 'Poppins-Medium',
-    width: '95%',
+    flex:1,
   },
 
   ModalBody: {
@@ -671,6 +624,15 @@ const styles = StyleSheet.create({
   QRCodeImage: {
     height: 160,
     width: 160,
+  },
+  errorText: {
+    color: Color.red,
+    fontSize: SIZES.font15,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 18,
+    marginLeft: 15,
+    marginVertical: 4,
+    alignContent: 'center',
   },
 });
 

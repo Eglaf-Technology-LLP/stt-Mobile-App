@@ -11,7 +11,8 @@ import {
     TextInput,
     Dimensions,
     Share,
-    RefreshControl
+    RefreshControl,
+    Platform
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import moment from 'moment';
@@ -44,7 +45,7 @@ import SearchHeader from 'react-native-search-header';
 import { BottomSheet } from 'react-native-btr';
 import CheckBox from '@react-native-community/checkbox';
 // Constants
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, mobileView, Shadow, SIZES } from '../../constants/Constants';
 import config from '../../../config';
 import { useSelector } from 'react-redux'
 import Loader from '../../components/Loader';
@@ -62,7 +63,7 @@ const data = [
 
 const SaveProduct = ({ navigation, route }) => {
     const [ProductID, setProductID] = useState(route.params.ProductId);
-    const { user , auth0Tokeninfo} = useSelector(state => state.userReducer);
+    const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
     console.log('Productid', ProductID)
     const backButtonClick = () => {
         navigation.goBack()
@@ -94,13 +95,22 @@ const SaveProduct = ({ navigation, route }) => {
 
     // modal
     const [deletevisible, setdeletevisible] = React.useState(false);
-    const showModal = () => setdeletevisible(true);
+    const showModal = () => {
+        setTimeout(
+            () => {
+                setdeletevisible(true)
+            },
+            Platform.OS === 'ios' ? 300 : 0,
+        );
+    };
     const hideModal = () => setdeletevisible(false);
     const containerStyle = {
         backgroundColor: 'white',
         marginHorizontal: 10,
         alignItems: "center",
         borderRadius: 10,
+        width: mobileView ? '90%' : 400,
+        alignSelf:'center',
     };
     //   endmodal
 
@@ -281,7 +291,7 @@ const SaveProduct = ({ navigation, route }) => {
                                         />
                                         <TouchableOpacity style={styles.categoryIcon}
                                             onPress={() => {
-                                                navigation.navigate('MyCategory', {});
+                                                navigation.push('MyCategory', {});
                                             }}
                                         >
                                             <AntDesign name="copy1" size={20} color="white" />
@@ -423,7 +433,7 @@ const SaveProduct = ({ navigation, route }) => {
                                         backgroundColor={Color.themepink}
                                         icon={'clockcircle'}
                                         onPress={() => {
-                                            navigation.navigate('AddMyReminders', {});
+                                            navigation.push('AddMyReminders', {});
                                         }}
                                     />
                                 </View>
@@ -845,7 +855,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'white',
         alignItems: 'center',
         justifyContent: 'center',
-       ...Shadow,
+        ...Shadow,
         paddingLeft: 10,
         paddingRight: 10,
         paddingVertical: 10,

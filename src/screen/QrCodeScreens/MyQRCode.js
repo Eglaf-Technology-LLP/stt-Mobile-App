@@ -15,6 +15,7 @@ import {
   PermissionsAndroid,
   ToastAndroid
 } from 'react-native';
+import Toast from 'react-native-root-toast';
 
 // styles
 import MainStyle from '../../Style/Styles';
@@ -25,7 +26,7 @@ import Ripple from 'react-native-material-ripple';
 
 import { Popover, usePopover } from 'react-native-modal-popover';
 // Constants
-import { Color, Shadow, SIZES } from '../../constants/Constants';
+import { Color, Shadow, SIZES, numberoftext, mobileView } from '../../constants/Constants';
 // components
 import {
   LeftIconButton,
@@ -38,15 +39,16 @@ import { Qrcodeitem } from '../../components/Items';
 import Entypo from 'react-native-vector-icons/Entypo';
 import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { deleteQrcode, getallQrCodeType, getMyQrcode } from '../../app/Api/QrCodeApi/api';
-// import Clipboard from '@react-native-clipboard/clipboard';
-// import Clipboard from '@react-native-community/clipboard'
+import MainTabScreen from '../../appnavigation/MainTabScreen';
+import { Height } from '../../components/Height';
 import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
 import moment from 'moment';
+import RNFS from 'react-native-fs';
 // import {useClipboard} from '@react-native-community/clipboard';
 
 const MyQRCode = ({ route }) => {
@@ -64,8 +66,7 @@ const MyQRCode = ({ route }) => {
     touchableRef,
     popoverAnchorRect,
   } = usePopover();
-  const [expanded, setExpanded] = React.useState(true);
-  const handlePress = () => setExpanded(!expanded);
+
   const [value, setValue] = React.useState('first');
   const [isRefresh, SetIsRefresh] = useState(false)
   const [viewLoading, setViewLoading] = useState(false);
@@ -146,7 +147,14 @@ const MyQRCode = ({ route }) => {
   const onPressQRcode = (items) => {
     console.log("QrCodeItem=>", items)
     setProductDetalis(items)
-    setModalVisible(true);
+
+    setTimeout(
+      () => {
+        setModalVisible(true);
+      },
+      Platform.OS === 'ios' ? 300 : 0,
+    );
+
   };
   const toggleModalclose = () => {
     setProductDetalis(null)
@@ -200,37 +208,37 @@ const MyQRCode = ({ route }) => {
       items.qrCodeType = items?.qrCodeType.toLowerCase()
 
       if (items?.qrCodeType === "url") {
-        navigation.navigate('Url', { items })
+        navigation.push('Url', { items })
       }
       else if (items?.qrCodeType === "text") {
-        navigation.navigate('TextPage', { items })
+        navigation.push('TextPage', { items })
       }
       else if (items?.qrCodeType === "contacts") {
-        navigation.navigate('contacts', { items })
+        navigation.push('contacts', { items })
       }
       else if (items?.qrCodeType === "email") {
-        navigation.navigate('Email', { items })
+        navigation.push('Email', { items })
       }
       else if (items?.qrCodeType === "sms") {
-        navigation.navigate('Sms', { items })
+        navigation.push('Sms', { items })
       }
       else if (items?.qrCodeType === "calendar") {
-        navigation.navigate('Calendar', { items })
+        navigation.push('Calendar', { items })
       }
       else if (items?.qrCodeType === "Geo") {
-        navigation.navigate('Geo', { items })
+        navigation.push('Geo', { items })
       }
       else if (items?.qrCodeType === "SmartApp") {
-        navigation.navigate('SmartApp', { items })
+        navigation.push('SmartApp', { items })
       }
       else if (items?.qrCodeType === "wifi") {
-        navigation.navigate('Wifi', { items })
+        navigation.push('Wifi', { items })
       }
       else if (items?.qrCodeType === "phone") {
-        navigation.navigate('Phone', { items })
+        navigation.push('Phone', { items })
       }
       else if (items?.qrCodeType === "myqr") {
-        navigation.navigate('MyQr', { items })
+        navigation.push('MyQr', { items })
       }
     }
 
@@ -238,32 +246,17 @@ const MyQRCode = ({ route }) => {
 
   const onitemDownload = async () => {
     try {
-
-      // if (Platform.OS === "android" &&
-      //   !(await hasAndroidPermission())) {
-      //   return;
-      // }
       const { config, fs } = RNFetchBlob;
-      let PictureDir = fs.dirs.DownloadDir;
-      // console.log("PictureDir", fs.dirs)
-      const file_path = PictureDir + `/URL${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
+      let PictureDir = Platform.OS == 'ios' ? fs.dirs.DocumentDir : fs.dirs.DownloadDir;
+      const file_path = PictureDir + `/Qrcode_${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
       svg.toDataURL((data) => {
-        // console.log("data ", data)
-        fs.createFile(file_path, data, 'base64')
-          .then((rep) => {
-            console.log("rep", rep)
-            // let savestring = 'QRCode saved to ' + rep ;
-            // CameraRoll.save(file_path, 'photo')
-            ToastAndroid.show("QRCode saved ", ToastAndroid.LONG);
-            // alert(JSON.stringify(rep));
-          })
-          .catch((error) => {
-            console.log("error-303", JSON.stringify(error))
-            alert(JSON.stringify(error));
-          });
+        RNFS.writeFile(file_path, data, 'base64')
+          .then(() =>
+            "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG));
       });
 
-    } catch (error) {
+    }
+    catch (error) {
       console.log("error=", error)
     }
 
@@ -310,9 +303,10 @@ const MyQRCode = ({ route }) => {
     //To copy the text to clipboard
     console.log("rajnai", url)
     Clipboard.setString(url);
-    ToastAndroid.show("QRCode Url Copied to Clipboard", ToastAndroid.LONG);
+    // ToastAndroid.show("QRCode Url Copied to Clipboard", ToastAndroid.LONG);
+    "ios" === Platform.OS ? Toast.show('QRCode Url Copied to Clipboard', Toast.LONG) : ToastAndroid.show('QRCode Url Copied to Clipboard', ToastAndroid.LONG);
     // Clipboard.setString('')
-    
+
   };
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
@@ -329,11 +323,18 @@ const MyQRCode = ({ route }) => {
           <View style={styles.searchicons}>
             <TouchableOpacity
               style={styles.filterbtn}
+              onPress={() => { navigation.push('CreateQrCode'); }}
+            >
+              <MaterialCommunityIcons name="qrcode-plus" size={30} color={Color.black} />
+            </TouchableOpacity>
+            {/* <TouchableOpacity
+              style={styles.filterbtn}
               ref={touchableRef}
-              onPress={openPopover}>
+              onPress={openPopover}
+              >
               <AntDesign name="filter" size={18} color="red" />
               <Text style={styles.filter}>Filter</Text>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
             {/*
             <View style={styles.buttonContainer3}>
               <LeftIconButtons
@@ -345,7 +346,7 @@ const MyQRCode = ({ route }) => {
                 onPress={openPopover}
               />
             </View> */}
-            <Popover
+            {/* <Popover
               contentStyle={styles.content}
               arrowStyle={styles.arrow}
               placement="bottom"
@@ -416,19 +417,21 @@ const MyQRCode = ({ route }) => {
                   <Text style={styles.textallow}>OK</Text>
                 </Ripple>
               </View>
-            </Popover>
+            </Popover> */}
           </View>
         </View>
         <View>
           <View style={styles.SimilarData}>
             <FlatList
               keyboardDismissMode={'on-drag'}
+              contentContainerStyle={styles.SimilarData}
               data={ProductData}
+              numColumns={mobileView ? 1 : 2}
               renderItem={({ item, index }) => (
                 // item.qrCodeTypeDetail.map((Itembj) => {
                 //   console.log("Itembj=>400", Itembj)
                 // }),
-                <Qrcodeitem onPressQRcode={onPressQRcode} item={item} index={index} />
+                <Qrcodeitem paddingHorizontal={mobileView ? 0 : index % 2 === 0 ? 10 : 0} onPressQRcode={onPressQRcode} item={item} index={index} />
               )}
               keyExtractor={({ item }, index) => index.toString()}
             />
@@ -536,10 +539,15 @@ const MyQRCode = ({ route }) => {
           </Modal>
         </View>
       </ScrollView>
+      <Height height={50} />
+      <MainTabScreen active='home' />
     </SafeAreaView>
   );
 };
 const styles = StyleSheet.create({
+  SimilarData: {
+    paddingHorizontal: 10,
+  },
   textallow: {
     fontSize: 14,
     fontFamily: 'Poppins-Medium',
@@ -576,8 +584,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     ...Shadow,
     height: 40,
-    width: 80,
-    borderRadius: 10,
+    width: 40,
+    borderRadius: 8,
   },
   iconbtnposition: {
     position: 'absolute',
@@ -656,7 +664,8 @@ const styles = StyleSheet.create({
   },
   containerStyle: {
     backgroundColor: 'white',
-
+    width: mobileView ? '90%' : 400,
+    alignSelf: 'center',
     borderRadius: 10,
   },
   modaltext: {
@@ -747,6 +756,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     marginBottom: 10,
+  },
+  errorText: {
+    color: Color.red,
+    fontSize: SIZES.font15,
+    fontFamily: 'Poppins-Medium',
+    lineHeight: 18,
+    marginLeft: 15,
+    marginVertical: 4,
+    alignContent: 'center',
   },
 });
 

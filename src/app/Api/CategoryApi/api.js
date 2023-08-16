@@ -53,7 +53,7 @@ export const deleteallCategory = async (userID, Token) => {
         throw e.response
     }
 }
-export const createCategory = async (body , userID, Token) => {
+export const createCategory = async (body, userID, Token) => {
     var url = baseURL + CreateCategory;
     const config = {
         headers: {
@@ -70,8 +70,8 @@ export const createCategory = async (body , userID, Token) => {
         throw e.response
     }
 }
-export const updateCategory = async (body , userID, CID,Token) => {
-    var url = baseURL + UpdateCategory + CID ;
+export const updateCategory = async (body, userID, CID, Token) => {
+    var url = baseURL + UpdateCategory + CID;
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -87,8 +87,8 @@ export const updateCategory = async (body , userID, CID,Token) => {
         throw e.response
     }
 }
-export const checktegory = async (userID, categoryName ,Token) => {
-    var url = baseURL + CheckCategoryname + "" +"&categoryName=" + categoryName;
+export const checktegory = async (userID, categoryName, Token) => {
+    var url = baseURL + CheckCategoryname + "" + "&categoryName=" + categoryName;
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -104,7 +104,7 @@ export const checktegory = async (userID, categoryName ,Token) => {
     }
 }
 
-export const deleteCategory = async (userID, CID ,Token) => {
+export const deleteCategory = async (userID, CID, Token) => {
     var url = baseURL + DeleteCategory + CID;
     console.log("Url =>", url)
     const config = {

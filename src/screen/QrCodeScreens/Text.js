@@ -231,6 +231,7 @@ const TextPage = ({ route }) => {
       qrcodeTypeUpdate(qrcodeTypeModelUpdate, user?.id, id, auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log("qrcodeTypeUpdate=>", res.data)
+          navigation.navigate('MyQRCode')
           setViewLoading(false)
         })
         .catch((err) => {
@@ -521,7 +522,7 @@ const styles = StyleSheet.create({
     lineHeight: 28,
   },
   textArea: {
-    flex:1,
+    flex: 1,
     marginVertical: 5,
     backgroundColor: Color.white,
     borderRadius: 10,
@@ -531,7 +532,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     minHeight: Platform.OS === 'android' ? 100 : 100,
     fontFamily: 'Poppins-Medium',
-    marginHorizontal:10,
+    marginHorizontal: 10,
   },
   ColInput: {
     marginTop: 0,
@@ -619,7 +620,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     paddingVertical: Platform.OS === 'android' ? 10 : 15,
     fontFamily: 'Poppins-Medium',
-    flex:1,
+    flex: 1,
   },
 
   ModalBody: {

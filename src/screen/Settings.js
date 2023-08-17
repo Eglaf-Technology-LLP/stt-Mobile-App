@@ -289,7 +289,7 @@ const Settings = ({ route, navigation }) => {
               </View>
             </View>
           </Ripple>
-          <Ripple
+          {/* <Ripple
             style={styles.Bgwhite}
             onPress={() => {
               navigation.push('PaymentMethod', {});
@@ -303,7 +303,7 @@ const Settings = ({ route, navigation }) => {
                 <Feather name="chevron-right" size={24} color="black" />
               </View>
             </View>
-          </Ripple>
+          </Ripple> */}
           <View style={styles.Bgwhite}>
             <View style={styles.spacebetween}>
               <View style={styles.row}>

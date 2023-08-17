@@ -69,6 +69,7 @@ import { getQrcodestrings } from "../../app/Api/QrCodeApi/api";
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
 import WarningModal from "../../components/WarningModal"
+import * as AddCalendarEvent from 'react-native-add-calendar-event';
 
 const Mystuff_Detail = ({ route }) => {
     const [ProductID, setProductID] = useState(route.params.ProductID);
@@ -141,8 +142,8 @@ const Mystuff_Detail = ({ route }) => {
         navigation.push('AddNew', { ProductId, Content, ScanURL })
     }
     useEffect(() => {
-        GetProductDetlis(ProductID);
-        GetQrcodestring(ProductID)
+        // GetProductDetlis(ProductID);
+        // GetQrcodestring(ProductID)
         const unsubscribe = navigation.addListener('focus', () => {
             GetProductDetlis(ProductID);
             GetQrcodestring(ProductID)
@@ -583,10 +584,216 @@ const Mystuff_Detail = ({ route }) => {
                 toggleModal()
             }
         }
-        else {
-            Linking.openURL(Url);
-            toggleModal()
+        // else {
+        // Linking.openURL(Url);
+        else if (Url.slice(0, 3) === 'sms') {
+            let temp = Url.split("?body=")
+            let PhoneNo = temp[0];
+            let Desctiption = temp[1];
+            let PersonalWrCodeType = "SMS"
+            let Email = ''
+            let Subject = ''
+            let Location = ''
+            let StartDate = ''
+            let EndDate = ''
+            let Organization = ''
+            let Officeno = ''
+            let address = ''
+            OpenStaticUrl(PersonalWrCodeType, PhoneNo, Desctiption, Email, Subject, Location, StartDate, EndDate, Organization, Officeno, address)
         }
+        else if (Url.slice(0, 3) === 'SMS') {
+            let temp = Url.split(":")
+            let PhoneNo = temp[1];
+            let Desctiption = temp[2]
+            let PersonalWrCodeType = "SMS"
+            let Email = ''
+            let Subject = ''
+            let Location = ''
+            let StartDate = ''
+            let EndDate = ''
+            let Organization = ''
+            let Officeno = ''
+            let address = ''
+            OpenStaticUrl(PersonalWrCodeType, PhoneNo, Desctiption, Email, Subject, Location, StartDate, EndDate, Organization, Officeno, address)
+        }
+        else if (Url.slice(0, 4) === 'mail') {
+            // `mailto:${MyEmail}?subject=${Emailsubject}&body=${description}`
+            let temp = Url.split("?subject=")
+            let temp1 = Url.split("&body=")
+            let subject = temp1[0].split("?subject=")
+            let email = temp[0].split("mailto:")
+            let PhoneNo = '';
+            let Desctiption = temp1[1];
+            let PersonalWrCodeType = "Email"
+            let Email = email[1]
+            let Subject = subject[1]
+            let Location = ''
+            let StartDate = ''
+            let EndDate = ''
+            let Organization = ''
+            let Officeno = ''
+            let address = ''
+            OpenStaticUrl(PersonalWrCodeType, PhoneNo, Desctiption, Email, Subject, Location, StartDate, EndDate, Organization, Officeno, address)
+        }
+        else if (Url.slice(0, 4) === 'MATM') {
+            let temp = Url.split(";BODY:")
+            let temp1 = Url.split(";SUB:")
+            let PhoneNo = '';
+            let Desctiption = temp[1];
+            let PersonalWrCodeType = "Email"
+            let Email = temp1[0]
+            let Subject = temp[0]
+            let Location = ''
+            let StartDate = ''
+            let EndDate = ''
+            let Organization = ''
+            let Officeno = ''
+            let address = ''
+            OpenStaticUrl(PersonalWrCodeType, PhoneNo, Desctiption, Email, Subject, Location, StartDate, EndDate, Organization, Officeno, address)
+        }
+        else if (Url.slice(0, 3) === 'tel') {
+            let url = Url.split("tel:")
+            let PhoneNo = url;
+            let Desctiption = '';
+            let PersonalWrCodeType = "Phone"
+            let Email = ''
+            let Subject = ''
+            let Location = ''
+            let StartDate = ''
+            let EndDate = ''
+            let Organization = ''
+            let Officeno = ''
+            let address = ''
+            OpenStaticUrl(PersonalWrCodeType, PhoneNo, Desctiption, Email, Subject, Location, StartDate, EndDate, Organization, Officeno, address)
+        }
+        else if (Url.slice(0, 15) === 'BEGIN:VCALENDAR') {
+            let temp = Url.split(":")
+            let startDateFind = (temp[3]).split("\nDTEND")
+            let endDateFind = (temp[4]).split("\nSUMMARY")
+            let title = temp[5].split("\nLOCATION")
+            let location = temp[6].split("\nDESCRIPTION")
+            let Description = temp[7].split("\nEND")
+            let PhoneNo = '';
+            let Desctiption = Description[0];
+            let PersonalWrCodeType = "Calendar"
+            let Email = ''
+            let Subject = title[0]
+            let Location = location[0]
+            let StartDate = moment(startDateFind[0]).format('YYYY-MM-DD')
+            let EndDate = moment(endDateFind[0]).format('YYYY-MM-DD')
+            let Organization = ''
+            let Officeno = ''
+            let address = ''
+            OpenStaticUrl(PersonalWrCodeType, PhoneNo, Desctiption, Email, Subject, Location, StartDate, EndDate, Organization, Officeno, address)
+        }
+        else if (Url.slice(0, 11) === 'BEGIN:VCARD') {
+            let temp = Url.split("\nEND:VCARD")
+            let Address = temp[0].split("\nADR:;;")
+            let DiscribeAddress = Address[1].split(";")
+            let faxnumber = Address[0].split("\nTEL;TYPE=FAX")
+            let officeno = faxnumber[0].split("\nTEL:")
+            let phoneno = officeno[0].split("\nTEL;TYPE=CELL:")
+            let External = phoneno[0].split("\nURL:")
+            let email = External[0].split("EMAIL;TYPE=INTERNET:")
+            let orgnization = email[0].split("\nORG:")
+            let Title = orgnization[0].split("\nN:")
+            let PhoneNo = phoneno[1];
+            let Desctiption = '';
+            let PersonalWrCodeType = "MyQR"
+            let Email = email[1]
+            let Subject = Title[1]
+            let Location = ''
+            let StartDate = ''
+            let EndDate = ''
+            let Organization = orgnization[1]
+            let Officeno = officeno[1]
+            let address = ''
+            OpenStaticUrl(PersonalWrCodeType, PhoneNo, Desctiption, Email, Subject, Location, StartDate, EndDate, Organization, Officeno, address)
+        }
+        else if (Url.slice(0, 4) === 'WIFI') {
+            // `WIFI:T:${WifiType};S:${Emailsubject};P:${WifiPassword};H:${false};`
+            let ShowPassword = Url.split(";H:")
+            let Password = ShowPassword[0].split(";P:")
+            let subject = Password[0].split(";S:")
+            let WiFiType = subject[0].split("WIFI:T:")
+            let PhoneNo = '';
+            let Desctiption = '';
+            let PersonalWrCodeType = "Wifi"
+            let Email = ''
+            let Subject = ''
+            let Location = ''
+            let StartDate = ''
+            let EndDate = ''
+            let Organization = ''
+            let Officeno = ''
+            let address = ''
+            OpenStaticUrl(PersonalWrCodeType, PhoneNo, Desctiption, Email, Subject, Location, StartDate, EndDate, Organization, Officeno, address)
+        }
+        else {
+            let PhoneNo = '';
+            let Desctiption = '';
+            let PersonalWrCodeType = "Text"
+            let Email = ''
+            let Subject = ''
+            let Location = ''
+            let StartDate = ''
+            let EndDate = ''
+            let Organization = ''
+            let Officeno = ''
+            let address = ''
+            OpenStaticUrl(PersonalWrCodeType, PhoneNo, Desctiption, Email, Subject, Location, StartDate, EndDate, Organization, Officeno, address)
+        }
+        toggleModal()
+    }
+    // }
+    const OpenStaticUrl = async (PersonalWrCodeType, PhoneNo, Desctiption, Email, Subject, Location, StartDate, EndDate, Organization, Officeno, address) => {
+        // Linking.openURL(Url);
+        if (PersonalWrCodeType === "SMS") {
+            let url = `sms:${PhoneNo}?body=${Desctiption}`
+            Linking.openURL(url);
+        }
+        else if (PersonalWrCodeType === "Email") {
+            let url = `mailto:${Email}?subject=${Subject}&body=${Desctiption}`
+            Linking.openURL(url);
+        }
+        else if (PersonalWrCodeType === "Phone") {
+            let url = `tel:${PhoneNo}`
+            Linking.openURL(url);
+        }
+        else if (PersonalWrCodeType === "Calendar") {
+            console.log("endDateDate=>", EndDate)
+            console.log("StartDat=>", StartDate)
+            const eventConfig = {
+                title: Subject,
+                startDate: moment.utc(StartDate).format('YYYY-MM-DDTHH:mm:ss.SSS[Z]'),
+                endDate: moment.utc(EndDate).format('YYYY-MM-DDTHH:mm:ss.SSS[Z]'),
+                location: Location,
+                description: Desctiption
+            };
+            AddCalendarEvent.presentEventCreatingDialog(eventConfig)
+                .then((eventInfo) => {
+                    console.warn(JSON.stringify(eventInfo));
+                })
+                .catch((error) => {
+                    console.warn(error);
+                });
+        }
+        else if (PersonalWrCodeType === "Wifi") {
+            if (Platform.OS === 'ios') {
+                Linking.openURL('App-Prefs:Wifi');
+            } else if (Platform.OS === 'android') {
+                Linking.sendIntent("android.settings.WIFI_SETTINGS");;
+            }
+        }
+        // else if (PersonalWrCodeType === "MyQR") {
+        //     if (Id === 'call') {
+        //         let url = `tel:${PhoneNo}`
+        //         Linking.openURL(url);
+        //     } else if (Id === "mail") {
+        //         let url = `mailto:${Email}?subject=${Subject}&body=${""}`
+        //         Linking.openURL(url);
+        //     }
+        // }
     }
     const copyToClipboard = (item) => {
         Clipboard.setString(item)
@@ -661,7 +868,7 @@ const Mystuff_Detail = ({ route }) => {
             '_id': ProductID,
             "WarrantyExpiryType": WarentyExpairyID,
             "WarrantyExpiryDateList": params.dates,
-            "IsNotificationFire": toggleCheckBox
+            "IsNotificationFire": true
         }
         UpdatenotNotification(Articlemodel);
         console.log('[on-change-multi]', params.dates);
@@ -964,7 +1171,7 @@ const Mystuff_Detail = ({ route }) => {
                                             }
                                             color={Color.pink}
                                         />
-                                        <Text style={styles.labelInput}>Notification</Text>
+                                        <Text style={styles.labelInput}>Warranty notification</Text>
                                     </View>
                                     {
                                         toggleCheckBox && (
@@ -1150,6 +1357,7 @@ const Mystuff_Detail = ({ route }) => {
                                                         <Text numberOfLines={1} style={styles.remarktext}>{ProductDetails.articleName}</Text>
                                                         <Text numberOfLines={1} style={styles.remarktext}>{itemsObj1?.name !== null ? itemsObj1?.name : <>N/A</>} </Text>
                                                         <Text><Text style={styles.remarktext}>Date:</Text> {moment(itemsObj1?.alarmDate).format('DD-MM-YYYY')}  <Text style={styles.remarktext}>Time:</Text> {moment(new Date(date1)).format('hh:mm A')}</Text>
+                                                        <Text><Text style={styles.remarktext}>Repeat alarm:</Text> {itemsObj1?.repeatOptionDetail?.name}</Text>
                                                     </View>
                                                     <View>
                                                         <Ripple

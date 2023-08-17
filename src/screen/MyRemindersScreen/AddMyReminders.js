@@ -119,6 +119,7 @@ const AddMyReminders = ({ navigation, route }) => {
   const [timeFinal, setTimeFinal] = useState((new Date()))
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
   const [isTimePickerVisible, setTimePickerVisibility] = useState(false);
+  const [TimeError, setTimeError] = React.useState('');
   const showDatePicker = () => {
     setDatePickerVisibility(true);
   };
@@ -136,15 +137,36 @@ const AddMyReminders = ({ navigation, route }) => {
     hideDatePicker();
     setDate(moment(date).format('DD-MM-YYYY'));
     setdateFinal(date)
+    if (moment(date).format('DD-MM-YYYY') === moment(new Date()).format('DD-MM-YYYY')) {
+      setTime(moment(new Date()).format('hh:mm A'))
+      setTime1(moment(new Date()).format('HH:mm'))
+    }
   };
   const handleTimeConfirm = Time => {
     console.log("Time======>", Time)
-    setTime(moment(Time).format('hh:mm A'));
-    setTime1(moment(Time).format('HH:mm'))
-    setServerTime(moment(new Date(Time)).utc());
-    console.log("setServerTime===>", moment(new Date(Time)).utc())
-    setTimeFinal(new Date(Time))
-    hideTimePicker();
+    if (DateObj === moment(new Date()).format('DD-MM-YYYY')) {
+      if (moment(Time).format('HH:mm:ss') >= moment(new Date()).format('HH:mm:ss')) {
+        setTime(moment(Time).format('hh:mm A'));
+        setTime1(moment(Time).format('HH:mm'))
+        setServerTime(moment(new Date(Time)).utc());
+        console.log("setServerTime===>", moment(new Date(Time)).utc())
+        setTimeFinal(new Date(Time))
+        hideTimePicker();
+      }
+      else {
+        hideTimePicker();
+        setTimeError('Plese select past time')
+      }
+    }
+    else {
+      setTime(moment(Time).format('hh:mm A'));
+      setTime1(moment(Time).format('HH:mm'))
+      setServerTime(moment(new Date(Time)).utc());
+      console.log("setServerTime===>", moment(new Date(Time)).utc())
+      setTimeFinal(new Date(Time))
+      hideTimePicker();
+    }
+
   };
   const cleremodel = () => {
     setName("")
@@ -502,6 +524,7 @@ const AddMyReminders = ({ navigation, route }) => {
                     isVisible={isDatePickerVisible}
                     mode="date"
                     locale="en_GB"
+                    minimumDate={new Date()}
                     onConfirm={handleConfirm}
                     onCancel={hideDatePicker}
                   />
@@ -509,7 +532,7 @@ const AddMyReminders = ({ navigation, route }) => {
                 <View style={{ paddingHorizontal: mobileView ? 0 : 10, }}></View>
                 <View style={styles.ColInput}>
                   <Text style={styles.labelInput}>Select Time</Text>
-                  <Pressable onPress={showTimePicker}>
+                  <Pressable onPress={() => { showTimePicker(); setTimeError(''); }}>
                     <View style={styles.Textbox1}>
 
                       <TextInput editable={false} value={TimeObj} style={styles.inputtext} />
@@ -517,15 +540,17 @@ const AddMyReminders = ({ navigation, route }) => {
                         rippleColor={Color.gray}
                         rippleSize={200}
                         style={styles.clockripple}
-                        onPress={showTimePicker}>
+                        onPress={() => { showTimePicker(); setTimeError(''); }}>
                         <AntDesign name="clockcircleo" size={18} color={Color.white} />
                       </Ripple>
                     </View>
                   </Pressable>
+                  {TimeError.length > 0 ? <Text style={{ color: 'red', marginLeft: 10 }}>{TimeError}</Text> : <></>}
                   <DateTimePickerModal
                     date={new Date(timeFinal)}
                     isVisible={isTimePickerVisible}
                     mode="time"
+                    minimumDate={new Date()}
                     onConfirm={handleTimeConfirm}
                     onCancel={hideTimePicker}
                   />

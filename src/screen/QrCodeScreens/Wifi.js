@@ -292,8 +292,10 @@ const Wifi = ({ route }) => {
         .then((res) => {
           console.log("qrcodeType=>", res.data)
           if (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "") {
+            navigation.navigate('MyQRCode')
             Qrcodestringadd(res?.data?._id)
           }
+          setViewLoading(false)
         })
         .catch((err) => {
           console.log("qrcodeTypeerr=>", err)
@@ -701,7 +703,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     paddingVertical: Platform.OS === 'android' ? 10 : 15,
     fontFamily: 'Poppins-Medium',
-    flex:1,
+    flex: 1,
   },
 
   ModalBody: {

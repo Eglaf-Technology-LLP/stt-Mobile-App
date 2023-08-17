@@ -664,7 +664,7 @@ const styles = StyleSheet.create({
   },
   containerStyle: {
     backgroundColor: 'white',
-    width: mobileView ? '90%' : 400,
+    width: mobileView ? '100%' : 400,
     alignSelf: 'center',
     borderRadius: 10,
   },

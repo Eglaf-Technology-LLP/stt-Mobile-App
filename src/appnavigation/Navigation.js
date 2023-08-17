@@ -1,11 +1,11 @@
-import React, {useEffect} from 'react';
-import {StyleSheet, View, Text, Image, TouchableOpacity} from 'react-native';
+import React, { useEffect } from 'react';
+import { StyleSheet, View, Text, Image, TouchableOpacity } from 'react-native';
 //import liraries
-import {createStackNavigator} from '@react-navigation/stack';
+import { createStackNavigator } from '@react-navigation/stack';
 // icon
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 
-import {useSelector} from 'react-redux';
+import { useSelector } from 'react-redux';
 // Screens
 import SplashScreen from '../screen/SplashScreen';
 import ScanScreen from '../screen/ScanScreen';
@@ -67,7 +67,7 @@ import Login from '../screen/Login/login';
 import Logout from '../screen/Login/Logout';
 import Registration from '../screen/Registration';
 import UpgradetoPremium from '../screen/UpgradetoPremium';
-import {Color, Shadow} from '../constants/Constants';
+import { Color, Shadow } from '../constants/Constants';
 import PersonalScan_Details from '../screen/PersonalScan_Details';
 import Card from '../screen/Card';
 // navigation
@@ -106,8 +106,8 @@ const styles = StyleSheet.create({
 });
 
 // create a component
-const Alldrawerscreen = ({navigation}) => {
-  const {user, auth0User, openFirstPage} = useSelector(
+const Alldrawerscreen = ({ navigation }) => {
+  const { user, auth0User, openFirstPage } = useSelector(
     state => state.userReducer,
   );
   // console.log("openFirstPage=>hellloooooo", openFirstPage)
@@ -127,63 +127,63 @@ const Alldrawerscreen = ({navigation}) => {
     }
   };
   const screens = [
-    {name: 'MyStuff', comp: MyStuff},
-    {name: 'ScanScreen', comp: ScanScreen},
-    {name: 'Product_Detail', comp: Product_Detail},
-    {name: 'Camera', comp: Camera},
-    {name: 'QRCodeScannerScreen', comp: QRCodeScannerScreen},
-    {name: 'QRCodeScannerScreen1', comp: QRCodeScannerScreen1},
-    {name: 'ComplainProduct', comp: ComplainProduct},
-    {name: 'MyCategory', comp: MyCategory},
-    {name: 'MyStuffcategory', comp: MyStuffcategory},
-    {name: 'EditCategory', comp: EditCategory},
-    {name: 'AddNewCategory', comp: AddNewCategory},
-    {name: 'CreateQrCode', comp: CreateQrCode},
-    {name: 'Url', comp: Url},
-    {name: 'TextPage', comp: TextPage},
-    {name: 'Contact', comp: Contact},
-    {name: 'Email', comp: Email},
-    {name: 'Sms', comp: Sms},
-    {name: 'Geo', comp: Geo},
-    {name: 'Calendar', comp: Calendar},
-    {name: 'SmartApp', comp: SmartApp},
-    {name: 'Wifi', comp: Wifi},
-    {name: 'Phone', comp: Phone},
-    {name: 'MyQr', comp: MyQr},
-    {name: 'MyQRCode', comp: MyQRCode},
-    {name: 'MyWallet', comp: MyWallet},
-    {name: 'MainCategory', comp: MainCategory},
-    {name: 'SubCategory', comp: SubCategory},
-    {name: 'MyReminders', comp: MyReminders},
-    {name: 'AddMyReminders', comp: AddMyReminders},
-    {name: 'EditReminders', comp: EditReminders},
-    {name: 'DataSecurity', comp: DataSecurity},
-    {name: 'Profile', comp: Profile},
-    {name: 'EditProfile', comp: EditProfile},
-    {name: 'Settings', comp: Settings},
-    {name: 'ChangePassword', comp: ChangePassword},
-    {name: 'AddPaymentMethod', comp: AddPaymentMethod},
-    {name: 'PaymentMethod', comp: PaymentMethod},
-    {name: 'Aboutus', comp: Aboutus},
-    {name: 'ContactandHelp', comp: ContactandHelp},
-    {name: 'ScanHistory', comp: ScanHistory},
-    {name: 'OfflineScanHistory', comp: OfflineScanHistory},
-    {name: 'SaveQrCode', comp: SaveQrCode},
-    {name: 'SaveProduct', comp: SaveProduct},
-    {name: 'AddNew', comp: AddNew},
-    {name: 'MyStuff1', comp: MyStuff1},
-    {name: 'Notification', comp: Notification},
-    {name: 'Chat', comp: Chat},
-    {name: 'Message', comp: Message},
-    {name: 'Mystuff_Detail', comp: Mystuff_Detail},
-    {name: 'QrCode_Detail', comp: QrCode_Detail},
-    {name: 'ScanDetail', comp: ScanDetail},
-    {name: 'AddCard', comp: AddCard},
-    {name: 'MyWishList', comp: MyWishList},
-    {name: 'RelatedProduct', comp: RelatedProduct},
-    {name: 'PersonalScan_Details', comp: PersonalScan_Details},
-    {name: 'UpgradetoPremium', comp: UpgradetoPremium},
-    {name: 'Card', comp: Card},
+    { name: 'MyStuff', comp: MyStuff },
+    { name: 'ScanScreen', comp: ScanScreen },
+    { name: 'Product_Detail', comp: Product_Detail },
+    { name: 'Camera', comp: Camera },
+    { name: 'QRCodeScannerScreen', comp: QRCodeScannerScreen },
+    { name: 'QRCodeScannerScreen1', comp: QRCodeScannerScreen1 },
+    { name: 'ComplainProduct', comp: ComplainProduct },
+    { name: 'MyCategory', comp: MyCategory },
+    { name: 'MyStuffcategory', comp: MyStuffcategory },
+    { name: 'EditCategory', comp: EditCategory },
+    { name: 'AddNewCategory', comp: AddNewCategory },
+    { name: 'CreateQrCode', comp: CreateQrCode },
+    { name: 'Url', comp: Url },
+    { name: 'TextPage', comp: TextPage },
+    { name: 'Contact', comp: Contact },
+    { name: 'Email', comp: Email },
+    { name: 'Sms', comp: Sms },
+    { name: 'Geo', comp: Geo },
+    { name: 'Calendar', comp: Calendar },
+    { name: 'SmartApp', comp: SmartApp },
+    { name: 'Wifi', comp: Wifi },
+    { name: 'Phone', comp: Phone },
+    { name: 'MyQr', comp: MyQr },
+    { name: 'MyQRCode', comp: MyQRCode },
+    { name: 'MyWallet', comp: MyWallet },
+    { name: 'MainCategory', comp: MainCategory },
+    { name: 'SubCategory', comp: SubCategory },
+    { name: 'MyReminders', comp: MyReminders },
+    { name: 'AddMyReminders', comp: AddMyReminders },
+    { name: 'EditReminders', comp: EditReminders },
+    { name: 'DataSecurity', comp: DataSecurity },
+    { name: 'Profile', comp: Profile },
+    { name: 'EditProfile', comp: EditProfile },
+    { name: 'Settings', comp: Settings },
+    { name: 'ChangePassword', comp: ChangePassword },
+    { name: 'AddPaymentMethod', comp: AddPaymentMethod },
+    { name: 'PaymentMethod', comp: PaymentMethod },
+    { name: 'Aboutus', comp: Aboutus },
+    { name: 'ContactandHelp', comp: ContactandHelp },
+    { name: 'ScanHistory', comp: ScanHistory },
+    { name: 'OfflineScanHistory', comp: OfflineScanHistory },
+    { name: 'SaveQrCode', comp: SaveQrCode },
+    { name: 'SaveProduct', comp: SaveProduct },
+    { name: 'AddNew', comp: AddNew },
+    { name: 'MyStuff1', comp: MyStuff1 },
+    { name: 'Notification', comp: Notification },
+    { name: 'Chat', comp: Chat },
+    { name: 'Message', comp: Message },
+    { name: 'Mystuff_Detail', comp: Mystuff_Detail },
+    { name: 'QrCode_Detail', comp: QrCode_Detail },
+    { name: 'ScanDetail', comp: ScanDetail },
+    { name: 'AddCard', comp: AddCard },
+    { name: 'MyWishList', comp: MyWishList },
+    { name: 'RelatedProduct', comp: RelatedProduct },
+    { name: 'PersonalScan_Details', comp: PersonalScan_Details },
+    { name: 'UpgradetoPremium', comp: UpgradetoPremium },
+    { name: 'Card', comp: Card },
   ];
   return (
     <Stack.Navigator
@@ -219,9 +219,9 @@ const Alldrawerscreen = ({navigation}) => {
                 <NavigationDrawerStructure navigationProps={navigation} />
               ),
               headerRight: () => (
-                <View style={{flexDirection: 'row', marginRight: 10}}>
+                <View style={{ flexDirection: 'row', marginRight: 10 }}>
                   <TouchableOpacity
-                    style={{paddingHorizontal: 13, marginTop: 5}}
+                    style={{ paddingHorizontal: 13, marginTop: 5 }}
                     onPress={() => {
                       navigation.push('MyStuff');
                     }}>

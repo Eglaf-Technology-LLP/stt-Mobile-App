@@ -246,6 +246,7 @@ const Sms = ({ route }) => {
       qrcodeTypeUpdate(qrcodeTypeModel, user?.id, id, auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log("qrcodeType=>", res.data)
+          navigation.navigate('MyQRCode')
           setViewLoading(false)
           // if (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "") {
           //   Qrcodestringadd(res?.data?._id)

@@ -521,7 +521,6 @@ const AddNew = ({ route }) => {
                 setViewLoading(true);
                 updateqrcodescanhistoryissavedtoSTTwallet(user?.id, SId, true, auth0Tokeninfo?.accessToken,)
                     .then((res) => {
-                        // console.log("ScanHistory=>", res.data)
                         setViewLoading(false)
                     })
                     .catch((err) => {
@@ -536,9 +535,7 @@ const AddNew = ({ route }) => {
         }
     }
     const QrCodeGenerate = (PID) => {
-        // let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID;
         let url = frontURL + 'productdetails?mapId=' + PID + '&render=details&maptarget=article';
-        // console.log("qrcose string url = ", url)
         let Qrcodestring = {
             UserCompanyID: user?.id,
             TargetType: "ArticleQrCode",
@@ -548,18 +545,14 @@ const AddNew = ({ route }) => {
         }
         creatercodeTypestring(Qrcodestring, user?.id, auth0Tokeninfo?.accessToken)
             .then((res) => {
-                // console.log("stuff=>412", res.data)
                 if (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "") {
                     GetQrcodestring(PID)
-                    // setProductID(PID)
                 }
             })
             .catch((err) => {
                 if (err?.data?.status === 404) {
-
                 }
                 setViewLoading(false)
-                // console.log(err.data)
             })
 
     }
@@ -581,30 +574,15 @@ const AddNew = ({ route }) => {
     const Submit = () => {
         console.log("Url====>fds", Url)
         let retval = true;
-        // if (StuffImage.length <= 0) {
-        //     setStuffImageError('Please Select Image')
-        //     retval = false;
-        // }
         if (StuffName === null || StuffName === undefined || StuffName === "") {
             setStuffNameError('Please Enter Your Name')
             retval = false;
         }
-        // if (StuffCurrencyID === null || StuffCurrencyID === undefined || StuffCurrencyID === "") {
-        //     setStuffCurrencyIDError('Please Select Currency')
-        //     retval = false;
-        // }
-        // if (StuffPrice === null || StuffPrice === undefined || StuffPrice === '') {
-        //     setStuffPriceError('Please Enter Price')
-        //     retval = false;
-        // }
-        if (finalStuffExpiryDate !== "0001-01-01 00:00:00") {
+        if (toggleCheckBox) {
             if (WarentyExpairyID === null || WarentyExpairyID === undefined || WarentyExpairyID === "") {
                 setWarentyExpairyIDError('Please select warrenty expairy type')
                 retval = false;
             }
-        }
-        else {
-            setWarentyExpairyID("")
         }
         if (WarentyExpairyID === "custom") {
             if (Multidates?.length <= 0) {
@@ -794,22 +772,15 @@ const AddNew = ({ route }) => {
         if (ProductObj != null && ProductObj != "" && ProductObj != "undefined")
             setViewLoading(true)
         let retval = true
-        // if (StuffImage.length <= 0) {
-        //     setStuffImageError('Please Select Image')
-        //     retval = false;
-        // }
         if (StuffName === null || StuffName === undefined || StuffName === "") {
             setStuffNameError('Please Enter Your Name')
             retval = false;
         }
-        if (finalStuffExpiryDate !== "0001-01-01") {
+        if (toggleCheckBox) {
             if (WarentyExpairyID === null || WarentyExpairyID === undefined || WarentyExpairyID === "") {
                 setWarentyExpairyIDError('Please select warrenty expairy type')
                 retval = false;
             }
-        }
-        else {
-            setWarentyExpairyID("")
         }
         if (WarentyExpairyID === "custom") {
             if (Multidates?.length <= 0) {
@@ -1471,22 +1442,15 @@ const AddNew = ({ route }) => {
                                                             onConfirm={onConfirmExpiryDate}
                                                         />
                                                     </View>
-                                                    {WarentyExpairyIDError.length > 0 && <Text style={styles.errorText}>{WarentyExpairyIDError}</Text>}
                                                 </View>
-
-
                                             </View>
                                         </List.Accordion>
                                     </View>
                                 }
-                                {/* {
-                                    StuffExpiryDate !== "Select date" && (
-                                       
-                                    )} */}
                                 <View style={styles.checkboxcontainer}>
                                     <Checkbox.Android
                                         status={toggleCheckBox ? 'checked' : 'unchecked'}
-                                        onPress={() => { setMultidates([]); setWarentyExpairyID(""); setToggleCheckBox(!toggleCheckBox) }}
+                                        onPress={() => { setMultidates([]); setWarentyExpairyID(""); setWarentyExpairyIDError(''); setToggleCheckBox(!toggleCheckBox); }}
                                         color={Color.pink}
                                     />
                                     <Text style={styles.labelInput}>Notification</Text>
@@ -1518,9 +1482,9 @@ const AddNew = ({ route }) => {
                                                     onBlur={() => setIsFocus(false)}
                                                     onChange={item => {
                                                         console.log("valueitem=>", item)
-                                                        // setMultidates([]);
                                                         setWarentyExpairyID(item.value);
                                                         setIsFocus(false);
+                                                        setWarentyExpairyIDError('')
                                                         if (item?.value === "custom") {
                                                             setshowMultiDate(true)
                                                         }
@@ -1553,6 +1517,7 @@ const AddNew = ({ route }) => {
                                                     label="Pick A Notification Date"
                                                 />
                                             </View>
+                                            {WarentyExpairyIDError.length > 0 && <Text style={styles.errorText}>{WarentyExpairyIDError}</Text>}
                                         </View>
                                     )
                                 }

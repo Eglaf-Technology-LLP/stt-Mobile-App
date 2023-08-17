@@ -10,6 +10,8 @@ import {
   SafeAreaView,
   ScrollView,
   ToastAndroid,
+  Pressable,
+  Linking,
 } from 'react-native';
 import { Checkbox } from 'react-native-paper';
 import Toast from 'react-native-root-toast';
@@ -69,7 +71,27 @@ const UpgradetoPremium = () => {
   const useRefSelectpackage = useRef(null);
   const [SelectpackageCurrency, setSelectpcakageCurrency] = useState([]);
   const [autorenewal, setautorenewal] = useState(true);
-
+  const [CoustoPacasge, setCoustoPacasge] = useState([
+    {
+      packageName: 'Customised Mobile',
+      isAdsAllow: false,
+      articalSavingCount: 'Tier based',
+      dataStorageCount: 'Tier based',
+      dynamicQrCodeCount: -1,
+      isDisabled: true,
+      updatedDate: new Date(),
+      Speaktous: 'Speak to us'
+    },
+    {
+      packageName: 'Free Mobile',
+      isAdsAllow: true,
+      articalSavingCount: '100',
+      dataStorageCount: 250000000,
+      dynamicQrCodeCount: -1,
+      isDisabled: true,
+      updatedDate: "1900-07-03T09:45:27.649Z"
+    }
+  ])
   const onchangeCurrency = (eitem) => {
     let SelectpackageCurrencyTemp = [...SelectpackageCurrency];
     SelectpackageCurrencyTemp.map((item) => {
@@ -90,10 +112,10 @@ const UpgradetoPremium = () => {
         height: '100%',
         ...Shadow,
       }}>
-      <View style={styles.header}>
+      {/* <View style={styles.header}>
         <Text style={styles.headertext}>Google Play</Text>
-      </View>
-      <View style={{ padding: 15 }}>
+      </View> */}
+      <View style={{ padding: 15, }}>
         <View style={styles.benefitscontainer}>
           <View style={styles.benefitsleftcontainer}>
             <Image
@@ -109,15 +131,16 @@ const UpgradetoPremium = () => {
             </Text>
           </View>
         </View>
+        <Text style={[styles.pricetext, { fontSize: 18, textAlign: 'center', marginVertical: 5 }]}>{renderItemdata?.packageName}</Text>
         <View style={styles.pricecontainer}>
-          <Text style={[styles.pricetext, { fontSize: 15 }]}>Starting today</Text>
-          <View>
+          {/* <Text style={[styles.pricetext, { fontSize: 15 }]}>Starting today</Text> */}
+          <View style={{ flexDirection: 'row' }}>
             <View style={styles.priceitemcontainer}>
               <Text style={styles.pricetext}>
-                {
+                {/* {
                   renderItemdata?.packageName ? renderItemdata?.packageName : "N/A"
-                } {" "}
-                {selectionismonthly === true ? "Monthly :-" : "Yearly :-"}
+                } {" "} */}
+                {selectionismonthly === true ? "Monthly :- " : "Yearly :- "}
               </Text>
             </View>
 
@@ -139,7 +162,6 @@ const UpgradetoPremium = () => {
             </View>
           </View>
         </View>
-
         <View style={styles.checkboxContainer}>
           <Checkbox
             status={autorenewal ? 'checked' : 'unchecked'}
@@ -148,10 +170,10 @@ const UpgradetoPremium = () => {
           />
           <Text style={styles.label}> Your subscribed package auto renewal</Text>
         </View>
-        <Text style={styles.simpledetail}>
+        {/* <Text style={styles.simpledetail}>
           Cancel at any time in Subscriptions on Google play
-        </Text>
-        <TouchableOpacity style={styles.cardcontainer}>
+        </Text> */}
+        {/* <TouchableOpacity style={styles.cardcontainer}>
           <Image
             source={require('../assets/Images/mastercard.png')}
             style={{ height: 20, width: 30, marginRight: 10 }}
@@ -176,8 +198,8 @@ const UpgradetoPremium = () => {
             color={Color.black}
             size={20}
           />
-        </TouchableOpacity>
-        <TouchableOpacity
+        </TouchableOpacity> */}
+        {/* <TouchableOpacity
           style={[styles.pricecontainer, { justifyContent: 'flex-start' }]}>
           <MaterialCommunityIcons
             name="information"
@@ -186,8 +208,8 @@ const UpgradetoPremium = () => {
             style={{ marginRight: 10 }}
           />
           <Text style={styles.simpledetail}>Contact Google Play</Text>
-        </TouchableOpacity>
-        <View style={styles.buttonContainer}>
+        </TouchableOpacity> */}
+        <View style={[styles.buttonContainer]}>
           <LeftIconButton
             title={'Continue'}
             color={Color.white}
@@ -210,14 +232,23 @@ const UpgradetoPremium = () => {
               //AddPackage(renderItemdata);
             }}
           />
+          <LeftIconButton
+            title={'Chancel'}
+            color={Color.white}
+            backgroundColor={Color.red}
+            showLoader={false}
+            onPress={() => {
+              sheetRef.current.snapTo(0)
+            }}
+          />
         </View>
       </View>
     </View>
   );
   useEffect(() => {
-    sheetRef.current.snapTo(0);
-    setrenderItemdata({});
-    GetPackageList(selectionismonthly);
+    // sheetRef.current.snapTo(0);
+    // setrenderItemdata({});
+    // GetPackageList(selectionismonthly);
     // getUsrLoginPackageDetail();
     const unsubscribe = navigation.addListener('focus', () => {
       GetPackageList(selectionismonthly);
@@ -227,6 +258,7 @@ const UpgradetoPremium = () => {
     });
     return unsubscribe;
   }, []);
+
   const GetPackageList = async (ismonthly) => {
     console.log('ismonthly===', ismonthly);
     setpackageListData([])
@@ -234,7 +266,7 @@ const UpgradetoPremium = () => {
       setViewLoading(true);
       getAllPackageListWithActivePackage(user?.id, auth0Tokeninfo?.accessToken, ismonthly)
         .then(responce => {
-
+          console.log('PackageListResponce===269', responce?.data);
           if (
             responce?.data !== null &&
             responce?.data !== undefined &&
@@ -248,7 +280,10 @@ const UpgradetoPremium = () => {
             //   })
 
             // });
-            setpackageListData(responce?.data);
+            let CoustoPacasgeFinal = [...CoustoPacasge]
+            CoustoPacasgeFinal = CoustoPacasgeFinal.concat(responce?.data);
+            let finalData = CoustoPacasgeFinal?.sort((a, b) => a?.updatedDate.localeCompare(b?.updatedDate))
+            setpackageListData(finalData);
             setViewLoading(false);
             console.log('PackageListResponce===', responce?.data);
           } else {
@@ -330,12 +365,17 @@ const UpgradetoPremium = () => {
     if (bytes !== null && bytes !== '' && bytes !== undefined) {
       var sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
       if (bytes == 0) return 0;
-      var i = parseInt(Math.floor(Math.log(bytes) / Math.log(1024)));
-      if (i == 0) return bytes + ' ' + sizes[i];
-      return (bytes / Math.pow(1024, i)).toFixed(2) + ' ' + sizes[i];
+      var i = parseInt(Math.floor(Math.log(bytes) / Math.log(1000)));
+      if (i == 0) return bytes;
+      return (bytes / Math.pow(1024, i)).toFixed(0);
     } else {
       return 'N/A';
     }
+    //   if (i == 0) return bytes + ' ' + sizes[i];
+    //   return (bytes / Math.pow(1024, i)).toFixed(0) + ' ' + sizes[i];
+    // } else {
+    //   return 'N/A';
+    // }
   };
 
   // const createTwoButtonAlert = () =>
@@ -371,7 +411,7 @@ const UpgradetoPremium = () => {
       .catch(err => {
         setCencelViewLoading(false);
         setpackageData(null);
-        console.log('PackageListError', err);
+        console.log('PackageListErrorfeg', err);
       });
   };
 
@@ -481,8 +521,7 @@ const UpgradetoPremium = () => {
               ]}
               onPress={async () => {
                 GetPackageList(true);
-                setSelectionismonthly(true);
-                setSelectionisYearly(false);
+                setSelectionismonthly(!selectionismonthly);
               }}>
               <Text
                 style={[
@@ -495,19 +534,18 @@ const UpgradetoPremium = () => {
             <TouchableOpacity
               style={[
                 styles.btn,
-                selectionisYearly === true
+                selectionismonthly === false
                   ? { backgroundColor: '#0573be', ...Shadow.boxShadow }
                   : null,
               ]}
               onPress={async () => {
                 await GetPackageList(false);
-                setSelectionismonthly(false);
-                setSelectionisYearly(true);
+                setSelectionismonthly(!selectionismonthly);
               }}>
               <Text
                 style={[
                   styles.btnText,
-                  selectionisYearly === true ? { color: 'white' } : null,
+                  selectionismonthly === false ? { color: 'white' } : null,
                 ]}>
                 Annually
               </Text>
@@ -526,10 +564,19 @@ const UpgradetoPremium = () => {
                         mobileView && { width: 300, },
                       ]}>
                       <Height height={15} />
+                      {item?.isActive ?
+                        <Text
+                          style={[styles.ActiveText]}>
+                          <View style={{ height: 10, width: 10, borderRadius: 10, backgroundColor: Color?.green, marginHorizontal: 20 }}></View>
+                          {' ' + 'Active'}
+                        </Text>
+                        : <></>
+                      }
                       <Text
                         style={[styles.planboxtitle, { color: firstboxColor }]}>
                         {item?.packageName}
                       </Text>
+
                       {/* <Text
                         style={[styles.planboxtitle, { color: firstboxColor }]}>
                         {0 }£ / Month
@@ -538,88 +585,137 @@ const UpgradetoPremium = () => {
                       <Text style={styles.planboxsubtext}>
                         {0}£/ Annually (save 20%)
                       </Text> */}
+                      {/* {item?.currencyList?.length > 0 && item?.currencyList.map((subitem, index) => {
+                        return <>
+                          <View style={styles.pacageDataRow}>
+                            <Text style={styles.planboxsubtext}>{subitem?.label + " " + subitem?.otherName + " " + subitem?.priceValue}</Text>
+                          </View>
+                        </>
 
-                      <Text style={styles.planboxsubtext}>
-                        Max items storage{' '}
+                      })} */}
+                      {/* <View style={{ paddingVertical: 10 }}></View> */}
+                      {item?.Speaktous ?
+                        <View style={styles.pacageDataRow} >
+                          <Pressable
+                            style={[
+                              styles.planboxbtn,
+                            ]}
+                            onPress={() => {
+                              Linking.openURL(`mailto:'`);
+                            }}
+                          >
+                            <Text style={[styles.planboxbtntext]}>{item?.Speaktous}</Text>
+                          </Pressable>
+                        </View>
+                        : <></>
+                      }
+                      <View style={styles.pacageDataRow}>
                         <Text
                           style={{
                             fontFamily: 'Poppins-Bold',
                             color: Color.black,
+                            width: '30%'
+                          }}>
+                          {item?.isAdsAllow ? 'Yes' : 'No'}
+                        </Text>
+                        <Text style={styles.planboxsubtext}>
+                          Google Ads
+                        </Text>
+                      </View>
+                      <View style={styles.pacageDataRow}>
+                        <Text
+                          style={{
+                            fontFamily: 'Poppins-Bold',
+                            color: Color.black,
+                            width: '30%'
                           }}>
                           {item?.articalSavingCount}
                         </Text>
-                      </Text>
-                      <Text style={styles.planboxsubtext}>
-                        Cloud Storage{' '}
+                        <Text style={styles.planboxsubtext}>
+                          Article/QR Code saved
+                        </Text>
+                      </View>
+                      <View style={styles.pacageDataRow}>
                         <Text
                           style={{
                             fontFamily: 'Poppins-Bold',
                             color: Color.black,
+                            width: '30%'
                           }}>
-                          {/* {(item?.dataStorageCount / 1048576).toFixed(2)} MB */}
-                          {bytesToSize(item?.dataStorageCount)}
+                          {/* {bytesToSize(item?.dataStorageCount)} */}
+                          {(item?.dataStorageCount) / 1000000}
                         </Text>
-                      </Text>
-                      {item?.currencyList?.length > 0 && item?.currencyList.map((subitem, index) => {
-                        return <>
-                          <Text style={styles.planboxsubtext}>{subitem?.label + " " + subitem?.otherName + " " + subitem?.priceValue}</Text>
-                        </>
-
-                      })}
-
-                      <View style={styles.btnrow}>
-                        <TouchableOpacity
-                          onPress={async () => {
-                            await item?.currencyList.forEach((element, index) => {
-                              console.log("index==>", index)
-                              if (index === 0) {
-                                element.selected = true;
-                              }
-                              else {
-                                element.selected = false;
-                              }
-                            });
-                            setSelectpcakageCurrency(item?.currencyList)
-                            setrenderItemdata(item);
-                            console.log("item?.currencyList===>", item?.currencyList)
-                            await sheetRef.current.snapTo(1);
-                            // setPrice(item?.monthlyPrice);
-                          }}
-                          style={[
-                            styles.planboxbtn,
-                            {
-                              backgroundColor:
-                                packageData?.systemPackageDetail?._id ===
-                                  item?._id
-                                  ? 'black'
-                                  : firstboxColor,
-                            },
-                            //   {backgroundColor: firstboxColor},
-                          ]}>
-                          <Text style={[styles.planboxbtntext]}>
-                            {item.isActive === true
-                              ? 'continue'
-                              : 'Subscribe'}
-                          </Text>
-                        </TouchableOpacity>
-                        {item.isActive === true ? (
+                        <Text style={styles.planboxsubtext}>
+                          MB Storage space
+                        </Text>
+                      </View>
+                      <View style={styles.pacageDataRow}>
+                        <Text
+                          style={{
+                            fontFamily: 'Poppins-Bold',
+                            color: Color.black,
+                            width: '30%'
+                          }}>
+                          {item?.dynamicQrCodeCount === -1 ? 'Unlimited' : item?.dynamicQrCodeCount}
+                        </Text>
+                        <Text style={styles.planboxsubtext}>
+                          Dynamic QR Codes
+                        </Text>
+                      </View>
+                      {item?.isDisabled ? <></> :
+                        <View style={styles.btnrow}>
                           <TouchableOpacity
-                            onPress={() => {
-                              setCancelvisible(true);
+                            onPress={async () => {
+                              await item?.currencyList.forEach((element, index) => {
+                                console.log("index==>", index)
+                                if (index === 0) {
+                                  element.selected = true;
+                                }
+                                else {
+                                  element.selected = false;
+                                }
+                              });
+                              setSelectpcakageCurrency(item?.currencyList)
+                              setrenderItemdata(item);
+                              console.log("item?.currencyList===>", item?.currencyList)
+                              await sheetRef.current.snapTo(1);
+                              // setPrice(item?.monthlyPrice);
                             }}
                             style={[
                               styles.planboxbtn,
                               {
-                                backgroundColor: 'red',
+                                backgroundColor:
+                                  packageData?.systemPackageDetail?._id ===
+                                    item?._id
+                                    ? 'black'
+                                    : firstboxColor,
                               },
                               //   {backgroundColor: firstboxColor},
                             ]}>
-                            <Text style={[styles.planboxbtntext]}>cancel</Text>
+                            <Text style={[styles.planboxbtntext]}>
+                              {item?.isActive === true
+                                ? 'continue'
+                                : 'Subscribe'}
+                            </Text>
                           </TouchableOpacity>
-                        ) : (
-                          <></>
-                        )}
-                      </View>
+                          {item?.isActive === true ? (
+                            <TouchableOpacity
+                              onPress={() => {
+                                setCancelvisible(true);
+                              }}
+                              style={[
+                                styles.planboxbtn,
+                                {
+                                  backgroundColor: 'red',
+                                },
+                              ]}>
+                              <Text style={[styles.planboxbtntext]}>cancel</Text>
+                            </TouchableOpacity>
+                          ) : (
+                            <></>
+                          )}
+                        </View>
+                      }
                     </View>
                   );
                 })
@@ -636,7 +732,8 @@ const UpgradetoPremium = () => {
       <BottomSheet
         ref={sheetRef}
         // snapPoints={[0, 300, 450 ]}
-        snapPoints={['-10%', window.height * 0.7, window.height * 0.7]}
+        // snapPoints={['-10%', window.height * 0.7, window.height * 0.7]}
+        snapPoints={['-10%', window.height - 50, window.height - 50]}
         // borderRadius={20}
         initialSnap={0}
         renderContent={renderContent}
@@ -698,7 +795,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   label: {
-    margin: 8,
+    marginTop: 8,
   },
   rediobtnrow: {
     flexDirection: 'row',
@@ -754,7 +851,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: 'Poppins-SemiBold',
     color: Color.black,
-    lineHeight: 18,
+    // lineHeight: 18,
   },
 
   simpledetail: {
@@ -801,7 +898,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 15,
+    marginVertical: 5,
   },
   bestoffercontainer: {
     position: 'absolute',
@@ -902,6 +999,7 @@ const styles = StyleSheet.create({
   },
   benefitsrightcontainer: {
     flex: 1,
+    marginVertical: 5,
   },
   benefitscontainer: {
     flexDirection: 'row',
@@ -910,7 +1008,7 @@ const styles = StyleSheet.create({
   benefitsleftcontainer: {
     height: 75,
     width: 75,
-    alignItems: 'center',
+    // alignItems: 'center',
     justifyContent: 'center',
   },
   benefitsimgs: {
@@ -1005,7 +1103,25 @@ const styles = StyleSheet.create({
   radioButtonText: {
     fontSize: 16,
     marginLeft: 16
-  }
+  },
+  pacageDataRow: {
+    flexDirection: 'row',
+    paddingHorizontal: 10
+  },
+  checkboxContainer: {
+    flexDirection: 'row',
+    marginVertical: 5,
+    // paddingHorizontal: 10
+
+  },
+  ActiveText: {
+    position: 'absolute',
+    top: 5,
+    right: 10,
+    color: Color.green,
+    fontSize: 12,
+    fontFamily: 'Poppins-Medium',
+  },
 });
 
 export default UpgradetoPremium;

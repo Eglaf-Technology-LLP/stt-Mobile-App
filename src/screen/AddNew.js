@@ -469,6 +469,7 @@ const AddNew = ({ route }) => {
                 }
                 else {
                     if (ProductID !== null && ProductID !== undefined && ProductID !== "") {
+                        backButtonClick()
                     }
                     else {
                         temp1.push(item.fileName)
@@ -482,7 +483,7 @@ const AddNew = ({ route }) => {
                 'FilePathList': temp1
             }
             let jsonStrigyfimodel = JSON.stringify(UploadModel)
-            // console.log("fileUpload te===>jsonStrigyfimodel",jsonStrigyfimodel)
+            console.log("fileUpload te===>jsonStrigyfimodel", jsonStrigyfimodel)
             uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
                 .then((res) => {
                     if (res?.data.responseType === 'Success') {
@@ -848,10 +849,10 @@ const AddNew = ({ route }) => {
                 updateMyStuff(user?.id, Articlemodel, ProductObj, auth0Tokeninfo?.accessToken)
                     .then((res) => {
                         if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
-                            fileUploadLablePost(res.data?._id)
                             GetAllArticleSegmentList(res.data?._id);
+                            fileUploadLablePost(res.data?._id)
                             // setViewLoading(false)
-                            backButtonClick();
+                            // backButtonClick();
                             cleremodel();
                         }
                         else {

@@ -452,52 +452,57 @@ const AddNew = ({ route }) => {
         setStuffRemarkError('')
     }
     const fileUploadLablePost = (LabelIDObj) => {
-        let retval = true;
-        if (retval === true) {
-            let temp = []
-            let temp1 = []
-            if (StuffImage.length > 0) {
-                StuffImage?.forEach((item, i) => {
-                    console.log("byteStoragesdfsafg=====>", item?.size)
-                    if (item.data !== null && item.data !== undefined && item.data !== "") {
-                        let tep = {
-                            'path': item.path,
-                            'sourceURL': item.path,
-                            'data': item.data,
-                            'size': item.size
-                        }
-                        // console.log("fileUpload te===>",tep)
-                        temp.push(tep)
+        let temp = []
+        let temp1 = []
+        if (StuffImage.length > 0) {
+            StuffImage?.forEach((item, i) => {
+                console.log("byteStoragesdfsafg=====>", item?.size)
+                if (item.data !== null && item.data !== undefined && item.data !== "") {
+                    let tep = {
+                        'path': item.path,
+                        'sourceURL': item.path,
+                        'data': item.data,
+                        'size': item.size
+                    }
+                    // console.log("fileUpload te===>",tep)
+                    temp.push(tep)
+                }
+                else {
+                    if (ProductID !== null && ProductID !== undefined && ProductID !== "") {
+                        backButtonClick()
                     }
                     else {
-                        if (ProductID !== null && ProductID !== undefined && ProductID !== "") {
-                        }
-                        else {
-                            temp1.push(item.fileName)
-                        }
+                        temp1.push(item.fileName)
                     }
-                })
-                let UploadModel = {
-                    'TargetID': LabelIDObj,
-                    'TargerType': 'articleimage',
-                    'FileList': temp,
-                    'FilePathList': temp1
                 }
-                let jsonStrigyfimodel = JSON.stringify(UploadModel)
-                // console.log("fileUpload te===>jsonStrigyfimodel",jsonStrigyfimodel)
-                uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
-                    .then((res) => {
-                        if (res?.data.responseType === 'Success') {
-                            setProductID(LabelIDObj)
-                        }
-                        else if (res?.data.responseType === 'Storage Error') {
-                            alert(res?.data.message)
-                        }
-                    })
-                    .catch((err) => {
-                        console.log("fileUploadError===>", err)
-                    })
+            })
+            let UploadModel = {
+                'TargetID': LabelIDObj,
+                'TargerType': 'articleimage',
+                'FileList': temp,
+                'FilePathList': temp1
             }
+            let jsonStrigyfimodel = JSON.stringify(UploadModel)
+            console.log("fileUpload te===>jsonStrigyfimodel", jsonStrigyfimodel)
+            uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
+                .then((res) => {
+                    if (res?.data.responseType === 'Success') {
+                        // setProductID(LabelIDObj)
+                        backButtonClick()
+                    }
+                    else if (res?.data.responseType === 'Storage Error') {
+                        alert(res?.data.message)
+                    }
+                    setViewLoading(false)
+                })
+                .catch((err) => {
+                    console.log("fileUploadError===>", err)
+                    setViewLoading(false)
+                })
+        }
+        else {
+            backButtonClick()
+            setViewLoading(false)
         }
     }
     const cleremodel = () => {
@@ -561,7 +566,7 @@ const AddNew = ({ route }) => {
             if (PID !== null && PID !== undefined && PID !== "") {
                 getQrcodestrings(user?.id, PID, auth0Tokeninfo?.accessToken,)
                     .then((res) => {
-                        setProductID(PID)
+                        // setProductID(PID)
                         setQrcodetypedata(res.data)
                     })
                     .catch((err) => {
@@ -641,7 +646,7 @@ const AddNew = ({ route }) => {
                                         fileUploadLablePost(res.data?._id);
                                         CreateSegmentList(res.data?._id)
                                         QrCodeGenerate(res.data?._id)
-                                        setViewLoading(false)
+                                        cleremodel();
                                     }
                                     else {
                                         setViewLoading(false);
@@ -844,11 +849,10 @@ const AddNew = ({ route }) => {
                 updateMyStuff(user?.id, Articlemodel, ProductObj, auth0Tokeninfo?.accessToken)
                     .then((res) => {
                         if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
-                            fileUploadLablePost(res.data?._id)
                             GetAllArticleSegmentList(res.data?._id);
-                            setViewLoading(false)
-                            //    navigation.push('MyStuff');
-                            backButtonClick();
+                            fileUploadLablePost(res.data?._id)
+                            // setViewLoading(false)
+                            // backButtonClick();
                             cleremodel();
                         }
                         else {
@@ -1288,7 +1292,7 @@ const AddNew = ({ route }) => {
                                                                 rippleColor={Color.gray}
                                                                 rippleSize={200}
                                                                 rippleContainerBorderRadius={50}
-                                                                style={styles.cancelButton}
+                                                                style={[styles.cancelButton, { paddingTop: 15 }]}
                                                                 onPress={() => { setfinalAddedDate(moment(new Date("0001-01-01 00:00:00")).format("YYYY-MM-DD")), setAddedDate('Select date') }}
                                                             >
                                                                 <AntDesign name="close" size={15} color={Color.red} />
@@ -1339,11 +1343,11 @@ const AddNew = ({ route }) => {
                                                     <View style={styles.listtextboxcontainer}>
                                                         <Dropdown
                                                             containerStyle={{
-                                                                ...Shadow,
+                                                                // ...Shadow,
                                                                 overflow: 'hidden',
-                                                                borderRadius: 10,
+                                                                borderRadius: 5,
                                                             }}
-                                                            style={styles.dropdowntextbox}
+                                                            style={styles.dropdowntextbox1}
                                                             placeholderStyle={styles.placeholderStyle}
                                                             selectedTextStyle={styles.selectedTextStyle}
                                                             itemTextStyle={styles.itemTextStyle}
@@ -1612,7 +1616,7 @@ const AddNew = ({ route }) => {
                                         </View>
                                     </View>
                                     : <></>}
-                                <View style={styles.subcontainer}>
+                                {/* <View style={styles.subcontainer}>
                                     {ProductID !== null && ProductID !== undefined && ProductID !== '' ?
                                         <View style={styles.buttonContainer}>
                                             <RightIconButton
@@ -1625,7 +1629,7 @@ const AddNew = ({ route }) => {
                                         </View>
                                         : <></>
                                     }
-                                </View>
+                                </View> */}
                                 <View style={styles.btnrow}>
                                     {ProductID !== null && ProductID !== undefined && ProductID !== '' ?
                                         <View style={styles.buttonContainer3}>
@@ -2007,6 +2011,17 @@ const styles = StyleSheet.create({
         marginVertical: 5,
         ...Shadow,
         height: 46,
+    },
+    dropdowntextbox1: {
+        backgroundColor: Color.white,
+        borderRadius: 5,
+        paddingHorizontal: 10,
+        width: "100%",
+        marginVertical: 5,
+        // ...Shadow,
+        height: 40,
+        borderColor: Color.gray,
+        borderWidth: 1
     },
     listtextbox: {
         backgroundColor: Color.white,

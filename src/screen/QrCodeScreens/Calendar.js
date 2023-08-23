@@ -317,6 +317,7 @@ const Calendar = ({ route }) => {
           // if (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "") {
           //   // Qrcodestringadd(res?.data?._id)
           // }
+          navigation.navigate('MyQRCode')
           setViewLoading(false)
         })
         .catch((err) => {
@@ -685,13 +686,13 @@ const styles = StyleSheet.create({
     backgroundColor: Color.white,
     borderRadius: 10,
     ...Shadow,
-    marginHorizontal:10,
+    marginHorizontal: 10,
     paddingHorizontal: 10,
     fontSize: 14,
     lineHeight: 20,
     minHeight: Platform.OS === 'android' ? 100 : 100,
     fontFamily: 'Poppins-Medium',
-    flex:1,
+    flex: 1,
   },
   ColInput: {
     marginTop: 0,
@@ -793,7 +794,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     paddingVertical: Platform.OS === 'android' ? 10 : 15,
     fontFamily: 'Poppins-Medium',
-    flex:1,
+    flex: 1,
   },
   Textbox1: {
     marginHorizontal: 10,
@@ -809,7 +810,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     paddingVertical: Platform.OS === 'android' ? 0 : 5,
     fontFamily: 'Poppins-Medium',
-    flex:1,
+    flex: 1,
   },
   ModalBody: {
     paddingVertical: 16,

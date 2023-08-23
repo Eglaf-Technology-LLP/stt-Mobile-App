@@ -48,7 +48,7 @@ const AddMyReminders = ({ navigation, route }) => {
 
   const [ProductList, setProductList] = useState([]);
   const [ProductID, setProductID] = useState(route.params.Productid);
-  console.log('pRODUCTiD=>', route.params)
+  // console.log('pRODUCTiD=>', route.params)
   const [ReminderID, setReminderID] = useState(route.params.ReminderId);
   const [ReminderDetails, setReminderDetails] = useState('');
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
@@ -64,7 +64,7 @@ const AddMyReminders = ({ navigation, route }) => {
   const [ReminderTypeID, setReminderTypeID] = useState('');
   const [subcategory, setsubcategory] = useState(ReminderDetails?.articleProductDetail?.subCategoryDetail);
   const [alerm, setAlerm] = useState('')
-  console.log("setAlerm", alerm)
+  // console.log("setAlerm", alerm)
   const [CItem, setCItem] = useState('');
   const [Subitem, setSubitem] = useState('');
   const [CItem1, setCItem1] = useState('');
@@ -114,11 +114,12 @@ const AddMyReminders = ({ navigation, route }) => {
   const [DateObj, setDate] = React.useState(moment(new Date()).format('DD-MM-YYYY'));
   const [dateFinal, setdateFinal] = useState(moment(new Date()));
   const [TimeObj, setTime] = React.useState(moment(new Date()).format('hh:mm A'));
-  const [TimeObj1, setTime1] = React.useState(moment(new Date()).format('HH:mm'));
+  const [TimeObj1, setTime1] = React.useState(moment(new Date()).format('HH:mm:ss'));
   const [ServerTime, setServerTime] = React.useState(moment(new Date()).utc());
   const [timeFinal, setTimeFinal] = useState((new Date()))
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
   const [isTimePickerVisible, setTimePickerVisibility] = useState(false);
+  const [TimeError, setTimeError] = React.useState('');
   const showDatePicker = () => {
     setDatePickerVisibility(true);
   };
@@ -136,15 +137,40 @@ const AddMyReminders = ({ navigation, route }) => {
     hideDatePicker();
     setDate(moment(date).format('DD-MM-YYYY'));
     setdateFinal(date)
+    let TimeDate = moment(date).format('YYYY-MM-DD ') + TimeObj1
+    setServerTime(moment(new Date(TimeDate)).utc());
+    if (moment(date).format('DD-MM-YYYY') === moment(new Date()).format('DD-MM-YYYY')) {
+      setTime(moment(new Date()).format('hh:mm A'))
+      setTime1(moment(new Date()).format('HH:mm:ss'))
+      let TimeDate = moment(date).format('YYYY-MM-DD ') + moment(new Date()).format('HH:mm:ss')
+      setServerTime(moment(new Date(TimeDate)).utc());
+    }
   };
   const handleTimeConfirm = Time => {
     console.log("Time======>", Time)
-    setTime(moment(Time).format('hh:mm A'));
-    setTime1(moment(Time).format('HH:mm'))
-    setServerTime(moment(new Date(Time)).utc());
-    console.log("setServerTime===>", moment(new Date(Time)).utc())
-    setTimeFinal(new Date(Time))
-    hideTimePicker();
+    if (DateObj === moment(new Date()).format('DD-MM-YYYY')) {
+      if (moment(Time).format('HH:mm:ss') >= moment(new Date()).format('HH:mm:ss')) {
+        setTime(moment(Time).format('hh:mm A'));
+        setTime1(moment(Time).format('HH:mm:ss'))
+        let TimeDate = moment(dateFinal).format('YYYY-MM-DD ') + moment(Time).format('HH:mm:ss')
+        setServerTime(moment(new Date(TimeDate)).utc());
+        setTimeFinal(new Date(Time))
+        hideTimePicker();
+      }
+      else {
+        hideTimePicker();
+        setTimeError('Plese select past time')
+      }
+    }
+    else {
+      setTime(moment(Time).format('hh:mm A'));
+      setTime1(moment(Time).format('HH:mm'))
+      let TimeDate = moment(dateFinal).format('YYYY-MM-DD ') + moment(Time).format('HH:mm:ss')
+      setServerTime(moment(new Date(TimeDate)).utc());
+      setTimeFinal(new Date(Time))
+      hideTimePicker();
+    }
+
   };
   const cleremodel = () => {
     setName("")
@@ -337,23 +363,18 @@ const AddMyReminders = ({ navigation, route }) => {
           .then((res) => {
             setReminderDetails(res?.data);
             setName(res?.data?.name);
-            //setProductname()
             setCategory(res?.data?.articleProductDetail?.categorydetail);
             setsubcategory(res?.data?.articleProductDetail?.subCategoryDetail);
-            // setTime(moment(res?.data?.alarmTime).format('hh:mm'));
-            setTime(res?.data?.alarmTime ? res?.data?.alarmTime : "00:00");
+            setTime(res?.data?.alarmTime ? res?.data?.alarmTime : "00:00:00");
             setDate(moment(res?.data?.alarmDate).format('DD-MM-YYYY'));
             setdateFinal(res?.data?.alarmDate);
-            // setTimeFinal(res?.data?.alarmTime);
-            const hh = res?.data?.alarmTime ? res?.data?.alarmTime.split(':')[0] : "00";
-            const mm = res?.data?.alarmTime ? res?.data?.alarmTime.split(':')[1] : "00";
-            const todaydate = moment(new Date()).format("YYYY-MM-DD");
-            const date1 = moment(todaydate).set("hour", hh).set("minute", mm);
-            console.log("date1=====>", new Date(date1))
+            let date1 = moment(new Date()).format('YYYY-MM-DD ') + res?.data?.alarmTime
+            let TimeDate = moment(res?.data?.alarmDate).format('YYYY-MM-DD ') + res?.data?.alarmTime
+            setServerTime(moment(new Date(TimeDate)).utc());
+            console.log("moment(new Date(TimeDate)).utc()==>", moment(new Date(TimeDate)).utc())
             setTimeFinal(date1 ? new Date(date1) : new Date());
-            setServerTime(moment(new Date(date1)).utc())
             setTime(res?.data?.alarmTime ? moment(new Date(date1)).format('hh:mm A') : "00:00");
-            setTime1(res?.data?.alarmTime ? moment(new Date(date1)).format('HH:mm') : moment(new Date()).format('HH:mm'))
+            setTime1(res?.data?.alarmTime ? moment(new Date(date1)).format('HH:mm:ss') : moment(new Date()).format('HH:mm:ss'))
             setAlerm(res?.data?.repeatOptionDetail);
             setCItem1(res?.data?.articleProductDetail?.categorydetail);
             setSubitem1(res?.data?.articleProductDetail?.subCategoryDetail);
@@ -502,6 +523,7 @@ const AddMyReminders = ({ navigation, route }) => {
                     isVisible={isDatePickerVisible}
                     mode="date"
                     locale="en_GB"
+                    minimumDate={new Date()}
                     onConfirm={handleConfirm}
                     onCancel={hideDatePicker}
                   />
@@ -509,7 +531,7 @@ const AddMyReminders = ({ navigation, route }) => {
                 <View style={{ paddingHorizontal: mobileView ? 0 : 10, }}></View>
                 <View style={styles.ColInput}>
                   <Text style={styles.labelInput}>Select Time</Text>
-                  <Pressable onPress={showTimePicker}>
+                  <Pressable onPress={() => { showTimePicker(); setTimeError(''); }}>
                     <View style={styles.Textbox1}>
 
                       <TextInput editable={false} value={TimeObj} style={styles.inputtext} />
@@ -517,15 +539,17 @@ const AddMyReminders = ({ navigation, route }) => {
                         rippleColor={Color.gray}
                         rippleSize={200}
                         style={styles.clockripple}
-                        onPress={showTimePicker}>
+                        onPress={() => { showTimePicker(); setTimeError(''); }}>
                         <AntDesign name="clockcircleo" size={18} color={Color.white} />
                       </Ripple>
                     </View>
                   </Pressable>
+                  {TimeError.length > 0 ? <Text style={{ color: 'red', marginLeft: 10 }}>{TimeError}</Text> : <></>}
                   <DateTimePickerModal
                     date={new Date(timeFinal)}
                     isVisible={isTimePickerVisible}
                     mode="time"
+                    minimumDate={new Date()}
                     onConfirm={handleTimeConfirm}
                     onCancel={hideTimePicker}
                   />

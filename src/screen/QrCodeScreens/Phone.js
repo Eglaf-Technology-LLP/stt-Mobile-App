@@ -233,6 +233,7 @@ const Phone = ({ route }) => {
       qrcodeTypeUpdate(qrcodeTypeModel, user?.id, id, auth0Tokeninfo?.accessToken)
         .then((res) => {
           console.log("qrcodeType=>", res.data)
+          navigation.navigate('MyQRCode')
           setViewLoading(false)
           // if (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "") {
           //   Qrcodestringadd(res?.data?._id)
@@ -584,7 +585,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     paddingVertical: Platform.OS === 'android' ? 10 : 15,
     fontFamily: 'Poppins-Medium',
-    flex:1,
+    flex: 1,
   },
 
   ModalBody: {

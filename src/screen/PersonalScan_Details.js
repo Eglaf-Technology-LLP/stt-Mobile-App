@@ -358,16 +358,16 @@ const PersonalScan_Details = ({ route }) => {
                                                     </View>
                                                     {PersonalDetails?.houseNo || PersonalDetails?.street || PersonalDetails?.city || PersonalDetails?.postcode ?
                                                         <View style={styles.InputContainer}>
-                                                            <Text style={styles.labelInput}>{PersonalDetails?.houseNo || PersonalDetails?.street || PersonalDetails?.city || PersonalDetails?.postcode ? PersonalDetails?.houseNo ? PersonalDetails?.houseNo : 'N/A' + ',' + PersonalDetails?.street ? PersonalDetails?.street : 'N/A' + ',' + PersonalDetails?.city ? PersonalDetails?.city : 'N/A' + ',' + PersonalDetails?.postcode ? PersonalDetails?.postcode : 'N/A' : "N/A"}</Text>
+                                                            <Text style={styles.labelInput}>{PersonalDetails?.houseNo ? PersonalDetails?.houseNo : 'N/A' + ',' + PersonalDetails?.street ? PersonalDetails?.street : 'N/A' + ',' + PersonalDetails?.city ? PersonalDetails?.city : 'N/A' + ',' + PersonalDetails?.postcode ? PersonalDetails?.postcode : 'N/A'}</Text>
                                                             <Text style={styles.remarktext}>Location</Text>
                                                         </View>
-                                                        : <></>}
-                                                    {PersonalDetails?.address ?
-                                                        <View style={styles.InputContainer}>
-                                                            <Text style={styles.labelInput}>{PersonalDetails?.address ? PersonalDetails?.address : 'N/A'}</Text>
-                                                            <Text style={styles.remarktext}>Location</Text>
-                                                        </View>
-                                                        : <></>}
+                                                        :
+                                                        PersonalDetails?.address ?
+                                                            <View style={styles.InputContainer}>
+                                                                <Text style={styles.labelInput}>{PersonalDetails?.address ? PersonalDetails?.address : 'N/A'}</Text>
+                                                                <Text style={styles.remarktext}>Location</Text>
+                                                            </View>
+                                                            : <Text style={[styles.labelInput, { marginTop: 10 }]}>{'N/A'}</Text>}
                                                 </View>
                                                 <View style={styles.row}>
                                                     <View style={styles.labelIcon}>

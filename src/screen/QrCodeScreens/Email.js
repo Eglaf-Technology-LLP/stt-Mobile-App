@@ -249,6 +249,7 @@ const Email = ({ route }) => {
         .then((res) => {
           console.log("qrcodeTypeUpdate=>", res.data)
           setViewLoading(false)
+          navigation.navigate('MyQRCode')
         })
         .catch((err) => {
           console.log("qrcodeTypUpdateeerr=>", err)
@@ -511,12 +512,12 @@ const Email = ({ route }) => {
 };
 const styles = StyleSheet.create({
   textArea: {
-    flex:1,
+    flex: 1,
     marginVertical: 5,
     backgroundColor: Color.white,
     borderRadius: 10,
     ...Shadow,
-    marginHorizontal:10,
+    marginHorizontal: 10,
     paddingHorizontal: 10,
     fontSize: 14,
     lineHeight: 20,
@@ -615,7 +616,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     paddingVertical: Platform.OS === 'android' ? 10 : 15,
     fontFamily: 'Poppins-Medium',
-    flex:1,
+    flex: 1,
   },
 
   ModalBody: {

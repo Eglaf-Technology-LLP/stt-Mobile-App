@@ -29,8 +29,8 @@ import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
 
 const ChangePassword = ({ navigation }) => {
-  const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
-  // console.log('Userpdg', user)
+  const { user, auth0Tokeninfo, auth0User } = useSelector(state => state.userReducer);
+  console.log('auth0User', auth0User)
   const backButtonClick = () => {
     navigation.goBack()
   }
@@ -93,6 +93,7 @@ const ChangePassword = ({ navigation }) => {
         var ChangePasswordModel = {
           "_id": user?.id,
           "Password": NewPassword,
+          'Auth0ID': auth0User?.sub
         }
         console.log("407=>", ChangePasswordModel)
       }
@@ -110,19 +111,18 @@ const ChangePassword = ({ navigation }) => {
             else {
               setViewLoading(false);
               // ToastAndroid.show("Your passwpord not updated", ToastAndroid.LONG);
-              "ios" === Platform.OS ? Toast.show('Your password not updated', Toast.LONG) : ToastAndroid.show('Your password not updated', ToastAndroid.LONG);
+              "ios" === Platform.OS ? Toast.show('your account has been social media so you can not update the password', Toast.LONG) : ToastAndroid.show('your account has been social media so you can not update the password', ToastAndroid.LONG);
 
             }
           }
           else {
             setViewLoading(false);
             // ToastAndroid.show("Your passwpord not updated", ToastAndroid.LONG);
-            "ios" === Platform.OS ? Toast.show('Your password not updated', Toast.LONG) : ToastAndroid.show('Your password not updated', ToastAndroid.LONG);
+            "ios" === Platform.OS ? Toast.show('your account has been social media so you can not update the password', Toast.LONG) : ToastAndroid.show('your account has been social media so you can not update the password', ToastAndroid.LONG);
           }
 
         })
         .catch((err) => {
-
           console.log("err=>", err)
         })
     }

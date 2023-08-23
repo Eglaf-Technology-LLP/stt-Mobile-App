@@ -150,7 +150,7 @@ const MyWallet = ({ navigation }) => {
     marginHorizontal: 30,
     borderRadius: 10,
     width: mobileView ? '90%' : 400,
-    alignSelf:'center',
+    alignSelf: 'center',
   };
   const DeleteWalletProduct = (walletCategoryId) => {
     if (walletCategoryId?._id != null && walletCategoryId?._id != "") {

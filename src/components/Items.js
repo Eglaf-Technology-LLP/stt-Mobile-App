@@ -27,6 +27,7 @@ import {
   TextButton,
   RoundIconButton,
 } from '../components/Button';
+import { source } from 'deprecated-react-native-prop-types/DeprecatedImagePropType';
 
 // create a component
 export const OnlineProductItem = props => {
@@ -163,22 +164,14 @@ export const MyWalletitem = props => {
       <View style={styles.row}>
 
         <Pressable
-          // style={({ pressed }) => [
-          //   {
-          //     backgroundColor: pressed
-          //       ? 'rgba(0, 0, 0,0.2)'
-          //       : 'white'
-          //   },
-          //   styles.qrcodemaincontainer
-          // ]} 
           style={{ width: "48%", flexDirection: 'row', justifyContent: 'center', alignItems: 'center' }}
           onPress={() => { onarrowiconPress(item?._id); }}>
           <View style={[styles.Wbg2, { backgroundColor: item.backgroundColor ? item.backgroundColor : '#89CA00' }]}>
             <Text style={styles.Wtext}>{(item.name.charAt(0))}</Text>
           </View>
           <View style={styles.Width5}>
-            <Text style={styles.title}>{item?.name}</Text>
-            <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 5 }}>
+            <Text style={[styles.title, { flex: 1 }]}>{item?.name}</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 5, width: 35 }}>
               {/* <Text style={styles.subtitle}>{item?.name}</Text> */}
               <Badge size={18} style={{ backgroundColor: Color.gray, marginBottom: 4 }}>
                 {item?.articleProductList.length}
@@ -194,9 +187,17 @@ export const MyWalletitem = props => {
             {item.articleProductList !== null && item.articleProductList !== undefined && item.articleProductList !== "" ?
               item?.articleProductList.map((Itemobg, key) => (
                 <View style={[(key === 0 ? styles.whiteborder1 : styles.whiteborder)]}>
-                  <Image style={styles.image1}
-                    source={{ uri: config.contentUrl.concat("", Itemobg.articlePics) }} />
+                  {Itemobg.articlePics ?
+                    <Image style={styles.image1}
+                      resizeMode='contain'
+                      source={{ uri: config.contentUrl.concat("", Itemobg.articlePics) }}
+                    />
+
+                    : <Image style={styles.image1}
+                      source={require('../assets/Images/NoImages.png')}
+                    />}
                 </View>
+
               )) : <></>}
           </ScrollView>
         </View>
@@ -355,7 +356,7 @@ const styles = StyleSheet.create({
     marginLeft: -16,
     backgroundColor: Color.gray,
     borderWidth: 3,
-    borderColor: 'white',
+    borderColor: Color.gray,
   },
   whiteborder1: {
     height: 50,
@@ -364,17 +365,20 @@ const styles = StyleSheet.create({
     // marginLeft: -16,
     backgroundColor: Color.gray,
     borderWidth: 3,
-    borderColor: 'white',
+    borderColor: Color.gray,
   },
   image: {
     height: 44,
     width: 44,
     borderRadius: 50,
+    // borderWidth: 2
   },
   image1: {
     height: 44,
     width: 44,
     borderRadius: 50,
+    // borderWidth: 2,
+    // borderColor: Color.gray
   },
   dealImage: {
     height: 50,

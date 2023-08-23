@@ -1668,7 +1668,7 @@ const AddNew = ({ route }) => {
                             </View>
                         </View>
                     </View>
-                    <Height height={50} />
+                    {/* <Height height={50} /> */}
                 </ScrollView>
                 {/* modal */}
                 <Modal

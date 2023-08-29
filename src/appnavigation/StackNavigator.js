@@ -14,6 +14,7 @@ import Logout from '../screen/Login/Logout';
 import Registration from '../screen/Registration';
 import Registration2 from '../screen/Registration2';
 import Alldrawerscreen from './Navigation';
+import notification from '../screen/Notification';
 // navigation
 const Stack = createStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -47,6 +48,7 @@ const SideDrower = () => {
 
 const StackNavigation = ({ navigation }) => {
   let screens = [
+    { name: 'notification', comp: notification },
     { name: 'SplashScreen', comp: SplashScreen },
     { name: 'Welcome', comp: Welcome },
     { name: 'InAppRegistration', comp: InAppRegistration },

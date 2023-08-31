@@ -19,10 +19,7 @@ import { Height } from '../components/Height';
 import QRCodeScanner from 'react-native-qrcode-scanner';
 import { createQrCodeScanhistory, getQrcodestring, getProductarticleCombination } from '../app/Api/ScanHistoryApi/api';
 import Loader from '../components/Loader';
-// import Geolocation from '@react-native-community/geolocation';
-// import Geolocation from 'react-native-geolocation-service';
 import NetInfo from "@react-native-community/netinfo";
-// import RNAndroidLocationEnabler from 'react-native-android-location-enabler';
 import { scanImageUploadFile } from '../app/Api/OtherApi/api'
 import { NetworkInfo } from "react-native-network-info";
 import moment from 'moment';

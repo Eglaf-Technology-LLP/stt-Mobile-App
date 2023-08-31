@@ -182,7 +182,7 @@ const Mystuff_Detail = ({ route }) => {
                     .then((res) => {
                         // setViewLoading(false)
                         SetIsRefresh(false)
-                        console.log("My Qrcoddestring-", res.data)
+                        // console.log("My Qrcoddestring-", res.data)
                         setproductID(PID)
                         setQrcodetypedata(res.data)
                     })
@@ -245,7 +245,7 @@ const Mystuff_Detail = ({ route }) => {
             setViewLoading(true)
             getProductarticleCombination(targetId, auth0Tokeninfo?.accessToken)
                 .then((res) => {
-                    console.log("ScenData Combination ", res.data)
+                    // console.log("ScenData Combination ", res.data)
                     if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
                         setproductID(res.data?.articleID)
                         setCombinationID(res.data?._id)
@@ -316,7 +316,7 @@ const Mystuff_Detail = ({ route }) => {
                 console.log("user=>", user?.id)
                 getMystuffByID(user?.id, ProductIDObj, auth0Tokeninfo?.accessToken)
                     .then((res) => {
-                        console.log("resStuffDetalis=>", res.data)
+                        // console.log("resStuffDetalis=>", res.data)
 
                         setWarentyExpairyID(res.data?.warrantyExpiryType);
                         setToggleCheckBox(res.data?.isNotificationFire);
@@ -1350,8 +1350,8 @@ const Mystuff_Detail = ({ route }) => {
                                                 const mm = itemsObj1?.alarmTime ? itemsObj1?.alarmTime.split(':')[1] : "00";
                                                 const todaydate = moment(new Date()).format("YYYY-MM-DD");
                                                 const date1 = moment(todaydate).set("hour", hh).set("minute", mm);
-                                                console.log("date1=====>", date1)
-                                                console.log('639 =>', itemsObj1)
+                                                // console.log("date1=====>", date1)
+                                                // console.log('639 =>', itemsObj1)
                                                 return <View style={styles.alarmbox}>
                                                     <View style={{ flex: 1 }}>
                                                         <Text numberOfLines={1} style={styles.remarktext}>{ProductDetails.articleName}</Text>

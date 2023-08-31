@@ -45,7 +45,7 @@ import 'react-native-gesture-handler';
 import messaging from "@react-native-firebase/messaging";
 const { persistor, store } = configureStore();
 
-const App = () => {
+const app = () => {
 
   useEffect(() => {
     LogBox.ignoreLogs(["VirtualizedLists should never be nested"])
@@ -89,4 +89,4 @@ const App = () => {
 
 
 
-export default App;
+export default app;

@@ -4,30 +4,34 @@ import React, { useEffect, useState } from "react";
 import App from "./App";
 import NotificationManager from "./src/constants/NotificationService";
 import PushNotification from "react-native-push-notification";
+import { useNavigation } from '@react-navigation/native';
 
 const NotificationSetup = () => {
   const [token, setToken] = useState("");
-
+  // const navigation = useNavigation();
   const setupCloudMessaging = async () => {
     const authStatus = await messaging().requestPermission();
     messaging().setBackgroundMessageHandler(async remoteMessage => {
-      console.log('HEADLESS BACKGROUND: ' + JSON.stringify(remoteMessage));
+      console.log('HEADLESS BACKGROUND:', JSON.stringify(remoteMessage));
     });
     messaging().onNotificationOpenedApp(async remoteMessage => {
-      console.log('HEADLESS zopend App: ' + JSON.stringify(remoteMessage));
+      console.log('HEADLESS zopend App: ', JSON.stringify(remoteMessage));
+      // navigation.push('Mystuff_Detail', { ProductID: remoteMessage?.data?.productId });
     });
     messaging()
       .getInitialNotification()
       .then((remoteMessage) => {
         if (remoteMessage) {
           console.log("remoteNotification1", remoteMessage);
-          NotificationManager().showNotification(
-            remoteMessage.messageId,
-            remoteMessage.notification.title,
-            remoteMessage.notification.body,
-            {},
-            {}
-          );
+          // navigation.push('Mystuff_Detail', { ProductID: remoteMessage?.data?.productId });
+
+          // NotificationManager().showNotification(
+          //   remoteMessage.messageId,
+          //   remoteMessage.notification.title,
+          //   remoteMessage.notification.body,
+          //   {},
+          //   {}
+          // );
         }
       });
 
@@ -69,25 +73,6 @@ const NotificationSetup = () => {
       (created) => console.log(`createChannel 'sound-channel-id' returned '${created}'`)
     );
     return unsubscribe;
-    // const getMessage = async () => {
-    //   if (token != "") {
-    //     await AsyncStorage.setItem("FCMToken", token);
-    //     NotificationManager().configure(token);
-    //   }
-    //   setupCloudMessaging();
-    //   const unsubscribe = messaging().onMessage(async (remoteMessage) => {
-    //     console.log("remoteNotification2", remoteMessage);
-    //     NotificationManager().showNotification(
-    //       remoteMessage.messageId,
-    //       remoteMessage.notification.title,
-    //       remoteMessage.notification.body,
-    //       {},
-    //       {}
-    //     );
-    //   });
-    //   return unsubscribe;
-    // };
-    // getMessage();
   }, []);
   return <App fcmToken={token} />;
 };

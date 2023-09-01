@@ -138,11 +138,12 @@ android {
 
     defaultConfig {
          //missingDimensionStrategy 'react-native-camera', 'general' 
-        applicationId "com.stt"
+        // applicationId "com.stt"
+        applicationId "com.scantotell.stt"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 2
-        versionName "1.2"   
+        versionCode 4
+        versionName "1.4"   
          missingDimensionStrategy 'react-native-camera', 'general' 
          //Local
         //manifestPlaceholders = [auth0Domain: "dev-3yjin90z.us.auth0.com", auth0Scheme: "${applicationId}"]

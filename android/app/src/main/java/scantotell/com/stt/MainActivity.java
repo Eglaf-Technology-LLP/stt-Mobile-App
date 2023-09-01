@@ -1,4 +1,5 @@
-package com.stt;
+// package com.stt;
+package com.scantotell.stt;
 import android.os.Bundle;
 import com.facebook.react.ReactActivity;
 import com.facebook.react.ReactActivityDelegate;

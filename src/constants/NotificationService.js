@@ -20,7 +20,6 @@ const NotificationManager = () => {
     data = {},
     option = {}
   ) => {
-    console.log("Pravbszdsfjins=>", title)
     return {
       // id: id,
       autoCancel: true,

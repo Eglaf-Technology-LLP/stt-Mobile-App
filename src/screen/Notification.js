@@ -14,24 +14,20 @@ const Notification = () => {
         messaging().setBackgroundMessageHandler(async remoteMessage => {
             console.log('HEADLESS BACKGROUND:', JSON.stringify(remoteMessage));
         });
-        // messaging().onNotificationOpenedApp(async remoteMessage => {
-        //     console.log('HEADLESS zopend App:cdszf ', JSON.stringify(remoteMessage));
-        //     navigation.push('Mystuff_Detail', { ProductID: remoteMessage?.data?.productId });
-        // });
+        messaging().onNotificationOpenedApp(async remoteMessage => {
+            console.log('HEADLESS zopend App:cdszf ', JSON.stringify(remoteMessage));
+            navigation.push('Mystuff_Detail', { ProductID: remoteMessage?.data?.productId });
+        });
         messaging()
             .getInitialNotification()
             .then((remoteMessage) => {
                 if (remoteMessage) {
                     console.log("remoteNotification1gfdg", remoteMessage);
-                    navigation.push('Mystuff_Detail', { ProductID: remoteMessage?.data?.productId });
-
-                    // NotificationManager().showNotification(
-                    //   remoteMessage.messageId,
-                    //   remoteMessage.notification.title,
-                    //   remoteMessage.notification.body,
-                    //   {},
-                    //   {}
-                    // );
+                    navigation.push('SideDrower', { ProductID: remoteMessage?.data?.productId, NotificationFire: 'NotificationFire' });
+                }
+                else {
+                    console.log("remoteNotification1gfdg", remoteMessage);
+                    navigation.push('SplashScreen');
                 }
             });
 
@@ -44,7 +40,6 @@ const Notification = () => {
         const enabled =
             authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
             authStatus === messaging.AuthorizationStatus.PROVISIONAL;
-
         if (enabled) {
         }
     };
@@ -74,7 +69,6 @@ const Notification = () => {
         );
         return unsubscribe;
     }, []);
-    return navigation.navigate('SplashScreen');
 };
 
 export default Notification;

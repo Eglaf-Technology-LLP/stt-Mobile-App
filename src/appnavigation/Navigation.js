@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { StyleSheet, View, Text, Image, TouchableOpacity } from 'react-native';
 //import liraries
 import { createStackNavigator } from '@react-navigation/stack';
@@ -106,10 +106,13 @@ const styles = StyleSheet.create({
 });
 
 // create a component
-const Alldrawerscreen = ({ navigation }) => {
+const Alldrawerscreen = ({ navigation, route }) => {
   const { user, auth0User, openFirstPage } = useSelector(
     state => state.userReducer,
   );
+  const NotificationFire = route.params?.NotificationFire
+  console.log("NotificationFire==>", route.params)
+  console.log("ProductID==>", route.params?.ProductID)
   // console.log("openFirstPage=>hellloooooo", openFirstPage)
   React.useEffect(() => {
     CheckToken();
@@ -175,7 +178,7 @@ const Alldrawerscreen = ({ navigation }) => {
     { name: 'Notification', comp: Notification },
     { name: 'Chat', comp: Chat },
     { name: 'Message', comp: Message },
-    { name: 'Mystuff_Detail', comp: Mystuff_Detail },
+    { name: 'Mystuff_Detail', comp: Mystuff_Detail, params: { ProductID: route.params?.ProductID } },
     { name: 'QrCode_Detail', comp: QrCode_Detail },
     { name: 'ScanDetail', comp: ScanDetail },
     { name: 'AddCard', comp: AddCard },
@@ -188,15 +191,17 @@ const Alldrawerscreen = ({ navigation }) => {
   return (
     <Stack.Navigator
       initialRouteName={
-        openFirstPage === 'touchtoscan' ? (
-          'ScanScreen'
-        ) : openFirstPage === 'myhome' ? (
-          'MyStuff'
-        ) : openFirstPage === 'camera' ? (
-          'QRCodeScannerScreen'
-        ) : (
-          <></>
-        )
+        NotificationFire !== undefined && NotificationFire !== null && NotificationFire !== '' && NotificationFire === 'NotificationFire' ?
+          'Mystuff_Detail' :
+          openFirstPage === 'touchtoscan' ? (
+            'ScanScreen'
+          ) : openFirstPage === 'myhome' ? (
+            'MyStuff'
+          ) : openFirstPage === 'camera' ? (
+            'QRCodeScannerScreen'
+          ) : (
+            <></>
+          )
       }
       screenOptions={{
         headerStyle: {
@@ -232,7 +237,9 @@ const Alldrawerscreen = ({ navigation }) => {
                   </TouchableOpacity>
                 </View>
               ),
-            }}></Stack.Screen>
+            }}
+            initialParams={screen?.params}
+          ></Stack.Screen>
         );
       })}
     </Stack.Navigator>

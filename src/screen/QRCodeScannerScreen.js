@@ -83,6 +83,7 @@ const QRCodeScannerScreen = ({ route }) => {
         offlinescanhistory()
         const unsubscribe = navigation.addListener('focus', () => {
             offlinescanhistory()
+            SetopenCamera(true)
         });
         return unsubscribe;
     }, []);
@@ -231,7 +232,7 @@ const QRCodeScannerScreen = ({ route }) => {
                     else if (PersonalScanData.qrCodeType === "Text" || PersonalScanData.qrCodeType === "Calendar" || PersonalScanData.qrCodeType === "Wifi" || PersonalScanData.qrCodeType === "MyQR") {
                         console.log("PersonalScanData.qrCodeType=>", PersonalScanData.qrCodeType)
                         navigation.push('PersonalScan_Details', { PersonalScanData })
-                        SetopenCamera(true)
+                        // SetopenCamera(true)
                         setViewLoading(false)
                     }
                 }
@@ -239,7 +240,7 @@ const QRCodeScannerScreen = ({ route }) => {
                     let url = Url
                     // console.log("ProductID=>302", ProductID)
                     // console.log("combinationID=>325", combinationID)  setViewLoading(false)
-                    SetopenCamera(true)
+                    // SetopenCamera(true)
                     navigation.push('Product_Detail', { ProductID, combinationID, url, SID })
                     setViewLoading(false)
                 }
@@ -248,7 +249,7 @@ const QRCodeScannerScreen = ({ route }) => {
                     let url = Url
                     let combinationID = CombinationID;
                     navigation.push('Product_Detail', { ProductID, combinationID, url, SID })
-                    SetopenCamera(true)
+                    // SetopenCamera(true)
                     setViewLoading(false)
                 }
             }
@@ -377,7 +378,7 @@ const QRCodeScannerScreen = ({ route }) => {
                         Vibration.cancel();
                     }, 300)
                     navigation.push('ScanDetail', { Url, ScanImage, tep })
-                    SetopenCamera(true)
+                    // SetopenCamera(true)
                     setViewLoading(false)
                 }
             }
@@ -388,12 +389,12 @@ const QRCodeScannerScreen = ({ route }) => {
                     Vibration.cancel();
                 }, 300)
                 navigation.push('ScanDetail', { Url, ScanImage, tep })
-                SetopenCamera(true)
+                // SetopenCamera(true)
                 setViewLoading(false)
             }
         }
         else {
-            SetopenCamera(true)
+            // SetopenCamera(true)
             setViewLoading(false)
             Alert.alert("Qr Code Data Empty !")
             navigation.push('MyHomes')
@@ -435,13 +436,13 @@ const QRCodeScannerScreen = ({ route }) => {
                     }
                     else {
                         setViewLoading(false)
-                        SetopenCamera(true)
+                        // SetopenCamera(true)
                         Alert.alert("History Not Generated")
                         navigation.push('SideDrower')
                     }
                 })
                 .catch((err) => {
-                    SetopenCamera(true)
+                    // SetopenCamera(true)
                     console.log('PraveenError=>', err)
                     setViewLoading(false)
                     Alert.alert("Authentication Faild Please Login Again")
@@ -449,7 +450,7 @@ const QRCodeScannerScreen = ({ route }) => {
                 })
         }
         else {
-            SetopenCamera(true)
+            // SetopenCamera(true)
             setViewLoading(false)
             console.log("usernotFound")
             navigation.push('SideDrower')
@@ -554,12 +555,12 @@ const QRCodeScannerScreen = ({ route }) => {
                         Vibration.cancel();
                     }, 300)
                     navigation.push('ScanDetail', { Url, ScanImage, tep })
-                    SetopenCamera(true)
+                    // SetopenCamera(true)
                     setViewLoading(false)
                 }
             }
             else {
-                SetopenCamera(true)
+                // SetopenCamera(true)
                 setViewLoading(false)
                 Alert.alert("Qr Code Data Empty !")
                 navigation.push('MyHomes')

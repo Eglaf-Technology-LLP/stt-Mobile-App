@@ -72,7 +72,7 @@ import WarningModal from "../../components/WarningModal"
 import * as AddCalendarEvent from 'react-native-add-calendar-event';
 
 const Mystuff_Detail = ({ route }) => {
-    const [ProductID, setProductID] = useState(route.params.ProductID);
+    const [ProductID, setProductID] = useState(route.params?.ProductID);
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
     const [snackbar, setsnackbar] = React.useState(false);
     const [isVisible, setIsVisible] = useState(false);
@@ -155,7 +155,13 @@ const Mystuff_Detail = ({ route }) => {
         setModalVisible(!isModalVisible);
     };
     const backButtonClick = () => {
-        navigation.goBack()
+        if (navigation.getState().index === 0) {
+            navigation.push("SideDrower")
+        }
+        else {
+            navigation.goBack()
+        }
+
     }
     const GoAddReminder = (ReminderId) => {
         navigation.push('AddMyReminders', { ReminderId });

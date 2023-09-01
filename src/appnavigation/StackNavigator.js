@@ -20,9 +20,13 @@ const Stack = createStackNavigator();
 const Drawer = createDrawerNavigator();
 
 // create a component
-const SideDrower = () => {
+const SideDrower = ({ route }) => {
+  const ProductID = route.params?.ProductID
+  const NotificationFire = route.params?.NotificationFire
+  // console.log("NotificationFire==>", route.params)
+  // console.log("ProductID==>", route.params?.ProductID)
   const drawerscreens = [
-    { name: 'Alldrawerscreen', comp: Alldrawerscreen },
+    { name: 'Alldrawerscreen', comp: Alldrawerscreen, params: { ProductID, NotificationFire } },
   ];
   return (
     <Drawer.Navigator
@@ -38,7 +42,8 @@ const SideDrower = () => {
             key={index}
             name={`${screen.name}`}
             component={screen.comp}
-            options={{ headerShown: false }} >
+            options={{ headerShown: false }}
+            initialParams={screen?.params} >
           </Drawer.Screen>
         );
       })}

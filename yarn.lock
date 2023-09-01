@@ -7995,15 +7995,17 @@
   "resolved" "https://registry.npmjs.org/react-native-animated-pagination-dots/-/react-native-animated-pagination-dots-0.1.73.tgz"
   "version" "0.1.73"
 
-"react-native-auth0@^2.13.3":
-  "integrity" "sha512-L9HTXEV+ZKr2FfndDJpQCECwLA1qDAf0v7jCw7BZvgBsxCkGCbgjG/HM+5RDRyuLRNDKRlxuRiOlZujlNSm1Bw=="
-  "resolved" "https://registry.npmjs.org/react-native-auth0/-/react-native-auth0-2.13.3.tgz"
-  "version" "2.13.3"
+"react-native-auth0@^2.17.4":
+  "integrity" "sha512-I8HEhcyWmUgd5sFMQRtOA28ntmGu1VOl0Y+VOW3LyEC6F4Pe9K/FRrSHJmTZyE6ovTAQIBpm/L2B4lF7dU5v1A=="
+  "resolved" "https://registry.npmjs.org/react-native-auth0/-/react-native-auth0-2.17.4.tgz"
+  "version" "2.17.4"
   dependencies:
+    "@expo/config-plugins" "^4.1.5"
     "base-64" "^0.1.0"
     "crypto-js" "^4.0.0"
     "jsbn" "^1.1.0"
     "jwt-decode" "^2.2.0"
+    "prop-types" "^15.8.1"
     "url" "^0.11.0"
 
 "react-native-autoheight-webview@^1.6.5":
@@ -8485,7 +8487,7 @@
     "react-shallow-renderer" "^16.15.0"
     "scheduler" "^0.22.0"
 
-"react@*", "react@^16.0.0 || ^17.0.0 || ^18.0.0", "react@^16.11.0 || ^17", "react@^16.8.0 || ^17.0.0 || ^18.0.0", "react@^16.8.3 || ^17 || ^18", "react@^16.9.0", "react@^18.1.0", "react@>= 16.8.0", "react@>=16", "react@>=16.11.0", "react@>=16.13.1", "react@>=16.3.0", "react@>=16.6.3", "react@>=16.8.6", "react@>=17.0.0", "react@>16.0.0", "react@18.1.0", "react@18.2.0":
+"react@*", "react@^16.0.0 || ^17.0.0 || ^18.0.0", "react@^16.11.0 || ^17 || ^18", "react@^16.8.0 || ^17.0.0 || ^18.0.0", "react@^16.8.3 || ^17 || ^18", "react@^16.9.0", "react@^18.1.0", "react@>= 16.8.0", "react@>=16", "react@>=16.11.0", "react@>=16.13.1", "react@>=16.3.0", "react@>=16.6.3", "react@>=16.8.6", "react@>=17.0.0", "react@>16.0.0", "react@18.1.0", "react@18.2.0":
   "integrity" "sha512-4oL8ivCz5ZEPyclFQXaNksK3adutVS8l2xzZU0cqEFrE9Sb7fC0EFK5uEk74wIreL1DERyjvsU915j1pcT2uEQ=="
   "resolved" "https://registry.npmjs.org/react/-/react-18.1.0.tgz"
   "version" "18.1.0"

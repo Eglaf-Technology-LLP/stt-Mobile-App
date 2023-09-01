@@ -24,14 +24,10 @@ const Notification = () => {
                 if (remoteMessage) {
                     console.log("remoteNotification1gfdg", remoteMessage);
                     navigation.push('Mystuff_Detail', { ProductID: remoteMessage?.data?.productId });
-
-                    // NotificationManager().showNotification(
-                    //   remoteMessage.messageId,
-                    //   remoteMessage.notification.title,
-                    //   remoteMessage.notification.body,
-                    //   {},
-                    //   {}
-                    // );
+                }
+                else {
+                    console.log("remoteNotification1gfdg", remoteMessage);
+                    navigation.push('SplashScreen');
                 }
             });
 
@@ -44,7 +40,6 @@ const Notification = () => {
         const enabled =
             authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
             authStatus === messaging.AuthorizationStatus.PROVISIONAL;
-
         if (enabled) {
         }
     };
@@ -74,7 +69,6 @@ const Notification = () => {
         );
         return unsubscribe;
     }, []);
-    return navigation.navigate('SplashScreen');
 };
 
 export default Notification;

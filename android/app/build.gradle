@@ -139,7 +139,7 @@ android {
     defaultConfig {
          //missingDimensionStrategy 'react-native-camera', 'general' 
         // applicationId "com.stt"
-        applicationId "com.scantotell.stt"
+        applicationId "com.scantotellv1.stt"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 7

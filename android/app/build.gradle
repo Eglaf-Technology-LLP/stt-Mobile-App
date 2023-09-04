@@ -142,8 +142,8 @@ android {
         applicationId "com.scantotell.stt"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 4
-        versionName "1.4"   
+        versionCode 7
+        versionName "1.7"
          missingDimensionStrategy 'react-native-camera', 'general' 
          //Local
         //manifestPlaceholders = [auth0Domain: "dev-3yjin90z.us.auth0.com", auth0Scheme: "${applicationId}"]

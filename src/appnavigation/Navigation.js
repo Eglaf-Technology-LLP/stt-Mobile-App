@@ -53,7 +53,7 @@ import SaveProduct from '../screen/ScanHistoryScreen/SaveProduct';
 import AddNew from '../screen/AddNew';
 import MyStuff from '../screen/MyStuff(MyHome)/MyStuff';
 import MyStuff1 from '../screen/MyStuff(MyHome)/MyStuff';
-import Notification from '../screen/Notification';
+// import Notification from '../screen/Notification';
 import Chat from '../screen/chat';
 import Message from '../screen/Message';
 import Mystuff_Detail from '../screen/MyStuff(MyHome)/Mystuff_Detail';
@@ -176,7 +176,7 @@ const Alldrawerscreen = ({ navigation, route }) => {
     { name: 'SaveProduct', comp: SaveProduct },
     { name: 'AddNew', comp: AddNew },
     { name: 'MyStuff1', comp: MyStuff1 },
-    { name: 'Notification', comp: Notification },
+    // { name: 'Notification', comp: Notification },
     { name: 'Chat', comp: Chat },
     { name: 'Message', comp: Message },
     { name: 'Mystuff_Detail', comp: Mystuff_Detail, params: { ProductID: route.params?.ProductID } },

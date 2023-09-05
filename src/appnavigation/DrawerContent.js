@@ -222,7 +222,7 @@ const DrawerContent = ({ props, route, }) => {
               )}
               onPress={() => {
                 navigation.dispatch(DrawerActions.toggleDrawer());
-                navigation.push('Notification');
+                navigation.push('Chatlist');
               }}
               style={styles.sidebarItem}
             />

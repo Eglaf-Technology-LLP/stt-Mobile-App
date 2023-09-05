@@ -70,6 +70,7 @@ import UpgradetoPremium from '../screen/UpgradetoPremium';
 import { Color, Shadow } from '../constants/Constants';
 import PersonalScan_Details from '../screen/PersonalScan_Details';
 import Card from '../screen/Card';
+import Chatlist from '../screen/Chatlist';
 // navigation
 const Stack = createStackNavigator();
 
@@ -187,6 +188,7 @@ const Alldrawerscreen = ({ navigation, route }) => {
     { name: 'PersonalScan_Details', comp: PersonalScan_Details },
     { name: 'UpgradetoPremium', comp: UpgradetoPremium },
     { name: 'Card', comp: Card },
+    { name: 'Chatlist', comp: Chatlist },
   ];
   return (
     <Stack.Navigator

@@ -116,7 +116,7 @@ const ScanDetail = ({ route }) => {
         marginHorizontal: 30,
         borderRadius: 10,
         width: mobileView ? '90%' : 400,
-        alignSelf:'center',
+        alignSelf: 'center',
     };
     useEffect(() => {
         NetInfo.fetch().then((state) => {
@@ -210,7 +210,7 @@ const ScanDetail = ({ route }) => {
             else if (Url.slice(0, 3) === 'sms') {
                 let temp = Url.split("?body=")
                 console.log("temp[0]", temp[0])
-                let url = `${temp[0].split("sms:")}\n${temp[1]}`
+                let url = `${temp[0].split("sms:")[1]}\n${temp[1]}`
                 setPhoneNo(temp[0]);
                 setDesctiption(temp[1]);
                 setPersonalWrCodeType("SMS")
@@ -249,7 +249,7 @@ const ScanDetail = ({ route }) => {
             }
             else if (Url.slice(0, 3) === 'tel') {
                 setPersonalWrCodeType("Phone")
-                let url = Url.split("tel:")
+                let url = Url.split("tel:")[1]
                 setPhoneNo(url);
                 setURLData(url)
             }

@@ -37,7 +37,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { useEffect } from 'react';
 // import Navigation from './src/navigation/Navigation';
 import Navigation from './src/appnavigation/StackNavigator';
-import { Alert, LogBox, PermissionsAndroid, Text } from 'react-native';
+import { Alert, LogBox, PermissionsAndroid, Platform, Text } from 'react-native';
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/es/integration/react';
 import configureStore from './src/redux/store';
@@ -75,7 +75,9 @@ const app = () => {
       if (FCMToken === null || FCMToken === "" || FCMToken === undefined) {
         getFCMToken();
       }
+      if(Platform.OS==='android'){
       requestNotificationPermission();
+      }
     }
     GetFcm();
   }, []);

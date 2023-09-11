@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import NotificationManager from "../constants/NotificationService";
 import PushNotification from "react-native-push-notification";
 import { useNavigation } from '@react-navigation/native';
+import { PermissionsAndroid } from "react-native";
 
 const Notification = () => {
     console.log("PraveenUpajhdsjdfn")
@@ -69,6 +70,12 @@ const Notification = () => {
         );
         return unsubscribe;
     }, []);
+    // PushNotification.checkPermissions((item) => {
+    //     console.log("dfjgsdjgfndfgd", item)
+    //     if (item?.alert == false) {
+    //         PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS
+    //     }
+    // })
 };
 
 export default Notification;

@@ -46,7 +46,10 @@ const SplashScreen = () => {
   //     navigation.push('Login')
   //   }
   // }, []);
-  useEffect(async () => {
+  useEffect(() => {
+    getdata();
+   }, [])
+  const getdata = async () => {
     let Splash = await AsyncStorage.getItem("SplashScreenShow");
     if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
       navigation.push("SideDrower")
@@ -60,7 +63,7 @@ const SplashScreen = () => {
         navigation.push('Welcome')
       }, 5000);
     }
-  }, [])
+  }
   // useEffect(() => {
   //   GetCoustomerSetting();
   //   const unsubscribe = navigation.addListener('focus', () => {

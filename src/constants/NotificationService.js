@@ -18,26 +18,27 @@ const NotificationManager = () => {
     title,
     message,
     data = {},
-    option = {}
+    option = {},
   ) => {
     return {
-      // id: id,
+      id: id,
       autoCancel: true,
-      largeIcon: option.largeIcon || "ic_launcher",
-      smallIcon: option.smallIcon || "ic_launcher",
-      bigText: message || "",
-      subText: title || "",
+      largeIcon: option.largeIcon || 'ic_launcher',
+      smallIcon: option.smallIcon || 'ic_launcher',
+      bigText: message || '',
+      subText: title || '',
       vibrate: option.virbrate || false,
       vibration: option.vibration || 300,
-      priority: option.priority || "high",
-      importance: option.importance || "high",
+      priority: option.priority || 'high',
+      importance: option.importance || 'high',
       channelId: 'sound-channel-id',
+      data: data,
     };
   };
   const buildIOSNotification = (id, title, message, data = {}, option = {}) => {
     return {
-      alertAction: option.alertAction || "view",
-      category: option.category || "",
+      alertAction: option.alertAction || 'view',
+      category: option.category || '',
       userInfo: {
         id: id,
         item: data,
@@ -48,16 +49,13 @@ const NotificationManager = () => {
     var RandomNumber = Math.floor(Math.random() * 10000) + 1;
     PushNotification.localNotification({
       ...buildAndoidNotification(RandomNumber, title, message, data, option),
-      // ...buildIOSNotification(RandomNumber, title, message, data, option),
-      id: RandomNumber,
-      title: title || "",
-      message: message || "",
+      ...buildIOSNotification(RandomNumber, title, message, data, option),
+      title: title || '',
+      message: message || '',
       playSound: true,
-      soundName: "default",
-      // userInteraction: false,
+      soundName: 'default',
+      userInteraction: false,
     });
-
-
   };
   const cancelAllLocalNotification = () => {
     let isIOS = Platform.OS === 'ios'

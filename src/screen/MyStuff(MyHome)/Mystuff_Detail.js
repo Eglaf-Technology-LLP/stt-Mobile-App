@@ -957,280 +957,280 @@ const Mystuff_Detail = ({ route }) => {
                         onRefresh={onRefresh}
                     />
                 }>
-                {ProductDetails !== null && ProductDetails !== undefined && ProductDetails !== "" ?
-                    <View>
-                        <View style={styles.header}>
-                            <Ripple
-                                style={styles.backarrow}
-                                onPress={backButtonClick}>
-                                <AntDesign name="arrowleft" size={21} color={Color.black} />
-                            </Ripple>
-                            <View style={styles.icontext}>
-                                {ProductDetails?.qrCodeContent?.length > 0 ?
-                                    <Text style={styles.headertext}>Qr Code details</Text>
-                                    : <Text style={styles.headertext}>Product details</Text>
-                                }
-                            </View>
-                            <View style={styles.rows}>
 
-                                <TouchableOpacity>
-
-                                </TouchableOpacity>
-
-                            </View>
-                        </View>
-
-                        <View style={styles.dealsListWrapper}>
-                            <Swiper
-                                style={styles.wrapper}
-                                index={0}
-                                showsPagination={true}
-                                activeDotColor="#FFC833"
-                                automaticallyAdjustContentInsets={true}
-                                scrollsToTop={true}
-                                dotStyle={{
-                                    borderRadius: 15,
-                                    marginHorizontal: 15,
-                                    padding: 0,
-                                    margin: 0,
-                                }}>
-                                {
-                                    ProductDetails?.articleImage.length > 0 ?
-                                        ProductDetails?.articleImage.map((itemsObj1, index) => (
-                                            <View>
-                                                <TouchableOpacity onPress={() => { OpenFullImage(ProductDetails?.articleImage, index) }}>
-                                                    <View style={styles.slide1}>
-                                                        <Image
-                                                            resizeMode='contain'
-                                                            source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
-                                                            style={styles.dealImage}
-                                                        />
-                                                    </View>
-                                                </TouchableOpacity>
-                                                <ImageView
-                                                    images={images}
-                                                    imageIndex={ImageIndex}
-                                                    presentationStyle="overFullScreen"
-                                                    visible={isVisible}
-                                                    onRequestClose={onRequestClose}
-                                                />
-                                            </View>
-                                        ))
-                                        : <>
-                                            <Image
-                                                resizeMode='contain'
-                                                source={require("../../assets/Images/noproduct.jpg")}
-                                                style={styles.dealImage}
-                                            /></>
-                                }
-
-                            </Swiper>
-                            <View style={styles.pos4}>
-                                <TouchableOpacity
-                                    ref={touchableRef}
-                                    onPress={openPopover}>
-                                    <Entypo name="dots-three-vertical" size={20} color={Color.black} />
-                                </TouchableOpacity>
-                            </View>
-                            <Popover
-                                contentStyle={styles.content}
-                                arrowStyle={styles.arrow}
-                                placement="bottom"
-                                backgroundStyle={styles.background}
-                                visible={popoverVisible}
-                                onClose={closePopover}
-                                fromRect={popoverAnchorRect}
-                                supportedOrientations={['portrait', 'landscape']}>
-
-                                <View style={styles.editiconbtn}>
-                                    <TouchableOpacity
-                                        // onPress={onShare}
-                                        onPress={() => { onShareUrl(Qrcodetypedata?.codeString), closePopover() }}
-                                    >
-                                        <MaterialCommunityIcons name="share-variant" size={20} color={Color.black} />
-                                    </TouchableOpacity>
-                                </View>
-                                <View style={styles.editiconbtn}>
-                                    <TouchableOpacity
-                                        onPress={() => { onEditClick(ProductDetails._id, ProductDetails?.qrCodeContent, ProductDetails?.oldScanURL); closePopover(); }}
-                                    // onPress={(ProductDetails) => {
-                                    //     navigation.push((ProductId) => ('AddNew', { ProductId._id }));
-                                    // }}
-                                    >
-                                        <MaterialIcons name="mode-edit" size={20} color={Color.themeblue} />
-                                    </TouchableOpacity>
-                                </View>
-                                <View style={styles.editiconbtn}>
-                                    <TouchableOpacity
-                                        // onPress={() => { DeleteMyStuff(closePopover()) }}
-                                        onPress={() => { showModalDelete(), closePopover() }}
-                                    >
-                                        <FontAwesome name="trash" size={20} color={Color.red} />
-                                    </TouchableOpacity>
-                                </View>
-                            </Popover>
-                        </View>
-
-                        <View>
-                            <View style={styles.row}>
-                                <View style={styles.maintitlecontainer}>
-                                    <View style={styles.Textbox}>
-                                        <Text style={styles.namelabelInput}>Name</Text>
-                                        <Text numberOfLines={2} style={styles.namelabeltext}>{ProductDetails?.articleName ? ProductDetails?.articleName : "N/A"}</Text>
-                                    </View>
-                                    <View style={styles.Textbox}>
-                                        <Text style={styles.categorylabelInput}>Category</Text>
-                                        <Text numberOfLines={2} style={styles.categorylabeltext}>{ProductDetails?.categoryID ? ProductDetails?.categorydetail?.name + "/" + ProductDetails?.subCategoryDetail?.name : "N/A"}</Text>
-                                    </View>
-                                </View>
-
-                                <TouchableOpacity style={styles.logoWrapper} onPress={toggleModal}>
-                                    <Image
-                                        source={require('../../assets/Images/qr.png')}
-                                        style={styles.compLogoImg}
-                                    />
-                                </TouchableOpacity>
-                            </View>
+                <View>
+                    <View style={styles.header}>
+                        <Ripple
+                            style={styles.backarrow}
+                            onPress={backButtonClick}>
+                            <AntDesign name="arrowleft" size={21} color={Color.black} />
+                        </Ripple>
+                        <View style={styles.icontext}>
                             {ProductDetails?.qrCodeContent?.length > 0 ?
+                                <Text style={styles.headertext}>Qr Code details</Text>
+                                : <Text style={styles.headertext}>Product details</Text>
+                            }
+                        </View>
+                        <View style={styles.rows}>
+
+                            <TouchableOpacity>
+
+                            </TouchableOpacity>
+
+                        </View>
+                    </View>
+                    {ProductDetails !== null && ProductDetails !== undefined && ProductDetails !== "" ?
+                        <>
+                            <View style={styles.dealsListWrapper}>
+                                <Swiper
+                                    style={styles.wrapper}
+                                    index={0}
+                                    showsPagination={true}
+                                    activeDotColor="#FFC833"
+                                    automaticallyAdjustContentInsets={true}
+                                    scrollsToTop={true}
+                                    dotStyle={{
+                                        borderRadius: 15,
+                                        marginHorizontal: 15,
+                                        padding: 0,
+                                        margin: 0,
+                                    }}>
+                                    {
+                                        ProductDetails?.articleImage.length > 0 ?
+                                            ProductDetails?.articleImage.map((itemsObj1, index) => (
+                                                <View>
+                                                    <TouchableOpacity onPress={() => { OpenFullImage(ProductDetails?.articleImage, index) }}>
+                                                        <View style={styles.slide1}>
+                                                            <Image
+                                                                resizeMode='contain'
+                                                                source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
+                                                                style={styles.dealImage}
+                                                            />
+                                                        </View>
+                                                    </TouchableOpacity>
+                                                    <ImageView
+                                                        images={images}
+                                                        imageIndex={ImageIndex}
+                                                        presentationStyle="overFullScreen"
+                                                        visible={isVisible}
+                                                        onRequestClose={onRequestClose}
+                                                    />
+                                                </View>
+                                            ))
+                                            : <>
+                                                <Image
+                                                    resizeMode='contain'
+                                                    source={require("../../assets/Images/noproduct.jpg")}
+                                                    style={styles.dealImage}
+                                                /></>
+                                    }
+
+                                </Swiper>
+                                <View style={styles.pos4}>
+                                    <TouchableOpacity
+                                        ref={touchableRef}
+                                        onPress={openPopover}>
+                                        <Entypo name="dots-three-vertical" size={20} color={Color.black} />
+                                    </TouchableOpacity>
+                                </View>
+                                <Popover
+                                    contentStyle={styles.content}
+                                    arrowStyle={styles.arrow}
+                                    placement="bottom"
+                                    backgroundStyle={styles.background}
+                                    visible={popoverVisible}
+                                    onClose={closePopover}
+                                    fromRect={popoverAnchorRect}
+                                    supportedOrientations={['portrait', 'landscape']}>
+
+                                    <View style={styles.editiconbtn}>
+                                        <TouchableOpacity
+                                            // onPress={onShare}
+                                            onPress={() => { onShareUrl(Qrcodetypedata?.codeString), closePopover() }}
+                                        >
+                                            <MaterialCommunityIcons name="share-variant" size={20} color={Color.black} />
+                                        </TouchableOpacity>
+                                    </View>
+                                    <View style={styles.editiconbtn}>
+                                        <TouchableOpacity
+                                            onPress={() => { onEditClick(ProductDetails._id, ProductDetails?.qrCodeContent, ProductDetails?.oldScanURL); closePopover(); }}
+                                        // onPress={(ProductDetails) => {
+                                        //     navigation.push((ProductId) => ('AddNew', { ProductId._id }));
+                                        // }}
+                                        >
+                                            <MaterialIcons name="mode-edit" size={20} color={Color.themeblue} />
+                                        </TouchableOpacity>
+                                    </View>
+                                    <View style={styles.editiconbtn}>
+                                        <TouchableOpacity
+                                            // onPress={() => { DeleteMyStuff(closePopover()) }}
+                                            onPress={() => { showModalDelete(), closePopover() }}
+                                        >
+                                            <FontAwesome name="trash" size={20} color={Color.red} />
+                                        </TouchableOpacity>
+                                    </View>
+                                </Popover>
+                            </View>
+                            <View>
+                                <View style={styles.row}>
+                                    <View style={styles.maintitlecontainer}>
+                                        <View style={styles.Textbox}>
+                                            <Text style={styles.namelabelInput}>Name</Text>
+                                            <Text numberOfLines={2} style={styles.namelabeltext}>{ProductDetails?.articleName ? ProductDetails?.articleName : "N/A"}</Text>
+                                        </View>
+                                        <View style={styles.Textbox}>
+                                            <Text style={styles.categorylabelInput}>Category</Text>
+                                            <Text numberOfLines={2} style={styles.categorylabeltext}>{ProductDetails?.categoryID ? ProductDetails?.categorydetail?.name + "/" + ProductDetails?.subCategoryDetail?.name : "N/A"}</Text>
+                                        </View>
+                                    </View>
+
+                                    <TouchableOpacity style={styles.logoWrapper} onPress={toggleModal}>
+                                        <Image
+                                            source={require('../../assets/Images/qr.png')}
+                                            style={styles.compLogoImg}
+                                        />
+                                    </TouchableOpacity>
+                                </View>
+                                {ProductDetails?.qrCodeContent?.length > 0 ?
+                                    <View style={styles.textboxcontainer}>
+                                        <View style={styles.Textbox2}>
+                                            <Text style={styles.labelInput}>Content</Text>
+                                            <Text numberOfLines={3} style={styles.Contentlabeltext}>{ProductDetails?.qrCodeContent ? ProductDetails?.qrCodeContent : "N/A"}</Text>
+                                        </View>
+                                    </View>
+                                    : <></>}
                                 <View style={styles.textboxcontainer}>
                                     <View style={styles.Textbox2}>
-                                        <Text style={styles.labelInput}>Content</Text>
-                                        <Text numberOfLines={3} style={styles.Contentlabeltext}>{ProductDetails?.qrCodeContent ? ProductDetails?.qrCodeContent : "N/A"}</Text>
+                                        <Text style={styles.labelInput}>Remark</Text>
+                                        <Text style={styles.remarktext} selectable>
+                                            {ProductDetails?.remarks ? ProductDetails?.remarks : "N/A"}
+                                        </Text>
                                     </View>
                                 </View>
-                                : <></>}
-                            <View style={styles.textboxcontainer}>
-                                <View style={styles.Textbox2}>
-                                    <Text style={styles.labelInput}>Remark</Text>
-                                    <Text style={styles.remarktext} selectable>
-                                        {ProductDetails?.remarks ? ProductDetails?.remarks : "N/A"}
-                                    </Text>
-                                </View>
-                            </View>
-                            {/* <View style={styles.textboxcontainer}>
+                                {/* <View style={styles.textboxcontainer}>
                             <View style={styles.Textbox2}>
                                 <Text style={styles.labelInput}>Regular Price :</Text>
                                 <Text style={styles.remarktext}>{ProductDetails?.regularPrice ? ProductDetails?.regularPrice : "N/A"}
                                     {ProductDetails?.currencyID ? ProductDetails?.currencyDetail?.otherName : "N/A"}</Text>
                             </View>
                         </View> */}
-                            {ProductDetails?.sellPrice === 0 || ProductDetails?.qrCodeContent?.length > 0 ?
-                                <></>
-                                : <View style={styles.textboxcontainer}>
-                                    <View style={styles.Textbox2}>
-                                        <Text style={styles.labelInput}>Price</Text>
-                                        <Text style={styles.remarktext}>{ProductDetails?.sellPrice ? parseFloat(ProductDetails?.sellPrice).toFixed(2) : parseFloat(0).toFixed(2)} {ProductDetails?.currencyID ? ProductDetails?.currencyDetail?.otherName : "N/A"}
-                                        </Text>
+                                {ProductDetails?.sellPrice === 0 || ProductDetails?.qrCodeContent?.length > 0 ?
+                                    <></>
+                                    : <View style={styles.textboxcontainer}>
+                                        <View style={styles.Textbox2}>
+                                            <Text style={styles.labelInput}>Price</Text>
+                                            <Text style={styles.remarktext}>{ProductDetails?.sellPrice ? parseFloat(ProductDetails?.sellPrice).toFixed(2) : parseFloat(0).toFixed(2)} {ProductDetails?.currencyID ? ProductDetails?.currencyDetail?.otherName : "N/A"}
+                                            </Text>
+                                        </View>
                                     </View>
-                                </View>
-                            }
-                            {
-                                ProductDetails?.qrCodeContent?.length > 0 ?
-                                    <View style={styles.textboxcontainer}>
-                                        {
-                                            (ProductDetails?.addedDate != null && ProductDetails?.addedDate != "" && ProductDetails?.addedDate !== "0001-01-01T00:00:00Z") ?
+                                }
+                                {
+                                    ProductDetails?.qrCodeContent?.length > 0 ?
+                                        <View style={styles.textboxcontainer}>
+                                            {
+                                                (ProductDetails?.addedDate != null && ProductDetails?.addedDate != "" && ProductDetails?.addedDate !== "0001-01-01T00:00:00Z") ?
 
-                                                <View style={styles.Textbox2}>
-                                                    <Text style={styles.labelInput}>Saved date</Text>
-                                                    <Text style={styles.remarktext}>{moment(ProductDetails?.addedDate).format("DD-MM-YYYY")}</Text>
-                                                </View>
-                                                : <><Text style={styles.remarktext}></Text></>
-                                        }
-                                    </View>
-                                    : <View style={styles.row}>
-                                        {
-                                            (ProductDetails?.purchaseDate != null && ProductDetails?.purchaseDate != "" && ProductDetails?.purchaseDate !== "0001-01-01T00:00:00Z") ?
-                                                <View style={[styles.datetextbox, { marginRight: 5, }]}>
-                                                    <Text style={styles.labelInput}>Purchase Date</Text>
-                                                    <Text style={styles.remarktext}>{moment(ProductDetails?.purchaseDate).format("DD-MM-YYYY")}</Text>
-                                                </View>
-                                                : <></>
-                                        }
-                                        {
-                                            (ProductDetails?.warrantyExpiryDate != null && ProductDetails?.warrantyExpiryDate != "" && ProductDetails?.warrantyExpiryDate !== "0001-01-01T00:00:00Z") ?
-                                                <View style={[styles.datetextbox, { marginLeft: 5, }]}>
-                                                    <Text style={styles.labelInput}>Warranty Expiry Date</Text>
-                                                    <Text style={styles.remarktext}>{moment(ProductDetails?.warrantyExpiryDate).format("DD-MM-YYYY")}</Text>
-                                                </View>
-                                                : <></>
-                                        }
-                                    </View>
-                            }
-
-                            {
-                                ProductDetails ? <>
-                                    <View style={styles.checkboxcontainer}>
-                                        <Checkbox.Android
-                                            status={toggleCheckBox ? 'checked' : 'unchecked'}
-                                            onPress={() => {
-                                                if (toggleCheckBox === true) {
-                                                    setSuccess(true);
-                                                    setSuccessDescription("Once cancel, you will not be able to recover this notification ! ")
-                                                }
-                                                else {
-                                                    setMultidates([]);
-                                                    setWarentyExpairyID('');
-                                                    setToggleCheckBox(!toggleCheckBox)
-                                                }
-
+                                                    <View style={styles.Textbox2}>
+                                                        <Text style={styles.labelInput}>Saved date</Text>
+                                                        <Text style={styles.remarktext}>{moment(ProductDetails?.addedDate).format("DD-MM-YYYY")}</Text>
+                                                    </View>
+                                                    : <><Text style={styles.remarktext}></Text></>
                                             }
+                                        </View>
+                                        : <View style={styles.row}>
+                                            {
+                                                (ProductDetails?.purchaseDate != null && ProductDetails?.purchaseDate != "" && ProductDetails?.purchaseDate !== "0001-01-01T00:00:00Z") ?
+                                                    <View style={[styles.datetextbox, { marginRight: 5, }]}>
+                                                        <Text style={styles.labelInput}>Purchase Date</Text>
+                                                        <Text style={styles.remarktext}>{moment(ProductDetails?.purchaseDate).format("DD-MM-YYYY")}</Text>
+                                                    </View>
+                                                    : <></>
                                             }
-                                            color={Color.pink}
-                                        />
-                                        <Text style={styles.labelInput}>Warranty notification</Text>
-                                    </View>
-                                    {
-                                        toggleCheckBox && (
-                                            <View style={styles.textboxrow}>
-                                                <View style={{ paddingHorizontal: 15, flex: 1 }}>
-                                                    <Dropdown
-                                                        containerStyle={{
-                                                            ...Shadow,
-                                                            overflow: 'hidden',
-                                                            borderRadius: 10,
-                                                        }}
-                                                        style={styles.dropdowntextbox}
-                                                        placeholderStyle={styles.placeholderStyle}
-                                                        selectedTextStyle={styles.selectedTextStyle}
-                                                        inputSearchStyle={styles.inputSearchStyle}
-                                                        itemTextStyle={styles.itemTextStyle}
-                                                        iconStyle={styles.iconStyle}
-                                                        data={WarentyExpairyList}
-                                                        search={false}
-                                                        maxHeight={170}
-                                                        labelField="text"
-                                                        valueField="value"
-                                                        placeholder={!isFocus ? 'Select item' : '...'}
-                                                        searchPlaceholder="Search..."
-                                                        value={WarentyExpairyID}
-                                                        onFocus={() => setIsFocus(true)}
-                                                        onBlur={() => setIsFocus(false)}
-                                                        onChange={item => {
-                                                            console.log("valueitem=>", item)
-                                                            // setMultidates([]);
-                                                            if (item?.value === "custom") {
-                                                                setshowMultiDate(true)
-                                                                setWarentyExpairyID(item.value);
-                                                                setIsFocus(false);
-                                                            }
-                                                            else {
-                                                                if (item.value !== null && item.value !== "" && item.value !== undefined) {
-                                                                    setIsFocus(false);
-                                                                    var Articlemodel = {
-                                                                        '_id': ProductID,
-                                                                        "WarrantyExpiryType": item.value,
-                                                                        "WarrantyExpiryDateList": [],
-                                                                        "IsNotificationFire": toggleCheckBox
-                                                                    }
+                                            {
+                                                (ProductDetails?.warrantyExpiryDate != null && ProductDetails?.warrantyExpiryDate != "" && ProductDetails?.warrantyExpiryDate !== "0001-01-01T00:00:00Z") ?
+                                                    <View style={[styles.datetextbox, { marginLeft: 5, }]}>
+                                                        <Text style={styles.labelInput}>Warranty Expiry Date</Text>
+                                                        <Text style={styles.remarktext}>{moment(ProductDetails?.warrantyExpiryDate).format("DD-MM-YYYY")}</Text>
+                                                    </View>
+                                                    : <></>
+                                            }
+                                        </View>
+                                }
+
+                                {
+                                    ProductDetails ? <>
+                                        <View style={styles.checkboxcontainer}>
+                                            <Checkbox.Android
+                                                status={toggleCheckBox ? 'checked' : 'unchecked'}
+                                                onPress={() => {
+                                                    if (toggleCheckBox === true) {
+                                                        setSuccess(true);
+                                                        setSuccessDescription("Once cancel, you will not be able to recover this notification ! ")
+                                                    }
+                                                    else {
+                                                        setMultidates([]);
+                                                        setWarentyExpairyID('');
+                                                        setToggleCheckBox(!toggleCheckBox)
+                                                    }
+
+                                                }
+                                                }
+                                                color={Color.pink}
+                                            />
+                                            <Text style={styles.labelInput}>Warranty notification</Text>
+                                        </View>
+                                        {
+                                            toggleCheckBox && (
+                                                <View style={styles.textboxrow}>
+                                                    <View style={{ paddingHorizontal: 15, flex: 1 }}>
+                                                        <Dropdown
+                                                            containerStyle={{
+                                                                ...Shadow,
+                                                                overflow: 'hidden',
+                                                                borderRadius: 10,
+                                                            }}
+                                                            style={styles.dropdowntextbox}
+                                                            placeholderStyle={styles.placeholderStyle}
+                                                            selectedTextStyle={styles.selectedTextStyle}
+                                                            inputSearchStyle={styles.inputSearchStyle}
+                                                            itemTextStyle={styles.itemTextStyle}
+                                                            iconStyle={styles.iconStyle}
+                                                            data={WarentyExpairyList}
+                                                            search={false}
+                                                            maxHeight={170}
+                                                            labelField="text"
+                                                            valueField="value"
+                                                            placeholder={!isFocus ? 'Select item' : '...'}
+                                                            searchPlaceholder="Search..."
+                                                            value={WarentyExpairyID}
+                                                            onFocus={() => setIsFocus(true)}
+                                                            onBlur={() => setIsFocus(false)}
+                                                            onChange={item => {
+                                                                console.log("valueitem=>", item)
+                                                                // setMultidates([]);
+                                                                if (item?.value === "custom") {
+                                                                    setshowMultiDate(true)
                                                                     setWarentyExpairyID(item.value);
-                                                                    UpdatenotNotification(Articlemodel);
-                                                                    setMultidates([]);
+                                                                    setIsFocus(false);
                                                                 }
+                                                                else {
+                                                                    if (item.value !== null && item.value !== "" && item.value !== undefined) {
+                                                                        setIsFocus(false);
+                                                                        var Articlemodel = {
+                                                                            '_id': ProductID,
+                                                                            "WarrantyExpiryType": item.value,
+                                                                            "WarrantyExpiryDateList": [],
+                                                                            "IsNotificationFire": toggleCheckBox
+                                                                        }
+                                                                        setWarentyExpairyID(item.value);
+                                                                        UpdatenotNotification(Articlemodel);
+                                                                        setMultidates([]);
+                                                                    }
 
-                                                            }
-                                                        }}
-                                                    />
-                                                    {/* <View style={styles.WarentyExpairycontainer}>
+                                                                }
+                                                            }}
+                                                        />
+                                                        {/* <View style={styles.WarentyExpairycontainer}>
                                                         {
                                                             WarentyExpairyID === "custom" && Multidates.length > 0 && (
                                                                 Multidates.map((item1, index) => {
@@ -1243,86 +1243,86 @@ const Mystuff_Detail = ({ route }) => {
                                                         }
                                                     </View> */}
 
-                                                    <DatePickerModal
-                                                        //locale="en"
-                                                        mode="multiple"
-                                                        visible={showMultiDate}
-                                                        onDismiss={onCancelMultidate}
-                                                        dates={Multidates}
-                                                        onConfirm={onConfirmMultiDate}
-                                                        label="Pick A Notification Date"
-                                                        titleStyle="Red"
-                                                    />
+                                                        <DatePickerModal
+                                                            //locale="en"
+                                                            mode="multiple"
+                                                            visible={showMultiDate}
+                                                            onDismiss={onCancelMultidate}
+                                                            dates={Multidates}
+                                                            onConfirm={onConfirmMultiDate}
+                                                            label="Pick A Notification Date"
+                                                            titleStyle="Red"
+                                                        />
+                                                    </View>
                                                 </View>
-                                            </View>
-                                        )
-                                    }
+                                            )
+                                        }
 
-                                </> : <></>
-                            }
+                                    </> : <></>
+                                }
 
-                            {ProductDetails?.aarticleProductSegment[0]?.articleDocumentList.length > 0 ?
-                                <View style={styles.textboxcontainer}>
-                                    <View style={styles.filestextbox}>
-                                        <Text style={styles.labelInput}>Files</Text>
-                                        <Swiper
-                                            style={styles.doccontainer}
-                                            index={0}
-                                            showsPagination={true}
-                                            activeDotColor="#FFC833"
-                                            automaticallyAdjustContentInsets={true}
-                                            scrollsToTop={true}
-                                            dotStyle={{
-                                                borderRadius: 15,
-                                                marginHorizontal: 15,
-                                                padding: 0,
-                                                margin: 0,
-                                            }}>
+                                {ProductDetails?.aarticleProductSegment[0]?.articleDocumentList.length > 0 ?
+                                    <View style={styles.textboxcontainer}>
+                                        <View style={styles.filestextbox}>
+                                            <Text style={styles.labelInput}>Files</Text>
+                                            <Swiper
+                                                style={styles.doccontainer}
+                                                index={0}
+                                                showsPagination={true}
+                                                activeDotColor="#FFC833"
+                                                automaticallyAdjustContentInsets={true}
+                                                scrollsToTop={true}
+                                                dotStyle={{
+                                                    borderRadius: 15,
+                                                    marginHorizontal: 15,
+                                                    padding: 0,
+                                                    margin: 0,
+                                                }}>
 
-                                            {
-                                                // ProductDetails?.aarticleProductSegment[0]?.articleDocumentList > 0 ?
-                                                ProductDetails?.aarticleProductSegment[0]?.articleDocumentList.map((itemsObj1) => (
-                                                    <View>
-                                                        {itemsObj1.fileExtension === ".pdf" ?
-                                                            <TouchableOpacity onPress={() => { downloadHistory(itemsObj1) }}>
-                                                                <View style={styles.Documentslid1}>
-                                                                    <Image
-                                                                        resizeMode='contain'
-                                                                        source={require('../../assets/Images/pdf.png')}
-                                                                        style={styles.docimage}
-                                                                    />
-                                                                </View>
-                                                            </TouchableOpacity>
-                                                            :
-                                                            <View>
-                                                                <TouchableOpacity onPress={() => { OpenFullImage1(ProductDetails?.aarticleProductSegment[0]?.articleDocumentList) }}>
-                                                                    <View style={styles.dealImageslide}>
+                                                {
+                                                    // ProductDetails?.aarticleProductSegment[0]?.articleDocumentList > 0 ?
+                                                    ProductDetails?.aarticleProductSegment[0]?.articleDocumentList.map((itemsObj1) => (
+                                                        <View>
+                                                            {itemsObj1.fileExtension === ".pdf" ?
+                                                                <TouchableOpacity onPress={() => { downloadHistory(itemsObj1) }}>
+                                                                    <View style={styles.Documentslid1}>
                                                                         <Image
                                                                             resizeMode='contain'
-                                                                            source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
+                                                                            source={require('../../assets/Images/pdf.png')}
                                                                             style={styles.docimage}
                                                                         />
                                                                     </View>
                                                                 </TouchableOpacity>
-                                                                <ImageView
-                                                                    images={imagesWithDoc}
-                                                                    imageIndex={0}
-                                                                    presentationStyle="overFullScreen"
-                                                                    visible={isVisible1}
-                                                                    onRequestClose={onRequestClose1}
-                                                                />
-                                                            </View>
-                                                        }
-                                                    </View>
-                                                ))
-                                                // : <>
-                                                //     <Image
-                                                //         source={require("../../assets/Images/noproduct.jpg")}
-                                                //         style={styles.dealImage} />
-                                                // </>
-                                            }
+                                                                :
+                                                                <View>
+                                                                    <TouchableOpacity onPress={() => { OpenFullImage1(ProductDetails?.aarticleProductSegment[0]?.articleDocumentList) }}>
+                                                                        <View style={styles.dealImageslide}>
+                                                                            <Image
+                                                                                resizeMode='contain'
+                                                                                source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
+                                                                                style={styles.docimage}
+                                                                            />
+                                                                        </View>
+                                                                    </TouchableOpacity>
+                                                                    <ImageView
+                                                                        images={imagesWithDoc}
+                                                                        imageIndex={0}
+                                                                        presentationStyle="overFullScreen"
+                                                                        visible={isVisible1}
+                                                                        onRequestClose={onRequestClose1}
+                                                                    />
+                                                                </View>
+                                                            }
+                                                        </View>
+                                                    ))
+                                                    // : <>
+                                                    //     <Image
+                                                    //         source={require("../../assets/Images/noproduct.jpg")}
+                                                    //         style={styles.dealImage} />
+                                                    // </>
+                                                }
 
-                                            {/* <View style={styles.slide1}>
+                                                {/* <View style={styles.slide1}>
                                         <Image
                                             source={require('../assets/Images/Product/prod-1.png')}
                                             style={styles.docimage}
@@ -1341,51 +1341,53 @@ const Mystuff_Detail = ({ route }) => {
                                             style={styles.docimage}
                                         />
                                     </View> */}
-                                        </Swiper>
+                                            </Swiper>
+                                        </View>
+
                                     </View>
+                                    : <></>}
+                                {ProductDetails?.alarmReminderList.length > 0 ?
+                                    <View style={styles.textboxcontainer}>
+                                        <View style={styles.alarmcontainer}>
+                                            <Text style={styles.labelInput}>Reminder</Text>
+                                            {
+                                                ProductDetails?.alarmReminderList.map((itemsObj1) => {
+                                                    const hh = itemsObj1?.alarmTime ? itemsObj1?.alarmTime.split(':')[0] : "00";
+                                                    const mm = itemsObj1?.alarmTime ? itemsObj1?.alarmTime.split(':')[1] : "00";
+                                                    const todaydate = moment(new Date()).format("YYYY-MM-DD");
+                                                    const date1 = moment(todaydate).set("hour", hh).set("minute", mm);
+                                                    // console.log("date1=====>", date1)
+                                                    // console.log('639 =>', itemsObj1)
+                                                    return <View style={styles.alarmbox}>
+                                                        <View style={{ flex: 1 }}>
+                                                            <Text numberOfLines={1} style={styles.remarktext}>{ProductDetails.articleName}</Text>
+                                                            <Text numberOfLines={1} style={styles.remarktext}>{itemsObj1?.name !== null ? itemsObj1?.name : <>N/A</>} </Text>
+                                                            <Text><Text style={styles.remarktext}>Date:</Text> {moment(itemsObj1?.alarmDate).format('DD-MM-YYYY')}  <Text style={styles.remarktext}>Time:</Text> {moment(new Date(date1)).format('hh:mm A')}</Text>
+                                                            <Text><Text style={styles.remarktext}>Repeat alarm:</Text> {itemsObj1?.repeatOptionDetail?.name}</Text>
+                                                        </View>
+                                                        <View>
+                                                            <Ripple
+                                                                onPress={() => {
+                                                                    GoAddReminder(itemsObj1?._id)
+                                                                }}
+                                                                style={styles.editbtn}>
+                                                                <Text style={styles.btntext}>Edit</Text>
+                                                            </Ripple>
+                                                        </View>
 
-                                </View>
-                                : <></>}
-                            {ProductDetails?.alarmReminderList.length > 0 ?
-                                <View style={styles.textboxcontainer}>
-                                    <View style={styles.alarmcontainer}>
-                                        <Text style={styles.labelInput}>Reminder</Text>
-                                        {
-                                            ProductDetails?.alarmReminderList.map((itemsObj1) => {
-                                                const hh = itemsObj1?.alarmTime ? itemsObj1?.alarmTime.split(':')[0] : "00";
-                                                const mm = itemsObj1?.alarmTime ? itemsObj1?.alarmTime.split(':')[1] : "00";
-                                                const todaydate = moment(new Date()).format("YYYY-MM-DD");
-                                                const date1 = moment(todaydate).set("hour", hh).set("minute", mm);
-                                                // console.log("date1=====>", date1)
-                                                // console.log('639 =>', itemsObj1)
-                                                return <View style={styles.alarmbox}>
-                                                    <View style={{ flex: 1 }}>
-                                                        <Text numberOfLines={1} style={styles.remarktext}>{ProductDetails.articleName}</Text>
-                                                        <Text numberOfLines={1} style={styles.remarktext}>{itemsObj1?.name !== null ? itemsObj1?.name : <>N/A</>} </Text>
-                                                        <Text><Text style={styles.remarktext}>Date:</Text> {moment(itemsObj1?.alarmDate).format('DD-MM-YYYY')}  <Text style={styles.remarktext}>Time:</Text> {moment(new Date(date1)).format('hh:mm A')}</Text>
-                                                        <Text><Text style={styles.remarktext}>Repeat alarm:</Text> {itemsObj1?.repeatOptionDetail?.name}</Text>
                                                     </View>
-                                                    <View>
-                                                        <Ripple
-                                                            onPress={() => {
-                                                                GoAddReminder(itemsObj1?._id)
-                                                            }}
-                                                            style={styles.editbtn}>
-                                                            <Text style={styles.btntext}>Edit</Text>
-                                                        </Ripple>
-                                                    </View>
+                                                })
+                                            }
+                                        </View>
 
-                                                </View>
-                                            })
-                                        }
+
                                     </View>
+                                    : <></>}
+                            </View >
+                        </>
+                        : <><Text style={{ textAlign: 'center', marginVertical: '70%', fontSize: 22 }}>No data avilable</Text></>}
+                </View >
 
-
-                                </View>
-                                : <></>}
-                        </View >
-                    </View >
-                    : <></>}
             </ScrollView >
             <Modal isVisible={isModalVisible}>
                 <View style={styles.containerStyle}>

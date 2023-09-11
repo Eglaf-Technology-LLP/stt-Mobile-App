@@ -37,7 +37,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { useEffect } from 'react';
 // import Navigation from './src/navigation/Navigation';
 import Navigation from './src/appnavigation/StackNavigator';
-import { Alert, LogBox, Text } from 'react-native';
+import { Alert, LogBox, PermissionsAndroid, Platform, Text } from 'react-native';
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/es/integration/react';
 import configureStore from './src/redux/store';
@@ -50,7 +50,15 @@ const app = () => {
   useEffect(() => {
     LogBox.ignoreLogs(["VirtualizedLists should never be nested"])
   }, [])
-
+  const requestNotificationPermission = async () => {
+    try {
+      await PermissionsAndroid.request(
+        PermissionsAndroid.PERMISSIONS.POST_NOTIFICATION,
+      )
+    } catch (err) {
+      if (_DEV_) console.warn('requestNotificationPermission error: ', err)
+    }
+  }
   const getFCMToken = async () => {
     try {
       const token = await messaging().getToken();
@@ -66,6 +74,9 @@ const app = () => {
       let FCMToken = await AsyncStorage.getItem("FCMToken");
       if (FCMToken === null || FCMToken === "" || FCMToken === undefined) {
         getFCMToken();
+      }
+      if(Platform.OS==='android'){
+      requestNotificationPermission();
       }
     }
     GetFcm();

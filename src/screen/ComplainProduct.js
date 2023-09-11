@@ -54,7 +54,7 @@ const ComplainProduct = ({ route, navigation }) => {
     const { mapId, render, maptarget } = params
     let Data = maptarget + 'chat';
     // setTargetTypeData(maptarget + render + 'chat')
-    Getroominfo(Data,mapId);
+    Getroominfo(Data, mapId);
   }
 
   const OnChangeDescription = (item) => {
@@ -67,13 +67,13 @@ const ComplainProduct = ({ route, navigation }) => {
     setdescription(item.nativeEvent.text)
     // }
   }
-  const Getroominfo = async (Data,mapId) => {
+  const Getroominfo = async (Data, mapId) => {
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
       console.log("user?.id", user?.id)
       console.log("ProductDetails?.userCompanyID", ProductDetails?.userCompanyID)
       console.log("ProductDetails?._id", ProductDetails?._id)
-      await getroomid(user?.id, ProductDetails?.userCompanyID, ProductDetails?._id, Data, "", auth0Tokeninfo?.accessToken,mapId)
+      await getroomid(user?.id, ProductDetails?.userCompanyID, ProductDetails?._id, Data, "", auth0Tokeninfo?.accessToken, mapId)
         .then((res) => {
           console.log("resjxhf=>", res.data?.roomID)
           if (res.data?.roomID !== null) {
@@ -126,9 +126,7 @@ const ComplainProduct = ({ route, navigation }) => {
           setViewLoading(false)
           console.log("chates=>", res.data)
           Alert.alert("Your messsge has been send")
-          // navigation.push('Notification')
           navigation.goBack()
-          // backButtonClick
         })
         .catch((err) => {
           console.log("100=>", err)

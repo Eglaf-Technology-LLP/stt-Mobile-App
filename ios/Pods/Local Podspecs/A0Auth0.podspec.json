@@ -1,6 +1,6 @@
 {
   "name": "A0Auth0",
-  "version": "2.13.3",
+  "version": "2.17.4",
   "summary": "React Native toolkit for Auth0 API",
   "homepage": "https://github.com/auth0/react-native-auth0",
   "license": "MIT",
@@ -9,20 +9,29 @@
     "email": "support@auth0.com"
   },
   "platforms": {
-    "ios": "9.0"
+    "ios": "12.0"
   },
   "source": {
     "git": "https://github.com/auth0/react-native-auth0.git",
-    "tag": "v2.13.3"
+    "tag": "v2.17.4"
   },
-  "source_files": [
-    "ios/A0Auth0.h",
-    "ios/A0Auth0.m"
-  ],
+  "source_files": "ios/**/*.{h,m,mm,swift}",
+  "pod_target_xcconfig": {
+    "HEADER_SEARCH_PATHS": "'${PODS_CONFIGURATION_BUILD_DIR}/A0Auth0/A0Auth0.framework/Headers'"
+  },
   "requires_arc": true,
   "dependencies": {
     "React-Core": [
 
+    ],
+    "Auth0": [
+      "2.3.2"
+    ],
+    "JWTDecode": [
+      "3.0.1"
+    ],
+    "SimpleKeychain": [
+      "1.0.1"
     ]
   }
 }

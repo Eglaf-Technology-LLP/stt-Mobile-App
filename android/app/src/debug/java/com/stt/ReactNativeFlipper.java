@@ -5,7 +5,7 @@
  * directory of this source tree.
  */
 // package com.stt;
-package com.scantotell.stt;
+package com.scantotellv1.stt;
 
 import android.content.Context;
 import com.facebook.flipper.android.AndroidFlipperClient;

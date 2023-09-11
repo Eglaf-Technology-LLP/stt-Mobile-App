@@ -1,5 +1,5 @@
 // package com.stt;
-package com.scantotell.stt;
+package com.scantotellv1.stt;
 import android.app.Application;
 import android.content.Context;
 import com.facebook.react.PackageList;
@@ -10,7 +10,6 @@ import com.facebook.react.ReactPackage;
 import com.facebook.react.config.ReactFeatureFlags;
 import com.facebook.soloader.SoLoader;
 import com.stt.newarchitecture.MainApplicationReactNativeHost;
-// import com.scantotell.stt.newarchitecture.MainApplicationReactNativeHost;
 import java.lang.reflect.InvocationTargetException;
 import java.util.List;
 import com.rt2zz.reactnativecontacts.ReactNativeContacts; // <--- import
@@ -80,7 +79,7 @@ public class MainApplication extends Application implements ReactApplication {
         since Flipper library is not available in release mode
         */
         // Class<?> aClass = Class.forName("com.stt.ReactNativeFlipper");
-          Class<?> aClass = Class.forName("com.scantotell.stt.ReactNativeFlipper");
+          Class<?> aClass = Class.forName("com.scantotellv1.stt.ReactNativeFlipper");
         aClass
             .getMethod("initializeFlipper", Context.class, ReactInstanceManager.class)
             .invoke(null, context, reactInstanceManager);

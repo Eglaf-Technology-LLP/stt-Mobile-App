@@ -3,9 +3,9 @@ import React, { useState, useEffect } from 'react';
 import { Dimensions, Linking } from 'react-native';
 import AutoHeightWebView from 'react-native-autoheight-webview';
 export const Html = props => {
-    console.log(props, 'props===>')
-    const HTML = htmldata => {
-        let html1 = `<!DOCTYPE html>\n
+  // console.log(props, 'props===>')
+  const HTML = htmldata => {
+    let html1 = `<!DOCTYPE html>\n
     <html>
       <head>
         <title>Context Menu</title>
@@ -117,44 +117,44 @@ export const Html = props => {
       </body>
     </html>
     `
-        return html1
-    };
-    return (
+    return html1
+  };
+  return (
 
-        <AutoHeightWebView
-            onHeightUpdated={height => console.log(height)}
-            hasIframe={true}
-            /*
-            if set to false may cause some layout issues (width of container not fit for screen) on android
-            if set to true may cause some layout issues (smaller font size) on iOS
-            */
-            // scalesPageToFit={Platform.OS === 'android' ? true : false}
-            enableBaseUrl={true}
-            heightOffset={1}
-            style={{ width: Dimensions.get('window').width - 15, marginTop: 35, opacity: 0.99, minHeight: 1 }}
-            enableAnimation={true}
-            animationDuration={255}
-            source={{
-                html: HTML(props.htmlData)
-            }}
-            files={[{
-                href: 'cssfileaddress',
-                type: 'text/css',
-                rel: 'stylesheet'
-            }]}
-            customScript={`document.body.style.background = 'transparent';`}
-            onError={() => console.log('on error')}
-            onLoad={() => console.log('on load')}
-            onLoadStart={() => console.log('on load start')}
-            onLoadEnd={() => console.log('on load end')}
-            // only on iOS
-            onShouldStartLoadWithRequest={result => {
-                console.log(result)
-                return true;
-            }}
-            customStyle={` p { font-size: 12px; } `}
-        />
+    <AutoHeightWebView
+      onHeightUpdated={height => console.log(height)}
+      hasIframe={true}
+      /*
+      if set to false may cause some layout issues (width of container not fit for screen) on android
+      if set to true may cause some layout issues (smaller font size) on iOS
+      */
+      // scalesPageToFit={Platform.OS === 'android' ? true : false}
+      enableBaseUrl={true}
+      heightOffset={1}
+      style={{ width: Dimensions.get('window').width - 15, marginTop: 35, opacity: 0.99, minHeight: 1 }}
+      enableAnimation={true}
+      animationDuration={255}
+      source={{
+        html: HTML(props.htmlData)
+      }}
+      files={[{
+        href: 'cssfileaddress',
+        type: 'text/css',
+        rel: 'stylesheet'
+      }]}
+      customScript={`document.body.style.background = 'transparent';`}
+      onError={() => console.log('on error')}
+      onLoad={() => console.log('on load')}
+      onLoadStart={() => console.log('on load start')}
+      onLoadEnd={() => console.log('on load end')}
+      // only on iOS
+      onShouldStartLoadWithRequest={result => {
+        console.log(result)
+        return true;
+      }}
+      customStyle={` p { font-size: 12px; } `}
+    />
 
 
-    );
+  );
 };

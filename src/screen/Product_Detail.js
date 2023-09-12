@@ -76,6 +76,7 @@ import QRCode from 'react-native-qrcode-svg';
 import moment from 'moment';
 import { frontURL } from "../../config"
 import { Html } from '../components/HtmlCkeditor';
+import { onLoad } from 'deprecated-react-native-prop-types/DeprecatedImagePropType';
 
 
 
@@ -319,6 +320,7 @@ const Product_Detail = ({ navigation, route }) => {
     navigation.goBack()
   }
   const OpenFullImage = (img, index) => {
+    console.log("img======>", img)
     let Images = []
     if (img !== null) {
       for (let index = 0; index < img.length; index++) {
@@ -726,10 +728,9 @@ const Product_Detail = ({ navigation, route }) => {
   };
   const selectvariant = (event) => {
     console.log("EventValue===>", event)
-    let articleImage1 = [...articleImage]
     if (event.value !== "0") {
       setselectCombinationID(event.value)
-      let variantvaluemapping = ProductDetails?.attributeValueMappingList.find(x => x._id === event.value);
+      let variantvaluemapping = ProductDetails?.attributeValueMappingList.filter(x => x._id === event.value)[0];
       if (variantvaluemapping !== undefined && variantvaluemapping !== null && variantvaluemapping !== "") {
         let temp = [];
         let variant = {
@@ -737,11 +738,10 @@ const Product_Detail = ({ navigation, route }) => {
         }
         console.log("variantFilePath===>", variant)
         temp.push(variant)
+        // temp.push({ filePath: 'filePath' })
         setregullerPrice(variantvaluemapping?.price ? variantvaluemapping?.price : null)
         setsellPrice(0)
-        setTimeout(() => {
-          setarticleImage(temp);
-        }, 300);
+        setarticleImage(temp);
       }
 
     }
@@ -816,44 +816,53 @@ const Product_Detail = ({ navigation, route }) => {
                             margin: 0,
                           }}>
                           {
-
                             Combinationdetails === null || Combinationdetails === undefined || Combinationdetails === "" ?
-                              articleImage?.map((itemsObj1, index) => (
-                                // console.log("itemsObj1===>", itemsObj1),
-                                //   console.log("itemfull", baseURL + itemsObj1.filePath),
-                                <View>
-                                  {
-                                    (itemsObj1?.filePath) ?
-                                      <TouchableOpacity
-                                        onPress={(e) => { OpenFullImage(articleImage, index) }}
-                                      >
-                                        <View style={styles.slide1}>
-                                          <Image
-                                            source={{ uri: baseURL + itemsObj1.filePath }}
-                                            //source={{ uri: "https://stt-api-stage.eagletechsolutions.uk//FilesUpload/81763a5f-d720-4079-ac52-ce68a3917382.jfif" }}
-                                            style={styles.dealImage}
-                                          />
-                                        </View>
-                                      </TouchableOpacity>
-                                      : <TouchableOpacity>
-                                        <View style={styles.slide1}>
-                                          <Image
-                                            source={require('../assets/Images/NoImages.png')}
-                                            style={styles.dealImage}
-                                          />
-                                        </View>
-                                      </TouchableOpacity>
-                                  }
-                                  <ImageView
-                                    images={images}
-                                    imageIndex={currentImageIndex}
-                                    presentationStyle="overFullScreen"
-                                    visible={isVisible}
-                                    onRequestClose={onRequestClose}
-                                  />
-                                </View>
+                              articleImage?.length > 0 ?
+                                articleImage?.map((itemsObj1, index) => (
+                                  console.log("itemsObj1===>", itemsObj1),
+                                  <View>
+                                    {/* {
+                                      itemsObj1?.filePath ?
+                                        // console.log("itemsObj1==ghfdgh=>", itemsObj1?.filePath)
+                                        <Text>{itemsObj1?.filePath}</Text>
+                                        : <></>
+                                    } */}
+                                    {
+                                      itemsObj1?.filePath ?
+                                        // itemsObj1?.filePath === 'filePath' ?
+                                        //   <></>
+                                        //   :
+                                        <TouchableOpacity
+                                          onPress={(e) => { OpenFullImage(articleImage, index) }}
+                                        >
+                                          <View style={styles.slide1}>
+                                            <Image
+                                              source={{ uri: baseURL + itemsObj1?.filePath }}
+                                              //source={{ uri: "https://stt-api-stage.eagletechsolutions.uk//FilesUpload/81763a5f-d720-4079-ac52-ce68a3917382.jfif" }}
+                                              style={styles.dealImage}
+                                            />
+                                          </View>
+                                        </TouchableOpacity>
+                                        : <TouchableOpacity>
+                                          <View style={styles.slide1}>
+                                            <Image
+                                              source={require('../assets/Images/NoImages.png')}
+                                              style={styles.dealImage}
+                                            />
+                                          </View>
+                                        </TouchableOpacity>
+                                    }
+                                    <ImageView
+                                      images={images}
+                                      imageIndex={currentImageIndex}
+                                      presentationStyle="overFullScreen"
+                                      visible={isVisible}
+                                      onRequestClose={onRequestClose}
+                                    />
+                                  </View>
 
-                              ))
+                                ))
+                                : <></>
                               :
                               <View>
                                 {
@@ -985,9 +994,10 @@ const Product_Detail = ({ navigation, route }) => {
                                 // searchPlaceholder="Search..."
                                 value={selectCombinationID}
                                 renderItem={renderItem}
-                                onChange={item => {
+                                onChange={(item) => {
                                   // setCombinationID(item.value)
-                                  selectvariant(item)
+                                  setarticleImage([]);
+                                  selectvariant(item);
                                 }}
 
                               />
@@ -1513,7 +1523,6 @@ const Product_Detail = ({ navigation, route }) => {
                       : <></>}
                   </View>
                   /*Offline Product Save Details Page*/
-
                   :
                   <View style={styles.mainContainer}>
                     {

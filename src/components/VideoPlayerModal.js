@@ -62,7 +62,7 @@ export const VideoPlayerModal = props => {
   const onEnd = () => { setPlayerState(PLAYER_STATES.ENDED); setPaused(!paused) };
   const onSeeking = (currentVideoTime) => setCurrentTime(currentVideoTime);
   //Video Player Section End"
-  console.log("isYoutubleLink", isYoutubleLink)
+  // console.log("isYoutubleLink", isYoutubleLink)
   const onFullScreen = () => {
     if (!isFullScreen) {
       Orientation.lockToLandscape();
@@ -93,9 +93,9 @@ export const VideoPlayerModal = props => {
               >
                 <TouchableOpacity style={styles.posclose1} onPress={() => {
                   onPressclose();
-                    Orientation.lockToPortrait();
-                    setIsFullScreen(false);
-                    videoPlayer?.current.seek(0);
+                  Orientation.lockToPortrait();
+                  setIsFullScreen(false);
+                  videoPlayer?.current.seek(0);
                   setCurrentTime(0);
                   setPaused(false);
                   setPlayerState(PLAYER_STATES.PLAYING)

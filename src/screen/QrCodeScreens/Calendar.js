@@ -484,7 +484,7 @@ const Calendar = ({ route }) => {
                 <DateTimePickerModal
                   date={new Date(startDateFinal)}
                   isVisible={showDatePicker}
-                  maximumDate={new Date()}
+                  // maximumDate={new Date()}
                   mode="date"
                   onCancel={onCancel}
                   // format="DD-MM-YYYY"

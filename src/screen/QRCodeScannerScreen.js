@@ -165,6 +165,7 @@ const QRCodeScannerScreen = ({ route }) => {
                 })
                 .catch((err) => {
                     console.log("PraveenError==>", err)
+                    setViewLoading(false)
                     setproductID('');
                 })
         }

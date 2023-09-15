@@ -152,7 +152,7 @@ export const Html = props => {
         console.log(result)
         return true;
       }}
-      customStyle={` p { font-size: 12px; } `}
+      customStyle={` p { font-size: 18px; } `}
     />
 
 

@@ -35,6 +35,9 @@ export const Html = props => {
         .ckeditor-text-new img {
           width: 100%;
         }
+        .ckeditor-text-new a {
+          word-break: break-all;
+        }
         .image-style-align-left,
          .image-style-align-right {
           clear: none;

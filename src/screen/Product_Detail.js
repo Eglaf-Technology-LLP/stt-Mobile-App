@@ -76,6 +76,7 @@ import QRCode from 'react-native-qrcode-svg';
 import moment from 'moment';
 import { frontURL } from "../../config"
 import { Html } from '../components/HtmlCkeditor';
+import { onLoad } from 'deprecated-react-native-prop-types/DeprecatedImagePropType';
 
 
 
@@ -86,10 +87,10 @@ const Product_Detail = ({ navigation, route }) => {
   const { width: contentWidth } = useWindowDimensions();
   const [copiedText, setCopiedText] = useState('')
   const [ProductID, setProductID] = useState(route.params?.ProductID);
-  console.log("setProductID=>", ProductID)
+  // console.log("setProductID=>", ProductID)
   const [CombinationID, setCombinationID] = useState(route.params?.combinationID);
   const [SID, setSID] = useState(route.params?.SID);
-  console.log("setProductIDScanURL=>", route.params?.SID)
+  // console.log("setProductIDScanURL=>", route.params?.SID)
   const [isMobileApp, setisMobileApp] = useState(route.params?.isMobileApp)
   // console.log("setisMobileApp=>", isMobileApp)
   const Url = (route.params?.url);
@@ -110,7 +111,7 @@ const Product_Detail = ({ navigation, route }) => {
   const [viewLoading, setViewLoading] = useState(false);
   const [Wishlist, setWishlist] = useState('');
   const [ProductDetails, setProductDetails] = useState(null);
-  console.log("setProductDetails===>", ProductDetails)
+  console.log("setProductDetails===>", ProductDetails?.userDetail?.isPublishedLogo)
   const [sellPrice, setsellPrice] = useState(0);
   const [regullerPrice, setregullerPrice] = useState(0);
   const [aarticleProductSegment, setaarticleProductSegment] = useState([]);
@@ -319,6 +320,7 @@ const Product_Detail = ({ navigation, route }) => {
     navigation.goBack()
   }
   const OpenFullImage = (img, index) => {
+    console.log("img======>", img)
     let Images = []
     if (img !== null) {
       for (let index = 0; index < img.length; index++) {
@@ -403,7 +405,7 @@ const Product_Detail = ({ navigation, route }) => {
       if (user !== null && user !== "" && user !== undefined) {
         getMystuffByID(user?.id, ProductIDObj, auth0Tokeninfo?.accessToken)
           .then((res) => {
-            console.log("resStuffDetalis=>", res.data)
+            // console.log("resStuffDetalis=>", res.data)
             setViewLoading(false);
             setProductDetails(res?.data)
             if (CombinationID === null || CombinationID === "" || CombinationID === "undefined") {
@@ -458,7 +460,7 @@ const Product_Detail = ({ navigation, route }) => {
                 }
                 Combinationdata.push(MappingModel)
               })
-              console.log("Combinationdata", Combinationdata)
+              // console.log("Combinationdata", Combinationdata)
               setAttributeCombination(Combinationdata)
             }
             else {
@@ -681,7 +683,7 @@ const Product_Detail = ({ navigation, route }) => {
       //   console.log("user=>", user?.id)
       getMystuffWithoutByID(CombinationID, auth0Tokeninfo?.accessToken)
         .then((res) => {
-          console.log("GetProductByCombination 424=>", res.data)
+          // console.log("GetProductByCombination 424=>", res.data)
           // setViewLoading(false);
           setselectCombinationID(CombinationID)
           setCombinationdetails(res?.data)
@@ -726,10 +728,9 @@ const Product_Detail = ({ navigation, route }) => {
   };
   const selectvariant = (event) => {
     console.log("EventValue===>", event)
-    let articleImage1 = [...articleImage]
     if (event.value !== "0") {
       setselectCombinationID(event.value)
-      let variantvaluemapping = ProductDetails?.attributeValueMappingList.find(x => x._id === event.value);
+      let variantvaluemapping = ProductDetails?.attributeValueMappingList.filter(x => x._id === event.value)[0];
       if (variantvaluemapping !== undefined && variantvaluemapping !== null && variantvaluemapping !== "") {
         let temp = [];
         let variant = {
@@ -737,11 +738,10 @@ const Product_Detail = ({ navigation, route }) => {
         }
         console.log("variantFilePath===>", variant)
         temp.push(variant)
+        // temp.push({ filePath: 'filePath' })
         setregullerPrice(variantvaluemapping?.price ? variantvaluemapping?.price : null)
         setsellPrice(0)
-        setTimeout(() => {
-          setarticleImage(temp);
-        }, 300);
+        setarticleImage(temp);
       }
 
     }
@@ -802,64 +802,115 @@ const Product_Detail = ({ navigation, route }) => {
                   <View style={styles.mainContainer}>
                     {ProductDetails?.isArticleImageDisplay === true ?
                       <View style={styles.center1}>
-                        <Swiper
-                          style={styles.wrapper}
-                          index={0}
-                          showsPagination={true}
-                          activeDotColor="#FFC833"
-                          automaticallyAdjustContentInsets={true}
-                          scrollsToTop={true}
-                          dotStyle={{
-                            borderRadius: 15,
-                            marginHorizontal: 15,
-                            padding: 0,
-                            margin: 0,
-                          }}>
-                          {
-
-                            Combinationdetails === null || Combinationdetails === undefined || Combinationdetails === "" ?
-                              articleImage?.map((itemsObj1, index) => (
-                                // console.log("itemsObj1===>", itemsObj1),
-                                //   console.log("itemfull", baseURL + itemsObj1.filePath),
-                                <View>
-                                  {
-                                    (itemsObj1?.filePath) ?
-                                      <TouchableOpacity
-                                        onPress={(e) => { OpenFullImage(articleImage, index) }}
-                                      >
-                                        <View style={styles.slide1}>
-                                          <Image
-                                            source={{ uri: baseURL + itemsObj1.filePath }}
-                                            //source={{ uri: "https://stt-api-stage.eagletechsolutions.uk//FilesUpload/81763a5f-d720-4079-ac52-ce68a3917382.jfif" }}
-                                            style={styles.dealImage}
-                                          />
-                                        </View>
-                                      </TouchableOpacity>
-                                      : <TouchableOpacity>
-                                        <View style={styles.slide1}>
-                                          <Image
-                                            source={require('../assets/Images/NoImages.png')}
-                                            style={styles.dealImage}
-                                          />
-                                        </View>
-                                      </TouchableOpacity>
-                                  }
-                                  <ImageView
-                                    images={images}
-                                    imageIndex={currentImageIndex}
-                                    presentationStyle="overFullScreen"
-                                    visible={isVisible}
-                                    onRequestClose={onRequestClose}
-                                  />
-                                </View>
-
-                              ))
+                        {
+                          Combinationdetails === null || Combinationdetails === undefined || Combinationdetails === "" ?
+                            articleImage?.length !== 1 ?
+                              < Swiper
+                                style={styles.wrapper}
+                                // width={'100%'}
+                                height={360}
+                                index={0}
+                                showsPagination={true}
+                                activeDotColor="#FFC833"
+                                automaticallyAdjustContentInsets={true}
+                                scrollsToTop={true}
+                                dotStyle={{
+                                  borderRadius: 15,
+                                  marginHorizontal: 15,
+                                  padding: 0,
+                                  margin: 0,
+                                }}>
+                                {
+                                  articleImage?.length > 0 ?
+                                    articleImage?.map((itemsObj1, index) => (
+                                      // console.log("itemsObj1===>", itemsObj1),
+                                      <View>
+                                        {
+                                          itemsObj1?.filePath ?
+                                            <TouchableOpacity
+                                              onPress={(e) => { OpenFullImage(articleImage, index) }}
+                                            >
+                                              <View style={styles.slide1}>
+                                                <Image
+                                                  source={{ uri: baseURL + itemsObj1?.filePath }}
+                                                  style={styles.dealImage}
+                                                />
+                                              </View>
+                                            </TouchableOpacity>
+                                            : <TouchableOpacity>
+                                              <View style={styles.slide1}>
+                                                <Image
+                                                  source={require('../assets/Images/NoImages.png')}
+                                                  style={styles.dealImage}
+                                                />
+                                              </View>
+                                            </TouchableOpacity>
+                                        }
+                                        <ImageView
+                                          images={images}
+                                          imageIndex={currentImageIndex}
+                                          presentationStyle="overFullScreen"
+                                          visible={isVisible}
+                                          onRequestClose={onRequestClose}
+                                        />
+                                      </View>
+                                    ))
+                                    : <></>
+                                }
+                              </Swiper>
                               :
+                              <View style={{ width: '100%', height: 360 }}>
+                                {
+                                  articleImage[0]?.filePath ?
+                                    <TouchableOpacity
+                                      onPress={(e) => { OpenFullImage(articleImage, 0) }}
+                                    >
+                                      <View style={styles.slide1}>
+                                        <Image
+                                          resizeMode='contain'
+                                          source={{ uri: baseURL + articleImage[0]?.filePath }}
+                                          style={styles.dealImage}
+                                        />
+                                      </View>
+                                    </TouchableOpacity>
+                                    : <TouchableOpacity>
+                                      <View style={styles.slide1}>
+                                        <Image
+                                          source={require('../assets/Images/NoImages.png')}
+                                          style={styles.dealImage}
+                                        />
+                                      </View>
+                                    </TouchableOpacity>
+                                }
+                                <ImageView
+                                  images={images}
+                                  imageIndex={currentImageIndex}
+                                  presentationStyle="overFullScreen"
+                                  visible={isVisible}
+                                  onRequestClose={onRequestClose}
+                                />
+                              </View>
+                            :
+                            <Swiper
+                              style={styles.wrapper}
+                              index={0}
+                              showsPagination={true}
+                              activeDotColor="#FFC833"
+                              automaticallyAdjustContentInsets={true}
+                              scrollsToTop={true}
+                              // width={'100%'}
+                              height={360}
+                              dotStyle={{
+                                borderRadius: 15,
+                                marginHorizontal: 15,
+                                padding: 0,
+                                margin: 0,
+                              }}>
                               <View>
                                 {
                                   (Combinationdetails?.attributeImagePath) ?
                                     <TouchableOpacity onPress={() => { OpenFullImage1(Combinationdetails.attributeImagePath) }}>
-                                      {console.log('Combinationdetails.attributeImagePath', Combinationdetails.attributeImagePath)}
+                                      {/* {console.log('Combinationdetails.attributeImagePath', Combinationdetails.attributeImagePath)} */}
                                       <View style={styles.slide1}>
                                         <Image
                                           source={{ uri: config.contentUrl.concat("", Combinationdetails.attributeImagePath) }}
@@ -886,8 +937,9 @@ const Product_Detail = ({ navigation, route }) => {
                                   onRequestClose={onRequestClose}
                                 />
                               </View>
-                          }
-                        </Swiper>
+                            </Swiper>
+                        }
+
                         <View style={styles.pos4}>
                           <TouchableOpacity
                             ref={touchableRef}
@@ -949,12 +1001,10 @@ const Product_Detail = ({ navigation, route }) => {
                             </View>
                             : <></>}
                         </View>
-                        {ProductDetails?.userDetail.isPublishedLogo === true && ProductDetails?.productLogoPath?.length > 0 ?
+                        {ProductDetails?.userDetail?.isPublishedLogo === true && ProductDetails?.productLogoPath?.length > 0 ?
                           <TouchableOpacity>
                             <View style={styles.logoWrapper}>
                               <Image
-                                // source={require('../assets/Images/complogo.jpg')}
-                                // source={{ uri: config.contentUrl + ProductDetails?.productLogoPath }}
                                 source={{ uri: baseURL + ProductDetails?.productLogoPath }}
                                 style={styles.compLogoImg}
                               />
@@ -985,9 +1035,10 @@ const Product_Detail = ({ navigation, route }) => {
                                 // searchPlaceholder="Search..."
                                 value={selectCombinationID}
                                 renderItem={renderItem}
-                                onChange={item => {
+                                onChange={(item) => {
                                   // setCombinationID(item.value)
-                                  selectvariant(item)
+                                  setarticleImage([]);
+                                  selectvariant(item);
                                 }}
 
                               />
@@ -1513,7 +1564,6 @@ const Product_Detail = ({ navigation, route }) => {
                       : <></>}
                   </View>
                   /*Offline Product Save Details Page*/
-
                   :
                   <View style={styles.mainContainer}>
                     {
@@ -1575,7 +1625,7 @@ const Product_Detail = ({ navigation, route }) => {
                                     (Combinationdetails?.attributeImagePath) ?
 
                                       <TouchableOpacity onPress={() => { OpenFullImage1(Combinationdetails.attributeImagePath) }}>
-                                        {console.log('Combinationdetails.attributeImagePath', Combinationdetails.attributeImagePath)}
+                                        {/* {console.log('Combinationdetails.attributeImagePath', Combinationdetails.attributeImagePath)} */}
                                         <View style={styles.slide1}>
                                           <Image
                                             source={{ uri: config.contentUrl.concat("", Combinationdetails.attributeImagePath) }}
@@ -1785,24 +1835,25 @@ const Product_Detail = ({ navigation, route }) => {
         <MainTabScreen active='home' />
 
       </SafeAreaView >
-      {VideoUrl.isYouTubeLink === false ?
-        <VideoPlayerModal
-          visible={isGreenWashesModal}
-          backdropOpacity={0.4}
-          isYoutubleLink={VideoUrl.isYouTubeLink}
-          onPressclose={GreenWashesModal}
-          VedioUrl={{ uri: baseURL + VideoUrl?.filePath }}
-        />
-        : <VideoPlayerModal
-          visible1={isGreenWashesModal}
-          backdropOpacity={0.4}
-          isYoutubleLink={VideoUrl.isYouTubeLink}
-          onPressclose={GreenWashesModal}
-          videoId={getVideoId(VideoUrl.youTubeLink)}
-          play={playing}
-          onChangeState={onStateChange}
-          onFullScreenChange={status => console.log("Status=>", status)}
-        />
+      {
+        VideoUrl.isYouTubeLink === false ?
+          <VideoPlayerModal
+            visible={isGreenWashesModal}
+            backdropOpacity={0.4}
+            isYoutubleLink={VideoUrl.isYouTubeLink}
+            onPressclose={GreenWashesModal}
+            VedioUrl={{ uri: baseURL + VideoUrl?.filePath }}
+          />
+          : <VideoPlayerModal
+            visible1={isGreenWashesModal}
+            backdropOpacity={0.4}
+            isYoutubleLink={VideoUrl.isYouTubeLink}
+            onPressclose={GreenWashesModal}
+            videoId={getVideoId(VideoUrl.youTubeLink)}
+            play={playing}
+            onChangeState={onStateChange}
+            onFullScreenChange={status => console.log("Status=>", status)}
+          />
       }
     </>
   );

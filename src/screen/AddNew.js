@@ -585,7 +585,7 @@ const AddNew = ({ route }) => {
         }
         if (toggleCheckBox) {
             if (WarentyExpairyID === null || WarentyExpairyID === undefined || WarentyExpairyID === "") {
-                setWarentyExpairyIDError('Please select warrenty expairy type')
+                setWarentyExpairyIDError('Please select period')
                 retval = false;
             }
         }
@@ -774,94 +774,97 @@ const AddNew = ({ route }) => {
         }
     }
     const Update = (ProductObj) => {
-        if (ProductObj != null && ProductObj != "" && ProductObj != "undefined")
-            setViewLoading(true)
-        let retval = true
-        if (StuffName === null || StuffName === undefined || StuffName === "") {
-            setStuffNameError('Please Enter Your Name')
-            retval = false;
-        }
-        if (toggleCheckBox) {
-            if (WarentyExpairyID === null || WarentyExpairyID === undefined || WarentyExpairyID === "") {
-                setWarentyExpairyIDError('Please select warrenty expairy type')
+        if (ProductObj != null && ProductObj != "" && ProductObj != "undefined") {
+            let retval = true
+            if (StuffName === null || StuffName === undefined || StuffName === "") {
+                setStuffNameError('Please Enter Your Name')
                 retval = false;
             }
-        }
-        if (WarentyExpairyID === "custom") {
-            if (Multidates?.length <= 0) {
-                setWarentyExpairyIDError('Please select atleast one custom date')
-                retval = false;
-            }
-        }
-        if (retval) {
-            if (user !== null && user !== "" && user !== undefined) {
-                var Articlemodel = {
-                    '_id': ProductObj,
-                    "userCompanyID": user?.id,
-                    "articleName": StuffName,
-                    "categoryID": CItem?._id,
-                    "subCategoryID": Subitem?._id,
-                    "currencyID": StuffCurrencyID,
-                    "regularPrice": parseFloat(StuffPrice).toFixed(2),
-                    "sellPrice": parseFloat(StuffPrice).toFixed(2),
-                    "isProduct": true,
-                    "isCustomerWallet": true,
-                    "remarks": StuffRemark,
-                    "purchaseDate": finalStuffPurchaseDate,
-                    "warrantyExpiryDate": new Date(finalStuffExpiryDate),
-                    "isAlarmSet": ProductDetails.isAlarmSet,
-                    "qrCodeContent": Content,
-                    "oldScanURL": Url,
-                    "addedDate": finalAddedDate,
-                    "isArticleImageDisplay": true,
-                    "isArticleChatDisplay": false,
-                    "isNameAndCatDisplay": true,
-                    "isPriceDisplay": true,
-                    "isRelatedProductDisplay": false,
-                    "WarrantyExpiryType": WarentyExpairyID,
-                    "WarrantyExpiryDateList": Multidates,
-                    "ArticleServerDateTime": ServerTime,
-                    "IsNotificationFire": toggleCheckBox
-                    // "isArticleChatDisplay": true,
-                    // "isArticleDescriptionDisplay": true,
-                    // "isArticleDistanceDisplay": true,
-                    // "isArticleDocumentDisplay": true,
-                    // "isArticleImageDisplay": true,
-                    // "isArticleTypeDisplay": true,
-                    // "isArticleVideoDisplay": true,
-                    // "isArticleWebLinkDisplay": true,
-                    // "isCertificateDisplay": true,
-                    // "isCustomerWallet": true,
-                    // "isDeleted": false,
-                    // "isEnableMadeIndisplay": true,
-                    // 'isLabelDisplay': true,
-
-                    // "isProduct": true,
-                    // "isPublished": true,
-                    // "isRelatedProductDisplay": false,
-                    // "isArticleChatDisplay": false,
-                    // "isSKUDisplay": true,
-                    // "isShortDescriptionDisplay": true,
-                    // "isSizeTabelDisplay": true,
-                    // "isTravelDistanceEnable": true,
+            if (toggleCheckBox) {
+                if (WarentyExpairyID === null || WarentyExpairyID === undefined || WarentyExpairyID === "") {
+                    console.log('WarentyExpairyID785')
+                    setWarentyExpairyIDError('Please select period')
+                    retval = false;
                 }
+            }
+            if (WarentyExpairyID === "custom") {
+                if (Multidates?.length <= 0) {
+                    console.log('WarentyExpairyID792')
+                    setWarentyExpairyIDError('Please select atleast one custom date')
+                    retval = false;
+                }
+            }
+            if (retval) {
+                setViewLoading(true)
+                if (user !== null && user !== "" && user !== undefined) {
+                    var Articlemodel = {
+                        '_id': ProductObj,
+                        "userCompanyID": user?.id,
+                        "articleName": StuffName,
+                        "categoryID": CItem?._id,
+                        "subCategoryID": Subitem?._id,
+                        "currencyID": StuffCurrencyID,
+                        "regularPrice": parseFloat(StuffPrice).toFixed(2),
+                        "sellPrice": parseFloat(StuffPrice).toFixed(2),
+                        "isProduct": true,
+                        "isCustomerWallet": true,
+                        "remarks": StuffRemark,
+                        "purchaseDate": finalStuffPurchaseDate,
+                        "warrantyExpiryDate": new Date(finalStuffExpiryDate),
+                        "isAlarmSet": ProductDetails.isAlarmSet,
+                        "qrCodeContent": Content,
+                        "oldScanURL": Url,
+                        "addedDate": finalAddedDate,
+                        "isArticleImageDisplay": true,
+                        "isArticleChatDisplay": false,
+                        "isNameAndCatDisplay": true,
+                        "isPriceDisplay": true,
+                        "isRelatedProductDisplay": false,
+                        "WarrantyExpiryType": WarentyExpairyID,
+                        "WarrantyExpiryDateList": Multidates,
+                        "ArticleServerDateTime": ServerTime,
+                        "IsNotificationFire": toggleCheckBox
+                        // "isArticleChatDisplay": true,
+                        // "isArticleDescriptionDisplay": true,
+                        // "isArticleDistanceDisplay": true,
+                        // "isArticleDocumentDisplay": true,
+                        // "isArticleImageDisplay": true,
+                        // "isArticleTypeDisplay": true,
+                        // "isArticleVideoDisplay": true,
+                        // "isArticleWebLinkDisplay": true,
+                        // "isCertificateDisplay": true,
+                        // "isCustomerWallet": true,
+                        // "isDeleted": false,
+                        // "isEnableMadeIndisplay": true,
+                        // 'isLabelDisplay': true,
 
-                updateMyStuff(user?.id, Articlemodel, ProductObj, auth0Tokeninfo?.accessToken)
-                    .then((res) => {
-                        if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
-                            GetAllArticleSegmentList(res.data?._id);
-                            fileUploadLablePost(res.data?._id)
-                            // setViewLoading(false)
-                            // backButtonClick();
-                            cleremodel();
-                        }
-                        else {
-                            setViewLoading(false);
-                        }
+                        // "isProduct": true,
+                        // "isPublished": true,
+                        // "isRelatedProductDisplay": false,
+                        // "isArticleChatDisplay": false,
+                        // "isSKUDisplay": true,
+                        // "isShortDescriptionDisplay": true,
+                        // "isSizeTabelDisplay": true,
+                        // "isTravelDistanceEnable": true,
+                    }
 
-                    })
-                    .catch((err) => {
-                    })
+                    updateMyStuff(user?.id, Articlemodel, ProductObj, auth0Tokeninfo?.accessToken)
+                        .then((res) => {
+                            if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
+                                GetAllArticleSegmentList(res.data?._id);
+                                fileUploadLablePost(res.data?._id)
+                                // setViewLoading(false)
+                                // backButtonClick();
+                                cleremodel();
+                            }
+                            else {
+                                setViewLoading(false);
+                            }
+
+                        })
+                        .catch((err) => {
+                        })
+                }
             }
         }
     }
@@ -1458,70 +1461,54 @@ const AddNew = ({ route }) => {
                                         color={Color.pink}
                                     />
                                     <Text style={styles.labelInput}>Notification</Text>
+
                                 </View>
                                 {
                                     toggleCheckBox && (
-                                        <View style={styles.textboxrow}>
-                                            <View style={{ width: '100%' }}>
-                                                <Dropdown
-                                                    containerStyle={{
-                                                        ...Shadow,
-                                                        overflow: 'hidden',
-                                                        borderRadius: 10,
-                                                    }}
-                                                    style={styles.dropdowntextbox}
-                                                    placeholderStyle={styles.placeholderStyle}
-                                                    selectedTextStyle={styles.selectedTextStyle}
-                                                    itemTextStyle={styles.itemTextStyle}
-                                                    iconStyle={styles.iconStyle}
-                                                    data={WarentyExpairyList}
-                                                    search={false}
-                                                    maxHeight={170}
-                                                    labelField="text"
-                                                    valueField="value"
-                                                    placeholder={!isFocus ? 'Select item' : '...'}
-                                                    searchPlaceholder="Search..."
-                                                    value={WarentyExpairyID}
-                                                    onFocus={() => setIsFocus(true)}
-                                                    onBlur={() => setIsFocus(false)}
-                                                    onChange={item => {
-                                                        console.log("valueitem=>", item)
-                                                        setWarentyExpairyID(item.value);
-                                                        setIsFocus(false);
-                                                        setWarentyExpairyIDError('')
-                                                        if (item?.value === "custom") {
-                                                            setshowMultiDate(true)
-                                                        }
-                                                        else {
-                                                            setMultidates([])
-                                                        }
-                                                    }}
-                                                />
-                                                {/* <View style={styles.WarentyExpairycontainer}>
-                                                    {
-                                                        WarentyExpairyID === "custom" && Multidates.length > 0 && (
-                                                            Multidates.map((item1, index) => {
-                                                                return (index + 1 === Multidates.length) ?
-                                                                    <Text style={styles.labelInput2} key={index}>{moment(item1).format("DD-MM-YYYY")}</Text>
-                                                                    : <Text style={styles.labelInput2} key={index}>{moment(item1).format("DD-MM-YYYY")},</Text>
-
-                                                            })
-                                                        )
+                                        <View style={{ width: '100%' }}>
+                                            <Dropdown
+                                                containerStyle={{
+                                                    ...Shadow,
+                                                    overflow: 'hidden',
+                                                    borderRadius: 10,
+                                                }}
+                                                style={styles.dropdowntextbox}
+                                                placeholderStyle={styles.placeholderStyle}
+                                                selectedTextStyle={styles.selectedTextStyle}
+                                                itemTextStyle={styles.itemTextStyle}
+                                                iconStyle={styles.iconStyle}
+                                                data={WarentyExpairyList}
+                                                search={false}
+                                                maxHeight={170}
+                                                labelField="text"
+                                                valueField="value"
+                                                placeholder={!isFocus ? 'Select item' : '...'}
+                                                searchPlaceholder="Search..."
+                                                value={WarentyExpairyID}
+                                                onFocus={() => setIsFocus(true)}
+                                                onBlur={() => setIsFocus(false)}
+                                                onChange={item => {
+                                                    console.log("valueitem=>", item)
+                                                    setWarentyExpairyID(item.value);
+                                                    setIsFocus(false);
+                                                    setWarentyExpairyIDError('')
+                                                    if (item?.value === "custom") {
+                                                        setshowMultiDate(true)
                                                     }
-                                                </View> */}
-
-
-                                                <DatePickerModal
-                                                    //locale="en"
-                                                    mode="multiple"
-                                                    visible={showMultiDate}
-                                                    onDismiss={onCancelMultidate}
-                                                    dates={Multidates}
-                                                    onConfirm={onConfirmMultiDate}
-                                                    label="Pick A Notification Date"
-                                                />
-                                            </View>
-                                            {WarentyExpairyIDError.length > 0 && <Text style={styles.errorText}>{WarentyExpairyIDError}</Text>}
+                                                    else {
+                                                        setMultidates([])
+                                                    }
+                                                }}
+                                            />
+                                            <DatePickerModal
+                                                mode="multiple"
+                                                visible={showMultiDate}
+                                                onDismiss={onCancelMultidate}
+                                                dates={Multidates}
+                                                onConfirm={onConfirmMultiDate}
+                                                label="Pick A Notification Date"
+                                            />
+                                            {WarentyExpairyIDError?.length > 0 && <Text style={styles.errorText}>{WarentyExpairyIDError}</Text>}
                                         </View>
                                     )
                                 }

@@ -64,6 +64,7 @@ const QRCodeScannerScreen = ({ route }) => {
     const [offlinehistoryData, setofflinehistoryData] = React.useState([]);
     const [isConnected, setIsConnected] = useState(false);
     const [PersonalScanData, setPersonalScanData] = useState("")
+    const [isBarcodeScannerEnabled, setisBarcodeScannerEnabled] = useState(true)
     const [mapID, setMapId] = useState('')
     const cameraRef = useRef();
     const backButtonClick = () => {
@@ -84,6 +85,7 @@ const QRCodeScannerScreen = ({ route }) => {
         const unsubscribe = navigation.addListener('focus', () => {
             offlinescanhistory()
             SetopenCamera(true)
+            setisBarcodeScannerEnabled(true)
         });
         return unsubscribe;
     }, []);
@@ -165,6 +167,7 @@ const QRCodeScannerScreen = ({ route }) => {
                 })
                 .catch((err) => {
                     console.log("PraveenError==>", err)
+                    setViewLoading(false)
                     setproductID('');
                 })
         }
@@ -202,11 +205,13 @@ const QRCodeScannerScreen = ({ route }) => {
                         if (PersonalScanData?.website ? PersonalScanData.website.slice(0, 4) === 'http' : <></>) {
                             Linking.openURL(PersonalScanData?.website);
                             SetopenCamera(true)
+                            setisBarcodeScannerEnabled(true)
                             setViewLoading(false)
                         }
                         else {
                             Linking.openURL("https://" + PersonalScanData?.website)
                             SetopenCamera(true)
+                            setisBarcodeScannerEnabled(true)
                             setViewLoading(false)
                         }
                     }
@@ -214,12 +219,14 @@ const QRCodeScannerScreen = ({ route }) => {
                         let url = `mailto:${PersonalScanData.email}?subject=${PersonalScanData.subject}&body=${PersonalScanData?.desctiption}`
                         Linking.openURL(url);
                         SetopenCamera(true)
+                        setisBarcodeScannerEnabled(true)
                         setViewLoading(false)
                     }
                     else if (PersonalScanData.qrCodeType === "Phone") {
                         let url = `tel:${PersonalScanData.phoneNo}`
                         Linking.openURL(url);
                         SetopenCamera(true)
+                        setisBarcodeScannerEnabled(true)
                         setViewLoading(false)
                         // Linking.sendIntent("android.settings.WIFI");
                     }
@@ -227,12 +234,14 @@ const QRCodeScannerScreen = ({ route }) => {
                         let url = `sms:${PersonalScanData.phoneNo}?body=${PersonalScanData.desctiption}`
                         Linking.openURL(url);
                         SetopenCamera(true)
+                        setisBarcodeScannerEnabled(true)
                         setViewLoading(false)
                     }
                     else if (PersonalScanData.qrCodeType === "Text" || PersonalScanData.qrCodeType === "Calendar" || PersonalScanData.qrCodeType === "Wifi" || PersonalScanData.qrCodeType === "MyQR") {
                         console.log("PersonalScanData.qrCodeType=>", PersonalScanData.qrCodeType)
                         navigation.push('PersonalScan_Details', { PersonalScanData })
                         // SetopenCamera(true)
+                        // setisBarcodeScannerEnabled(true)
                         setViewLoading(false)
                     }
                 }
@@ -241,6 +250,7 @@ const QRCodeScannerScreen = ({ route }) => {
                     // console.log("ProductID=>302", ProductID)
                     // console.log("combinationID=>325", combinationID)  setViewLoading(false)
                     // SetopenCamera(true)
+                    // setisBarcodeScannerEnabled(true)
                     navigation.push('Product_Detail', { ProductID, combinationID, url, SID })
                     setViewLoading(false)
                 }
@@ -250,12 +260,14 @@ const QRCodeScannerScreen = ({ route }) => {
                     let combinationID = CombinationID;
                     navigation.push('Product_Detail', { ProductID, combinationID, url, SID })
                     // SetopenCamera(true)
+                    // setisBarcodeScannerEnabled(true)
                     setViewLoading(false)
                 }
             }
             else {
                 setViewLoading(false)
                 SetopenCamera(true)
+                setisBarcodeScannerEnabled(true)
                 if (Url.slice(0, 4) === 'http') {
                     Linking.openURL(Url);
                 }
@@ -267,6 +279,7 @@ const QRCodeScannerScreen = ({ route }) => {
             console.log("ErrorMessege=>", error)
             setViewLoading(false)
             SetopenCamera(true)
+            setisBarcodeScannerEnabled(true)
         }
     }
     const offlinescanhistory = () => {
@@ -379,6 +392,7 @@ const QRCodeScannerScreen = ({ route }) => {
                     }, 300)
                     navigation.push('ScanDetail', { Url, ScanImage, tep })
                     // SetopenCamera(true)
+                    // setisBarcodeScannerEnabled(true)
                     setViewLoading(false)
                 }
             }
@@ -390,11 +404,13 @@ const QRCodeScannerScreen = ({ route }) => {
                 }, 300)
                 navigation.push('ScanDetail', { Url, ScanImage, tep })
                 // SetopenCamera(true)
+                // setisBarcodeScannerEnabled(true)
                 setViewLoading(false)
             }
         }
         else {
             // SetopenCamera(true)
+            // setisBarcodeScannerEnabled(true)
             setViewLoading(false)
             Alert.alert("Qr Code Data Empty !")
             navigation.push('MyHomes')
@@ -437,12 +453,14 @@ const QRCodeScannerScreen = ({ route }) => {
                     else {
                         setViewLoading(false)
                         // SetopenCamera(true)
+                        // setisBarcodeScannerEnabled(true)
                         Alert.alert("History Not Generated")
                         navigation.push('SideDrower')
                     }
                 })
                 .catch((err) => {
                     // SetopenCamera(true)
+                    // setisBarcodeScannerEnabled(true)
                     console.log('PraveenError=>', err)
                     setViewLoading(false)
                     Alert.alert("Authentication Faild Please Login Again")
@@ -451,6 +469,7 @@ const QRCodeScannerScreen = ({ route }) => {
         }
         else {
             // SetopenCamera(true)
+            // setisBarcodeScannerEnabled(true)
             setViewLoading(false)
             console.log("usernotFound")
             navigation.push('SideDrower')
@@ -556,11 +575,13 @@ const QRCodeScannerScreen = ({ route }) => {
                     }, 300)
                     navigation.push('ScanDetail', { Url, ScanImage, tep })
                     // SetopenCamera(true)
+                    // setisBarcodeScannerEnabled(true)
                     setViewLoading(false)
                 }
             }
             else {
                 // SetopenCamera(true)
+                // setisBarcodeScannerEnabled(true)
                 setViewLoading(false)
                 Alert.alert("Qr Code Data Empty !")
                 navigation.push('MyHomes')
@@ -569,16 +590,20 @@ const QRCodeScannerScreen = ({ route }) => {
     }
     const takePicture = async ({ data }) => {
         console.log("Dateghszdfsj=>", data)
-        if (cameraRef.current) {
-            const options = { quality: 0.5, base64: true, pauseAfterCapture: true };
-            const Image = await cameraRef.current.takePictureAsync(options);
-            console.log("data.uri", Image.uri);
-            if (Image) {
-                SetopenCamera(false)
-                setViewLoading(true)
-                onSuccess(data, Image.uri)
+        if (isBarcodeScannerEnabled === true) {
+            setisBarcodeScannerEnabled(false)
+            if (cameraRef.current) {
+                const options = { quality: 0.5, base64: true, pauseAfterCapture: true };
+                const Image = await cameraRef.current.takePictureAsync(options);
+                console.log("data.uri", Image.uri);
+                if (Image) {
+                    SetopenCamera(false)
+                    setViewLoading(true)
+                    onSuccess(data, Image.uri)
+                }
             }
         }
+
     };
     return (
         <SafeAreaView style={MainStyle.safeAreaView}>
@@ -591,12 +616,8 @@ const QRCodeScannerScreen = ({ route }) => {
                         height: '100%',
                     }}
                     barCodeTypes={[RNCamera.Constants.BarCodeType.qr]}
-                    // detectedImageInEvent={true}
-                    // googleVisionBarcodeType={RNCamera.Constants.GoogleVisionBarcodeDetection.BarcodeType.ALL}
                     onBarCodeRead={takePicture}
-
                     ref={cameraRef}
-                    // onGoogleVisionBarcodesDetected={(e) => { barcodeRecognized(e) }}
                     captureAudio={false}
                 >
                 </RNCamera>

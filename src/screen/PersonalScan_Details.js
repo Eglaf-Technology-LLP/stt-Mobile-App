@@ -358,7 +358,13 @@ const PersonalScan_Details = ({ route }) => {
                                                     </View>
                                                     {PersonalDetails?.houseNo || PersonalDetails?.street || PersonalDetails?.city || PersonalDetails?.postcode ?
                                                         <View style={styles.InputContainer}>
-                                                            <Text style={styles.labelInput}>{PersonalDetails?.houseNo ? PersonalDetails?.houseNo : 'N/A' + ',' + PersonalDetails?.street ? PersonalDetails?.street : 'N/A' + ',' + PersonalDetails?.city ? PersonalDetails?.city : 'N/A' + ',' + PersonalDetails?.postcode ? PersonalDetails?.postcode : 'N/A'}</Text>
+                                                            {/* <Text style={styles.labelInput}>{PersonalDetails?.houseNo ? PersonalDetails?.houseNo : 'N/A' + ',' + PersonalDetails?.street ? PersonalDetails?.street : 'N/A' + ',' + PersonalDetails?.city ? PersonalDetails?.city : 'N/A' + ',' + PersonalDetails?.postcode ? PersonalDetails?.postcode : 'N/A'}</Text> */}
+                                                            <Text style={styles.labelInput}>
+                                                                {PersonalDetails.houseNo ? PersonalDetails.houseNo + ' , ' : ""}
+                                                                {PersonalDetails.city ? PersonalDetails.city + ' , ' : ""}
+                                                                {PersonalDetails.street ? PersonalDetails.street + ' , ' : ""}
+                                                                {PersonalDetails.postcode ? PersonalDetails.postcode : ""}
+                                                            </Text>
                                                             <Text style={styles.remarktext}>Location</Text>
                                                         </View>
                                                         :

@@ -475,7 +475,7 @@ const EditProfile = ({ route, navigation }) => {
             <View styles={styles.ColInput}>
               <Text style={styles.labelInput}>Phone Number</Text>
               <TextInput
-                maxLength={14}
+                // maxLength={14}
                 placeholder="Please Enter Contact Number"
                 style={styles.Textbox}
                 value={ContactNumber}
@@ -620,8 +620,8 @@ const styles = StyleSheet.create({
     alignContent: 'center',
   },
   Textbox: {
-    flex:1,
-    marginHorizontal:15,
+    flex: 1,
+    marginHorizontal: 15,
     color: Color.black,
     marginVertical: 5,
     backgroundColor: Color.white,

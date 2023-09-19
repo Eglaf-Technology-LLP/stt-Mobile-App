@@ -1208,7 +1208,7 @@ const Mystuff_Detail = ({ route }) => {
                                                             onChange={item => {
                                                                 console.log("valueitem=>", item)
                                                                 // setMultidates([]);
-                                                                if (item?.value === "custom") {
+                                                                if (item?.value?.toLowerCase()?.trim() === "custom") {
                                                                     setshowMultiDate(true)
                                                                     setWarentyExpairyID(item.value);
                                                                     setIsFocus(false);

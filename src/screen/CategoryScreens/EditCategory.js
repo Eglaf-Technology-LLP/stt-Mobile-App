@@ -37,6 +37,8 @@ import { useNavigation } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
+import { getBottomSpace } from 'react-native-iphone-x-helper';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 
 const EditCategory = ({ route }) => {
@@ -91,7 +93,7 @@ const EditCategory = ({ route }) => {
     marginHorizontal: 30,
     borderRadius: 10,
     width: mobileView ? '90%' : 400,
-    alignSelf:'center',
+    alignSelf: 'center',
   };
   const onChangeMaincategory = (event) => {
     setScategoryName(event);
@@ -389,123 +391,127 @@ const EditCategory = ({ route }) => {
 
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>
-      <Loader visible={viewLoading} />
-      <ScrollView>
-        <View style={styles.header}>
-          <Ripple
-            style={styles.backarrow}
-            onPress={backButtonClick}>
-            <AntDesign name="arrowleft" size={21} color="black" />
-          </Ripple>
-          <View>
-            <Text style={styles.icontext}>Edit category</Text>
+      <KeyboardAwareScrollView
+        keyboardShouldPersistTaps={'handled'}
+        contentContainerStyle={{ paddingBottom: getBottomSpace() }}>
+        <Loader visible={viewLoading} />
+        <ScrollView>
+          <View style={styles.header}>
+            <Ripple
+              style={styles.backarrow}
+              onPress={backButtonClick}>
+              <AntDesign name="arrowleft" size={21} color="black" />
+            </Ripple>
+            <View>
+              <Text style={styles.icontext}>Edit category</Text>
+            </View>
+            <View style={styles.searchicons}>
+              <TouchableOpacity></TouchableOpacity>
+            </View>
           </View>
-          <View style={styles.searchicons}>
-            <TouchableOpacity></TouchableOpacity>
-          </View>
-        </View>
-        <View style={styles.subContainer}>
+          <View style={styles.subContainer}>
 
-          <View style={styles.row}>
-            <View style={styles.row1}>
-              <View style={styles.Wbg}>
-                <Text style={styles.Wtext}>{categoryName.charAt(0).toUpperCase()}</Text>
+            <View style={styles.row}>
+              <View style={styles.row1}>
+                <View style={styles.Wbg}>
+                  <Text style={styles.Wtext}>{categoryName.charAt(0).toUpperCase()}</Text>
+                </View>
+                <TextInput style={styles.Wifetext}
+                  multiline={true}
+                  value={categoryName}
+                  onChangeText={(e) => { onChangeMaincategory(e) }}
+                />
               </View>
-              <TextInput style={styles.Wifetext}
-                multiline={true}
-                value={categoryName}
-                onChangeText={(e) => { onChangeMaincategory(e) }}
+              <TouchableOpacity style={styles.addmancategory} onPress={(e) => { SubCategoryaddClick(e) }}>
+                <AntDesign name="pluscircle" size={21} color="green" />
+              </TouchableOpacity>
+            </View>
+            {
+              subCategoriesList != null ?
+                subCategoriesList.map((item, index) => (
+                  <View style={styles.row3} key={item._id}>
+                    <View style={styles.row1}>
+                      <TextInput
+                        multiline={true}
+                        style={styles.WifeSubtext}
+                        value={item.name}
+                        onChangeText={(e) => { onChangeSubcategory(e, item._id) }} />
+                      {/* {item.name}</Text> */}
+                    </View>
+                    <TouchableOpacity style={styles.addmancategory} onPress={(e) => { RemovedSubCategory(index) }}>
+                      <AntDesign name="minuscircle" size={21} color="red" />
+                    </TouchableOpacity>
+                  </View>
+                ))
+
+                : <></>
+
+            }
+            <View>
+              {createSubCategoryUI()}
+              {
+                isSubcategoryMaltiple === true ?
+                  <Text style={{ color: 'red', marginLeft: 6 }}>{'Sub Category name dublicate'}</Text>
+                  : <></>
+              }
+              {SubCategoryAddtimeError.length > 0 &&
+                <Text style={{ color: 'red', marginLeft: 6 }}>{SubCategoryAddtimeError}</Text>}
+            </View>
+          </View>
+          <View style={styles.btnrow}>
+            <View style={styles.buttonContainer}>
+              <LeftIconButton
+                showLoader={false}
+                title={'Update'}
+                color={Color.white}
+                backgroundColor={Color.themeColor}
+                onPress={(e) => { UpdateCategory() }}
+
               />
             </View>
-            <TouchableOpacity style={styles.addmancategory} onPress={(e) => { SubCategoryaddClick(e) }}>
-              <AntDesign name="pluscircle" size={21} color="green" />
-            </TouchableOpacity>
-          </View>
-          {
-            subCategoriesList != null ?
-              subCategoriesList.map((item, index) => (
-                <View style={styles.row3} key={item._id}>
-                  <View style={styles.row1}>
-                    <TextInput
-                      multiline={true}
-                      style={styles.WifeSubtext}
-                      value={item.name}
-                      onChangeText={(e) => { onChangeSubcategory(e, item._id) }} />
-                    {/* {item.name}</Text> */}
-                  </View>
-                  <TouchableOpacity style={styles.addmancategory} onPress={(e) => { RemovedSubCategory(index) }}>
-                    <AntDesign name="minuscircle" size={21} color="red" />
-                  </TouchableOpacity>
-                </View>
-              ))
-
-              : <></>
-
-          }
-          <View>
-            {createSubCategoryUI()}
-            {
-              isSubcategoryMaltiple === true ?
-                <Text style={{ color: 'red', marginLeft: 6 }}>{'Sub Category name dublicate'}</Text>
-                : <></>
-            }
-            {SubCategoryAddtimeError.length > 0 &&
-              <Text style={{ color: 'red', marginLeft: 6 }}>{SubCategoryAddtimeError}</Text>}
-          </View>
-        </View>
-        <View style={styles.btnrow}>
-          <View style={styles.buttonContainer}>
-            <LeftIconButton
-              showLoader={false}
-              title={'Update'}
-              color={Color.white}
-              backgroundColor={Color.themeColor}
-              onPress={(e) => { UpdateCategory() }}
-
-            />
-          </View>
-          <View style={styles.buttonContainer}>
-            <LeftIconButton
-              showLoader={false}
-              title={'Cancel'}
-              color={Color.themeColor}
-              backgroundColor={Color.white}
-              onPress={(e) => { onCancelCategory() }}
-            />
-          </View>
-          <View style={styles.buttonContainer}>
-            <LeftIconButton
-              showLoader={false}
-              title={'Delete'}
-              color={Color.white}
-              backgroundColor={Color.red}
-              onPress={(e) => { showModalDelete() }}
-            />
-          </View>
-        </View>
-      </ScrollView>
-      <Modal
-        visible={deletevisible}
-        onDismiss={hideModalDelete}
-        contentContainerStyle={containerStyle}>
-        <View>
-          <View style={styles.modalheader}>
-            <Text style={styles.modalheadertext}>Delete {CategoryItem?.name} ?</Text>
-          </View>
-          <View style={styles.modaltext}>
-            <Text style={styles.modaltexttext}>do you want to delete {CategoryItem?.name} ?</Text>
-            <View style={styles.flexbutton}>
-              <Ripple style={styles.canclebtn} onPress={hideModalDelete}>
-                <Text style={styles.textcolor}>Cancel</Text>
-              </Ripple>
-              <Ripple style={styles.okbtn} onPress={() => { onDeleteCategory(), hideModalDelete() }}
-              >
-                <Text style={styles.textcolor}>OK</Text>
-              </Ripple>
+            <View style={styles.buttonContainer}>
+              <LeftIconButton
+                showLoader={false}
+                title={'Cancel'}
+                color={Color.themeColor}
+                backgroundColor={Color.white}
+                onPress={(e) => { onCancelCategory() }}
+              />
+            </View>
+            <View style={styles.buttonContainer}>
+              <LeftIconButton
+                showLoader={false}
+                title={'Delete'}
+                color={Color.white}
+                backgroundColor={Color.red}
+                onPress={(e) => { showModalDelete() }}
+              />
             </View>
           </View>
-        </View>
-      </Modal>
+        </ScrollView>
+        <Modal
+          visible={deletevisible}
+          onDismiss={hideModalDelete}
+          contentContainerStyle={containerStyle}>
+          <View>
+            <View style={styles.modalheader}>
+              <Text style={styles.modalheadertext}>Delete {CategoryItem?.name} ?</Text>
+            </View>
+            <View style={styles.modaltext}>
+              <Text style={styles.modaltexttext}>do you want to delete {CategoryItem?.name} ?</Text>
+              <View style={styles.flexbutton}>
+                <Ripple style={styles.canclebtn} onPress={hideModalDelete}>
+                  <Text style={styles.textcolor}>Cancel</Text>
+                </Ripple>
+                <Ripple style={styles.okbtn} onPress={() => { onDeleteCategory(), hideModalDelete() }}
+                >
+                  <Text style={styles.textcolor}>OK</Text>
+                </Ripple>
+              </View>
+            </View>
+          </View>
+        </Modal>
+      </KeyboardAwareScrollView>
       <Height height={50} />
       <MainTabScreen active='home' />
       <Snackbar

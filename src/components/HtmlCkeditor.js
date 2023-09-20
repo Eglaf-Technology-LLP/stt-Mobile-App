@@ -151,6 +151,7 @@ export const Html = props => {
       onLoadStart={() => console.log('on load start')}
       onLoadEnd={() => console.log('on load end')}
       // only on iOS
+      scrollEnabled={false}
       onShouldStartLoadWithRequest={result => {
         console.log(result)
         return true;

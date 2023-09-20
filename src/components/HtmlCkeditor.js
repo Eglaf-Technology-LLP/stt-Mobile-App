@@ -1,10 +1,12 @@
 //import liraries
 import React, { useState, useEffect } from 'react';
-import { Dimensions, Linking } from 'react-native';
+import { Dimensions, Linking, useWindowDimensions } from 'react-native';
 import AutoHeightWebView from 'react-native-autoheight-webview';
+import RenderHtml from 'react-native-render-html';
+
 export const Html = props => {
-  // console.log(props, 'props===>')
-  const [uri, seturi] = useState('https://stackoverflow.com/')
+  // console.log(props.htmlData, 'props===>dfsg')
+  const { width } = useWindowDimensions();
   const HTML = htmldata => {
     let html1 = `<!DOCTYPE html>\n
     <html>
@@ -123,16 +125,15 @@ export const Html = props => {
     `
     return html1
   };
+  const webViewProps = {
+    originWhitelist: "*"
+  };
   return (
 
     <AutoHeightWebView
       onHeightUpdated={height => console.log(height)}
       hasIframe={true}
-      /*
-      if set to false may cause some layout issues (width of container not fit for screen) on android
-      if set to true may cause some layout issues (smaller font size) on iOS
-      */
-      // scalesPageToFit={Platform.OS === 'android' ? true : false}
+      scalesPageToFit={false}
       enableBaseUrl={true}
       heightOffset={1}
       style={{ width: Dimensions.get('window').width - 15, marginTop: 35, opacity: 0.99, minHeight: 1 }}
@@ -156,20 +157,24 @@ export const Html = props => {
       onShouldStartLoadWithRequest={result => {
         console.log('Resulthjsdsfb====>', result)
         if (result?.url !== "about:blank") {
-          if (result.url.includes('youtube')) {
-            // seturi(result.url);
-            return false
-           }
-          else{
-               Linking.openURL(result?.url)
+          Linking.openURL(result?.url)
           return false
-          }
-        } 
-        else return true
+        }
+        else {
+          return true
+        }
       }}
-      customStyle={` p { font-size: 18px; } `}
+      customStyle={`p { font-size: 18px; } `}
+      zoomable={false}
+      automaticallyAdjustContentInsets={false}
+      mediaPlaybackRequiresUserAction={false}
+      allowsInlineMediaPlayback={true}
     />
 
-
+    // <RenderHtml
+    //   contentWidth={Dimensions.get('window').width - 15}
+    //   source={{ html: `${props.htmlData}` }}
+    //   defaultWebViewProps={webViewProps}
+    // />
   );
 };

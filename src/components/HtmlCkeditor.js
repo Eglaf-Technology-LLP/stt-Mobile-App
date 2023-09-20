@@ -4,6 +4,7 @@ import { Dimensions, Linking } from 'react-native';
 import AutoHeightWebView from 'react-native-autoheight-webview';
 export const Html = props => {
   // console.log(props, 'props===>')
+  const [uri, seturi] = useState('https://stackoverflow.com/')
   const HTML = htmldata => {
     let html1 = `<!DOCTYPE html>\n
     <html>
@@ -153,8 +154,18 @@ export const Html = props => {
       // only on iOS
       scrollEnabled={false}
       onShouldStartLoadWithRequest={result => {
-        console.log(result)
-        return true;
+        console.log('Resulthjsdsfb====>', result)
+        if (result?.url !== "about:blank") {
+          if (result.url.includes('youtube')) {
+            // seturi(result.url);
+            return false
+           }
+          else{
+               Linking.openURL(result?.url)
+          return false
+          }
+        } 
+        else return true
       }}
       customStyle={` p { font-size: 18px; } `}
     />

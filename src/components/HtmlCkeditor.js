@@ -1,6 +1,6 @@
 //import liraries
 import React, { useState, useEffect } from 'react';
-import { Dimensions, Linking, useWindowDimensions } from 'react-native';
+import { Dimensions, Linking, Platform, useWindowDimensions } from 'react-native';
 import AutoHeightWebView from 'react-native-autoheight-webview';
 import RenderHtml from 'react-native-render-html';
 
@@ -125,9 +125,6 @@ export const Html = props => {
     `
     return html1
   };
-  const webViewProps = {
-    originWhitelist: "*"
-  };
   return (
 
     <AutoHeightWebView
@@ -155,20 +152,28 @@ export const Html = props => {
       // only on iOS
       scrollEnabled={false}
       onShouldStartLoadWithRequest={result => {
-        console.log('Resulthjsdsfb====>', result)
-        if (result?.url !== "about:blank") {
-          Linking.openURL(result?.url)
-          return false
+        console.log('Result=====>',result)
+        const isExternalLink =
+          Platform.OS === 'ios' ? result.navigationType === 'click' : true;
+        if (result?.url.includes('http') && isExternalLink) {
+          // Linking.canOpenURL(result.url).then(supported => {
+          //   if (supported) {
+            console.log('PraveenUpadhyayhb')
+              Linking.openURL(result.url);
+        //     }
+        // });
+          return false;
         }
-        else {
-          return true
+        else if( Platform.OS === 'ios'&& result?.mainDocumentURL!=='about:blank'){
+          Linking.openURL(result.mainDocumentURL);
+          return false;
         }
+        else{
+          console.log('PraveenUpadhyayhb1677')
+        }
+        return true;
       }}
       customStyle={`p { font-size: 18px; } `}
-      zoomable={false}
-      automaticallyAdjustContentInsets={false}
-      mediaPlaybackRequiresUserAction={false}
-      allowsInlineMediaPlayback={true}
     />
 
     // <RenderHtml

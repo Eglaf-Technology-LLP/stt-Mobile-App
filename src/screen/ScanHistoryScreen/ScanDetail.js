@@ -93,14 +93,10 @@ const ScanDetail = ({ route }) => {
     const [Subject, setSubject] = useState(null)
     const [WifiType, setWifiType] = useState(null)
     const [PersonalWrCodeType, setPersonalWrCodeType] = useState(null)
-    // console.log("PersonalWrCodeType===>", PersonalWrCodeType)
     const [PersonalScanData, setPersonalScanData] = useState("")
     const [offlinehistoryData, setofflinehistoryData] = React.useState([]);
     const [URLData, setURLData] = useState('')
-    // console.log("setofflinehistoryData=>", offlinehistoryData)
-    // console.log("setproductID=>", productID)
     const [mapID, setMapId] = useState('')
-    // console.log("setMapId=>", mapID)
     const [viewLoading, setViewLoading] = useState(false);
     const editnameshowModal = () => {
         setTimeout(
@@ -446,19 +442,24 @@ const ScanDetail = ({ route }) => {
         offlinescanhistory(OfflineScanHistoryData)
     }
     const getOneTimeLocation = async (ProductIdObj) => {
-        setViewLoading(true)
-        const res = await axios.get('https://geolocation-db.com/json/')
-        console.log("Praveen=>vxg", res.data)
-        if (res.data !== null && res.data !== undefined && res.data !== "") {
-            let currentLatitude = `${res.data?.latitude}`;
-            let currentLongitude = `${res.data?.longitude}`;
-            console.log("currentLatitude=>", currentLatitude)
-            console.log("currentLongitude=>", currentLongitude)
-            CreateQrCodeScanhistory(ProductIdObj, currentLatitude.toString(), currentLongitude.toString())
-        }
-        else {
+        try {
+            setViewLoading(true)
+            const res = await axios.get('https://geolocation-db.com/json/')
+            console.log("Praveen=>vxg", res.data)
+            if (res.data !== null && res.data !== undefined && res.data !== "") {
+                let currentLatitude = `${res.data?.latitude}`;
+                let currentLongitude = `${res.data?.longitude}`;
+                console.log("currentLatitude=>", currentLatitude)
+                console.log("currentLongitude=>", currentLongitude)
+                CreateQrCodeScanhistory(ProductIdObj, currentLatitude.toString(), currentLongitude.toString())
+            }
+            else {
+                setViewLoading(false)
+            }
+        } catch (error) {
             setViewLoading(false)
         }
+
     }
     const CreateQrCodeScanhistory = async (ProductIdObj, LatitudeObj, LongitudeObj) => {
         if (user !== null && user !== "" && user !== undefined) {

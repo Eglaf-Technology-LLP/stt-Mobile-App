@@ -1,9 +1,12 @@
 //import liraries
 import React, { useState, useEffect } from 'react';
-import { Dimensions, Linking } from 'react-native';
+import { Dimensions, Linking, Platform, useWindowDimensions } from 'react-native';
 import AutoHeightWebView from 'react-native-autoheight-webview';
+import RenderHtml from 'react-native-render-html';
+
 export const Html = props => {
-  // console.log(props, 'props===>')
+  // console.log(props.htmlData, 'props===>dfsg')
+  const { width } = useWindowDimensions();
   const HTML = htmldata => {
     let html1 = `<!DOCTYPE html>\n
     <html>
@@ -127,11 +130,7 @@ export const Html = props => {
     <AutoHeightWebView
       onHeightUpdated={height => console.log(height)}
       hasIframe={true}
-      /*
-      if set to false may cause some layout issues (width of container not fit for screen) on android
-      if set to true may cause some layout issues (smaller font size) on iOS
-      */
-      // scalesPageToFit={Platform.OS === 'android' ? true : false}
+      scalesPageToFit={false}
       enableBaseUrl={true}
       heightOffset={1}
       style={{ width: Dimensions.get('window').width - 15, marginTop: 35, opacity: 0.99, minHeight: 1 }}
@@ -151,13 +150,36 @@ export const Html = props => {
       onLoadStart={() => console.log('on load start')}
       onLoadEnd={() => console.log('on load end')}
       // only on iOS
+      scrollEnabled={false}
       onShouldStartLoadWithRequest={result => {
-        console.log(result)
+        console.log('Result=====>',result)
+        const isExternalLink =
+          Platform.OS === 'ios' ? result.navigationType === 'click' : true;
+        if (result?.url.includes('http') && isExternalLink) {
+          // Linking.canOpenURL(result.url).then(supported => {
+          //   if (supported) {
+            console.log('PraveenUpadhyayhb')
+              Linking.openURL(result.url);
+        //     }
+        // });
+          return false;
+        }
+        else if( Platform.OS === 'ios'&& result?.mainDocumentURL!=='about:blank'){
+          Linking.openURL(result.mainDocumentURL);
+          return false;
+        }
+        else{
+          console.log('PraveenUpadhyayhb1677')
+        }
         return true;
       }}
-      customStyle={` p { font-size: 18px; } `}
+      customStyle={`p { font-size: 18px; } `}
     />
 
-
+    // <RenderHtml
+    //   contentWidth={Dimensions.get('window').width - 15}
+    //   source={{ html: `${props.htmlData}` }}
+    //   defaultWebViewProps={webViewProps}
+    // />
   );
 };

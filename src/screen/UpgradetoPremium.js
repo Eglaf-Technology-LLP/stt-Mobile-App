@@ -457,7 +457,7 @@ const UpgradetoPremium = () => {
             <View style={styles.benefitsrightcontainer}>
               <Text style={styles.benefitstitle}>Remove Adds</Text>
               <Text style={[styles.simpletext]}>
-                Use STT lawlessly without any adds pop up
+                Use STT flawlessly without any adds pop up
               </Text>
             </View>
           </View>
@@ -471,8 +471,9 @@ const UpgradetoPremium = () => {
             <View style={styles.benefitsrightcontainer}>
               <Text style={styles.benefitstitle}>Personalized Storage</Text>
               <Text style={[styles.simpletext]}>
-                Give your personal space in cloud storage and save your stuff
-                digitally
+                {/* Give your personal space in cloud storage and save your stuff
+                digitally */}
+                Quick and secure backup / restore of all your saved staff
               </Text>
             </View>
           </View>
@@ -511,7 +512,12 @@ const UpgradetoPremium = () => {
           <View style={styles.planetitlebtn}>
             <Text style={styles.planetitlebtntext}>Choose your plan</Text>
           </View>
-          <View style={styles.btnGroup}>
+          <View style={styles.benefitsrightcontainer}>
+            <Text style={[styles.benefitstitle1]}>
+              Visit on qrcode-stt.com to choose your desired package from the pricing section
+            </Text>
+          </View>
+          {/* <View style={styles.btnGroup}>
             <TouchableOpacity
               style={[
                 styles.btn,
@@ -577,23 +583,23 @@ const UpgradetoPremium = () => {
                         {item?.packageName}
                       </Text>
 
-                      {/* <Text
+                       <Text
                         style={[styles.planboxtitle, { color: firstboxColor }]}>
                         {0 }£ / Month
                       </Text>
                       <Height height={15} />
                       <Text style={styles.planboxsubtext}>
                         {0}£/ Annually (save 20%)
-                      </Text> */}
-                      {/* {item?.currencyList?.length > 0 && item?.currencyList.map((subitem, index) => {
+                      </Text>
+                      {item?.currencyList?.length > 0 && item?.currencyList.map((subitem, index) => {
                         return <>
                           <View style={styles.pacageDataRow}>
                             <Text style={styles.planboxsubtext}>{subitem?.label + " " + subitem?.otherName + " " + subitem?.priceValue}</Text>
                           </View>
                         </>
 
-                      })} */}
-                      {/* <View style={{ paddingVertical: 10 }}></View> */}
+                      })} 
+                    <View style={{ paddingVertical: 10 }}></View> 
                       {item?.Speaktous ?
                         <View style={styles.pacageDataRow} >
                           <Pressable
@@ -642,7 +648,7 @@ const UpgradetoPremium = () => {
                             color: Color.black,
                             width: '30%'
                           }}>
-                          {/* {bytesToSize(item?.dataStorageCount)} */}
+                          {bytesToSize(item?.dataStorageCount)}
                           {(item?.dataStorageCount) / 1000000}
                         </Text>
                         <Text style={styles.planboxsubtext}>
@@ -724,7 +730,7 @@ const UpgradetoPremium = () => {
               )}
 
             </View>
-          </ScrollView>
+          </ScrollView> */}
         </View>
       </ScrollView>
       <Height height={50} />
@@ -989,6 +995,11 @@ const styles = StyleSheet.create({
   },
   benefitstitle: {
     fontSize: 14,
+    fontFamily: 'Poppins-Bold',
+    color: Color.black,
+  },
+  benefitstitle1: {
+    fontSize: 16,
     fontFamily: 'Poppins-Bold',
     color: Color.black,
   },

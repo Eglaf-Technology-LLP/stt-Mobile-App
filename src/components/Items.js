@@ -110,7 +110,7 @@ export const Qrcodeitem = props => {
             <Text style={styles.qrtext}>{index + 1}</Text>
           </View>
           <View style={styles.qrcodecodetext}>
-            <Text style={styles.qrtext}>{item?.name}</Text>
+            <Text numberOfLines={2} style={styles.qrtext}>{item?.name}</Text>
           </View>
           <View style={styles.qrcodecodetype}>
             <Text style={styles.qrtext}>{item?.qrCodeType}</Text>

@@ -122,7 +122,7 @@ const DataSecurity = ({ route, navigation }) => {
               </View>
             </View>
 
-            <View style={styles.MainBody}>
+            {/* <View style={styles.MainBody}>
               <View style={styles.contentbox}>
                 <View style={styles.width20}>
                   <Feather name="phone-call" size={35} color="#F32E63" />
@@ -167,7 +167,7 @@ const DataSecurity = ({ route, navigation }) => {
                   </Text>
                 </View>
               </View>
-            </View>
+            </View> */}
           </View>
         </ScrollView>
         <Height height={50} />

@@ -356,7 +356,7 @@ const EditProfile = ({ route, navigation }) => {
                 <Button
                   mode="contained"
                   color="#01337C"
-
+                  onPress={toggle}
                   labelStyle={{ color: 'white', fontSize: 15 }}
                   style={styles.button1}
                   contentStyle={{ paddingVertical: 4 }}>

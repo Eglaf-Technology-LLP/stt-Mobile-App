@@ -281,17 +281,18 @@ export const MyReminderItem = props => {
           height: 80,
           width: 80,
           borderRadius: 10,
-          backgroundColor: Color.ColorBlackBox,
+          // backgroundColor: Color.ColorBlackBox,
         }} onPress={() => { onPressImage(item?.articleProductDetail?._id) }}>
           {item?.articleProductDetail.articlePics !== null && item?.articleProductDetail.articlePics !== undefined && item?.articleProductDetail.articlePics !== "" ?
             <Image
               // source={require('../assets/Images/Product/prod-1.png')}
+              resizeMode="contain"
               source={{ uri: config.contentUrl.concat("", item?.articleProductDetail.articlePics) }}
               style={styles.dealImage}
             />
             : <Image
               source={require("../assets/Images/noproduct.jpg")}
-              // resizeMode="contain"
+              resizeMode="contain"
               style={styles.dealImage}
             />}
         </Pressable>
@@ -440,7 +441,7 @@ const styles = StyleSheet.create({
   dealImage: {
     height: 80,
     width: 80,
-    borderRadius: 10,
+    // borderRadius: 10,
   },
   bgwhite: {
     backgroundColor: Color.white,

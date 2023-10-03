@@ -189,7 +189,7 @@ const Mystuff_Detail = ({ route }) => {
                         // setViewLoading(false)
                         SetIsRefresh(false)
                         // console.log("My Qrcoddestring-", res.data)
-                        setproductID(PID)
+                        // setproductID(PID)
                         setQrcodetypedata(res.data)
                     })
                     .catch((err) => {
@@ -210,7 +210,6 @@ const Mystuff_Detail = ({ route }) => {
             match;
         while ((match = regex.exec(Url))) {
             params[match[1]] = match[2]
-            // console.log(match[1], match[2])
         }
         const { mapId, render, maptarget } = params
         console.log("143", mapId)
@@ -221,6 +220,7 @@ const Mystuff_Detail = ({ route }) => {
                 console.log("146")
                 setproductID(mapId)
                 setMapId(mapId)
+                setCombinationID('')
             }
             else if (render === "Combination") {
                 setMapId(mapId)
@@ -233,10 +233,6 @@ const Mystuff_Detail = ({ route }) => {
             console.log("155")
             getProductid(mapId)
         }
-        // else if (maptarget === "product" && render === "Combination") {
-        //   console.log("154")
-        //   getProductid(mapId)
-        // }
         else {
             console.log("158")
             setMapId(mapId)
@@ -335,7 +331,7 @@ const Mystuff_Detail = ({ route }) => {
                             setMultidates(temp)
                         }
                         setProductDetails(res.data)
-                        if (res.data.oldScanURL !== null) {
+                        if (res.data.oldScanURL !== null && res.data.oldScanURL !== undefined && res.data.oldScanURL !== '') {
                             getproductID(res.data?.oldScanURL)
                         }
                         SetIsRefresh(false)
@@ -462,13 +458,14 @@ const Mystuff_Detail = ({ route }) => {
             });
     }
     const onOpen = (Url) => {
+        console.log('PraveenUpadhyayjhdsfk')
         if (mapID !== null && mapID !== undefined && mapID !== "") {
             if (productID !== null && productID !== "" && productID !== undefined) {
                 let ProductID = productID;
                 let combinationID = CombinationID;
                 let url = Url
-                console.log("ProductID=>302", ProductID)
-                console.log("combinationID=>325", combinationID)
+                console.log("ProductID=>467", ProductID)
+                console.log("combinationID=>468", combinationID)
                 // setProductDetails("")
                 // setproductID("")
                 toggleModal()
@@ -509,8 +506,8 @@ const Mystuff_Detail = ({ route }) => {
             let combinationID = "";
             let url = Url
             let isMobileApp = "true"
-            console.log("ProductID=>302", ProductID)
-            console.log("combinationID=>325", combinationID)
+            console.log("ProductID=>509", ProductID)
+            console.log("combinationID=>510", combinationID)
             // setProductDetails("")
             // setproductID("")
             // setCombinationID('')

@@ -152,28 +152,29 @@ export const Html = props => {
       // only on iOS
       scrollEnabled={false}
       onShouldStartLoadWithRequest={result => {
-        console.log('Result=====>',result)
+        console.log('Result=====>', result)
         const isExternalLink =
           Platform.OS === 'ios' ? result.navigationType === 'click' : true;
         if (result?.url.includes('http') && isExternalLink) {
           // Linking.canOpenURL(result.url).then(supported => {
           //   if (supported) {
-            console.log('PraveenUpadhyayhb')
-              Linking.openURL(result.url);
-        //     }
-        // });
+          console.log('PraveenUpadhyayhb')
+          Linking.openURL(result.url);
+          //     }
+          // });
           return false;
         }
-        else if( Platform.OS === 'ios'&& result?.mainDocumentURL!=='about:blank'){
+        else if (Platform.OS === 'ios' && result?.mainDocumentURL !== 'about:blank') {
           Linking.openURL(result.mainDocumentURL);
           return false;
         }
-        else{
+        else {
           console.log('PraveenUpadhyayhb1677')
         }
         return true;
       }}
       customStyle={`p { font-size: 18px; } `}
+    // customStyle={`p { font-size:${Platform.OS === 'android' ? '16px' : '18px'} ; } `}
     />
 
     // <RenderHtml

@@ -316,7 +316,7 @@ const EditProfile = ({ route, navigation }) => {
                     style={styles.mainimg}
                   />
                   : <Image
-                    source={{ uri: Platform.OS === 'ios' ? item.sourceURL : ProfileImage.path }}
+                    source={{ uri: Platform.OS === 'ios' ? ProfileImage.sourceURL : ProfileImage.path }}
                     style={styles.mainimg}
                   />
                 }

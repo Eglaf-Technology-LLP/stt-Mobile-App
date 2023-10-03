@@ -87,10 +87,10 @@ const Product_Detail = ({ navigation, route }) => {
   const { width: contentWidth } = useWindowDimensions();
   const [copiedText, setCopiedText] = useState('')
   const [ProductID, setProductID] = useState(route.params?.ProductID);
-  // console.log("setProductID=>", ProductID)
+  console.log("setProductID=>", ProductID)
   const [CombinationID, setCombinationID] = useState(route.params?.combinationID);
   const [SID, setSID] = useState(route.params?.SID);
-  // console.log("setProductIDScanURL=>", route.params?.SID)
+  console.log("setCombinationID", CombinationID)
   const [isMobileApp, setisMobileApp] = useState(route.params?.isMobileApp)
   // console.log("setisMobileApp=>", isMobileApp)
   const Url = (route.params?.url);
@@ -1007,6 +1007,7 @@ const Product_Detail = ({ navigation, route }) => {
                               <Image
                                 source={{ uri: baseURL + ProductDetails?.productLogoPath }}
                                 style={styles.compLogoImg}
+                                resizeMode='contain'
                               />
                             </View>
                           </TouchableOpacity>
@@ -1678,6 +1679,7 @@ const Product_Detail = ({ navigation, route }) => {
                             <Image
                               source={{ uri: baseURL + ProductDetails?.productLogoPath }}
                               style={styles.compLogoImg}
+                              resizeMode='contain'
                             />
                           </View>
                           : <></>}

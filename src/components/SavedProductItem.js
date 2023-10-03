@@ -150,7 +150,7 @@ export const SavedProductItem = props => {
 export const MyStuffItem = props => {
   const { item, onDeleteClick, onimage1Press, onproEditClick, onqrEditClick, onimagePress, onAlarmClick, OnHeartClickMyStuffItem } = props;
   const [HeartActive, setHeartActive] = useState(true);
-  console.log("IyemsArticalePics=>", item)
+  // console.log("IyemsArticalePics=>", item)
   const {
     openPopover,
     closePopover,

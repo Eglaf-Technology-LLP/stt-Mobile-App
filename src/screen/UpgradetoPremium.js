@@ -514,7 +514,7 @@ const UpgradetoPremium = () => {
           </View>
           <View style={styles.benefitsrightcontainer}>
             <Text style={[styles.benefitstitle1]}>
-              Visit on qrcode-stt.com to choose your desired package from the pricing section
+              {"Visit on qrcode-stt.com to choose your desired package from the pricing section"}
             </Text>
           </View>
           {/* <View style={styles.btnGroup}>

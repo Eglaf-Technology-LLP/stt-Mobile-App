@@ -21,7 +21,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import { Popover, usePopover } from 'react-native-modal-popover';
 import Ripple from 'react-native-material-ripple';
 import { useNavigation } from '@react-navigation/native';
-import config from '../../config';
+import { contentUrl } from '../../config';
 // components
 import {
   LeftIconButton,
@@ -58,7 +58,7 @@ export const SavedProductItem = props => {
           {item.imagePath !== null && item.imagePath !== undefined && item.imagePath !== "" ?
             <Image
               // source={item.image}
-              source={{ uri: config.contentUrl.concat("", item.imagePath) }}
+              source={{ uri: contentUrl + item.imagePath }}
               resizeMode="contain"
               style={styles.similarmainimg}
             />
@@ -158,7 +158,7 @@ export const MyStuffItem = props => {
     touchableRef,
     popoverAnchorRect,
   } = usePopover();
-  let FullPath = `${config.contentUrl + item.articlePics}`;
+  let FullPath = `${contentUrl + item.articlePics}`;
   return (
     <View style={{ paddingRight: props.paddingRight, flex: mobileView ? 1 / 2 : 1 / 3, }}>
 
@@ -287,7 +287,7 @@ export const MyReminderItem = props => {
             <Image
               // source={require('../assets/Images/Product/prod-1.png')}
               resizeMode="contain"
-              source={{ uri: config.contentUrl.concat("", item?.articleProductDetail.articlePics) }}
+              source={{ uri: contentUrl + item?.articleProductDetail.articlePics }}
               style={styles.dealImage}
             />
             : <Image

@@ -17,9 +17,9 @@ import Entypo from 'react-native-vector-icons/Entypo';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { Popover, usePopover } from 'react-native-modal-popover';
 import Ripple from 'react-native-material-ripple';
-import { baseURL } from "../../config";
 import moment from 'moment';
 import { useSelector } from 'react-redux';
+import { contentUrl } from '../../config';
 // create a component
 export const Notificationitem = props => {
     const { user } = useSelector(state => state.userReducer);
@@ -38,21 +38,21 @@ export const Notificationitem = props => {
             onPress={() => { onPressMessage(item) }}
             style={[styles.Notifi_Main_View, { backgroundColor: item.chatMessageDetail._id !== null ? (item.chatMessageDetail.fromUserCompanyId !== user?.id) && (item.chatMessageDetail.isRead === false) ? 'lightblue' : 'white' : 'white' }]}>
             <View style={styles.Notifi_Content}>
-           
-                    {
-                        item?.profilePicture ?
-                            <Image
-                                // source={item.image}
-                                source={{ uri: baseURL + item?.profilePicture }}
-                                style={styles.ProfileImg}
-                            />
-                            : <Image
-                                source={require('../assets/Images/Profile.png')}
-                                style={styles.ProfileImg}
-                            />
-                    }
 
-       
+                {
+                    item?.profilePicture ?
+                        <Image
+                            // source={item.image}
+                            source={{ uri: contentUrl + item?.profilePicture }}
+                            style={styles.ProfileImg}
+                        />
+                        : <Image
+                            source={require('../assets/Images/Profile.png')}
+                            style={styles.ProfileImg}
+                        />
+                }
+
+
                 <View style={styles.Center_View}>
                     <Text style={styles.ContentTitle}>
                         {item.name}
@@ -70,57 +70,57 @@ export const Notificationitem = props => {
                         </View>
                     </View>
                 </View>
-           
-                    <Ripple
-                        rippleContainerBorderRadius={50}
-                        style={styles.Width2}
-                        ref={touchableRef}
-                        onPress={openPopover}>
-                        <Entypo name="dots-three-vertical" size={24} color="black" />
-                    </Ripple>
-                    <View>
-                        <Popover
-                            contentStyle={styles.content}
-                            arrowStyle={styles.arrow}
-                            placement="bottom"
-                            backgroundStyle={styles.background}
-                            onClose={closePopover}
-                            visible={popoverVisible}
-                            fromRect={popoverAnchorRect}
-                            supportedOrientations={['portrait', 'landscape']}>
 
-                            <View style={styles.flex5}>
-                                <TouchableOpacity style={styles.iconcontainer}
-                                    onPress={() => {
-                                        onPressMessage(item)
-                                        closePopover();
-                                    }}>
-                                    <AntDesign name="folderopen" size={18} color={Color.themeColor} />
-                                    <Text style={[styles.text, { color: Color.themeColor },]}>Open</Text>
-                                </TouchableOpacity>
-                                <TouchableOpacity style={styles.iconcontainer}
-                                    onPress={() => {
-                                        onPressMessage(item)
-                                        closePopover();
-                                    }}>
-                                    <FontAwesome name="reply" size={18} color={Color.themeblue} />
-                                    <Text style={[styles.text, { color: Color.themeblue },]}>Reply</Text>
-                                </TouchableOpacity>
-                                <TouchableOpacity style={styles.iconcontainer}
-                                    onPress={() => {
-                                        ondeletepress(item);
-                                        closePopover();
-                                    }}
-                                >
-                                    <FontAwesome name="trash" size={18} color={Color.red} />
-                                    <Text style={[styles.text, { color: Color.red },]}>Delete</Text>
-                                </TouchableOpacity>
+                <Ripple
+                    rippleContainerBorderRadius={50}
+                    style={styles.Width2}
+                    ref={touchableRef}
+                    onPress={openPopover}>
+                    <Entypo name="dots-three-vertical" size={24} color="black" />
+                </Ripple>
+                <View>
+                    <Popover
+                        contentStyle={styles.content}
+                        arrowStyle={styles.arrow}
+                        placement="bottom"
+                        backgroundStyle={styles.background}
+                        onClose={closePopover}
+                        visible={popoverVisible}
+                        fromRect={popoverAnchorRect}
+                        supportedOrientations={['portrait', 'landscape']}>
 
-                            </View>
-                        </Popover>
-                    </View>
+                        <View style={styles.flex5}>
+                            <TouchableOpacity style={styles.iconcontainer}
+                                onPress={() => {
+                                    onPressMessage(item)
+                                    closePopover();
+                                }}>
+                                <AntDesign name="folderopen" size={18} color={Color.themeColor} />
+                                <Text style={[styles.text, { color: Color.themeColor },]}>Open</Text>
+                            </TouchableOpacity>
+                            <TouchableOpacity style={styles.iconcontainer}
+                                onPress={() => {
+                                    onPressMessage(item)
+                                    closePopover();
+                                }}>
+                                <FontAwesome name="reply" size={18} color={Color.themeblue} />
+                                <Text style={[styles.text, { color: Color.themeblue },]}>Reply</Text>
+                            </TouchableOpacity>
+                            <TouchableOpacity style={styles.iconcontainer}
+                                onPress={() => {
+                                    ondeletepress(item);
+                                    closePopover();
+                                }}
+                            >
+                                <FontAwesome name="trash" size={18} color={Color.red} />
+                                <Text style={[styles.text, { color: Color.red },]}>Delete</Text>
+                            </TouchableOpacity>
 
-              
+                        </View>
+                    </Popover>
+                </View>
+
+
             </View>
 
         </Pressable>
@@ -128,10 +128,10 @@ export const Notificationitem = props => {
 };
 const styles = StyleSheet.create({
 
-    LabelText:{
+    LabelText: {
         fontSize: 10,
-        fontWeight:'600',
-        color:Color.black,
+        fontWeight: '600',
+        color: Color.black,
     },
     background: {
         backgroundColor: 'rgba(0, 0, 0, 0.41)',
@@ -217,7 +217,7 @@ const styles = StyleSheet.create({
         height: 50,
         width: 50,
         borderRadius: 80,
-        marginRight:10,
+        marginRight: 10,
         elevation: 5,
     },
     ContentText: {
@@ -285,7 +285,7 @@ const styles = StyleSheet.create({
         marginRight: 5,
     },
     Right_View: {
-     
+
     },
 
     MainContainer: {

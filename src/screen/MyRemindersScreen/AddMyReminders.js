@@ -20,7 +20,7 @@ import { ScrollView } from 'react-native-gesture-handler';
 import MainStyle from '../../Style/Styles';
 // iconsList
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import config from '../../../config';
+import { contentUrl } from '../../../config';
 
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
@@ -38,7 +38,6 @@ import DateTimePickerModal from 'react-native-modal-datetime-picker';
 import { Color, Shadow, SIZES, numberoftext, mobileView } from '../../constants/Constants';
 import { useSelector } from 'react-redux';
 import Loader from '../../components/Loader';
-import { baseURL } from "../../../config";
 import { getProductList, createReminder, updateReminder, getAlermDetails, getRemindertupeList, getProductListByCategory } from '../../app/Api/MyReminderApi/api'
 import Pressable from 'react-native/Libraries/Components/Pressable/Pressable';
 import { getBottomSpace } from 'react-native-iphone-x-helper';
@@ -436,7 +435,7 @@ const AddMyReminders = ({ navigation, route }) => {
                     {ProductImage !== null && ProductImage !== undefined && ProductImage !== "" ?
                       <Image
                         resizeMode='contain'
-                        source={{ uri: baseURL + ProductImage }}
+                        source={{ uri: contentUrl + ProductImage }}
                         style={styles.dealImage}
                       />
                       : <Image
@@ -456,7 +455,7 @@ const AddMyReminders = ({ navigation, route }) => {
                   <View style={styles.dealImagecontainer}>
                     {ReminderDetails?.articleProductDetail?.articlePics !== null && ReminderDetails?.articleProductDetail?.articlePics !== undefined && ReminderDetails?.articleProductDetail?.articlePics !== "" ?
                       <Image
-                        source={{ uri: config.contentUrl.concat("", ReminderDetails?.articleProductDetail?.articlePics) }}
+                        source={{ uri: contentUrl + ReminderDetails?.articleProductDetail?.articlePics }}
                         style={styles.dealImage}
                       />
                       : <Image

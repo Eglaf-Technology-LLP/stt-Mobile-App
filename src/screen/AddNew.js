@@ -43,7 +43,7 @@ import { ScanHistoryItem } from '../components/ScanHistoryItem';
 import Fabbutton from '../components/Fabbutton';
 
 import Loader from '../components/Loader';
-import config from '../../config';
+import { contentUrl } from '../../config';
 import ImagePicker from 'react-native-image-crop-picker';
 import { Dropdown } from 'react-native-element-dropdown';
 import DatePicker from 'react-native-neat-date-picker';
@@ -976,7 +976,7 @@ const AddNew = ({ route }) => {
                 const element = img[index];
                 let Image = ""
                 if (element.filePath !== null && element.filePath !== undefined && element.filePath !== "") {
-                    Image = { uri: config.contentUrl.concat("", element.filePath) }
+                    Image = { uri: contentUrl + element.filePath }
                 }
                 else {
                     Image = { uri: Platform.OS === 'ios' ? element.sourceURL : element.path }
@@ -1131,7 +1131,7 @@ const AddNew = ({ route }) => {
                                                             {item.filePath !== null && item.filePath !== undefined && item.filePath !== "" ?
                                                                 <Image
                                                                     resizeMode='contain'
-                                                                    source={{ uri: config.contentUrl.concat("", item.filePath) }}
+                                                                    source={{ uri: contentUrl + item.filePath }}
                                                                     style={styles.dealImage}
                                                                 />
                                                                 : <Image
@@ -1586,7 +1586,7 @@ const AddNew = ({ route }) => {
                                                                 {item.filePath !== null && item.filePath !== undefined && item.filePath !== "" ?
                                                                     <Image
                                                                         resizeMode='contain'
-                                                                        source={{ uri: config.contentUrl.concat("", item.filePath) }}
+                                                                        source={{ uri: contentUrl + item.filePath }}
                                                                         style={styles.dealImage}
                                                                     />
                                                                     : <Image

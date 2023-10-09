@@ -28,7 +28,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Fabbutton from '../../components/Fabbutton';
-import { useSelector,useDispatch } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import moment from 'moment';
 import Loader from '../../components/Loader';
@@ -47,7 +47,6 @@ import { getMystuffByID, updatemyMyWishList } from '../../app/Api/MyStuffApi/api
 import { Color, Shadow, SIZES, numberoftext, mobileView } from '../../constants/Constants';
 // import { createQrCodeScanhistory } from '../app/Api/ScanHistoryApi/api';
 import { createQrCodeScanhistory, getByIDQrCodeScanhistory, getQrcodestring, updateQrCodeScanhistory, updateQrCodeScanHistoryhistoryName, updateQrCodeScanHistoryIsWishList, getProductarticleCombination } from '../../app/Api/ScanHistoryApi/api';
-import { baseURL } from '../../../config';
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
 import NetInfo from "@react-native-community/netinfo";
@@ -66,7 +65,7 @@ const ScanDetail = ({ route }) => {
   const backButtonClick = () => {
     navigation.goBack();
   };
-  const [Histroyname, setHistroyname] = useState(tep !== null && tep !== undefined && tep !== ""?tep?.HistoryName:UrlName !== null && UrlName !== undefined && UrlName !== "" ? UrlName : UrlName)
+  const [Histroyname, setHistroyname] = useState(tep !== null && tep !== undefined && tep !== "" ? tep?.HistoryName : UrlName !== null && UrlName !== undefined && UrlName !== "" ? UrlName : UrlName)
   const [HistroynameError, setHistroynameError] = useState('')
   const [editnamevisible, seteditvisible] = React.useState(false);
   const [Qrcodescannerdetails, setQrcodescannerdetails] = React.useState(null);
@@ -88,14 +87,14 @@ const ScanDetail = ({ route }) => {
       },
       Platform.OS === 'ios' ? 300 : 0,
     );
-   };
+  };
   const editnamehideModal = () => seteditvisible(false);
   const containerStyle = {
     backgroundColor: 'white',
     marginHorizontal: 30,
     borderRadius: 10,
     width: mobileView ? '90%' : 400,
-    alignSelf:'center',
+    alignSelf: 'center',
   };
   useEffect(() => {
     NetInfo.fetch().then((state) => {
@@ -124,7 +123,7 @@ const ScanDetail = ({ route }) => {
   }, []);
   const mapDispatchToProps = async (value) => {
     await dispatch({ type: 'update_redux', payload: value });
-};
+  };
   const offlinescanhistory = (Data) => {
     let temp = []
     Data.map((item) => {
@@ -347,25 +346,25 @@ const ScanDetail = ({ route }) => {
     setHistroynameError('')
     setHistroyname(e.nativeEvent.text)
   }
-   const OnhistoryNamechangedOffline = async (ScanData) => {
-        console.log("ScandataHistoryName=>", ScanData.HistroyName)
-        let OfflineScanHistoryData = [...OfflineScanHistory]
-        if (Histroyname === null || Histroyname === "" || Histroyname === undefined) {
-            setHistroynameError("Please enter Histroynames")
-            return;
-        }
-        if (ScanData !== null && ScanData !== "" && ScanData !== undefined) {
-            // setViewLoading(true)
-            OfflineScanHistoryData.map((item) => {
-                if (ScanData.id === item.id) {
-                    ScanData.HistoryName = Histroyname;
-                }
-                seteditvisible(false)
-            })
-        }
-        await mapDispatchToProps({ OfflineScanHistory: OfflineScanHistoryData })
-        offlinescanhistory(OfflineScanHistoryData)
+  const OnhistoryNamechangedOffline = async (ScanData) => {
+    console.log("ScandataHistoryName=>", ScanData.HistroyName)
+    let OfflineScanHistoryData = [...OfflineScanHistory]
+    if (Histroyname === null || Histroyname === "" || Histroyname === undefined) {
+      setHistroynameError("Please enter Histroynames")
+      return;
     }
+    if (ScanData !== null && ScanData !== "" && ScanData !== undefined) {
+      // setViewLoading(true)
+      OfflineScanHistoryData.map((item) => {
+        if (ScanData.id === item.id) {
+          ScanData.HistoryName = Histroyname;
+        }
+        seteditvisible(false)
+      })
+    }
+    await mapDispatchToProps({ OfflineScanHistory: OfflineScanHistoryData })
+    offlinescanhistory(OfflineScanHistoryData)
+  }
   const OnhistoryNamechanged = () => {
     if (Histroyname === null || Histroyname === "" || Histroyname === undefined) {
       setHistroynameError("Please enter your name")
@@ -572,11 +571,6 @@ const ScanDetail = ({ route }) => {
               </View>
               :
               <View style={styles.qrcontainer}>
-                {/* <Image
-                  source={require('../../assets/Images/qr.png')}
-                  // source={{ uri: baseURL + Qrcodescannerdetails?.scanImage }}
-                  style={styles.qrimage}
-                /> */}
                 <QRCode
                   value={Url}
                   size={200}
@@ -587,7 +581,7 @@ const ScanDetail = ({ route }) => {
           </View>
         </View>
       </ScrollView>
-      
+
       <Modal
         visible={editnamevisible}
         onDismiss={editnamehideModal}

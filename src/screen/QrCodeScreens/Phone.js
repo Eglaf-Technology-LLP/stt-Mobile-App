@@ -29,7 +29,7 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { getQrcodestrings, qrcodeTypesave, updateqrcodeTypestring, qrcodeTypeUpdate } from '../../app/Api/QrCodeApi/api';
-import { baseURL, frontURL } from '../../../config';
+import { frontURL } from '../../../config';
 import moment from 'moment';
 import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
@@ -137,7 +137,6 @@ const Phone = ({ route }) => {
   };
   const Qrcodestringadd = (PID) => {
 
-    // let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID;
     let url = frontURL + 'PersonalQrCodedetails?mapId=' + PID + '&render=details&maptarget=personal';
     let Qrcodestring = {
       _id: PID,

@@ -33,7 +33,6 @@ import { useSelector } from 'react-redux';
 // Constants
 import { Color, mobileView, Shadow, SIZES } from '../../constants/Constants';
 import Loader from '../../components/Loader';
-import config from '../../../config';
 import { deleteallCategory, getallCategory, getallCategorywithsubCategory } from '../../app/Api/CategoryApi/api';
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
@@ -83,7 +82,7 @@ const MyCategory = ({ route }) => {
     marginHorizontal: 30,
     borderRadius: 10,
     width: mobileView ? '90%' : 400,
-    alignSelf:'center',
+    alignSelf: 'center',
   };
 
   useEffect(() => {
@@ -390,8 +389,8 @@ const styles = StyleSheet.create({
 
   listcontainer: {
     height: 40,
-    paddingVertical:0,
-    justifyContent:'center',
+    paddingVertical: 0,
+    justifyContent: 'center',
   },
   liststyle: {
 

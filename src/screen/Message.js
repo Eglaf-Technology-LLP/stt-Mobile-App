@@ -34,7 +34,6 @@ import MainTabScreen from '../appnavigation/MainTabScreen';
 import { Height } from '../components/Height';
 import Modal from 'react-native-modal';
 import { getallchatlist, getallchatmessage, createchat, clearChat, isReadMessege } from '../app/Api/ChatApi/api';
-import { baseURL } from "../../config";
 import { deletemystuff, getMystuffByID } from '../app/Api/MyStuffApi/api';
 import { getQrcodestring, getProductarticleCombination } from '../app/Api/ScanHistoryApi/api';
 import Loader from '../components/Loader';
@@ -49,6 +48,7 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view
 import { LeftIconButton } from '../components/Button';
 import moment from 'moment';
 import { Provider } from 'react-native-paper';
+import { contentUrl } from '../../config';
 const Message = ({ route }) => {
     const [roomId, setroomId] = useState(route.params.roomId)
     const [targetID, settargetID] = useState(route.params.targetID)
@@ -300,7 +300,7 @@ const Message = ({ route }) => {
                                 {
                                     Productchat?.toUserCompanyDetail?.profilePicture ?
                                         <Image
-                                            source={{ uri: baseURL + Productchat?.toUserCompanyDetail?.profilePicture }}
+                                            source={{ uri: contentUrl + Productchat?.toUserCompanyDetail?.profilePicture }}
                                             style={styles.ProfileImg}
                                         />
                                         : <Image
@@ -448,7 +448,7 @@ const Message = ({ route }) => {
                                     <View style={styles.slide1}>
                                         <Image
                                             resizeMode='contain'
-                                            source={{ uri: baseURL + (ProductDetails?.articleImage[0]).filePath }}
+                                            source={{ uri: contentUrl + (ProductDetails?.articleImage[0]).filePath }}
                                             style={styles.dealImage}
                                         />
                                     </View>

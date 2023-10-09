@@ -31,7 +31,6 @@ import ImagePicker from 'react-native-image-crop-picker';
 // components
 import { LeftIconButton } from '../components/Button';
 import { Button } from 'react-native-paper';
-import { baseURL } from "../../config";
 import { useSelector, useDispatch } from 'react-redux';
 import Loader from '../components/Loader';
 import { updateUserDetails, getUserDetail } from '../app/Api/Setting/api'
@@ -42,6 +41,7 @@ import Pressable from 'react-native/Libraries/Components/Pressable/Pressable';
 import { checkArticleProductSavingCount, checkStorage } from '../app/Api/PackagesApi/api';
 import { getBottomSpace } from 'react-native-iphone-x-helper';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import { contentUrl } from '../../config';
 
 const data = [
   { label: 'Male', value: 'Male' },
@@ -312,7 +312,7 @@ const EditProfile = ({ route, navigation }) => {
               /> */}
                 {ProfileImage.data === null || ProfileImage.data === undefined || ProfileImage.data === "" ?
                   <Image
-                    source={{ uri: baseURL + ProfileImage }}
+                    source={{ uri: contentUrl + ProfileImage }}
                     style={styles.mainimg}
                   />
                   : <Image

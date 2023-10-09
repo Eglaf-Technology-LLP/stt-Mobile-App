@@ -50,7 +50,7 @@ import {
     LeftIconButton,
     RoundIconButton,
 } from '../../components/Button';
-import config from '../../../config';
+import { contentUrl } from '../../../config';
 import { useSelector } from 'react-redux'
 import Loader from '../../components/Loader';
 import { Checkbox } from 'react-native-paper';
@@ -61,7 +61,6 @@ import { Snackbar } from 'react-native-paper';
 import { getQrcodestring, getProductarticleCombination } from '../../app/Api/ScanHistoryApi/api';
 import RNFetchBlob from 'rn-fetch-blob';
 import ImageView from "react-native-image-viewing";
-import { baseURL } from "../../../config";
 import QRCode from 'react-native-qrcode-svg';
 // import RNFetchBlob from 'rn-fetch-blob';
 import RNFS from 'react-native-fs';
@@ -397,7 +396,7 @@ const Mystuff_Detail = ({ route }) => {
         if (img !== null) {
             for (let index = 0; index < img.length; index++) {
                 const element = img[index];
-                let Image = { uri: config.contentUrl.concat("", element.filePath) }
+                let Image = { uri: contentUrl + element.filePath }
                 Images.push(Image)
             }
         }
@@ -413,7 +412,7 @@ const Mystuff_Detail = ({ route }) => {
                 if (img[index]?.fileExtension !== ".pdf") {
                     const element = img[index];
                     console.log('imageUrl=>1', element)
-                    let Image = { uri: baseURL + element?.filePath }
+                    let Image = { uri: contentUrl + element?.filePath }
                     Images.push(Image)
                 }
             }
@@ -424,7 +423,7 @@ const Mystuff_Detail = ({ route }) => {
     }
     const downloadHistory = (url) => {
         console.log('fgbdhgUrl', url)
-        let Url = baseURL + url.filePath
+        let Url = contentUrl + url.filePath
         const { config, fs } = RNFetchBlob;
         let PictureDir = Platform.OS == 'ios'
             ? fs.dirs.DocumentDir
@@ -1000,7 +999,7 @@ const Mystuff_Detail = ({ route }) => {
                                                         <View style={styles.slide1}>
                                                             <Image
                                                                 resizeMode='contain'
-                                                                source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
+                                                                source={{ uri: contentUrl + itemsObj1.filePath }}
                                                                 style={styles.dealImage}
                                                             />
                                                         </View>
@@ -1296,7 +1295,7 @@ const Mystuff_Detail = ({ route }) => {
                                                                         <View style={styles.dealImageslide}>
                                                                             <Image
                                                                                 resizeMode='contain'
-                                                                                source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
+                                                                                source={{ uri: contentUrl + itemsObj1.filePath }}
                                                                                 style={styles.docimage}
                                                                             />
                                                                         </View>

@@ -50,7 +50,6 @@ import {
   TextButton,
   RoundIconButton,
 } from '../../components/Button';
-import config from '../../../config';
 // import { set } from 'lodash';
 import { useSelector } from 'react-redux';
 import { deletemystuff, getallmystuff, updatemyMyWishList } from '../../app/Api/MyStuffApi/api';

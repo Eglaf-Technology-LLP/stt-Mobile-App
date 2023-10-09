@@ -31,7 +31,6 @@ import { Popover, usePopover } from 'react-native-modal-popover';
 import { Color, mobileView, Shadow, SIZES } from '../../constants/Constants';
 
 import { getWalletProductList, deleteWalletProduct } from '../../app/Api/MyWardrobApi/api'
-import config from '../../../config';
 // import { set } from 'lodash';
 import { useSelector } from 'react-redux';
 import Loader from '../../components/Loader';

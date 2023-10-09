@@ -49,7 +49,6 @@ import { Color, Shadow, SIZES, numberoftext, mobileView } from '../../constants/
 import { adminQrCodeHistory } from '../../app/Api/ScanHistoryApi/api';
 import { useSelector, useDispatch } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
-import { baseURL } from '../../../config';
 import moment from 'moment';
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';

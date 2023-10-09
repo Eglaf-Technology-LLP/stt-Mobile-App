@@ -30,7 +30,6 @@ import { Popover, usePopover } from 'react-native-modal-popover';
 // Constants
 import { Color, mobileView, Shadow, SIZES } from '../../constants/Constants';
 import _ from 'lodash';
-import config from '../../../config';
 import Loader from '../../components/Loader';
 import { deleteCategory, updateCategory } from '../../app/Api/CategoryApi/api';
 import { useNavigation } from '@react-navigation/native';
@@ -252,45 +251,6 @@ const EditCategory = ({ route }) => {
         setViewLoading(false);
         SetIsRefresh(false)
       }
-      // AsyncStorage.getItem("UserId")
-      //   .then((value) => {
-      //     value = "620202488a12a21da0b536fe";
-      //     if (value !== "" && value != undefined && value != null) {
-      //       var data = {
-      //         _id: CategoryItem._id,
-      //         Name: CategoryItem.name,
-      //         subCategoryModelList: SubCategoryListtemp,
-      //         UserCompanyID: value,
-      //         ParentID: '0',
-      //       }
-      //       debugger;
-      //       fetch(config.apiUrl + "Category/UpdateCategory?id=" + CategoryItem._id,
-      //         {
-      //           method: "PUT",
-      //           headers: {
-      //             'Content-Type': 'application/json',
-      //             "userCompanyID": value,
-      //           },
-      //           body: JSON.stringify(data)
-      //         }).then((result1) => {
-      //           debugger;
-      //           result1.json().then((resp) => {
-      //             setViewLoading(false);
-      //             if (resp != null) {
-      //               onCancelCategory();
-      //             }
-      //           })
-      //         })
-      //         .catch((error) => {
-      //           console.error('There was an error!', error);
-      //           setViewLoading(false);
-      //         })
-      //     }
-      //     else {
-      //       setViewLoading(false);
-      //     }
-      //   })
-      // setViewLoading(false);
     }
     else {
       setViewLoading(false);
@@ -345,42 +305,6 @@ const EditCategory = ({ route }) => {
       else {
         setViewLoading(false);
       }
-      // AsyncStorage.getItem("UserId")
-      //   .then((value) => {
-      //     value = "620202488a12a21da0b536fe";
-      //     if (value !== "" && value != undefined && value != null) {
-      //       fetch(config.apiUrl + "Category/Delete?id=" + CategoryID,
-      //         {
-      //           method: "Delete",
-      //           headers: {
-      //             'Content-Type': 'application/json',
-      //             "userCompanyID": value,
-      //           },
-      //         })
-      //         .then((resp) => {
-      //           resp.json().then((result) => {
-      //             setViewLoading(false);
-      //             if (result === true) {
-      //               setSnackbarMessage("Your Caregory is Delete ");
-      //               setIssnackbar(true);
-      //               onCancelCategory();
-      //             }
-      //             else {
-      //               setViewLoading(false);
-      //               setSnackbarMessage(" Your Caregory is Safe ");
-      //             }
-      //           });
-      //         }).catch((error) => {
-      //           setViewLoading(false);
-      //           setSnackbarMessage(" Your Caregory is Safe ");
-      //         });
-
-      //     }
-      //     else {
-      //       setViewLoading(false);
-      //     }
-
-      //   })
     }
     else {
 

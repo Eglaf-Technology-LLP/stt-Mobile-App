@@ -20,7 +20,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import { Popover, usePopover } from 'react-native-modal-popover';
 import Ripple from 'react-native-material-ripple';
 import { useNavigation } from '@react-navigation/native';
-import config from '../../config';
+import { contentUrl } from '../../config';
 // components
 import {
     LeftIconButton,
@@ -49,13 +49,13 @@ export const MyWishListItem = props => {
     //         setHeartActive(true);
     //     }
     // };
-    let FullPath = `${config.contentUrl + item.articlePics}`;
+    let FullPath = `${contentUrl + item.articlePics}`;
 
     return (
         <Pressable style={styles.dataripple}>
             <View style={styles.similarSubBox}>
                 {(item.articlePics != null && item.articlePics != "") ? (
-                    <Ripple  onPress={()=> { onimagePress(item._id)}}>
+                    <Ripple onPress={() => { onimagePress(item._id) }}>
                         <View>
                             <Image
                                 source={{ uri: FullPath }}
@@ -69,7 +69,7 @@ export const MyWishListItem = props => {
                         </View>
                     </Ripple>
                 ) : (
-                    <Ripple  onPress={()=> { onimagePress(item._id)}}>
+                    <Ripple onPress={() => { onimagePress(item._id) }}>
                         <View>
                             <Image
                                 source={require("../assets/Images/noproduct.jpg")}

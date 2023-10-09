@@ -20,7 +20,7 @@ import { isReadMessegeCount } from '../app/Api/ChatApi/api';
 // Constants
 import { Color } from '../constants/Constants';
 import { useNavigation } from '@react-navigation/native';
-import { baseURL } from "../../config";
+import { contentUrl } from '../../config';
 const DrawerContent = ({ props, route, }) => {
   const navigation = useNavigation();
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
@@ -62,7 +62,7 @@ const DrawerContent = ({ props, route, }) => {
             <Avatar.Image
               size={50}
               // source={require('../assets/Images/profile-1.jpg')}
-              source={{ uri: baseURL + user?.profilePicture }}
+              source={{ uri: contentUrl + user?.profilePicture }}
             />
             <View style={styles.rightSectionProfile}>
               <Title numberOfLines={1}>{user?.name}{user?.lastName}</Title>

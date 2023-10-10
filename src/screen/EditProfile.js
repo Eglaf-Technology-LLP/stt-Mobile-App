@@ -310,7 +310,7 @@ const EditProfile = ({ route, navigation }) => {
                 source={require('../assets/Images/profile-2.jpg')}
                 style={styles.mainimg}
               /> */}
-                {ProfileImage.data === null || ProfileImage.data === undefined || ProfileImage.data === "" ?
+                {ProfileImage?.data === null || ProfileImage?.data === undefined || ProfileImage?.data === "" ?
                   <Image
                     source={{ uri: contentUrl + ProfileImage }}
                     style={styles.mainimg}

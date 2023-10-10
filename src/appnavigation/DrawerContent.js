@@ -34,7 +34,7 @@ const DrawerContent = ({ props, route, }) => {
     IsUnreadMessageCount()
     const unsubscribe = navigation.addListener('focus', () => {
       const interval1 = setInterval(() => {
-        IsUnreadMessageCount()
+        // IsUnreadMessageCount()
       }, 1000);
       setintervalobj(interval1)
     });

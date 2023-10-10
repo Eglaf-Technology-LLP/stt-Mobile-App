@@ -61,7 +61,7 @@
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Your message to user when the photo library is accessed for the first time</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>to your photo gallery to share photos, images, videos and experiences within the app.</string>
+	<string>to your photo gallery to share photos, images, videos, documents and experiences within the app.</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>AntDesign.ttf</string>

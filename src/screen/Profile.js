@@ -133,6 +133,7 @@ const Profile = ({ route, navigation }) => {
                   // source={require('../assets/Images/profile-2.jpg')}
                   source={{ uri: contentUrl + user?.profilePicture }}
                   style={styles.mainimg}
+                // onError={() => { require('../assets/Images/profile-2.jpg') }}
                 />
               </View>
             </View>

@@ -100,6 +100,7 @@ export const getGenericListing = async (userID, categoryName, Token) => {
 
 export const articleProductcreate = async (body, userID, Token) => {
     var url = baseURL + ArticleProductCreate;
+    console.log('urld.fdsjogm===>', url)
     const config = {
         headers: {
             'Content-Type': 'application/json',

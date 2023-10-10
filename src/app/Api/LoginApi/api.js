@@ -1,6 +1,6 @@
 import Axios from "axios";
 import { baseURL } from "../../../../config";
-import { login } from "./constants";
+import { login, deleteuser } from "./constants";
 
 
 // export const Login = async () => {
@@ -81,4 +81,22 @@ export const auth0Token = async () => {
     //     throw error.response
 
     // });
+}
+export const deleteUser = async (userID, Token) => {
+    var url = baseURL + deleteuser + userID;
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+            'userCompanyID': userID,
+            Authorization: 'Bearer ' + Token,
+        }
+
+    }
+    try {
+        const res = await Axios.get(url, config);
+        return res;
+
+    } catch (e) {
+        throw e.response
+    }
 }

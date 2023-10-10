@@ -11,6 +11,7 @@ import SplashScreen from '../screen/SplashScreen';
 import InAppRegistration from '../screen/InAppRegistration';
 import Login from '../screen/Login/login';
 import Logout from '../screen/Login/Logout';
+import DeleteAccount from '../screen/Login/DeleteAccount';
 import Registration from '../screen/Registration';
 import Registration2 from '../screen/Registration2';
 import Alldrawerscreen from './Navigation';
@@ -59,6 +60,7 @@ const StackNavigation = ({ navigation }) => {
     { name: 'InAppRegistration', comp: InAppRegistration },
     { name: 'Login', comp: Login },
     { name: 'LogOut', comp: Logout },
+    { name: 'DeleteAccount', comp: DeleteAccount },
     { name: 'Registration', comp: Registration },
     { name: 'Registration2', comp: Registration2 },
     { name: 'SideDrower', comp: SideDrower },

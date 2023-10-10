@@ -361,7 +361,18 @@ const DrawerContent = ({ props, route, }) => {
                 }}
 
               />
+              <Divider />
+              <List.Item
+                title="Delete Account"
+                titleStyle={styles.SubTitle1}
+                left={props => <List.Icon {...props} icon="delete" color={Color.red} />}
+                style={styles.sidebarItem1}
+                onPress={() => {
+                  navigation.dispatch(DrawerActions.toggleDrawer());
+                  navigation.push('DeleteAccount');
+                }}
 
+              />
             </List.Accordion>
           </List.Section>
           <Divider />

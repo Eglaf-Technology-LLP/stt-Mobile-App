@@ -12,7 +12,7 @@ import { TouchableOpacity } from 'react-native';
 
 
 const CarouselCardItem = ({ item, index }) => {
-    console.log('232525',index)
+    console.log('232525', index)
     return (
         <View
             style={{
@@ -86,14 +86,15 @@ const SplashScreen = () => {
             image: require('../../assets/Images/welcome/1.png'),
             imgtitle: "Scan to Tell",
             title: '# its the future',
-            description: 'Save the stuff digitally with their images, remarks, files Price, warranty and much more…',
+            description: 'Save the stuff digitally with their images, remarks, files, Price, warranty and much more…',
             imagedec: 'Welcome to the world of Digitization for your personal physical stuff',
         },
         {
             id: 2,
             image: require('../../assets/Images/welcome/2.png'),
             title: '# QR Codes saving',
-            description: 'Scan and Save the QR Codes with the desired names, files, images as you like ',
+            // description: 'Scan and Save the QR Codes with the desired names, files, images as you like ',
+            description: 'Scan, create and SAVE the QR Codes as many as you want',
             imgtitle: "Scan to Tell",
             imagedec: 'Scan, create and SAVE the QR Codes as many as you want',
         },
@@ -109,14 +110,14 @@ const SplashScreen = () => {
             id: 4,
             image: require('../../assets/Images/welcome/4.png'),
             title: '# Alarm on physical stuffs',
-            description: 'Put the warranty and any your favourite reminder digitally on your physical stuff',
+            description: 'Put the warranty and any your favourite reminders digitally on your physical stuff',
             imgtitle: "Scan to Tell",
             imagedec: 'Warranty and your favourite reminders on physical stuff',
         },
     ];
 
     const onViewRef = React.useRef(({ viewableItems }) => {
-        console.log(viewableItems[0],'1444')
+        console.log(viewableItems[0], '1444')
         setActiveIndex(viewableItems[0].index);
     });
 
@@ -223,28 +224,28 @@ const SplashScreen = () => {
 
                         {
                             activeIndex + 1 === DATA.length ?
-                            <TouchableOpacity  
-                            onPress={() => { navigation.navigate('Login') }}
-                            style={{
-                           }}>
-                               <Text style={{
-                                   fontFamily: 'Poppins-Bold',
-                                   fontSize: 16,
-                                   lineHeight: 19,
-                                   color: Color.black,
-                               }}>Done</Text>
-                           </TouchableOpacity>:
-                            <TouchableOpacity  
-                         onPress={() => gotoNextPage()}
-                         style={{
-                        }}>
-                            <Text style={{
-                                fontFamily: 'Poppins-Bold',
-                                fontSize: 16,
-                                lineHeight: 19,
-                                color: Color.black,
-                            }}>Next</Text>
-                        </TouchableOpacity>
+                                <TouchableOpacity
+                                    onPress={() => { navigation.navigate('Login') }}
+                                    style={{
+                                    }}>
+                                    <Text style={{
+                                        fontFamily: 'Poppins-Bold',
+                                        fontSize: 16,
+                                        lineHeight: 19,
+                                        color: Color.black,
+                                    }}>Done</Text>
+                                </TouchableOpacity> :
+                                <TouchableOpacity
+                                    onPress={() => gotoNextPage()}
+                                    style={{
+                                    }}>
+                                    <Text style={{
+                                        fontFamily: 'Poppins-Bold',
+                                        fontSize: 16,
+                                        lineHeight: 19,
+                                        color: Color.black,
+                                    }}>Next</Text>
+                                </TouchableOpacity>
                         }
 
                     </View>

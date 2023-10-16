@@ -71,7 +71,7 @@ const Login = ({ route }) => {
         const auth0user = await getUserData(Credentials.idToken);
         console.log("auth0user====>", auth0user)
         if (auth0user !== null && auth0user !== undefined && auth0user !== "") {
-            if (auth0user?.email_verified === true) {
+            if (auth0user?.email_verified === true || auth0user?.email_verified === "true") {
                 let FCMToken = await AsyncStorage.getItem("FCMToken");
                 console.log("FCMToken ->", JSON.stringify(FCMToken))
                 var LoginModel = {

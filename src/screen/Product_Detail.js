@@ -1210,7 +1210,11 @@ const Product_Detail = ({ navigation, route }) => {
                                                               style={styles.KnowMoreImg}
                                                               resizeMode={'cover'}
                                                               muted={true}
-                                                              onLoad={() => { setPaused(true) }}
+                                                              onLoad={() => {
+                                                                // setTimeout(() => {
+                                                                setPaused(true)
+                                                                // }, 5000);
+                                                              }}
                                                               paused={ispaused}
                                                             />
                                                             <Text numberOfLines={2} style={styles.KnowMoreTitleVideo}>

@@ -44,7 +44,6 @@ import MainStyle from '../Style/Styles';
 // Constants
 import { SIZES, Color, Shadow } from '../constants/Constants';
 import { contentUrl } from '../../config';
-import VideoPlayer from 'react-native-video-controls';
 // import Loader from '../../components/Loader';
 // components
 import {

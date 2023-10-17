@@ -38,7 +38,7 @@ import {
 } from '../app/Api/PackagesApi/api';
 import { Switch } from 'react-native-paper';
 
-const UpgradetoPremium = () => {
+const Membership = () => {
   const navigation = useNavigation();
   const window = Dimensions.get('window');
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
@@ -514,7 +514,8 @@ const UpgradetoPremium = () => {
           </View>
           <View style={styles.benefitsrightcontainer}>
             <Text style={[styles.benefitstitle1]}>
-              {"Visit on qrcode-stt.com to choose your desired package from the pricing section"}
+              {/* {"Visit on qrcode-stt.com to choose your desired package from the pricing section"} */}
+              Please visit qrcode-stt.com to manage youre subscription.
             </Text>
           </View>
           {/* <View style={styles.btnGroup}>
@@ -1135,4 +1136,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default UpgradetoPremium;
+export default Membership;

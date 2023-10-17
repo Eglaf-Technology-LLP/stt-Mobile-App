@@ -44,6 +44,7 @@ import MainStyle from '../Style/Styles';
 // Constants
 import { SIZES, Color, Shadow } from '../constants/Constants';
 import { contentUrl } from '../../config';
+import VideoPlayer from 'react-native-video-controls';
 // import Loader from '../../components/Loader';
 // components
 import {
@@ -1205,17 +1206,16 @@ const Product_Detail = ({ navigation, route }) => {
                                                         accordionVideotlist.isYouTubeLink === false ?
                                                           <View style={styles.width50}>
                                                             <Video
+                                                              id='video'
                                                               ref={videoPlay}
                                                               source={{ uri: contentUrl + accordionVideotlist?.filePath }}
                                                               style={styles.KnowMoreImg}
                                                               resizeMode={'cover'}
                                                               muted={true}
                                                               onLoad={() => {
-                                                                // setTimeout(() => {
-                                                                setPaused(true)
-                                                                // }, 5000);
+                                                                videoPlay.current.seek(0);
                                                               }}
-                                                              paused={ispaused}
+                                                              paused={true}
                                                             />
                                                             <Text numberOfLines={2} style={styles.KnowMoreTitleVideo}>
                                                               {accordionVideotlist.originalFileName}

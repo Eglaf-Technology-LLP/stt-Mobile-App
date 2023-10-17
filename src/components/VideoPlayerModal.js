@@ -15,6 +15,7 @@ const screenHeight = Dimensions.get('screen').height;
 const screenWidth = Dimensions.get('screen').width;
 export const VideoPlayerModal = props => {
   const { visible, onPressclose, videoId, play, onChangeState, VedioUrl, isYoutubleLink, backdropOpacity, visible1, onFullScreenChange } = props;
+  // console.log('PraveenProps==>', props)
   const videoPlayer = useRef(null);
   const [duration, setDuration] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -99,6 +100,7 @@ export const VideoPlayerModal = props => {
                   setCurrentTime(0);
                   setPaused(false);
                   setPlayerState(PLAYER_STATES.PLAYING)
+                  setDuration(0)
                 }}>
                   <AntDesign name="close" size={24} color={Color.white} />
                 </TouchableOpacity>
@@ -111,7 +113,11 @@ export const VideoPlayerModal = props => {
                   ref={videoPlayer}
                   resizeMode={screenType}
                   source={VedioUrl}
-                  // style={[styles.backgroundVideo]}
+                  selectedVideoTrack={{
+                    type: "resolution",
+                    value: 300
+                  }
+                  }
                   style={isFullScreen ? styles.backgroundVideoFullScreen : styles.backgroundVideo}
                   onFullScreen={isFullScreen}
                 />

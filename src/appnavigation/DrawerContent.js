@@ -72,7 +72,7 @@ const DrawerContent = ({ props, route, }) => {
           <Divider />
           <List.Section style={styles.ml10}>
             <List.Item
-              title="Upgrade to Premium"
+              title="Membership"
               titleStyle={styles.NewTitle}
               left={props => (
                 // <List.Icon {...props} icon="home-circle" color={Color.themeblue} />
@@ -82,7 +82,7 @@ const DrawerContent = ({ props, route, }) => {
               style={styles.sidebarItem}
               onPress={() => {
                 navigation.dispatch(DrawerActions.toggleDrawer());
-                navigation.push('UpgradetoPremium');
+                navigation.push('Membership');
               }}
             />
           </List.Section>

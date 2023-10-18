@@ -979,7 +979,7 @@ const AddNew = ({ route }) => {
                     Image = { uri: contentUrl + element.filePath }
                 }
                 else {
-                    Image = { uri: Platform.OS === 'ios' ? element.sourceURL : element.path }
+                    Image = { uri: Platform.OS === 'ios' ? element.sourceURL ? element.sourceURL : element.path : element.path }
                 }
 
                 Images.push(Image)
@@ -1136,7 +1136,7 @@ const AddNew = ({ route }) => {
                                                                 />
                                                                 : <Image
                                                                     resizeMode='contain'
-                                                                    source={{ uri: Platform.OS === 'ios' ? item.sourceURL ? item.sourceURL : item.path : item.path }}
+                                                                    source={{ uri: Platform.OS === 'ios' ? item ? item.sourceURL : item.path : item.path }}
                                                                     style={styles.dealImage}
                                                                 />
                                                             }

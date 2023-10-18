@@ -89,25 +89,31 @@ const Login = ({ route }) => {
                             if (res?.data?.id === null || res?.data?.id === undefined || res?.data?.id === "") {
                                 res.data.id = res?.data?._id;
                             }
-                            getCoustomerSetting(res.data?.id, Credentials?.accessToken)
-                                .then(async (resp) => {
-                                    console.log("UpdateResponseUrlGetMethodData=>", resp?.data)
-                                    console.log("auth0user 64->", auth0user)
-                                    console.log("Credentials 65->", Credentials)
-                                    await AsyncStorage.setItem("SplashScreenShow", "SplashFalse");
-                                    await mapDispatchToProps({ coustomerSetting: resp?.data })
-                                    await mapDispatchToProps({ OfflineScanHistory: OfflineScanHistory ? OfflineScanHistory : [] })
-                                    // await mapDispatchToProps({ OfflineScanHistory: [] })
-                                    await mapDispatchToProps({ user: res.data })
-                                    await mapDispatchToProps({ auth0Tokeninfo: Credentials })
-                                    await mapDispatchToProps({ auth0User: auth0user })
-                                    await mapDispatchToProps({ openFirstPage: resp?.data?.openingAPPNextPage })
-                                    GotoHome()
-                                })
-                                .catch((error) => {
-                                    setViewLoading(false)
-                                    console.log("UpdateResponseUrlGetMethodError=>", error)
-                                })
+                            if (res?.data?.isCancelAccount === true || res?.data?.isCancelAccount === "true") {
+                                alert('We regret to inform you that your account has been deleted. To address this matter or seek further information, please contact our administrator.')
+                                setViewLoading(false)
+                            }
+                            else {
+                                getCoustomerSetting(res.data?.id, Credentials?.accessToken)
+                                    .then(async (resp) => {
+                                        console.log("UpdateResponseUrlGetMethodData=>", resp?.data)
+                                        console.log("auth0user 64->", auth0user)
+                                        console.log("Credentials 65->", Credentials)
+                                        await AsyncStorage.setItem("SplashScreenShow", "SplashFalse");
+                                        await mapDispatchToProps({ coustomerSetting: resp?.data })
+                                        await mapDispatchToProps({ OfflineScanHistory: OfflineScanHistory ? OfflineScanHistory : [] })
+                                        // await mapDispatchToProps({ OfflineScanHistory: [] })
+                                        await mapDispatchToProps({ user: res.data })
+                                        await mapDispatchToProps({ auth0Tokeninfo: Credentials })
+                                        await mapDispatchToProps({ auth0User: auth0user })
+                                        await mapDispatchToProps({ openFirstPage: resp?.data?.openingAPPNextPage })
+                                        GotoHome()
+                                    })
+                                    .catch((error) => {
+                                        setViewLoading(false)
+                                        console.log("UpdateResponseUrlGetMethodError=>", error)
+                                    })
+                            }
                         }
                         else {
                             Alert.alert('please contact administrator 113');

@@ -322,7 +322,7 @@ const ContactandHelp = ({ navigation }) => {
                             {
                               item.type !== "application/pdf" ?
                                 <Image
-                                  source={{ uri: Platform.OS === 'ios' ? item.sourceURL : item.path }}
+                                  source={{ uri: Platform.OS === 'ios' ? item.sourceURL ? item.sourceURL : item.path : item.path }}
                                   style={styles.dealImage}
                                 />
                                 : <Image

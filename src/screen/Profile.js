@@ -129,12 +129,17 @@ const Profile = ({ route, navigation }) => {
           <View style={styles.ColInput1}>
             <View style={{ width: '40%', }} >
               <View style={styles.Textbox1}>
-                <Image
-                  // source={require('../assets/Images/profile-2.jpg')}
-                  source={{ uri: contentUrl + user?.profilePicture }}
-                  style={styles.mainimg}
-                // onError={() => { require('../assets/Images/profile-2.jpg') }}
-                />
+                {user?.profilePicture ?
+                  <Image
+                    source={{ uri: contentUrl + user?.profilePicture }}
+                    style={styles.mainimg}
+                  />
+                  :
+                  <Image
+                    source={require('../assets/Images/profile-2.jpg')}
+                    style={styles.mainimg}
+                  />
+                }
               </View>
             </View>
             <View style={{ width: '50%', justifyContent: 'center' }}>

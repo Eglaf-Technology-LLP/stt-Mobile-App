@@ -43,21 +43,12 @@ export const SavedProductItem = props => {
     touchableRef,
     popoverAnchorRect,
   } = usePopover();
-  // const OnHeartClick = () => {
-  //   if (HeartActive === true) {
-  //     setHeartActive(false);
-  //   } else {
-  //     setHeartActive(true);
-  //   }
-  // };
-
   return (
     <View style={{ paddingRight: props.paddingRight, flex: mobileView ? 1 / 2 : 1 / 3, }}>
       <Pressable style={styles.dataripple} onPress={() => { onProductClick(item?.articleProductID, item?.qrCodeContent, item?.oldScanURL) }}>
         <View style={styles.similarSubBox}>
           {item.imagePath !== null && item.imagePath !== undefined && item.imagePath !== "" ?
             <Image
-              // source={item.image}
               source={{ uri: contentUrl + item.imagePath }}
               resizeMode="contain"
               style={styles.similarmainimg}
@@ -74,7 +65,6 @@ export const SavedProductItem = props => {
             {item?.categoryName}/{item?.subCategoryName}
           </Text>
           <View style={styles.remarkbox}>
-            {/* <Text style={styles.remarkTitle}>Remark Text</Text> */}
             <Text numberOfLines={3} style={styles.remarksubtitle}>{item.remarks}</Text>
           </View>
           <View style={styles.alarmicon}>
@@ -105,14 +95,6 @@ export const SavedProductItem = props => {
                 <Text style={styles.textfontsize}>Delete</Text>
               </TouchableOpacity>
             </View>
-            {/* <View>
-            <TouchableOpacity
-              onPress={() => { onAlarmClick(item?._id); closePopover(); }}
-              style={styles.alarm}>
-              <Ionicons name="alarm" size={19} color={Color.themeColor} />
-              <Text style={styles.textfontsize}>Alarm</Text>
-            </TouchableOpacity>
-          </View> */}
             {item?.isAlarmSet === true ?
               <View>
                 <TouchableOpacity
@@ -131,17 +113,6 @@ export const SavedProductItem = props => {
                 </TouchableOpacity>
               </View>}
           </Popover>
-          {/* <View style={styles.hearticon}>
-          {item.isMyWishList === false ? (
-            <TouchableOpacity onPress={() => { OnHeartClick(item) }}>
-              <AntDesign name="hearto" size={20} color={Color.pink} />
-            </TouchableOpacity>
-          ) : (
-            <TouchableOpacity onPress={() => { OnHeartClick(item) }}>
-              <AntDesign name="heart" size={20} color={Color.pink} />
-            </TouchableOpacity>
-          )}
-        </View> */}
         </View>
       </Pressable>
     </View>
@@ -159,9 +130,9 @@ export const MyStuffItem = props => {
     popoverAnchorRect,
   } = usePopover();
   let FullPath = `${contentUrl + item.articlePics}`;
+  console.log("item.articlePics===>", item.articlePics)
   return (
     <View style={{ paddingRight: props.paddingRight, flex: mobileView ? 1 / 2 : 1 / 3, }}>
-
       <View style={styles.dataripple}>
         <View style={styles.similarSubBox}>
           {(item.articlePics !== null && item.articlePics !== "" && item.articlePics !== undefined) ? (
@@ -171,10 +142,6 @@ export const MyStuffItem = props => {
                   source={{ uri: FullPath }}
                   resizeMode="contain"
                   style={styles.similarmainimg}
-                  onError={(e) => {
-                    e.target.onerror = null
-                    e.target.src = '../assets/Images/noproduct.jpg'
-                  }}
                 />
               </View>
             </Ripple>
@@ -199,20 +166,6 @@ export const MyStuffItem = props => {
           <View style={styles.remarkbox}>
             <Text numberOfLines={3} ellipsizeMode='tail' style={styles.remarksubtitle}>{item.remarks}</Text>
           </View>
-
-          {/* <View style={styles.hearticon}>
-          {item.isMyWishList === false ? (
-            <TouchableOpacity onPress={(e) => { OnHeartClickMyStuffItem(item) }}>
-              <AntDesign name="hearto" size={20} color={Color.pink} />
-            </TouchableOpacity>
-          ) : (
-            <TouchableOpacity onPress={(e) => { OnHeartClickMyStuffItem(item) }}>
-              <AntDesign name="heart" size={20} color={Color.pink} />
-            </TouchableOpacity>
-          )}
-        </View> */}
-
-
         </View>
         <View style={styles.alarmicon}>
           <TouchableOpacity
@@ -265,7 +218,6 @@ export const MyStuffItem = props => {
     </View>
   );
 };
-
 export const MyReminderItem = props => {
   const { item, onPressEdit, onPressRemove, onAlarmClick, onPressImage } = props;
   console.log('PraveenReminderItem', item)

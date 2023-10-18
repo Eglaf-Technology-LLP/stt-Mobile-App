@@ -109,7 +109,7 @@ const MainCategory = ({ route }) => {
     marginHorizontal: 30,
     borderRadius: 10,
     width: mobileView ? '90%' : 400,
-    alignSelf:'center',
+    alignSelf: 'center',
   };
   const handellsubcategory = (item) => {
     console.log("Item=>", item)
@@ -408,10 +408,6 @@ const MainCategory = ({ route }) => {
                     navigation.push('AddMyReminders', { Productid, CItem, Subitem });
                   }}
                   onEditClick={(ProductId, Content, ScanURL) => { OnClickMyStuff_Edit(ProductId, Content, ScanURL) }}
-                  // OnHeartClick={
-                  //   OnHeartClickMyStuffItem
-                  // }
-                  // onDeleteClick={(ProductID) => DeleteMyStuff(ProductID)}
                   onDeleteClick={(Items) => showModalDelete(Items)}
                 />
               )}

@@ -24,6 +24,7 @@ import { contentUrl } from '../../config';
 const DrawerContent = ({ props, route, }) => {
   const navigation = useNavigation();
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
+  console.log('User;lfjdog===>', user)
   // const {CItem , Subitem} = props;
   // const {CItem , Subitem} = null;
   const [CItem, setCItem] = useState(null)

@@ -84,14 +84,14 @@ export const ProductItem = props => {
             />
           </View>
           <Text style={styles.similarItemText}>{item.relatedproductName}</Text>
-          <View style={styles.OldPriceTag}>
+          {/* <View style={styles.OldPriceTag}>
             {item.relatedproductSellPrice !== 0 ?
               <>
                 <Text style={styles.OldPrice}>{item.relatedproductRegularPrice ? item.relatedproductRegularPrice : ""} {item.currencySymbol ? item.currencySymbol : ""}</Text>
                 <Text style={styles.similarItemPrice}>{item.relatedproductSellPrice ? item.relatedproductSellPrice : ""} {item.currencySymbol ? item.currencySymbol : ""}</Text>
               </>
               : <Text style={styles.similarItemPrice}>{item.relatedproductRegularPrice ? item.relatedproductRegularPrice : ""} {item.currencySymbol ? item.currencySymbol : ""}</Text>}
-          </View>
+          </View> */}
           {/* <Text style={styles.similarItemDiscount}>{item.Discount} Off</Text> */}
         </View>
       </View>

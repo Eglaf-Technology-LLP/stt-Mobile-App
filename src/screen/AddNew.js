@@ -369,6 +369,7 @@ const AddNew = ({ route }) => {
         let TempData = []
         let StuffFileUploadImageTemp = [...StuffFileUploadImage];
         if (status != 'error') {
+            // console.log('setDataPressFileUploadImage===>',data)
             if (StuffFileUploadImageTemp.length > 0) {
                 setStuffImageError('')
                 for (let index = 0; index < StuffFileUploadImageTemp.length; index++) {
@@ -381,6 +382,9 @@ const AddNew = ({ route }) => {
                     TempData.push(data[index]);
                 }
             }
+        }
+        else {
+            console.log('setDataPressFileUploadImage===>')
         }
         setStuffFileUploadImage(TempData);
     };
@@ -402,22 +406,39 @@ const AddNew = ({ route }) => {
         });
 
     }
+    const base64File = async url => {
+        const data = await fetch(url);
+        const blob = await data.blob();
+        return new Promise(resolve => {
+            const reader = new FileReader();
+            reader.readAsDataURL(blob);
+            reader.onloadend = () => {
+                const base64data = reader.result;
+                resolve(base64data);
+            };
+        });
+    };
     const choosePdfFileFromLibrary = async () => {
+        let StuffFileTemp = [];
         try {
             const file = await DocumentPicker.pickMultiple({
                 type: [DocumentPicker.types.pdf, DocumentPicker.types.images],
                 copyTo: 'documentDirectory',
                 allowMultiSelection: true
             });
+            console.log('PraveenUpadhyayFiles,file', file)
             if (file.length > 0) {
-                let StuffFileTemp = [];
+
                 for (let index = 0; index < file.length; index++) {
                     const element = file[index];
                     console.log("Element===>", element)
-                    const bitvalue = await RNFS.readFile(element.uri, "base64");
+                    //   const bitvalue = await RNFS.readFile(element.uri, "base64");
+                    let bitvalue = await base64File(element.uri)
+                    console.log("Element==bitvalue=sjdhf>", bitvalue)
+                    let base64bitValue = bitvalue?.split(",")
                     let dataModel = {
                         type: element.type,
-                        data: bitvalue,
+                        data: base64bitValue[1],
                         uri: element.uri,
                         path: element.fileCopyUri,
                         size: element.size
@@ -428,6 +449,8 @@ const AddNew = ({ route }) => {
             }
 
         } catch (error) {
+            console.log('PrVEENUPADHYAY====>PDFERROR', error)
+            // setDataPressFileUploadImage("image", StuffFileTemp);
             if (DocumentPicker.isCancel(error)) {
             } else {
             }
@@ -1136,7 +1159,7 @@ const AddNew = ({ route }) => {
                                                                 />
                                                                 : <Image
                                                                     resizeMode='contain'
-                                                                    source={{ uri: Platform.OS === 'ios' ? item ? item.sourceURL : item.path : item.path }}
+                                                                    source={{ uri: Platform.OS === 'ios' ? item.sourceURL ? item.sourceURL : item.path : item.path }}
                                                                     style={styles.dealImage}
                                                                 />
                                                             }

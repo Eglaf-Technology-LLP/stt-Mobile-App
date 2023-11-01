@@ -392,8 +392,8 @@ const DrawerContent = ({ props, route, }) => {
 
           <List.Section>
             <List.Item
-              title="LogOut"
-              left={props => <List.Icon {...props} icon="file-document-edit-outline" />}
+              title="Logout"
+              left={props => <List.Icon {...props} icon="logout" />}
 
               onPress={() => {
                 // navigation.closeDrawer();

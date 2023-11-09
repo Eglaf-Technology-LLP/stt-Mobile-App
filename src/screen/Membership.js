@@ -509,12 +509,11 @@ const Membership = () => {
             <></>
           )} */}
 
-          <View style={styles.planetitlebtn}>
-            <Text style={styles.planetitlebtntext}>Choose your plan</Text>
-          </View>
+          {/* <View style={styles.planetitlebtn}>
+            <Text style={styles.planetitlebtntext}></Text>
+          </View> */}
           <View style={styles.benefitsrightcontainer}>
             <Text style={[styles.benefitstitle1]}>
-              {/* {"Visit on qrcode-stt.com to choose your desired package from the pricing section"} */}
               Please visit qrcode-stt.com to manage youre subscription.
             </Text>
           </View>

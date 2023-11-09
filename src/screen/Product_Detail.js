@@ -38,6 +38,7 @@ import Modal from 'react-native-modal';
 import { List, Surface, Card } from 'react-native-paper';
 import MainTabScreen from '../appnavigation/MainTabScreen';
 import { Height } from '../components/Height';
+import RenderHtml from 'react-native-render-html';
 import RNFS from 'react-native-fs';
 // Styles
 import MainStyle from '../Style/Styles';
@@ -72,8 +73,7 @@ import { onLoad } from 'deprecated-react-native-prop-types/DeprecatedImagePropTy
 
 
 const Product_Detail = ({ navigation, route }) => {
-
-  const { width: contentWidth } = useWindowDimensions();
+  const { width } = useWindowDimensions();
   const [copiedText, setCopiedText] = useState('')
   const [ProductID, setProductID] = useState(route.params?.ProductID);
   console.log("setProductID=>", ProductID)
@@ -100,7 +100,7 @@ const Product_Detail = ({ navigation, route }) => {
   const [viewLoading, setViewLoading] = useState(false);
   const [Wishlist, setWishlist] = useState('');
   const [ProductDetails, setProductDetails] = useState(null);
-  console.log("setProductDetails===>", ProductDetails?.userDetail?.isPublishedLogo)
+  console.log("setProductDetails===>", ProductDetails?.shortDescription)
   const [sellPrice, setsellPrice] = useState(0);
   const [regullerPrice, setregullerPrice] = useState(0);
   const [aarticleProductSegment, setaarticleProductSegment] = useState([]);

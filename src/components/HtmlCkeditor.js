@@ -3,9 +3,13 @@ import React, { useState, useEffect } from 'react';
 import { Dimensions, Linking, Platform, useWindowDimensions } from 'react-native';
 import AutoHeightWebView from 'react-native-autoheight-webview';
 import RenderHtml from 'react-native-render-html';
+import WebView from 'react-native-webview'
 
 export const Html = props => {
   // console.log(props.htmlData, 'props===>dfsg')
+  const webViewProps = {
+    originWhitelist: "*"
+  };
   const { width } = useWindowDimensions();
   const HTML = htmldata => {
     let html1 = `<!DOCTYPE html>\n
@@ -28,9 +32,37 @@ export const Html = props => {
           display: block;
           box-sizing: border-box;
         }
-        
+        .ckeditor-text-new .image.image_resized img {
+          width: 100%;
+      }
+      ckeditor-text-new .image img {
+        display: block;
+        margin: 0 auto;
+        max-width: 100%;
+        min-width: 100%;
+    }
+    .ckeditor-text-new .image-style-align-left {
+      float: left;
+      margin-right: var(--ck-image-style-spacing);
+  }
+  .ckeditor-text-new .image.image_resized {
+    max-width: 100%;
+    display: block;
+    box-sizing: border-box;
+}
+    ckeditor-text-new .image-style-align-left, .ckeditor-text-new .image-style-align-right {
+  clear: none;
+}
+.ckeditor-text-new .image {
+  display: table;
+  clear: both;
+  text-align: center;
+  margin: 0.9em auto;
+  min-width: 50px;
+}
        .image.image_resized img {
           width: 100%;
+          object-fit: contain;
         }
       .image.image_resized>figcaption {
           display: block;
@@ -62,8 +94,7 @@ export const Html = props => {
     margin-top: 10px;
     margin-bottom: 10px;
   }
-  
-  .image-inline.image-style-align-left {
+.image-inline.image-style-align-left {
     margin-right: 0px  ;
   }
   .table {
@@ -178,8 +209,14 @@ export const Html = props => {
     />
 
     // <RenderHtml
-    //   contentWidth={Dimensions.get('window').width - 15}
+    //   contentWidth={width - 15}
     //   source={{ html: `${props.htmlData}` }}
+    // defaultWebViewProps={webViewProps}
+    // />
+    // <RenderHtml
+    //   source={{ html: props.htmlData }}
+    //   contentWidth={Dimensions.get('window') - 15}
+    //   WebView={WebView}
     //   defaultWebViewProps={webViewProps}
     // />
   );

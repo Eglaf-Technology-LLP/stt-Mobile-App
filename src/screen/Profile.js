@@ -136,7 +136,8 @@ const Profile = ({ route, navigation }) => {
                   />
                   :
                   <Image
-                    source={require('../assets/Images/profile-2.jpg')}
+                    // source={require('../assets/Images/profile-2.jpg')}
+                    source={require('../assets/Images/Profile.png')}
                     style={styles.mainimg}
                   />
                 }

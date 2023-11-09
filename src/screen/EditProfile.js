@@ -52,6 +52,7 @@ const EditProfile = ({ route, navigation }) => {
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const dispatch = useDispatch();
   const [visible, setVisible] = useState(false);
+  console.log("user?.profilePicture", user?.profilePicture)
   const [ProfileImage, setProfileImage] = useState(user?.profilePicture);
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
   const [value, setValue] = useState(user?.gender);
@@ -310,15 +311,22 @@ const EditProfile = ({ route, navigation }) => {
                 source={require('../assets/Images/profile-2.jpg')}
                 style={styles.mainimg}
               /> */}
-                {ProfileImage?.data === null || ProfileImage?.data === undefined || ProfileImage?.data === "" ?
-                  <Image
-                    source={{ uri: contentUrl + ProfileImage }}
+
+                {
+                  !ProfileImage ? <Image
+                    source={require('../assets/Images/Profile.png')}
                     style={styles.mainimg}
                   />
-                  : <Image
-                    source={{ uri: Platform.OS === 'ios' ? ProfileImage.sourceURL ? ProfileImage.sourceURL : ProfileImage.path : ProfileImage.path }}
-                    style={styles.mainimg}
-                  />
+                    :
+                    ProfileImage?.data === null || ProfileImage?.data === undefined || ProfileImage?.data === "" ?
+                      <Image
+                        source={{ uri: contentUrl + ProfileImage }}
+                        style={styles.mainimg}
+                      />
+                      : <Image
+                        source={{ uri: Platform.OS === 'ios' ? ProfileImage.sourceURL ? ProfileImage.sourceURL : ProfileImage.path : ProfileImage.path }}
+                        style={styles.mainimg}
+                      />
                 }
                 <TouchableOpacity onPress={toggle} style={styles.iconcontainer}>
                   <Ionicons name="camera" size={21} color={Color.white} />

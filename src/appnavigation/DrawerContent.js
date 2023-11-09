@@ -60,11 +60,26 @@ const DrawerContent = ({ props, route, }) => {
       <DrawerContentScrollView {...props}>
         <View style={styles.drawerContent}>
           <View style={styles.userInfoSection}>
-            <Avatar.Image
+            {/* <Avatar.Image
               size={50}
               // source={require('../assets/Images/profile-1.jpg')}
               source={{ uri: contentUrl + user?.profilePicture }}
-            />
+            /> */}
+            {
+              user?.profilePicture ?
+                <Avatar.Image
+                  size={50}
+                  // source={require('../assets/Images/profile-1.jpg')}
+                  source={{ uri: contentUrl + user?.profilePicture }}
+                />
+                : <Avatar.Image
+                  size={50}
+                  // source={require('../assets/Images/profile-1.jpg')}
+                  source={require('../assets/Images/Profile.png')}
+                />
+
+            }
+
             <View style={styles.rightSectionProfile}>
               <Title numberOfLines={1}>{user?.name}{user?.lastName}</Title>
               <Caption numberOfLines={1}>{user?.email}</Caption>

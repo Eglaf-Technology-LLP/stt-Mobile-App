@@ -37,6 +37,7 @@ import {
   getAllPackageListWithActivePackage
 } from '../app/Api/PackagesApi/api';
 import { Switch } from 'react-native-paper';
+import { PlatformPayButton, isPlatformPaySupported, PlatformPay, confirmPlatformPayPayment } from '@stripe/stripe-react-native';
 
 const Membership = () => {
   const navigation = useNavigation();
@@ -54,7 +55,6 @@ const Membership = () => {
   const [endDate, setendDate] = useState(
     new Date().setMonth(new Date().getMonth() + 1),
   );
-  console.log('setendDate===>', new Date(endDate));
   const [MonthCount, setMonthCount] = useState(1);
   //box Color
   const firstboxColor = '#0573be';
@@ -92,6 +92,62 @@ const Membership = () => {
       updatedDate: "1900-07-03T09:45:27.649Z"
     }
   ])
+  const [isApplePaySupported, setIsApplePaySupported] = useState(true);
+
+  useEffect(() => {
+    (async function () {
+      setIsApplePaySupported(await isPlatformPaySupported());
+      console.log("isPlatformPaySupported==>", isApplePaySupported)
+    })();
+  }, [isPlatformPaySupported]);
+  const pay = async () => {
+    const clientSecret = await fetchPaymentIntentClientSecret()
+    const { error } = await confirmPlatformPayPayment(
+      clientSecret,
+      {
+        applePay: {
+          cartItems: [
+            {
+              label: 'Example item name',
+              amount: '14.00',
+              paymentType: PlatformPay.PaymentType.Immediate,
+            },
+            {
+              label: 'Total',
+              amount: '12.75',
+              paymentType: PlatformPay.PaymentType.Immediate,
+            },
+          ],
+          merchantCountryCode: 'US',
+          currencyCode: 'USD',
+          requiredShippingAddressFields: [
+            PlatformPay.ContactField.PostalAddress,
+          ],
+          requiredBillingContactFields: [PlatformPay.ContactField.PhoneNumber],
+        },
+      }
+    );
+    if (error) {
+      // handle error
+    } else {
+      Alert.alert('Success', 'Check the logs for payment intent details.');
+      console.log(JSON.stringify(paymentIntent, null, 2));
+    }
+  };
+  const fetchPaymentIntentClientSecret = async () => {
+    const response = await fetch(`${API_URL}/create-payment-intent`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        some: 'value',
+      }),
+    });
+    const { clientSecret } = await response.json();
+
+    return clientSecret;
+  };
   const onchangeCurrency = (eitem) => {
     let SelectpackageCurrencyTemp = [...SelectpackageCurrency];
     SelectpackageCurrencyTemp.map((item) => {
@@ -115,6 +171,20 @@ const Membership = () => {
       {/* <View style={styles.header}>
         <Text style={styles.headertext}>Google Play</Text>
       </View> */}
+      <View>
+        {isApplePaySupported && (
+          <PlatformPayButton
+            onPress={pay}
+            type={PlatformPay.ButtonType.Order}
+            appearance={PlatformPay.ButtonStyle.Black}
+            borderRadius={4}
+            style={{
+              width: '100%',
+              height: 50,
+            }}
+          />
+        )}
+      </View>
       <View style={{ padding: 15, }}>
         <View style={styles.benefitscontainer}>
           <View style={styles.benefitsleftcontainer}>

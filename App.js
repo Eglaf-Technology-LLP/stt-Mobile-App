@@ -43,6 +43,7 @@ import { PersistGate } from 'redux-persist/es/integration/react';
 import configureStore from './src/redux/store';
 import 'react-native-gesture-handler';
 import messaging from "@react-native-firebase/messaging";
+import { StripeProvider } from '@stripe/stripe-react-native';
 const { persistor, store } = configureStore();
 
 const app = () => {
@@ -75,19 +76,26 @@ const app = () => {
       if (FCMToken === null || FCMToken === "" || FCMToken === undefined) {
         getFCMToken();
       }
-      if(Platform.OS==='android'){
-      requestNotificationPermission();
+      if (Platform.OS === 'android') {
+        requestNotificationPermission();
       }
     }
     GetFcm();
   }, []);
   // praveen416@googleMapIsInstalled.com
   return (
-    <Provider store={store}>
-      <PersistGate persistor={persistor}>
-        <Navigation />
-      </PersistGate>
-    </Provider>
+
+    <StripeProvider
+      publishableKey="pk_test_51BTUDGJAJfZb9HEBwDg86TN1KNprHjkfipXmEDMb0gSCassK5T3ZfxsAbcgKVmAIXF7oZ6ItlZZbXO6idTHE67IM007EwQ4uN3"
+      merchantIdentifier="merchant.com.scantotellv1"
+    >
+      <Provider store={store}>
+        <PersistGate persistor={persistor}>
+          <Navigation />
+        </PersistGate>
+
+      </Provider>
+    </StripeProvider>
     // <Auth0Provider domain={"dev-3yjin90z.us.auth0.com"} clientId={"Mrv3Wd6tmEnvpkBOxyg8kYfpygFJh3EG"}>
     // <Provider store={store}>
     //   <PersistGate persistor={persistor}>

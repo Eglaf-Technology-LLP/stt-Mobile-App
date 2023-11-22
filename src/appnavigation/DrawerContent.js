@@ -86,7 +86,7 @@ const DrawerContent = ({ props, route, }) => {
             </View>
           </View>
           <Divider />
-          {/* <List.Section style={styles.ml10}>
+          <List.Section style={styles.ml10}>
             <List.Item
               title="Membership"
               titleStyle={styles.NewTitle}
@@ -101,8 +101,8 @@ const DrawerContent = ({ props, route, }) => {
                 navigation.push('Membership');
               }}
             />
-          </List.Section> */}
-          {/* <Divider /> */}
+          </List.Section>
+          <Divider />
           <List.Section style={styles.ml10}>
             <List.Item
               title="My Home"

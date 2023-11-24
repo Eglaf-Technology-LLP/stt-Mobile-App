@@ -135,15 +135,17 @@ const Membership = () => {
     }
   };
   const fetchPaymentIntentClientSecret = async () => {
-    const response = await fetch(`${API_URL}/create-payment-intent`, {
-      method: 'POST',
+    console.log('flkjdskjghdifjsodhs')
+    const response = await fetch(`https://fe15-2402-a00-404-2f26-585a-71a2-caf9-693e.ngrok-free.app/api/create-checkout-session/CreateIntentCreate`, {
+      method: 'GET',
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({
-        some: 'value',
-      }),
+      // body: JSON.stringify({
+      //   some: 'value',
+      // }),
     });
+    console.log('response====>', response)
     const { clientSecret } = await response.json();
 
     return clientSecret;
@@ -171,20 +173,6 @@ const Membership = () => {
       {/* <View style={styles.header}>
         <Text style={styles.headertext}>Google Play</Text>
       </View> */}
-      <View>
-        {isApplePaySupported && (
-          <PlatformPayButton
-            onPress={pay}
-            type={PlatformPay.ButtonType.Order}
-            appearance={PlatformPay.ButtonStyle.Black}
-            borderRadius={4}
-            style={{
-              width: '100%',
-              height: 50,
-            }}
-          />
-        )}
-      </View>
       <View style={{ padding: 15, }}>
         <View style={styles.benefitscontainer}>
           <View style={styles.benefitsleftcontainer}>
@@ -328,7 +316,6 @@ const Membership = () => {
     });
     return unsubscribe;
   }, []);
-
   const GetPackageList = async (ismonthly) => {
     console.log('ismonthly===', ismonthly);
     setpackageListData([])
@@ -336,7 +323,7 @@ const Membership = () => {
       setViewLoading(true);
       getAllPackageListWithActivePackage(user?.id, auth0Tokeninfo?.accessToken, ismonthly)
         .then(responce => {
-          console.log('PackageListResponce===269', responce?.data);
+          // console.log('PackageListResponce===269', responce?.data);
           if (
             responce?.data !== null &&
             responce?.data !== undefined &&
@@ -355,7 +342,7 @@ const Membership = () => {
             let finalData = CoustoPacasgeFinal?.sort((a, b) => a?.updatedDate.localeCompare(b?.updatedDate))
             setpackageListData(finalData);
             setViewLoading(false);
-            console.log('PackageListResponce===', responce?.data);
+            // console.log('PackageListResponce===', responce?.data);
           } else {
             setpackageListData([])
             setViewLoading(false);
@@ -367,12 +354,11 @@ const Membership = () => {
         });
     }
   };
-
   const getUsrLoginPackageDetail = async () => {
     setPackageDetailViewLoading(true);
     getUserPackages(user?.id, auth0Tokeninfo?.accessToken)
       .then(responce => {
-        console.log('PackageListResponce===', responce?.data);
+        console.log('', responce?.data);
         if (
           responce?.data !== null &&
           responce?.data !== undefined &&
@@ -447,7 +433,6 @@ const Membership = () => {
     //   return 'N/A';
     // }
   };
-
   // const createTwoButtonAlert = () =>
   //   Alert.alert('Alert Title', 'Are you sure you want to cancel the plan?', [
   //     {
@@ -484,8 +469,6 @@ const Membership = () => {
         console.log('PackageListErrorfeg', err);
       });
   };
-
-
   const hideModal = () => setCancelvisible(false);
   const containerStyle = {
     backgroundColor: 'white',
@@ -516,6 +499,20 @@ const Membership = () => {
                 style={styles.planvectorimage}
               />
             </View>
+          </View>
+          <View>
+            {/* {isApplePaySupported && ( */}
+            <PlatformPayButton
+              onPress={pay}
+              type={PlatformPay.ButtonType.Order}
+              appearance={PlatformPay.ButtonStyle.Black}
+              borderRadius={4}
+              style={{
+                width: '100%',
+                height: 50,
+              }}
+            />
+            {/* )} */}
           </View>
           <View style={styles.benefitscontainer}>
             <View style={styles.benefitsleftcontainer}>

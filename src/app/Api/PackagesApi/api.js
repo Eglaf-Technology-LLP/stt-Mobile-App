@@ -1,5 +1,5 @@
 import Axios from 'axios';
-import {baseURL} from '../../../../config';
+import { baseURL } from '../../../../config';
 import {
   CheckStorage,
   CheckArticleProductSavingCount,
@@ -63,7 +63,7 @@ export const getAllPackages = async (userID, Token) => {
   }
 };
 
-export const getAllPackageListWithActivePackage = async (userID, Token , ismonthly) => {
+export const getAllPackageListWithActivePackage = async (userID, Token, ismonthly) => {
   var url = baseURL + GetAllPackageListWithActivePackage + ismonthly;
   console.log('StorageApiurl==>', url);
   const config = {
@@ -151,3 +151,23 @@ export const userPackagescancel = async (userID, Token) => {
     throw e.response;
   }
 };
+
+
+export const GetWebViewurl = async (body) => {
+  // var url = baseURL + AddPackages;
+  var url = `https://29a5-2402-a00-404-2f26-f80f-e93b-57f6-8d50.ngrok-free.app/api/create-checkout-session/Create`;
+  const config = {
+    headers: {
+      'Content-Type': 'application/json',
+      // userCompanyID: userID,
+      // Authorization: 'Bearer ' + Token,
+    },
+  };
+  try {
+    const res = await Axios.post(url, body, config);
+    return res;
+  } catch (e) {
+    throw e.response;
+  }
+};
+

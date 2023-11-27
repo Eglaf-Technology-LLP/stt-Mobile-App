@@ -86,7 +86,7 @@ const app = () => {
   return (
 
     <StripeProvider
-      publishableKey="pk_test_51BTUDGJAJfZb9HEBwDg86TN1KNprHjkfipXmEDMb0gSCassK5T3ZfxsAbcgKVmAIXF7oZ6ItlZZbXO6idTHE67IM007EwQ4uN3"
+      publishableKey="pk_test_51NJTNAFMYmPu5aEaC4Ku5Jrq78Wmni0GfKkCRPkD1lIULIRekytydBiXcNGJ6mzi2MWyMNmj72XF95Z4Dj0f2Fim00G9QF2uuc"
       merchantIdentifier="merchant.com.scantotellv1"
     >
       <Provider store={store}>

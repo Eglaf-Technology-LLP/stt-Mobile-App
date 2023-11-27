@@ -12,6 +12,8 @@ import {
   ToastAndroid,
   Pressable,
   Linking,
+  Alert,
+  Platform,
 } from 'react-native';
 import { Checkbox } from 'react-native-paper';
 import Toast from 'react-native-root-toast';
@@ -34,10 +36,18 @@ import {
   addPackages,
   getUserPackages,
   userPackagescancel,
-  getAllPackageListWithActivePackage
+  getAllPackageListWithActivePackage,
+  GetWebViewurl
 } from '../app/Api/PackagesApi/api';
 import { Switch } from 'react-native-paper';
-import { PlatformPayButton, isPlatformPaySupported, PlatformPay, confirmPlatformPayPayment } from '@stripe/stripe-react-native';
+import UserWebView from '../components/webview';
+import {
+  PlatformPayButton,
+  isPlatformPaySupported,
+  PlatformPay,
+  confirmPlatformPayPayment,
+  createPlatformPayPaymentMethod
+} from '@stripe/stripe-react-native';
 
 const Membership = () => {
   const navigation = useNavigation();
@@ -71,6 +81,7 @@ const Membership = () => {
   const useRefSelectpackage = useRef(null);
   const [SelectpackageCurrency, setSelectpcakageCurrency] = useState([]);
   const [autorenewal, setautorenewal] = useState(true);
+  const [supportedURL, setsupportedURL] = React.useState('');
   const [CoustoPacasge, setCoustoPacasge] = useState([
     {
       packageName: 'Customised Mobile',
@@ -100,55 +111,83 @@ const Membership = () => {
       console.log("isPlatformPaySupported==>", isApplePaySupported)
     })();
   }, [isPlatformPaySupported]);
-  const pay = async () => {
-    const clientSecret = await fetchPaymentIntentClientSecret()
-    const { error } = await confirmPlatformPayPayment(
-      clientSecret,
-      {
-        applePay: {
-          cartItems: [
-            {
-              label: 'Example item name',
-              amount: '14.00',
-              paymentType: PlatformPay.PaymentType.Immediate,
+
+  const pay = async (clientSecret) => {
+    // const clientSecret = await fetchPaymentIntentClientSecret()
+    console.log('clientSecret===>', clientSecret)
+    if (clientSecret) {
+      const { error } = await confirmPlatformPayPayment(
+        clientSecret,
+        Platform.OS === 'ios' ?
+          {
+            applePay: {
+              cartItems: [
+                {
+                  label: 'Scan To Tell',
+                  amount: '14.00',
+                  paymentType: PlatformPay.PaymentType.Immediate,
+                },
+                {
+                  label: 'Total',
+                  amount: '12.75',
+                  paymentType: PlatformPay.PaymentType.Immediate,
+                },
+              ],
+              merchantCountryCode: 'UK',
+              currencyCode: 'GBP',
+              requiredShippingAddressFields: [
+                PlatformPay.ContactField.PostalAddress,
+              ],
+              requiredBillingContactFields: [PlatformPay.ContactField.PhoneNumber],
             },
-            {
-              label: 'Total',
-              amount: '12.75',
-              paymentType: PlatformPay.PaymentType.Immediate,
+          }
+          :
+          {
+            googlePay: {
+              testEnv: true,
+              merchantName: 'Scan To Tell',
+              merchantCountryCode: 'UK',
+              currencyCode: 'GBP',
+              billingAddressConfig: {
+                format: PlatformPay.BillingAddressFormat.Full,
+                isPhoneNumberRequired: false,
+                isRequired: false,
+              },
             },
-          ],
-          merchantCountryCode: 'US',
-          currencyCode: 'USD',
-          requiredShippingAddressFields: [
-            PlatformPay.ContactField.PostalAddress,
-          ],
-          requiredBillingContactFields: [PlatformPay.ContactField.PhoneNumber],
-        },
+          }
+      );
+      if (error) {
+        console.log('error===>', error)
+        Alert.alert(error.code, error.message);
+        return;
+      } else {
+        Alert.alert('Success', 'Check the logs for payment intent details.');
+        console.log(JSON.stringify(paymentIntent, null, 2));
       }
-    );
-    if (error) {
-      // handle error
-    } else {
-      Alert.alert('Success', 'Check the logs for payment intent details.');
-      console.log(JSON.stringify(paymentIntent, null, 2));
     }
   };
   const fetchPaymentIntentClientSecret = async () => {
     console.log('flkjdskjghdifjsodhs')
-    const response = await fetch(`https://fe15-2402-a00-404-2f26-585a-71a2-caf9-693e.ngrok-free.app/api/create-checkout-session/CreateIntentCreate`, {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      // body: JSON.stringify({
-      //   some: 'value',
-      // }),
-    });
-    console.log('response====>', response)
-    const { clientSecret } = await response.json();
+    return fetch(`https://29a5-2402-a00-404-2f26-f80f-e93b-57f6-8d50.ngrok-free.app/api/create-checkout-session/CreateIntentCreate`,
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }
+    )
+      .then((response) => {
+        if (response.ok) {
+          return response.json();
+        }
+        throw new Error("Something went wrong");
+      })
+      .then((resp1) => {
+        console.log('resp1===>', resp1)
+        // clientSecret = resp1?.message
+        pay(resp1?.message)
+      });
 
-    return clientSecret;
   };
   const onchangeCurrency = (eitem) => {
     let SelectpackageCurrencyTemp = [...SelectpackageCurrency];
@@ -308,11 +347,12 @@ const Membership = () => {
     // setrenderItemdata({});
     // GetPackageList(selectionismonthly);
     // getUsrLoginPackageDetail();
+    // getProvider()
     const unsubscribe = navigation.addListener('focus', () => {
-      GetPackageList(selectionismonthly);
+      // GetPackageList(selectionismonthly);
       // getUsrLoginPackageDetail();
-      sheetRef.current.snapTo(0);
-      setrenderItemdata({});
+      // sheetRef.current.snapTo(0);
+      // setrenderItemdata({});
     });
     return unsubscribe;
   }, []);
@@ -478,88 +518,119 @@ const Membership = () => {
     width: mobileView ? '90%' : 400,
     alignSelf: 'center',
   };
+  const getProvider = async access_token => {
+    let data = {
+      UserID: "6502a7364e53def99617f7e9",
+      PackageID: "650063350141d71055366365",
+      PackagePriceID: "650063360141d71055366367",
+      Isautorenewal: false
+    }
+    GetWebViewurl(data)
+      .then((res) => {
+        console.log('kfjdsfdhg===>', res?.data)
+        setsupportedURL(res?.data?.responseUrl)
+      })
+  }
+  const _onSuccess = () => {
+    console.log("_onSuccess");
+    setsupportedURL('');
+    // navigation.navigate('ChooseyourBank');
+  }
+  const _onFailure = () => {
+    setsupportedURL('');
+    // navigation.navigate('ChooseyourBank');
+    console.log("_onFailure");
+  }
   return (
-    <SafeAreaView style={styles.safeAreaView}>
-      <Loader
-        visible={viewLoading || PackageDetailViewLoading || CencelViewLoading}
-      />
-      <ScrollView style={{ flex: 1 }}>
-        <View style={styles.contantcontainer}>
-          <View style={styles.mainoplancontainer}>
-            <View style={styles.planeleftcontainet}>
-              <Text style={styles.title}>Get</Text>
-              <Text style={[styles.title, { color: '#0573be' }]}>
-                Scan to Tell
-              </Text>
-              <Text style={styles.title}>PREMIUM</Text>
-            </View>
-            <View style={styles.planerightcontainet}>
-              <Image
-                source={require('../assets/Images/plan.jpg')}
-                style={styles.planvectorimage}
-              />
-            </View>
-          </View>
-          <View>
-            {/* {isApplePaySupported && ( */}
-            <PlatformPayButton
-              onPress={pay}
-              type={PlatformPay.ButtonType.Order}
-              appearance={PlatformPay.ButtonStyle.Black}
-              borderRadius={4}
-              style={{
-                width: '100%',
-                height: 50,
-              }}
+    <>
+      {
+        supportedURL ?
+          <UserWebView url={supportedURL}
+            onSuccess={() => { _onSuccess() }}
+            onFailure={() => { _onFailure() }}
+          ></UserWebView>
+          :
+          <SafeAreaView style={styles.safeAreaView}>
+            <Loader
+              visible={viewLoading || PackageDetailViewLoading || CencelViewLoading}
             />
-            {/* )} */}
-          </View>
-          <View style={styles.benefitscontainer}>
-            <View style={styles.benefitsleftcontainer}>
-              <Image
-                source={require('../assets/Images/ads.png')}
-                style={styles.benefitsimgs}
-              />
-            </View>
-            <View style={styles.benefitsrightcontainer}>
-              <Text style={styles.benefitstitle}>Remove Adds</Text>
-              <Text style={[styles.simpletext]}>
-                Use STT flawlessly without any adds pop up
-              </Text>
-            </View>
-          </View>
-          <View style={styles.benefitscontainer}>
-            <View style={styles.benefitsleftcontainer}>
-              <Image
-                source={require('../assets/Images/storage.png')}
-                style={styles.benefitsimgs}
-              />
-            </View>
-            <View style={styles.benefitsrightcontainer}>
-              <Text style={styles.benefitstitle}>Personalized Storage</Text>
-              <Text style={[styles.simpletext]}>
-                {/* Give your personal space in cloud storage and save your stuff
+            <ScrollView style={{ flex: 1 }}>
+              <View style={styles.contantcontainer}>
+                <View style={styles.mainoplancontainer}>
+                  <View style={styles.planeleftcontainet}>
+                    <Text style={styles.title}>Get</Text>
+                    <Text style={[styles.title, { color: '#0573be' }]}>
+                      Scan to Tell
+                    </Text>
+                    <Text style={styles.title}>PREMIUM</Text>
+                  </View>
+                  <View style={styles.planerightcontainet}>
+                    <Image
+                      source={require('../assets/Images/plan.jpg')}
+                      style={styles.planvectorimage}
+                    />
+                  </View>
+                </View>
+                <View>
+                  {/* {isApplePaySupported && ( */}
+                  <PlatformPayButton
+                    onPress={fetchPaymentIntentClientSecret}
+                    type={PlatformPay.ButtonType.Order}
+                    appearance={PlatformPay.ButtonStyle.Black}
+                    borderRadius={4}
+                    style={{
+                      width: '100%',
+                      height: 50,
+                    }}
+                  />
+                  {/* )} */}
+                </View>
+                <View style={styles.benefitscontainer}>
+                  <View style={styles.benefitsleftcontainer}>
+                    <Image
+                      source={require('../assets/Images/ads.png')}
+                      style={styles.benefitsimgs}
+                    />
+                  </View>
+                  <View style={styles.benefitsrightcontainer}>
+                    <Text style={styles.benefitstitle}>Remove Adds</Text>
+                    <Text style={[styles.simpletext]}>
+                      Use STT flawlessly without any adds pop up
+                    </Text>
+                  </View>
+                </View>
+                <View style={styles.benefitscontainer}>
+                  <View style={styles.benefitsleftcontainer}>
+                    <Image
+                      source={require('../assets/Images/storage.png')}
+                      style={styles.benefitsimgs}
+                    />
+                  </View>
+                  <View style={styles.benefitsrightcontainer}>
+                    <Text style={styles.benefitstitle}>Personalized Storage</Text>
+                    <Text style={[styles.simpletext]}>
+                      {/* Give your personal space in cloud storage and save your stuff
                 digitally */}
-                Quick and secure backup / restore of all your saved staff
-              </Text>
-            </View>
-          </View>
-          <View style={styles.benefitscontainer}>
-            <View style={styles.benefitsleftcontainer}>
-              <Image
-                source={require('../assets/Images/gift.png')}
-                style={styles.benefitsimgs}
-              />
-            </View>
-            <View style={styles.benefitsrightcontainer}>
-              <Text style={styles.benefitstitle}>Unlimited Stuff</Text>
-              <Text style={[styles.simpletext]}>
-                Save your personal stuff digitally as much as you want..... No
-                limit
-              </Text>
-            </View>
-          </View>
-          {/* {packageData?.userPackageDetail &&
+                      Quick and secure backup / restore of all your saved staff
+                    </Text>
+                  </View>
+                </View>
+                <View style={styles.benefitscontainer}>
+                  <View style={styles.benefitsleftcontainer}>
+                    <Image
+                      source={require('../assets/Images/gift.png')}
+                      style={styles.benefitsimgs}
+                    />
+                  </View>
+                  <View style={styles.benefitsrightcontainer}>
+                    <Text style={styles.benefitstitle}>Unlimited Stuff</Text>
+                    <Text style={[styles.simpletext]}>
+                      Save your personal stuff digitally as much as you want..... No
+                      limit
+                    </Text>
+                  </View>
+                </View>
+                {/* {packageData?.userPackageDetail &&
           packageData?.userPackageDetail?._id !== null &&
           packageData?.userPackageDetail?._id !== '' &&
           packageData?.userPackageDetail?._id !== undefined ? (
@@ -576,15 +647,15 @@ const Membership = () => {
             <></>
           )} */}
 
-          {/* <View style={styles.planetitlebtn}>
+                {/* <View style={styles.planetitlebtn}>
             <Text style={styles.planetitlebtntext}></Text>
           </View> */}
-          <View style={styles.benefitsrightcontainer}>
-            <Text style={[styles.benefitstitle1]}>
-              Please visit qrcode-stt.com to manage youre subscription.
-            </Text>
-          </View>
-          {/* <View style={styles.btnGroup}>
+                <View style={styles.benefitsrightcontainer}>
+                  <Text style={[styles.benefitstitle1]}>
+                    Please visit qrcode-stt.com to manage youre subscription.
+                  </Text>
+                </View>
+                {/* <View style={styles.btnGroup}>
             <TouchableOpacity
               style={[
                 styles.btn,
@@ -798,69 +869,71 @@ const Membership = () => {
 
             </View>
           </ScrollView> */}
-        </View>
-      </ScrollView>
-      <Height height={50} />
-      <MainTabScreen active="home" />
-      <BottomSheet
-        ref={sheetRef}
-        // snapPoints={[0, 300, 450 ]}
-        // snapPoints={['-10%', window.height * 0.7, window.height * 0.7]}
-        snapPoints={['-10%', window.height - 50, window.height - 50]}
-        // borderRadius={20}
-        initialSnap={0}
-        renderContent={renderContent}
-      />
-      <Modal
-        visible={Cancelvisible}
-        onDismiss={hideModal}
-        contentContainerStyle={containerStyle}>
-        <Ripple
-          rippleColor={Color.gray}
-          rippleSize={200}
-          rippleContainerBorderRadius={50}
-          onPress={hideModal}
-          style={styles.closebtn}>
-          <AntDesign name="close" size={19} color={Color.white} />
-        </Ripple>
-        <View style={{ alignItems: 'center', paddingVertical: 15 }}>
-          <Text
-            style={{
-              textAlign: 'center',
-              fontSize: 20,
-              fontFamily: 'Poppins-Medium',
-            }}>
-            {' '}
-            Are you sure you want to cancel the this plan?
-          </Text>
+              </View>
+            </ScrollView>
+            <Height height={50} />
+            <MainTabScreen active="home" />
+            <BottomSheet
+              ref={sheetRef}
+              // snapPoints={[0, 300, 450 ]}
+              // snapPoints={['-10%', window.height * 0.7, window.height * 0.7]}
+              snapPoints={['-10%', window.height - 50, window.height - 50]}
+              // borderRadius={20}
+              initialSnap={0}
+              renderContent={renderContent}
+            />
+            <Modal
+              visible={Cancelvisible}
+              onDismiss={hideModal}
+              contentContainerStyle={containerStyle}>
+              <Ripple
+                rippleColor={Color.gray}
+                rippleSize={200}
+                rippleContainerBorderRadius={50}
+                onPress={hideModal}
+                style={styles.closebtn}>
+                <AntDesign name="close" size={19} color={Color.white} />
+              </Ripple>
+              <View style={{ alignItems: 'center', paddingVertical: 15 }}>
+                <Text
+                  style={{
+                    textAlign: 'center',
+                    fontSize: 20,
+                    fontFamily: 'Poppins-Medium',
+                  }}>
+                  {' '}
+                  Are you sure you want to cancel the this plan?
+                </Text>
 
-          <View style={styles.btnrow}>
-            <View style={styles.modalbtn}>
-              <LeftIconButton
-                showLoader={false}
-                title={'Cancel'}
-                color={Color.white}
-                backgroundColor={Color.themepink}
-                onPress={() => {
-                  setCancelvisible(false);
-                }}
-              />
-            </View>
-            <View style={styles.modalbtn}>
-              <LeftIconButton
-                showLoader={false}
-                title={'Ok'}
-                color={Color.white}
-                backgroundColor={Color.themeColor}
-                onPress={() => {
-                  UserPackagescancel();
-                }}
-              />
-            </View>
-          </View>
-        </View>
-      </Modal>
-    </SafeAreaView>
+                <View style={styles.btnrow}>
+                  <View style={styles.modalbtn}>
+                    <LeftIconButton
+                      showLoader={false}
+                      title={'Cancel'}
+                      color={Color.white}
+                      backgroundColor={Color.themepink}
+                      onPress={() => {
+                        setCancelvisible(false);
+                      }}
+                    />
+                  </View>
+                  <View style={styles.modalbtn}>
+                    <LeftIconButton
+                      showLoader={false}
+                      title={'Ok'}
+                      color={Color.white}
+                      backgroundColor={Color.themeColor}
+                      onPress={() => {
+                        UserPackagescancel();
+                      }}
+                    />
+                  </View>
+                </View>
+              </View>
+            </Modal>
+          </SafeAreaView>
+      }
+    </>
   );
 };
 const styles = StyleSheet.create({

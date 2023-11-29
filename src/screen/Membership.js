@@ -46,8 +46,10 @@ import {
   isPlatformPaySupported,
   PlatformPay,
   confirmPlatformPayPayment,
-  createPlatformPayPaymentMethod
+  createPlatformPayPaymentMethod,
+  usePlatformPay
 } from '@stripe/stripe-react-native';
+
 
 const Membership = () => {
   const navigation = useNavigation();
@@ -148,11 +150,11 @@ const Membership = () => {
               merchantName: 'Scan To Tell',
               merchantCountryCode: 'UK',
               currencyCode: 'GBP',
-              billingAddressConfig: {
-                format: PlatformPay.BillingAddressFormat.Full,
-                isPhoneNumberRequired: false,
-                isRequired: false,
-              },
+              // billingAddressConfig: {
+              //   format: PlatformPay.BillingAddressFormat.Full,
+              //   isPhoneNumberRequired: false,
+              //   isRequired: false,
+              // },
             },
           }
       );
@@ -168,7 +170,7 @@ const Membership = () => {
   };
   const fetchPaymentIntentClientSecret = async () => {
     console.log('flkjdskjghdifjsodhs')
-    return fetch(`https://29a5-2402-a00-404-2f26-f80f-e93b-57f6-8d50.ngrok-free.app/api/create-checkout-session/CreateIntentCreate`,
+    return fetch(`https://3858-2402-a00-404-2f26-5c7b-e00e-55bc-9f80.ngrok-free.app/api/create-checkout-session/CreateIntentCreate`,
       {
         method: "GET",
         headers: {
@@ -541,6 +543,27 @@ const Membership = () => {
     // navigation.navigate('ChooseyourBank');
     console.log("_onFailure");
   }
+  const createPaymentMethod = async () => {
+    const { error, paymentMethod } = await createPlatformPayPaymentMethod({
+      googlePay: {
+        amount: 12,
+        currencyCode: 'USD',
+        testEnv: true,
+        merchantName: 'Test',
+        merchantCountryCode: 'US',
+      },
+    });
+
+    if (error) {
+      Alert.alert(error.code, error.message);
+      return;
+    } else if (paymentMethod) {
+      Alert.alert(
+        'Success',
+        `The payment method was created successfully. paymentMethodId: ${paymentMethod.id}`
+      );
+    }
+  };
   return (
     <>
       {
@@ -583,6 +606,14 @@ const Membership = () => {
                       height: 50,
                     }}
                   />
+                  {/* <PlatformPayButton
+                    type={PlatformPay.ButtonType.GooglePayMark}
+                    onPress={createPaymentMethod}
+                    style={{
+                      width: '100%',
+                      height: 50,
+                    }}
+                  />*/}
                   {/* )} */}
                 </View>
                 <View style={styles.benefitscontainer}>

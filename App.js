@@ -44,6 +44,7 @@ import configureStore from './src/redux/store';
 import 'react-native-gesture-handler';
 import messaging from "@react-native-firebase/messaging";
 import { StripeProvider } from '@stripe/stripe-react-native';
+import config, { STRIPE_PUBLISHABLE_KEY } from './config';
 const { persistor, store } = configureStore();
 
 const app = () => {
@@ -86,7 +87,7 @@ const app = () => {
   return (
 
     <StripeProvider
-      publishableKey="pk_test_51NJTNAFMYmPu5aEaC4Ku5Jrq78Wmni0GfKkCRPkD1lIULIRekytydBiXcNGJ6mzi2MWyMNmj72XF95Z4Dj0f2Fim00G9QF2uuc"
+      publishableKey={STRIPE_PUBLISHABLE_KEY}
       merchantIdentifier="merchant.com.scantotellv1"
     >
       <Provider store={store}>

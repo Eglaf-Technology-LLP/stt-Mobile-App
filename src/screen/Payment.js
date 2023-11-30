@@ -116,15 +116,16 @@ const Payment = (props) => {
                                     paymentType: PlatformPay.PaymentType.Immediate,
                                 },
                             ],
-                            merchantCountryCode: 'UK',
-                            currencyCode: 'GBP',
-                            // supportedCountries: [
-                            //     'IN', 'UK', 'US'
-                            // ],
                             requiredShippingAddressFields: [
                                 PlatformPay.ContactField.PostalAddress,
                             ],
-                            // requiredBillingContactFields: [PlatformPay.ContactField.PhoneNumber],
+                            requiredBillingContactFields: [PlatformPay.ContactField.PhoneNumber, PlatformPay.ContactField.Name, PlatformPay.ContactField.EmailAddress],
+
+                            merchantCountryCode: 'UK',
+                            currencyCode: 'GBP',
+                            requiredShippingAddressFields: [
+                                PlatformPay.ContactField.PostalAddress,
+                            ],
                         },
                     }
                     :

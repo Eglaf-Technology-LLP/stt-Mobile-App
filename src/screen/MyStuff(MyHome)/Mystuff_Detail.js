@@ -86,6 +86,7 @@ const Mystuff_Detail = ({ route }) => {
     const [isRefresh, SetIsRefresh] = useState(false)
     const [Qrcodetypedata, setQrcodetypedata] = useState([]);
     const [ProductDetails, setProductDetails] = useState(null)
+    console.log('ProductDetails?.aarticleProductSegment[0]==>', ProductDetails?.aarticleProductSegment[0]?.articleDocumentList)
     const [viewLoading, setViewLoading] = useState(false);
     const [hidePass, setHidePass] = useState(true);
     const [CombinationID, setCombinationID] = React.useState('');
@@ -1278,36 +1279,37 @@ const Mystuff_Detail = ({ route }) => {
                                                 {
                                                     // ProductDetails?.aarticleProductSegment[0]?.articleDocumentList > 0 ?
                                                     ProductDetails?.aarticleProductSegment[0]?.articleDocumentList.map((itemsObj1) => (
-                                                        <View>
-                                                            {itemsObj1.fileExtension === ".pdf" ?
-                                                                <TouchableOpacity onPress={() => { downloadHistory(itemsObj1) }}>
-                                                                    <View style={styles.Documentslid1}>
-                                                                        <Image
-                                                                            resizeMode='contain'
-                                                                            source={require('../../assets/Images/pdf.png')}
-                                                                            style={styles.docimage}
-                                                                        />
-                                                                    </View>
-                                                                </TouchableOpacity>
-                                                                :
-                                                                <View>
-                                                                    <TouchableOpacity onPress={() => { OpenFullImage1(ProductDetails?.aarticleProductSegment[0]?.articleDocumentList) }}>
-                                                                        <View style={styles.dealImageslide}>
+                                                        < View >
+                                                            {
+                                                                itemsObj1.fileExtension === ".pdf" ?
+                                                                    <TouchableOpacity onPress={() => { downloadHistory(itemsObj1) }}>
+                                                                        <View style={styles.Documentslid1}>
                                                                             <Image
                                                                                 resizeMode='contain'
-                                                                                source={{ uri: contentUrl + itemsObj1.filePath }}
+                                                                                source={require('../../assets/Images/pdf.png')}
                                                                                 style={styles.docimage}
                                                                             />
                                                                         </View>
                                                                     </TouchableOpacity>
-                                                                    <ImageView
-                                                                        images={imagesWithDoc}
-                                                                        imageIndex={0}
-                                                                        presentationStyle="overFullScreen"
-                                                                        visible={isVisible1}
-                                                                        onRequestClose={onRequestClose1}
-                                                                    />
-                                                                </View>
+                                                                    :
+                                                                    <View>
+                                                                        <TouchableOpacity onPress={() => { OpenFullImage1(ProductDetails?.aarticleProductSegment[0]?.articleDocumentList) }}>
+                                                                            <View style={styles.dealImageslide}>
+                                                                                <Image
+                                                                                    resizeMode='contain'
+                                                                                    source={{ uri: contentUrl + itemsObj1.filePath }}
+                                                                                    style={styles.docimage}
+                                                                                />
+                                                                            </View>
+                                                                        </TouchableOpacity>
+                                                                        <ImageView
+                                                                            images={imagesWithDoc}
+                                                                            imageIndex={0}
+                                                                            presentationStyle="overFullScreen"
+                                                                            visible={isVisible1}
+                                                                            onRequestClose={onRequestClose1}
+                                                                        />
+                                                                    </View>
                                                             }
                                                         </View>
                                                     ))

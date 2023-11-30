@@ -71,6 +71,7 @@ import { Color, Shadow } from '../constants/Constants';
 import PersonalScan_Details from '../screen/PersonalScan_Details';
 import Card from '../screen/Card';
 import Chatlist from '../screen/Chatlist';
+import Payment from '../screen/Payment';
 // navigation
 const Stack = createStackNavigator();
 
@@ -189,6 +190,7 @@ const Alldrawerscreen = ({ navigation, route }) => {
     { name: 'Membership', comp: Membership },
     { name: 'Card', comp: Card },
     { name: 'Chatlist', comp: Chatlist },
+    { name: 'Payment', comp: Payment },
   ];
   return (
     <Stack.Navigator

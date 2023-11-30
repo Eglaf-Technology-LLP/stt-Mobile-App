@@ -8,7 +8,8 @@ import {
   AddPackages,
   GetUserPackages,
   CancelUserPackages,
-  GetAllPackageListWithActivePackage
+  GetAllPackageListWithActivePackage,
+  AssignPackage
 } from './constants';
 
 export const addPackages = async (body, userID, Token) => {
@@ -171,3 +172,21 @@ export const GetWebViewurl = async (body) => {
   }
 };
 
+export const assignPackage = async (userID, Token, PaymentId) => {
+  // var url = baseURL + AssignPackage + PaymentId;
+  var url = 'https://a41b-2402-a00-404-2f26-e77a-ed7-9be4-5ac3.ngrok-free.app/' + AssignPackage + PaymentId;
+  console.log('StorageApiurl==>', url);
+  const config = {
+    headers: {
+      'Content-Type': 'application/json',
+      userCompanyID: userID,
+      Authorization: 'Bearer ' + Token,
+    },
+  };
+  try {
+    const res = await Axios.get(url, config);
+    return res;
+  } catch (e) {
+    throw e.response;
+  }
+};

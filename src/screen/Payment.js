@@ -184,7 +184,7 @@ const Payment = (props) => {
                             type: PlatformPay.PaymentRequestType.Recurring,
                             description: 'String describing my payment',
                             managementUrl:
-                                'www.<a URL where the user can update the payment method for the recurring payment>.com',
+                                'https://c02a-2402-a00-404-2f26-6d52-fb90-2d38-a860.ngrok-free.app/api/create-checkout-session/success',
                             billing: {
                                 paymentType: PlatformPay.PaymentType.Recurring,
                                 intervalUnit: ismonthly ? PlatformPay.IntervalUnit.Month : PlatformPay.IntervalUnit.Year,

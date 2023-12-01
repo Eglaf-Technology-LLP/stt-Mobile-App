@@ -73,40 +73,6 @@ const Payment = (props) => {
         })
         setSelectpcakageCurrency(SelectpackageCurrencyTemp)
     }
-    const createPaymentMethod = async (
-        packageid,
-        ismonthly,
-        selectcurrencyitem,
-        autorenewal) => {
-        const { error, paymentMethod } = await createPlatformPayPaymentMethod({
-            applePay: {
-                cartItems: [
-                    {
-                        label: renderItemdata?.packageName,
-                        amount: selectcurrencyitem?.priceValue,
-                        paymentType: PlatformPay.PaymentType.Immediate,
-                    },
-
-                ],
-                merchantCountryCode: 'IN',
-                currencyCode: 'INR',
-            },
-        });
-
-        if (error) {
-            Alert.alert(error.code, error.message);
-            return;
-        } else if (paymentMethod) {
-            Alert.alert(
-                'Success',
-                `The payment method was created successfully. paymentMethodId: ${paymentMethod.id}`
-            );
-            fetchPaymentIntentClientSecret(packageid,
-                ismonthly,
-                selectcurrencyitem,
-                autorenewal)
-        }
-    }
     const fetchPaymentIntentClientSecret = async (
         packageid,
         ismonthly,
@@ -129,9 +95,7 @@ const Payment = (props) => {
             })
             .then((resp1) => {
                 console.log('resp1===>', resp1)
-                // clientSecret = resp1?.message
                 pay(resp1?.message, selectcurrencyitem, ismonthly)
-                // AssignPackage('pi_3OHkFQFMYmPu5aEa1Ic0e3AU')
             });
 
     };
@@ -141,31 +105,86 @@ const Payment = (props) => {
         if (clientSecret) {
             const { error, paymentIntent } = await confirmPlatformPayPayment(
                 clientSecret,
-                // Platform.OS === 'ios' ?
+                Platform.OS === 'ios' ?
+                    {
+                        applePay: {
+                            cartItems: [
+                                {
+                                    label: renderItemdata?.packageName,
+                                    amount: selectcurrencyitem?.priceValue,
+                                    paymentType: PlatformPay.PaymentType.Immediate,
+                                },
+                            ],
+                            requiredShippingAddressFields: [
+                                PlatformPay.ContactField.PostalAddress,
+                            ],
+                            requiredBillingContactFields: [PlatformPay.ContactField.PhoneNumber, PlatformPay.ContactField.Name, PlatformPay.ContactField.EmailAddress],
+
+                            merchantCountryCode: 'IN',
+                            currencyCode: renderItemdata?.label,
+                            requiredShippingAddressFields: [
+                                PlatformPay.ContactField.PostalAddress,
+                            ],
+                        },
+                    }
+                    :
+                    {
+                        googlePay: {
+                            testEnv: true,
+                            merchantName: renderItemdata?.packageName,
+                            merchantCountryCode: 'IN',
+                            currencyCode: renderItemdata?.label,
+                            billingAddressConfig: {
+                                format: PlatformPay.BillingAddressFormat.Full,
+                                isPhoneNumberRequired: true,
+                                isRequired: true,
+                            },
+                        },
+                    }
+            );
+            if (error) {
+                console.log('error===>', error)
+                Alert.alert(error.code, error.message);
+                return;
+            } else {
+                Alert.alert('Success', 'Check the logs for payment intent details.');
+                console.log(JSON.stringify(paymentIntent, null, 2));
+                createPaymentMethod(clientSecret, selectcurrencyitem, ismonthly)
+            }
+        }
+    };
+    const createPaymentMethod = async (clientSecret, selectcurrencyitem, ismonthly) => {
+        const { error, paymentMethod } = await createPlatformPayPaymentMethod({
+            applePay: {
+                cartItems: [
+                    {
+                        label: renderItemdata?.packageName,
+                        amount: selectcurrencyitem?.priceValue,
+                        paymentType: PlatformPay.PaymentType.Immediate,
+                    },
+
+                ],
+                merchantCountryCode: 'IN',
+                currencyCode: renderItemdata?.label,
+            },
+        });
+        if (error) {
+            Alert.alert(error.code, error.message);
+            return;
+        } else if (paymentMethod) {
+            Alert.alert(
+                'Success',
+                `The payment method was created successfully. paymentMethodId`
+            );
+            await confirmPlatformPayPayment(
+                clientSecret,
                 {
                     applePay: {
-                        // cartItems: [
-                        //     {
-                        //         label: renderItemdata?.packageName,
-                        //         amount: selectcurrencyitem?.priceValue,
-                        //         paymentType: PlatformPay.PaymentType.Immediate,
-                        //     },
-                        // ],
-                        // requiredShippingAddressFields: [
-                        //     PlatformPay.ContactField.PostalAddress,
-                        // ],
-                        // requiredBillingContactFields: [PlatformPay.ContactField.PhoneNumber, PlatformPay.ContactField.Name, PlatformPay.ContactField.EmailAddress],
-
-                        // merchantCountryCode: 'UK',
-                        // currencyCode: 'GBP',
-                        // requiredShippingAddressFields: [
-                        //     PlatformPay.ContactField.PostalAddress,
-                        // ],
                         request: {
                             type: PlatformPay.PaymentRequestType.Recurring,
                             description: 'String describing my payment',
                             managementUrl:
-                                'https://c02a-2402-a00-404-2f26-6d52-fb90-2d38-a860.ngrok-free.app/api/create-checkout-session/success',
+                                'www.<a URL where the user can update the payment method for the recurring payment>.com',
                             billing: {
                                 paymentType: PlatformPay.PaymentType.Recurring,
                                 intervalUnit: ismonthly ? PlatformPay.IntervalUnit.Month : PlatformPay.IntervalUnit.Year,
@@ -176,35 +195,12 @@ const Payment = (props) => {
                         },
                     },
                 }
-                // :
-                // {
-                //     googlePay: {
-                //         testEnv: true,
-                //         merchantName: renderItemdata?.packageName,
-                //         merchantCountryCode: 'US',
-                //         currencyCode: 'USD',
-                //         billingAddressConfig: {
-                //             format: PlatformPay.BillingAddressFormat.Full,
-                //             isPhoneNumberRequired: true,
-                //             isRequired: true,
-                //         },
-                //     },
-                // }
             );
-            if (error) {
-                console.log('error===>', error)
-                Alert.alert(error.code, error.message);
-                return;
-            } else {
-                Alert.alert('Success', 'Check the logs for payment intent details.');
-                console.log(JSON.stringify(paymentIntent, null, 2));
-                // AssignPackage(paymentIntent)
-            }
         }
-    };
+    }
+
     const AssignPackage = async (paymentIntent) => {
         if (user?.id !== null && user?.id !== undefined && user?.id !== '' && paymentIntent) {
-            // setViewLoading(true);
             assignPackage(user?.id, auth0Tokeninfo?.accessToken, paymentIntent)
                 .then(responce => {
                     console.log('PackageListResponce===269', responce?.data);
@@ -213,13 +209,10 @@ const Payment = (props) => {
                         responce?.data !== undefined &&
                         responce?.data !== ''
                     ) {
-                        // setViewLoading(false);
                     } else {
-                        // setViewLoading(false);
                     }
                 })
                 .catch(err => {
-                    // setViewLoading(false);
                     console.log('PackageListError', err);
                 });
         }
@@ -362,12 +355,6 @@ const Payment = (props) => {
                                         let packageid = renderItemdata?._id;
                                         let ismonthly = selectionismonthly;
                                         fetchPaymentIntentClientSecret(
-                                            packageid,
-                                            ismonthly,
-                                            selectcurrencyitem,
-                                            autorenewal
-                                        )
-                                        createPaymentMethod(
                                             packageid,
                                             ismonthly,
                                             selectcurrencyitem,

@@ -43,7 +43,8 @@ import {
     PlatformPay,
     confirmPlatformPayPayment,
     createPlatformPayPaymentMethod,
-    usePlatformPay
+    usePlatformPay,
+    ApplePayError
 } from '@stripe/stripe-react-native';
 import { isMoment } from 'moment/moment';
 const Payment = (props) => {
@@ -60,6 +61,11 @@ const Payment = (props) => {
             console.log("isPlatformPaySupported==>", isApplePaySupported)
         })();
     }, [isPlatformPaySupported]);
+    useEffect(() => {
+        setSelectpcakageCurrency(props?.route?.params?.SelectpcakageCurrency?.length > 0 ? props?.route?.params?.SelectpcakageCurrency : [])
+        setrenderItemdata(props?.route?.params?.RenderItemdata ? props?.route?.params?.RenderItemdata : {})
+        setSelectionismonthly(props?.route?.params?.selectionismonthly ? props?.route?.params?.selectionismonthly : true)
+    }, [props]);
     const onchangeCurrency = (eitem) => {
         let SelectpackageCurrencyTemp = [...SelectpackageCurrency];
         SelectpackageCurrencyTemp.map((item) => {
@@ -78,8 +84,8 @@ const Payment = (props) => {
         ismonthly,
         selectcurrencyitem,
         autorenewal) => {
-        console.log('flkjdskjghdifjsodhs', `https://c02a-2402-a00-404-2f26-6d52-fb90-2d38-a860.ngrok-free.app/api/create-checkout-session/StripeIntentCreate?UserID=${user?._id}&PackageID=${packageid}&PackagePriceID=${selectcurrencyitem?.value}&Isautorenewal=${autorenewal}`)
-        return fetch(`https://c02a-2402-a00-404-2f26-6d52-fb90-2d38-a860.ngrok-free.app/api/create-checkout-session/StripeIntentCreate?UserID=${user?._id}&PackageID=${packageid}&PackagePriceID=${selectcurrencyitem?.value}&Isautorenewal=${autorenewal}`,
+        console.log('flkjdskjghdifjsodhs', `https://c02a-2402-a00-404-2f26-6d52-fb90-2d38-a860.ngrok-free.app/api/create-checkout-session/StripeSubscriptioncreate?UserID=${user?._id}&PackageID=${packageid}&PackagePriceID=${selectcurrencyitem?.value}&Isautorenewal=${autorenewal}`)
+        return fetch(`https://c02a-2402-a00-404-2f26-6d52-fb90-2d38-a860.ngrok-free.app/api/create-checkout-session/StripeSubscriptioncreate?UserID=${user?._id}&PackageID=${packageid}&PackagePriceID=${selectcurrencyitem?.value}&Isautorenewal=${autorenewal}`,
             {
                 method: "GET",
                 headers: {
@@ -95,7 +101,13 @@ const Payment = (props) => {
             })
             .then((resp1) => {
                 console.log('resp1===>', resp1)
-                pay(resp1?.message, selectcurrencyitem, ismonthly)
+                if(resp1?.responseType=='success'){
+                    pay(resp1?.message, selectcurrencyitem, ismonthly)
+                }
+                else{
+                    Alert.alert('Error',resp1?.message)
+                }
+                
             });
 
     };
@@ -121,7 +133,7 @@ const Payment = (props) => {
                             requiredBillingContactFields: [PlatformPay.ContactField.PhoneNumber, PlatformPay.ContactField.Name, PlatformPay.ContactField.EmailAddress],
 
                             merchantCountryCode: 'IN',
-                            currencyCode: renderItemdata?.label,
+                            currencyCode: selectcurrencyitem?.label,
                             requiredShippingAddressFields: [
                                 PlatformPay.ContactField.PostalAddress,
                             ],
@@ -133,7 +145,7 @@ const Payment = (props) => {
                             testEnv: true,
                             merchantName: renderItemdata?.packageName,
                             merchantCountryCode: 'IN',
-                            currencyCode: renderItemdata?.label,
+                            currencyCode: selectcurrencyitem?.label,
                             billingAddressConfig: {
                                 format: PlatformPay.BillingAddressFormat.Full,
                                 isPhoneNumberRequired: true,
@@ -149,7 +161,7 @@ const Payment = (props) => {
             } else {
                 Alert.alert('Success', 'Check the logs for payment intent details.');
                 console.log(JSON.stringify(paymentIntent, null, 2));
-                createPaymentMethod(clientSecret, selectcurrencyitem, ismonthly)
+                // createPaymentMethod(clientSecret, selectcurrencyitem, ismonthly)
             }
         }
     };
@@ -165,7 +177,7 @@ const Payment = (props) => {
 
                 ],
                 merchantCountryCode: 'IN',
-                currencyCode: renderItemdata?.label,
+                currencyCode: selectcurrencyitem?.label,
             },
         });
         if (error) {

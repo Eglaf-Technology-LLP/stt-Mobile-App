@@ -174,7 +174,7 @@ export const GetWebViewurl = async (body) => {
 
 export const assignPackage = async (userID, Token, PaymentId) => {
   // var url = baseURL + AssignPackage + PaymentId;
-  var url = 'https://a41b-2402-a00-404-2f26-e77a-ed7-9be4-5ac3.ngrok-free.app/' + AssignPackage + PaymentId;
+  var url = 'https://c02a-2402-a00-404-2f26-6d52-fb90-2d38-a860.ngrok-free.app/' + AssignPackage + PaymentId;
   console.log('StorageApiurl==>', url);
   const config = {
     headers: {

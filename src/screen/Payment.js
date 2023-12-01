@@ -45,6 +45,7 @@ import {
     createPlatformPayPaymentMethod,
     usePlatformPay
 } from '@stripe/stripe-react-native';
+import { isMoment } from 'moment/moment';
 const Payment = (props) => {
     console.log('props===>', props)
     const [autorenewal, setautorenewal] = useState(true);
@@ -72,13 +73,47 @@ const Payment = (props) => {
         })
         setSelectpcakageCurrency(SelectpackageCurrencyTemp)
     }
+    const createPaymentMethod = async (
+        packageid,
+        ismonthly,
+        selectcurrencyitem,
+        autorenewal) => {
+        const { error, paymentMethod } = await createPlatformPayPaymentMethod({
+            applePay: {
+                cartItems: [
+                    {
+                        label: renderItemdata?.packageName,
+                        amount: selectcurrencyitem?.priceValue,
+                        paymentType: PlatformPay.PaymentType.Immediate,
+                    },
+
+                ],
+                merchantCountryCode: 'IN',
+                currencyCode: 'INR',
+            },
+        });
+
+        if (error) {
+            Alert.alert(error.code, error.message);
+            return;
+        } else if (paymentMethod) {
+            Alert.alert(
+                'Success',
+                `The payment method was created successfully. paymentMethodId: ${paymentMethod.id}`
+            );
+            fetchPaymentIntentClientSecret(packageid,
+                ismonthly,
+                selectcurrencyitem,
+                autorenewal)
+        }
+    }
     const fetchPaymentIntentClientSecret = async (
         packageid,
         ismonthly,
         selectcurrencyitem,
         autorenewal) => {
-        console.log('flkjdskjghdifjsodhs', `https://a41b-2402-a00-404-2f26-e77a-ed7-9be4-5ac3.ngrok-free.app/api/create-checkout-session/StripeIntentCreate?UserID=${user?._id}&PackageID=${packageid}&PackagePriceID=${selectcurrencyitem?.value}&Isautorenewal=${autorenewal}`)
-        return fetch(`https://a41b-2402-a00-404-2f26-e77a-ed7-9be4-5ac3.ngrok-free.app/api/create-checkout-session/StripeIntentCreate?UserID=${user?._id}&PackageID=${packageid}&PackagePriceID=${selectcurrencyitem?.value}&Isautorenewal=${autorenewal}`,
+        console.log('flkjdskjghdifjsodhs', `https://c02a-2402-a00-404-2f26-6d52-fb90-2d38-a860.ngrok-free.app/api/create-checkout-session/StripeIntentCreate?UserID=${user?._id}&PackageID=${packageid}&PackagePriceID=${selectcurrencyitem?.value}&Isautorenewal=${autorenewal}`)
+        return fetch(`https://c02a-2402-a00-404-2f26-6d52-fb90-2d38-a860.ngrok-free.app/api/create-checkout-session/StripeIntentCreate?UserID=${user?._id}&PackageID=${packageid}&PackagePriceID=${selectcurrencyitem?.value}&Isautorenewal=${autorenewal}`,
             {
                 method: "GET",
                 headers: {
@@ -95,53 +130,66 @@ const Payment = (props) => {
             .then((resp1) => {
                 console.log('resp1===>', resp1)
                 // clientSecret = resp1?.message
-                // pay(resp1?.message, selectcurrencyitem)
-                AssignPackage('pi_3OHkFQFMYmPu5aEa1Ic0e3AU')
+                pay(resp1?.message, selectcurrencyitem, ismonthly)
+                // AssignPackage('pi_3OHkFQFMYmPu5aEa1Ic0e3AU')
             });
 
     };
-    const pay = async (clientSecret, selectcurrencyitem) => {
+    const pay = async (clientSecret, selectcurrencyitem, ismonthly) => {
         console.log('clientSecret===>', clientSecret)
         console.log('selectcurrencyitem===>', selectcurrencyitem)
         if (clientSecret) {
             const { error, paymentIntent } = await confirmPlatformPayPayment(
                 clientSecret,
-                Platform.OS === 'ios' ?
-                    {
-                        applePay: {
-                            cartItems: [
-                                {
-                                    label: renderItemdata?.packageName,
-                                    amount: selectcurrencyitem?.priceValue,
-                                    paymentType: PlatformPay.PaymentType.Immediate,
-                                },
-                            ],
-                            requiredShippingAddressFields: [
-                                PlatformPay.ContactField.PostalAddress,
-                            ],
-                            requiredBillingContactFields: [PlatformPay.ContactField.PhoneNumber, PlatformPay.ContactField.Name, PlatformPay.ContactField.EmailAddress],
+                // Platform.OS === 'ios' ?
+                {
+                    applePay: {
+                        // cartItems: [
+                        //     {
+                        //         label: renderItemdata?.packageName,
+                        //         amount: selectcurrencyitem?.priceValue,
+                        //         paymentType: PlatformPay.PaymentType.Immediate,
+                        //     },
+                        // ],
+                        // requiredShippingAddressFields: [
+                        //     PlatformPay.ContactField.PostalAddress,
+                        // ],
+                        // requiredBillingContactFields: [PlatformPay.ContactField.PhoneNumber, PlatformPay.ContactField.Name, PlatformPay.ContactField.EmailAddress],
 
-                            merchantCountryCode: 'UK',
-                            currencyCode: 'GBP',
-                            requiredShippingAddressFields: [
-                                PlatformPay.ContactField.PostalAddress,
-                            ],
-                        },
-                    }
-                    :
-                    {
-                        googlePay: {
-                            testEnv: true,
-                            merchantName: renderItemdata?.packageName,
-                            merchantCountryCode: 'US',
-                            currencyCode: 'USD',
-                            billingAddressConfig: {
-                                format: PlatformPay.BillingAddressFormat.Full,
-                                isPhoneNumberRequired: true,
-                                isRequired: true,
+                        // merchantCountryCode: 'UK',
+                        // currencyCode: 'GBP',
+                        // requiredShippingAddressFields: [
+                        //     PlatformPay.ContactField.PostalAddress,
+                        // ],
+                        request: {
+                            type: PlatformPay.PaymentRequestType.Recurring,
+                            description: 'String describing my payment',
+                            managementUrl:
+                                'https://c02a-2402-a00-404-2f26-6d52-fb90-2d38-a860.ngrok-free.app/api/create-checkout-session/success',
+                            billing: {
+                                paymentType: PlatformPay.PaymentType.Recurring,
+                                intervalUnit: ismonthly ? PlatformPay.IntervalUnit.Month : PlatformPay.IntervalUnit.Year,
+                                intervalCount: 3,
+                                label: renderItemdata?.packageName,
+                                amount: selectcurrencyitem?.priceValue,
                             },
                         },
-                    }
+                    },
+                }
+                // :
+                // {
+                //     googlePay: {
+                //         testEnv: true,
+                //         merchantName: renderItemdata?.packageName,
+                //         merchantCountryCode: 'US',
+                //         currencyCode: 'USD',
+                //         billingAddressConfig: {
+                //             format: PlatformPay.BillingAddressFormat.Full,
+                //             isPhoneNumberRequired: true,
+                //             isRequired: true,
+                //         },
+                //     },
+                // }
             );
             if (error) {
                 console.log('error===>', error)
@@ -314,6 +362,12 @@ const Payment = (props) => {
                                         let packageid = renderItemdata?._id;
                                         let ismonthly = selectionismonthly;
                                         fetchPaymentIntentClientSecret(
+                                            packageid,
+                                            ismonthly,
+                                            selectcurrencyitem,
+                                            autorenewal
+                                        )
+                                        createPaymentMethod(
                                             packageid,
                                             ismonthly,
                                             selectcurrencyitem,

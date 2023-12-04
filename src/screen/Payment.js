@@ -37,6 +37,7 @@ import {
 } from '../app/Api/PackagesApi/api';
 import { Switch } from 'react-native-paper';
 import UserWebView from '../components/webview';
+import MainStyle from '../Style/Styles';
 import {
     PlatformPayButton,
     isPlatformPaySupported,
@@ -49,6 +50,7 @@ import {
 import { isMoment } from 'moment/moment';
 const Payment = (props) => {
     console.log('props===>', props)
+    const navigation = useNavigation();
     const [autorenewal, setautorenewal] = useState(true);
     const [isApplePaySupported, setIsApplePaySupported] = useState(false);
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
@@ -101,13 +103,13 @@ const Payment = (props) => {
             })
             .then((resp1) => {
                 console.log('resp1===>', resp1)
-                if(resp1?.responseType=='success'){
+                if (resp1?.responseType == 'success') {
                     pay(resp1?.message, selectcurrencyitem, ismonthly)
                 }
-                else{
-                    Alert.alert('Error',resp1?.message)
+                else {
+                    Alert.alert('Error', resp1?.message)
                 }
-                
+
             });
 
     };
@@ -165,140 +167,90 @@ const Payment = (props) => {
             }
         }
     };
-    const createPaymentMethod = async (clientSecret, selectcurrencyitem, ismonthly) => {
-        const { error, paymentMethod } = await createPlatformPayPaymentMethod({
-            applePay: {
-                cartItems: [
-                    {
-                        label: renderItemdata?.packageName,
-                        amount: selectcurrencyitem?.priceValue,
-                        paymentType: PlatformPay.PaymentType.Immediate,
-                    },
-
-                ],
-                merchantCountryCode: 'IN',
-                currencyCode: selectcurrencyitem?.label,
-            },
-        });
-        if (error) {
-            Alert.alert(error.code, error.message);
-            return;
-        } else if (paymentMethod) {
-            Alert.alert(
-                'Success',
-                `The payment method was created successfully. paymentMethodId`
-            );
-            await confirmPlatformPayPayment(
-                clientSecret,
-                {
-                    applePay: {
-                        request: {
-                            type: PlatformPay.PaymentRequestType.Recurring,
-                            description: 'String describing my payment',
-                            managementUrl:
-                                'https://c02a-2402-a00-404-2f26-6d52-fb90-2d38-a860.ngrok-free.app/api/create-checkout-session/success',
-                            billing: {
-                                paymentType: PlatformPay.PaymentType.Recurring,
-                                intervalUnit: ismonthly ? PlatformPay.IntervalUnit.Month : PlatformPay.IntervalUnit.Year,
-                                intervalCount: 3,
-                                label: renderItemdata?.packageName,
-                                amount: selectcurrencyitem?.priceValue,
-                            },
-                        },
-                    },
-                }
-            );
-        }
-    }
-
-    const AssignPackage = async (paymentIntent) => {
-        if (user?.id !== null && user?.id !== undefined && user?.id !== '' && paymentIntent) {
-            assignPackage(user?.id, auth0Tokeninfo?.accessToken, paymentIntent)
-                .then(responce => {
-                    console.log('PackageListResponce===269', responce?.data);
-                    if (
-                        responce?.data !== null &&
-                        responce?.data !== undefined &&
-                        responce?.data !== ''
-                    ) {
-                    } else {
-                    }
-                })
-                .catch(err => {
-                    console.log('PackageListError', err);
-                });
-        }
-    }
-
+    const backNaviagte = () => {
+        navigation.goBack();
+    };
     return (
-        <View
-            style={{
-                backgroundColor: '#fafafa',
-                height: '100%',
-                ...Shadow,
-            }}>
-            {/* <View style={styles.header}>
-        <Text style={styles.headertext}>Google Play</Text>
-      </View> */}
-            <View style={{ padding: 15, }}>
-                <View style={styles.benefitscontainer}>
-                    <View style={styles.benefitsleftcontainer}>
-                        <Image
-                            source={require('../assets/Images/Sttlogo.png')}
-                            style={styles.benefitsimgs}
-                            resizeMode="contain"
-                        />
-                    </View>
-                    <View style={styles.benefitsrightcontainer}>
-                        <Text style={styles.benefitstitle}>Scan to Tell</Text>
-                        <Text style={[styles.simpletext]}>
-                            Qr Code scanning and and personal stuff management
-                        </Text>
-                    </View>
+        <SafeAreaView style={MainStyle.safeAreaView}>
+            <View style={styles.header}>
+                <Ripple
+                    style={styles.backarrow}
+                    onPress={backNaviagte}>
+                    <AntDesign name="arrowleft" size={21} color="black" />
+                </Ripple>
+                <View>
+                    {/* <Text style={styles.icontext}>Add new category</Text> */}
                 </View>
-                <Text style={[styles.pricetext, { fontSize: 18, textAlign: 'center', marginVertical: 5 }]}>{renderItemdata?.packageName}</Text>
-                <View style={styles.pricecontainer}>
-                    {/* <Text style={[styles.pricetext, { fontSize: 15 }]}>Starting today</Text> */}
-                    <View style={{ flexDirection: 'row' }}>
-                        <View style={styles.priceitemcontainer}>
-                            <Text style={styles.pricetext}>
-                                {/* {
-                  renderItemdata?.packageName ? renderItemdata?.packageName : "N/A"
-                } {" "} */}
-                                {selectionismonthly === true ? "Monthly :- " : "Yearly :- "}
+                <View style={styles.searchicons}>
+                    <TouchableOpacity></TouchableOpacity>
+                </View>
+            </View>
+            <View
+                style={{
+                    backgroundColor: '#fafafa',
+                    height: '100%',
+                    ...Shadow,
+                }}>
+
+                <View style={{ padding: 15, }}>
+                    <View style={styles.benefitscontainer}>
+                        <View style={styles.benefitsleftcontainer}>
+                            <Image
+                                source={require('../assets/Images/Sttlogo.png')}
+                                style={styles.benefitsimgs}
+                                resizeMode="contain"
+                            />
+                        </View>
+                        <View style={styles.benefitsrightcontainer}>
+                            <Text style={styles.benefitstitle}>Scan to Tell</Text>
+                            <Text style={[styles.simpletext]}>
+                                Qr Code scanning and and personal stuff management
                             </Text>
                         </View>
+                    </View>
+                    <Text style={[styles.pricetext, { fontSize: 18, textAlign: 'center', marginVertical: 5 }]}>{renderItemdata?.packageName}</Text>
+                    <View style={styles.pricecontainer}>
+                        {/* <Text style={[styles.pricetext, { fontSize: 15 }]}>Starting today</Text> */}
+                        <View style={{ flexDirection: 'row' }}>
+                            <View style={styles.priceitemcontainer}>
+                                <Text style={styles.pricetext}>
+                                    {/* {
+                  renderItemdata?.packageName ? renderItemdata?.packageName : "N/A"
+                } {" "} */}
+                                    {selectionismonthly === true ? "Monthly :- " : "Yearly :- "}
+                                </Text>
+                            </View>
 
-                        <View style={styles.rediobtnrow}>
-                            {SelectpackageCurrency?.map((item, index) => {
-                                return <View style={styles.radioButtonContainer} key={index}>
-                                    <TouchableOpacity onPress={async () => {
-                                        onchangeCurrency(item);
-                                    }} style={[styles.radioButton, { borderColor: item?.selected ? '#98CFB6' : "#E6E6E6" }]}>
-                                        {item?.selected ? <View style={styles.radioButtonIcon} /> : null}
-                                    </TouchableOpacity>
-                                    <TouchableOpacity onPress={async () => {
-                                        onchangeCurrency(item);
-                                    }} >
-                                        <Text style={styles.pricetext}>{item?.label + " " + item?.otherName + " " + item?.priceValue}</Text>
-                                    </TouchableOpacity>
-                                </View>
-                            })}
+                            <View style={styles.rediobtnrow}>
+                                {SelectpackageCurrency?.map((item, index) => {
+                                    return <View style={styles.radioButtonContainer} key={index}>
+                                        <TouchableOpacity onPress={async () => {
+                                            onchangeCurrency(item);
+                                        }} style={[styles.radioButton, { borderColor: item?.selected ? '#98CFB6' : "#E6E6E6" }]}>
+                                            {item?.selected ? <View style={styles.radioButtonIcon} /> : null}
+                                        </TouchableOpacity>
+                                        <TouchableOpacity onPress={async () => {
+                                            onchangeCurrency(item);
+                                        }} >
+                                            <Text style={styles.pricetext}>{item?.label + " " + item?.otherName + " " + item?.priceValue}</Text>
+                                        </TouchableOpacity>
+                                    </View>
+                                })}
+                            </View>
                         </View>
                     </View>
-                </View>
-                <View style={styles.checkboxContainer}>
-                    <Checkbox
-                        status={autorenewal ? 'checked' : 'unchecked'}
-                        onPress={() => { setautorenewal(!autorenewal) }}
-                        style={styles.checkbox}
-                    />
-                    <Text style={styles.label}> Your subscribed package auto renewal</Text>
-                </View>
-                {/* <Text style={styles.simpledetail}>
+                    <View style={styles.checkboxContainer}>
+                        <Checkbox
+                            status={autorenewal ? 'checked' : 'unchecked'}
+                            onPress={() => { setautorenewal(!autorenewal) }}
+                            style={styles.checkbox}
+                        />
+                        <Text style={styles.label}> Your subscribed package auto renewal</Text>
+                    </View>
+                    {/* <Text style={styles.simpledetail}>
           Cancel at any time in Subscriptions on Google play
         </Text> */}
-                {/* <TouchableOpacity style={styles.cardcontainer}>
+                    {/* <TouchableOpacity style={styles.cardcontainer}>
           <Image
             source={require('../assets/Images/mastercard.png')}
             style={{ height: 20, width: 30, marginRight: 10 }}
@@ -324,7 +276,7 @@ const Payment = (props) => {
             size={20}
           />
         </TouchableOpacity> */}
-                {/* <TouchableOpacity
+                    {/* <TouchableOpacity
           style={[styles.pricecontainer, { justifyContent: 'flex-start' }]}>
           <MaterialCommunityIcons
             name="information"
@@ -334,8 +286,8 @@ const Payment = (props) => {
           />
           <Text style={styles.simpledetail}>Contact Google Play</Text>
         </TouchableOpacity> */}
-                <View style={[styles.buttonContainer]}>
-                    {/* <LeftIconButton
+                    <View style={[styles.buttonContainer]}>
+                        {/* <LeftIconButton
             title={'Continue'}
             color={Color.white}
             backgroundColor={Color.themeColor}
@@ -357,47 +309,48 @@ const Payment = (props) => {
               //AddPackage(renderItemdata);
             }}
           /> */}
-                    <View>
-                        {isApplePaySupported && (
-                            <PlatformPayButton
-                                onPress={() => {
-                                    let selectcurrencyitem = SelectpackageCurrency.find(x => x.selected === true);
-                                    console.log('selectcurrencyitem===>', selectcurrencyitem)
-                                    if (selectcurrencyitem !== null && selectcurrencyitem !== undefined && selectcurrencyitem !== "") {
-                                        let packageid = renderItemdata?._id;
-                                        let ismonthly = selectionismonthly;
-                                        fetchPaymentIntentClientSecret(
-                                            packageid,
-                                            ismonthly,
-                                            selectcurrencyitem,
-                                            autorenewal
-                                        )
-                                    }
-                                }}
-                                // onPress={() => { console.log('PraveenUpadhyay') }}
-                                type={PlatformPay.ButtonType.Pay}
-                                appearance={PlatformPay.ButtonStyle.Black}
-                                borderRadius={4}
-                                style={{
-                                    width: '100%',
-                                    height: 50,
-                                    // backgroundColor: 'red'
-                                }}
-                            />
-                        )}
+                        <View>
+                            {isApplePaySupported && (
+                                <PlatformPayButton
+                                    onPress={() => {
+                                        let selectcurrencyitem = SelectpackageCurrency.find(x => x.selected === true);
+                                        console.log('selectcurrencyitem===>', selectcurrencyitem)
+                                        if (selectcurrencyitem !== null && selectcurrencyitem !== undefined && selectcurrencyitem !== "") {
+                                            let packageid = renderItemdata?._id;
+                                            let ismonthly = selectionismonthly;
+                                            fetchPaymentIntentClientSecret(
+                                                packageid,
+                                                ismonthly,
+                                                selectcurrencyitem,
+                                                autorenewal
+                                            )
+                                        }
+                                    }}
+                                    // onPress={() => { console.log('PraveenUpadhyay') }}
+                                    type={PlatformPay.ButtonType.Pay}
+                                    appearance={PlatformPay.ButtonStyle.Black}
+                                    borderRadius={4}
+                                    style={{
+                                        width: '100%',
+                                        height: 50,
+                                        // backgroundColor: 'red'
+                                    }}
+                                />
+                            )}
+                        </View>
+                        <LeftIconButton
+                            title={'Chancel'}
+                            color={Color.white}
+                            backgroundColor={Color.red}
+                            showLoader={false}
+                            onPress={() => {
+                                backNaviagte()
+                            }}
+                        />
                     </View>
-                    <LeftIconButton
-                        title={'Chancel'}
-                        color={Color.white}
-                        backgroundColor={Color.red}
-                        showLoader={false}
-                        onPress={() => {
-                            sheetRef.current.snapTo(0)
-                        }}
-                    />
                 </View>
             </View>
-        </View>
+        </SafeAreaView>
     )
 };
 const styles = StyleSheet.create({
@@ -450,13 +403,7 @@ const styles = StyleSheet.create({
         color: '#222',
         lineHeight: 18,
     },
-    header: {
-        padding: 15,
-        borderTopWidth: 2,
-        borderTopColor: '#555',
-        borderBottomColor: '#d3d3d3',
-        borderBottomWidth: 1,
-    },
+
     pricetext: {
         fontSize: 12,
         fontFamily: 'Poppins-SemiBold',
@@ -670,14 +617,6 @@ const styles = StyleSheet.create({
         alignContent: 'center',
     },
 
-    // header: {
-    //     flexDirection: 'row',
-    //     alignItems: 'center',
-    //     justifyContent: 'space-between',
-    //     paddingLeft: 16,
-    //     paddingVertical: 10,
-    //     paddingRight: 15,
-    // },
     backarrow: {
         backgroundColor: 'white',
         alignItems: 'center',
@@ -736,6 +675,26 @@ const styles = StyleSheet.create({
         color: Color.green,
         fontSize: 12,
         fontFamily: 'Poppins-Medium',
+    },
+    header: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        paddingLeft: 16,
+        paddingVertical: 10,
+        paddingRight: 15,
+        backgroundColor: '#fffff'
+    },
+    backarrow: {
+        backgroundColor: 'white',
+        alignItems: 'center',
+        justifyContent: 'center',
+        elevation: 6,
+        paddingLeft: 10,
+        paddingRight: 10,
+        paddingVertical: 10,
+        borderRadius: 8,
+        ...Shadow,
     },
 });
 

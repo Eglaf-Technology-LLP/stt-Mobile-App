@@ -62,7 +62,13 @@ const Payment = (props) => {
             setIsApplePaySupported(await isPlatformPaySupported());
             console.log("isPlatformPaySupported==>", isApplePaySupported)
         })();
-    }, [isPlatformPaySupported]);
+        (async function () {
+            if (!(await isPlatformPaySupported({ googlePay: { testEnv: true } }))) {
+                Alert.alert('Google Pay is not supported.');
+                return;
+            }
+        })();
+    }, []);
     useEffect(() => {
         setSelectpcakageCurrency(props?.route?.params?.SelectpcakageCurrency?.length > 0 ? props?.route?.params?.SelectpcakageCurrency : [])
         setrenderItemdata(props?.route?.params?.RenderItemdata ? props?.route?.params?.RenderItemdata : {})
@@ -86,8 +92,8 @@ const Payment = (props) => {
         ismonthly,
         selectcurrencyitem,
         autorenewal) => {
-        console.log('flkjdskjghdifjsodhs', `https://c02a-2402-a00-404-2f26-6d52-fb90-2d38-a860.ngrok-free.app/api/create-checkout-session/StripeSubscriptioncreate?UserID=${user?._id}&PackageID=${packageid}&PackagePriceID=${selectcurrencyitem?.value}&Isautorenewal=${autorenewal}`)
-        return fetch(`https://c02a-2402-a00-404-2f26-6d52-fb90-2d38-a860.ngrok-free.app/api/create-checkout-session/StripeSubscriptioncreate?UserID=${user?._id}&PackageID=${packageid}&PackagePriceID=${selectcurrencyitem?.value}&Isautorenewal=${autorenewal}`,
+        console.log('flkjdskjghdifjsodhs', `https://43cf-2402-a00-404-2f26-8f9-cd5b-6473-3564.ngrok-free.app/api/create-checkout-session/StripeSubscriptioncreate?UserID=${user?._id}&PackageID=${packageid}&PackagePriceID=${selectcurrencyitem?.value}&Isautorenewal=${autorenewal}`)
+        return fetch(`https://43cf-2402-a00-404-2f26-8f9-cd5b-6473-3564.ngrok-free.app/api/create-checkout-session/StripeSubscriptioncreate?UserID=${user?._id}&PackageID=${packageid}&PackagePriceID=${selectcurrencyitem?.value}&Isautorenewal=${autorenewal}`,
             {
                 method: "GET",
                 headers: {
@@ -146,7 +152,7 @@ const Payment = (props) => {
                         googlePay: {
                             testEnv: true,
                             merchantName: renderItemdata?.packageName,
-                            merchantCountryCode: 'IN',
+                            merchantCountryCode: 'UK',
                             currencyCode: selectcurrencyitem?.label,
                             billingAddressConfig: {
                                 format: PlatformPay.BillingAddressFormat.Full,

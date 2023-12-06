@@ -3,12 +3,12 @@ export default {
 }
 //Live Url 
 // export const contentUrl = "https://api.qrcode-stt.com/"
-export const baseURL = 'https://api.qrcode-stt.com/'
+// export const baseURL = 'https://api.qrcode-stt.com/'
 export const frontURL = "https://app.qrcode-stt.com/"
 export const CURRENCY = "GBP";
 //Aure photo and video url
 export const contentUrl = "https://sttbloblive.blob.core.windows.net/sampleimage/"
-// export const baseURL = "https://c02a-2402-a00-404-2f26-6d52-fb90-2d38-a860.ngrok-free.app/"
+export const baseURL = "https://43cf-2402-a00-404-2f26-8f9-cd5b-6473-3564.ngrok-free.app/"
 //STT Test Live
 export const Secret_key =
   "sk_test_51NJTNAFMYmPu5aEaptWm9LO5jYncPnzT5PXMTOcqF27eA0ud47d9ZlN3EM6PAOBFFmn0IIZltmee3EV7x0iExTAp00fcdyCkgQ";

@@ -48,11 +48,12 @@ import {
     ApplePayError
 } from '@stripe/stripe-react-native';
 import { isMoment } from 'moment/moment';
+import { baseURL } from '../../config';
 const Payment = (props) => {
     console.log('props===>', props)
     const navigation = useNavigation();
     const [autorenewal, setautorenewal] = useState(true);
-    const [isApplePaySupported, setIsApplePaySupported] = useState(false);
+    const [isApplePaySupported, setIsApplePaySupported] = useState(true);
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
     const [renderItemdata, setrenderItemdata] = useState(props?.route?.params?.RenderItemdata ? props?.route?.params?.RenderItemdata : {});
     const [SelectpackageCurrency, setSelectpcakageCurrency] = useState(props?.route?.params?.SelectpcakageCurrency?.length > 0 ? props?.route?.params?.SelectpcakageCurrency : []);
@@ -62,12 +63,12 @@ const Payment = (props) => {
             setIsApplePaySupported(await isPlatformPaySupported());
             console.log("isPlatformPaySupported==>", isApplePaySupported)
         })();
-        (async function () {
-            if (!(await isPlatformPaySupported({ googlePay: { testEnv: true } }))) {
-                Alert.alert('Google Pay is not supported.');
-                return;
-            }
-        })();
+        // (async function () {
+        //     if (!(await isPlatformPaySupported({ googlePay: { testEnv: true } }))) {
+        //         Alert.alert('Google Pay is not supported.');
+        //         return;
+        //     }
+        // })();
     }, []);
     useEffect(() => {
         setSelectpcakageCurrency(props?.route?.params?.SelectpcakageCurrency?.length > 0 ? props?.route?.params?.SelectpcakageCurrency : [])
@@ -92,8 +93,8 @@ const Payment = (props) => {
         ismonthly,
         selectcurrencyitem,
         autorenewal) => {
-        console.log('flkjdskjghdifjsodhs', `https://43cf-2402-a00-404-2f26-8f9-cd5b-6473-3564.ngrok-free.app/api/create-checkout-session/StripeSubscriptioncreate?UserID=${user?._id}&PackageID=${packageid}&PackagePriceID=${selectcurrencyitem?.value}&Isautorenewal=${autorenewal}`)
-        return fetch(`https://43cf-2402-a00-404-2f26-8f9-cd5b-6473-3564.ngrok-free.app/api/create-checkout-session/StripeSubscriptioncreate?UserID=${user?._id}&PackageID=${packageid}&PackagePriceID=${selectcurrencyitem?.value}&Isautorenewal=${autorenewal}`,
+        console.log('flkjdskjghdifjsodhs', `${baseURL}api/create-checkout-session/StripeSubscriptioncreate?UserID=${user?._id}&PackageID=${packageid}&PackagePriceID=${selectcurrencyitem?.value}&Isautorenewal=${autorenewal}`)
+        return fetch(`${baseURL}api/create-checkout-session/StripeSubscriptioncreate?UserID=${user?._id}&PackageID=${packageid}&PackagePriceID=${selectcurrencyitem?.value}&Isautorenewal=${autorenewal}`,
             {
                 method: "GET",
                 headers: {
@@ -140,7 +141,7 @@ const Payment = (props) => {
                             ],
                             requiredBillingContactFields: [PlatformPay.ContactField.PhoneNumber, PlatformPay.ContactField.Name, PlatformPay.ContactField.EmailAddress],
 
-                            merchantCountryCode: 'IN',
+                            merchantCountryCode: 'DE',
                             currencyCode: selectcurrencyitem?.label,
                             requiredShippingAddressFields: [
                                 PlatformPay.ContactField.PostalAddress,
@@ -152,7 +153,7 @@ const Payment = (props) => {
                         googlePay: {
                             testEnv: true,
                             merchantName: renderItemdata?.packageName,
-                            merchantCountryCode: 'UK',
+                            merchantCountryCode: 'DE',
                             currencyCode: selectcurrencyitem?.label,
                             billingAddressConfig: {
                                 format: PlatformPay.BillingAddressFormat.Full,

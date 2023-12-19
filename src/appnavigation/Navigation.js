@@ -4,7 +4,7 @@ import { StyleSheet, View, Text, Image, TouchableOpacity } from 'react-native';
 import { createStackNavigator } from '@react-navigation/stack';
 // icon
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-
+import { withIAPContext } from "react-native-iap";
 import { useSelector } from 'react-redux';
 // Screens
 import SplashScreen from '../screen/SplashScreen';
@@ -72,6 +72,7 @@ import PersonalScan_Details from '../screen/PersonalScan_Details';
 import Card from '../screen/Card';
 import Chatlist from '../screen/Chatlist';
 import Payment from '../screen/Payment';
+import InAppPurchase from '../screen/InAppPurchase';
 // navigation
 const Stack = createStackNavigator();
 
@@ -191,6 +192,7 @@ const Alldrawerscreen = ({ navigation, route }) => {
     { name: 'Card', comp: Card },
     { name: 'Chatlist', comp: Chatlist },
     { name: 'Payment', comp: Payment },
+    { name: 'InAppPurchase', comp: withIAPContext(InAppPurchase) },
   ];
   return (
     <Stack.Navigator

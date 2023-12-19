@@ -105,6 +105,23 @@ const DrawerContent = ({ props, route, }) => {
           <Divider />
           <List.Section style={styles.ml10}>
             <List.Item
+              title="In App Purchase"
+              titleStyle={styles.NewTitle}
+              left={props => (
+                // <List.Icon {...props} icon="home-circle" color={Color.themeblue} />
+                // <FontAwesome5 {...props} icon={<Icon name="info" color="#ff0000" />} color={Color.themeblue} />
+                <List.Icon {...props} icon={() => <FontAwesome5 name="crown" color="#fb9e2a" />} color={Color.themeblue} />
+              )}
+              style={styles.sidebarItem}
+              onPress={() => {
+                navigation.dispatch(DrawerActions.toggleDrawer());
+                navigation.push('InAppPurchase');
+              }}
+            />
+          </List.Section>
+          <Divider />
+          <List.Section style={styles.ml10}>
+            <List.Item
               title="My Home"
               titleStyle={styles.NewTitle}
               left={props => (

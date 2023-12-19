@@ -15,5 +15,7 @@ export const contentUrl = "https://sttbloblive.blob.core.windows.net/sampleimage
 // export const STRIPE_PUBLISHABLE_KEY =
 //   "pk_test_51NJTNAFMYmPu5aEaC4Ku5Jrq78Wmni0GfKkCRPkD1lIULIRekytydBiXcNGJ6mzi2MWyMNmj72XF95Z4Dj0f2Fim00G9QF2uuc";
 //LiveMode
+
 export const STRIPE_PUBLISHABLE_KEY = "pk_live_51NJTNAFMYmPu5aEaeBrooWt2PCjSRabPUxZSJIOVWEn2fJ8rL6jMFjCXhYACfdVGfWOgUmTPGH4Y1g6TVoGtTPoF00n64e7gpQ"
 export const Secret_key = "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"
+export const ITUNES_SHARED_SECRET = '61820ff8ed1644688f644b45019fec2c'

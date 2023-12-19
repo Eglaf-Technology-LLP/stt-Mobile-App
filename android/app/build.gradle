@@ -145,6 +145,7 @@ android {
         versionCode 19
         versionName "2.9"
          missingDimensionStrategy 'react-native-camera', 'general' 
+         missingDimensionStrategy 'store', 'play'
          //Local
         //manifestPlaceholders = [auth0Domain: "dev-3yjin90z.us.auth0.com", auth0Scheme: "${applicationId}"]
         //Live

@@ -168,9 +168,9 @@ const Payment = (props) => {
                 Alert.alert(error.code, error.message);
                 return;
             } else {
-                Alert.alert('Success', 'Check the logs for payment intent details.');
-                console.log(JSON.stringify(paymentIntent, null, 2));
-                // createPaymentMethod(clientSecret, selectcurrencyitem, ismonthly)
+                Alert.alert('Success', 'Check the logs for payment intent details.', [
+                      {text: 'OK', onPress: () => backNaviagte()},
+                      ]);
             }
         }
     };

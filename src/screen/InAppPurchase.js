@@ -12,9 +12,12 @@ import {
 
 import {
     PurchaseError,
+    getProducts,
     requestSubscription,
     useIAP,
     validateReceiptIos,
+    // getSubscriptions,
+    getAvailablePurchases
 } from "react-native-iap";
 import { ITUNES_SHARED_SECRET } from "../../config";
 // import { ITUNES_SHARED_SECRET } from "@env";
@@ -27,7 +30,8 @@ const isIos = Platform.OS === "ios";
 
 //product id from appstoreconnect app->subscriptions
 const subscriptionSkus = Platform.select({
-    ios: ["sttMobileAppMonthly"],
+    ios: ['sttyearlypackage', "sttMobileAppMonthly"],
+    // android: ["sttMobileAppMonthly"]
 });
 
 const InAppPurchase = ({ navigation }) => {
@@ -53,11 +57,12 @@ const InAppPurchase = ({ navigation }) => {
             errorLog({ message: "handleGetPurchaseHistory", error });
         }
     };
-
+    console.log('purchaseHistory===>', purchaseHistory)
     useEffect(() => {
         handleGetPurchaseHistory();
     }, [connected]);
 
+    console.log('connected===>', connected)
     const handleGetSubscriptions = async () => {
         try {
             await getSubscriptions({ skus: subscriptionSkus });
@@ -65,27 +70,27 @@ const InAppPurchase = ({ navigation }) => {
             errorLog({ message: "handleGetSubscriptions", error });
         }
     };
+    console.log('subscription===>', subscriptions)
 
     useEffect(() => {
         handleGetSubscriptions();
     }, [connected]);
-
     useEffect(() => {
-        // ... listen if connected, purchaseHistory and subscriptions exist
         if (
             purchaseHistory.find(
                 (x) => x.productId === (subscriptionSkus[0] || subscriptionSkus[1]),
             )
         ) {
-            navigation.navigate("Home");
+            navigation.goBack;
         }
     }, [connected, purchaseHistory, subscriptions]);
 
     const handleBuySubscription = async (productId) => {
         try {
-            await requestSubscription({
+           const subscriptionCreate= await requestSubscription({
                 sku: productId,
             });
+            console.log('subscriptionCreate===>',subscriptionCreate)
             setLoading(false);
         } catch (error) {
             setLoading(false);
@@ -114,12 +119,12 @@ const InAppPurchase = ({ navigation }) => {
                                 },
                                 isTestEnvironment,
                             );
-
+                            console.log('appleReceiptResponse===>',appleReceiptResponse)
                             //if receipt is valid
                             if (appleReceiptResponse) {
                                 const { status } = appleReceiptResponse;
                                 if (status) {
-                                    navigation.navigate("Home");
+                                    // navigation.navigate("Home");
                                 }
                             }
 
@@ -208,7 +213,7 @@ const InAppPurchase = ({ navigation }) => {
                                     </View>
                                     {subscription?.introductoryPriceSubscriptionPeriodIOS && (
                                         <Text>
-                                            Free for 1{" "}
+                                            Free for {subscription?.introductoryPriceNumberOfPeriodsIOS}{" "}
                                             {subscription?.introductoryPriceSubscriptionPeriodIOS}
                                         </Text>
                                     )}

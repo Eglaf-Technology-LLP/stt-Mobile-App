@@ -57,6 +57,7 @@ const InAppPurchase = () => {
         purchaseHistory,
         getPurchaseHistory,
     } = useIAP();
+    const firstboxColor = '#0573be';
     const navigation = useNavigation();
     const window = Dimensions.get('window');
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
@@ -386,8 +387,8 @@ const InAppPurchase = () => {
                                     : null,
                             ]}
                             onPress={async () => {
-                                await GetPackageList(false);
-                                setSelectionismonthly(!selectionismonthly);
+                                // await GetPackageList(false);
+                                // setSelectionismonthly(!selectionismonthly);
                             }}>
                             <Text
                                 style={[
@@ -440,21 +441,8 @@ const InAppPurchase = () => {
                                                 <Text style={styles.planboxsubtext}>{subscription?.currency + " " + subscription?.localizedPrice}</Text>
                                             </View>
                                             <View style={{ paddingVertical: 10 }}></View>
-                                            {/* {item?.Speaktous ?
-                                                <View style={styles.pacageDataRow} >
-                                                    <Pressable
-                                                        style={[
-                                                            styles.planboxbtn,
-                                                        ]}
-                                                        onPress={() => {
-                                                            Linking.openURL(`mailto:'`);
-                                                        }}
-                                                    >
-                                                        <Text style={[styles.planboxbtntext]}>{item?.Speaktous}</Text>
-                                                    </Pressable>
-                                                </View>
-                                                : <></>
-                                            }
+                                          
+                                                  
                                             <View style={styles.pacageDataRow}>
                                                 <Text
                                                     style={{
@@ -462,7 +450,7 @@ const InAppPurchase = () => {
                                                         color: Color.black,
                                                         width: '30%'
                                                     }}>
-                                                    {item?.isAdsAllow ? 'Yes' : 'No'}
+                                                    {'Yes' }
                                                 </Text>
                                                 <Text style={styles.planboxsubtext}>
                                                     Google Ads
@@ -475,7 +463,7 @@ const InAppPurchase = () => {
                                                         color: Color.black,
                                                         width: '30%'
                                                     }}>
-                                                    {item?.articalSavingCount}
+                                                    {'100'}
                                                 </Text>
                                                 <Text style={styles.planboxsubtext}>
                                                     Article/QR Code saved
@@ -488,8 +476,8 @@ const InAppPurchase = () => {
                                                         color: Color.black,
                                                         width: '30%'
                                                     }}>
-                                                    {bytesToSize(item?.dataStorageCount)}
-                                                    {(item?.dataStorageCount) / 1000000}
+                                                    {/* {bytesToSize(item?.dataStorageCount)} */}
+                                                    {'1000'}
                                                 </Text>
                                                 <Text style={styles.planboxsubtext}>
                                                     MB Storage space
@@ -502,13 +490,13 @@ const InAppPurchase = () => {
                                                         color: Color.black,
                                                         width: '30%'
                                                     }}>
-                                                    {item?.dynamicQrCodeCount === -1 ? 'Unlimited' : item?.dynamicQrCodeCount}
+                                                    {'Unlimited'}
                                                 </Text>
                                                 <Text style={styles.planboxsubtext}>
                                                     Dynamic QR Codes
                                                 </Text>
                                             </View>
-                                            {item?.isDisabled ? <></> : */}
+                                             {/*  {item?.isDisabled ? <></> : */}
                                             <View style={styles.btnrow}>
                                                 <TouchableOpacity
                                                     onPress={async () => {
@@ -525,8 +513,7 @@ const InAppPurchase = () => {
                                                         styles.planboxbtn,
                                                         {
                                                             backgroundColor:
-                                                                packageData?.systemPackageDetail?._id ===
-                                                                    item?._id
+                                                                owned
                                                                     ? 'black'
                                                                     : firstboxColor,
                                                         },

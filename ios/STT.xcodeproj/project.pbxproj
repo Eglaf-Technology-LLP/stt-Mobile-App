@@ -79,12 +79,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				069DAAD2A585E1F0F4F6D0A8 /* libPods-STT.a in Frameworks */,
-<<<<<<< Updated upstream
-				59D01F4B2B2ACBC40021F8D2 /* StoreKit.framework in Frameworks */,
-=======
+
 				594CF0BC2B319C9900E541EB /* StoreKit.framework in Frameworks */,
->>>>>>> Stashed changes
-			);
+);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
@@ -125,12 +122,8 @@
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-<<<<<<< Updated upstream
-				59D01F4A2B2ACBC40021F8D2 /* StoreKit.framework */,
-=======
-				594CF0BB2B319C9900E541EB /* StoreKit.framework */,
->>>>>>> Stashed changes
-				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
+       594CF0BB2B319C9900E541EB /* StoreKit.framework */,
+	   ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
 				213B607F68DBA9F6166A649C /* libPods-STT.a */,
 				893D911789652A0070519AD5 /* libPods-STT-STTTests.a */,
 			);

@@ -20,7 +20,6 @@ import {
     requestSubscription,
     useIAP,
     validateReceiptIos,
-    getAvailablePurchases
 } from "react-native-iap";
 import { Color, mobileView, Shadow, SIZES } from '../constants/Constants';
 import {
@@ -33,7 +32,7 @@ import { Height } from '../components/Height';
 import BottomSheet from 'reanimated-bottom-sheet';
 import { LeftIconButton, TextButton } from '../components/Button';
 import Ripple from 'react-native-material-ripple';
-import { Modal } from 'react-native-paper';
+import { ActivityIndicator, Modal } from 'react-native-paper';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { ITUNES_SHARED_SECRET } from "../../config";
 // import { ITUNES_SHARED_SECRET } from "@env";
@@ -59,6 +58,7 @@ const InAppPurchase = () => {
         finishTransaction,
         purchaseHistory,
         getPurchaseHistory,
+        
     } = useIAP();
     const firstboxColor = '#0573be';
     const navigation = useNavigation();
@@ -107,13 +107,19 @@ const InAppPurchase = () => {
     const handleGetSubscriptions = async () => {
         setViewLoading(true)
         try {
-            await getSubscriptions({ skus: subscriptionSkus });
-            GetPackageList(selectionismonthly);
+            const subscribe = await getSubscriptions({ skus: subscriptionSkus });
+
         } catch (error) {
             errorLog({ message: "handleGetSubscriptions", error });
             setViewLoading(false)
         }
     };
+
+    useEffect(() => {
+        if (subscriptions?.length > 0) {
+            GetPackageList(selectionismonthly);
+        }
+    }, [subscriptions]);
 
     const GetPackageList = async (ismonthly) => {
         console.log('ismonthly===', ismonthly);
@@ -133,7 +139,10 @@ const InAppPurchase = () => {
                         // setpackageListData(finalData);
                         let finalData = []
                         let finalSubcription = []
+                        // console.log('responce?.data===>',responce?.data)
+                        // console.log('subscriptions?.data=dfd==>',subscriptions)
                         if (subscriptions?.length > 0) {
+
                             if (ismonthly) {
                                 finalSubcription = subscriptions?.filter(x => x?.subscriptionPeriodUnitIOS?.toLowerCase() == 'month')
                             }
@@ -142,24 +151,29 @@ const InAppPurchase = () => {
                             }
 
                         }
+                        // console.log('subscriptions?.data===>',finalSubcription)
+                        console.log('itemobj==fdembfd=>')
                         responce?.data?.map((item, i) => {
                             if (finalSubcription?.length > 0) {
                                 finalSubcription?.map((itemobj, index) => {
-                                    if (item?.title?.toLowerCase() == itemobj?.packageName?.toLowerCase()) {
+                                    if (itemobj?.title?.trim('')?.toLowerCase() == item?.packageName?.trim('')?.toLowerCase()) {
+                                        console.log('itemobj===>', itemobj)
                                         let tep = {
-                                            packageName: item?.title,
-                                            isAdsAllow: itemobj?.isAdsAllow,
-                                            articalSavingCount: itemobj?.articalSavingCount,
-                                            dataStorageCount: itemobj?.dataStorageCount,
-                                            dynamicQrCodeCount: itemobj?.dataStorageCount,
-                                            localizedPrice: item?.localizedPrice,
-                                            currency: item?.currency,
-                                            productId: item?.productId,
-                                            updatedDate: itemobj?.updatedDate,
+                                            packageName: itemobj?.title,
+                                            isAdsAllow: item?.isAdsAllow,
+                                            articalSavingCount: item?.articalSavingCount,
+                                            dataStorageCount: item?.dataStorageCount,
+                                            dynamicQrCodeCount: item?.dataStorageCount,
+                                            localizedPrice: itemobj?.localizedPrice,
+                                            currency: itemobj?.currency,
+                                            productId: itemobj?.productId,
+                                            updatedDate: item?.updatedDate,
                                         }
-                                        finalData(tep)
+                                        finalData.push(tep)
                                     }
                                 })
+
+
                             }
                         })
                         setpackageListData(finalData);
@@ -206,7 +220,7 @@ const InAppPurchase = () => {
             }
         }
     };
-
+   
     useEffect(() => {
         const checkCurrentPurchase = async (purchase) => {
             if (purchase) {
@@ -226,7 +240,7 @@ const InAppPurchase = () => {
                             if (appleReceiptResponse) {
                                 const { status } = appleReceiptResponse;
                                 if (status) {
-                                    // navigation.navigate("Home");
+                                    navigation.goBack();
                                 }
                             }
 
@@ -240,7 +254,23 @@ const InAppPurchase = () => {
         };
         checkCurrentPurchase(currentPurchase);
     }, [currentPurchase, finishTransaction]);
-
+    const bytesToSize = bytes => {
+        if (bytes !== null && bytes !== '' && bytes !== undefined) {
+            var sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
+            if (bytes == 0) return 0;
+            var i = parseInt(Math.floor(Math.log(bytes) / Math.log(1000)));
+            if (i == 0) return bytes;
+            return (bytes / Math.pow(1024, i)).toFixed(0);
+        } else {
+            return 'N/A';
+        }
+        //   if (i == 0) return bytes + ' ' + sizes[i];
+        //   return (bytes / Math.pow(1024, i)).toFixed(0) + ' ' + sizes[i];
+        // } else {
+        //   return 'N/A';
+        // }
+    };
+    console.log("purchaseHistory===>", subscriptions);
     return (
         <SafeAreaView>
             <Loader
@@ -340,8 +370,8 @@ const InAppPurchase = () => {
                                             <Text style={styles.buttonText}>Continue to App</Text>
                                         </TouchableOpacity>
                                     )}
-                                    {loading && <ActivityIndicator size="large" />}
-                                    {!loading && !owned && isIos && (
+                                    {viewLoading && <ActivityIndicator size="large" />}
+                                    {!viewLoading && !owned && isIos && (
                                         <TouchableOpacity
                                             style={styles.button}
                                             onPress={() => {
@@ -463,7 +493,7 @@ const InAppPurchase = () => {
                                     const owned = purchaseHistory.find(
                                         (s) => s?.productId === item.productId,
                                     );
-                                    console.log("subscriptions===>", item);
+
                                     return (
                                         <View
                                             style={[
@@ -575,15 +605,17 @@ const InAppPurchase = () => {
                                                         },
                                                     ]}>
                                                     <Text style={[styles.planboxbtntext]}>
-                                                        {owned === true
+                                                        {owned
                                                             ? 'continue'
                                                             : 'Subscribe'}
                                                     </Text>
                                                 </TouchableOpacity>
-                                                {owned === true ? (
+                                                {owned  ? (
                                                     <TouchableOpacity
                                                         onPress={() => {
-                                                            setCancelvisible(true);
+                                                            // setCancelvisible(true);
+                                                            Linking.openURL('https://buy.itunes.apple.com/WebObjects/MZFinance.woa/wa/manageSubscriptions')
+
                                                         }}
                                                         style={[
                                                             styles.planboxbtn,

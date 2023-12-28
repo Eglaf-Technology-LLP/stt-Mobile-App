@@ -16,7 +16,6 @@
 		594CF0BC2B319C9900E541EB /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 594CF0BB2B319C9900E541EB /* StoreKit.framework */; };
 		5954C8C929E4062D00833408 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 5954C8C829E4062D00833408 /* GoogleService-Info.plist */; };
 		5954C8CA29E4062D00833408 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 5954C8C829E4062D00833408 /* GoogleService-Info.plist */; };
-		59D01F4B2B2ACBC40021F8D2 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 59D01F4A2B2ACBC40021F8D2 /* StoreKit.framework */; };
 		7E58C55C86824B639BDD494F /* Poppins-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BFA66BD5774F4156B6CDB11B /* Poppins-SemiBold.ttf */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		81C62B208C3E452694B7C6BB /* Poppins-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3567F4198EA94616BE3D6D77 /* Poppins-Medium.ttf */; };
@@ -52,7 +51,6 @@
 		594CF0BB2B319C9900E541EB /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		595117F529F2C5A000EEB6ED /* STTRelease.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = STTRelease.entitlements; path = STT/STTRelease.entitlements; sourceTree = "<group>"; };
 		5954C8C829E4062D00833408 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "../../../Desktop/sttCertificates/GoogleService-Info.plist"; sourceTree = "<group>"; };
-		59D01F4A2B2ACBC40021F8D2 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		59D74979F7644841B553CE69 /* Poppins-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Regular.ttf"; path = "../src/assets/fonts/Poppins-Regular.ttf"; sourceTree = "<group>"; };
 		59EBD77829E3DE0700B0C830 /* STTDebug.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = STTDebug.entitlements; path = STT/STTDebug.entitlements; sourceTree = "<group>"; };
 		5B58974BA99645FA8ACEC218 /* Poppins-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Bold.ttf"; path = "../src/assets/fonts/Poppins-Bold.ttf"; sourceTree = "<group>"; };
@@ -79,9 +77,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				069DAAD2A585E1F0F4F6D0A8 /* libPods-STT.a in Frameworks */,
-
 				594CF0BC2B319C9900E541EB /* StoreKit.framework in Frameworks */,
-);
+			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
@@ -122,8 +119,8 @@
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-       594CF0BB2B319C9900E541EB /* StoreKit.framework */,
-	   ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
+				594CF0BB2B319C9900E541EB /* StoreKit.framework */,
+				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
 				213B607F68DBA9F6166A649C /* libPods-STT.a */,
 				893D911789652A0070519AD5 /* libPods-STT-STTTests.a */,
 			);
@@ -558,7 +555,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 39;
+				MARKETING_VERSION = 40;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -593,7 +590,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 39;
+				MARKETING_VERSION = 40;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",

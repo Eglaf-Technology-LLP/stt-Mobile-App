@@ -23,6 +23,9 @@ import {
     getAvailablePurchases
 } from "react-native-iap";
 import { Color, mobileView, Shadow, SIZES } from '../constants/Constants';
+import {
+    getAllPackageListWithActivePackage,
+} from '../app/Api/PackagesApi/api';
 import Loader from '../components/Loader';
 import { useSelector } from 'react-redux';
 import MainTabScreen from '../appnavigation/MainTabScreen';
@@ -43,7 +46,7 @@ const isIos = Platform.OS === "ios";
 
 //product id from appstoreconnect app->subscriptions
 const subscriptionSkus = Platform.select({
-    ios: ['sttyearlypackage', "sttMobileAppMonthly"],
+    ios: ['StarterMobileMonthly', "PremiumMobileMonthly", 'StarterMobileYearly', "PremiumMobileYearly"],
     // android: ["sttMobileAppMonthly"]
 });
 
@@ -59,22 +62,14 @@ const InAppPurchase = () => {
     } = useIAP();
     const firstboxColor = '#0573be';
     const navigation = useNavigation();
-    const window = Dimensions.get('window');
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
-    // console.log("kjxkjgxlcvb=>", auth0Tokeninfo);
-    const sheetRef = React.useRef(null);
     const [viewLoading, setViewLoading] = useState(false);
     const [packageListData, setpackageListData] = useState([]);
-    const [packageData, setpackageData] = useState(null);
-    const [renderItemdata, setrenderItemdata] = useState({});
-    const [loading, setLoading] = useState(false);
     const [selectionismonthly, setSelectionismonthly] = useState(true);
-    const [Cancelvisible, setCancelvisible] = useState(false);
     const [PackageDetailViewLoading, setPackageDetailViewLoading] =
         useState(false);
     const [CencelViewLoading, setCencelViewLoading] = useState(false);
-    const [SelectpackageCurrency, setSelectpcakageCurrency] = useState([]);
-    const [autorenewal, setautorenewal] = useState(true);
+
     const [CoustoPacasge, setCoustoPacasge] = useState([
         {
             packageName: 'Customised Mobile',
@@ -96,6 +91,7 @@ const InAppPurchase = () => {
             updatedDate: "1900-07-03T09:45:27.649Z"
         }
     ])
+
     const handleGetPurchaseHistory = async () => {
         try {
             await getPurchaseHistory();
@@ -103,33 +99,96 @@ const InAppPurchase = () => {
             errorLog({ message: "handleGetPurchaseHistory", error });
         }
     };
-    console.log('purchaseHistory===>', purchaseHistory)
+
     useEffect(() => {
         handleGetPurchaseHistory();
     }, [connected]);
 
-    console.log('connected===>', connected)
     const handleGetSubscriptions = async () => {
+        setViewLoading(true)
         try {
             await getSubscriptions({ skus: subscriptionSkus });
+            GetPackageList(selectionismonthly);
         } catch (error) {
             errorLog({ message: "handleGetSubscriptions", error });
+            setViewLoading(false)
         }
     };
-    console.log('subscription===>', subscriptions)
+
+    const GetPackageList = async (ismonthly) => {
+        console.log('ismonthly===', ismonthly);
+        setpackageListData([])
+        if (user?.id !== null && user?.id !== undefined && user?.id !== '') {
+            getAllPackageListWithActivePackage(user?.id, auth0Tokeninfo?.accessToken, ismonthly)
+                .then(responce => {
+                    if (
+                        responce?.data !== null &&
+                        responce?.data !== undefined &&
+                        responce?.data !== '' &&
+                        responce?.data?.length > 0
+                    ) {
+                        // let CoustoPacasgeFinal = [...CoustoPacasge]
+                        // CoustoPacasgeFinal = CoustoPacasgeFinal.concat(responce?.data);
+                        // let finalData = CoustoPacasgeFinal?.sort((a, b) => a?.updatedDate.localeCompare(b?.updatedDate))
+                        // setpackageListData(finalData);
+                        let finalData = []
+                        let finalSubcription = []
+                        if (subscriptions?.length > 0) {
+                            if (ismonthly) {
+                                finalSubcription = subscriptions?.filter(x => x?.subscriptionPeriodUnitIOS?.toLowerCase() == 'month')
+                            }
+                            else {
+                                finalSubcription = subscriptions?.filter(x => x?.subscriptionPeriodUnitIOS?.toLowerCase() == 'year')
+                            }
+
+                        }
+                        responce?.data?.map((item, i) => {
+                            if (finalSubcription?.length > 0) {
+                                finalSubcription?.map((itemobj, index) => {
+                                    if (item?.title?.toLowerCase() == itemobj?.packageName?.toLowerCase()) {
+                                        let tep = {
+                                            packageName: item?.title,
+                                            isAdsAllow: itemobj?.isAdsAllow,
+                                            articalSavingCount: itemobj?.articalSavingCount,
+                                            dataStorageCount: itemobj?.dataStorageCount,
+                                            dynamicQrCodeCount: itemobj?.dataStorageCount,
+                                            localizedPrice: item?.localizedPrice,
+                                            currency: item?.currency,
+                                            productId: item?.productId,
+                                            updatedDate: itemobj?.updatedDate,
+                                        }
+                                        finalData(tep)
+                                    }
+                                })
+                            }
+                        })
+                        setpackageListData(finalData);
+                        setViewLoading(false);
+                    } else {
+                        setpackageListData([])
+                        setViewLoading(false);
+                    }
+                })
+                .catch(err => {
+                    setViewLoading(false);
+                    console.log('PackageListError', err);
+                });
+        }
+    };
 
     useEffect(() => {
         handleGetSubscriptions();
     }, [connected]);
-    useEffect(() => {
-        if (
-            purchaseHistory.find(
-                (x) => x.productId === (subscriptionSkus[0] || subscriptionSkus[1]),
-            )
-        ) {
-            navigation.goBack;
-        }
-    }, [connected, purchaseHistory, subscriptions]);
+
+    // useEffect(() => {
+    //     if (
+    //         purchaseHistory.find(
+    //             (x) => x.productId === (subscriptionSkus[0] || subscriptionSkus[1] || subscriptionSkus[2] || subscriptionSkus[3]),
+    //         )
+    //     ) {
+    //         navigation.goBack;
+    //     }
+    // }, [connected, purchaseHistory, subscriptions]);
 
     const handleBuySubscription = async (productId) => {
         try {
@@ -137,9 +196,9 @@ const InAppPurchase = () => {
                 sku: productId,
             });
             console.log('subscriptionCreate===>', subscriptionCreate)
-            setLoading(false);
+            setViewLoading(false);
         } catch (error) {
-            setLoading(false);
+            setViewLoading(false);
             if (error instanceof PurchaseError) {
                 errorLog({ message: `[${error.code}]: ${error.message}`, error });
             } else {
@@ -184,6 +243,9 @@ const InAppPurchase = () => {
 
     return (
         <SafeAreaView>
+            <Loader
+                visible={viewLoading || PackageDetailViewLoading || CencelViewLoading}
+            />
             <ScrollView>
                 {/* <View style={{ padding: 10 }}>
                     <Text
@@ -283,7 +345,7 @@ const InAppPurchase = () => {
                                         <TouchableOpacity
                                             style={styles.button}
                                             onPress={() => {
-                                                setLoading(true);
+                                                setViewLoading(true);
                                                 handleBuySubscription(subscription.productId);
                                             }}
                                         >
@@ -354,11 +416,6 @@ const InAppPurchase = () => {
                             </Text>
                         </View>
                     </View>
-                    {/* <View style={styles.benefitsrightcontainer}>
-                        <Text style={[styles.benefitstitle1]}>
-                            Please visit qrcode-stt.com to manage youre subscription.
-                        </Text>
-                    </View> */}
                     <View style={styles.btnGroup}>
                         <TouchableOpacity
                             style={[
@@ -387,8 +444,8 @@ const InAppPurchase = () => {
                                     : null,
                             ]}
                             onPress={async () => {
-                                // await GetPackageList(false);
-                                // setSelectionismonthly(!selectionismonthly);
+                                await GetPackageList(false);
+                                setSelectionismonthly(!selectionismonthly);
                             }}>
                             <Text
                                 style={[
@@ -401,12 +458,12 @@ const InAppPurchase = () => {
                     </View>
                     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={mobileView || { width: '100%' }}>
                         <View style={styles.planboxcontainer}>
-                            {subscriptions?.length > 0 ? (
-                                subscriptions.map((subscription, index) => {
+                            {packageListData?.length > 0 ? (
+                                packageListData.map((item, index) => {
                                     const owned = purchaseHistory.find(
-                                        (s) => s?.productId === subscription.productId,
+                                        (s) => s?.productId === item.productId,
                                     );
-                                    console.log("subscriptions", subscription);
+                                    console.log("subscriptions===>", item);
                                     return (
                                         <View
                                             style={[
@@ -426,7 +483,7 @@ const InAppPurchase = () => {
                                             }
                                             <Text
                                                 style={[styles.planboxtitle, { color: firstboxColor }]}>
-                                                {subscription?.title}
+                                                {item?.packageName}
                                             </Text>
 
                                             <Text
@@ -438,11 +495,11 @@ const InAppPurchase = () => {
                                                 {0}£/ Annually (save 20%)
                                             </Text>
                                             <View style={styles.pacageDataRow}>
-                                                <Text style={styles.planboxsubtext}>{subscription?.currency + " " + subscription?.localizedPrice}</Text>
+                                                <Text style={styles.planboxsubtext}>{item?.currency + " " + item?.localizedPrice}</Text>
                                             </View>
                                             <View style={{ paddingVertical: 10 }}></View>
-                                          
-                                                  
+
+
                                             <View style={styles.pacageDataRow}>
                                                 <Text
                                                     style={{
@@ -450,7 +507,7 @@ const InAppPurchase = () => {
                                                         color: Color.black,
                                                         width: '30%'
                                                     }}>
-                                                    {'Yes' }
+                                                    {item?.isAdsAllow ? 'Yes' : 'No'}
                                                 </Text>
                                                 <Text style={styles.planboxsubtext}>
                                                     Google Ads
@@ -463,7 +520,7 @@ const InAppPurchase = () => {
                                                         color: Color.black,
                                                         width: '30%'
                                                     }}>
-                                                    {'100'}
+                                                    {item?.articalSavingCount}
                                                 </Text>
                                                 <Text style={styles.planboxsubtext}>
                                                     Article/QR Code saved
@@ -476,8 +533,8 @@ const InAppPurchase = () => {
                                                         color: Color.black,
                                                         width: '30%'
                                                     }}>
-                                                    {/* {bytesToSize(item?.dataStorageCount)} */}
-                                                    {'1000'}
+                                                    {bytesToSize(item?.dataStorageCount)}
+                                                    {(item?.dataStorageCount) / 1000000}
                                                 </Text>
                                                 <Text style={styles.planboxsubtext}>
                                                     MB Storage space
@@ -490,13 +547,12 @@ const InAppPurchase = () => {
                                                         color: Color.black,
                                                         width: '30%'
                                                     }}>
-                                                    {'Unlimited'}
+                                                    {item?.dynamicQrCodeCount === -1 ? 'Unlimited' : item?.dynamicQrCodeCount}
                                                 </Text>
                                                 <Text style={styles.planboxsubtext}>
                                                     Dynamic QR Codes
                                                 </Text>
                                             </View>
-                                             {/*  {item?.isDisabled ? <></> : */}
                                             <View style={styles.btnrow}>
                                                 <TouchableOpacity
                                                     onPress={async () => {
@@ -504,8 +560,8 @@ const InAppPurchase = () => {
 
                                                         }
                                                         else {
-                                                            setLoading(true);
-                                                            handleBuySubscription(subscription.productId);
+                                                            setViewLoading(true);
+                                                            handleBuySubscription(item.productId);
                                                         }
 
                                                     }}
@@ -517,7 +573,6 @@ const InAppPurchase = () => {
                                                                     ? 'black'
                                                                     : firstboxColor,
                                                         },
-                                                        //   {backgroundColor: firstboxColor},
                                                     ]}>
                                                     <Text style={[styles.planboxbtntext]}>
                                                         {owned === true
@@ -542,7 +597,6 @@ const InAppPurchase = () => {
                                                     <></>
                                                 )}
                                             </View>
-                                            {/* }       */}
                                         </View>
                                     );
                                 })

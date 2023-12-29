@@ -105,7 +105,7 @@ const DrawerContent = ({ props, route, }) => {
           <Divider />*/}
           <List.Section style={styles.ml10}>
             <List.Item
-              title="In App Purchase"
+              title="Membership"
               titleStyle={styles.NewTitle}
               left={props => (
                 // <List.Icon {...props} icon="home-circle" color={Color.themeblue} />

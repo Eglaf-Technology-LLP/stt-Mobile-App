@@ -21,6 +21,7 @@ import {
     useIAP,
     validateReceiptIos,
     getAvailablePurchases,
+    
 } from "react-native-iap";
 import { Color, mobileView, Shadow, SIZES } from '../constants/Constants';
 import {
@@ -28,7 +29,13 @@ import {
 } from '../app/Api/PackagesApi/api';
 import Loader from '../components/Loader';
 import { useSelector } from 'react-redux';
+import MainTabScreen from '../appnavigation/MainTabScreen';
 import { Height } from '../components/Height';
+import BottomSheet from 'reanimated-bottom-sheet';
+import { LeftIconButton, TextButton } from '../components/Button';
+import Ripple from 'react-native-material-ripple';
+import { ActivityIndicator, Modal } from 'react-native-paper';
+import AntDesign from 'react-native-vector-icons/AntDesign';
 import { ITUNES_SHARED_SECRET } from "../../config";
 // import { ITUNES_SHARED_SECRET } from "@env";
 
@@ -53,10 +60,12 @@ const InAppPurchase = () => {
         finishTransaction,
         purchaseHistory,
         getPurchaseHistory,
+
     } = useIAP();
     const firstboxColor = '#0573be';
     const navigation = useNavigation();
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
+    // console.log('user===fhdsj=>',user)
     const [viewLoading, setViewLoading] = useState(false);
     const [packageListData, setpackageListData] = useState([]);
     const [selectionismonthly, setSelectionismonthly] = useState(true);
@@ -93,33 +102,28 @@ const InAppPurchase = () => {
             errorLog({ message: "handleGetPurchaseHistory", error });
         }
     };
+
     useEffect(() => {
         handleGetPurchaseHistory();
-    }, [connected]);
-
-    const handleGetAvailablePurchases = async () => {
-        try {
-            const ablablePurchase = await getAvailablePurchases();
-            console.log('ablablePurchase=====>', ablablePurchase)
-        } catch (error) {
-            errorLog({ message: "handleGetPurchaseHistory", error });
-        }
-    };
-    useEffect(() => {
-        handleGetAvailablePurchases();
     }, [connected]);
 
     const handleGetSubscriptions = async () => {
         setViewLoading(true)
         try {
-            await getSubscriptions({ skus: subscriptionSkus });
-            GetPackageList(selectionismonthly);
+            const subscribe = await getSubscriptions({ skus: subscriptionSkus });
+
         } catch (error) {
             errorLog({ message: "handleGetSubscriptions", error });
             setViewLoading(false)
         }
     };
 
+    useEffect(() => {
+        if (subscriptions?.length > 0) {
+            GetPackageList(selectionismonthly);
+        }
+    }, [subscriptions]);
+    console.log('itemobj==fdembfd=>', subscriptions)
     const GetPackageList = async (ismonthly) => {
         console.log('ismonthly===', ismonthly);
         setpackageListData([])
@@ -138,7 +142,10 @@ const InAppPurchase = () => {
                         // setpackageListData(finalData);
                         let finalData = []
                         let finalSubcription = []
+                        // console.log('responce?.data===>',responce?.data)
+                        // console.log('subscriptions?.data=dfd==>',subscriptions)
                         if (subscriptions?.length > 0) {
+
                             if (ismonthly) {
                                 finalSubcription = subscriptions?.filter(x => x?.subscriptionPeriodUnitIOS?.toLowerCase() == 'month')
                             }
@@ -147,27 +154,33 @@ const InAppPurchase = () => {
                             }
 
                         }
+                        // console.log('subscriptions?.data===>',finalSubcription)
+
                         responce?.data?.map((item, i) => {
                             if (finalSubcription?.length > 0) {
                                 finalSubcription?.map((itemobj, index) => {
-                                    if (item?.title?.toLowerCase() == itemobj?.packageName?.toLowerCase()) {
+                                    if (itemobj?.title?.trim('')?.toLowerCase() == item?.packageName?.trim('')?.toLowerCase()) {
+                                        console.log('itemobj===>', itemobj)
                                         let tep = {
-                                            packageName: item?.title,
-                                            isAdsAllow: itemobj?.isAdsAllow,
-                                            articalSavingCount: itemobj?.articalSavingCount,
-                                            dataStorageCount: itemobj?.dataStorageCount,
-                                            dynamicQrCodeCount: itemobj?.dataStorageCount,
-                                            localizedPrice: item?.localizedPrice,
-                                            currency: item?.currency,
-                                            productId: item?.productId,
-                                            updatedDate: itemobj?.updatedDate,
+                                            packageName: itemobj?.title,
+                                            isAdsAllow: item?.isAdsAllow,
+                                            articalSavingCount: item?.articalSavingCount,
+                                            dataStorageCount: item?.dataStorageCount,
+                                            dynamicQrCodeCount: item?.dataStorageCount,
+                                            localizedPrice: itemobj?.localizedPrice,
+                                            currency: itemobj?.currency,
+                                            productId: itemobj?.productId,
+                                            updatedDate: item?.updatedDate,
                                         }
-                                        finalData(tep)
+                                        finalData.push(tep)
                                     }
                                 })
+
+
                             }
                         })
-                        setpackageListData(finalData);
+                        let finalData1 = finalData?.sort((a, b) => a?.updatedDate.localeCompare(b?.updatedDate))
+                        setpackageListData(finalData1);
                         setViewLoading(false);
                     } else {
                         setpackageListData([])
@@ -197,11 +210,10 @@ const InAppPurchase = () => {
 
     const handleBuySubscription = async (productId) => {
         try {
-            const subscriptionCreate = await requestSubscription({
+            await requestSubscription({
                 sku: productId,
-                appAccountToken: user?._id
+                appAccountToken: user?._id,
             });
-            console.log('subscriptionCreate===>', subscriptionCreate)
             setViewLoading(false);
         } catch (error) {
             setViewLoading(false);
@@ -211,62 +223,59 @@ const InAppPurchase = () => {
                 errorLog({ message: "handleBuySubscription", error });
             }
         }
-        //    await requestSubscription({ sku: productId, appAccountToken: user?._id }).then((data) => {
-        //         console.log('iap data:', data);
-        //         user.upgradeUser({
-        //             productId: data.productId,
-        //             purchaseToken: Platform.select({ ios: data.transactionReceipt, android: data.purchaseToken }),
-        //         }).then(() => {
-        //             setloading(false);
-        //             RNIap.finishTransaction(data, false);
-        //             navigation.navigate('PlusCeleb');
-        //         }).catch(() => {
-        //             setloading(false);
-        //         });
-        //     }).catch((err) => {
-        //         setloading(false);
-        //         console.log('iap err', err);
-        //         Message(
-        //             err.message,
-        //             'warning',
-        //         );
-        //     });
     };
-
-    useEffect(() => {
-        const checkCurrentPurchase = async (purchase) => {
-            if (purchase) {
-                try {
-                    const receipt = purchase.transactionReceipt;
-                    if (receipt) {
-                        if (Platform.OS === "ios") {
-                            const isTestEnvironment = __DEV__;
-                            const appleReceiptResponse = await validateReceiptIos(
-                                {
-                                    "receipt-data": receipt,
-                                    password: ITUNES_SHARED_SECRET,
-                                },
-                                isTestEnvironment,
-                            );
-                            console.log('appleReceiptResponse===>', appleReceiptResponse)
-                            if (appleReceiptResponse) {
-                                const { status } = appleReceiptResponse;
-                                if (status) {
-                                    // navigation.navigate("Home");
-                                }
+    console.log('finishTransaction====>', currentPurchase)
+    const checkCurrentPurchase = async (purchase) => {
+        if (purchase) {
+            try {
+                const receipt = purchase.transactionReceipt;
+                if (receipt) {
+                    if (Platform.OS === "ios") {
+                        const isTestEnvironment = __DEV__;
+                        const appleReceiptResponse = await validateReceiptIos(
+                            {
+                                "receipt-data": receipt,
+                                password: ITUNES_SHARED_SECRET,
+                            },
+                            isTestEnvironment,
+                        );
+                        console.log('appleReceiptResponse===>', appleReceiptResponse)
+                        if (appleReceiptResponse) {
+                            const { status } = appleReceiptResponse;
+                            if (status) {
+                                // navigation.navigate("Home");
                             }
-
-                            return;
                         }
+
+                        return;
                     }
-                } catch (error) {
-                    console.log("error", error);
                 }
+            } catch (error) {
+                console.log("error", error);
             }
-        };
+        }
+    };
+    useEffect(() => {
+   
         checkCurrentPurchase(currentPurchase);
     }, [currentPurchase, finishTransaction]);
-
+    const bytesToSize = bytes => {
+        if (bytes !== null && bytes !== '' && bytes !== undefined) {
+            var sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
+            if (bytes == 0) return 0;
+            var i = parseInt(Math.floor(Math.log(bytes) / Math.log(1000)));
+            if (i == 0) return bytes;
+            return (bytes / Math.pow(1024, i)).toFixed(0);
+        } else {
+            return 'N/A';
+        }
+        //   if (i == 0) return bytes + ' ' + sizes[i];
+        //   return (bytes / Math.pow(1024, i)).toFixed(0) + ' ' + sizes[i];
+        // } else {
+        //   return 'N/A';
+        // }
+    };
+    // console.log("purchaseHistory===>", purchaseHistory);
     return (
         <SafeAreaView>
             <Loader
@@ -366,8 +375,8 @@ const InAppPurchase = () => {
                                             <Text style={styles.buttonText}>Continue to App</Text>
                                         </TouchableOpacity>
                                     )}
-                                    {loading && <ActivityIndicator size="large" />}
-                                    {!loading && !owned && isIos && (
+                                    {viewLoading && <ActivityIndicator size="large" />}
+                                    {!viewLoading && !owned && isIos && (
                                         <TouchableOpacity
                                             style={styles.button}
                                             onPress={() => {
@@ -489,7 +498,7 @@ const InAppPurchase = () => {
                                     const owned = purchaseHistory.find(
                                         (s) => s?.productId === item.productId,
                                     );
-                                    console.log("subscriptions===>", item);
+                                     // const owned = currentPurchase?.productId == item.productId
                                     return (
                                         <View
                                             style={[
@@ -511,18 +520,24 @@ const InAppPurchase = () => {
                                                 style={[styles.planboxtitle, { color: firstboxColor }]}>
                                                 {item?.packageName}
                                             </Text>
-
-                                            <Text
-                                                style={[styles.planboxtitle, { color: firstboxColor }]}>
-                                                {0}£ / Month
-                                            </Text>
+                                            {selectionismonthly ?
+                                                <Text
+                                                    style={[styles.planboxtitle, { color: firstboxColor }]}>
+                                                    {item?.localizedPrice} / Month
+                                                </Text>
+                                                :
+                                                <Text
+                                                    style={[styles.planboxtitle, { color: firstboxColor }]}>
+                                                    {item?.localizedPrice} / Year
+                                                </Text>
+                                            }
                                             <Height height={15} />
-                                            <Text style={styles.planboxsubtext}>
+                                            {/* <Text style={styles.planboxsubtext}>
                                                 {0}£/ Annually (save 20%)
-                                            </Text>
-                                            <View style={styles.pacageDataRow}>
+                                            </Text> */}
+                                            {/* <View style={styles.pacageDataRow}>
                                                 <Text style={styles.planboxsubtext}>{item?.currency + " " + item?.localizedPrice}</Text>
-                                            </View>
+                                            </View> */}
                                             <View style={{ paddingVertical: 10 }}></View>
 
 
@@ -531,7 +546,7 @@ const InAppPurchase = () => {
                                                     style={{
                                                         fontFamily: 'Poppins-Bold',
                                                         color: Color.black,
-                                                        width: '30%'
+                                                        width: '35%'
                                                     }}>
                                                     {item?.isAdsAllow ? 'Yes' : 'No'}
                                                 </Text>
@@ -544,7 +559,7 @@ const InAppPurchase = () => {
                                                     style={{
                                                         fontFamily: 'Poppins-Bold',
                                                         color: Color.black,
-                                                        width: '30%'
+                                                        width: '35%'
                                                     }}>
                                                     {item?.articalSavingCount}
                                                 </Text>
@@ -557,7 +572,7 @@ const InAppPurchase = () => {
                                                     style={{
                                                         fontFamily: 'Poppins-Bold',
                                                         color: Color.black,
-                                                        width: '30%'
+                                                        width: '35%'
                                                     }}>
                                                     {bytesToSize(item?.dataStorageCount)}
                                                     {(item?.dataStorageCount) / 1000000}
@@ -571,7 +586,7 @@ const InAppPurchase = () => {
                                                     style={{
                                                         fontFamily: 'Poppins-Bold',
                                                         color: Color.black,
-                                                        width: '30%'
+                                                        width: '35%'
                                                     }}>
                                                     {item?.dynamicQrCodeCount === -1 ? 'Unlimited' : item?.dynamicQrCodeCount}
                                                 </Text>
@@ -601,15 +616,17 @@ const InAppPurchase = () => {
                                                         },
                                                     ]}>
                                                     <Text style={[styles.planboxbtntext]}>
-                                                        {owned === true
+                                                        {owned
                                                             ? 'continue'
                                                             : 'Subscribe'}
                                                     </Text>
                                                 </TouchableOpacity>
-                                                {owned === true ? (
+                                                {owned ? (
                                                     <TouchableOpacity
                                                         onPress={() => {
-                                                            setCancelvisible(true);
+                                                            // setCancelvisible(true);
+                                                            Linking.openURL('https://buy.itunes.apple.com/WebObjects/MZFinance.woa/wa/manageSubscriptions')
+
                                                         }}
                                                         style={[
                                                             styles.planboxbtn,

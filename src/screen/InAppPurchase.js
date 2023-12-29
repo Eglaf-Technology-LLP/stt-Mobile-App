@@ -166,7 +166,7 @@ const InAppPurchase = () => {
                                             isAdsAllow: item?.isAdsAllow,
                                             articalSavingCount: item?.articalSavingCount,
                                             dataStorageCount: item?.dataStorageCount,
-                                            dynamicQrCodeCount: item?.dataStorageCount,
+                                            dynamicQrCodeCount: item?.dynamicQrCodeCount,
                                             localizedPrice: itemobj?.localizedPrice,
                                             currency: itemobj?.currency,
                                             productId: itemobj?.productId,
@@ -574,7 +574,7 @@ const InAppPurchase = () => {
                                                         color: Color.black,
                                                         width: '35%'
                                                     }}>
-                                                    {bytesToSize(item?.dataStorageCount)}
+                                                    {/* {bytesToSize(item?.dataStorageCount)} */}
                                                     {(item?.dataStorageCount) / 1000000}
                                                 </Text>
                                                 <Text style={styles.planboxsubtext}>

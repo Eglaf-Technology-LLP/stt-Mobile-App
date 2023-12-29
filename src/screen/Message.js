@@ -476,7 +476,7 @@ const Message = ({ route }) => {
                             </View>
                         </View>
                     </Modal>
-                    <Height height={50} />
+                    {/* <Height height={50} /> */}
                 </KeyboardAvoidingView>
                 <MainTabScreen active='home' />
             </SafeAreaView>
@@ -553,7 +553,7 @@ const styles = StyleSheet.create({
     sendmsgcontainer: {
         flexDirection: 'row',
         alignItems: 'flex-end',
-        marginVertical: 15,
+        marginVertical: 30,
         backgroundColor: 'transparent',
     },
     sendiconcontainer: {

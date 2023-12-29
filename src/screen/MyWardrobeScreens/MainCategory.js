@@ -12,7 +12,8 @@ import {
   Button,
   Alert,
   RefreshControl,
-  ToastAndroid
+  ToastAndroid,
+  Platform
 } from 'react-native';
 import Toast from 'react-native-root-toast';
 import { ScrollView } from 'react-native-gesture-handler';

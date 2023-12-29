@@ -9,7 +9,8 @@ import {
   SafeAreaView,
   RefreshControl,
   Pressable,
-  ToastAndroid
+  ToastAndroid,
+  Platform
 } from 'react-native';
 import Toast from 'react-native-root-toast';
 // styles

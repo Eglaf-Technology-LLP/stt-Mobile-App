@@ -8,7 +8,8 @@ import {
   TextInput,
   SafeAreaView,
   Pressable,
-  ToastAndroid
+  ToastAndroid,
+  Platform
 } from 'react-native';
 // styles
 import MainStyle from '../../Style/Styles';

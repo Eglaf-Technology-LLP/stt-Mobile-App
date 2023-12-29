@@ -93,9 +93,20 @@ const InAppPurchase = () => {
             errorLog({ message: "handleGetPurchaseHistory", error });
         }
     };
-
     useEffect(() => {
         handleGetPurchaseHistory();
+    }, [connected]);
+
+    const handleGetAvailablePurchases = async () => {
+        try {
+            const ablablePurchase = await getAvailablePurchases();
+            console.log('ablablePurchase=====>', ablablePurchase)
+        } catch (error) {
+            errorLog({ message: "handleGetPurchaseHistory", error });
+        }
+    };
+    useEffect(() => {
+        handleGetAvailablePurchases();
     }, [connected]);
 
     const handleGetSubscriptions = async () => {

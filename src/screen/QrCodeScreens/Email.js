@@ -103,9 +103,15 @@ const Email = ({ route }) => {
         setQRcodeNameError("Please fill Qrcode Name")
         return;
       }
-      if (!MyEmail) {
-        setMyEmailError("Please fill Email address")
-        return;
+      if (MyEmail?.trim()?.length > 0) {
+        if (!(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(email))) {
+          setMyEmailError('Please fill valid email address');
+          Retable = false;
+        }
+      }
+      else {
+        setMyEmailError('Please fill Email address')
+        Retable = false;
       }
 
       let qrcodeTypeModel = {
@@ -203,9 +209,15 @@ const Email = ({ route }) => {
         setQRcodeNameError("Please fill Qrcode Name")
         return;
       }
-      if (!MyEmail) {
-        setMyEmailError("Please fill Email address")
-        return;
+      if (MyEmail?.trim()?.length > 0) {
+        if (!(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(email))) {
+          setMyEmailError('Please fill valid email address');
+          Retable = false;
+        }
+      }
+      else {
+        setMyEmailError('Please fill Email address')
+        Retable = false;
       }
       let id = "";
       if (Qrcodetypedata?._id !== null && Qrcodetypedata?._id !== "" && Qrcodetypedata?._id !== undefined) {

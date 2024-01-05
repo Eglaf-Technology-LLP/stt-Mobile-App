@@ -178,7 +178,13 @@ const ContactandHelp = ({ navigation }) => {
       // })
       // setViewLoading(true)
       let Retable = true;
-      if (email?.trim()?.length == 0) {
+      if (email?.trim()?.length > 0) {
+        if (!(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(email))) {
+          setEmailError('Please enter valid email');
+          Retable = false;
+        }
+      }
+      else {
         setEmailError('Please enter your email')
         Retable = false;
       }

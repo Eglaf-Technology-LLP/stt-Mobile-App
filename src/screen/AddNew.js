@@ -160,16 +160,16 @@ const AddNew = ({ route }) => {
                 getMystuffByID(user?.id, ProductIDObj, auth0Tokeninfo?.accessToken)
                     .then((res) => {
                         console.log("res.data", res?.data)
+                        console.log('res.data?.regularPrice).toFixed(2)==>', parseFloat(res.data?.regularPrice).toFixed(2))
                         setProductDetails(res.data)
-                        setStuffName(res.data?.articleName)
-                        setCItem1(res.data?.categorydetail)
-                        setSubitem1(res.data?.subCategoryDetail)
-                        setStuffImage(res.data?.articleImage)
-                        setStuffRemark(res.data?.remarks)
-                        setStuffFileUploadImage(res.data?.aarticleProductSegment[0].articleDocumentList)
+                        if (res.data?.warrantyExpiryDateList?.length > 0) {
+                            let temp = []
+                            res.data?.warrantyExpiryDateList?.map((item) => {
+                                temp.push(new Date(item))
+                            })
+                            setMultidates(temp)
+                        }
                         setStuffCurrencyID(res.data?.currencyDetail._id)
-                        console.log("price", parseFloat(res.data?.regularPrice).toFixed(2))
-                        // setStuffPrice(res.data?.regularPrice.toString())
                         setStuffPrice(parseFloat(res.data?.regularPrice).toFixed(2))
                         setStuffPurchaseDate(moment(res.data?.purchaseDate).format("DD-MM-YYYY"))
                         setStuffExpiryDate(moment(res.data?.warrantyExpiryDate).format("DD-MM-YYYY"))
@@ -180,14 +180,15 @@ const AddNew = ({ route }) => {
                         setAddedDate(moment(res.data?.addedDate).format("DD-MM-YYYY"))
                         setWarentyExpairyID(res.data?.warrantyExpiryType);
                         setToggleCheckBox(res.data?.isNotificationFire);
+                        setStuffName(res.data?.articleName)
+                        setCItem1(res.data?.categorydetail)
+                        setSubitem1(res.data?.subCategoryDetail)
+                        setStuffImage(res.data?.articleImage)
+                        setStuffRemark(res.data?.remarks)
+                        setStuffFileUploadImage(res.data?.aarticleProductSegment[0].articleDocumentList)
+
                         // setMultidates(res.data?.warrantyExpiryDateList)
-                        if (res.data?.warrantyExpiryDateList?.length > 0) {
-                            let temp = []
-                            res.data?.warrantyExpiryDateList?.map((item) => {
-                                temp.push(new Date(item))
-                            })
-                            setMultidates(temp)
-                        }
+
                         SetIsRefresh(false)
                         setViewLoading(false);
                     })
@@ -597,39 +598,8 @@ const AddNew = ({ route }) => {
             })
 
     }
-    const CreateSegmentList = (ArticleproductId) => {
-        let retval = true;
-        if (ArticleproductId === null || ArticleproductId === undefined || ArticleproductId === "") {
-            retval = false;
-        }
-        if (retval === true) {
-            if (user !== null && user !== undefined && user !== "") {
-                let ArticleSegment = ['Product Detail', 'Material', 'Sustainability']
-                createSegmentList(ArticleSegment, user?.id, ArticleproductId, auth0Tokeninfo?.accessToken)
-                    .then((res) => {
-                        if (StuffFileUploadPdf.length > 0 || StuffFileUploadImage.length > 0)
-                            GetAllArticleSegmentList(ArticleproductId);
-                    })
-            }
-        }
-    }
-    const GetAllArticleSegmentList = (ProductObj) => {
-        if (ProductObj === null || ProductObj === undefined || ProductObj === "") {
-            setViewLoading(true);
-        }
-        if (user !== null && user !== "" && user !== undefined) {
-            getAllArticleSegmentList(user?.id, ProductObj, auth0Tokeninfo?.accessToken)
-                .then((res) => {
-                    if (res.data.length > 0) {
-                        var first = res.data[0];
-                        if (first != null && first !== undefined) {
-                            SegmentDocumentUpload(first._id);
-                        }
-                    }
-                })
-        }
-    }
     const SegmentDocumentUpload = (LabelIDObj) => {
+        console.log('LabelIDObj=====>',LabelIDObj)
         let retval = true;
         if (StuffFileUploadImage.length === 0) {
             retval = false;
@@ -675,6 +645,44 @@ const AddNew = ({ route }) => {
                     })
                     .catch(() => {
 
+                    })
+            }
+        }
+    }
+    const GetAllArticleSegmentList = (ProductObj) => {
+        if (ProductObj === null || ProductObj === undefined || ProductObj === "") {
+            setViewLoading(true);
+        }
+        if (user !== null && user !== "" && user !== undefined) {
+            getAllArticleSegmentList(user?.id, ProductObj, auth0Tokeninfo?.accessToken)
+                .then((res) => {
+                    console.log('res=====>', res.data)
+                    if (res.data.length > 0) {
+                        var first = res.data[0];
+                        if (first != null && first !== undefined) {
+                            SegmentDocumentUpload(first._id);
+                        }
+                    }
+                })
+        }
+    }
+    const CreateSegmentList = (ArticleproductId) => {
+        let retval = true;
+        if (ArticleproductId === null || ArticleproductId === undefined || ArticleproductId === "") {
+            retval = false;
+        }
+        if (retval === true) {
+            if (user !== null && user !== undefined && user !== "") {
+                let ArticleSegment = ['Product Detail', 'Material', 'Sustainability']
+                createSegmentList(ArticleSegment, user?.id, ArticleproductId, auth0Tokeninfo?.accessToken)
+                    .then((res) => {
+                        console.log('responses===kjfks>', res?.data)
+                        if ((res?.data?.length > 0) && (StuffFileUploadPdf.length > 0 || StuffFileUploadImage.length > 0))
+                            // GetAllArticleSegmentList(ArticleproductId);
+                            var first = res.data[0];
+                            if (first != null && first !== undefined) {
+                                SegmentDocumentUpload(first._id);
+                            }
                     })
             }
         }
@@ -736,11 +744,11 @@ const AddNew = ({ route }) => {
                                 .then((res) => {
                                     setViewLoading(true)
                                     if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
+                                        CreateSegmentList(res.data?._id)
                                         if (SId !== null && SId !== undefined && SId !== "") {
                                             UpdateQrCodeScanHistoryIsSavedToSTTWallet()
                                         }
                                         fileUploadLablePost(res.data?._id);
-                                        CreateSegmentList(res.data?._id)
                                         QrCodeGenerate(res.data?._id)
                                         cleremodel();
                                     }
@@ -824,11 +832,10 @@ const AddNew = ({ route }) => {
 
                     updateMyStuff(user?.id, Articlemodel, ProductObj, auth0Tokeninfo?.accessToken)
                         .then((res) => {
+                            console.log('res.data?._id==>', res.data?._id)
                             if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
                                 GetAllArticleSegmentList(res.data?._id);
                                 fileUploadLablePost(res.data?._id)
-                                // setViewLoading(false)
-                                // backButtonClick();
                                 cleremodel();
                             }
                             else {

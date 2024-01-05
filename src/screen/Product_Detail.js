@@ -1121,7 +1121,7 @@ const Product_Detail = ({ navigation, route }) => {
                               ProductDetails?.isArticleDescriptionDisplay ?
                                 aarticleProductSegment.map((ListDetails, index) => (
                                   // console.log("ListDetails=>",ListDetails),
-                                  (ListDetails.articleSegmentImageList.length > 0 || ListDetails.articleVideoList.length > 0 || ListDetails.articleDocumentList.length > 0 || ListDetails.articleExternalLinkList.length > 0 || ListDetails.description?.length > 0) ?
+                                  ((ListDetails.isArticleSegmentImageDisplay && ListDetails.articleSegmentImageList.length > 0) || (ListDetails.articleVideoList.length > 0 && ListDetails.isArticleSegmentVideoDisplay) || (ListDetails.articleDocumentList.length > 0 && ListDetails.isArticleSegmentDocumentDisplay) || (ListDetails.articleExternalLinkList.length && ListDetails.isArticleSegmentWebLinkDisplay) > 0 || (ListDetails.description?.length > 0 && ListDetails.isArticleSegmentDescriptionDisplay)) ?
                                     <List.Accordion
                                       eventKey={index}
                                       title={ListDetails.title}

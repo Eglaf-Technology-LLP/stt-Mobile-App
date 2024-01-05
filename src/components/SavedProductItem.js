@@ -130,7 +130,7 @@ export const MyStuffItem = props => {
     popoverAnchorRect,
   } = usePopover();
   let FullPath = `${contentUrl + item.articlePics}`;
-  console.log("item.articlePics===>", item.articlePics)
+  // console.log("item.articlePics===>", item.articlePics)
   return (
     <View style={{ paddingRight: props.paddingRight, flex: mobileView ? 1 / 2 : 1 / 3, }}>
       <View style={styles.dataripple}>

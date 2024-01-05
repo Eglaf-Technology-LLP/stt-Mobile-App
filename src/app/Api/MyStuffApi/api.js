@@ -62,7 +62,7 @@ export const updatemyMyWishList = async (userID, body, PID, Token) => {
 
 export const getMystuffByID = async (userID, PID, Token) => {
     var url = baseURL + GetMystuffByID + PID;
-    console.log("65 Token = ", Token)
+    // console.log("65 Token = ", Token)
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -118,7 +118,7 @@ export const getMystuffWithoutByID = async (PID, Token) => {
 // }
 export const updateMyStuff = async (userID, body, PID, Token) => {
     var url = baseURL + UpdateMyStuffById + PID;
-    console.log("104 Token = ", Token)
+    console.log("104 Token = ", url)
     const config = {
         headers: {
             'Content-Type': 'application/json',

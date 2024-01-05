@@ -21,7 +21,7 @@ import {
     useIAP,
     validateReceiptIos,
     getAvailablePurchases,
-    
+
 } from "react-native-iap";
 import { Color, mobileView, Shadow, SIZES } from '../constants/Constants';
 import {
@@ -48,7 +48,7 @@ const isIos = Platform.OS === "ios";
 //product id from appstoreconnect app->subscriptions
 const subscriptionSkus = Platform.select({
     ios: ['StarterMobileMonthly', "PremiumMobileMonthly", 'StarterMobileYearly', "PremiumMobileYearly"],
-    // android: ["sttMobileAppMonthly"]
+    android: ["sttMobileAppMonthly"]
 });
 
 const InAppPurchase = () => {
@@ -256,7 +256,7 @@ const InAppPurchase = () => {
         }
     };
     useEffect(() => {
-   
+
         checkCurrentPurchase(currentPurchase);
     }, [currentPurchase, finishTransaction]);
     const bytesToSize = bytes => {
@@ -498,7 +498,7 @@ const InAppPurchase = () => {
                                     const owned = purchaseHistory.find(
                                         (s) => s?.productId === item.productId,
                                     );
-                                     // const owned = currentPurchase?.productId == item.productId
+                                    // const owned = currentPurchase?.productId == item.productId
                                     return (
                                         <View
                                             style={[

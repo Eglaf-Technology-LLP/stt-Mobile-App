@@ -385,19 +385,19 @@ const Membership = () => {
       </View>
     </View>
   );
-  useEffect(() => {
-    // sheetRef.current.snapTo(0);
-    // setrenderItemdata({});
-    GetPackageList(selectionismonthly);
-    // getUsrLoginPackageDetail();
-    const unsubscribe = navigation.addListener('focus', () => {
-      GetPackageList(selectionismonthly);
-      // getUsrLoginPackageDetail();
-      // sheetRef.current.snapTo(0);
-      // setrenderItemdata({});
-    });
-    return unsubscribe;
-  }, []);
+  // useEffect(() => {
+  //   // sheetRef.current.snapTo(0);
+  //   // setrenderItemdata({});
+  //   GetPackageList(selectionismonthly);
+  //   // getUsrLoginPackageDetail();
+  //   const unsubscribe = navigation.addListener('focus', () => {
+  //     GetPackageList(selectionismonthly);
+  //     // getUsrLoginPackageDetail();
+  //     // sheetRef.current.snapTo(0);
+  //     // setrenderItemdata({});
+  //   });
+  //   return unsubscribe;
+  // }, []);
   const GetPackageList = async (ismonthly) => {
     console.log('ismonthly===', ismonthly);
     setpackageListData([])
@@ -671,31 +671,31 @@ const Membership = () => {
             </View>
           </View>
           {/* {packageData?.userPackageDetail &&
-                  packageData?.userPackageDetail?._id !== null &&
-                  packageData?.userPackageDetail?._id !== '' &&
-                  packageData?.userPackageDetail?._id !== undefined ? (
-                  <TouchableOpacity
-                    onPress={() => {
-                      // createTwoButtonAlert();
-                      setCancelvisible(true);
-                    }}>
-                    <View style={styles.Cancelplanetitlebtn}>
-                      <Text style={styles.planetitlebtntext}>Cancel your plan</Text>
-                    </View>
-                  </TouchableOpacity>
-                ) : (
-                  <></>
-                )} */}
+            packageData?.userPackageDetail?._id !== null &&
+            packageData?.userPackageDetail?._id !== '' &&
+            packageData?.userPackageDetail?._id !== undefined ? (
+            <TouchableOpacity
+              onPress={() => {
+                // createTwoButtonAlert();
+                setCancelvisible(true);
+              }}>
+              <View style={styles.Cancelplanetitlebtn}>
+                <Text style={styles.planetitlebtntext}>Cancel your plan</Text>
+              </View>
+            </TouchableOpacity>
+          ) : (
+            <></>
+          )} */}
 
-          {/* <View style={styles.planetitlebtn}>
-            <Text style={styles.planetitlebtntext}></Text>
-          </View> */}
+          <View style={styles.planetitlebtn}>
+            <Text style={styles.planetitlebtntext}>Choose your plan</Text>
+          </View>
           <View style={styles.benefitsrightcontainer}>
             <Text style={[styles.benefitstitle1]}>
               Please visit qrcode-stt.com to manage youre subscription.
             </Text>
           </View>
-          <View style={styles.btnGroup}>
+          {/* <View style={styles.btnGroup}>
             <TouchableOpacity
               style={[
                 styles.btn,
@@ -909,7 +909,7 @@ const Membership = () => {
               )}
 
             </View>
-          </ScrollView>
+          </ScrollView> */}
         </View>
       </ScrollView>
       <Height height={50} />

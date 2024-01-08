@@ -86,9 +86,9 @@ const DrawerContent = ({ props, route, }) => {
             </View>
           </View>
           <Divider />
-          {/* <List.Section style={styles.ml10}>
+          <List.Section style={styles.ml10}>
             <List.Item
-              title="Membership"
+              title="Upgrade to Premium"
               titleStyle={styles.NewTitle}
               left={props => (
                 // <List.Icon {...props} icon="home-circle" color={Color.themeblue} />
@@ -100,9 +100,9 @@ const DrawerContent = ({ props, route, }) => {
                 navigation.dispatch(DrawerActions.toggleDrawer());
                 navigation.push('Membership');
               }}
-            /> 
+            />
           </List.Section>
-          <Divider />*/}
+          {/* <Divider />
           <List.Section style={styles.ml10}>
             <List.Item
               title="Membership"
@@ -118,7 +118,7 @@ const DrawerContent = ({ props, route, }) => {
                 navigation.push('InAppPurchase');
               }}
             />
-          </List.Section>
+          </List.Section> */}
           <Divider />
           <List.Section style={styles.ml10}>
             <List.Item

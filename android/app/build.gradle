@@ -142,8 +142,8 @@ android {
         applicationId "com.scantotellv1.stt"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 19
-        versionName "2.9"
+        versionCode 22
+        versionName "3.4"
          missingDimensionStrategy 'react-native-camera', 'general' 
          missingDimensionStrategy 'store', 'play'
          //Local

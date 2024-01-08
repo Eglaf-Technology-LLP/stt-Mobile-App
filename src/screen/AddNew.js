@@ -443,7 +443,6 @@ const AddNew = ({ route }) => {
                 type: [DocumentPicker.types.pdf, DocumentPicker.types.images],
                 copyTo: 'documentDirectory',
                 allowMultiSelection: true,
-                mode: 'open'
             });
             console.log('PraveenUpadhyayFiles,file', file)
             if (file.length > 0) {

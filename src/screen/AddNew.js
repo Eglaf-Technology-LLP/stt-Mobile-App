@@ -280,7 +280,6 @@ const AddNew = ({ route }) => {
     const RemoveStuffImage = (i) => {
         let stuffImageList = [...StuffImage];
         if (stuffImageList.length > 0 && i > -1) {
-            deleteUploadedFile()
             stuffImageList.splice(i, 1);
             setStuffImage(stuffImageList);
         }
@@ -443,7 +442,8 @@ const AddNew = ({ route }) => {
             const file = await DocumentPicker.pickMultiple({
                 type: [DocumentPicker.types.pdf, DocumentPicker.types.images],
                 copyTo: 'documentDirectory',
-                allowMultiSelection: true
+                allowMultiSelection: true,
+                mode: 'open'
             });
             console.log('PraveenUpadhyayFiles,file', file)
             if (file.length > 0) {
@@ -514,97 +514,52 @@ const AddNew = ({ route }) => {
     }
     const SegmentDocumentUpload = (LabelIDObj) => {
         console.log('LabelIDObj=====>', LabelIDObj)
-        let retval = true;
-        if (StuffFileUploadImage.length === 0) {
-            retval = false;
-        }
-        if (retval === true) {
+        if (StuffFileUploadImage.length > 0) {
             let temp = []
             let temp1 = []
-            if (StuffFileUploadImage.length > 0) {
-                StuffFileUploadImage?.forEach((item, i) => {
-                    console.log("")
-                    if (item.data !== null && item?.data !== undefined && item.data !== "") {
-                        let tep = {
-                            'path': item.path,
-                            'sourceURL': item.path,
-                            'data': item.data,
-                            'size': item?.size
+            StuffFileUploadImage?.forEach((item, i) => {
+                console.log("")
+                if (item.data !== null && item?.data !== undefined && item.data !== "") {
+                    let tep = {
+                        'path': item.path,
+                        'sourceURL': item.path,
+                        'data': item.data,
+                        'size': item?.size
 
-                        }
-                        temp.push(tep)
                     }
-                    else {
-                        if (ProductID !== null && ProductID !== undefined && ProductID !== "") {
-                        }
-                        else {
-                            temp1.push(item.fileName)
-                        }
-                    }
-                })
-                let UploadModel = {
-                    'TargetID': LabelIDObj,
-                    'TargerType': 'ArticleSegmentDocument',
-                    'FileList': temp,
-                    'FilePathList': temp1
+                    temp.push(tep)
                 }
-                let jsonStrigyfimodel = JSON.stringify(UploadModel)
-                uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
-                    .then((res) => {
-                        if (res?.data.responseType === 'Success') {
-                        }
-                        else if (res?.data.responseType === 'Storage Error') {
-                            alert(res?.data.message)
-                        }
-                    })
-                    .catch(() => {
-
-                    })
+                else {
+                    if (ProductID === null || ProductID === undefined || ProductID === "") {
+                        temp1.push(item.fileName)
+                    }
+                }
+            })
+            let UploadModel = {
+                'TargetID': LabelIDObj,
+                'TargerType': 'ArticleSegmentDocument',
+                'FileList': temp,
+                'FilePathList': temp1
             }
-        }
-    }
-    const GetAllArticleSegmentList = (ProductObj) => {
-        if (ProductObj === null || ProductObj === undefined || ProductObj === "") {
-            setViewLoading(true);
-        }
-        if (user !== null && user !== "" && user !== undefined) {
-            getAllArticleSegmentList(user?.id, ProductObj, auth0Tokeninfo?.accessToken)
+            let jsonStrigyfimodel = JSON.stringify(UploadModel)
+            uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
                 .then((res) => {
-                    console.log('res=====>', res.data)
-                    if (res.data.length > 0) {
-                        var first = res.data[0];
-                        if (first != null && first !== undefined) {
-                            SegmentDocumentUpload(first._id);
-                        }
+                    console.log('responsedocupload554===>', res?.data)
+                    if (res?.data.responseType === 'Success') {
+                    }
+                    else if (res?.data.responseType === 'Storage Error') {
+                        alert(res?.data.message)
                     }
                 })
-        }
-    }
-    const CreateSegmentList = (ArticleproductId) => {
-        let retval = true;
-        if (ArticleproductId === null || ArticleproductId === undefined || ArticleproductId === "") {
-            retval = false;
-        }
-        if (retval === true) {
-            if (user !== null && user !== undefined && user !== "") {
-                let ArticleSegment = ['Product Detail', 'Material', 'Sustainability']
-                createSegmentList(ArticleSegment, user?.id, ArticleproductId, auth0Tokeninfo?.accessToken)
-                    .then((res) => {
-                        console.log('responses===kjfks>', res?.data)
-                        if ((res?.data?.length > 0) && (StuffFileUploadPdf.length > 0 || StuffFileUploadImage.length > 0))
-                            // GetAllArticleSegmentList(ArticleproductId);
-                            var first = res.data[0];
-                        if (first != null && first !== undefined) {
-                            SegmentDocumentUpload(first._id);
-                        }
-                    })
-            }
+                .catch(() => {
+
+                })
         }
     }
     const fileUploadLablePost = (LabelIDObj) => {
-        let temp = []
-        let temp1 = []
         if (StuffImage.length > 0) {
+            let temp = []
+            let temp1 = []
             StuffImage?.forEach((item, i) => {
                 console.log("byteStoragesdfsafg=====>", item?.size)
                 if (item.data !== null && item.data !== undefined && item.data !== "") {
@@ -617,10 +572,7 @@ const AddNew = ({ route }) => {
                     temp.push(tep)
                 }
                 else {
-                    if (ProductID !== null && ProductID !== undefined && ProductID !== "") {
-                        backButtonClick()
-                    }
-                    else {
+                    if (ProductID === null || ProductID === undefined || ProductID === "") {
                         temp1.push(item.fileName)
                     }
                 }
@@ -632,7 +584,6 @@ const AddNew = ({ route }) => {
                 'FilePathList': temp1
             }
             let jsonStrigyfimodel = JSON.stringify(UploadModel)
-            console.log("fileUpload te===>jsonStrigyfimodel", jsonStrigyfimodel)
             uploadFiles(jsonStrigyfimodel, user?.id, auth0Tokeninfo?.accessToken)
                 .then((res) => {
                     if (res?.data.responseType === 'Success') {
@@ -641,16 +592,73 @@ const AddNew = ({ route }) => {
                     else if (res?.data.responseType === 'Storage Error') {
                         alert(res?.data.message)
                     }
+                    else {
+                        backButtonClick()
+                    }
                     setViewLoading(false)
                 })
                 .catch((err) => {
                     console.log("fileUploadError===>", err)
                     setViewLoading(false)
+                    backButtonClick()
                 })
         }
         else {
             backButtonClick()
             setViewLoading(false)
+        }
+    }
+    const GetAllArticleSegmentList = (ProductObj) => {
+        if (ProductObj !== null && ProductObj !== undefined && ProductObj !== "") {
+            setViewLoading(true);
+            if (user !== null && user !== "" && user !== undefined) {
+                getAllArticleSegmentList(user?.id, ProductObj, auth0Tokeninfo?.accessToken)
+                    .then((res) => {
+                        console.log('res=====>', res.data)
+                        if (res.data.length > 0) {
+                            var first = res.data[0];
+                            if (first != null && first !== undefined) {
+                                SegmentDocumentUpload(first._id);
+                            }
+                            fileUploadLablePost(ProductObj)
+                        }
+                        else {
+                            fileUploadLablePost(ProductObj)
+                        }
+                    })
+                    .catch((error) => {
+                        console.log('GetAllArticleSegmentListError==>', error)
+                        fileUploadLablePost(ProductObj)
+                    })
+            }
+        }
+    }
+    const CreateSegmentList = (ArticleproductId) => {
+        let retval = true;
+        if (ArticleproductId === null || ArticleproductId === undefined || ArticleproductId === "") {
+            retval = false;
+        }
+        if (retval === true) {
+            if (user !== null && user !== undefined && user !== "") {
+                let ArticleSegment = ['Product Detail', 'Material', 'Sustainability']
+                createSegmentList(ArticleSegment, user?.id, ArticleproductId, auth0Tokeninfo?.accessToken)
+                    .then((res) => {
+                        if ((res?.data?.length > 0)) {
+                            var first = res?.data[0];
+                            if (first != null && first !== undefined) {
+                                SegmentDocumentUpload(first._id);
+                            }
+                            fileUploadLablePost(ArticleproductId)
+                        }
+                        else {
+                            fileUploadLablePost(ArticleproductId)
+                        }
+                    })
+                    .catch((error) => {
+                        console.log('CreateSegmentListError==>', error)
+                        fileUploadLablePost(ArticleproductId)
+                    })
+            }
         }
     }
     const cleremodel = () => {
@@ -746,9 +754,9 @@ const AddNew = ({ route }) => {
                                         if (SId !== null && SId !== undefined && SId !== "") {
                                             UpdateQrCodeScanHistoryIsSavedToSTTWallet()
                                         }
-                                        fileUploadLablePost(res.data?._id);
+                                        // fileUploadLablePost(res.data?._id);
                                         QrCodeGenerate(res.data?._id)
-                                        cleremodel();
+                                        // cleremodel();
                                     }
                                     else {
                                         setViewLoading(false);
@@ -833,8 +841,8 @@ const AddNew = ({ route }) => {
                             console.log('res.data?._id==>', res.data?._id)
                             if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
                                 GetAllArticleSegmentList(res.data?._id);
-                                fileUploadLablePost(res.data?._id)
-                                cleremodel();
+                                // fileUploadLablePost(res.data?._id)
+                                // cleremodel();
                             }
                             else {
                                 setViewLoading(false);

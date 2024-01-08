@@ -33,20 +33,20 @@ const DrawerContent = ({ props, route, }) => {
   const [interval, setintervalobj] = React.useState(null);
   useEffect(() => {
     IsUnreadMessageCount()
-    const unsubscribe = navigation.addListener('focus', () => {
-      const interval1 = setInterval(() => {
-        // IsUnreadMessageCount()
-      }, 1000);
-      setintervalobj(interval1)
-    });
+    // const unsubscribe = navigation.addListener('focus', () => {
+    const interval1 = setInterval(() => {
+      IsUnreadMessageCount()
+    }, 1000);
+    setintervalobj(interval1)
+    // });
     return () => clearInterval(interval);
     // return unsubscribe;
   }, [navigation])
   const IsUnreadMessageCount = async () => {
+    // console.log('PraveenUpadhyaya====>456==>')
     if (user !== null && user !== "" && user !== undefined) {
       await isReadMessegeCount(user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
-          // console.log("resProductchatdataDrower", res.data)
           setUnreadMessege(res.data?.unReadMessageCount)
         })
         .catch((err) => { })

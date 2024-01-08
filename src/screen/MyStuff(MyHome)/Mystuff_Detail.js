@@ -86,7 +86,7 @@ const Mystuff_Detail = ({ route }) => {
     const [isRefresh, SetIsRefresh] = useState(false)
     const [Qrcodetypedata, setQrcodetypedata] = useState([]);
     const [ProductDetails, setProductDetails] = useState(null)
-    console.log('ProductDetails?.aarticleProductSegment[0]==>', ProductDetails?.aarticleProductSegment[0]?.articleDocumentList)
+    console.log('ProductDetails?.aarticleProductSegment[0]==>', ProductDetails?.aarticleProductSegment[0])
     const [viewLoading, setViewLoading] = useState(false);
     const [hidePass, setHidePass] = useState(true);
     const [CombinationID, setCombinationID] = React.useState('');

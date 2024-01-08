@@ -476,7 +476,7 @@ const Message = ({ route }) => {
                             </View>
                         </View>
                     </Modal>
-                    {/* <Height height={50} /> */}
+                    <Height height={50} />
                 </KeyboardAvoidingView>
                 <MainTabScreen active='home' />
             </SafeAreaView>

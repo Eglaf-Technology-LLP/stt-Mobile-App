@@ -9,7 +9,8 @@ import {
   SafeAreaView,
   RefreshControl,
   Pressable,
-  ToastAndroid
+  ToastAndroid,
+  Platform
 } from 'react-native';
 import Toast from 'react-native-root-toast';
 // styles
@@ -177,7 +178,13 @@ const ContactandHelp = ({ navigation }) => {
       // })
       // setViewLoading(true)
       let Retable = true;
-      if (email?.trim()?.length == 0) {
+      if (email?.trim()?.length > 0) {
+        if (!(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(email))) {
+          setEmailError('Please enter valid email');
+          Retable = false;
+        }
+      }
+      else {
         setEmailError('Please enter your email')
         Retable = false;
       }
@@ -322,7 +329,7 @@ const ContactandHelp = ({ navigation }) => {
                             {
                               item.type !== "application/pdf" ?
                                 <Image
-                                  source={{ uri: Platform.OS === 'ios' ? item.sourceURL : item.path }}
+                                  source={{ uri: Platform.OS === 'ios' ? item.sourceURL ? item.sourceURL : item.path : item.path }}
                                   style={styles.dealImage}
                                 />
                                 : <Image

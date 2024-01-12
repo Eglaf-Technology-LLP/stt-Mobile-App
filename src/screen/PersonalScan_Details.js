@@ -12,6 +12,7 @@ import {
     Clipboard,
     Pressable,
     ToastAndroid,
+    Platform,
 } from 'react-native';
 import Toast from 'react-native-root-toast';
 import { ScrollView } from 'react-native-gesture-handler';
@@ -42,7 +43,7 @@ import { Height } from '../components/Height';
 import { FAB } from 'react-native-paper';
 import * as AddCalendarEvent from 'react-native-add-calendar-event';
 import Contacts from 'react-native-contacts';
-import { baseURL } from '../../config'
+import { contentUrl } from '../../config'
 const DEVICE_HEIGHT = Dimensions.get(`window`).height / 1.3;
 const PersonalScan_Details = ({ route }) => {
     const dispatch = useDispatch();
@@ -117,7 +118,7 @@ const PersonalScan_Details = ({ route }) => {
                 postCode: PersonalDetails.postCode,
                 country: ""
             }],
-            thumbnailPath: baseURL + PersonalDetails?.ownerImage,
+            thumbnailPath: contentUrl + PersonalDetails?.ownerImage,
             hasThumbnail: true
         }
         Contacts.openContactForm(newPerson).then(contact => {
@@ -259,7 +260,7 @@ const PersonalScan_Details = ({ route }) => {
                                                             {PersonalDetails?.imagePath !== null && PersonalDetails?.imagePath !== undefined && PersonalDetails?.imagePath !== "" ?
                                                                 <Image
                                                                     // source={require('../assets/Images/Product/prod-1.png')}
-                                                                    source={{ uri: baseURL + PersonalDetails?.imagePath }}
+                                                                    source={{ uri: contentUrl + PersonalDetails?.imagePath }}
                                                                     style={styles.dealImage}
                                                                 />
                                                                 : <Image

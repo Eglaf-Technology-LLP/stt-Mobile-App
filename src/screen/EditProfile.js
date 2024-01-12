@@ -31,7 +31,6 @@ import ImagePicker from 'react-native-image-crop-picker';
 // components
 import { LeftIconButton } from '../components/Button';
 import { Button } from 'react-native-paper';
-import { baseURL } from "../../config";
 import { useSelector, useDispatch } from 'react-redux';
 import Loader from '../components/Loader';
 import { updateUserDetails, getUserDetail } from '../app/Api/Setting/api'
@@ -42,6 +41,7 @@ import Pressable from 'react-native/Libraries/Components/Pressable/Pressable';
 import { checkArticleProductSavingCount, checkStorage } from '../app/Api/PackagesApi/api';
 import { getBottomSpace } from 'react-native-iphone-x-helper';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import { contentUrl } from '../../config';
 
 const data = [
   { label: 'Male', value: 'Male' },
@@ -52,6 +52,7 @@ const EditProfile = ({ route, navigation }) => {
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const dispatch = useDispatch();
   const [visible, setVisible] = useState(false);
+  console.log("user?.profilePicture", user?.profilePicture)
   const [ProfileImage, setProfileImage] = useState(user?.profilePicture);
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
   const [value, setValue] = useState(user?.gender);
@@ -310,15 +311,22 @@ const EditProfile = ({ route, navigation }) => {
                 source={require('../assets/Images/profile-2.jpg')}
                 style={styles.mainimg}
               /> */}
-                {ProfileImage.data === null || ProfileImage.data === undefined || ProfileImage.data === "" ?
-                  <Image
-                    source={{ uri: baseURL + ProfileImage }}
+
+                {
+                  !ProfileImage ? <Image
+                    source={require('../assets/Images/Profile.png')}
                     style={styles.mainimg}
                   />
-                  : <Image
-                    source={{ uri: Platform.OS === 'ios' ? item.sourceURL : ProfileImage.path }}
-                    style={styles.mainimg}
-                  />
+                    :
+                    ProfileImage?.data === null || ProfileImage?.data === undefined || ProfileImage?.data === "" ?
+                      <Image
+                        source={{ uri: contentUrl + ProfileImage }}
+                        style={styles.mainimg}
+                      />
+                      : <Image
+                        source={{ uri: Platform.OS === 'ios' ? ProfileImage.sourceURL ? ProfileImage.sourceURL : ProfileImage.path : ProfileImage.path }}
+                        style={styles.mainimg}
+                      />
                 }
                 <TouchableOpacity onPress={toggle} style={styles.iconcontainer}>
                   <Ionicons name="camera" size={21} color={Color.white} />
@@ -356,7 +364,7 @@ const EditProfile = ({ route, navigation }) => {
                 <Button
                   mode="contained"
                   color="#01337C"
-
+                  onPress={toggle}
                   labelStyle={{ color: 'white', fontSize: 15 }}
                   style={styles.button1}
                   contentStyle={{ paddingVertical: 4 }}>

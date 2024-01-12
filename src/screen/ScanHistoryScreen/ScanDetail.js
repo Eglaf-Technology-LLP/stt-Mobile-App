@@ -51,7 +51,6 @@ import { getMystuffByID, updatemyMyWishList } from '../../app/Api/MyStuffApi/api
 import { Color, Shadow, SIZES, numberoftext, mobileView } from '../../constants/Constants';
 // import { createQrCodeScanhistory } from '../app/Api/ScanHistoryApi/api';
 import { createQrCodeScanhistory, getByIDQrCodeScanhistory, getQrcodestring, updateQrCodeScanhistory, updateQrCodeScanHistoryhistoryName, updateQrCodeScanHistoryIsWishList, getProductarticleCombination } from '../../app/Api/ScanHistoryApi/api';
-import { baseURL } from '../../../config';
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
 import NetInfo from "@react-native-community/netinfo";
@@ -59,6 +58,7 @@ import { sendEmail } from '../../components/ScanHistoryItem'
 import * as AddCalendarEvent from 'react-native-add-calendar-event';
 import Contacts from 'react-native-contacts';
 import { set } from 'react-native-reanimated';
+import { contentUrl } from '../../../config';
 const DEVICE_WIDTH = Dimensions.get(`window`).width;
 const ScanDetail = ({ route }) => {
     const dispatch = useDispatch();
@@ -708,7 +708,7 @@ const ScanDetail = ({ route }) => {
             //     postCode: PersonalDetails.postCode,
             //     country: ""
             // }],
-            // thumbnailPath: baseURL + PersonalDetails?.ownerImage,
+            // thumbnailPath: contentUrl + PersonalDetails?.ownerImage,
             // hasThumbnail: true
         }
         Contacts.openContactForm(newPerson).then(contact => {

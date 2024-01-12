@@ -29,7 +29,7 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { getQrcodestrings, qrcodeTypesave, qrcodeTypeUpdate, updateqrcodeTypestring } from '../../app/Api/QrCodeApi/api';
-import { baseURL, frontURL } from '../../../config';
+import { frontURL } from '../../../config';
 import moment from 'moment';
 import QRCode from 'react-native-qrcode-svg';
 import RNFS from 'react-native-fs';
@@ -103,9 +103,15 @@ const Email = ({ route }) => {
         setQRcodeNameError("Please fill Qrcode Name")
         return;
       }
-      if (!MyEmail) {
-        setMyEmailError("Please fill Email address")
-        return;
+      if (MyEmail?.trim()?.length > 0) {
+        if (!(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(email))) {
+          setMyEmailError('Please fill valid email address');
+          Retable = false;
+        }
+      }
+      else {
+        setMyEmailError('Please fill Email address')
+        Retable = false;
       }
 
       let qrcodeTypeModel = {
@@ -152,8 +158,6 @@ const Email = ({ route }) => {
 
   };
   const Qrcodestringadd = (PID) => {
-
-    // let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID;
     let url = frontURL + 'PersonalQrCodedetails?mapId=' + PID + '&render=details&maptarget=personal';
     let Qrcodestring = {
       _id: PID,
@@ -205,9 +209,15 @@ const Email = ({ route }) => {
         setQRcodeNameError("Please fill Qrcode Name")
         return;
       }
-      if (!MyEmail) {
-        setMyEmailError("Please fill Email address")
-        return;
+      if (MyEmail?.trim()?.length > 0) {
+        if (!(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(email))) {
+          setMyEmailError('Please fill valid email address');
+          Retable = false;
+        }
+      }
+      else {
+        setMyEmailError('Please fill Email address')
+        Retable = false;
       }
       let id = "";
       if (Qrcodetypedata?._id !== null && Qrcodetypedata?._id !== "" && Qrcodetypedata?._id !== undefined) {

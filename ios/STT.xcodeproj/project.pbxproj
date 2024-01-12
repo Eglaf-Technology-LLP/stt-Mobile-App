@@ -13,6 +13,7 @@
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		4BADEA1B1CBA4B78A8D44522 /* Poppins-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B377B111EB404BB4BA2C97A8 /* Poppins-Light.ttf */; };
+		594CF0BC2B319C9900E541EB /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 594CF0BB2B319C9900E541EB /* StoreKit.framework */; };
 		5954C8C929E4062D00833408 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 5954C8C829E4062D00833408 /* GoogleService-Info.plist */; };
 		5954C8CA29E4062D00833408 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 5954C8C829E4062D00833408 /* GoogleService-Info.plist */; };
 		7E58C55C86824B639BDD494F /* Poppins-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BFA66BD5774F4156B6CDB11B /* Poppins-SemiBold.ttf */; };
@@ -47,6 +48,7 @@
 		213B607F68DBA9F6166A649C /* libPods-STT.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-STT.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		2D3A5CD5EE449925D8A2CDC4 /* Pods-STT.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-STT.debug.xcconfig"; path = "Target Support Files/Pods-STT/Pods-STT.debug.xcconfig"; sourceTree = "<group>"; };
 		3567F4198EA94616BE3D6D77 /* Poppins-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Medium.ttf"; path = "../src/assets/fonts/Poppins-Medium.ttf"; sourceTree = "<group>"; };
+		594CF0BB2B319C9900E541EB /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		595117F529F2C5A000EEB6ED /* STTRelease.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = STTRelease.entitlements; path = STT/STTRelease.entitlements; sourceTree = "<group>"; };
 		5954C8C829E4062D00833408 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "../../../Desktop/sttCertificates/GoogleService-Info.plist"; sourceTree = "<group>"; };
 		59D74979F7644841B553CE69 /* Poppins-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Regular.ttf"; path = "../src/assets/fonts/Poppins-Regular.ttf"; sourceTree = "<group>"; };
@@ -75,6 +77,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				069DAAD2A585E1F0F4F6D0A8 /* libPods-STT.a in Frameworks */,
+				594CF0BC2B319C9900E541EB /* StoreKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -116,6 +119,7 @@
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				594CF0BB2B319C9900E541EB /* StoreKit.framework */,
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
 				213B607F68DBA9F6166A649C /* libPods-STT.a */,
 				893D911789652A0070519AD5 /* libPods-STT-STTTests.a */,
@@ -485,6 +489,7 @@
 			baseConfigurationReference = D1757122603AED93EDFE6E9B /* Pods-STT-STTTests.debug.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = 226JEGDNRJ;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"DEBUG=1",
 					"$(inherited)",
@@ -501,7 +506,7 @@
 					"-lc++",
 					"$(inherited)",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = org.stt.scantotell;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/STT.app/STT";
 			};
@@ -513,6 +518,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COPY_PHASE_STRIP = NO;
+				DEVELOPMENT_TEAM = 226JEGDNRJ;
 				INFOPLIST_FILE = STTTests/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 12.4;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -525,7 +531,7 @@
 					"-lc++",
 					"$(inherited)",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = org.stt.scantotell;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/STT.app/STT";
 			};
@@ -549,7 +555,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 28;
+				MARKETING_VERSION = 43;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -584,7 +590,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 28;
+				MARKETING_VERSION = 43;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",

@@ -24,7 +24,7 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { List } from 'react-native-paper';
 import { Switch } from 'react-native-paper';
 import Ripple from 'react-native-material-ripple';
-import { baseURL } from "../../config";
+import { contentUrl } from "../../config";
 import { useSelector, useDispatch } from 'react-redux';
 import { updatePushNotification, updateIsScanURL, updateUponFistPage, updateUponScan, getCoustomerSetting } from '../app/Api/Setting/api';
 import SimpleLineIcons from 'react-native-vector-icons/SimpleLineIcons';
@@ -260,7 +260,7 @@ const Settings = ({ route, navigation }) => {
               <View style={styles.row}>
                 <Image
                   // source={require('../assets/Images/profile-1.jpg')}
-                  source={{ uri: baseURL + user?.profilePicture }}
+                  source={{ uri: contentUrl + user?.profilePicture }}
                   style={styles.ProfileImg}
                 />
                 <View style={styles.bgupload}>

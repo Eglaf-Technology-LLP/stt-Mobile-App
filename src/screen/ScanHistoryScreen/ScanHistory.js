@@ -49,7 +49,6 @@ import { Color, Shadow, SIZES, numberoftext, mobileView } from '../../constants/
 import { deleteQrCodeScanHistory, getallQrCodeScanhistory, updateQrCodeScanHistoryIsWishList, updateQrCodeScanHistoryhistoryName } from '../../app/Api/ScanHistoryApi/api';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
-import { baseURL } from '../../../config';
 import moment from 'moment';
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
@@ -87,7 +86,7 @@ const ScanHistory = ({ navigation }) => {
     marginHorizontal: 30,
     borderRadius: 10,
     width: mobileView ? '90%' : 400,
-    alignSelf:'center',
+    alignSelf: 'center',
   };
   useEffect(() => {
     GetallQrCodeScanhistory();
@@ -315,7 +314,6 @@ const ScanHistory = ({ navigation }) => {
     let Url = items?.url;
     let SID = items?._id;
     let UrlName = items?.historyName
-    // let ScanImage = baseURL + items?.scanImage
     let ScanImage = '';
     navigation.push('ScanDetail', { SID, Url, UrlName, ScanImage });
   }

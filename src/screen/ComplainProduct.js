@@ -19,7 +19,7 @@ import { useSelector } from 'react-redux'
 import MainTabScreen from '../appnavigation/MainTabScreen';
 import { Height } from '../components/Height';
 import Loader from '../components/Loader';
-import { baseURL } from '../../config'
+import { contentUrl } from '../../config'
 import { createchat, getroomid } from '../app/Api/ChatApi/api';
 import { Platform } from 'react-native';
 const ComplainProduct = ({ route, navigation }) => {
@@ -164,8 +164,7 @@ const ComplainProduct = ({ route, navigation }) => {
                   ProductDetails != null ?
                     <Image
                       resizeMode='contain'
-                      // source={{ uri: config.contentUrl.concat("", ProductDetails?.articleImage[0].filePath) }}
-                      source={{ uri: baseURL + ProductDetails?.articleImage[0]?.filePath }}
+                      source={{ uri: contentUrl + ProductDetails?.articleImage[0]?.filePath }}
                       style={styles.dealImage}
                     />
                     :

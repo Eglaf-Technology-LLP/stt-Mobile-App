@@ -53,7 +53,7 @@ const Logout = ({ route }) => {
                 console.log("PraveenLogout=>", success)
             })
             .catch(error => {
-                console.log('Log out cancelled');
+                console.log('Log out cancelled',error);
             });
 
     }
@@ -68,7 +68,8 @@ const Logout = ({ route }) => {
                 console.log("login")
             })
             .catch(error => {
-                console.log('Log out cancelled');
+                console.log('Log out cancelled',error);
+                navigation.goBack()
             });
 
     }

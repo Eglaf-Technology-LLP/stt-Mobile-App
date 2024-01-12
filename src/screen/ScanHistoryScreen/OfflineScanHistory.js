@@ -49,7 +49,6 @@ import { Color, Shadow, SIZES, numberoftext, mobileView } from '../../constants/
 import { adminQrCodeHistory } from '../../app/Api/ScanHistoryApi/api';
 import { useSelector, useDispatch } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
-import { baseURL } from '../../../config';
 import moment from 'moment';
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
@@ -208,27 +207,21 @@ const OfflineScanHistory = ({ navigation }) => {
                     temp.push(item)
                 }
             })
-            console.log("item=>", temp)
-            // let hisrorydata = []
-            //  temp.filter(x => x.createdDate === minDate)
-            //  hisrorydata.push(temp)
-            // console.log("minDatedata=>", hisrorydata)
             if (temp?.length > 0) {
-
                 let Data = temp.sort((a, b) => new Date(a.createdDate) - new Date(b.createdDate));
-                console.log("minDatedataasfds=>", Data)
                 if (Data !== null && Data !== undefined) {
-                    // let minDate = moment(Data[0].createdDate).format("DD-MM-YYYY");
                     let minDate = moment(Data[0].createdDate);
                     let maxDate = moment(Data.reverse()[0].createdDate);
+                    console.log("minDatedataasfds=>227", maxDate)
                     let Date = [];
-                    let finalmindate = moment(minDate).format("DD-MM-YYYY")
-                    let finalmaxdate = moment(maxDate).format("DD-MM-YYYY")
-                    // if (moment(finalmaxdate, 'DD-MM-YYYY').valueOf() >= moment(finalmindate, 'DD-MM-YYYY').valueOf()) {
+                    let finalmindate = moment(minDate).format("YYYY-MM-DD")
                     let hisrorydata = [...temp]
-                    for (let index = maxDate; moment(index).format("DD-MM-YYYY") >= finalmindate; index = moment(index).subtract(1, 'day')) {
+                    if (moment(maxDate).format("29-10-2023") >= "28-09-2023") {
+                        console.log('PraveenUpadhyay===>')
+                    }
+                    for (let index = maxDate; moment(index).format("YYYY-MM-DD") >= finalmindate; index = moment(index).subtract(1, 'day')) {
                         let temp1 = []
-                        let historuData = hisrorydata.filter(x => moment(x.createdDate).format("DD-MM-YYYY") === moment(index).format("DD-MM-YYYY"))
+                        let historuData = hisrorydata.filter(x => moment(x.createdDate).format("YYYY-MM-DD") === moment(index).format("YYYY-MM-DD"))
                         temp1.push(historuData)
                         console.log("hisrorydata=>", temp1)
                         let currentDate = {
@@ -237,20 +230,8 @@ const OfflineScanHistory = ({ navigation }) => {
                         }
                         Date.push(currentDate)
                         maxDate = moment(maxDate).subtract(1, 'day')
-
-
-                        // }
-                        //     let historuData = hisrorydata.filter(x => moment(x.createdDate).format("DD-MM-YYYY") === moment(maxDate).format("DD-MM-YYYY"))
-                        //     temp1.push(historuData)
-                        //     console.log("hisrorydata=>", temp1)
-                        //     let currentDate = {
-                        //         currentDate: maxDate,
-                        //         qrCodeScanHistoryList: temp1
-                        //     }
-                        //     Date.push(currentDate)
-                        //     maxDate = moment(maxDate).subtract(1, 'day')
+                        console.log('maxDate====>', maxDate)
                     }
-                    // console.log("minDatedata=>", Date)
                     setProductData(Date)
                 }
             }

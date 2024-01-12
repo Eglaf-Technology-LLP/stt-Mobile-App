@@ -11,3 +11,4 @@ export const GetUserPackages =
 export const CancelUserPackages =
   'api/UserPackage/AppUserPackageCancel?UserCompanyId=';
 export const GetAllPackageListWithActivePackage = "api/SystemPackage/AppGetAllPackageListWithActivePackage?IsMonthly="
+export const AssignPackage = "api/UserPackage/AppUserPackageSuccess?StripeIntentID="

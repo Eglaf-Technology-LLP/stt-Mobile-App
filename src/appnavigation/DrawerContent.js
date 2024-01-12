@@ -20,10 +20,11 @@ import { isReadMessegeCount } from '../app/Api/ChatApi/api';
 // Constants
 import { Color } from '../constants/Constants';
 import { useNavigation } from '@react-navigation/native';
-import { baseURL } from "../../config";
+import { contentUrl } from '../../config';
 const DrawerContent = ({ props, route, }) => {
   const navigation = useNavigation();
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
+  // console.log('User;lfjdog===>', user)
   // const {CItem , Subitem} = props;
   // const {CItem , Subitem} = null;
   const [CItem, setCItem] = useState(null)
@@ -32,20 +33,20 @@ const DrawerContent = ({ props, route, }) => {
   const [interval, setintervalobj] = React.useState(null);
   useEffect(() => {
     IsUnreadMessageCount()
-    const unsubscribe = navigation.addListener('focus', () => {
-      const interval1 = setInterval(() => {
-        IsUnreadMessageCount()
-      }, 1000);
-      setintervalobj(interval1)
-    });
+    // const unsubscribe = navigation.addListener('focus', () => {
+    const interval1 = setInterval(() => {
+      IsUnreadMessageCount()
+    }, 1000);
+    setintervalobj(interval1)
+    // });
     return () => clearInterval(interval);
     // return unsubscribe;
   }, [navigation])
   const IsUnreadMessageCount = async () => {
+    // console.log('PraveenUpadhyaya====>456==>')
     if (user !== null && user !== "" && user !== undefined) {
       await isReadMessegeCount(user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
-          // console.log("resProductchatdataDrower", res.data)
           setUnreadMessege(res.data?.unReadMessageCount)
         })
         .catch((err) => { })
@@ -59,11 +60,26 @@ const DrawerContent = ({ props, route, }) => {
       <DrawerContentScrollView {...props}>
         <View style={styles.drawerContent}>
           <View style={styles.userInfoSection}>
-            <Avatar.Image
+            {/* <Avatar.Image
               size={50}
               // source={require('../assets/Images/profile-1.jpg')}
-              source={{ uri: baseURL + user?.profilePicture }}
-            />
+              source={{ uri: contentUrl + user?.profilePicture }}
+            /> */}
+            {
+              user?.profilePicture ?
+                <Avatar.Image
+                  size={50}
+                  // source={require('../assets/Images/profile-1.jpg')}
+                  source={{ uri: contentUrl + user?.profilePicture }}
+                />
+                : <Avatar.Image
+                  size={50}
+                  // source={require('../assets/Images/profile-1.jpg')}
+                  source={require('../assets/Images/Profile.png')}
+                />
+
+            }
+
             <View style={styles.rightSectionProfile}>
               <Title numberOfLines={1}>{user?.name}{user?.lastName}</Title>
               <Caption numberOfLines={1}>{user?.email}</Caption>
@@ -82,10 +98,27 @@ const DrawerContent = ({ props, route, }) => {
               style={styles.sidebarItem}
               onPress={() => {
                 navigation.dispatch(DrawerActions.toggleDrawer());
-                navigation.push('UpgradetoPremium');
+                navigation.push('Membership');
               }}
             />
           </List.Section>
+          {/* <Divider />
+          <List.Section style={styles.ml10}>
+            <List.Item
+              title="Membership"
+              titleStyle={styles.NewTitle}
+              left={props => (
+                // <List.Icon {...props} icon="home-circle" color={Color.themeblue} />
+                // <FontAwesome5 {...props} icon={<Icon name="info" color="#ff0000" />} color={Color.themeblue} />
+                <List.Icon {...props} icon={() => <FontAwesome5 name="crown" color="#fb9e2a" />} color={Color.themeblue} />
+              )}
+              style={styles.sidebarItem}
+              onPress={() => {
+                navigation.dispatch(DrawerActions.toggleDrawer());
+                navigation.push('InAppPurchase');
+              }}
+            />
+          </List.Section> */}
           <Divider />
           <List.Section style={styles.ml10}>
             <List.Item
@@ -361,7 +394,18 @@ const DrawerContent = ({ props, route, }) => {
                 }}
 
               />
+              <Divider />
+              <List.Item
+                title="Delete Account"
+                titleStyle={styles.SubTitle1}
+                left={props => <List.Icon {...props} icon="delete" color={Color.red} />}
+                style={styles.sidebarItem1}
+                onPress={() => {
+                  navigation.dispatch(DrawerActions.toggleDrawer());
+                  navigation.push('DeleteAccount');
+                }}
 
+              />
             </List.Accordion>
           </List.Section>
           <Divider />
@@ -380,8 +424,8 @@ const DrawerContent = ({ props, route, }) => {
 
           <List.Section>
             <List.Item
-              title="LogOut"
-              left={props => <List.Icon {...props} icon="file-document-edit-outline" />}
+              title="Logout"
+              left={props => <List.Icon {...props} icon="logout" />}
 
               onPress={() => {
                 // navigation.closeDrawer();

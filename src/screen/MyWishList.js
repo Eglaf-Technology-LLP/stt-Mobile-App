@@ -29,7 +29,6 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 
 import { MyWishListItem } from '../components/MyWishListitem';
 import Fabbutton from '../components/Fabbutton';
-import config from '../../config';
 import Loader from '../components/Loader';
 import { Badge, Snackbar, Modal } from 'react-native-paper';
 import Ripple from 'react-native-material-ripple';
@@ -93,9 +92,9 @@ const MyWishList = ({ }) => {
                 setdeletevisible(true)
             },
             Platform.OS === 'ios' ? 300 : 0,
-          );
-       
-    
+        );
+
+
     };
     const hideModal = () => setdeletevisible(false);
     const containerStyle = {
@@ -146,46 +145,6 @@ const MyWishList = ({ }) => {
             setViewLoading(false);
             SetIsRefresh(false)
         }
-        // AsyncStorage.getItem("UserId")
-        //     .then((value) => {
-        //         value = "620202488a12a21da0b536fe";
-        //         if (value !== "" && value != undefined && value != null) {
-        //             fetch(config.apiUrl + "ArticleProduct/AppGetAllWishList",
-        //                 {
-        //                     method: "GET",
-        //                     headers: {
-        //                         'Content-Type': 'application/json',
-        //                         "userCompanyID": value,
-        //                     },
-        //                     //body: JSON.stringify(selectedCategoryList)
-        //                 })
-        //                 .then((resp) => {
-        //                     resp.json().then((result) => {
-        //                         setViewLoading(false);
-        //                         debugger;
-        //                         if (result !== null) {
-        //                             setProductList(result);
-        //                         }
-        //                         else {
-        //                             setProductList([]);
-        //                         }
-        //                     });
-        //                 }).catch((error) => {
-        //                     setViewLoading(false);
-        //                     setProductList([]);
-        //                 });
-
-        //         }
-        //         else {
-        //             debugger;
-        //             setViewLoading(false);
-        //             setProductList([]);
-        //         }
-
-        //     })
-
-
-
     }
 
     const MyWishlistRemoved = (ItemObj) => {
@@ -257,13 +216,13 @@ const MyWishList = ({ }) => {
                 placeholderColor="gray"
                 style={{
                     suggestion: {
-                      display:'none'
+                        display: 'none'
                     },
-                  }}
-                  onHide={()=>{
+                }}
+                onHide={() => {
                     let ProductDataobj = [...ProductListTemp]
                     setProductData(ProductDataobj)
-                  }}
+                }}
                 onClear={() => {
                     console.log(`Clearing input!`);
                     let ProductDataobj = [...ProductListTemp]
@@ -347,7 +306,7 @@ const MyWishList = ({ }) => {
                     </View>
                 </View>
             </ScrollView>
-            
+
             {/* modal */}
             <Modal
                 visible={deletevisible}
@@ -772,7 +731,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'white',
         alignItems: 'center',
         justifyContent: 'center',
-       ...Shadow,
+        ...Shadow,
         paddingLeft: 10,
         paddingRight: 10,
         paddingVertical: 10,

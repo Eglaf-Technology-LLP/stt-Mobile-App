@@ -46,7 +46,6 @@ import { BottomSheet } from 'react-native-btr';
 import CheckBox from '@react-native-community/checkbox';
 // Constants
 import { Color, mobileView, Shadow, SIZES } from '../../constants/Constants';
-import config from '../../../config';
 import { useSelector } from 'react-redux'
 import Loader from '../../components/Loader';
 import { deletemystuff, getMystuffByID } from '../../app/Api/MyStuffApi/api';
@@ -110,7 +109,7 @@ const SaveProduct = ({ navigation, route }) => {
         alignItems: "center",
         borderRadius: 10,
         width: mobileView ? '90%' : 400,
-        alignSelf:'center',
+        alignSelf: 'center',
     };
     //   endmodal
 

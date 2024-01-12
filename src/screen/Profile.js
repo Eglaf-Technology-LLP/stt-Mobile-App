@@ -28,7 +28,7 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Ripple from 'react-native-material-ripple';
 import { Dropdown } from 'react-native-element-dropdown';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
-import { baseURL } from "../../config";
+import { contentUrl } from "../../config";
 import { useSelector } from 'react-redux';
 import Loader from '../components/Loader';
 // components
@@ -129,11 +129,18 @@ const Profile = ({ route, navigation }) => {
           <View style={styles.ColInput1}>
             <View style={{ width: '40%', }} >
               <View style={styles.Textbox1}>
-                <Image
-                  // source={require('../assets/Images/profile-2.jpg')}
-                  source={{ uri: baseURL + user?.profilePicture }}
-                  style={styles.mainimg}
-                />
+                {user?.profilePicture ?
+                  <Image
+                    source={{ uri: contentUrl + user?.profilePicture }}
+                    style={styles.mainimg}
+                  />
+                  :
+                  <Image
+                    // source={require('../assets/Images/profile-2.jpg')}
+                    source={require('../assets/Images/Profile.png')}
+                    style={styles.mainimg}
+                  />
+                }
               </View>
             </View>
             <View style={{ width: '50%', justifyContent: 'center' }}>

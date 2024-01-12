@@ -50,7 +50,6 @@ import {
   TextButton,
   RoundIconButton,
 } from '../../components/Button';
-import config from '../../../config';
 // import { set } from 'lodash';
 import { useSelector } from 'react-redux';
 import { deletemystuff, getallmystuff, updatemyMyWishList } from '../../app/Api/MyStuffApi/api';
@@ -64,7 +63,7 @@ const MyStuff = ({ route }) => {
   const navigation = useNavigation();
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   console.log("User54=>", user?.id)
-  console.log("auth0Tokeninfo=>", auth0Tokeninfo?.accessToken)
+  // console.log("auth0Tokeninfo=>", auth0Tokeninfo?.accessToken)
   const [Issnackbar, setIssnackbar] = React.useState(false);
   const [Isassending, setIsassending] = React.useState(false);
   const onToggleSnackBar = () => setIssnackbar(!Issnackbar);
@@ -341,6 +340,7 @@ const MyStuff = ({ route }) => {
         setViewLoading(true)
         deletemystuff(user?.id, ProductID?._id, auth0Tokeninfo?.accessToken)
           .then((res) => {
+            console.log('res======>', res)
             setViewLoading(false);
             if (res?.data?.responseType === "Success") {
               GetProductList();

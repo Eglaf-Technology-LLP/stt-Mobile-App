@@ -115,6 +115,14 @@ if [[ "$CONFIGURATION" == "Debug" ]]; then
   install_resource "${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/SimpleLineIcons.ttf"
   install_resource "${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/Zocial.ttf"
   install_resource "${PODS_CONFIGURATION_BUILD_DIR}/React-Core/AccessibilityResources.bundle"
+  install_resource "${PODS_CONFIGURATION_BUILD_DIR}/Stripe/Stripe.bundle"
+  install_resource "${PODS_CONFIGURATION_BUILD_DIR}/StripeCore/StripeCore.bundle"
+  install_resource "${PODS_CONFIGURATION_BUILD_DIR}/StripeFinancialConnections/StripeFinancialConnections.bundle"
+  install_resource "${PODS_CONFIGURATION_BUILD_DIR}/StripePaymentSheet/StripePaymentSheet.bundle"
+  install_resource "${PODS_CONFIGURATION_BUILD_DIR}/StripePayments/StripePayments.bundle"
+  install_resource "${PODS_CONFIGURATION_BUILD_DIR}/StripePayments/Stripe3DS2.bundle"
+  install_resource "${PODS_CONFIGURATION_BUILD_DIR}/StripePaymentsUI/StripePaymentsUI.bundle"
+  install_resource "${PODS_CONFIGURATION_BUILD_DIR}/StripeUICore/StripeUICore.bundle"
   install_resource "${PODS_CONFIGURATION_BUILD_DIR}/TOCropViewController/TOCropViewControllerBundle.bundle"
 fi
 if [[ "$CONFIGURATION" == "Release" ]]; then
@@ -136,6 +144,14 @@ if [[ "$CONFIGURATION" == "Release" ]]; then
   install_resource "${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/SimpleLineIcons.ttf"
   install_resource "${PODS_ROOT}/../../node_modules/react-native-vector-icons/Fonts/Zocial.ttf"
   install_resource "${PODS_CONFIGURATION_BUILD_DIR}/React-Core/AccessibilityResources.bundle"
+  install_resource "${PODS_CONFIGURATION_BUILD_DIR}/Stripe/Stripe.bundle"
+  install_resource "${PODS_CONFIGURATION_BUILD_DIR}/StripeCore/StripeCore.bundle"
+  install_resource "${PODS_CONFIGURATION_BUILD_DIR}/StripeFinancialConnections/StripeFinancialConnections.bundle"
+  install_resource "${PODS_CONFIGURATION_BUILD_DIR}/StripePaymentSheet/StripePaymentSheet.bundle"
+  install_resource "${PODS_CONFIGURATION_BUILD_DIR}/StripePayments/StripePayments.bundle"
+  install_resource "${PODS_CONFIGURATION_BUILD_DIR}/StripePayments/Stripe3DS2.bundle"
+  install_resource "${PODS_CONFIGURATION_BUILD_DIR}/StripePaymentsUI/StripePaymentsUI.bundle"
+  install_resource "${PODS_CONFIGURATION_BUILD_DIR}/StripeUICore/StripeUICore.bundle"
   install_resource "${PODS_CONFIGURATION_BUILD_DIR}/TOCropViewController/TOCropViewControllerBundle.bundle"
 fi
 

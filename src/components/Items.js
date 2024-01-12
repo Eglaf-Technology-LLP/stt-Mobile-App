@@ -19,7 +19,7 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import { Popover, usePopover } from 'react-native-modal-popover';
 import Ripple from 'react-native-material-ripple';
 import { useNavigation } from '@react-navigation/native';
-import config from '../../config';
+import { contentUrl } from '../../config';
 import moment from "moment";
 // components
 import {
@@ -78,20 +78,20 @@ export const ProductItem = props => {
           <View style={styles.imageView}>
             <Image
               // source={item.image}
-              source={{ uri: config.contentUrl.concat("", item.relatedproductImage) }}
+              source={{ uri: contentUrl + item.relatedproductImage }}
               resizeMode="cover"
               style={styles.similarmainimg}
             />
           </View>
           <Text style={styles.similarItemText}>{item.relatedproductName}</Text>
-          <View style={styles.OldPriceTag}>
+          {/* <View style={styles.OldPriceTag}>
             {item.relatedproductSellPrice !== 0 ?
               <>
                 <Text style={styles.OldPrice}>{item.relatedproductRegularPrice ? item.relatedproductRegularPrice : ""} {item.currencySymbol ? item.currencySymbol : ""}</Text>
                 <Text style={styles.similarItemPrice}>{item.relatedproductSellPrice ? item.relatedproductSellPrice : ""} {item.currencySymbol ? item.currencySymbol : ""}</Text>
               </>
               : <Text style={styles.similarItemPrice}>{item.relatedproductRegularPrice ? item.relatedproductRegularPrice : ""} {item.currencySymbol ? item.currencySymbol : ""}</Text>}
-          </View>
+          </View> */}
           {/* <Text style={styles.similarItemDiscount}>{item.Discount} Off</Text> */}
         </View>
       </View>
@@ -190,7 +190,7 @@ export const MyWalletitem = props => {
                   {Itemobg.articlePics ?
                     <Image style={styles.image1}
                       resizeMode='contain'
-                      source={{ uri: config.contentUrl.concat("", Itemobg.articlePics) }}
+                      source={{ uri: contentUrl + Itemobg.articlePics }}
                     />
 
                     : <Image style={styles.image1}

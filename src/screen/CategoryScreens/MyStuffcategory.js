@@ -27,7 +27,6 @@ import SearchHeader from 'react-native-search-header';
 // Constants
 import { Color, Shadow, SIZES } from '../../constants/Constants';
 import Loader from '../../components/Loader';
-import config from '../../../config';
 import { useNavigation } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
 import { deleteallCategory, getallCategory, getallCategorywithsubCategory } from '../../app/Api/CategoryApi/api';
@@ -82,45 +81,7 @@ const MyStuffcategory = ({ route }) => {
         return unsubscribe;
     }, []);
 
-    // const GetCategoryList = () => {
-    //     setCategoryList([]);
-    //     setViewLoading(true);
-    //     AsyncStorage.getItem("UserId")
-    //         .then((value) => {
-    //             value = "620202488a12a21da0b536fe";
-    //             if (value !== "" && value != undefined && value != null) {
-    //                 fetch(config.apiUrl + "Category/AppCategoryListwithsubcategory",
-    //                     {
-    //                         method: "GET",
-    //                         headers: {
-    //                             'Content-Type': 'application/json',
-    //                             "userCompanyID": value,
-    //                         },
-    //                     })
-    //                     .then((resp) => {
-    //                         resp.json().then((result) => {
-    //                             setViewLoading(false);
-    //                             if (result !== null) {
-    //                                 setCategoryList(result);
-    //                             }
-    //                             else {
-    //                                 setCategoryList([]);
-    //                             }
-    //                         });
-    //                     }).catch((error) => {
-    //                         setViewLoading(false);
-    //                         setCategoryList([]);
-    //                     });
 
-    //             }
-    //             else {
-    //                 setViewLoading(false);
-    //                 setCategoryList([]);
-    //             }
-
-    //         })
-
-    // }
     const GetCategoryList = () => {
         setCategoryList([]);
         if (user !== null && user !== "" && user !== undefined) {

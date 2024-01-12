@@ -1,5 +1,5 @@
 import Axios from 'axios';
-import {baseURL} from '../../../../config';
+import { baseURL } from '../../../../config';
 import {
   CheckStorage,
   CheckArticleProductSavingCount,
@@ -8,7 +8,8 @@ import {
   AddPackages,
   GetUserPackages,
   CancelUserPackages,
-  GetAllPackageListWithActivePackage
+  GetAllPackageListWithActivePackage,
+  AssignPackage
 } from './constants';
 
 export const addPackages = async (body, userID, Token) => {
@@ -63,7 +64,7 @@ export const getAllPackages = async (userID, Token) => {
   }
 };
 
-export const getAllPackageListWithActivePackage = async (userID, Token , ismonthly) => {
+export const getAllPackageListWithActivePackage = async (userID, Token, ismonthly) => {
   var url = baseURL + GetAllPackageListWithActivePackage + ismonthly;
   console.log('StorageApiurl==>', url);
   const config = {
@@ -136,6 +137,44 @@ export const userPackagescancel = async (userID, Token) => {
   var url = baseURL + CancelUserPackages + userID;
   // var url =
   //   'https://8f06-103-161-98-132.ngrok-free.app/' + CancelUserPackages + userID;
+  console.log('StorageApiurl==>', url);
+  const config = {
+    headers: {
+      'Content-Type': 'application/json',
+      userCompanyID: userID,
+      Authorization: 'Bearer ' + Token,
+    },
+  };
+  try {
+    const res = await Axios.get(url, config);
+    return res;
+  } catch (e) {
+    throw e.response;
+  }
+};
+
+
+export const GetWebViewurl = async (body) => {
+  // var url = baseURL + AddPackages;
+  var url = `https://29a5-2402-a00-404-2f26-f80f-e93b-57f6-8d50.ngrok-free.app/api/create-checkout-session/Create`;
+  const config = {
+    headers: {
+      'Content-Type': 'application/json',
+      // userCompanyID: userID,
+      // Authorization: 'Bearer ' + Token,
+    },
+  };
+  try {
+    const res = await Axios.post(url, body, config);
+    return res;
+  } catch (e) {
+    throw e.response;
+  }
+};
+
+export const assignPackage = async (userID, Token, PaymentId) => {
+  // var url = baseURL + AssignPackage + PaymentId;
+  var url = 'https://c02a-2402-a00-404-2f26-6d52-fb90-2d38-a860.ngrok-free.app/' + AssignPackage + PaymentId;
   console.log('StorageApiurl==>', url);
   const config = {
     headers: {

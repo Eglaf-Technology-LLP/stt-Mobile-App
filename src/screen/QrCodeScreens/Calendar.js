@@ -36,7 +36,7 @@ import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import RNFS from 'react-native-fs';
 import { getQrcodestrings, qrcodeTypesave, updateqrcodeTypestring, qrcodeTypeUpdate } from '../../app/Api/QrCodeApi/api';
-import { baseURL, frontURL } from '../../../config';
+import { frontURL } from '../../../config';
 import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
 import { getBottomSpace } from 'react-native-iphone-x-helper';
@@ -210,8 +210,6 @@ const Calendar = ({ route }) => {
   };
 
   const Qrcodestringadd = (PID) => {
-
-    // let url = baseURL + 'PersonalQrCodedetails?mapId=' + PID;
     let url = frontURL + 'PersonalQrCodedetails?mapId=' + PID + '&render=details&maptarget=personal';
     let Qrcodestring = {
       _id: PID,

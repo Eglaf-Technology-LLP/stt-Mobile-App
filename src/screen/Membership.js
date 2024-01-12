@@ -12,6 +12,8 @@ import {
   ToastAndroid,
   Pressable,
   Linking,
+  Alert,
+  Platform,
 } from 'react-native';
 import { Checkbox } from 'react-native-paper';
 import Toast from 'react-native-root-toast';
@@ -34,11 +36,22 @@ import {
   addPackages,
   getUserPackages,
   userPackagescancel,
-  getAllPackageListWithActivePackage
+  getAllPackageListWithActivePackage,
+  GetWebViewurl
 } from '../app/Api/PackagesApi/api';
 import { Switch } from 'react-native-paper';
+import UserWebView from '../components/webview';
+import {
+  PlatformPayButton,
+  isPlatformPaySupported,
+  PlatformPay,
+  confirmPlatformPayPayment,
+  createPlatformPayPaymentMethod,
+  usePlatformPay
+} from '@stripe/stripe-react-native';
 
-const UpgradetoPremium = () => {
+
+const Membership = () => {
   const navigation = useNavigation();
   const window = Dimensions.get('window');
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
@@ -54,7 +67,6 @@ const UpgradetoPremium = () => {
   const [endDate, setendDate] = useState(
     new Date().setMonth(new Date().getMonth() + 1),
   );
-  console.log('setendDate===>', new Date(endDate));
   const [MonthCount, setMonthCount] = useState(1);
   //box Color
   const firstboxColor = '#0573be';
@@ -71,6 +83,7 @@ const UpgradetoPremium = () => {
   const useRefSelectpackage = useRef(null);
   const [SelectpackageCurrency, setSelectpcakageCurrency] = useState([]);
   const [autorenewal, setautorenewal] = useState(true);
+  const [supportedURL, setsupportedURL] = React.useState('');
   const [CoustoPacasge, setCoustoPacasge] = useState([
     {
       packageName: 'Customised Mobile',
@@ -92,6 +105,104 @@ const UpgradetoPremium = () => {
       updatedDate: "1900-07-03T09:45:27.649Z"
     }
   ])
+  const [isApplePaySupported, setIsApplePaySupported] = useState(false);
+
+  useEffect(() => {
+    (async function () {
+      setIsApplePaySupported(await isPlatformPaySupported());
+      console.log("isPlatformPaySupported==>", isApplePaySupported)
+    })();
+  }, [isPlatformPaySupported]);
+
+  const pay = async (clientSecret) => {
+    // const clientSecret = await fetchPaymentIntentClientSecret()
+    console.log('clientSecret===>', clientSecret)
+    if (clientSecret) {
+      const { error } = await confirmPlatformPayPayment(
+        clientSecret,
+        Platform.OS === 'ios' ?
+          {
+            applePay: {
+              cartItems: [
+                {
+                  label: 'Total',
+                  amount: '1000',
+                  paymentType: PlatformPay.PaymentType.Immediate,
+                },
+              ],
+              merchantCountryCode: 'UK',
+              currencyCode: 'GBP',
+              requiredShippingAddressFields: [
+                PlatformPay.ContactField.PostalAddress,
+              ],
+              requiredBillingContactFields: [PlatformPay.ContactField.PhoneNumber],
+              // request: {
+              //   type: PlatformPay.PaymentRequestType.Recurring,
+              //   description: 'String describing my payment',
+              //   managementUrl:
+              //     'https://3858-2402-a00-404-2f26-5c7b-e00e-55bc-9f80.ngrok-free.app/api/create-checkout-session/success',
+              //   billing: {
+              //     paymentType: PlatformPay.PaymentType.Recurring,
+              //     intervalUnit: PlatformPay.IntervalUnit.Month,
+              //     intervalCount: 3,
+              //     label: 'My label',
+              //     amount: '39.00',
+              //   },
+              // },
+            },
+          }
+          :
+          {
+            googlePay: {
+              testEnv: true,
+              merchantName: 'Scan To Tell',
+              merchantCountryCode: 'UK',
+              currencyCode: 'GBP',
+              billingAddressConfig: {
+                format: PlatformPay.BillingAddressFormat.Full,
+                isPhoneNumberRequired: true,
+                isRequired: true,
+              },
+            },
+          }
+      );
+      if (error) {
+        console.log('error===>', error)
+        Alert.alert(error.code, error.message);
+        return;
+      } else {
+        Alert.alert('Success', 'Check the logs for payment intent details.');
+        console.log(JSON.stringify(paymentIntent, null, 2));
+      }
+    }
+  };
+  const fetchPaymentIntentClientSecret = async () => {
+    let packageid = ''
+    let ismonthly = true
+    let selectcurrencyitem = ''
+    let autorenewal = ''
+    console.log('flkjdskjghdifjsodhs')
+    return fetch(`https://3858-2402-a00-404-2f26-5c7b-e00e-55bc-9f80.ngrok-free.app/api/create-checkout-session/StripeIntentCreate?UserID=${user?._id}&PackageID=${packageid}$PackagePriceID=${selectcurrencyitem?.value}$Isautorenewal=${autorenewal}`,
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }
+    )
+      .then((response) => {
+        if (response.ok) {
+          return response.json();
+        }
+        throw new Error("Something went wrong");
+      })
+      .then((resp1) => {
+        console.log('resp1===>', resp1)
+        // clientSecret = resp1?.message
+        pay(resp1?.message)
+      });
+
+  };
   const onchangeCurrency = (eitem) => {
     let SelectpackageCurrencyTemp = [...SelectpackageCurrency];
     SelectpackageCurrencyTemp.map((item) => {
@@ -210,7 +321,7 @@ const UpgradetoPremium = () => {
           <Text style={styles.simpledetail}>Contact Google Play</Text>
         </TouchableOpacity> */}
         <View style={[styles.buttonContainer]}>
-          <LeftIconButton
+          {/* <LeftIconButton
             title={'Continue'}
             color={Color.white}
             backgroundColor={Color.themeColor}
@@ -231,7 +342,36 @@ const UpgradetoPremium = () => {
               }
               //AddPackage(renderItemdata);
             }}
-          />
+          /> */}
+          <View>
+            {isApplePaySupported && (
+              <PlatformPayButton
+                // onPress={() => {
+                //   let selectcurrencyitem = SelectpackageCurrency.find(x => x.selected === true);
+                //   console.log('selectcurrencyitem===>', selectcurrencyitem)
+                //   if (selectcurrencyitem !== null && selectcurrencyitem !== undefined && selectcurrencyitem !== "") {
+                //     let packageid = renderItemdata?._id;
+                //     let ismonthly = selectionismonthly;
+                //     fetchPaymentIntentClientSecret(
+                //       packageid,
+                //       ismonthly,
+                //       selectcurrencyitem,
+                //       autorenewal
+                //     )
+                //   }
+                // }}
+                onPress={() => { console.log('PraveenUpadhyay') }}
+                type={PlatformPay.ButtonType.Pay}
+                appearance={PlatformPay.ButtonStyle.Black}
+                borderRadius={4}
+                style={{
+                  width: '100%',
+                  height: 50,
+                  // backgroundColor: 'red'
+                }}
+              />
+            )}
+          </View>
           <LeftIconButton
             title={'Chancel'}
             color={Color.white}
@@ -245,20 +385,19 @@ const UpgradetoPremium = () => {
       </View>
     </View>
   );
-  useEffect(() => {
-    // sheetRef.current.snapTo(0);
-    // setrenderItemdata({});
-    // GetPackageList(selectionismonthly);
-    // getUsrLoginPackageDetail();
-    const unsubscribe = navigation.addListener('focus', () => {
-      GetPackageList(selectionismonthly);
-      // getUsrLoginPackageDetail();
-      sheetRef.current.snapTo(0);
-      setrenderItemdata({});
-    });
-    return unsubscribe;
-  }, []);
-
+  // useEffect(() => {
+  //   // sheetRef.current.snapTo(0);
+  //   // setrenderItemdata({});
+  //   GetPackageList(selectionismonthly);
+  //   // getUsrLoginPackageDetail();
+  //   const unsubscribe = navigation.addListener('focus', () => {
+  //     GetPackageList(selectionismonthly);
+  //     // getUsrLoginPackageDetail();
+  //     // sheetRef.current.snapTo(0);
+  //     // setrenderItemdata({});
+  //   });
+  //   return unsubscribe;
+  // }, []);
   const GetPackageList = async (ismonthly) => {
     console.log('ismonthly===', ismonthly);
     setpackageListData([])
@@ -266,7 +405,7 @@ const UpgradetoPremium = () => {
       setViewLoading(true);
       getAllPackageListWithActivePackage(user?.id, auth0Tokeninfo?.accessToken, ismonthly)
         .then(responce => {
-          console.log('PackageListResponce===269', responce?.data);
+          // console.log('PackageListResponce===269', responce?.data);
           if (
             responce?.data !== null &&
             responce?.data !== undefined &&
@@ -297,12 +436,11 @@ const UpgradetoPremium = () => {
         });
     }
   };
-
   const getUsrLoginPackageDetail = async () => {
     setPackageDetailViewLoading(true);
     getUserPackages(user?.id, auth0Tokeninfo?.accessToken)
       .then(responce => {
-        console.log('PackageListResponce===', responce?.data);
+        console.log('', responce?.data);
         if (
           responce?.data !== null &&
           responce?.data !== undefined &&
@@ -377,7 +515,6 @@ const UpgradetoPremium = () => {
     //   return 'N/A';
     // }
   };
-
   // const createTwoButtonAlert = () =>
   //   Alert.alert('Alert Title', 'Are you sure you want to cancel the plan?', [
   //     {
@@ -414,8 +551,6 @@ const UpgradetoPremium = () => {
         console.log('PackageListErrorfeg', err);
       });
   };
-
-
   const hideModal = () => setCancelvisible(false);
   const containerStyle = {
     backgroundColor: 'white',
@@ -447,6 +582,49 @@ const UpgradetoPremium = () => {
               />
             </View>
           </View>
+          {/* <View>
+                  {isApplePaySupported && (
+                    <PlatformPayButton
+                      onPress={fetchPaymentIntentClientSecret}
+                      type={PlatformPay.ButtonType.Order}
+                      appearance={PlatformPay.ButtonStyle.Black}
+                      borderRadius={4}
+                      style={{
+                        width: '100%',
+                        height: 50,
+                      }}
+                    />
+                  )}
+                </View> */}
+          {/* <View>
+                  {isApplePaySupported && (
+                    <PlatformPayButton
+                      // onPress={() => {
+                      //   let selectcurrencyitem = SelectpackageCurrency.find(x => x.selected === true);
+                      //   console.log('selectcurrencyitem===>', selectcurrencyitem)
+                      //   if (selectcurrencyitem !== null && selectcurrencyitem !== undefined && selectcurrencyitem !== "") {
+                      //     let packageid = renderItemdata?._id;
+                      //     let ismonthly = selectionismonthly;
+                      //     fetchPaymentIntentClientSecret(
+                      //       packageid,
+                      //       ismonthly,
+                      //       selectcurrencyitem,
+                      //       autorenewal
+                      //     )
+                      //   }
+                      // }}
+                      onPress={() => { console.log('PraveenUpadhyay') }}
+                      type={PlatformPay.ButtonType.Pay}
+                      appearance={PlatformPay.ButtonStyle.Black}
+                      borderRadius={4}
+                      style={{
+                        width: '100%',
+                        height: 50,
+                        // backgroundColor: 'red'
+                      }}
+                    />
+                  )}
+                </View> */}
           <View style={styles.benefitscontainer}>
             <View style={styles.benefitsleftcontainer}>
               <Image
@@ -493,9 +671,9 @@ const UpgradetoPremium = () => {
             </View>
           </View>
           {/* {packageData?.userPackageDetail &&
-          packageData?.userPackageDetail?._id !== null &&
-          packageData?.userPackageDetail?._id !== '' &&
-          packageData?.userPackageDetail?._id !== undefined ? (
+            packageData?.userPackageDetail?._id !== null &&
+            packageData?.userPackageDetail?._id !== '' &&
+            packageData?.userPackageDetail?._id !== undefined ? (
             <TouchableOpacity
               onPress={() => {
                 // createTwoButtonAlert();
@@ -514,7 +692,7 @@ const UpgradetoPremium = () => {
           </View>
           <View style={styles.benefitsrightcontainer}>
             <Text style={[styles.benefitstitle1]}>
-              Visit on qrcode-stt.com to choose your desired package from the pricing section
+              Please visit qrcode-stt.com to manage youre subscription.
             </Text>
           </View>
           {/* <View style={styles.btnGroup}>
@@ -583,9 +761,9 @@ const UpgradetoPremium = () => {
                         {item?.packageName}
                       </Text>
 
-                       <Text
+                      <Text
                         style={[styles.planboxtitle, { color: firstboxColor }]}>
-                        {0 }£ / Month
+                        {0}£ / Month
                       </Text>
                       <Height height={15} />
                       <Text style={styles.planboxsubtext}>
@@ -598,8 +776,8 @@ const UpgradetoPremium = () => {
                           </View>
                         </>
 
-                      })} 
-                    <View style={{ paddingVertical: 10 }}></View> 
+                      })}
+                      <View style={{ paddingVertical: 10 }}></View>
                       {item?.Speaktous ?
                         <View style={styles.pacageDataRow} >
                           <Pressable
@@ -681,11 +859,12 @@ const UpgradetoPremium = () => {
                                   element.selected = false;
                                 }
                               });
-                              setSelectpcakageCurrency(item?.currencyList)
-                              setrenderItemdata(item);
+                              // setSelectpcakageCurrency(item?.currencyList)
+                              // setrenderItemdata(item);
                               console.log("item?.currencyList===>", item?.currencyList)
-                              await sheetRef.current.snapTo(1);
+                              // await sheetRef.current.snapTo(1);
                               // setPrice(item?.monthlyPrice);
+                              navigation.navigate('Payment', { SelectpcakageCurrency: item?.currencyList, RenderItemdata: item, selectionismonthly: selectionismonthly })
                             }}
                             style={[
                               styles.planboxbtn,
@@ -1135,4 +1314,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default UpgradetoPremium;
+export default Membership;

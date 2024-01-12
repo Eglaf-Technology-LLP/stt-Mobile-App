@@ -38,13 +38,13 @@ import Modal from 'react-native-modal';
 import { List, Surface, Card } from 'react-native-paper';
 import MainTabScreen from '../appnavigation/MainTabScreen';
 import { Height } from '../components/Height';
+import RenderHtml from 'react-native-render-html';
 import RNFS from 'react-native-fs';
 // Styles
 import MainStyle from '../Style/Styles';
 // Constants
 import { SIZES, Color, Shadow } from '../constants/Constants';
-import config from '../../config';
-import { WebView } from 'react-native-webview';
+import { contentUrl } from '../../config';
 // import Loader from '../../components/Loader';
 // components
 import {
@@ -56,22 +56,12 @@ import {
 } from '../components/Button';
 import { ProductItem } from '../components/Items';
 import { VideoPlayerModal } from '../components/VideoPlayerModal';
-import { Accordion } from 'react-native-paper/lib/typescript/components/List/List';
 import { useSelector } from 'react-redux'
 import { getMystuffByID, updatemyMyWishList, getMystuffWithoutByID } from '../app/Api/MyStuffApi/api';
-// import { deletemystuff, getallmystuff, updatemyMyWishList } from '../../app/Api/MyStuffApi/api';
 import Loader from '../components/Loader';
-import RenderHtml from 'react-native-render-html';
 import RNFetchBlob from 'rn-fetch-blob';
-import { baseURL } from "../../config";
 import ImageView from "react-native-image-viewing";
-import { updateQrCodeScanHistoryIsWishList } from '../../app/Api/ScanHistoryApi/api';
 import Video from 'react-native-video';
-import
-MediaControls, { PLAYER_STATES }
-  from 'react-native-media-controls';
-// import RelatedProduct from './RelatedProduct';
-import { color } from 'react-native-reanimated';
 import QRCode from 'react-native-qrcode-svg';
 import moment from 'moment';
 import { frontURL } from "../../config"
@@ -83,14 +73,13 @@ import { onLoad } from 'deprecated-react-native-prop-types/DeprecatedImagePropTy
 
 
 const Product_Detail = ({ navigation, route }) => {
-
-  const { width: contentWidth } = useWindowDimensions();
+  const { width } = useWindowDimensions();
   const [copiedText, setCopiedText] = useState('')
   const [ProductID, setProductID] = useState(route.params?.ProductID);
-  // console.log("setProductID=>", ProductID)
+  console.log("setProductID=>", ProductID)
   const [CombinationID, setCombinationID] = useState(route.params?.combinationID);
   const [SID, setSID] = useState(route.params?.SID);
-  // console.log("setProductIDScanURL=>", route.params?.SID)
+  console.log("setCombinationID", CombinationID)
   const [isMobileApp, setisMobileApp] = useState(route.params?.isMobileApp)
   // console.log("setisMobileApp=>", isMobileApp)
   const Url = (route.params?.url);
@@ -111,7 +100,7 @@ const Product_Detail = ({ navigation, route }) => {
   const [viewLoading, setViewLoading] = useState(false);
   const [Wishlist, setWishlist] = useState('');
   const [ProductDetails, setProductDetails] = useState(null);
-  console.log("setProductDetails===>", ProductDetails?.userDetail?.isPublishedLogo)
+  console.log("setProductDetails===>", ProductDetails?.shortDescription)
   const [sellPrice, setsellPrice] = useState(0);
   const [regullerPrice, setregullerPrice] = useState(0);
   const [aarticleProductSegment, setaarticleProductSegment] = useState([]);
@@ -325,7 +314,7 @@ const Product_Detail = ({ navigation, route }) => {
     if (img !== null) {
       for (let index = 0; index < img.length; index++) {
         const element = img[index];
-        let Image = { uri: config.contentUrl.concat("", element.filePath) }
+        let Image = { uri: contentUrl + element.filePath }
         Images.push(Image)
       }
     }
@@ -334,7 +323,7 @@ const Product_Detail = ({ navigation, route }) => {
     setIsVisible(true);
   }
   const OpenFullImage1 = (img) => {
-    let Images = [{ uri: config.contentUrl.concat("", img) }]
+    let Images = [{ uri: contentUrl + img }]
     setImages(Images);
     setIsVisible(true);
   }
@@ -343,7 +332,7 @@ const Product_Detail = ({ navigation, route }) => {
     if (img !== null) {
       for (let index = 0; index < img.length; index++) {
         const element = img[index];
-        let Image = { uri: config.contentUrl.concat("", element.filePath) }
+        let Image = { uri: contentUrl + element.filePath }
         Images.push(Image)
       }
     }
@@ -357,7 +346,7 @@ const Product_Detail = ({ navigation, route }) => {
         if (img[index]?.fileExtension !== ".pdf") {
           const element = img[index];
           console.log('imageUrl=>1', element)
-          let Image = { uri: baseURL + element?.filePath }
+          let Image = { uri: contentUrl + element?.filePath }
           Images.push(Image)
         }
       }
@@ -498,7 +487,7 @@ const Product_Detail = ({ navigation, route }) => {
   }
   const downloadHistory = (url) => {
     console.log('fgbdhgUrl', url)
-    let Url = baseURL + url.filePath
+    let Url = contentUrl + url.filePath
     const { config, fs } = RNFetchBlob;
 
     let PictureDir = Platform.OS == 'ios'
@@ -546,7 +535,7 @@ const Product_Detail = ({ navigation, route }) => {
   const downloadHistorydoc = (url) => {
     console.log('fgbdhgUrl', url)
     if (url?.documentPath?.length > 0 && url?.documentPath !== "/FilesUpload/fe66e0a5-bb21-4d7a-9b60-1d5832b1af01noimage.png") {
-      let Url = baseURL + url.documentPath
+      let Url = contentUrl + url.documentPath
       const { config, fs } = RNFetchBlob;
 
       let PictureDir = Platform.OS == 'ios'
@@ -598,7 +587,7 @@ const Product_Detail = ({ navigation, route }) => {
   const Certificatedownload = (url) => {
     console.log('fgbdhgUrldocument', url)
     if (url?.documentPath?.length > 0 && url?.documentPath !== "/FilesUpload/fe66e0a5-bb21-4d7a-9b60-1d5832b1af01noimage.png") {
-      let Url = baseURL + url.documentPath
+      let Url = contentUrl + url.documentPath
       const { config, fs } = RNFetchBlob;
       let PictureDir = Platform.OS == 'ios'
         ? fs.dirs.DocumentDir
@@ -832,7 +821,7 @@ const Product_Detail = ({ navigation, route }) => {
                                             >
                                               <View style={styles.slide1}>
                                                 <Image
-                                                  source={{ uri: baseURL + itemsObj1?.filePath }}
+                                                  source={{ uri: contentUrl + itemsObj1?.filePath }}
                                                   style={styles.dealImage}
                                                 />
                                               </View>
@@ -868,7 +857,7 @@ const Product_Detail = ({ navigation, route }) => {
                                       <View style={styles.slide1}>
                                         <Image
                                           resizeMode='contain'
-                                          source={{ uri: baseURL + articleImage[0]?.filePath }}
+                                          source={{ uri: contentUrl + articleImage[0]?.filePath }}
                                           style={styles.dealImage}
                                         />
                                       </View>
@@ -913,7 +902,7 @@ const Product_Detail = ({ navigation, route }) => {
                                       {/* {console.log('Combinationdetails.attributeImagePath', Combinationdetails.attributeImagePath)} */}
                                       <View style={styles.slide1}>
                                         <Image
-                                          source={{ uri: config.contentUrl.concat("", Combinationdetails.attributeImagePath) }}
+                                          source={{ uri: contentUrl + Combinationdetails.attributeImagePath }}
                                           style={styles.dealImage}
                                         />
                                       </View>
@@ -1005,8 +994,9 @@ const Product_Detail = ({ navigation, route }) => {
                           <TouchableOpacity>
                             <View style={styles.logoWrapper}>
                               <Image
-                                source={{ uri: baseURL + ProductDetails?.productLogoPath }}
+                                source={{ uri: contentUrl + ProductDetails?.productLogoPath }}
                                 style={styles.compLogoImg}
+                                resizeMode='contain'
                               />
                             </View>
                           </TouchableOpacity>
@@ -1065,7 +1055,7 @@ const Product_Detail = ({ navigation, route }) => {
                                 <Image
                                   // source={require('../assets/Images/TshirtSize.png')}
                                   resizeMode='contain'
-                                  source={{ uri: baseURL + ProductDetails?.sizeTabel }}
+                                  source={{ uri: contentUrl + ProductDetails?.sizeTabel }}
                                   style={styles.tshirtsize}
                                 />
                                 :
@@ -1131,7 +1121,7 @@ const Product_Detail = ({ navigation, route }) => {
                               ProductDetails?.isArticleDescriptionDisplay ?
                                 aarticleProductSegment.map((ListDetails, index) => (
                                   // console.log("ListDetails=>",ListDetails),
-                                  (ListDetails.articleSegmentImageList.length > 0 || ListDetails.articleVideoList.length > 0 || ListDetails.articleDocumentList.length > 0 || ListDetails.articleExternalLinkList.length > 0 || ListDetails.description?.length > 0) ?
+                                  ((ListDetails.isArticleSegmentImageDisplay && ListDetails.articleSegmentImageList.length > 0) || (ListDetails.articleVideoList.length > 0 && ListDetails.isArticleSegmentVideoDisplay) || (ListDetails.articleDocumentList.length > 0 && ListDetails.isArticleSegmentDocumentDisplay) || (ListDetails.articleExternalLinkList.length && ListDetails.isArticleSegmentWebLinkDisplay) > 0 || (ListDetails.description?.length > 0 && ListDetails.isArticleSegmentDescriptionDisplay)) ?
                                     <List.Accordion
                                       eventKey={index}
                                       title={ListDetails.title}
@@ -1167,7 +1157,7 @@ const Product_Detail = ({ navigation, route }) => {
                                                     <TouchableOpacity onPress={() => { OpenFullImageSegment(ListDetails.articleSegmentImageList) }}>
                                                       <View style={styles.slide1}>
                                                         <Image
-                                                          source={{ uri: config.contentUrl.concat("", accordionimagelist.filePath) }}
+                                                          source={{ uri: contentUrl + accordionimagelist.filePath }}
                                                           style={styles.dealImage1}
                                                         />
                                                       </View>
@@ -1211,17 +1201,20 @@ const Product_Detail = ({ navigation, route }) => {
                                                   {
                                                     ListDetails.articleVideoList !== null ?
                                                       ListDetails.articleVideoList.map((accordionVideotlist) => (
-                                                        // console.log('accordionlistimageurl', accordionVideotlist),
+                                                        console.log('accordionlistimageurl', accordionVideotlist),
                                                         accordionVideotlist.isYouTubeLink === false ?
                                                           <View style={styles.width50}>
                                                             <Video
+                                                              id='video'
                                                               ref={videoPlay}
-                                                              source={{ uri: baseURL + accordionVideotlist?.filePath }}
+                                                              source={{ uri: contentUrl + accordionVideotlist?.filePath }}
                                                               style={styles.KnowMoreImg}
                                                               resizeMode={'cover'}
                                                               muted={true}
-                                                              onLoad={() => { setPaused(true) }}
-                                                              paused={ispaused}
+                                                              onLoad={() => {
+                                                                videoPlay.current.seek(0);
+                                                              }}
+                                                              paused={true}
                                                             />
                                                             <Text numberOfLines={2} style={styles.KnowMoreTitleVideo}>
                                                               {accordionVideotlist.originalFileName}
@@ -1283,7 +1276,7 @@ const Product_Detail = ({ navigation, route }) => {
                                                               />
                                                             </View>
                                                             : <View> <Image
-                                                              source={{ uri: config.contentUrl.concat("", accordionDocumentlist?.filePath) }}
+                                                              source={{ uri: contentUrl + accordionDocumentlist?.filePath }}
                                                               style={styles.ReadMoreimg}
                                                             />
                                                             </View>
@@ -1370,7 +1363,7 @@ const Product_Detail = ({ navigation, route }) => {
                                                   onPress={() => { opencertificate(certificat); }}
                                                 >
                                                   <Image
-                                                    source={{ uri: config.contentUrl.concat("", certificat._LogoPath) }}
+                                                    source={{ uri: contentUrl + certificat._LogoPath }}
                                                     // source={require('../assets/Images/C1.png')}
                                                     style={styles.CertyImg}
                                                   />
@@ -1396,7 +1389,7 @@ const Product_Detail = ({ navigation, route }) => {
                                           <View>
                                             <Image
                                               // source={require('../assets/Images/C3.png')}
-                                              source={{ uri: baseURL + certificateData?._LogoPath }}
+                                              source={{ uri: contentUrl + certificateData?._LogoPath }}
                                               style={styles.CertyImg}
                                             />
                                           </View>
@@ -1594,7 +1587,7 @@ const Product_Detail = ({ navigation, route }) => {
                                         >
                                           <View style={styles.slide1}>
                                             <Image
-                                              source={{ uri: baseURL + itemsObj1.filePath }}
+                                              source={{ uri: contentUrl + itemsObj1.filePath }}
                                               style={styles.dealImage}
                                             />
                                           </View>
@@ -1628,7 +1621,7 @@ const Product_Detail = ({ navigation, route }) => {
                                         {/* {console.log('Combinationdetails.attributeImagePath', Combinationdetails.attributeImagePath)} */}
                                         <View style={styles.slide1}>
                                           <Image
-                                            source={{ uri: config.contentUrl.concat("", Combinationdetails.attributeImagePath) }}
+                                            source={{ uri: contentUrl + Combinationdetails.attributeImagePath }}
                                             style={styles.dealImage}
                                           />
                                         </View>
@@ -1647,7 +1640,7 @@ const Product_Detail = ({ navigation, route }) => {
                                   {/* <TouchableOpacity onPress={() => { OpenFullImage1(Combinationdetails.attributeImagePath) }}>
                               <View style={styles.slide1}>
                                 <Image
-                                  source={{ uri: config.contentUrl.concat("", Combinationdetails.attributeImagePath) }}
+                                  source={{ uri: contentUrl + Combinationdetails.attributeImagePath }}
                                   style={styles.dealImage}
                                 />
                               </View>
@@ -1676,8 +1669,9 @@ const Product_Detail = ({ navigation, route }) => {
                         {ProductDetails?.productLogoPath !== null && ProductDetails?.productLogoPath !== undefined && ProductDetails?.productLogoPath !== "" ?
                           <View style={styles.logoWrapper}>
                             <Image
-                              source={{ uri: baseURL + ProductDetails?.productLogoPath }}
+                              source={{ uri: contentUrl + ProductDetails?.productLogoPath }}
                               style={styles.compLogoImg}
+                              resizeMode='contain'
                             />
                           </View>
                           : <></>}
@@ -1730,7 +1724,7 @@ const Product_Detail = ({ navigation, route }) => {
                                         <View style={styles.slide1}>
                                           <Image
                                             resizeMode='contain'
-                                            source={{ uri: config.contentUrl.concat("", itemsObj1.filePath) }}
+                                            source={{ uri: contentUrl + itemsObj1.filePath }}
                                             style={styles.dealImage1}
                                           />
                                         </View>
@@ -1842,7 +1836,7 @@ const Product_Detail = ({ navigation, route }) => {
             backdropOpacity={0.4}
             isYoutubleLink={VideoUrl.isYouTubeLink}
             onPressclose={GreenWashesModal}
-            VedioUrl={{ uri: baseURL + VideoUrl?.filePath }}
+            VedioUrl={{ uri: contentUrl + VideoUrl?.filePath }}
           />
           : <VideoPlayerModal
             visible1={isGreenWashesModal}

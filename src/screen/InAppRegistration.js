@@ -165,7 +165,7 @@ const InAppRegistration = ({ route }) => {
                 // if (err?.data?.status === 404) {
                 //     Alert.alert('Your Email And Password Incorrect');
                 // }
-                console.log("171=>",err)
+                console.log("171=>", err)
                 Alert.alert('Error' + "please contact administrator");
             })
 
@@ -485,7 +485,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'white',
         alignItems: 'center',
         justifyContent: 'center',
-       ...Shadow,
+        ...Shadow,
         paddingLeft: 10,
         paddingRight: 10,
         paddingVertical: 10,

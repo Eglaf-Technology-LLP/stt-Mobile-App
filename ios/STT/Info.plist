@@ -27,9 +27,11 @@
 			<string>None</string>
 			<key>CFBundleURLName</key>
 			<string>auth0</string>
+			<key>CFBundleURLName</key>
+			<string>com.scantotellv1.stt</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+				<string>stt</string>
 			</array>
 		</dict>
 	</array>

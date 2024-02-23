@@ -93,7 +93,6 @@ const AddNew = ({ route }) => {
     const [Subitem1, setSubitem1] = useState('');
     const [showMultiDate, setshowMultiDate] = useState(false);
     const [Multidates, setMultidates] = useState([]);
-    const [isRefresh, SetIsRefresh] = useState(false);
     const [viewLoading, setViewLoading] = useState(false);
     const [StuffName, setStuffName] = useState(UrlName);
     const [StuffNameError, setStuffNameError] = useState('');
@@ -154,13 +153,10 @@ const AddNew = ({ route }) => {
     }, [ProductID]);
     const GetProductDetlis = (ProductIDObj) => {
         if (ProductIDObj !== null && ProductIDObj !== "" && ProductIDObj !== undefined) {
-            setViewLoading(true);
             if (user !== null && user !== "" && user !== undefined) {
                 setViewLoading(true);
                 getMystuffByID(user?.id, ProductIDObj, auth0Tokeninfo?.accessToken)
                     .then((res) => {
-                        console.log("res.data", res?.data)
-                        console.log('res.data?.regularPrice).toFixed(2)==>', parseFloat(res.data?.regularPrice).toFixed(2))
                         setProductDetails(res.data)
                         if (res.data?.warrantyExpiryDateList?.length > 0) {
                             let temp = []
@@ -186,20 +182,11 @@ const AddNew = ({ route }) => {
                         setStuffImage(res.data?.articleImage)
                         setStuffRemark(res.data?.remarks)
                         setStuffFileUploadImage(res.data?.aarticleProductSegment[0].articleDocumentList)
-
-                        // setMultidates(res.data?.warrantyExpiryDateList)
-
-                        SetIsRefresh(false)
                         setViewLoading(false);
                     })
                     .catch((err) => {
                         setViewLoading(false);
-                        SetIsRefresh(false)
                     })
-            }
-            else {
-                setViewLoading(false);
-                SetIsRefresh(false)
             }
         }
     }
@@ -207,7 +194,6 @@ const AddNew = ({ route }) => {
         if (user !== null && user !== "" && user !== undefined) {
             getGenericListing(user?.id, "Currency", auth0Tokeninfo?.accessToken)
                 .then((res) => {
-                    SetIsRefresh(false)
                     if (res.data.length > 0) {
                         let temp = [];
                         let fixed = {
@@ -227,12 +213,8 @@ const AddNew = ({ route }) => {
                     }
                 })
                 .catch((err) => {
-                    SetIsRefresh(false)
                     setStuffCurrencyList([]);
                 })
-        }
-        else {
-            SetIsRefresh(false)
         }
     }
     const openDatePicker = () => {
@@ -285,8 +267,8 @@ const AddNew = ({ route }) => {
         }
     }
     const DeleteStuffImage = (itemobj, i) => {
-        if (itemobj.filePath !== null && itemobj.filePath !== undefined && itemobj.filePath !== "" && itemobj?._id !== null && itemobj?._id !== undefined && itemobj?._id !== "") {
-            setViewLoading(false);
+        if (itemobj?.filePath !== null && itemobj?.filePath !== undefined && itemobj?.filePath !== "" && itemobj?._id !== null && itemobj?._id !== undefined && itemobj?._id !== "") {
+            setViewLoading(true);
             if (user !== null && user !== "" && user !== undefined) {
                 deleteUploadedFile(user?.id, itemobj?._id, auth0Tokeninfo?.accessToken)
                     .then((res) => {
@@ -295,6 +277,9 @@ const AddNew = ({ route }) => {
                             RemoveStuffImage(i)
                         }
                     })
+            }
+            else {
+                setViewLoading(false);
             }
         }
         else {
@@ -502,12 +487,10 @@ const AddNew = ({ route }) => {
             .then((res) => {
                 if (res?.data?._id !== null && res?.data?._id !== undefined && res?.data?._id !== "") {
                 }
-                setViewLoading(false)
             })
             .catch((err) => {
                 if (err?.data?.status === 404) {
                 }
-                setViewLoading(false)
             })
 
     }
@@ -560,7 +543,6 @@ const AddNew = ({ route }) => {
             let temp = []
             let temp1 = []
             StuffImage?.forEach((item, i) => {
-                console.log("byteStoragesdfsafg=====>", item?.size)
                 if (item.data !== null && item.data !== undefined && item.data !== "") {
                     let tep = {
                         'path': item.path,
@@ -609,7 +591,6 @@ const AddNew = ({ route }) => {
     }
     const GetAllArticleSegmentList = (ProductObj) => {
         if (ProductObj !== null && ProductObj !== undefined && ProductObj !== "") {
-            setViewLoading(true);
             if (user !== null && user !== "" && user !== undefined) {
                 getAllArticleSegmentList(user?.id, ProductObj, auth0Tokeninfo?.accessToken)
                     .then((res) => {
@@ -629,6 +610,9 @@ const AddNew = ({ route }) => {
                         console.log('GetAllArticleSegmentListError==>', error)
                         fileUploadLablePost(ProductObj)
                     })
+            }
+            else {
+                fileUploadLablePost(ProductObj)
             }
         }
     }
@@ -658,6 +642,9 @@ const AddNew = ({ route }) => {
                         fileUploadLablePost(ArticleproductId)
                     })
             }
+            else {
+                fileUploadLablePost(ArticleproductId)
+            }
         }
     }
     const cleremodel = () => {
@@ -676,19 +663,12 @@ const AddNew = ({ route }) => {
     const UpdateQrCodeScanHistoryIsSavedToSTTWallet = () => {
         if (user !== null && user !== "" && user !== undefined) {
             if (SId !== null && SId !== undefined && SId !== "") {
-                setViewLoading(true);
                 updateqrcodescanhistoryissavedtoSTTwallet(user?.id, SId, true, auth0Tokeninfo?.accessToken,)
                     .then((res) => {
-                        setViewLoading(false)
                     })
                     .catch((err) => {
-                        setViewLoading(false);
-                        SetIsRefresh(false)
                         console.log("ScanHistory errro=>", err)
                     })
-            }
-            else {
-                setViewLoading(false)
             }
         }
     }
@@ -747,15 +727,12 @@ const AddNew = ({ route }) => {
                             console.log("Articlemodel=>", Articlemodel)
                             articleProductcreate(Articlemodel, user?.id, auth0Tokeninfo?.accessToken)
                                 .then((res) => {
-                                    setViewLoading(true)
                                     if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
                                         CreateSegmentList(res.data?._id)
                                         if (SId !== null && SId !== undefined && SId !== "") {
                                             UpdateQrCodeScanHistoryIsSavedToSTTWallet()
                                         }
-                                        // fileUploadLablePost(res.data?._id);
                                         QrCodeGenerate(res.data?._id)
-                                        // cleremodel();
                                     }
                                     else {
                                         setViewLoading(false);
@@ -772,15 +749,11 @@ const AddNew = ({ route }) => {
                         }
                     })
                     .catch((err) => {
-                        SetIsRefresh(false)
+                        setViewLoading(false);
                         console.log("My Stuff=>", err)
                     })
             }
         }
-        else {
-            setViewLoading(false)
-        }
-
     }
     const Update = (ProductObj) => {
         if (ProductObj != null && ProductObj != "" && ProductObj != "undefined") {
@@ -834,14 +807,11 @@ const AddNew = ({ route }) => {
                         "ArticleServerDateTime": ServerTime,
                         "IsNotificationFire": toggleCheckBox
                     }
-
                     updateMyStuff(user?.id, Articlemodel, ProductObj, auth0Tokeninfo?.accessToken)
                         .then((res) => {
                             console.log('res.data?._id==>', res.data?._id)
                             if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
                                 GetAllArticleSegmentList(res.data?._id);
-                                // fileUploadLablePost(res.data?._id)
-                                // cleremodel();
                             }
                             else {
                                 setViewLoading(false);
@@ -849,7 +819,12 @@ const AddNew = ({ route }) => {
 
                         })
                         .catch((err) => {
+                            console.log('UpdateCasthError===>', err)
+                            setViewLoading(false);
                         })
+                }
+                else {
+                    setViewLoading(false)
                 }
             }
         }

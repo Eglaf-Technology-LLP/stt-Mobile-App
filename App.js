@@ -37,7 +37,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { useEffect } from 'react';
 // import Navigation from './src/navigation/Navigation';
 import Navigation from './src/appnavigation/StackNavigator';
-import { Alert, LogBox, PermissionsAndroid, Platform, Text } from 'react-native';
+import { Alert, Linking, LogBox, PermissionsAndroid, Platform, Text } from 'react-native';
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/es/integration/react';
 import configureStore from './src/redux/store';
@@ -83,6 +83,25 @@ const app = () => {
     }
     GetFcm();
   }, []);
+  useEffect(()=>{
+    Linking.getInitialURL().then((url) => {
+      if (url) {
+        Linking.canOpenURL(url).then((supported) => {
+          if (supported) {
+            handleUrl(url);
+          }
+        });
+      }
+    })
+    .catch((err) => {
+      console.warn('An error occurred', err);
+    });
+  },[])
+  
+  
+  const handleUrl= (url) =>{
+    // do something, navigate in your router 
+  }
   // praveen416@googleMapIsInstalled.com
   return (
 

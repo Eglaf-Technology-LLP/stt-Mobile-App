@@ -140,7 +140,6 @@ export const ScanHistoryItem = props => {
 };
 export const ScanOfflineHistoryItem = props => {
     const { item, onPressdelete, onscanClick, onPressedit, onPressShare, selectedelement, SelectedElement } = props;
-    // console.log("itemofflinehistory=>", SelectedElement)
     const {
         openPopover,
         closePopover,
@@ -151,16 +150,10 @@ export const ScanOfflineHistoryItem = props => {
     return (
         <Pressable
             android_ripple={{ color: Color.gray }}
-            // onPress={onscanClick}
             onPress={() => { SelectedElement.length > 0 ? selectedelement(item) : onscanClick(item) }}
             delayLongPress={100}
             onLongPress={() => { selectedelement(item) }}
-            // style={[styles.qrcodemaincontainer,{ backgroundColor: item?.isDeleted===true ? 'lightblue' : 'white'}]}
             style={[styles.qrcodemaincontainer, { backgroundColor: (SelectedElement.includes(item.id) === true) ? 'lightblue' : 'white' }]}
-        // style={[
-        //     styles.item,
-        //     { backgroundColor: selected ? '#6e3b6e' : '#f9c2ff' },
-        //   ]}
         >
 
             <View style={[styles.qricon]}>
@@ -190,8 +183,8 @@ export const ScanOfflineHistoryItem = props => {
                     <View style={styles.flex5}>
                         <TouchableOpacity style={styles.iconcontainer}
                             onPress={() => {
-                                onPressedit(item);
                                 closePopover();
+                                onPressedit(item);
                             }}>
                             <MaterialIcons name="mode-edit" size={18} color={Color.themeblue} />
                             <Text style={styles.text}>Edit</Text>
@@ -199,8 +192,8 @@ export const ScanOfflineHistoryItem = props => {
                         <Divider />
                         <TouchableOpacity style={styles.iconcontainer}
                             onPress={() => {
-                                onPressdelete(item);
                                 closePopover();
+                                onPressdelete(item);
                             }}>
                             <FontAwesome name="trash" size={18} color={Color.red} />
                             <Text style={styles.text}>Delete</Text>
@@ -208,8 +201,8 @@ export const ScanOfflineHistoryItem = props => {
                         <Divider />
                         <TouchableOpacity style={styles.iconcontainer}
                             onPress={() => {
-                                onPressShare(item);
                                 closePopover();
+                                onPressShare(item);
                             }}
                         >
                             <FontAwesome name="share-alt" size={18} color={Color.greybtn} />

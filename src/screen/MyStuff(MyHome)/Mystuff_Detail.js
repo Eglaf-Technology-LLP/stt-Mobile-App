@@ -1,18 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
     StyleSheet,
     View,
     Text,
     Image,
-    FlatList,
     TouchableOpacity,
     SafeAreaView,
-    SearchBar,
-    Dimensions,
     Share,
-    Button,
-    Pressable,
     RefreshControl,
     Platform,
     Alert,
@@ -25,7 +19,6 @@ import {
 import Toast from 'react-native-root-toast';
 import { ScrollView } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
-
 // styles
 import MainStyle from '../../Style/Styles';
 // iconsList
@@ -34,7 +27,6 @@ import Entypo from 'react-native-vector-icons/Entypo';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import { Badge } from 'react-native-paper';
 import Ripple from 'react-native-material-ripple';
 import { Popover, usePopover } from 'react-native-modal-popover';
 import Modal from 'react-native-modal';
@@ -42,27 +34,21 @@ import { Modal as RNModal } from 'react-native-paper';
 import Swiper from 'react-native-swiper';
 import { Dropdown } from 'react-native-element-dropdown';
 import { DatePickerModal, DefaultTheme } from 'react-native-paper-dates';
-
 // Constants
 import { Color, fontFamily, mobileView, Shadow, SIZES } from '../../constants/Constants';
 // components
-import {
-    LeftIconButton,
-    RoundIconButton,
-} from '../../components/Button';
+import { LeftIconButton, } from '../../components/Button';
 import { contentUrl } from '../../../config';
 import { useSelector } from 'react-redux'
 import Loader from '../../components/Loader';
 import { Checkbox } from 'react-native-paper';
 import moment from "moment";
 import { deletemystuff, getMystuffByID, updateMyStuff, updateMyStuffNotification } from '../../app/Api/MyStuffApi/api';
-
 import { Snackbar } from 'react-native-paper';
 import { getQrcodestring, getProductarticleCombination } from '../../app/Api/ScanHistoryApi/api';
 import RNFetchBlob from 'rn-fetch-blob';
 import ImageView from "react-native-image-viewing";
 import QRCode from 'react-native-qrcode-svg';
-// import RNFetchBlob from 'rn-fetch-blob';
 import RNFS from 'react-native-fs';
 import { getQrcodestrings } from "../../app/Api/QrCodeApi/api";
 import MainTabScreen from '../../appnavigation/MainTabScreen';
@@ -80,7 +66,6 @@ const Mystuff_Detail = ({ route }) => {
     const onRequestClose1 = () => setIsVisible1(false);
     const [images, setImages] = useState([]);
     const [imagesWithDoc, setImagesWithDoc] = useState([]);
-    const onToggleSnackBar = () => setsnackbar(!snackbar);
     const onDismissSnackBar = () => setsnackbar(false)
     const [SnackbarMessage, setSnackbarMessage] = useState('');
     const [isRefresh, SetIsRefresh] = useState(false)
@@ -88,7 +73,6 @@ const Mystuff_Detail = ({ route }) => {
     const [ProductDetails, setProductDetails] = useState(null)
     console.log('ProductDetails?.aarticleProductSegment[0]==>', ProductDetails?.aarticleProductSegment[0])
     const [viewLoading, setViewLoading] = useState(false);
-    const [hidePass, setHidePass] = useState(true);
     const [CombinationID, setCombinationID] = React.useState('');
     const [productID, setproductID] = React.useState('');
     const [mapID, setMapId] = useState('')
@@ -121,12 +105,10 @@ const Mystuff_Detail = ({ route }) => {
     const [Multidates, setMultidates] = useState([]);
     const [showMultiDate, setshowMultiDate] = useState(false);
     const [isFocus, setIsFocus] = useState(false);
-
     const [success, setSuccess] = useState(false);
     const [iserror, setIserror] = useState(false);
     const [successdescription, setSuccessDescription] = useState('');
     const navigation = useNavigation();
-
     let svg = useRef(null)
     const {
         openPopover,
@@ -136,14 +118,12 @@ const Mystuff_Detail = ({ route }) => {
         popoverAnchorRect,
     } = usePopover();
     const [isModalVisible, setModalVisible] = useState(false);
-
     const onEditClick = (ProductId, Content, ScanURL) => {
         console.log('OnClickMyStuff_Edit', ProductId)
         navigation.push('AddNew', { ProductId, Content, ScanURL })
     }
+
     useEffect(() => {
-        // GetProductDetlis(ProductID);
-        // GetQrcodestring(ProductID)
         const unsubscribe = navigation.addListener('focus', () => {
             GetProductDetlis(ProductID);
             GetQrcodestring(ProductID)
@@ -151,9 +131,11 @@ const Mystuff_Detail = ({ route }) => {
         //
         return unsubscribe;
     }, []);
+
     const toggleModal = () => {
         setModalVisible(!isModalVisible);
     };
+
     const backButtonClick = () => {
         if (navigation.getState().index === 0) {
             navigation.push("SideDrower")
@@ -163,15 +145,19 @@ const Mystuff_Detail = ({ route }) => {
         }
 
     }
+
     const GoAddReminder = (ReminderId) => {
         navigation.push('AddMyReminders', { ReminderId });
     }
+
     const showModalDelete = () => {
         setdeletevisible(true)
     }
+
     const hideModalDelete = () => {
         setdeletevisible(false)
     }
+
     const containerStyle1 = {
         backgroundColor: 'white',
         marginHorizontal: 30,
@@ -179,21 +165,17 @@ const Mystuff_Detail = ({ route }) => {
         width: mobileView ? '90%' : 400,
         alignSelf: 'center',
     };
+
     const GetQrcodestring = (PID) => {
         if (user !== null && user !== "" && user !== undefined) {
             if (PID !== null && PID !== undefined && PID !== "") {
-                // setViewLoading(true);
                 console.log("user=>", user?.id)
                 getQrcodestrings(user?.id, PID, auth0Tokeninfo?.accessToken,)
                     .then((res) => {
-                        // setViewLoading(false)
                         SetIsRefresh(false)
-                        // console.log("My Qrcoddestring-", res.data)
-                        // setproductID(PID)
                         setQrcodetypedata(res.data)
                     })
                     .catch((err) => {
-                        // setViewLoading(false);
                         SetIsRefresh(false)
                         console.log("My Stuff=>", err)
                     })
@@ -203,6 +185,7 @@ const Mystuff_Detail = ({ route }) => {
             }
         }
     }
+
     const getproductID = (Url) => {
         console.log("Url=>", Url)
         var regex = /[?&]([^=#]+)=([^&#]*)/g,
@@ -242,12 +225,12 @@ const Mystuff_Detail = ({ route }) => {
 
 
     }
+
     const GetProductarticleCombination = (targetId) => {
         if (targetId !== null && targetId !== "" && targetId !== undefined) {
             setViewLoading(true)
             getProductarticleCombination(targetId, auth0Tokeninfo?.accessToken)
                 .then((res) => {
-                    // console.log("ScenData Combination ", res.data)
                     if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
                         setproductID(res.data?.articleID)
                         setCombinationID(res.data?._id)
@@ -266,6 +249,7 @@ const Mystuff_Detail = ({ route }) => {
 
 
     }
+
     const getProductid = (targetId) => {
         console.log("targetId = ", targetId)
         if (targetId !== null && targetId !== "" && targetId !== undefined) {
@@ -280,8 +264,6 @@ const Mystuff_Detail = ({ route }) => {
                             setViewLoading(false)
                         }
                         else if (res.data?.targetType === "productqrcodeattributes") {
-                            // console.log("res.data?.targetType ", res.data?.targetType)
-                            // GetProductarticleCombination(res?.data?.targetID)
                             if (res?.data?.targetID !== null && res?.data?.targetID !== undefined && res?.data?.targetID !== "") {
                                 console.log("res.data?.targetType = 199", res.data?.targetType)
                                 GetProductarticleCombination(res?.data?.targetID)
@@ -310,6 +292,7 @@ const Mystuff_Detail = ({ route }) => {
         }
 
     }
+
     const GetProductDetlis = (ProductIDObj) => {
         console.log("ProductIDObj", ProductIDObj)
         if (ProductIDObj != null && ProductIDObj != "" && ProductIDObj != "undefined") {
@@ -350,24 +333,7 @@ const Mystuff_Detail = ({ route }) => {
         }
 
     }
-    const onShare = async () => {
-        try {
-            const result = await Share.share({
-                message: 'Share STT App ',
-            });
-            if (result.action === Share.sharedAction) {
-                if (result.activityType) {
-                    // shared with activity type of result.activityType
-                } else {
-                    // shared
-                }
-            } else if (result.action === Share.dismissedAction) {
-                // dismissed
-            }
-        } catch (error) {
-            alert(error.message);
-        }
-    };
+
     const DeleteMyStuff = () => {
         if (ProductID != null && ProductID != "") {
             if (user !== null && user !== "" && user !== undefined) {
@@ -391,6 +357,7 @@ const Mystuff_Detail = ({ route }) => {
 
         }
     }
+
     const [ImageIndex, setImageIndex] = useState('')
     const OpenFullImage = (img, index) => {
         let Images = []
@@ -406,6 +373,7 @@ const Mystuff_Detail = ({ route }) => {
         setImages(Images);
         setIsVisible(true);
     }
+
     const OpenFullImage1 = (img) => {
         let Images = []
         if (img !== null) {
@@ -422,6 +390,7 @@ const Mystuff_Detail = ({ route }) => {
         setImagesWithDoc(Images);
         setIsVisible1(true);
     }
+
     const downloadHistory = (url) => {
         console.log('fgbdhgUrl', url)
         let Url = contentUrl + url.filePath
@@ -457,6 +426,7 @@ const Mystuff_Detail = ({ route }) => {
                 "ios" === Platform.OS ? Toast.show('DownLoad SuccessFully', Toast.LONG) : ToastAndroid.show('DownLoad SuccessFully', ToastAndroid.LONG);
             });
     }
+
     const onOpen = (Url) => {
         console.log('PraveenUpadhyayjhdsfk')
         if (mapID !== null && mapID !== undefined && mapID !== "") {
@@ -466,8 +436,6 @@ const Mystuff_Detail = ({ route }) => {
                 let url = Url
                 console.log("ProductID=>467", ProductID)
                 console.log("combinationID=>468", combinationID)
-                // setProductDetails("")
-                // setproductID("")
                 toggleModal()
                 navigation.push('Product_Detail', { ProductID, combinationID, url })
             }
@@ -491,6 +459,7 @@ const Mystuff_Detail = ({ route }) => {
             }
         }
     }
+
     const onOpen1 = (Url) => {
         console.log("Urloffline=>", Url)
         var regex = /[?&]([^=#]+)=([^&#]*)/g,
@@ -498,7 +467,6 @@ const Mystuff_Detail = ({ route }) => {
             match;
         while ((match = regex.exec(Url))) {
             params[match[1]] = match[2]
-            // console.log(match[1], match[2])
         }
         const { mapId } = params
         if (mapId !== null && mapId !== undefined && mapId !== "") {
@@ -526,6 +494,7 @@ const Mystuff_Detail = ({ route }) => {
         }
 
     }
+
     const getProductidPersonal = (targetId) => {
         if (targetId !== null && targetId !== "" && targetId !== undefined) {
             setViewLoading(true)
@@ -548,7 +517,6 @@ const Mystuff_Detail = ({ route }) => {
                         else if (res.data.qrCodeType === "Phone") {
                             let url = `tel:${res.data.phoneNo}`
                             Linking.openURL(url);
-                            // Linking.sendIntent("android.settings.WIFI");
                         }
                         else if (res.data.qrCodeType === "SMS") {
                             let url = `sms:${res.data.phoneNo}?body=${res.data.desctiption}`
@@ -567,6 +535,7 @@ const Mystuff_Detail = ({ route }) => {
                 })
         }
     }
+
     const onOpenPersonal = (Url) => {
         console.log("Url=====>", Url)
         if (Url.slice(0, 4) === 'http') {
@@ -748,9 +717,8 @@ const Mystuff_Detail = ({ route }) => {
         }
         toggleModal()
     }
-    // }
+
     const OpenStaticUrl = async (PersonalWrCodeType, PhoneNo, Desctiption, Email, Subject, Location, StartDate, EndDate, Organization, Officeno, address) => {
-        // Linking.openURL(Url);
         if (PersonalWrCodeType === "SMS") {
             let url = `sms:${PhoneNo}?body=${Desctiption}`
             Linking.openURL(url);
@@ -788,21 +756,8 @@ const Mystuff_Detail = ({ route }) => {
                 Linking.sendIntent("android.settings.WIFI_SETTINGS");;
             }
         }
-        // else if (PersonalWrCodeType === "MyQR") {
-        //     if (Id === 'call') {
-        //         let url = `tel:${PhoneNo}`
-        //         Linking.openURL(url);
-        //     } else if (Id === "mail") {
-        //         let url = `mailto:${Email}?subject=${Subject}&body=${""}`
-        //         Linking.openURL(url);
-        //     }
-        // }
     }
-    const copyToClipboard = (item) => {
-        Clipboard.setString(item)
-        // ToastAndroid.show("Link Copied", ToastAndroid.LONG);
-        "ios" === Platform.OS ? Toast.show('Link Copied', Toast.LONG) : ToastAndroid.show('Link Copied', ToastAndroid.LONG);
-    }
+
     const onShareUrl = async (Url) => {
         console.log("onshere", Url)
         try {
@@ -813,19 +768,17 @@ const Mystuff_Detail = ({ route }) => {
             if (result.action === Share.sharedAction) {
                 if (result.activityType) {
                     console.log(250)
-                    // shared with activity type of result.activityType
                 } else {
-                    // shared
                     console.log(254)
                 }
             } else if (result.action === Share.dismissedAction) {
-                // dismissed
                 console.log(258)
             }
         } catch (error) {
             alert(error.message);
         }
     };
+
     const onDownload = async () => {
         try {
             const { config, fs } = RNFetchBlob;
@@ -842,28 +795,16 @@ const Mystuff_Detail = ({ route }) => {
         }
 
     }
-    const hasAndroidPermission = async () => {
-        const permission =
-            PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE;
 
-        const hasPermission =
-            await PermissionsAndroid.check(permission);
-        if (hasPermission) {
-            return true;
-        }
-
-        const status = await PermissionsAndroid.request(permission);
-        return status === 'granted';
-    }
     const onRefresh = React.useCallback(() => {
         SetIsRefresh(true)
         GetProductDetlis(ProductID)
     }, []);
 
-
     const onCancelMultidate = React.useCallback(() => {
         setshowMultiDate(false);
     }, [setshowMultiDate]);
+
     const onConfirmMultiDate = React.useCallback((params) => {
         setshowMultiDate(false);
         setMultidates(params.dates);
@@ -876,6 +817,7 @@ const Mystuff_Detail = ({ route }) => {
         UpdatenotNotification(Articlemodel);
         console.log('[on-change-multi]', params.dates);
     }, []);
+
     const Update = () => {
         if (user !== null && user !== "" && user !== undefined) {
             var Articlemodel = {
@@ -949,7 +891,6 @@ const Mystuff_Detail = ({ route }) => {
             <ScrollView
                 refreshControl={
                     <RefreshControl
-                        // enabled={true}
                         refreshing={isRefresh}
                         onRefresh={onRefresh}
                     />
@@ -1042,7 +983,6 @@ const Mystuff_Detail = ({ route }) => {
 
                                     <View style={styles.editiconbtn}>
                                         <TouchableOpacity
-                                            // onPress={onShare}
                                             onPress={() => { onShareUrl(Qrcodetypedata?.codeString), closePopover() }}
                                         >
                                             <MaterialCommunityIcons name="share-variant" size={20} color={Color.black} />
@@ -1051,16 +991,12 @@ const Mystuff_Detail = ({ route }) => {
                                     <View style={styles.editiconbtn}>
                                         <TouchableOpacity
                                             onPress={() => { onEditClick(ProductDetails._id, ProductDetails?.qrCodeContent, ProductDetails?.oldScanURL); closePopover(); }}
-                                        // onPress={(ProductDetails) => {
-                                        //     navigation.push((ProductId) => ('AddNew', { ProductId._id }));
-                                        // }}
                                         >
                                             <MaterialIcons name="mode-edit" size={20} color={Color.themeblue} />
                                         </TouchableOpacity>
                                     </View>
                                     <View style={styles.editiconbtn}>
                                         <TouchableOpacity
-                                            // onPress={() => { DeleteMyStuff(closePopover()) }}
                                             onPress={() => { showModalDelete(), closePopover() }}
                                         >
                                             <FontAwesome name="trash" size={20} color={Color.red} />
@@ -1104,13 +1040,6 @@ const Mystuff_Detail = ({ route }) => {
                                         </Text>
                                     </View>
                                 </View>
-                                {/* <View style={styles.textboxcontainer}>
-                            <View style={styles.Textbox2}>
-                                <Text style={styles.labelInput}>Regular Price :</Text>
-                                <Text style={styles.remarktext}>{ProductDetails?.regularPrice ? ProductDetails?.regularPrice : "N/A"}
-                                    {ProductDetails?.currencyID ? ProductDetails?.currencyDetail?.otherName : "N/A"}</Text>
-                            </View>
-                        </View> */}
                                 {ProductDetails?.sellPrice === 0 || ProductDetails?.qrCodeContent?.length > 0 ?
                                     <></>
                                     : <View style={styles.textboxcontainer}>
@@ -1227,19 +1156,6 @@ const Mystuff_Detail = ({ route }) => {
                                                                 }
                                                             }}
                                                         />
-                                                        {/* <View style={styles.WarentyExpairycontainer}>
-                                                        {
-                                                            WarentyExpairyID === "custom" && Multidates.length > 0 && (
-                                                                Multidates.map((item1, index) => {
-                                                                    return (index + 1 === Multidates.length) ?
-                                                                        <Text style={styles.labelInput2} key={index}>{moment(item1).format("DD-MM-YYYY")}</Text>
-                                                                        : <Text style={styles.labelInput2} key={index}>{moment(item1).format("DD-MM-YYYY")},</Text>
-
-                                                                })
-                                                            )
-                                                        }
-                                                    </View> */}
-
                                                         <DatePickerModal
                                                             //locale="en"
                                                             mode="multiple"
@@ -1277,7 +1193,6 @@ const Mystuff_Detail = ({ route }) => {
                                                 }}>
 
                                                 {
-                                                    // ProductDetails?.aarticleProductSegment[0]?.articleDocumentList > 0 ?
                                                     ProductDetails?.aarticleProductSegment[0]?.articleDocumentList.map((itemsObj1) => (
                                                         < View >
                                                             {
@@ -1313,32 +1228,8 @@ const Mystuff_Detail = ({ route }) => {
                                                             }
                                                         </View>
                                                     ))
-                                                    // : <>
-                                                    //     <Image
-                                                    //         source={require("../../assets/Images/noproduct.jpg")}
-                                                    //         style={styles.dealImage} />
-                                                    // </>
                                                 }
 
-                                                {/* <View style={styles.slide1}>
-                                        <Image
-                                            source={require('../assets/Images/Product/prod-1.png')}
-                                            style={styles.docimage}
-                                        />
-
-                                    </View>
-                                    <View style={styles.slide2}>
-                                        <Image
-                                            source={require('../../assets/Images/pdf.png')}
-                                            style={styles.docimage}
-                                        />
-                                    </View>
-                                    <View style={styles.slide3}>
-                                        <Image
-                                            source={require('../assets/Images/Product/prod-3.png')}
-                                            style={styles.docimage}
-                                        />
-                                    </View> */}
                                             </Swiper>
                                         </View>
 
@@ -1354,8 +1245,6 @@ const Mystuff_Detail = ({ route }) => {
                                                     const mm = itemsObj1?.alarmTime ? itemsObj1?.alarmTime.split(':')[1] : "00";
                                                     const todaydate = moment(new Date()).format("YYYY-MM-DD");
                                                     const date1 = moment(todaydate).set("hour", hh).set("minute", mm);
-                                                    // console.log("date1=====>", date1)
-                                                    // console.log('639 =>', itemsObj1)
                                                     return <View style={styles.alarmbox}>
                                                         <View style={{ flex: 1 }}>
                                                             <Text numberOfLines={1} style={styles.remarktext}>{ProductDetails.articleName}</Text>
@@ -1390,9 +1279,6 @@ const Mystuff_Detail = ({ route }) => {
             <Modal isVisible={isModalVisible}>
                 <View style={styles.containerStyle}>
                     <View style={styles.modalheader}>
-                        {/* <Text style={styles.iconmodaltext}>
-                            <Entypo name="link" size={20} /> URL
-                        </Text> */}
                         <View style={styles.closeicon}>
                             <AntDesign
                                 name="closecircle"
@@ -1403,12 +1289,7 @@ const Mystuff_Detail = ({ route }) => {
                         </View>
                     </View>
                     <View style={styles.modalcontant}>
-                        {/* <Text style={styles.linktext}>www.abc.com</Text> */}
                         <View style={styles.qrimg}>
-                            {/* <Image
-                                source={require('../../assets/Images/QRcode.png')}
-                                style={styles.QRCodeImage}
-                            /> */}
                             {Qrcodetypedata?.codeString?.length > 0 || ProductDetails?.oldScanURL?.length > 0 || ProductDetails?.qrCodeContent?.length > 0 ?
                                 <QRCode
                                     value={ProductDetails?.oldScanURL?.length > 0 ? ProductDetails?.oldScanURL : ProductDetails?.qrCodeContent?.length > 0 ? ProductDetails?.qrCodeContent : Qrcodetypedata?.codeString}
@@ -1418,32 +1299,13 @@ const Mystuff_Detail = ({ route }) => {
                                 : <Text style={styles.NoQrCode}>No/QrCode</Text>
                             }
                         </View>
-                        {/* <View style={styles.iconbtnposition}>
 
-                            <View style={styles.editiconbtn}>
-                                <TouchableOpacity
-                                    onPress={() => { onEditClick(ProductDetails._id, ProductDetails?.qrCodeContent, ProductDetails?.oldScanURL); }}
-                                >
-                                    <MaterialIcons name="mode-edit" size={20} color={Color.themeblue} />
-                                </TouchableOpacity>
-                            </View>
-                            <View style={styles.editiconbtn}>
-                                <TouchableOpacity
-                                    // onPress={() => { DeleteMyStuff(closePopover()) }}
-                                    onPress={() => { showModalDelete(), closePopover() }}
-                                >
-                                    <FontAwesome name="trash" size={20} color={Color.red} />
-                                </TouchableOpacity>
-                            </View>
-                        </View> */}
                         {Qrcodetypedata?.codeString?.length > 0 || ProductDetails?.oldScanURL?.length > 0 || ProductDetails?.qrCodeContent?.length > 0 ?
                             <View>
                                 <View style={styles.btnrow}>
                                     <View style={styles.buttonContainer3}>
                                         <LeftIconButton
                                             onPress={() => { ProductDetails?.oldScanURL?.length > 0 ? onOpen(ProductDetails?.oldScanURL) : ProductDetails?.qrCodeContent?.length > 0 ? onOpenPersonal(ProductDetails?.qrCodeContent) : onOpen1(Qrcodetypedata?.codeString) }}
-                                            // onPress={() => { onOpen(ProductDetails?.oldScanURL) }}
-                                            // onPress={() => navigation.push('Mystuff_Detail', { Qrcodetypedata })}
                                             showLoader={false}
                                             title={'Open'}
                                             icon={'folderopen'}
@@ -1475,18 +1337,6 @@ const Mystuff_Detail = ({ route }) => {
                                         />
                                     </View>
                                 </View>
-                                {/* <View style={styles.btnrow2}>
-                                    <View style={styles.buttonContainer3}>
-                                        <LeftIconButton
-                                            onPress={() => { copyToClipboard(Qrcodetypedata?.codeString) }}
-                                            showLoader={false}
-                                            title={'Copy'}
-                                            icon={'copy1'}
-                                            color={Color.white}
-                                            backgroundColor={Color.themeColor}
-                                        />
-                                    </View>
-                                </View> */}
                             </View>
                             : <></>}
                     </View>
@@ -1522,7 +1372,6 @@ const Mystuff_Detail = ({ route }) => {
                 action={{
                     label: 'Undo',
                     onPress: () => {
-                        // Do something
                     },
                 }}>
                 {SnackbarMessage}
@@ -1605,11 +1454,6 @@ const styles = StyleSheet.create({
         right: 20,
         backgroundColor: 'white',
         ...Shadow,
-        // shadowColor: Color.black,
-        // shadowOffset: { height: 0, width: 0 },
-        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        // elevation: Platform.OS === 'android' ? 3 : 3,
         height: 40,
         width: 40,
         alignItems: 'center',
@@ -1668,7 +1512,6 @@ const styles = StyleSheet.create({
         borderRadius: 10,
     },
     modalheader: {
-        // backgroundColor: Color.gray,
         paddingHorizontal: 6,
         paddingVertical: 20,
         borderTopLeftRadius: 10,
@@ -1717,8 +1560,6 @@ const styles = StyleSheet.create({
     },
     editbtn: {
         backgroundColor: Color.pink,
-        // paddingHorizontal: 8,
-        // paddingVertical: 5,
         marginHorizontal: 4,
         borderRadius: 3,
         marginVertical: 2,
@@ -1726,7 +1567,6 @@ const styles = StyleSheet.create({
         width: 40,
         alignItems: 'center',
         justifyContent: 'center',
-        // width:'20%',
     },
     addbtn: {
         backgroundColor: Color.themeColor,
@@ -1742,9 +1582,6 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         overflow: "hidden",
         borderRadius: 20
-        // flexDirection: 'row',
-        // alignItems: 'center',
-        // justifyContent: 'center',
     },
     dealImageslide: {
         height: 140,
@@ -1752,10 +1589,6 @@ const styles = StyleSheet.create({
         borderRadius: 20,
         alignSelf: 'center',
         overflow: "hidden",
-        // backgroundColor:'red'
-        // flexDirection: 'row',
-        // alignItems: 'center',
-        // justifyContent: 'center',
     },
     Documentslid1: {
         height: 140,
@@ -1794,7 +1627,6 @@ const styles = StyleSheet.create({
         fontFamily: 'Poppins-Medium',
         paddingTop: 10,
         paddingBottom: 10,
-        // width: '48%',
         flex: 1,
         height: 85,
     },
@@ -1868,7 +1700,6 @@ const styles = StyleSheet.create({
         alignContent: 'center',
         backgroundColor: 'white',
         borderRadius: 6,
-        //alignItems: 'center',
         flexDirection: 'row',
         ...Shadow,
         fontSize: 14,
@@ -1906,7 +1737,6 @@ const styles = StyleSheet.create({
         ...Shadow,
         marginTop: 0,
         alignItems: 'center',
-        // marginHorizontal: 10,
         backgroundColor: Color.white,
         padding: 5,
     },
@@ -2033,11 +1863,6 @@ const styles = StyleSheet.create({
         height: 35,
         paddingHorizontal: 10,
         ...Shadow,
-        // shadowColor: Color.black,
-        // shadowOffset: { height: 0, width: 0 },
-        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        // elevation: Platform.OS === 'android' ? 3 : 3,
         borderRadius: 6,
         alignItems: 'center',
         justifyContent: 'center',
@@ -2048,11 +1873,6 @@ const styles = StyleSheet.create({
         height: 35,
         paddingHorizontal: 10,
         ...Shadow,
-        // shadowColor: Color.black,
-        // shadowOffset: { height: 0, width: 0 },
-        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        // elevation: Platform.OS === 'android' ? 3 : 3,
         borderRadius: 6,
         alignItems: 'center',
         justifyContent: 'center',

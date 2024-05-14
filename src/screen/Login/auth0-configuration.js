@@ -12,6 +12,8 @@ module.exports = {
   // clientId: "D6hjL0FTn9TmhwQpFHdzlI0vupARpoVe",
   // domain: "dev-mse3vvjz8n3ob4gf.us.auth0.com",
   clientId: "Am5OhPJwDuudfgcqijJ5l9uSZob9Jtlj",
+  //versionupgrade
+  // clientId: "2uoIUWu463BhxzW7EEV9SwxddemkC4hq",
   domain: "auth.qrcode-stt.com",
   audience: 'https://api.qrcode-stt.com/weatherforecast'
 };

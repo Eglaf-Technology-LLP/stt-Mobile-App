@@ -194,7 +194,7 @@ const PersonalScan_Details = ({ route }) => {
                                         </View>
                                         <View style={styles.row}>
                                             <View style={styles.labelIcon}>
-                                                <Ionicons name="ios-calendar" size={25} color={Color.greenbtn} />
+                                                <Ionicons name="calendar" size={25} color={Color.greenbtn} />
                                             </View>
                                             <View style={styles.InputContainer}>
                                                 <Text style={styles.remarktext}>Start Date</Text>
@@ -203,7 +203,7 @@ const PersonalScan_Details = ({ route }) => {
                                         </View>
                                         <View style={styles.row}>
                                             <View style={styles.labelIcon}>
-                                                <Ionicons name="ios-calendar" size={25} color={Color.themeColor} />
+                                                <Ionicons name="calendar" size={25} color={Color.themeColor} />
                                             </View>
                                             <View style={styles.InputContainer}>
                                                 <Text style={styles.remarktext}>End Date</Text>

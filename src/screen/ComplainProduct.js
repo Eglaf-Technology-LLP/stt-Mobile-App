@@ -22,8 +22,8 @@ import Loader from '../components/Loader';
 import { contentUrl } from '../../config'
 import { createchat, getroomid } from '../app/Api/ChatApi/api';
 import { Platform } from 'react-native';
+
 const ComplainProduct = ({ route, navigation }) => {
-  // console.log("ComplainProduct", route?.params)
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const { ProductDetails, Url } = route?.params
   console.log("UrlComplaint text=>", Url)
@@ -31,17 +31,13 @@ const ComplainProduct = ({ route, navigation }) => {
   const [description, setdescription] = useState('')
   const [descriptionError, setdescriptionError] = useState('')
   const [roominfo, setroominfo] = useState(null)
-  // const [TargetTypeData, setTargetTypeData] = useState("")
-  // console.log("TargetTypeData=>", TargetTypeData)
   const backButtonClick = () => {
     navigation.goBack()
   }
+
   useEffect(() => {
     TargetType();
   }, [])
-  // useEffect(() => {
-  //   Getroominfo();
-  // }, [TargetTypeData])
 
   const TargetType = () => {
     var regex = /[?&]([^=#]+)=([^&#]*)/g,
@@ -49,7 +45,6 @@ const ComplainProduct = ({ route, navigation }) => {
       match;
     while ((match = regex.exec(Url))) {
       params[match[1]] = match[2]
-      // console.log(match[1], match[2])
     }
     const { mapId, render, maptarget } = params
     let Data = maptarget + 'chat';
@@ -59,14 +54,9 @@ const ComplainProduct = ({ route, navigation }) => {
 
   const OnChangeDescription = (item) => {
     setdescriptionError('')
-    // if (item.nativeEvent.text.length > 300) {
-    //   // setdescription(item.nativeEvent.text)
-    //   setdescriptionError('Can not write more than 300 words')
-    // }
-    // else {
     setdescription(item.nativeEvent.text)
-    // }
   }
+
   const Getroominfo = async (Data, mapId) => {
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
@@ -93,6 +83,7 @@ const ComplainProduct = ({ route, navigation }) => {
         })
     }
   }
+
   const Complaintheproduct = () => {
     navigation.push('ComplainProduct');
   };
@@ -135,6 +126,7 @@ const ComplainProduct = ({ route, navigation }) => {
         })
     }
   }
+
   return (
     <View style={styles.mainWrapper}>
       <Loader visible={viewLoading} />
@@ -287,9 +279,6 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   textAreaContainer: {
-    // borderColor: "#BABABA",
-    // borderWidth: 0.5,
-    // padding: 5,
   },
   textArea: {
     backgroundColor: 'white',
@@ -297,8 +286,6 @@ const styles = StyleSheet.create({
     marginHorizontal: 17,
     paddingHorizontal: 10,
     fontSize: SIZES.h4,
-    // alignItems: 'flex-start',
-    // textAlignVertical: 'ottom',
     shadowColor: Color.black,
     shadowOffset: { height: 0, width: 0 },
     shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,

@@ -24,26 +24,21 @@ import { contentUrl } from '../../config';
 const DrawerContent = ({ props, route, }) => {
   const navigation = useNavigation();
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
-  // console.log('User;lfjdog===>', user)
-  // const {CItem , Subitem} = props;
-  // const {CItem , Subitem} = null;
   const [CItem, setCItem] = useState(null)
   const [unreadMessege, setUnreadMessege] = useState(null)
   const [Subitem, setSubitem] = useState(null)
   const [interval, setintervalobj] = React.useState(null);
+
   useEffect(() => {
     IsUnreadMessageCount()
-    // const unsubscribe = navigation.addListener('focus', () => {
     const interval1 = setInterval(() => {
       IsUnreadMessageCount()
     }, 1000);
     setintervalobj(interval1)
-    // });
     return () => clearInterval(interval);
-    // return unsubscribe;
   }, [navigation])
+
   const IsUnreadMessageCount = async () => {
-    // console.log('PraveenUpadhyaya====>456==>')
     if (user !== null && user !== "" && user !== undefined) {
       await isReadMessegeCount(user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
@@ -53,31 +48,21 @@ const DrawerContent = ({ props, route, }) => {
     }
   }
 
-  // Pageslink
-
   return (
     <View style={{ flex: 1 }}>
       <DrawerContentScrollView {...props}>
         <View style={styles.drawerContent}>
           <View style={styles.userInfoSection}>
-            {/* <Avatar.Image
-              size={50}
-              // source={require('../assets/Images/profile-1.jpg')}
-              source={{ uri: contentUrl + user?.profilePicture }}
-            /> */}
             {
               user?.profilePicture ?
                 <Avatar.Image
                   size={50}
-                  // source={require('../assets/Images/profile-1.jpg')}
                   source={{ uri: contentUrl + user?.profilePicture }}
                 />
                 : <Avatar.Image
                   size={50}
-                  // source={require('../assets/Images/profile-1.jpg')}
                   source={require('../assets/Images/Profile.png')}
                 />
-
             }
 
             <View style={styles.rightSectionProfile}>
@@ -91,8 +76,6 @@ const DrawerContent = ({ props, route, }) => {
               title="Upgrade to Premium"
               titleStyle={styles.NewTitle}
               left={props => (
-                // <List.Icon {...props} icon="home-circle" color={Color.themeblue} />
-                // <FontAwesome5 {...props} icon={<Icon name="info" color="#ff0000" />} color={Color.themeblue} />
                 <List.Icon {...props} icon={() => <FontAwesome5 name="crown" color="#fb9e2a" />} color={Color.themeblue} />
               )}
               style={styles.sidebarItem}
@@ -102,23 +85,6 @@ const DrawerContent = ({ props, route, }) => {
               }}
             />
           </List.Section>
-          {/* <Divider />
-          <List.Section style={styles.ml10}>
-            <List.Item
-              title="Membership"
-              titleStyle={styles.NewTitle}
-              left={props => (
-                // <List.Icon {...props} icon="home-circle" color={Color.themeblue} />
-                // <FontAwesome5 {...props} icon={<Icon name="info" color="#ff0000" />} color={Color.themeblue} />
-                <List.Icon {...props} icon={() => <FontAwesome5 name="crown" color="#fb9e2a" />} color={Color.themeblue} />
-              )}
-              style={styles.sidebarItem}
-              onPress={() => {
-                navigation.dispatch(DrawerActions.toggleDrawer());
-                navigation.push('InAppPurchase');
-              }}
-            />
-          </List.Section> */}
           <Divider />
           <List.Section style={styles.ml10}>
             <List.Item
@@ -146,7 +112,6 @@ const DrawerContent = ({ props, route, }) => {
               onPress={() => {
                 navigation.dispatch(DrawerActions.toggleDrawer());
                 navigation.push('AddNew', { CItem, Subitem });
-                //props.navigation.push('AddNew');
               }}
             />
           </List.Section>
@@ -181,20 +146,6 @@ const DrawerContent = ({ props, route, }) => {
             />
           </List.Section>
           <Divider />
-          {/* <List.Section style={styles.ml10}>
-            <List.Item
-              title="My Wishlist"
-              titleStyle={styles.NewTitle}
-              left={props => (
-                <List.Icon {...props} icon="heart" color={Color.pink} />
-              )}
-              style={styles.sidebarItem}
-              onPress={() => {
-                navigation.push('MyWishList');
-              }}
-            />
-          </List.Section>
-          <Divider /> */}
           <List.Section style={styles.ml10}>
             <List.Item
               title="History"
@@ -210,22 +161,6 @@ const DrawerContent = ({ props, route, }) => {
             />
           </List.Section>
           <Divider />
-
-          {/* <List.Section style={styles.ml10}>
-            <List.Item
-              title="History"
-              titleStyle={styles.NewTitle}
-              left={props => (
-                <List.Icon {...props} icon="history" color="gray" />
-              )}
-              style={styles.sidebarItem}
-              onPress={() => {
-                navigation.push('ScanHistory');
-              }}
-            />
-          </List.Section>
-          <Divider /> */}
-
           <List.Section style={styles.ml10}>
             <List.Item
               title="My Reminders"
@@ -260,22 +195,6 @@ const DrawerContent = ({ props, route, }) => {
               style={styles.sidebarItem}
             />
           </List.Section>
-          {/* <List.Section style={styles.ml10}>
-            <List.Item
-              title="My Chat"
-              titleStyle={styles.NewTitle}
-              left={props => (
-                <View>
-                  <List.Icon {...props} icon="email" color="#0085F8" />
-                  <Badge style={styles.badge} size={16}>3</Badge>
-                </View>
-              )}
-              onPress={() => {
-                navigation.push('Chat');
-              }}
-              style={styles.sidebarItem}
-            />
-          </List.Section> */}
           <Divider />
           <List.Section style={styles.ml10}>
             <List.Item
@@ -289,60 +208,6 @@ const DrawerContent = ({ props, route, }) => {
               }}
             />
           </List.Section>
-          {/* <Divider />
-          <List.Section>
-            <List.Accordion
-              title="QR Code"
-              titleStyle={styles.MainTitle}
-              left={props => <List.Icon {...props} icon="qrcode-scan" color={Color.purple} />}
-              style={styles.codeItem}
-
-            >
-              <Divider />
-              <List.Item
-                title="My QR Code"
-                titleStyle={styles.SubTitle1}
-                // left={props => <List.Icon {...props} icon="qrcode-edit" size={10}/>}
-                left={props => (
-                  <MaterialCommunityIcons
-                    {...props}
-                    size={22}
-                    color={Color.black}
-                    name="qrcode-edit"
-                    style={styles.icon}
-                  />
-                )}
-                style={styles.sidebarItemicon}
-                onPress={() => {
-                  navigation.dispatch(DrawerActions.toggleDrawer());
-                  navigation.push('MyQRCode');
-                }}
-              />
-              <Divider />
-              <Divider />
-              <List.Item
-                onPress={() => {
-                  navigation.dispatch(DrawerActions.toggleDrawer());
-                  navigation.push('CreateQrCode');
-                }}
-                title="Create QR code"
-                titleStyle={styles.SubTitle1}
-                // left={props => <List.Icon {...props} icon="qrcode-plus" />}
-                left={props => (
-                  <MaterialCommunityIcons
-                    {...props}
-                    color={Color.black}
-                    size={22}
-                    name="qrcode-plus"
-                    style={styles.icon}
-                  />
-                )}
-                // style={styles.sidebarItem1}
-                style={styles.sidebarItemicon}
-              />
-
-            </List.Accordion>
-          </List.Section> */}
           <Divider />
           <List.Section>
             <List.Accordion
@@ -351,10 +216,7 @@ const DrawerContent = ({ props, route, }) => {
               left={props => (
                 <List.Icon {...props} icon="cog-outline" color="#05A473" />
               )}
-              // style={styles.sidebarItem}
               style={styles.wallet}
-
-
             >
               <List.Item
                 title="My Setting"
@@ -404,31 +266,16 @@ const DrawerContent = ({ props, route, }) => {
                   navigation.dispatch(DrawerActions.toggleDrawer());
                   navigation.push('DeleteAccount');
                 }}
-
               />
             </List.Accordion>
           </List.Section>
           <Divider />
-          {/* <List.Section>
-            <List.Item
-              title="Register"
-              left={props => <List.Icon {...props} icon="file-document-edit-outline" />}
-
-              onPress={() => {
-                navigation.push('Registration');
-              }}
-              style={[styles.sidebarItem, styles.ml10]}
-            />
-          </List.Section> */}
           <Divider />
-
           <List.Section>
             <List.Item
               title="Logout"
               left={props => <List.Icon {...props} icon="logout" />}
-
               onPress={() => {
-                // navigation.closeDrawer();
                 navigation.push('LogOut');
               }}
               style={[styles.sidebarItem, styles.ml10]}
@@ -453,8 +300,7 @@ const styles = StyleSheet.create({
     marginRight: 28,
   },
   wallet: {
-    height: 40,
-    // paddingVertical:0,
+    // height: 40,
     marginLeft: 2,
     alignContent: 'center',
     justifyContent: 'center',
@@ -462,7 +308,6 @@ const styles = StyleSheet.create({
   },
   codeItem: {
     height: 40,
-    // paddingVertical:0,
     marginLeft: 2,
     alignContent: 'center',
     justifyContent: 'center',
@@ -475,11 +320,6 @@ const styles = StyleSheet.create({
   ml10: {
     marginLeft: 10,
   },
-
-  // MainTitle: {
-  //   color: '#1A1A1A',
-  //   fontFamily: 'Poppins-SemiBold',
-  // },
   SubTitle: {
     color: '#1A1A1A',
     fontSize: 15,
@@ -499,7 +339,7 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins-Regular',
   },
   sidebarItem: {
-    height: 40,
+    // height: 40,
 
     alignContent: 'center',
     justifyContent: 'center',
@@ -508,11 +348,9 @@ const styles = StyleSheet.create({
   NewTitle: {
     marginLeft: 3,
   },
-  //   },
   sidebarItem2: {
     backgroundColor: 'white',
     marginTop: -5,
-    // paddingLeft: 20,
     height: 40,
     alignContent: 'center',
     justifyContent: 'center',
@@ -529,7 +367,6 @@ const styles = StyleSheet.create({
   },
   sidebarItemicon: {
     backgroundColor: 'white',
-    // marginTop: -5,
     marginLeft: 32,
     height: 50,
     alignContent: 'center',
@@ -537,9 +374,8 @@ const styles = StyleSheet.create({
   },
   sidebarItem1: {
     backgroundColor: 'white',
-    // marginTop: -5,
     marginLeft: 20,
-    height: 50,
+    // height: 50,
     alignContent: 'center',
     justifyContent: 'center',
   },
@@ -551,8 +387,6 @@ const styles = StyleSheet.create({
     alignContent: 'center',
     justifyContent: 'center',
   },
-
-
   rightSectionProfile: {
     textAlign: 'center',
     marginHorizontal: 15,
@@ -564,7 +398,6 @@ const styles = StyleSheet.create({
     marginTop: 20,
     marginBottom: 5,
     flexDirection: 'row',
-    // backgroundColor: 'white',
     padding: 10,
     borderRadius: 10,
     alignContent: 'center',

@@ -12,15 +12,14 @@ import { View, StyleSheet, Text, Platform } from 'react-native';
 import { TouchableHighlight, Keyboard } from 'react-native';
 import { Alert } from 'react-native';
 
-
-// create a component
 const MainTabScreen = props => {
   const navigation = useNavigation();
   const { active } = props;
-  // const [tabselection, setTabselection] = useState(1);
   const { user, auth0Tokeninfo, openFirstPage } = useSelector(state => state.userReducer);
-  // console.log("openFirstPage=>", openFirstPage)
   const [keyboardStatus, setKeyboardStatus] = useState(false);
+  const activecolor = Color.pink;
+  const inactiveColor = Color.gray;
+  const underlayColor = 'rgba(243, 46, 99,0.2)';
 
   useEffect(() => {
     const showSubscription = Keyboard.addListener('keyboardDidShow', () => {
@@ -36,16 +35,14 @@ const MainTabScreen = props => {
     };
   }, []);
 
-  const activecolor = Color.pink;
-  const inactiveColor = Color.gray;
-  const underlayColor = 'rgba(243, 46, 99,0.2)';
-
   const firsttab = () => {
     navigation.push('MyStuff');
   }
+
   const secondtab = () => {
     navigation.push('MyWallet');
   }
+
   const thirdtab = () => {
     navigation.push('QRCodeScannerScreen');
   }
@@ -62,13 +59,13 @@ const MainTabScreen = props => {
               underlayColor={underlayColor}
               style={styles.tabbtn}
               onPress={() => firsttab()}>
-              <Icon name="ios-home" color={active === 'home' ? activecolor : inactiveColor} size={26} />
+              <Icon name="home" color={active === 'home' ? activecolor : inactiveColor} size={26} />
             </TouchableHighlight>
             <TouchableHighlight
               underlayColor={underlayColor}
               onPress={() => { secondtab() }}
               style={styles.tabbtn}>
-              <Icon name="ios-wallet" color={active === 'wallet' ? activecolor : inactiveColor} size={26} />
+              <Icon name="wallet" color={active === 'wallet' ? activecolor : inactiveColor} size={26} />
             </TouchableHighlight>
             <TouchableHighlight
               underlayColor={underlayColor}
@@ -77,10 +74,7 @@ const MainTabScreen = props => {
               <Icon name="camera" color={active === 'camera' ? activecolor : inactiveColor} size={26} />
             </TouchableHighlight>
           </View> : null
-  }
-
-
-
+      }
     </>
 
   );

@@ -400,7 +400,7 @@ const Mystuff_Detail = ({ route }) => {
             : fs.dirs.DownloadDir;
         let date = new Date();
         let configfb = {
-            fileCache: true,
+            // fileCache: true,
             useDownloadManager: true,
             notification: true,
             mediaScannable: true,
@@ -412,7 +412,7 @@ const Mystuff_Detail = ({ route }) => {
                 fileCache: true,
                 title: configfb.title,
                 path: configfb.path,
-                appendExt: 'pdf',
+                appendExt: '.pdf',
             },
             android: {
                 addAndroidDownloads: configfb
@@ -420,7 +420,7 @@ const Mystuff_Detail = ({ route }) => {
         });
         "ios" === Platform.OS ? Toast.show('Downloading', Toast.LONG) : ToastAndroid.show('Downloading', ToastAndroid.LONG);
         config(options)
-            .fetch('GET', Url)
+            .fetch("GET", Url)
             .then((res) => {
                 console.log('res -> ', JSON.stringify(res));
                 "ios" === Platform.OS ? Toast.show('DownLoad SuccessFully', Toast.LONG) : ToastAndroid.show('DownLoad SuccessFully', ToastAndroid.LONG);

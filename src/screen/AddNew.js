@@ -423,8 +423,11 @@ const AddNew = ({ route }) => {
     }
 
     const base64File = async url => {
+        console.log('url====>', url)
         const data = await fetch(url);
+        console.log('data====>', data)
         const blob = await data.blob();
+        console.log('blob====>', blob)
         return new Promise(resolve => {
             const reader = new FileReader();
             reader.readAsDataURL(blob);
@@ -438,19 +441,19 @@ const AddNew = ({ route }) => {
     const choosePdfFileFromLibrary = async () => {
         let StuffFileTemp = [];
         try {
-            const file = await DocumentPicker.pickMultiple({
+            const file = await DocumentPicker.pick({
                 type: [DocumentPicker.types.pdf, DocumentPicker.types.images],
                 copyTo: 'documentDirectory',
                 allowMultiSelection: true,
             });
             console.log('PraveenUpadhyayFiles,file', file)
             if (file.length > 0) {
-
-                for (let index = 0; index < file.length; index++) {
+                for (let index = 0; index < file?.length; index++) {
                     const element = file[index];
-                    //   const bitvalue = await RNFS.readFile(element.uri, "base64");
-                    let bitvalue = await base64File(element.uri)
+                    console.log('PraveenUpadhyayelement', element)
+                    let bitvalue = await base64File(element.fileCopyUri)
                     let base64bitValue = bitvalue?.split(",")
+                    console.log('base64bitValue====>', base64bitValue[0])
                     let dataModel = {
                         type: element.type,
                         data: base64bitValue[1],
@@ -1426,7 +1429,8 @@ const AddNew = ({ route }) => {
                 <BottomSheet
                     visible={visible}
                     onBackButtonPress={toggle}
-                    onBackdropPress={toggle}>
+                    onBackdropPress={toggle}
+                >
                     <View style={styles.bottomsheet}>
                         <View style={{ alignItems: 'center' }}>
                             <Text style={styles.text6}>Upload Photo</Text>
@@ -1434,16 +1438,15 @@ const AddNew = ({ route }) => {
                         <Button
                             mode="contained"
                             onPress={takePhotoFromCamera}
-                            color="#01337C"
                             labelStyle={{ color: 'white', fontSize: 15 }}
                             style={styles.button1}
-                            contentStyle={{ paddingVertical: 4 }}>
+                            contentStyle={{ paddingVertical: 4 }}
+                        >
                             Take Photo
                         </Button>
                         <Button
                             mode="contained"
                             onPress={choosePhotoFromLibrary}
-                            color="#01337C"
                             labelStyle={{ color: 'white', fontSize: 15 }}
                             style={styles.button1}
                             contentStyle={{ paddingVertical: 4 }}>
@@ -1451,9 +1454,8 @@ const AddNew = ({ route }) => {
                         </Button>
                         <Button
                             mode="contained"
-                            color="#01337C"
                             onPress={toggle}
-                            labelStyle={{ color: 'white', fontSize: 15 }}
+                            labelStyle={{ color: 'white', fontSize: 15, }}
                             style={styles.button1}
                             contentStyle={{ paddingVertical: 4 }}>
                             Cancel
@@ -1472,6 +1474,15 @@ const styles = StyleSheet.create({
         fontSize: SIZES.font14,
         fontFamily: 'Poppins-Regular',
         lineHeight: 20,
+
+    },
+    button1: {
+        backgroundColor: '#01337C',
+        borderRadius: 5,
+        fontFamily: 'Poppins-Regular',
+        // marginBottom:0.5
+        // borderBottomColor:Color.lightGray,
+        // borderBottomWidth:1
     },
     selectedTextStyle: {
         color: Color.black,

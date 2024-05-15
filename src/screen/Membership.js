@@ -25,7 +25,7 @@ import Loader from '../components/Loader';
 import { useSelector } from 'react-redux';
 import MainTabScreen from '../appnavigation/MainTabScreen';
 import { Height } from '../components/Height';
-import BottomSheet from 'reanimated-bottom-sheet';
+// import BottomSheet from 'reanimated-bottom-sheet';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { LeftIconButton, TextButton } from '../components/Button';
 import Ripple from 'react-native-material-ripple';
@@ -914,7 +914,7 @@ const Membership = () => {
       </ScrollView>
       <Height height={50} />
       <MainTabScreen active="home" />
-      <BottomSheet
+      {/* <BottomSheet
         ref={sheetRef}
         // snapPoints={[0, 300, 450 ]}
         // snapPoints={['-10%', window.height * 0.7, window.height * 0.7]}
@@ -922,7 +922,7 @@ const Membership = () => {
         // borderRadius={20}
         initialSnap={0}
         renderContent={renderContent}
-      />
+      /> */}
       <Modal
         visible={Cancelvisible}
         onDismiss={hideModal}

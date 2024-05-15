@@ -172,7 +172,6 @@ export const MyWalletitem = props => {
           <View style={styles.Width5}>
             <Text style={[styles.title, { flex: 1 }]}>{item?.name}</Text>
             <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 5, width: 35 }}>
-              {/* <Text style={styles.subtitle}>{item?.name}</Text> */}
               <Badge size={18} style={{ backgroundColor: Color.gray, marginBottom: 4 }}>
                 {item?.articleProductList.length}
               </Badge>
@@ -281,6 +280,7 @@ const styles = StyleSheet.create({
   bgwhite: {
     backgroundColor: 'white',
     marginLeft: 5,
+    color:Color.black
   },
   complaintext: {
     color: '#fff',

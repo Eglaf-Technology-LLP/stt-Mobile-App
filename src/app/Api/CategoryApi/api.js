@@ -38,7 +38,6 @@ export const getallCategorywithsubCategory = async (userID, searchString, Token)
 
 export const deleteallCategory = async (userID, Token) => {
     var url = baseURL + DeleteallCategory + userID;
-    console.log("Url =>", url)
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -106,7 +105,6 @@ export const checktegory = async (userID, categoryName, Token) => {
 
 export const deleteCategory = async (userID, CID, Token) => {
     var url = baseURL + DeleteCategory + CID;
-    console.log("Url =>", url)
     const config = {
         headers: {
             'Content-Type': 'application/json',

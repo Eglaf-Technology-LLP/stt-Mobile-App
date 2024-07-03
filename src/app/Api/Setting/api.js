@@ -51,7 +51,6 @@ export const changePassword = async (userID, body, PID, Token) => {
 }
 export const updatePushNotification = async (userID,isPushNotification, Token) => {
    var url = baseURL + UpdatePushNotification + userID + '&isPushNotification=' + isPushNotification;
-   console.log("url=>11",url)
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -69,7 +68,6 @@ export const updatePushNotification = async (userID,isPushNotification, Token) =
 export const updateIsScanURL = async (userID, isScanUrl, Token) => {
     var url = baseURL + UpdateIsScanURL + userID + '&isScanUrl=' + isScanUrl;
     console.log("updateIsScanURL=>",Token)
-    console.log("url12=>",url)
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -86,7 +84,6 @@ export const updateIsScanURL = async (userID, isScanUrl, Token) => {
 }
 export const updateUponFistPage = async (userID, isTypeName, Token) => {
     var url = baseURL + UpdateUponFistPage + userID + '&typeName=' + isTypeName;
-    console.log("url=>13",url)
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -103,7 +100,6 @@ export const updateUponFistPage = async (userID, isTypeName, Token) => {
 }
 export const updateUponScan = async (userID, isTypeName, Token) => {
     var url = baseURL + UpdateUponScan + userID + '&typeName=' + isTypeName;
-    console.log("url=>14",url)
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -120,7 +116,6 @@ export const updateUponScan = async (userID, isTypeName, Token) => {
 }
 export const getCoustomerSetting = async (userID, Token) => {
     var url = baseURL + GetCoustomerSetting ;
-    console.log("url=>15",url)
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -137,7 +132,6 @@ export const getCoustomerSetting = async (userID, Token) => {
 }
 export const getAboutUs = async (userID,systemName,Token) => {
     var url = baseURL + GetAboutUs + systemName ;
-    console.log("url=>16",url)
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -154,7 +148,6 @@ export const getAboutUs = async (userID,systemName,Token) => {
 }
 export const getDataSequrity = async (userID,systemName,Token) => {
     var url = baseURL + GetDataSequrity + systemName;
-    console.log("url=>17",url)
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -171,7 +164,6 @@ export const getDataSequrity = async (userID,systemName,Token) => {
 }
 export const contactAndHelp = async (userID,body,Token)=>{
     var url = baseURL + ContactAndHelp ;
-    console.log("url=>18",url)
     const config = {
         headers: {
             'Content-Type': 'application/json',

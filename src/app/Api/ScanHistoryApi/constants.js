@@ -9,3 +9,5 @@ export const GetQrcodestring ="api/QrCodeResourceController/AppByIdWithOutUserID
 export const GetProductarticleCombination ="api/AttributeValueMap/AppByIdWithOutUserID?id="
 export const DeleteQrCodeScanHistory ='api/QRCodeScanHistory/AppDelete?id='
 export const AdminQrCodeHistory = ''
+
+export const GetShorturlDetails ="api/ShortUrl/get/shorturl/"

@@ -410,8 +410,6 @@ const ScanDetail = ({ route }) => {
         let ProductID = productID;
         let combinationID = CombinationID;
         let url = Url
-        console.log("ProductID=>302", ProductID)
-        console.log("combinationID=>325", combinationID)
         navigation.push('Product_Detail', { ProductID, combinationID, url, SID })
       }
       else {

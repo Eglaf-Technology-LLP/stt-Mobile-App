@@ -38,14 +38,14 @@ import { DatePickerModal, DefaultTheme } from 'react-native-paper-dates';
 import { Color, fontFamily, mobileView, Shadow, SIZES } from '../../constants/Constants';
 // components
 import { LeftIconButton, } from '../../components/Button';
-import { contentUrl } from '../../../config';
+import config, { contentUrl } from '../../../config';
 import { useSelector } from 'react-redux'
 import Loader from '../../components/Loader';
 import { Checkbox } from 'react-native-paper';
 import moment from "moment";
-import { deletemystuff, getMystuffByID, updateMyStuff, updateMyStuffNotification } from '../../app/Api/MyStuffApi/api';
+import { deletemystuff, getMystuffByID, updateMyStuff, updateMyStuffNotification  } from '../../app/Api/MyStuffApi/api';
 import { Snackbar } from 'react-native-paper';
-import { getQrcodestring, getProductarticleCombination } from '../../app/Api/ScanHistoryApi/api';
+import { getQrcodestring, getProductarticleCombination ,getshorturldetails } from '../../app/Api/ScanHistoryApi/api';
 import RNFetchBlob from 'rn-fetch-blob';
 import ImageView from "react-native-image-viewing";
 import QRCode from 'react-native-qrcode-svg';
@@ -71,7 +71,6 @@ const Mystuff_Detail = ({ route }) => {
     const [isRefresh, SetIsRefresh] = useState(false)
     const [Qrcodetypedata, setQrcodetypedata] = useState([]);
     const [ProductDetails, setProductDetails] = useState(null)
-    console.log('ProductDetails?.aarticleProductSegment[0]==>', ProductDetails?.aarticleProductSegment[0])
     const [viewLoading, setViewLoading] = useState(false);
     const [CombinationID, setCombinationID] = React.useState('');
     const [productID, setproductID] = React.useState('');
@@ -186,44 +185,54 @@ const Mystuff_Detail = ({ route }) => {
         }
     }
 
-    const getproductID = (Url) => {
+    const getproductID = async (Url) => {
         console.log("Url=>", Url)
-        var regex = /[?&]([^=#]+)=([^&#]*)/g,
-            params = {},
-            match;
-        while ((match = regex.exec(Url))) {
-            params[match[1]] = match[2]
+        // var regex = /[?&]([^=#]+)=([^&#]*)/g,
+        //     params = {},
+        //     match;
+        // while ((match = regex.exec(Url))) {
+        //     params[match[1]] = match[2]
+        // }
+        // const { mapId, render, maptarget } = params
+        // console.log("143", mapId)
+        // console.log("144", render)
+        // console.log("145", maptarget)
+        let mapId = Url.split('/').at(-1);
+        let render = "";
+        let maptarget = "";
+        let finalmapid = "";
+        if (mapId !== null && mapId !== "" && mapId !== undefined && mapId.length === 5) {
+            let shorturldetails = await getshorturldetails(mapId);
+            console.log("shorturldetails===>", shorturldetails.data)
+            if (shorturldetails !== null && shorturldetails !== "" && shorturldetails !== undefined) {
+                maptarget = shorturldetails?.data?.maptarget;
+                render = shorturldetails?.data?.render;
+                finalmapid = shorturldetails?.data?.mapId;
+            }
         }
-        const { mapId, render, maptarget } = params
-        console.log("143", mapId)
-        console.log("144", render)
-        console.log("145", maptarget)
+        console.log("214", mapId)
+        console.log("215", render)
+        console.log("216", maptarget)
         if (maptarget === "article") {
             if (render === "details") {
-                console.log("146")
-                setproductID(mapId)
+                setproductID(finalmapid)
                 setMapId(mapId)
                 setCombinationID('')
             }
             else if (render === "Combination") {
                 setMapId(mapId)
-                console.log("150")
-                GetProductarticleCombination(mapId)
+                GetProductarticleCombination(finalmapid)
             }
         }
         else if (maptarget === "product") {
             setMapId(mapId)
-            console.log("155")
-            getProductid(mapId)
+            getProductid(finalmapid)
         }
         else {
-            console.log("158")
-            setMapId(mapId)
+            setMapId(finalmapid)
             setproductID('')
             setViewLoading(false)
         }
-
-
     }
 
     const GetProductarticleCombination = (targetId) => {
@@ -428,14 +437,11 @@ const Mystuff_Detail = ({ route }) => {
     }
 
     const onOpen = (Url) => {
-        console.log('PraveenUpadhyayjhdsfk')
         if (mapID !== null && mapID !== undefined && mapID !== "") {
             if (productID !== null && productID !== "" && productID !== undefined) {
                 let ProductID = productID;
                 let combinationID = CombinationID;
-                let url = Url
-                console.log("ProductID=>467", ProductID)
-                console.log("combinationID=>468", combinationID)
+                let url = Url;
                 toggleModal()
                 navigation.push('Product_Detail', { ProductID, combinationID, url })
             }
@@ -443,8 +449,6 @@ const Mystuff_Detail = ({ route }) => {
                 let ProductID = null;
                 let url = Url
                 let combinationID = CombinationID;
-                // setProductDetails("")
-                // setproductID("")
                 toggleModal()
                 navigation.push('Product_Detail', { ProductID, combinationID, url })
             }
@@ -460,26 +464,34 @@ const Mystuff_Detail = ({ route }) => {
         }
     }
 
-    const onOpen1 = (Url) => {
+    const onOpen1 =async (Url) => {
         console.log("Urloffline=>", Url)
-        var regex = /[?&]([^=#]+)=([^&#]*)/g,
-            params = {},
-            match;
-        while ((match = regex.exec(Url))) {
-            params[match[1]] = match[2]
+        // var regex = /[?&]([^=#]+)=([^&#]*)/g,
+        //     params = {},
+        //     match;
+        // while ((match = regex.exec(Url))) {
+        //     params[match[1]] = match[2]
+        // }
+        // const { mapId } = params
+
+        let mapId = Url.split('/').at(-1);
+        let render = "";
+        let maptarget = "";
+        let finalmapid = "";
+        if (mapId !== null && mapId !== "" && mapId !== undefined && mapId.length === 5) {
+            let shorturldetails = await getshorturldetails(mapId);
+            console.log("shorturldetails===>", shorturldetails.data)
+            if (shorturldetails !== null && shorturldetails !== "" && shorturldetails !== undefined) {
+                maptarget = shorturldetails?.data?.maptarget;
+                render = shorturldetails?.data?.render;
+                finalmapid = shorturldetails?.data?.mapId;
+            }
         }
-        const { mapId } = params
-        if (mapId !== null && mapId !== undefined && mapId !== "") {
-            let ProductID = mapId;
+        if (finalmapid !== null && finalmapid !== undefined && finalmapid !== "") {
+            let ProductID = finalmapid;
             let combinationID = "";
             let url = Url
             let isMobileApp = "true"
-            console.log("ProductID=>509", ProductID)
-            console.log("combinationID=>510", combinationID)
-            // setProductDetails("")
-            // setproductID("")
-            // setCombinationID('')
-            // setMapId('')
             toggleModal()
             navigation.push('Product_Detail', { ProductID, combinationID, url, isMobileApp })
         }
@@ -536,19 +548,31 @@ const Mystuff_Detail = ({ route }) => {
         }
     }
 
-    const onOpenPersonal = (Url) => {
+    const onOpenPersonal =async (Url) => {
         console.log("Url=====>", Url)
         if (Url.slice(0, 4) === 'http') {
-            var regex = /[?&]([^=#]+)=([^&#]*)/g,
-                params = {},
-                match;
-            while ((match = regex.exec(Url))) {
-                params[match[1]] = match[2]
+            // var regex = /[?&]([^=#]+)=([^&#]*)/g,
+            //     params = {},
+            //     match;
+            // while ((match = regex.exec(Url))) {
+            //     params[match[1]] = match[2]
+            // }
+            // const { mapId } = params
+            // console.log("mapId===>", mapID)
+
+            let mapId = Url.split('/').at(-1);
+          
+            let finalmapid = "";
+            if (mapId !== null && mapId !== "" && mapId !== undefined && mapId.length === 5) {
+                let shorturldetails = await getshorturldetails(mapId);
+                console.log("shorturldetails===>", shorturldetails.data)
+                if (shorturldetails !== null && shorturldetails !== "" && shorturldetails !== undefined) {
+                    finalmapid = shorturldetails?.data?.mapId;
+                }
             }
-            const { mapId } = params
-            console.log("mapId===>", mapID)
-            if (mapId !== null && mapId !== undefined && mapId !== "") {
-                getProductidPersonal(mapId);
+
+            if (finalmapid !== null && finalmapid !== undefined && finalmapid !== "") {
+                getProductidPersonal(finalmapid);
                 toggleModal()
             }
             else {
@@ -556,8 +580,6 @@ const Mystuff_Detail = ({ route }) => {
                 toggleModal()
             }
         }
-        // else {
-        // Linking.openURL(Url);
         else if (Url.slice(0, 3) === 'sms') {
             let temp = Url.split("?body=")
             let PhoneNo = temp[0];
@@ -1305,7 +1327,7 @@ const Mystuff_Detail = ({ route }) => {
                                 <View style={styles.btnrow}>
                                     <View style={styles.buttonContainer3}>
                                         <LeftIconButton
-                                            onPress={() => { ProductDetails?.oldScanURL?.length > 0 ? onOpen(ProductDetails?.oldScanURL) : ProductDetails?.qrCodeContent?.length > 0 ? onOpenPersonal(ProductDetails?.qrCodeContent) : onOpen1(Qrcodetypedata?.codeString) }}
+                                            onPress={() => { ProductDetails?.oldScanURL?.length > 0 ? onOpen(config.frontURL +  ProductDetails?.oldScanURL) : ProductDetails?.qrCodeContent?.length > 0 ? onOpenPersonal(ProductDetails?.qrCodeContent) : onOpen1(config.frontURL + Qrcodetypedata?.codeString)}}
                                             showLoader={false}
                                             title={'Open'}
                                             icon={'folderopen'}
@@ -1316,7 +1338,7 @@ const Mystuff_Detail = ({ route }) => {
 
                                     <View style={styles.buttonContainer3}>
                                         <LeftIconButton
-                                            onPress={() => { ProductDetails?.oldScanURL?.length > 0 ? onShareUrl(ProductDetails?.oldScanURL) : ProductDetails?.qrCodeContent?.length > 0 ? onShareUrl(ProductDetails?.qrCodeContent) : onShareUrl(Qrcodetypedata?.codeString) }}
+                                            onPress={() => { ProductDetails?.oldScanURL?.length > 0 ? onShareUrl(config.frontURL + ProductDetails?.oldScanURL) : ProductDetails?.qrCodeContent?.length > 0 ? onShareUrl(ProductDetails?.qrCodeContent) : onShareUrl(config.frontURL + Qrcodetypedata?.codeString) }}
                                             showLoader={false}
                                             title={'share'}
                                             icon={'sharealt'}

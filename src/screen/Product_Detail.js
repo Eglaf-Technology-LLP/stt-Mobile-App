@@ -216,6 +216,7 @@ const Product_Detail = ({ navigation, route }) => {
   }, []);
 
   const toggleqrdownloadmodal = () => {
+    console.log("click")
     setTimeout(
       () => {
         setqrdownloadmodal(!qrdownloadmodal);
@@ -1023,7 +1024,7 @@ const Product_Detail = ({ navigation, route }) => {
                                       title={ListDetails.title}
                                       titleNumberOfLines={2}
                                       onPress={() => toggleHandler(ListDetails)}
-                                      style={[styles.ExpandBox, { borderColor: ListDetails?.isDeleted === true ? '#00acac' : Color.black }, { borderWidth: ListDetails?.isDeleted === true ? 2 : 0 }]}
+                                      style={[styles.ExpandBox, { borderColor: ListDetails?.isDeleted === true ? '#00acac' : Color.black }, { borderWidth: ListDetails?.isDeleted === true ? 2 : 0  , marginVertical:5}]}
                                       titleStyle={[styles.ExpandTitle, { color: ListDetails?.isDeleted === true ? '#00acac' : Color.black }]}
                                       expanded={ListDetails?.isDeleted === true ? true : false}
                                     >
@@ -1097,7 +1098,7 @@ const Product_Detail = ({ navigation, route }) => {
                                                       ListDetails.articleVideoList.map((accordionVideotlist) => (
                                                         console.log('accordionlistimageurl', accordionVideotlist),
                                                         accordionVideotlist.isYouTubeLink === false ?
-                                                          <View style={styles.width50}>
+                                                          <View style={[styles.width50]}>
                                                             <Video
                                                               id='video'
                                                               ref={videoPlay}
@@ -1111,7 +1112,7 @@ const Product_Detail = ({ navigation, route }) => {
                                                               paused={true}
                                                             />
                                                             <Text numberOfLines={2} style={styles.KnowMoreTitleVideo}>
-                                                              {accordionVideotlist.originalFileName}
+                                                              {accordionVideotlist.originalFileName }
                                                             </Text>
                                                             <TouchableOpacity
                                                               style={styles.YoutubeModal}
@@ -1124,7 +1125,7 @@ const Product_Detail = ({ navigation, route }) => {
                                                             </TouchableOpacity>
                                                           </View>
                                                           :
-                                                          <View style={styles.width50}>
+                                                          <View style={[styles.width50]}>
                                                             <Image source={{ uri: `https://i.ytimg.com/vi/${getVideoId(accordionVideotlist.youTubeLink)}/hqdefault.jpg` }} style={styles.KnowMoreImg}
                                                             />
                                                             <Text numberOfLines={2} style={styles.KnowMoreTitleVideo}>

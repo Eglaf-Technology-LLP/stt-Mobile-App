@@ -50,7 +50,7 @@ import { getMystuffByID, updatemyMyWishList } from '../../app/Api/MyStuffApi/api
 // Constants
 import { Color, Shadow, SIZES, numberoftext, mobileView } from '../../constants/Constants';
 // import { createQrCodeScanhistory } from '../app/Api/ScanHistoryApi/api';
-import { createQrCodeScanhistory, getByIDQrCodeScanhistory, getQrcodestring, updateQrCodeScanhistory, updateQrCodeScanHistoryhistoryName, updateQrCodeScanHistoryIsWishList, getProductarticleCombination } from '../../app/Api/ScanHistoryApi/api';
+import { createQrCodeScanhistory, getByIDQrCodeScanhistory, getshorturldetails, getQrcodestring, updateQrCodeScanhistory, updateQrCodeScanHistoryhistoryName, updateQrCodeScanHistoryIsWishList, getProductarticleCombination } from '../../app/Api/ScanHistoryApi/api';
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
 import NetInfo from "@react-native-community/netinfo";
@@ -65,6 +65,7 @@ const ScanDetail = ({ route }) => {
     const navigation = useNavigation();
     const { user, auth0Tokeninfo, coustomerSetting, OfflineScanHistory } = useSelector(state => state.userReducer);
     // const { Url, ScanImage, tep } = route.params
+    console.log("route====>", route)
     const [Url, setUrl] = useState(route.params?.Url)
     const [ScanImage, setScanImage] = useState(route.params?.ScanImage)
     const [tep, settep] = useState(route.params?.tep)
@@ -123,8 +124,9 @@ const ScanDetail = ({ route }) => {
         });
     }, []);
     useEffect(() => {
+        console.log("callll===> ")
         offlinescanhistory(OfflineScanHistory)
-        getproductID()
+        getproductID();
         const unsubscribe = navigation.addListener('focus', () => {
         });
         return unsubscribe;
@@ -154,44 +156,54 @@ const ScanDetail = ({ route }) => {
         // ToastAndroid.show("Link Copied", ToastAndroid.LONG);
         "ios" === Platform.OS ? Toast.show('Link Copied', Toast.LONG) : ToastAndroid.show('Link Copied', ToastAndroid.LONG);
     }
-    const getproductID = () => {
-        var regex = /[?&]([^=#]+)=([^&#]*)/g,
-            params = {},
-            match;
-        while ((match = regex.exec(Url))) {
-            params[match[1]] = match[2]
+    const getproductID = async () => {
+
+        // var regex = /[?&]([^=#]+)=([^&#]*)/g,
+        //     params = {},
+        //     match;
+        // while ((match = regex.exec(Url))) {
+        //     params[match[1]] = match[2]
+        // }
+        // const { mapId } = params;
+        let mapId = Url.split('/').at(-1);
+        let render = "";
+        let maptarget = "";
+        let finalmapid = "";
+        if (mapId !== null && mapId !== "" && mapId !== undefined && mapId.length === 5) {
+            let shorturldetails = await getshorturldetails(mapId);
+            console.log("shorturldetails===>", shorturldetails.data)
+            if (shorturldetails !== null && shorturldetails !== "" && shorturldetails !== undefined) {
+                maptarget = shorturldetails?.data?.maptarget;
+                render = shorturldetails?.data?.render;
+                finalmapid = shorturldetails?.data?.mapId;
+            }
         }
-        const { mapId, render, maptarget } = params
-        console.log("143", mapId)
-        console.log("144", render)
-        console.log("145", maptarget)
+
         if (maptarget !== null && maptarget !== undefined && maptarget !== "") {
             setQrCodeType(maptarget)
         }
         if (maptarget === "article") {
             setURLData(Url)
             if (render === "details") {
-                console.log("146")
-                setproductID(mapId)
-                setMapId(mapId)
+                setproductID(finalmapid);
+                setMapId(mapId);
             }
             else if (render === "Combination") {
-                setMapId(mapId)
-                console.log("150")
-                GetProductarticleCombination(mapId)
+                setMapId(mapId);
+                GetProductarticleCombination(finalmapid);
             }
         }
         else if (maptarget === "product") {
             setURLData(Url)
             setMapId(mapId)
             console.log("155")
-            getProductid(mapId)
+            getProductid(finalmapid)
         }
         else if (maptarget === "personal") {
             setMapId(mapId)
-            setproductID(mapId)
+            setproductID(finalmapid)
             setURLData(Url)
-            getProductidPersonal(mapId)
+            getProductidPersonal(finalmapid)
         }
         else {
             console.log("158")
@@ -929,18 +941,6 @@ const ScanDetail = ({ route }) => {
                                 onPress={(e) => copyToClipboard(URLData)}
                             />
                         </View>
-                        {/* {QrCodeType === "personal" && PersonalStatic === "true" && PersonalWrCodeType === "Text" ?
-                            <View style={styles.btncontainer}>
-                                <HorizontalButton
-                                    title={'Save'}
-                                    color={Color.gray}
-                                    backgroundColor={Color.white}
-                                    icon={'wallet'}
-                                // onPress={(e) => { GetProductDetlis(productID) }}
-                                // onPress={(e) => { getOneTimeLocation("Praveen") }}
-                                />
-                            </View> */}
-                        {/* : */}
                         {mapID !== null && mapID !== undefined && mapID !== "" ?
                             <View style={[styles.btncontainer, { marginRight: 0, }]}>
                                 <HorizontalButton
@@ -960,10 +960,8 @@ const ScanDetail = ({ route }) => {
                                     backgroundColor={Color.white}
                                     icon={'wallet'}
                                     onPress={(e) => { GetProductDetlis("") }}
-                                // onPress={(e) => { getOneTimeLocation("Praveen") }}
                                 />
                             </View>}
-                        {/* } */}
                     </View>
                     <View style={styles.imgcontainer}>
                         {ScanImage !== null && ScanImage !== "" && ScanImage !== undefined ?

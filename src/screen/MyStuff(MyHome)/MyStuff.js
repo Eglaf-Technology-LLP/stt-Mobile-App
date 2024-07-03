@@ -49,7 +49,6 @@ import { getallCategory } from '../../app/Api/CategoryApi/api';
 const MyStuff = ({ route }) => {
   const navigation = useNavigation();
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
-  console.log("User54=>", user?.id)
   const [Issnackbar, setIssnackbar] = React.useState(false);
   const [Isassending, setIsassending] = React.useState(false);
   const onToggleSnackBar = () => setIssnackbar(!Issnackbar);
@@ -68,7 +67,6 @@ const MyStuff = ({ route }) => {
   // CheckBox
   const searchHeaderRef = React.useRef(null);
   const [ProductList, setProductList] = useState([]);
-  console.log("ProductList", ProductList.length)
   const [ProductListData, setProductListData] = useState([]);
   const [CategoryList, setCategoryList] = useState([]);
   const [viewLoading, setViewLoading] = useState(false);

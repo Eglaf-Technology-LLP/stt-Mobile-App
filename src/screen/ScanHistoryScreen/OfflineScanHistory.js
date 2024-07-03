@@ -61,7 +61,6 @@ const OfflineScanHistory = ({ navigation }) => {
         navigation.goBack();
     };
     const { user, OfflineScanHistory, auth0Tokeninfo } = useSelector(state => state.userReducer);
-    console.log("OfflineScanHistorycbxc=>", OfflineScanHistory)
     // modal
     const [editnamevisible, seteditvisible] = React.useState(false);
     const [deletevisible, setdeletevisible] = React.useState(false);
@@ -74,8 +73,6 @@ const OfflineScanHistory = ({ navigation }) => {
     const [ProductData, setProductData] = useState('');
     const [isConnected, setIsConnected] = useState(false);
     const [interval, setintervalobj] = React.useState(null);
-    console.log("Data1234vxdbx=>", ProductData)
-    console.log("setSelectedElementurlandid=>", SelectedElementurlandid.length)
     const containerStyle = {
         backgroundColor: 'white',
         marginHorizontal: 30,
@@ -196,7 +193,6 @@ const OfflineScanHistory = ({ navigation }) => {
     const offlinescanhistory = async (data) => {
         if (data?.length > 0) {
             let temp = []
-            console.log("OfflineScanHistory=>", data.length)
             data.map((item) => {
                 if (item?.userID === user?.id) {
                     temp.push(item)
@@ -207,25 +203,20 @@ const OfflineScanHistory = ({ navigation }) => {
                 if (Data !== null && Data !== undefined) {
                     let minDate = moment(Data[0].createdDate);
                     let maxDate = moment(Data.reverse()[0].createdDate);
-                    console.log("minDatedataasfds=>227", maxDate)
                     let Date = [];
                     let finalmindate = moment(minDate).format("YYYY-MM-DD")
-                    let hisrorydata = [...temp]
-                    if (moment(maxDate).format("29-10-2023") >= "28-09-2023") {
-                        console.log('PraveenUpadhyay===>')
-                    }
+                    let hisrorydata = [...temp];
+                    
                     for (let index = maxDate; moment(index).format("YYYY-MM-DD") >= finalmindate; index = moment(index).subtract(1, 'day')) {
                         let temp1 = []
                         let historuData = hisrorydata.filter(x => moment(x.createdDate).format("YYYY-MM-DD") === moment(index).format("YYYY-MM-DD"))
                         temp1.push(historuData)
-                        console.log("hisrorydata=>", temp1)
                         let currentDate = {
                             currentDate: maxDate,
                             qrCodeScanHistoryList: temp1
                         }
                         Date.push(currentDate)
                         maxDate = moment(maxDate).subtract(1, 'day')
-                        console.log('maxDate====>', maxDate)
                     }
                     setProductData(Date)
                 }
@@ -341,8 +332,6 @@ const OfflineScanHistory = ({ navigation }) => {
                         {
                             ProductData.length > 0 ?
                                 ProductData.map((items, index) => (
-                                    console.log("minDatedataxzfsdxghjg=>", items),
-                                    console.log("minDatedataxzfsdxghjg=ada>", items.qrCodeScanHistoryList.length),
                                     items.qrCodeScanHistoryList[0].length > 0 && items.qrCodeScanHistoryList !== null ?
                                         <>
                                             <View style={styles.HeaderTitle} key={"Date" + index}>

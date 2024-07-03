@@ -104,7 +104,7 @@ const Email = ({ route }) => {
         return;
       }
       if (MyEmail?.trim()?.length > 0) {
-        if (!(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(email))) {
+        if (!(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(MyEmail))) {
           setMyEmailError('Please fill valid email address');
           Retable = false;
         }
@@ -158,12 +158,12 @@ const Email = ({ route }) => {
 
   };
   const Qrcodestringadd = (PID) => {
-    let url = frontURL + 'PersonalQrCodedetails?mapId=' + PID + '&render=details&maptarget=personal';
+    //let url = frontURL + 'PersonalQrCodedetails?mapId=' + PID + '&render=details&maptarget=personal';
     let Qrcodestring = {
       _id: PID,
       UserCompanyID: user?.id,
       TargetID: PID,
-      CodeString: url,
+      CodeString: "",
       IsDeleted: false,
     }
     updateqrcodeTypestring(Qrcodestring, user?.id, PID, auth0Tokeninfo?.accessToken)
@@ -446,14 +446,14 @@ const Email = ({ route }) => {
                       style={styles.QRCodeImage}
                     /> */}
 
-                      {Qrcodetypedata !== null && Qrcodetypedata !== undefined ?
+                      {Qrcodetypedata !== null && Qrcodetypedata !== undefined && Qrcodetypedata?.codeString?
                         <QRCode
-                          value={Qrcodetypedata?.codeString}
+                          value={frontURL + Qrcodetypedata?.codeString}
                           size={160}
                           getRef={(ref) => (svg = ref)}
                         />
                         : <QRCode
-                          value={items?.codeString}
+                          value={frontURL + items?.codeString}
                           size={160}
                           getRef={(ref) => (svgitem = ref)}
                         />
@@ -470,7 +470,7 @@ const Email = ({ route }) => {
                             color={Color.white}
                             backgroundColor={Color.themepink}
                             showLoader={false}
-                            onPress={(e) => { onDownload(Qrcodetypedata?.codeString) }}
+                            onPress={(e) => { onDownload( frontURL+ Qrcodetypedata?.codeString) }}
                           />
                         </View>
                         <View style={styles.buttonContainer3}>
@@ -480,7 +480,7 @@ const Email = ({ route }) => {
                             color={Color.white}
                             backgroundColor={Color.greybtn}
                             showLoader={false}
-                            onPress={(e) => { onShare(Qrcodetypedata?.codeString) }}
+                            onPress={(e) => { onShare( frontURL+ Qrcodetypedata?.codeString) }}
                           />
                         </View>
                       </>
@@ -492,7 +492,7 @@ const Email = ({ route }) => {
                             color={Color.white}
                             backgroundColor={Color.themepink}
                             showLoader={false}
-                            onPress={(e) => { onitemDownload(items?.codeString) }}
+                            onPress={(e) => { onitemDownload( frontURL+ items?.codeString) }}
                           />
                         </View>
                         <View style={styles.buttonContainer3}>
@@ -502,7 +502,7 @@ const Email = ({ route }) => {
                             color={Color.white}
                             backgroundColor={Color.greybtn}
                             showLoader={false}
-                            onPress={(e) => { onShare(items?.codeString) }}
+                            onPress={(e) => { onShare( frontURL+ items?.codeString) }}
                           />
                         </View>
                       </>

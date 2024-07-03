@@ -24,8 +24,6 @@ const Drawer = createDrawerNavigator();
 const SideDrower = ({ route }) => {
   const ProductID = route.params?.ProductID
   const NotificationFire = route.params?.NotificationFire
-  // console.log("NotificationFire==>", route.params)
-  // console.log("ProductID==>", route.params?.ProductID)
   const drawerscreens = [
     { name: 'Alldrawerscreen', comp: Alldrawerscreen, params: { ProductID, NotificationFire } },
   ];

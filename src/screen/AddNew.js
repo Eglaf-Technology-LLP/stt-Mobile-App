@@ -496,12 +496,12 @@ const AddNew = ({ route }) => {
     }
 
     const QrCodeGenerate = (PID) => {
-        let url = frontURL + 'productdetails?mapId=' + PID + '&render=details&maptarget=article';
+        //let url = frontURL + 'productdetails?mapId=' + PID + '&render=details&maptarget=article';
         let Qrcodestring = {
             UserCompanyID: user?.id,
             TargetType: "ArticleQrCode",
             TargetID: PID,
-            CodeString: url,
+            CodeString: "",
             IsDeleted: false,
         }
         creatercodeTypestring(Qrcodestring, user?.id, auth0Tokeninfo?.accessToken)
@@ -861,11 +861,9 @@ const AddNew = ({ route }) => {
 
     const OnScanProduct = () => {
         if (OnScanProductDetail !== null && OnScanProductDetail !== undefined && OnScanProductDetail !== "") {
-            console.log("OnScanProductDetail=>", OnScanProductDetail)
             setStuffName(OnScanProductDetail?.articleName)
             setStuffImage(OnScanProductDetail?.articleImage)
             setStuffRemark(OnScanProductDetail?.remarks)
-            console.log("OnScanProductDetail?.warrantyExpiryDate", OnScanProductDetail?.remarks)
         }
     }
 

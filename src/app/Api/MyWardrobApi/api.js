@@ -4,7 +4,6 @@ import { GetWalletProduct, DeleteWalletProduct, WalletProductdetails } from "./c
 
 export const getWalletProductList = async (userID, Token) => {
     var url = baseURL + GetWalletProduct;
-    console.log("Url =>", url)
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -40,7 +39,6 @@ export const deleteWalletProduct = async (userID, PID, Token) => {
 // export const walletproductdetails = async (searchString, userID, PID, Token, SubCategoryIds) => {
 //     console.log("SubCategoryIds",SubCategoryIds)
 //     var url = baseURL + WalletProductdetails + PID + "&searchString=" + searchString;
-//     console.log("Url =>", url)
 //     // let SubcategoryId = JSON.stringify(SubCategoryIds)
 //     const config = {
 //         headers: {
@@ -59,8 +57,7 @@ export const deleteWalletProduct = async (userID, PID, Token) => {
 //     }
 // }
 export const walletproductdetails = async (userID, PID, Token) => {
-    var url = baseURL + WalletProductdetails + PID
-    console.log("Url =>", url)
+    var url = baseURL + WalletProductdetails + PID;
     const config = {
         headers: {
             'Content-Type': 'application/json',

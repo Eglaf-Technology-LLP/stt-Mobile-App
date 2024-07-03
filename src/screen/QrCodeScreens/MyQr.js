@@ -166,12 +166,12 @@ const MyQr = ({ route }) => {
   };
   const Qrcodestringadd = (PID) => {
 
-    let url = frontURL + 'PersonalQrCodedetails?mapId=' + PID + '&render=details&maptarget=personal';
+    //let url = frontURL + 'PersonalQrCodedetails?mapId=' + PID + '&render=details&maptarget=personal';
     let Qrcodestring = {
       _id: PID,
       UserCompanyID: user?.id,
       TargetID: PID,
-      CodeString: url,
+      CodeString: "",
       IsDeleted: false,
     }
     updateqrcodeTypestring(Qrcodestring, user?.id, PID, auth0Tokeninfo?.accessToken)
@@ -461,14 +461,14 @@ const MyQr = ({ route }) => {
                 <View style={styles.bgModal}>
                   <View style={styles.ModalBody}>
                     <View style={styles.qrbackground}>
-                      {Qrcodetypedata !== null && Qrcodetypedata !== undefined ?
+                      {Qrcodetypedata !== null && Qrcodetypedata !== undefined && Qrcodetypedata?.codeString ?
                         <QRCode
-                          value={Qrcodetypedata?.codeString}
+                          value={ frontURL + Qrcodetypedata?.codeString}
                           size={160}
                           getRef={(ref) => (svg = ref)}
                         />
                         : <QRCode
-                          value={items?.codeString}
+                          value={frontURL + items?.codeString}
                           size={160}
                           getRef={(ref) => (svgitem = ref)}
                         />
@@ -485,7 +485,7 @@ const MyQr = ({ route }) => {
                             color={Color.white}
                             backgroundColor={Color.themepink}
                             showLoader={false}
-                            onPress={(e) => { onDownload(Qrcodetypedata?.codeString) }}
+                            onPress={(e) => { onDownload( frontURL+ Qrcodetypedata?.codeString) }}
                           />
                         </View>
                         <View style={styles.buttonContainer3}>
@@ -495,7 +495,7 @@ const MyQr = ({ route }) => {
                             color={Color.white}
                             backgroundColor={Color.greybtn}
                             showLoader={false}
-                            onPress={(e) => { onShare(Qrcodetypedata?.codeString) }}
+                            onPress={(e) => { onShare(frontURL+ Qrcodetypedata?.codeString) }}
                           />
                         </View>
                       </>
@@ -507,7 +507,7 @@ const MyQr = ({ route }) => {
                             color={Color.white}
                             backgroundColor={Color.themepink}
                             showLoader={false}
-                            onPress={(e) => { onitemDownload(items?.codeString) }}
+                            onPress={(e) => { onitemDownload(frontURL+ items?.codeString) }}
                           />
                         </View>
                         <View style={styles.buttonContainer3}>
@@ -517,7 +517,7 @@ const MyQr = ({ route }) => {
                             color={Color.white}
                             backgroundColor={Color.greybtn}
                             showLoader={false}
-                            onPress={(e) => { onShare(items?.codeString) }}
+                            onPress={(e) => { onShare(frontURL+ items?.codeString) }}
                           />
                         </View>
                       </>

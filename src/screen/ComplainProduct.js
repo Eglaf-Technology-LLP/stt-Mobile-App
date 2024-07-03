@@ -21,7 +21,10 @@ import { Height } from '../components/Height';
 import Loader from '../components/Loader';
 import { contentUrl } from '../../config'
 import { createchat, getroomid } from '../app/Api/ChatApi/api';
+import { getshorturldetails } from '../app/Api/ScanHistoryApi/api';
 import { Platform } from 'react-native';
+
+
 
 const ComplainProduct = ({ route, navigation }) => {
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
@@ -39,17 +42,34 @@ const ComplainProduct = ({ route, navigation }) => {
     TargetType();
   }, [])
 
-  const TargetType = () => {
-    var regex = /[?&]([^=#]+)=([^&#]*)/g,
-      params = {},
-      match;
-    while ((match = regex.exec(Url))) {
-      params[match[1]] = match[2]
+  const TargetType = async () => {
+    // var regex = /[?&]([^=#]+)=([^&#]*)/g,
+    //   params = {},
+    //   match;
+    // while ((match = regex.exec(Url))) {
+    //   params[match[1]] = match[2]
+    // }
+    // const { mapId, render, maptarget } = params
+    if(Url != null && Url != "" && Url != undefined){
+      let mapId = Url?.split('/').at(-1); 
+      if (mapId !== null && mapId !== "" && mapId !== undefined && mapId.length === 5) {
+          const shorturldetails = await getshorturldetails(mapId);
+          if(shorturldetails != null){
+            const mapIdnew = shorturldetails?.data?.mapId;
+            const render = shorturldetails?.data?.render;
+            const maptarget = shorturldetails?.data?.maptarget;
+            let Data = maptarget + 'chat';
+              Getroominfo(Data, mapIdnew);
+          }
+
+      }
+     
     }
-    const { mapId, render, maptarget } = params
-    let Data = maptarget + 'chat';
+    
+
+   
     // setTargetTypeData(maptarget + render + 'chat')
-    Getroominfo(Data, mapId);
+    
   }
 
   const OnChangeDescription = (item) => {
@@ -60,12 +80,8 @@ const ComplainProduct = ({ route, navigation }) => {
   const Getroominfo = async (Data, mapId) => {
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
-      console.log("user?.id", user?.id)
-      console.log("ProductDetails?.userCompanyID", ProductDetails?.userCompanyID)
-      console.log("ProductDetails?._id", ProductDetails?._id)
       await getroomid(user?.id, ProductDetails?.userCompanyID, ProductDetails?._id, Data, "", auth0Tokeninfo?.accessToken, mapId)
         .then((res) => {
-          console.log("resjxhf=>", res.data?.roomID)
           if (res.data?.roomID !== null) {
             setViewLoading(false);
             setroominfo(res.data?.roomID)

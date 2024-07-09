@@ -38,7 +38,7 @@ import { DatePickerModal, DefaultTheme } from 'react-native-paper-dates';
 import { Color, fontFamily, mobileView, Shadow, SIZES } from '../../constants/Constants';
 // components
 import { LeftIconButton, } from '../../components/Button';
-import config, { contentUrl } from '../../../config';
+import { contentUrl , frontURL } from '../../../config';
 import { useSelector } from 'react-redux'
 import Loader from '../../components/Loader';
 import { Checkbox } from 'react-native-paper';
@@ -172,6 +172,7 @@ const Mystuff_Detail = ({ route }) => {
                 getQrcodestrings(user?.id, PID, auth0Tokeninfo?.accessToken,)
                     .then((res) => {
                         SetIsRefresh(false)
+                        console.log("Product res.data==>", res.data)
                         setQrcodetypedata(res.data)
                     })
                     .catch((err) => {
@@ -1005,7 +1006,7 @@ const Mystuff_Detail = ({ route }) => {
 
                                     <View style={styles.editiconbtn}>
                                         <TouchableOpacity
-                                            onPress={() => { onShareUrl(Qrcodetypedata?.codeString), closePopover() }}
+                                            onPress={() => { onShareUrl(frontURL + Qrcodetypedata?.codeString), closePopover() }}
                                         >
                                             <MaterialCommunityIcons name="share-variant" size={20} color={Color.black} />
                                         </TouchableOpacity>
@@ -1327,7 +1328,7 @@ const Mystuff_Detail = ({ route }) => {
                                 <View style={styles.btnrow}>
                                     <View style={styles.buttonContainer3}>
                                         <LeftIconButton
-                                            onPress={() => { ProductDetails?.oldScanURL?.length > 0 ? onOpen(config.frontURL +  ProductDetails?.oldScanURL) : ProductDetails?.qrCodeContent?.length > 0 ? onOpenPersonal(ProductDetails?.qrCodeContent) : onOpen1(config.frontURL + Qrcodetypedata?.codeString)}}
+                                            onPress={() => { ProductDetails?.oldScanURL?.length > 0 ? onOpen(frontURL +  ProductDetails?.oldScanURL) : ProductDetails?.qrCodeContent?.length > 0 ? onOpenPersonal(ProductDetails?.qrCodeContent) : onOpen1(frontURL + Qrcodetypedata?.codeString)}}
                                             showLoader={false}
                                             title={'Open'}
                                             icon={'folderopen'}
@@ -1338,7 +1339,7 @@ const Mystuff_Detail = ({ route }) => {
 
                                     <View style={styles.buttonContainer3}>
                                         <LeftIconButton
-                                            onPress={() => { ProductDetails?.oldScanURL?.length > 0 ? onShareUrl(config.frontURL + ProductDetails?.oldScanURL) : ProductDetails?.qrCodeContent?.length > 0 ? onShareUrl(ProductDetails?.qrCodeContent) : onShareUrl(config.frontURL + Qrcodetypedata?.codeString) }}
+                                            onPress={() => { ProductDetails?.oldScanURL?.length > 0 ? onShareUrl(frontURL + ProductDetails?.oldScanURL) : ProductDetails?.qrCodeContent?.length > 0 ? onShareUrl(ProductDetails?.qrCodeContent) : onShareUrl(frontURL + Qrcodetypedata?.codeString) }}
                                             showLoader={false}
                                             title={'share'}
                                             icon={'sharealt'}

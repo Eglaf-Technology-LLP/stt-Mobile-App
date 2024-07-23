@@ -29,7 +29,8 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { getQrcodestrings, qrcodeTypesave, qrcodeTypeUpdate, updateqrcodeTypestring } from '../../app/Api/QrCodeApi/api';
-import { frontURL } from '../../../config';
+// import { frontURL } from '../../../config';
+import { useData } from '../../constants/dominurl';
 import moment from 'moment';
 import QRCode from 'react-native-qrcode-svg';
 import RNFS from 'react-native-fs';
@@ -41,8 +42,8 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view
 
 
 const Email = ({ route }) => {
-
   const { items } = route.params;
+  const { frontURL} = useData();
 
   const navigation = useNavigation();
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
@@ -158,7 +159,6 @@ const Email = ({ route }) => {
 
   };
   const Qrcodestringadd = (PID) => {
-    //let url = frontURL + 'PersonalQrCodedetails?mapId=' + PID + '&render=details&maptarget=personal';
     let Qrcodestring = {
       _id: PID,
       UserCompanyID: user?.id,

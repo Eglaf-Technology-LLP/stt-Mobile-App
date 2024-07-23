@@ -30,7 +30,8 @@ import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { getQrcodestrings, qrcodeTypesave, updateqrcodeTypestring, qrcodeTypeUpdate } from '../../app/Api/QrCodeApi/api';
-import { frontURL } from '../../../config';
+// import { frontURL } from '../../../config';
+import { useData } from '../../constants/dominurl';
 import moment from 'moment';
 import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
@@ -42,6 +43,7 @@ import Toast from 'react-native-root-toast';
 
 const Url = ({ route }) => {
   const { items } = route.params;
+  const { frontURL} = useData();
   console.log('items', items)
   const navigation = useNavigation();
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);

@@ -27,7 +27,8 @@ import AntDesign from 'react-native-vector-icons/AntDesign';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { getQrcodestrings, qrcodeTypesave, updateqrcodeTypestring, qrcodeTypeUpdate } from '../../app/Api/QrCodeApi/api';
-import { frontURL } from '../../../config';
+// import { frontURL } from '../../../config';
+import { useData } from '../../constants/dominurl';
 import moment from 'moment';
 import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
@@ -40,6 +41,7 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view
 
 const TextPage = ({ route }) => {
   const { items } = route.params;
+  const { frontURL} = useData();
   const navigation = useNavigation();
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const backButtonClick = () => {

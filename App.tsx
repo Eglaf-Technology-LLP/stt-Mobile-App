@@ -8,11 +8,13 @@ import configureStore from './src/redux/store';
 import 'react-native-gesture-handler';
 import messaging from "@react-native-firebase/messaging";
 import { StripeProvider } from '@stripe/stripe-react-native';
-import config, { STRIPE_PUBLISHABLE_KEY } from './config';
+import { useDispatch, useSelector } from 'react-redux';
+import { STRIPE_PUBLISHABLE_KEY } from './config';
+import { DataProvider } from './src/constants/dominurl';
+
 const { persistor, store } = configureStore();
 
 const app = () => {
-
   useEffect(() => {
     LogBox.ignoreLogs(["VirtualizedLists should never be nested"])
   }, [])
@@ -47,6 +49,7 @@ const app = () => {
     }
     GetFcm();
   }, []);
+
   useEffect(() => {
     Linking.getInitialURL().then((url) => {
       if (url) {
@@ -61,9 +64,7 @@ const app = () => {
         console.warn('An error occurred', err);
       });
   }, [])
-
-
-  const handleUrl = (url) => {
+  const handleUrl = (url:any) => {
     // do something, navigate in your router 
   }
   return (
@@ -72,12 +73,15 @@ const app = () => {
       publishableKey={STRIPE_PUBLISHABLE_KEY}
       merchantIdentifier="merchant.com.scantotellv1"
     >
+
       <Provider store={store}>
         <PersistGate persistor={persistor}>
-          <Navigation />
+          <DataProvider>
+            <Navigation/>
+          </DataProvider>
         </PersistGate>
-
       </Provider>
+
     </StripeProvider>
   );
 };

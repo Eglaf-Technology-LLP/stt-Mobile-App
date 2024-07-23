@@ -4,4 +4,5 @@ export const initialState = {
     auth0User: null,
     auth0Tokeninfo: null,
     coustomerSetting: null,
+    dominUrl:null
 }

@@ -1,6 +1,6 @@
 import Axios from "axios";
 import { baseURL } from "../../../../config";
-import { login, deleteuser } from "./constants";
+import { login, deleteuser ,GetDominUrl } from "./constants";
 
 
 // export const Login = async () => {
@@ -97,6 +97,21 @@ export const deleteUser = async (userID, Token) => {
         const res = await Axios.get(url, config);
         return res;
 
+    } catch (e) {
+        throw e.response
+    }
+}
+
+export const getDominUrl = async () => {
+    var url = baseURL + GetDominUrl ;
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+        }
+    }
+    try {
+        const res = await Axios.get(url, config);
+        return res;
     } catch (e) {
         throw e.response
     }

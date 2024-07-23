@@ -38,7 +38,6 @@ import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { articleProductcreate, getGenericListing, uploadFiles, createSegmentList, getAllArticleSegmentList, deleteUploadedFile } from '../app/Api/OtherApi/api';
 import { getMystuffByID, updateMyStuff } from '../app/Api/MyStuffApi/api';
-import { frontURL } from "../../config"
 import { creatercodeTypestring, getQrcodestrings, updateqrcodescanhistoryissavedtoSTTwallet } from "../app/Api/QrCodeApi/api"
 import { checkArticleProductSavingCount, checkStorage } from '../app/Api/PackagesApi/api';
 import MainTabScreen from '../appnavigation/MainTabScreen';
@@ -496,7 +495,6 @@ const AddNew = ({ route }) => {
     }
 
     const QrCodeGenerate = (PID) => {
-        //let url = frontURL + 'productdetails?mapId=' + PID + '&render=details&maptarget=article';
         let Qrcodestring = {
             UserCompanyID: user?.id,
             TargetType: "ArticleQrCode",

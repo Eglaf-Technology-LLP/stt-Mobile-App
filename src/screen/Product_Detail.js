@@ -17,6 +17,7 @@ import {
 } from 'react-native';
 import Toast from 'react-native-root-toast';
 import { ScrollView } from 'react-native-gesture-handler';
+import { useDispatch, useSelector } from 'react-redux';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Entypo from 'react-native-vector-icons/Entypo';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -41,7 +42,6 @@ import {
 } from '../components/Button';
 import { ProductItem } from '../components/Items';
 import { VideoPlayerModal } from '../components/VideoPlayerModal';
-import { useSelector } from 'react-redux'
 import { getMystuffByID, getMystuffWithoutByID } from '../app/Api/MyStuffApi/api';
 import Loader from '../components/Loader';
 import RNFetchBlob from 'rn-fetch-blob';
@@ -49,15 +49,17 @@ import ImageView from "react-native-image-viewing";
 import Video from 'react-native-video';
 import QRCode from 'react-native-qrcode-svg';
 import moment from 'moment';
-import { frontURL } from "../../config"
+import { useData } from '../constants/dominurl';
 import { Html } from '../components/HtmlCkeditor';
 
 const Product_Detail = ({ navigation, route }) => {
+  const { frontURL} = useData();
   const [ProductID, setProductID] = useState(route.params?.ProductID);
   const [CombinationID, setCombinationID] = useState(route.params?.combinationID);
   const [SID, setSID] = useState(route.params?.SID);
   const [isMobileApp, setisMobileApp] = useState(route.params?.isMobileApp)
   const Url = (route.params?.url);
+  console.log("Url==>", Url);
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const [isRefresh, SetIsRefresh] = useState(false)
   const [iscertificate, setcertificate] = useState(false);

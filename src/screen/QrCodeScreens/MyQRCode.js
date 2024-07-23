@@ -49,10 +49,10 @@ import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
 import moment from 'moment';
 import RNFS from 'react-native-fs';
-import { frontURL } from '../../../config';
-// import {useClipboard} from '@react-native-community/clipboard';
-
+// import { frontURL } from '../../../config';
+import { useData } from '../../constants/dominurl';
 const MyQRCode = ({ route }) => {
+  const { frontURL} = useData();
   const navigation = useNavigation();
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const backButtonClick = () => {

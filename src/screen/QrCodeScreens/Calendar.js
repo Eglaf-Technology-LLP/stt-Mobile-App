@@ -36,14 +36,16 @@ import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import RNFS from 'react-native-fs';
 import { getQrcodestrings, qrcodeTypesave, updateqrcodeTypestring, qrcodeTypeUpdate } from '../../app/Api/QrCodeApi/api';
-import { frontURL } from '../../../config';
+// import { frontURL } from '../../../config';
 import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
 import { getBottomSpace } from 'react-native-iphone-x-helper';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import { useData } from '../../constants/dominurl';
 
 const Calendar = ({ route }) => {
   const { items } = route.params;
+  const { frontURL} = useData();
   const navigation = useNavigation();
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const backButtonClick = () => {
@@ -210,7 +212,6 @@ const Calendar = ({ route }) => {
   };
 
   const Qrcodestringadd = (PID) => {
-    //let url = frontURL + 'PersonalQrCodedetails?mapId=' + PID + '&render=details&maptarget=personal';
     let Qrcodestring = {
       _id: PID,
       UserCompanyID: user?.id,

@@ -50,7 +50,7 @@ const SideDrower = ({ route }) => {
   )
 }
 
-const StackNavigation = ({ navigation }) => {
+const StackNavigation = () => {
   let screens = [
     { name: 'notification', comp: notification },
     { name: 'SplashScreen', comp: SplashScreen },

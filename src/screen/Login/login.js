@@ -17,11 +17,11 @@ import {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
-import { auth0Token, userLogin } from '../../app/Api/LoginApi/api';
+import { auth0Token, userLogin ,getDominUrl } from '../../app/Api/LoginApi/api';
 import { Color } from '../../constants/Constants';
 import Loader from '../../components/Loader';
 import moment from 'moment';
-import { getCoustomerSetting } from '../../app/Api/Setting/api';
+import { getCoustomerSetting} from '../../app/Api/Setting/api';
 import Auth0 from 'react-native-auth0';
 import jwtDecode from "jwt-decode";
 
@@ -94,6 +94,10 @@ const Login = ({ route }) => {
                                 setViewLoading(false)
                             }
                             else {
+                                // getDominUrl().then(async(dominres)=>{
+                                //     console.log("domimnres===,", dominres);
+                                //     await mapDispatchToProps({ dominUrl:  dominres})
+                                // })
                                 getCoustomerSetting(res.data?.id, Credentials?.accessToken)
                                     .then(async (resp) => {
                                         console.log("UpdateResponseUrlGetMethodData=>", resp?.data)

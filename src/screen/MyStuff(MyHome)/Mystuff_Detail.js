@@ -38,14 +38,15 @@ import { DatePickerModal, DefaultTheme } from 'react-native-paper-dates';
 import { Color, fontFamily, mobileView, Shadow, SIZES } from '../../constants/Constants';
 // components
 import { LeftIconButton, } from '../../components/Button';
-import { contentUrl , frontURL } from '../../../config';
-import { useSelector } from 'react-redux'
+import { contentUrl } from '../../../config';
+import { useDispatch, useSelector } from 'react-redux';
 import Loader from '../../components/Loader';
 import { Checkbox } from 'react-native-paper';
 import moment from "moment";
-import { deletemystuff, getMystuffByID, updateMyStuff, updateMyStuffNotification  } from '../../app/Api/MyStuffApi/api';
+import { deletemystuff, getMystuffByID, updateMyStuff, updateMyStuffNotification } from '../../app/Api/MyStuffApi/api';
 import { Snackbar } from 'react-native-paper';
-import { getQrcodestring, getProductarticleCombination ,getshorturldetails } from '../../app/Api/ScanHistoryApi/api';
+import { getQrcodestring, getProductarticleCombination, getshorturldetails } from '../../app/Api/ScanHistoryApi/api';
+// import { getDominUrl } from '../../app/Api/LoginApi/api'
 import RNFetchBlob from 'rn-fetch-blob';
 import ImageView from "react-native-image-viewing";
 import QRCode from 'react-native-qrcode-svg';
@@ -53,10 +54,14 @@ import RNFS from 'react-native-fs';
 import { getQrcodestrings } from "../../app/Api/QrCodeApi/api";
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
+// import { geturl } from '../../constants/dominurl';
 import WarningModal from "../../components/WarningModal"
 import * as AddCalendarEvent from 'react-native-add-calendar-event';
+import { DataProvider, useData } from '../../constants/dominurl';
 
-const Mystuff_Detail = ({ route }) => {
+const Mystuff_Detail =  ({ route }) => {
+    const { frontURL} = useData();
+    const dispatch = useDispatch();
     const [ProductID, setProductID] = useState(route.params?.ProductID);
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
     const [snackbar, setsnackbar] = React.useState(false);
@@ -123,13 +128,28 @@ const Mystuff_Detail = ({ route }) => {
     }
 
     useEffect(() => {
+        //GetDominUrl();
         const unsubscribe = navigation.addListener('focus', () => {
             GetProductDetlis(ProductID);
-            GetQrcodestring(ProductID)
+            GetQrcodestring(ProductID);
+            //GetDominUrl();
         });
         //
         return unsubscribe;
     }, []);
+
+    // const mapDispatchToProps = async (value) => {
+    //     console.log("139==>", value)
+    //     await dispatch({ type: 'update_redux', payload: value });
+    // };
+    // const GetDominUrl = async () => {
+    //     await getDominUrl().then(async (res) => {
+    //         if (res != null && res?.data !== "") {
+    //             console.log("GetDominUrl==>", res?.data)
+    //             await mapDispatchToProps({ dominUrl: res?.data })
+    //         }
+    //     });
+    // }
 
     const toggleModal = () => {
         setModalVisible(!isModalVisible);
@@ -465,7 +485,7 @@ const Mystuff_Detail = ({ route }) => {
         }
     }
 
-    const onOpen1 =async (Url) => {
+    const onOpen1 = async (Url) => {
         console.log("Urloffline=>", Url)
         // var regex = /[?&]([^=#]+)=([^&#]*)/g,
         //     params = {},
@@ -549,7 +569,7 @@ const Mystuff_Detail = ({ route }) => {
         }
     }
 
-    const onOpenPersonal =async (Url) => {
+    const onOpenPersonal = async (Url) => {
         console.log("Url=====>", Url)
         if (Url.slice(0, 4) === 'http') {
             // var regex = /[?&]([^=#]+)=([^&#]*)/g,
@@ -562,7 +582,7 @@ const Mystuff_Detail = ({ route }) => {
             // console.log("mapId===>", mapID)
 
             let mapId = Url.split('/').at(-1);
-          
+
             let finalmapid = "";
             if (mapId !== null && mapId !== "" && mapId !== undefined && mapId.length === 5) {
                 let shorturldetails = await getshorturldetails(mapId);
@@ -1007,6 +1027,7 @@ const Mystuff_Detail = ({ route }) => {
                                     <View style={styles.editiconbtn}>
                                         <TouchableOpacity
                                             onPress={() => { onShareUrl(frontURL + Qrcodetypedata?.codeString), closePopover() }}
+                                        // onPress={() => { onShareUrl(dominUrl?.domainName + Qrcodetypedata?.codeString), closePopover() }}
                                         >
                                             <MaterialCommunityIcons name="share-variant" size={20} color={Color.black} />
                                         </TouchableOpacity>
@@ -1315,7 +1336,8 @@ const Mystuff_Detail = ({ route }) => {
                         <View style={styles.qrimg}>
                             {Qrcodetypedata?.codeString?.length > 0 || ProductDetails?.oldScanURL?.length > 0 || ProductDetails?.qrCodeContent?.length > 0 ?
                                 <QRCode
-                                    value={ProductDetails?.oldScanURL?.length > 0 ? ProductDetails?.oldScanURL : ProductDetails?.qrCodeContent?.length > 0 ? ProductDetails?.qrCodeContent : Qrcodetypedata?.codeString}
+                                    value={ProductDetails?.oldScanURL?.length > 0 ? frontURL + ProductDetails?.oldScanURL : ProductDetails?.qrCodeContent?.length > 0 ? ProductDetails?.qrCodeContent : frontURL + Qrcodetypedata?.codeString}
+                                    //value={ProductDetails?.oldScanURL?.length > 0 ? dominUrl?.domainName + ProductDetails?.oldScanURL : ProductDetails?.qrCodeContent?.length > 0 ? ProductDetails?.qrCodeContent : dominUrl?.domainName + Qrcodetypedata?.codeString}
                                     size={160}
                                     getRef={(ref) => (svg = ref)}
                                 />
@@ -1328,7 +1350,8 @@ const Mystuff_Detail = ({ route }) => {
                                 <View style={styles.btnrow}>
                                     <View style={styles.buttonContainer3}>
                                         <LeftIconButton
-                                            onPress={() => { ProductDetails?.oldScanURL?.length > 0 ? onOpen(frontURL +  ProductDetails?.oldScanURL) : ProductDetails?.qrCodeContent?.length > 0 ? onOpenPersonal(ProductDetails?.qrCodeContent) : onOpen1(frontURL + Qrcodetypedata?.codeString)}}
+                                            onPress={() => { ProductDetails?.oldScanURL?.length > 0 ? onOpen(frontURL + ProductDetails?.oldScanURL) : ProductDetails?.qrCodeContent?.length > 0 ? onOpenPersonal(ProductDetails?.qrCodeContent) : onOpen1(frontURL + Qrcodetypedata?.codeString) }}
+                                            //onPress={() => { ProductDetails?.oldScanURL?.length > 0 ? onOpen(dominUrl?.domainName + ProductDetails?.oldScanURL) : ProductDetails?.qrCodeContent?.length > 0 ? onOpenPersonal(ProductDetails?.qrCodeContent) : onOpen1(dominUrl?.domainName + Qrcodetypedata?.codeString) }}
                                             showLoader={false}
                                             title={'Open'}
                                             icon={'folderopen'}
@@ -1340,6 +1363,7 @@ const Mystuff_Detail = ({ route }) => {
                                     <View style={styles.buttonContainer3}>
                                         <LeftIconButton
                                             onPress={() => { ProductDetails?.oldScanURL?.length > 0 ? onShareUrl(frontURL + ProductDetails?.oldScanURL) : ProductDetails?.qrCodeContent?.length > 0 ? onShareUrl(ProductDetails?.qrCodeContent) : onShareUrl(frontURL + Qrcodetypedata?.codeString) }}
+                                            //onPress={() => { ProductDetails?.oldScanURL?.length > 0 ? onShareUrl(dominUrl?.domainName + ProductDetails?.oldScanURL) : ProductDetails?.qrCodeContent?.length > 0 ? onShareUrl(ProductDetails?.qrCodeContent) : onShareUrl(dominUrl?.domainName + Qrcodetypedata?.codeString) }}
                                             showLoader={false}
                                             title={'share'}
                                             icon={'sharealt'}

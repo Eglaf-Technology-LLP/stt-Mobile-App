@@ -3,9 +3,12 @@ export default {
 }
 //Live Url 
 // export const contentUrl = "https://api.qrcode-stt.com/"
-export const baseURL = 'https://api.qrcode-stt.com/'
+//export const baseURL = 'https://api.qrcode-stt.com/'
+export const baseURL = 'https://62f9-2402-a00-404-2f26-e77a-ed7-9be4-5ac3.ngrok-free.app/'
 export const frontURL = "https://app.qrcode-stt.com/"
-export const CURRENCY = "GBP";
+export const CURRENCY = "GBP"
+export const ipify= 'https://api.ipify.org/?format=json'
+
 //Aure photo and video url
 export const contentUrl = "https://sttbloblive.blob.core.windows.net/sampleimage/"
 //export const baseURL = "https://1390-2402-a00-404-2f26-e77a-ed7-9be4-5ac3.ngrok-free.app/"

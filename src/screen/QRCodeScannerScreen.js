@@ -1,29 +1,20 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { StyleSheet, View, Dimensions, Text, Image, SafeAreaView, Platform, Alert, PermissionsAndroid, Vibration, Linking } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { ScrollView } from 'react-native-gesture-handler';
-// import { request, PERMISSIONS } from 'react-native-permissions';
-
 // styles
 import MainStyle from '../Style/Styles';
 import axios from "axios";
-import CameraModel from '../components/CameraModel';
-import { Color } from '../constants/Constants';
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { useDispatch, useSelector } from 'react-redux';
 import { RNCamera } from 'react-native-camera';
 import uuid from 'react-native-uuid';
 // iconsList
 import MainTabScreen from '../appnavigation/MainTabScreen';
 import { Height } from '../components/Height';
-import QRCodeScanner from 'react-native-qrcode-scanner';
 import { createQrCodeScanhistory, getQrcodestring, getProductarticleCombination, getshorturldetails } from '../app/Api/ScanHistoryApi/api';
+import { GetIPConfigurationDetails } from '../app/Api/LoginApi/api';
 import Loader from '../components/Loader';
 import NetInfo from "@react-native-community/netinfo";
-import { scanImageUploadFile } from '../app/Api/OtherApi/api'
-import { NetworkInfo } from "react-native-network-info";
-import moment from 'moment';
-import { baseURL } from '../../config'
+import { baseURL, ipify } from '../../config'
 
 let Sound = require('react-native-sound');
 Sound.setCategory('Playback');
@@ -88,17 +79,48 @@ const QRCodeScannerScreen = ({ route }) => {
         });
         return unsubscribe;
     }, []);
+
+
+
+    // const getOneTimeLocation = async (mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url, PersonalScanData) => {
+    //     console.log("PersonalProductyId===?>", ProductID)
+    //     const res = await axios.get('https://geolocation-db.com/json/')
+    //     console.log("Praveen=>vxg", res.data)
+    //     if (res.data !== null && res.data !== undefined && res.data !== "") {
+    //         let currentLatitude = `${res.data?.latitude}`;
+    //         let currentLongitude = `${res.data?.longitude}`;
+    //         console.log("currentLatitude==>", currentLatitude)
+    //         console.log("currentLongitude==>", currentLongitude)
+    //         CreateQrCodeScanhistory(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url, currentLatitude.toString(), currentLongitude.toString(), PersonalScanData)
+    //         setViewLoading(false);
+    //     }
+    //     else {
+    //         setViewLoading(false)
+    //     }
+    // }
+
     const getOneTimeLocation = async (mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url, PersonalScanData) => {
-        console.log("PersonalProductyId===?>", ProductID)
-        const res = await axios.get('https://geolocation-db.com/json/')
-        console.log("Praveen=>vxg", res.data)
-        if (res.data !== null && res.data !== undefined && res.data !== "") {
-            let currentLatitude = `${res.data?.latitude}`;
-            let currentLongitude = `${res.data?.longitude}`;
-            console.log("currentLatitude==>", currentLatitude)
-            console.log("currentLongitude==>", currentLongitude)
-            CreateQrCodeScanhistory(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url, currentLatitude.toString(), currentLongitude.toString(), PersonalScanData)
-            setViewLoading(false);
+        const res = await axios.get(ipify);
+        if (res?.data !== null && res?.data !== undefined && res?.data !== "" && res?.data.ip != null) {
+            try {
+                let ipDetails = await GetIPConfigurationDetails(res?.data.ip);
+                if(ipDetails?.data != null && ipDetails?.data !== "" && ipDetails?.data != undefined){
+                    console.log("ipDetails?.data ==>" , ipDetails?.data);
+                    let City =ipDetails?.data?.city ? ipDetails?.data?.city : "";
+                    let Country=ipDetails?.data?.country ? ipDetails?.data?.country : "";
+                    let Postcode=ipDetails?.data?.postal ? ipDetails?.data?.postal : "";
+                    await CreateQrCodeScanhistory(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url, City, Country,Postcode.toString() , PersonalScanData)
+                    setViewLoading(false);
+                }
+                else{
+                    await CreateQrCodeScanhistory(mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url, "","","", PersonalScanData)
+                    setViewLoading(false);
+                }
+
+            }
+            catch (error) {
+                setViewLoading(false);
+            }
         }
         else {
             setViewLoading(false)
@@ -111,7 +133,7 @@ const QRCodeScannerScreen = ({ route }) => {
         if (targetId !== null && targetId !== "" && targetId !== undefined) {
             setViewLoading(true)
             getProductarticleCombination(targetId, auth0Tokeninfo?.accessToken)
-                .then((res) => {
+                .then(async (res) => {
                     // console.log("ScenData Combination ", res.data)
                     if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
                         setproductID(res.data?.articleID)
@@ -181,7 +203,7 @@ const QRCodeScannerScreen = ({ route }) => {
     const getProductidPersonal = (targetId, mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url) => {
         if (targetId !== null && targetId !== "" && targetId !== undefined) {
             setViewLoading(true)
-            console.log("targetId===>183" , targetId)
+            console.log("targetId===>183", targetId)
             getQrcodestring(targetId, auth0Tokeninfo?.accessToken)
                 .then((res) => {
                     console.log("ScenData Personal", res.data)
@@ -317,7 +339,7 @@ const QRCodeScannerScreen = ({ route }) => {
         else if (coustomerSetting?.qrCodeScanAction === "mute") {
         }
         if (data !== null && data !== "" && data !== undefined) {
-            let mapId = data.split('/').at(-1);            
+            let mapId = data.split('/').at(-1);
             setViewLoading(true);
             SetopenCamera(false);
             console.log("shorturlid==>", mapId);
@@ -333,7 +355,7 @@ const QRCodeScannerScreen = ({ route }) => {
                     const mapIdnew = shorturldetails?.data?.mapId;
                     const render = shorturldetails?.data?.render;
                     const maptarget = shorturldetails?.data?.maptarget;
-                   
+
                     if (mapIdnew !== null && mapIdnew !== null && mapIdnew !== undefined &&
                         render !== null && render !== null && render !== undefined &&
                         maptarget !== null && maptarget !== null && maptarget !== undefined
@@ -410,7 +432,7 @@ const QRCodeScannerScreen = ({ route }) => {
                     }
                     setViewLoading(false)
                 }
-                else{
+                else {
                     let ScanImage = image
                     let Url = data
                     let temp = OfflineScanHistory;
@@ -485,19 +507,19 @@ const QRCodeScannerScreen = ({ route }) => {
             navigation.push('MyHomes')
         }
     }
-    const CreateQrCodeScanhistory = async (mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url, LatitudeObj, LongitudeObj, PersonalScanData) => {
+    const CreateQrCodeScanhistory = async (mapId, ProductID, combinationID, Qrcodetype, QrcodeCombinationORdetails, Url, City, Country,Postcode, PersonalScanData) => {
         if (user !== null && user !== "" && user !== undefined) {
-           let shorturlold = Url.split('/').at(-1);
+            let shorturlold = Url.split('/').at(-1);
             console.log('user=>', user?.id)
             var ScanhistoryModel = {
                 "UserCompanyID": user?.id,
                 "QrCodeID": "",
-                "Latitude": LatitudeObj,
-                "Longitude": LongitudeObj,
-                "City": "City123",
-                "County": "county123",
-                "Country": "country13",
-                'Postcode': "PostCode123",
+                "Latitude": "",
+                "Longitude": "",
+                "City": City,
+                "County": Country,
+                "Country": Country,
+                'Postcode': Postcode,
                 'DeviceOS': Platform.OS === "ios" ? 'ios' : 'android',
                 'IsSavedToSTT': false,
                 'scanDate': new Date(),
@@ -510,7 +532,7 @@ const QRCodeScannerScreen = ({ route }) => {
                 'UpdatedDate': new Date(),
                 'IsMyWishList': false,
                 'HistoryName': "URL",
-                'URL': shorturlold
+                'URL': Url
             }
             console.log("ScanImageurl", ScanhistoryModel)
             createQrCodeScanhistory(user?.id, ScanhistoryModel, auth0Tokeninfo?.accessToken)

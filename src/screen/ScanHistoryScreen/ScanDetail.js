@@ -4,10 +4,8 @@ import {
     View,
     Text,
     Image,
-    FlatList,
     TouchableOpacity,
     SafeAreaView,
-    SearchBar,
     TextInput,
     Dimensions,
     Share,
@@ -21,26 +19,19 @@ import { ScrollView } from 'react-native-gesture-handler';
 import Toast from 'react-native-root-toast';
 // styles
 import MainStyle from '../../Style/Styles';
-// iconsList
-import qs from 'qs';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
-import Entypo from 'react-native-vector-icons/Entypo';
-import Feather from 'react-native-vector-icons/Feather';
+
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
-import Fabbutton from '../../components/Fabbutton';
 import { useSelector, useDispatch } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import moment from 'moment';
 import Loader from '../../components/Loader';
 import QRCode from 'react-native-qrcode-svg';
 
+
 // components
 import {
-    LeftIconButton,
-    TextButton,
-    RoundIconButton,
     HorizontalButton,
 } from '../../components/Button';
 import { Badge, Modal, Button } from 'react-native-paper';
@@ -51,21 +42,20 @@ import { getMystuffByID, updatemyMyWishList } from '../../app/Api/MyStuffApi/api
 import { Color, Shadow, SIZES, numberoftext, mobileView } from '../../constants/Constants';
 // import { createQrCodeScanhistory } from '../app/Api/ScanHistoryApi/api';
 import { createQrCodeScanhistory, getByIDQrCodeScanhistory, getshorturldetails, getQrcodestring, updateQrCodeScanhistory, updateQrCodeScanHistoryhistoryName, updateQrCodeScanHistoryIsWishList, getProductarticleCombination } from '../../app/Api/ScanHistoryApi/api';
+import { GetIPConfigurationDetails } from '../../app/Api/LoginApi/api';
+import { ipify } from '../../../config'
 import MainTabScreen from '../../appnavigation/MainTabScreen';
 import { Height } from '../../components/Height';
 import NetInfo from "@react-native-community/netinfo";
 import { sendEmail } from '../../components/ScanHistoryItem'
 import * as AddCalendarEvent from 'react-native-add-calendar-event';
 import Contacts from 'react-native-contacts';
-import { set } from 'react-native-reanimated';
-import { contentUrl } from '../../../config';
-const DEVICE_WIDTH = Dimensions.get(`window`).width;
+
 const ScanDetail = ({ route }) => {
     const dispatch = useDispatch();
     const navigation = useNavigation();
     const { user, auth0Tokeninfo, coustomerSetting, OfflineScanHistory } = useSelector(state => state.userReducer);
-    // const { Url, ScanImage, tep } = route.params
-    console.log("route====>", route)
+   
     const [Url, setUrl] = useState(route.params?.Url)
     const [ScanImage, setScanImage] = useState(route.params?.ScanImage)
     const [tep, settep] = useState(route.params?.tep)
@@ -166,6 +156,7 @@ const ScanDetail = ({ route }) => {
         // }
         // const { mapId } = params;
         let mapId = Url.split('/').at(-1);
+        console.log("mapId==>" , mapId)
         let render = "";
         let maptarget = "";
         let finalmapid = "";
@@ -187,9 +178,11 @@ const ScanDetail = ({ route }) => {
             if (render === "details") {
                 setproductID(finalmapid);
                 setMapId(mapId);
+                console.log("mapId190",mapId)
             }
             else if (render === "Combination") {
                 setMapId(mapId);
+                console.log("mapId194",mapId)
                 GetProductarticleCombination(finalmapid);
             }
         }
@@ -400,6 +393,7 @@ const ScanDetail = ({ route }) => {
                     // setproductID(targetId)
                     setPersonalScanData(res.data)
                     setViewLoading(false)
+                    
                 })
                 .catch((err) => {
                     setViewLoading(false)
@@ -454,18 +448,36 @@ const ScanDetail = ({ route }) => {
         offlinescanhistory(OfflineScanHistoryData)
     }
     const getOneTimeLocation = async (ProductIdObj) => {
+            console.log("ProductIdObj==>" , ProductIdObj)
         try {
             setViewLoading(true)
-            const res = await axios.get('https://geolocation-db.com/json/')
-            console.log("Praveen=>vxg", res.data)
+            // const res = await axios.get('https://geolocation-db.com/json/')
+            // console.log("Praveen=>vxg", res.data)
+            const res = await axios.get(ipify);
+            console.log("res=>res", res.data)
             if (res.data !== null && res.data !== undefined && res.data !== "") {
-                let currentLatitude = `${res.data?.latitude}`;
-                let currentLongitude = `${res.data?.longitude}`;
-                console.log("currentLatitude=>", currentLatitude)
-                console.log("currentLongitude=>", currentLongitude)
-                CreateQrCodeScanhistory(ProductIdObj, currentLatitude.toString(), currentLongitude.toString())
+                let ipDetails = await GetIPConfigurationDetails(res?.data.ip);
+                console.log("rp==>", ipDetails);
+                // let currentLatitude = `${res.data?.latitude}`;
+                // let currentLongitude = `${res.data?.longitude}`;
+                // console.log("currentLatitude=>", currentLatitude)
+                // console.log("currentLongitude=>", currentLongitude)
+
+                let City = "";
+                let Country = "";
+                let Postcode = "";
+                if (ipDetails?.data != null && ipDetails?.data !== "" && ipDetails?.data != undefined) {
+                    City = ipDetails?.data?.city ? ipDetails?.data?.city : "";
+                    Country = ipDetails?.data?.country ? ipDetails?.data?.country : "";
+                    Postcode = ipDetails?.data?.postal ? ipDetails?.data?.postal : "";
+                    CreateQrCodeScanhistory(ProductIdObj, City, Country, Postcode.toString())
+                }
+                else {
+                    CreateQrCodeScanhistory(ProductIdObj, City, Country, Postcode.toString())
+                }
             }
             else {
+
                 setViewLoading(false)
             }
         } catch (error) {
@@ -473,18 +485,18 @@ const ScanDetail = ({ route }) => {
         }
 
     }
-    const CreateQrCodeScanhistory = async (ProductIdObj, LatitudeObj, LongitudeObj) => {
+    const CreateQrCodeScanhistory = async (ProductIdObj, City, Country, Postcode) => {
         if (user !== null && user !== "" && user !== undefined) {
             console.log('user=>', user?.id)
             var ScanhistoryModel = {
                 "UserCompanyID": user?.id,
                 "QrCodeID": "",
-                "Latitude": LatitudeObj,
-                "Longitude": LongitudeObj,
-                "City": "City123",
-                "County": "county123",
-                "Country": "country13",
-                'Postcode': "PostCode123",
+                "Latitude": "",
+                "Longitude": "",
+                "City": City,
+                "County": Country,
+                "Country": Country,
+                'Postcode': Postcode,
                 'DeviceOS': Platform.OS === "ios" ? 'ios' : 'android',
                 'IsSavedToSTT': false,
                 'scanDate': new Date(),
@@ -781,6 +793,9 @@ const ScanDetail = ({ route }) => {
                         </Text>
                     </View>
                     <View style={styles.btnMaincontainer}>
+                    {     
+                           console.log("mapID=803=>" ,mapID)
+                           }
                         {mapID === null || mapID === undefined || mapID === "" ?
                             PersonalWrCodeType === "Text" ?
                                 <View style={styles.btncontainer}>
@@ -900,7 +915,7 @@ const ScanDetail = ({ route }) => {
                                                             </View>
                             : <View style={styles.btncontainer}>
                                 <HorizontalButton
-                                    onPress={() => {
+                                    onPress={(e) => {
                                         getOneTimeLocation(null)
                                     }}
                                     title={'Open'}
@@ -949,7 +964,7 @@ const ScanDetail = ({ route }) => {
                                     backgroundColor={Color.white}
                                     icon={'wallet'}
                                     // onPress={(e) => { GetProductDetlis(productID) }}
-                                    onPress={(e) => { getOneTimeLocation("Praveen") }}
+                                    onPress={(e) => { getOneTimeLocation(mapID) }}
                                 />
                             </View>
                             :

@@ -53,7 +53,7 @@ import { useData } from '../constants/dominurl';
 import { Html } from '../components/HtmlCkeditor';
 
 const Product_Detail = ({ navigation, route }) => {
-  const { frontURL} = useData();
+  const { frontURL } = useData();
   const [ProductID, setProductID] = useState(route.params?.ProductID);
   const [CombinationID, setCombinationID] = useState(route.params?.combinationID);
   const [SID, setSID] = useState(route.params?.SID);
@@ -1024,9 +1024,10 @@ const Product_Detail = ({ navigation, route }) => {
                                     <List.Accordion
                                       eventKey={index}
                                       title={ListDetails.title}
+                                      theme={{ colors: { background: Color.tranparent } }}
                                       titleNumberOfLines={2}
                                       onPress={() => toggleHandler(ListDetails)}
-                                      style={[styles.ExpandBox, { borderColor: ListDetails?.isDeleted === true ? '#00acac' : Color.black }, { borderWidth: ListDetails?.isDeleted === true ? 2 : 0  , marginVertical:5}]}
+                                      style={[styles.ExpandBox, { borderColor: ListDetails?.isDeleted === true ? '#00acac' : Color.black }, { borderWidth: ListDetails?.isDeleted === true ? 2 : 0, marginVertical: 5 }]}
                                       titleStyle={[styles.ExpandTitle, { color: ListDetails?.isDeleted === true ? '#00acac' : Color.black }]}
                                       expanded={ListDetails?.isDeleted === true ? true : false}
                                     >
@@ -1114,7 +1115,7 @@ const Product_Detail = ({ navigation, route }) => {
                                                               paused={true}
                                                             />
                                                             <Text numberOfLines={2} style={styles.KnowMoreTitleVideo}>
-                                                              {accordionVideotlist.originalFileName }
+                                                              {accordionVideotlist.originalFileName}
                                                             </Text>
                                                             <TouchableOpacity
                                                               style={styles.YoutubeModal}
@@ -1243,6 +1244,7 @@ const Product_Detail = ({ navigation, route }) => {
                                     title="Certificates"
                                     style={[styles.ExpandBox, { borderColor: CertificateExpanded === true ? '#00acac' : 'white' }, { borderWidth: CertificateExpanded === true ? 2 : 0 }]}
                                     expanded={CertificateExpanded}
+                                    theme={{ colors: { background: Color.tranparent } }}
                                     onPress={() => { handlePressCertificate() }}
                                     titleStyle={[styles.ExpandTitle, { color: CertificateExpanded === true ? '#00acac' : Color.black }]}>
                                     <View style={styles.CertyWraper}>

@@ -114,8 +114,6 @@ const Alldrawerscreen = ({ navigation, route }) => {
     state => state.userReducer,
   );
   const NotificationFire = route.params?.NotificationFire
-  console.log("NotificationFire==>", route.params)
-  console.log("ProductID==>", route.params?.ProductID)
   // console.log("openFirstPage=>hellloooooo", openFirstPage)
   React.useEffect(() => {
     CheckToken();
@@ -126,8 +124,6 @@ const Alldrawerscreen = ({ navigation, route }) => {
   });
   const CheckToken = () => {
     let DateValue = Math.round(new Date().valueOf() / 1000);
-    console.log('new Date().valueOf()=>', DateValue);
-    console.log('auth0User?.exp new Date().valueOf()=>', auth0User?.exp);
     if (auth0User?.exp <= DateValue) {
       navigation.push('LogOut');
     }

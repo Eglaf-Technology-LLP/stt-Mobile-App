@@ -1,6 +1,6 @@
 import Axios from "axios";
 import { baseURL } from "../../../../config";
-import { login, deleteuser } from "./constants";
+import { login, deleteuser ,GetDominUrl ,getIPConfigurationDetails} from "./constants";
 
 
 // export const Login = async () => {
@@ -20,6 +20,7 @@ import { login, deleteuser } from "./constants";
 
 export const userLogin = async (body) => {
     var url = baseURL + login;
+    console.log('url====>', url)
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -96,6 +97,37 @@ export const deleteUser = async (userID, Token) => {
         const res = await Axios.get(url, config);
         return res;
 
+    } catch (e) {
+        throw e.response
+    }
+}
+
+export const getDominUrl = async () => {
+    var url = baseURL + GetDominUrl ;
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+        }
+    }
+    try {
+        const res = await Axios.get(url, config);
+        return res;
+    } catch (e) {
+        throw e.response
+    }
+}
+
+
+export const GetIPConfigurationDetails = async (IPAddress) => {
+    var url = baseURL + getIPConfigurationDetails + IPAddress;
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+        }
+    }
+    try {
+        const res = await Axios.get(url, config);
+        return res;
     } catch (e) {
         throw e.response
     }

@@ -84,37 +84,22 @@ function subscribeUser(creditCardToken) {
 };
 const Card = ({ route }) => {
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
-  const [token, setToken] = useState('');
   const [number, setNumber] = React.useState('');
   const [holder, setHolder] = React.useState('');
   const [expiry, setExpiry] = React.useState('');
   const [cvv, setCvv] = React.useState('');
-  console.log('item=====->', route.params);
   const { packageID, Ismonthly, selectedcurrencyitem, autorenewal } = route.params;
-
-
-  console.log('packageID->', packageID);
-  console.log('Ismonthly->', Ismonthly);
-  console.log('Ismonthly->', selectedcurrencyitem);
   const [loading, isLoading] = React.useState(false);
   const navigation = useNavigation();
-
-  const [permissions, setPermissions] = useState({});
   const [OrderID, setOrderID] = useState('');
-
   const [visibleSnackbar, setvisibleSnackbar] = React.useState(false);
-
   const onToggleSnackBar = () => setvisibleSnackbar(!visible);
 
   const onDismissSnackBar = () => {
     setvisibleSnackbar(false);
-    // navigation.navigate('FaildOrder')
     navigation.navigate('SuccessOrder', {
       ID: OrderID,
     });
-    // navigation.navigate('OrderDetail', {
-    //   ID: OrderID
-    // })
   };
 
   const onSubmit = async () => {
@@ -138,59 +123,12 @@ const Card = ({ route }) => {
         return
       }
       AddPackage();
-      // const { error } = await subscribeUser(creditCardToken)
-      // console.log('error 141====?', error);
-      // if (error) {
-      //   isLoading(false)
-      //   alert(error)
-      // }
-      // else {
-      //   AddPackage();
-      // }
     } catch (e) {
       isLoading(false);
       console.log('e', e);
       return;
     }
   };
-
-  // const charges = async () => {
-
-  //   try {
-
-  //     console.log('RG Card:', CARD_TOKEN);
-
-  //     const card = {
-  //       // amount: parseInt(totalPrice) * 100,
-  //       amount: 10000,
-  //       currency: 'GBP',
-  //       source: CARD_TOKEN,
-  //       description: 'Test Data'
-  //     }
-  //     console.log("card Model-> ", card)
-
-  //     return fetch('https://api.stripe.com/v1/charges', {
-  //       headers: {
-  //         // Use the correct MIME type for your server
-  //         Accept: 'application/json',
-  //         // Use the correct Content Type to send data to Stripe
-  //         'Content-Type': 'application/x-www-form-urlencoded',
-  //         // Use the Stripe publishable key as Bearer
-  //         Authorization: `Bearer ${Secret_key}`
-  //       },
-  //       // Use a proper HTTP method
-  //       method: 'post',
-  //       // Format the credit card data to a string of key-value pairs
-  //       // divided by &
-  //       body: Object.keys(card)
-  //         .map(key => key + '=' + card[key])
-  //         .join('&')
-  //     }).then(response => response.json())
-
-  //   } catch (error) {
-
-  //   }
-  // }
 
   const AddPackage = () => {
     console.log('call AddPackage');
@@ -201,8 +139,6 @@ const Card = ({ route }) => {
         startDate: new Date(),
         endDate: new Date(),
         stripeSubscriptionId: 'sttapp',
-        //price: "0",
-        // monthCount: MonthCount,
         paymentStatus: 'paid',
         IsMonthly: Ismonthly,
         type: 'card',
@@ -214,8 +150,6 @@ const Card = ({ route }) => {
         Isautorenewal: autorenewal,
         IsWeb: false
       };
-      // console.log('AddPackageModal==>,', PackageData);
-      // console.log('auth0Tokeninfo?.accessToken==>,', auth0Tokeninfo?.accessToken);
       addPackages(PackageData, user?.id, auth0Tokeninfo?.accessToken)
         .then(responce => {
           console.log('PackageAddd====>', responce?.data);
@@ -281,11 +215,6 @@ const Card = ({ route }) => {
             <View style={styles.maincontainer}>
               <View style={styles.addmaincontainer}>
                 <Text style={styles.headertext}>Card Details</Text>
-                {/* <Image
-                // source={require('../assets/Images/icon-256x256.png')}
-                source={require('../assets/Images/stripe-logo-blue.webp')}
-                style={styles.ImgStyle}
-              /> */}
                 <View style={styles.textinputcontainer}>
                   <TextInput
                     mode="flat"

@@ -7,23 +7,16 @@ import {
     TouchableOpacity,
     SafeAreaView,
     TextInput,
-    Share,
     Platform,
     Pressable,
-    Linking,
-    ToastAndroid,
 } from 'react-native';
-import Toast from 'react-native-root-toast';
 import { ScrollView } from 'react-native-gesture-handler';
 import moment from 'moment';
-// styles
 import MainStyle from '../Style/Styles';
-// iconsList
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import DocumentPicker from 'react-native-document-picker';
-// components
 import {
     LeftIconButton,
 } from '../components/Button';
@@ -40,16 +33,12 @@ import Ripple from 'react-native-material-ripple';
 import { BottomSheet } from 'react-native-btr';
 import { Checkbox } from 'react-native-paper';
 import ImageView from "react-native-image-viewing";
-// Constants
-import { Color, fontFamily, mobileView, numberoftext, Shadow, SIZES } from '../constants/Constants';
+import { Color, mobileView, numberoftext, Shadow, SIZES } from '../constants/Constants';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { articleProductcreate, getGenericListing, uploadFiles, createSegmentList, getAllArticleSegmentList, deleteUploadedFile } from '../app/Api/OtherApi/api';
 import { getMystuffByID, updateMyStuff } from '../app/Api/MyStuffApi/api';
-import { frontURL } from "../../config"
 import { creatercodeTypestring, getQrcodestrings, updateqrcodescanhistoryissavedtoSTTwallet } from "../app/Api/QrCodeApi/api"
-import QRCode from 'react-native-qrcode-svg';
-import RNFetchBlob from 'rn-fetch-blob';
 import { checkArticleProductSavingCount, checkStorage } from '../app/Api/PackagesApi/api';
 import MainTabScreen from '../appnavigation/MainTabScreen';
 import { Height } from '../components/Height';
@@ -124,20 +113,22 @@ const AddNew = ({ route }) => {
     const [images, setImages] = useState([]);
     const [isVisible, setIsVisible] = useState(false);
     const onRequestClose = () => setIsVisible(false);
-    let RNFS = require("react-native-fs");
-    let svg = useRef(null)
     const [WarentyExpairyID, setWarentyExpairyID] = useState('');
     const [WarentyExpairyIDError, setWarentyExpairyIDError] = useState('');
+
     const backButtonClick = () => {
         navigation.goBack()
     }
+
     useEffect(() => {
         GetpropsRenderdata();
     });
+
     useEffect(() => {
         GetCurrencyList();
         OnScanProduct()
     }, []);
+
     const GetpropsRenderdata = () => {
         if (route.params.CItem != null && route.params.CItem != undefined && route.params.CItem != "" || route.params.Subitem != null && route.params.Subitem != undefined && route.params.Subitem != "") {
             setCItem(route.params.CItem);
@@ -148,9 +139,11 @@ const AddNew = ({ route }) => {
             setSubitem(Subitem1);
         }
     }
+
     useEffect(() => {
         GetProductDetlis(ProductID);
     }, [ProductID]);
+
     const GetProductDetlis = (ProductIDObj) => {
         if (ProductIDObj !== null && ProductIDObj !== "" && ProductIDObj !== undefined) {
             if (user !== null && user !== "" && user !== undefined) {
@@ -190,6 +183,7 @@ const AddNew = ({ route }) => {
             }
         }
     }
+
     const GetCurrencyList = () => {
         if (user !== null && user !== "" && user !== undefined) {
             getGenericListing(user?.id, "Currency", auth0Tokeninfo?.accessToken)
@@ -217,48 +211,57 @@ const AddNew = ({ route }) => {
                 })
         }
     }
+
     const openDatePicker = () => {
         setShowDatePicker(true);
     };
+
     const openDatePicker1 = () => {
-        // console.log("Praveen")
         setShowDatePicker1(true);
     };
+
     const openDatePicker2 = () => {
-        // console.log("Praveen")
         setShowDatePicker2(true);
     };
+
     const onCancel = () => {
         setShowDatePicker(false);
     };
+
     const onCancel1 = () => {
         setShowDatePicker1(false);
     };
+
     const onConfirmStuffPurchase = date => {
         setShowDatePicker(false);
         setStuffPurchaseDate(moment(date).format('DD-MM-YYYY'));
         setFinalStuffPurchaseDate(date)
     };
+
     const onConfirmExpiryDate = date1 => {
         setShowDatePicker1(false);
         setStuffExpiryDate(moment(date1).format('DD-MM-YYYY'));
         setServerTime(moment(new Date(date1)).utc());
         setFinalStuffExpiryDate(date1)
     };
+
     const onConfirmAddedDate = date2 => {
         setShowDatePicker2(false);
         setAddedDate(moment(date2).format('DD-MM-YYYY'));
         setfinalAddedDate(date2)
     };
+
     const onCancelMultidate = React.useCallback(() => {
         setshowMultiDate(false);
     }, []);
+
     const onConfirmMultiDate = React.useCallback((params) => {
         setshowMultiDate(false);
         setMultidates(params.dates);
         console.log('[on-change-multi]', params.dates);
         console.log('[on-change-multi]', params);
     }, []);
+
     const RemoveStuffImage = (i) => {
         let stuffImageList = [...StuffImage];
         if (stuffImageList.length > 0 && i > -1) {
@@ -266,6 +269,7 @@ const AddNew = ({ route }) => {
             setStuffImage(stuffImageList);
         }
     }
+
     const DeleteStuffImage = (itemobj, i) => {
         if (itemobj?.filePath !== null && itemobj?.filePath !== undefined && itemobj?.filePath !== "" && itemobj?._id !== null && itemobj?._id !== undefined && itemobj?._id !== "") {
             setViewLoading(true);
@@ -286,6 +290,7 @@ const AddNew = ({ route }) => {
             RemoveStuffImage(i)
         }
     }
+
     const RemoveFileUplodImage = (i) => {
         let StuffFileUploadImageList = [...StuffFileUploadImage];
         if (StuffFileUploadImageList.length > 0 && i > -1) {
@@ -293,6 +298,7 @@ const AddNew = ({ route }) => {
             setStuffFileUploadImage(StuffFileUploadImageList)
         }
     }
+
     const DeleteFileUplodImage = (itemobj, i) => {
         if (itemobj.filePath !== null && itemobj.filePath !== undefined && itemobj.filePath !== "") {
             setViewLoading(false);
@@ -310,9 +316,11 @@ const AddNew = ({ route }) => {
             RemoveFileUplodImage(i)
         }
     }
+
     const toggle = () => {
         setVisible(visible => !visible);
     }
+
     const setDataPress = async (status, data) => {
         let tempdata = [];
         let StuffImageTemp = [...StuffImage];
@@ -338,6 +346,7 @@ const AddNew = ({ route }) => {
         setStuffImage(tempdata);
         setVisible(false);
     };
+
     const takePhotoFromCamera = () => {
         console.log('hello');
         ImagePicker.openCamera({
@@ -355,6 +364,7 @@ const AddNew = ({ route }) => {
             setDataPress('error', error);
         });
     };
+
     const choosePhotoFromLibrary = () => {
         ImagePicker.openPicker({
             multiple: true,
@@ -368,11 +378,11 @@ const AddNew = ({ route }) => {
             console.log("error:-", error)
         });
     };
+
     const setDataPressFileUploadImage = async (status, data) => {
         let TempData = []
         let StuffFileUploadImageTemp = [...StuffFileUploadImage];
         if (status != 'error') {
-            // console.log('setDataPressFileUploadImage===>',data)
             if (StuffFileUploadImageTemp.length > 0) {
                 setStuffImageError('')
                 for (let index = 0; index < StuffFileUploadImageTemp.length; index++) {
@@ -391,6 +401,7 @@ const AddNew = ({ route }) => {
         }
         setStuffFileUploadImage(TempData);
     };
+
     const takePhotoFromCameraUpload = () => {
         ImagePicker.openCamera({
             compressImageMaxWidth: 300,
@@ -409,9 +420,13 @@ const AddNew = ({ route }) => {
         });
 
     }
+
     const base64File = async url => {
+        console.log('url====>', url)
         const data = await fetch(url);
+        console.log('data====>', data)
         const blob = await data.blob();
+        console.log('blob====>', blob)
         return new Promise(resolve => {
             const reader = new FileReader();
             reader.readAsDataURL(blob);
@@ -421,22 +436,23 @@ const AddNew = ({ route }) => {
             };
         });
     };
+
     const choosePdfFileFromLibrary = async () => {
         let StuffFileTemp = [];
         try {
-            const file = await DocumentPicker.pickMultiple({
+            const file = await DocumentPicker.pick({
                 type: [DocumentPicker.types.pdf, DocumentPicker.types.images],
                 copyTo: 'documentDirectory',
                 allowMultiSelection: true,
             });
             console.log('PraveenUpadhyayFiles,file', file)
             if (file.length > 0) {
-
-                for (let index = 0; index < file.length; index++) {
+                for (let index = 0; index < file?.length; index++) {
                     const element = file[index];
-                    //   const bitvalue = await RNFS.readFile(element.uri, "base64");
-                    let bitvalue = await base64File(element.uri)
+                    console.log('PraveenUpadhyayelement', element)
+                    let bitvalue = await base64File(element.fileCopyUri)
                     let base64bitValue = bitvalue?.split(",")
+                    console.log('base64bitValue====>', base64bitValue[0])
                     let dataModel = {
                         type: element.type,
                         data: base64bitValue[1],
@@ -457,10 +473,12 @@ const AddNew = ({ route }) => {
             }
         }
     };
+
     const OnchangStuffName = (e) => {
         setStuffName(e);
         setStuffNameError('')
     }
+
     const OnchangStuffPrice = (e) => {
         console.log("e=395", e)
         if (e) {
@@ -471,16 +489,17 @@ const AddNew = ({ route }) => {
         }
         setStuffPriceError('')
     }
+
     const onchangeStuffRemark = (e) => {
         setStuffRemark(e);
     }
+
     const QrCodeGenerate = (PID) => {
-        let url = frontURL + 'productdetails?mapId=' + PID + '&render=details&maptarget=article';
         let Qrcodestring = {
             UserCompanyID: user?.id,
             TargetType: "ArticleQrCode",
             TargetID: PID,
-            CodeString: url,
+            CodeString: "",
             IsDeleted: false,
         }
         creatercodeTypestring(Qrcodestring, user?.id, auth0Tokeninfo?.accessToken)
@@ -494,6 +513,7 @@ const AddNew = ({ route }) => {
             })
 
     }
+
     const SegmentDocumentUpload = (LabelIDObj) => {
         console.log('LabelIDObj=====>', LabelIDObj)
         if (StuffFileUploadImage.length > 0) {
@@ -538,6 +558,7 @@ const AddNew = ({ route }) => {
                 })
         }
     }
+
     const fileUploadLablePost = (LabelIDObj) => {
         if (StuffImage.length > 0) {
             let temp = []
@@ -589,6 +610,7 @@ const AddNew = ({ route }) => {
             setViewLoading(false)
         }
     }
+
     const GetAllArticleSegmentList = (ProductObj) => {
         if (ProductObj !== null && ProductObj !== undefined && ProductObj !== "") {
             if (user !== null && user !== "" && user !== undefined) {
@@ -616,6 +638,7 @@ const AddNew = ({ route }) => {
             }
         }
     }
+
     const CreateSegmentList = (ArticleproductId) => {
         let retval = true;
         if (ArticleproductId === null || ArticleproductId === undefined || ArticleproductId === "") {
@@ -647,6 +670,7 @@ const AddNew = ({ route }) => {
             }
         }
     }
+
     const cleremodel = () => {
         setStuffName("")
         setStuffPrice("")
@@ -660,6 +684,7 @@ const AddNew = ({ route }) => {
         setStuffPurchaseDate(new (Date))
         setStuffExpiryDate(new (Date))
     }
+
     const UpdateQrCodeScanHistoryIsSavedToSTTWallet = () => {
         if (user !== null && user !== "" && user !== undefined) {
             if (SId !== null && SId !== undefined && SId !== "") {
@@ -672,6 +697,7 @@ const AddNew = ({ route }) => {
             }
         }
     }
+
     const Submit = () => {
         console.log("Url====>fds", Url)
         let retval = true;
@@ -755,6 +781,7 @@ const AddNew = ({ route }) => {
             }
         }
     }
+
     const Update = (ProductObj) => {
         if (ProductObj != null && ProductObj != "" && ProductObj != "undefined") {
             let retval = true
@@ -829,15 +856,15 @@ const AddNew = ({ route }) => {
             }
         }
     }
+
     const OnScanProduct = () => {
         if (OnScanProductDetail !== null && OnScanProductDetail !== undefined && OnScanProductDetail !== "") {
-            console.log("OnScanProductDetail=>", OnScanProductDetail)
             setStuffName(OnScanProductDetail?.articleName)
             setStuffImage(OnScanProductDetail?.articleImage)
             setStuffRemark(OnScanProductDetail?.remarks)
-            console.log("OnScanProductDetail?.warrantyExpiryDate", OnScanProductDetail?.remarks)
         }
     }
+
     const OpenFullImage = (img) => {
         let Images = []
         if (img !== null) {
@@ -858,6 +885,7 @@ const AddNew = ({ route }) => {
         setImages(Images);
         setIsVisible(true);
     }
+
     return (
         <SafeAreaView style={MainStyle.safeAreaView}>
             <KeyboardAwareScrollView
@@ -1397,7 +1425,8 @@ const AddNew = ({ route }) => {
                 <BottomSheet
                     visible={visible}
                     onBackButtonPress={toggle}
-                    onBackdropPress={toggle}>
+                    onBackdropPress={toggle}
+                >
                     <View style={styles.bottomsheet}>
                         <View style={{ alignItems: 'center' }}>
                             <Text style={styles.text6}>Upload Photo</Text>
@@ -1405,16 +1434,15 @@ const AddNew = ({ route }) => {
                         <Button
                             mode="contained"
                             onPress={takePhotoFromCamera}
-                            color="#01337C"
                             labelStyle={{ color: 'white', fontSize: 15 }}
                             style={styles.button1}
-                            contentStyle={{ paddingVertical: 4 }}>
+                            contentStyle={{ paddingVertical: 4 }}
+                        >
                             Take Photo
                         </Button>
                         <Button
                             mode="contained"
                             onPress={choosePhotoFromLibrary}
-                            color="#01337C"
                             labelStyle={{ color: 'white', fontSize: 15 }}
                             style={styles.button1}
                             contentStyle={{ paddingVertical: 4 }}>
@@ -1422,9 +1450,8 @@ const AddNew = ({ route }) => {
                         </Button>
                         <Button
                             mode="contained"
-                            color="#01337C"
                             onPress={toggle}
-                            labelStyle={{ color: 'white', fontSize: 15 }}
+                            labelStyle={{ color: 'white', fontSize: 15, }}
                             style={styles.button1}
                             contentStyle={{ paddingVertical: 4 }}>
                             Cancel
@@ -1443,6 +1470,15 @@ const styles = StyleSheet.create({
         fontSize: SIZES.font14,
         fontFamily: 'Poppins-Regular',
         lineHeight: 20,
+
+    },
+    button1: {
+        backgroundColor: '#01337C',
+        borderRadius: 5,
+        fontFamily: 'Poppins-Regular',
+        // marginBottom:0.5
+        // borderBottomColor:Color.lightGray,
+        // borderBottomWidth:1
     },
     selectedTextStyle: {
         color: Color.black,
@@ -1599,11 +1635,6 @@ const styles = StyleSheet.create({
     },
     categorytextbox: {
         ...Shadow,
-        // shadowColor: Color.black,
-        // shadowOffset: { height: 0, width: 0 },
-        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        // elevation: Platform.OS === 'android' ? 3 : 3,
         paddingHorizontal: 10,
         backgroundColor: 'white',
         borderTopLeftRadius: 10,
@@ -1744,11 +1775,6 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         ...Shadow,
-        // shadowColor: Color.black,
-        // shadowOffset: { height: 0, width: 0 },
-        // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-        // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-        // elevation: Platform.OS === 'android' ? 3 : 3,
     },
     Textbox3: {
 

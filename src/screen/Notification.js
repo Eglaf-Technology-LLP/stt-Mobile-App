@@ -23,7 +23,7 @@ const Notification = () => {
             .getInitialNotification()
             .then((remoteMessage) => {
                 if (remoteMessage) {
-                    console.log("remoteNotification1gfdg", remoteMessage);
+                    console.log("remoteNotification1gfdg123", remoteMessage);
                     navigation.push('SideDrower', { ProductID: remoteMessage?.data?.productId, NotificationFire: 'NotificationFire' });
                 }
                 else {

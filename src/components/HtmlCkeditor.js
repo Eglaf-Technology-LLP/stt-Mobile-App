@@ -2,8 +2,6 @@
 import React, { useState, useEffect } from 'react';
 import { Dimensions, Linking, Platform, useWindowDimensions } from 'react-native';
 import AutoHeightWebView from 'react-native-autoheight-webview';
-import RenderHtml from 'react-native-render-html';
-import WebView from 'react-native-webview'
 
 export const Html = props => {
   // console.log(props.htmlData, 'props===>dfsg')
@@ -207,17 +205,5 @@ export const Html = props => {
       customStyle={`p { font-size: 18px; } `}
     // customStyle={`p { font-size:${Platform.OS === 'android' ? '16px' : '18px'} ; } `}
     />
-
-    // <RenderHtml
-    //   contentWidth={width - 15}
-    //   source={{ html: `${props.htmlData}` }}
-    // defaultWebViewProps={webViewProps}
-    // />
-    // <RenderHtml
-    //   source={{ html: props.htmlData }}
-    //   contentWidth={Dimensions.get('window') - 15}
-    //   WebView={WebView}
-    //   defaultWebViewProps={webViewProps}
-    // />
   );
 };

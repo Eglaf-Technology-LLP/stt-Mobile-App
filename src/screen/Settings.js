@@ -537,7 +537,7 @@ const Settings = ({ route, navigation }) => {
                 <Ionicons
                   {...props}
                   size={20}
-                  name="ios-scan-sharp"
+                  name="scan-sharp"
                   style={{ marginLeft: 7 }}
                   color={Color.themeColor}
                 />
@@ -715,7 +715,7 @@ const Settings = ({ route, navigation }) => {
             }}>
             <View style={styles.spacebetween}>
               <View style={styles.row}>
-                <Ionicons name="ios-globe-outline" size={24} color="#2D46B9" />
+                <Ionicons name="globe-outline" size={24} color="#2D46B9" />
                 <Text style={styles.BtnText}>About us</Text>
               </View>
               <View>

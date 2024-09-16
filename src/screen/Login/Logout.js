@@ -43,7 +43,10 @@ const Logout = ({ route }) => {
     };
     const onLogout = async () => {
         auth0.webAuth
-            .clearSession()
+            .clearSession(
+                {},
+                { useLegacyCallbackUrl: true }
+            )
             .then(async success => {
                 // await AsyncStorage.setItem("FCMToken", "");
                 await mapDispatchToProps({ user: null })
@@ -53,13 +56,15 @@ const Logout = ({ route }) => {
                 console.log("PraveenLogout=>", success)
             })
             .catch(error => {
-                console.log('Log out cancelled',error);
+                console.log('Log out cancelled', error);
             });
 
     }
     const onLogoutios = async () => {
         auth0ios.webAuth
-            .clearSession({})
+            .clearSession(
+                {},
+                { useLegacyCallbackUrl: true })
             .then(async success => {
                 await mapDispatchToProps({ user: null })
                 await mapDispatchToProps({ auth0Tokeninfo: null })
@@ -68,7 +73,7 @@ const Logout = ({ route }) => {
                 console.log("login")
             })
             .catch(error => {
-                console.log('Log out cancelled',error);
+                console.log('Log out cancelled', error);
                 navigation.goBack()
             });
 

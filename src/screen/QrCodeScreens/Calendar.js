@@ -36,14 +36,16 @@ import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import RNFS from 'react-native-fs';
 import { getQrcodestrings, qrcodeTypesave, updateqrcodeTypestring, qrcodeTypeUpdate } from '../../app/Api/QrCodeApi/api';
-import { frontURL } from '../../../config';
+// import { frontURL } from '../../../config';
 import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
 import { getBottomSpace } from 'react-native-iphone-x-helper';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import { useData } from '../../constants/dominurl';
 
 const Calendar = ({ route }) => {
   const { items } = route.params;
+  const { frontURL} = useData();
   const navigation = useNavigation();
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const backButtonClick = () => {
@@ -210,12 +212,11 @@ const Calendar = ({ route }) => {
   };
 
   const Qrcodestringadd = (PID) => {
-    let url = frontURL + 'PersonalQrCodedetails?mapId=' + PID + '&render=details&maptarget=personal';
     let Qrcodestring = {
       _id: PID,
       UserCompanyID: user?.id,
       TargetID: PID,
-      CodeString: url,
+      CodeString: "",
       IsDeleted: false,
     }
     updateqrcodeTypestring(Qrcodestring, user?.id, PID, auth0Tokeninfo?.accessToken)
@@ -590,12 +591,12 @@ const Calendar = ({ route }) => {
                     /> */}
                       {Qrcodetypedata !== null && Qrcodetypedata !== undefined ?
                         <QRCode
-                          value={Qrcodetypedata?.codeString}
+                          value={frontURL + Qrcodetypedata?.codeString}
                           size={160}
                           getRef={(ref) => (svg = ref)}
                         />
                         : <QRCode
-                          value={items?.codeString}
+                          value={frontURL + items?.codeString}
                           size={160}
                           getRef={(ref) => (svgitem = ref)}
                         />
@@ -612,7 +613,7 @@ const Calendar = ({ route }) => {
                             color={Color.white}
                             backgroundColor={Color.themepink}
                             showLoader={false}
-                            onPress={(e) => { onDownload(Qrcodetypedata?.codeString) }}
+                            onPress={(e) => { onDownload( frontURL+ Qrcodetypedata?.codeString) }}
                           />
                         </View>
                         <View style={styles.buttonContainer3}>
@@ -622,7 +623,7 @@ const Calendar = ({ route }) => {
                             color={Color.white}
                             backgroundColor={Color.greybtn}
                             showLoader={false}
-                            onPress={(e) => { onShare(Qrcodetypedata?.codeString) }}
+                            onPress={(e) => { onShare(frontURL+ Qrcodetypedata?.codeString) }}
                           />
                         </View>
                       </>
@@ -634,7 +635,7 @@ const Calendar = ({ route }) => {
                             color={Color.white}
                             backgroundColor={Color.themepink}
                             showLoader={false}
-                            onPress={(e) => { onitemDownload(items?.codeString) }}
+                            onPress={(e) => { onitemDownload( frontURL+ items?.codeString) }}
                           />
                         </View>
                         <View style={styles.buttonContainer3}>
@@ -644,7 +645,7 @@ const Calendar = ({ route }) => {
                             color={Color.white}
                             backgroundColor={Color.greybtn}
                             showLoader={false}
-                            onPress={(e) => { onShare(items?.codeString) }}
+                            onPress={(e) => { onShare( frontURL+ items?.codeString) }}
                           />
                         </View>
                       </>

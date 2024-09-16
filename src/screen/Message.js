@@ -248,34 +248,7 @@ const Message = ({ route }) => {
         // clearInterval(interval)
         toggleModal()
         navigation.push('Product_Detail', { ProductID })
-        // if (mapID !== null && mapID !== undefined && mapID !== "") {
-        //     if (productID !== null && productID !== "" && productID !== undefined) {
-        //         let ProductID = productID;
-        //         let combinationID = CombinationID;
-        //         let url = Url
-        //         console.log("ProductID=>302", ProductID)
-        //         console.log("combinationID=>325", combinationID)
-        //         // setProductDetails("")
-        //         // setproductID("")
-        //         navigation.push('Product_Detail', { ProductID, combinationID, url })
-        //     }
-        //     else {
-        //         let ProductID = null;
-        //         let url = Url
-        //         let combinationID = CombinationID;
-        //         // setProductDetails("")
-        //         // setproductID("")
-        //         navigation.push('Product_Detail', { ProductID, combinationID, url })
-        //     }
-        // }
-        // else {
-        //     if (Url.slice(0, 4) === 'http') {
-        //         Linking.openURL(Url);
-        //     }
-        //     else {
-        //         Linking.openURL("https://" + Url)
-        //     }
-        // }
+       
     }
     return (
 

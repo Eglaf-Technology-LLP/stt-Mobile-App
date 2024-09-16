@@ -17,21 +17,19 @@ import {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
-import { auth0Token, userLogin } from '../../app/Api/LoginApi/api';
+import { auth0Token, userLogin ,getDominUrl } from '../../app/Api/LoginApi/api';
 import { Color } from '../../constants/Constants';
 import Loader from '../../components/Loader';
 import moment from 'moment';
-import { getCoustomerSetting } from '../../app/Api/Setting/api';
-// import SInfo from "react-native-sensitive-info";
-
+import { getCoustomerSetting} from '../../app/Api/Setting/api';
 import Auth0 from 'react-native-auth0';
 import jwtDecode from "jwt-decode";
-
 
 var credentials = require('./auth0-configuration');
 const auth0 = new Auth0(credentials);
 var credentialsios = require('./auth0-configuration-ios');
 const auth0ios = new Auth0(credentialsios);
+
 const Login = ({ route }) => {
     const dispatch = useDispatch();
     const navigation = useNavigation()
@@ -48,6 +46,7 @@ const Login = ({ route }) => {
         setViewLoading(false)
         navigation.push('SideDrower')
     }
+
     useEffect(() => {
         console.log("ShowSlider ", showSlider)
         console.log("user ", user)
@@ -67,6 +66,7 @@ const Login = ({ route }) => {
             AuthoLogin()
         }
     }, [])
+
     const handleSubmitPress = async (Credentials) => {
         const auth0user = await getUserData(Credentials.idToken);
         console.log("auth0user====>", auth0user)
@@ -94,6 +94,10 @@ const Login = ({ route }) => {
                                 setViewLoading(false)
                             }
                             else {
+                                // getDominUrl().then(async(dominres)=>{
+                                //     console.log("domimnres===,", dominres);
+                                //     await mapDispatchToProps({ dominUrl:  dominres})
+                                // })
                                 getCoustomerSetting(res.data?.id, Credentials?.accessToken)
                                     .then(async (resp) => {
                                         console.log("UpdateResponseUrlGetMethodData=>", resp?.data)
@@ -102,7 +106,6 @@ const Login = ({ route }) => {
                                         await AsyncStorage.setItem("SplashScreenShow", "SplashFalse");
                                         await mapDispatchToProps({ coustomerSetting: resp?.data })
                                         await mapDispatchToProps({ OfflineScanHistory: OfflineScanHistory ? OfflineScanHistory : [] })
-                                        // await mapDispatchToProps({ OfflineScanHistory: [] })
                                         await mapDispatchToProps({ user: res.data })
                                         await mapDispatchToProps({ auth0Tokeninfo: Credentials })
                                         await mapDispatchToProps({ auth0User: auth0user })
@@ -126,9 +129,9 @@ const Login = ({ route }) => {
                             Alert.alert('please contact administrator 120');
                         }
                         else {
-                            Alert.alert(err.data);
+                            Alert.alert(err?.data);
                         }
-                        console.log(err.data)
+                        console.log(',fbhsf===>', err)
                     })
             }
             else {
@@ -150,6 +153,7 @@ const Login = ({ route }) => {
 
 
     };
+
     const gettoken = () => {
         auth0Token()
             .then((res) => {
@@ -161,9 +165,11 @@ const Login = ({ route }) => {
             })
 
     }
+
     const mapDispatchToProps = async (value) => {
         await dispatch({ type: 'update_redux', payload: value });
     };
+
     const AuthoLogin = async () => {
         setViewLoading(true)
         console.log("142")
@@ -173,14 +179,15 @@ const Login = ({ route }) => {
                     scope: 'openid profile email',
                     // audience: 'https://stt-api-stage.eagletechsolutions.uk/weatherforecast',
                     audience: 'https://api.qrcode-stt.com/weatherforecast',
-
                     // device: DeviceInfo.getUniqueID(),
-                    prompt: "login"
-                })
+                    prompt: "login",
+                },
+                    {
+                        useLegacyCallbackUrl: true
+                    })
                 .then(async credentials => {
                     console.log("credentials", credentials)
-                    // const user_data = await getUserData(credentials.idToken);
-                    // console.log("user_data", user_data)
+                    const user_data = await getUserData(credentials.idToken);
                     setAccessToken(credentials.accessToken);
                     // mapDispatchToProps({ auth0User: user_data })
                     console.log("accessToken", credentials?.accessToken)
@@ -196,6 +203,7 @@ const Login = ({ route }) => {
 
 
     }
+
     const AuthoLoginios = async () => {
         setViewLoading(true)
         try {
@@ -206,7 +214,8 @@ const Login = ({ route }) => {
                     audience: 'https://api.qrcode-stt.com/weatherforecast',
                     // device: DeviceInfo.getUniqueID(),
                     prompt: "login"
-                })
+                },
+                    { useLegacyCallbackUrl: true })
                 .then(async credentialsios => {
                     // console.log("credentials", credentials)
                     // const user_data = await getUserData(credentials.idToken);
@@ -228,6 +237,7 @@ const Login = ({ route }) => {
 
 
     }
+
     const getUserData = async id => {
         const idToken = id;
         console.log("idToken =", jwtDecode(idToken))
@@ -256,6 +266,7 @@ const Login = ({ route }) => {
 
         };
     };
+
     if (showSlider === true) {
         return (
             <View style={[styles.mainBody, { backgroundColor: viewLoading === true ? '#fff' : '#307ecc' }]}>

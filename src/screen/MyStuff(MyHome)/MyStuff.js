@@ -49,7 +49,6 @@ import { getallCategory } from '../../app/Api/CategoryApi/api';
 const MyStuff = ({ route }) => {
   const navigation = useNavigation();
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
-  console.log("User54=>", user?.id)
   const [Issnackbar, setIssnackbar] = React.useState(false);
   const [Isassending, setIsassending] = React.useState(false);
   const onToggleSnackBar = () => setIssnackbar(!Issnackbar);
@@ -68,7 +67,6 @@ const MyStuff = ({ route }) => {
   // CheckBox
   const searchHeaderRef = React.useRef(null);
   const [ProductList, setProductList] = useState([]);
-  console.log("ProductList", ProductList.length)
   const [ProductListData, setProductListData] = useState([]);
   const [CategoryList, setCategoryList] = useState([]);
   const [viewLoading, setViewLoading] = useState(false);
@@ -306,249 +304,250 @@ const MyStuff = ({ route }) => {
   }, []);
 
   return (
-    <SafeAreaView style={MainStyle.safeAreaView}>
-      <Loader visible={viewLoading} />
-      <SearchHeader
-        ref={searchHeaderRef}
-        placeholder="Search..."
-        placeholderColor="gray"
-        style={{
-          suggestion: {
-            display: 'none'
-          },
-        }}
-        onHide={() => {
-          let ProductDataobj = [...ProductListData]
-          setProductList(ProductDataobj)
-        }}
-        onClear={() => {
-          console.log(`Clearing input!`);
-          let ProductDataobj = [...ProductListData]
-          setProductList(ProductDataobj)
-
-        }}
-        onGetAutocompletions={async text => {
-          console.log('texrt', text)
-          if (text) {
-            let ProductDataobj = [...ProductListData]
-            const results = ProductDataobj.filter((user) => {
-              console.log("user=>", user)
-              return user.articleName.toLowerCase().startsWith(text.toLowerCase());
-            });
-            console.log("results=>", results)
-            setProductList(results)
-            return;
-          } else {
+    <>
+      <SafeAreaView style={MainStyle.safeAreaView}>
+        <Loader visible={viewLoading} />
+        <SearchHeader
+          ref={searchHeaderRef}
+          placeholder="Search..."
+          placeholderColor="gray"
+          style={{
+            suggestion: {
+              display: 'none'
+            },
+          }}
+          onHide={() => {
             let ProductDataobj = [...ProductListData]
             setProductList(ProductDataobj)
-            return;
+          }}
+          onClear={() => {
+            console.log(`Clearing input!`);
+            let ProductDataobj = [...ProductListData]
+            setProductList(ProductDataobj)
 
-          }
-        }}
-      />
-      <ScrollView
-        refreshControl={
-          <RefreshControl
-            refreshing={isRefresh}
-            onRefresh={onRefresh}
-          />
-        }>
-        <View>
-          <View style={styles.header}>
-            <Ripple
-              style={styles.backarrow}
-              onPress={backButtonClick}>
-              <AntDesign name="arrowleft" size={21} color={Color.black} />
-            </Ripple>
-            <View style={styles.icontext}>
-              <Text style={styles.headertext}>My Home</Text>
-            </View>
-            <View style={styles.rows}>
-              <TouchableOpacity onPress={() => searchHeaderRef.current.show()} >
-                <AntDesign name="search1" size={22} color={Color.black} style={{ marginRight: 10, }} />
-              </TouchableOpacity>
-              <View>
-                <TouchableOpacity
-                  style={[styles.filterbtn, { backgroundColor: selectedCategoryList?.length > 0 ? Color.darkgray : Color.white }]}
-                  ref={touchableRef}
-                  onPress={openPopover}>
-                  <AntDesign name="filter" size={18} color="red" />
-                  <Text style={styles.filter}>Filter</Text>
+          }}
+          onGetAutocompletions={async text => {
+            console.log('texrt', text)
+            if (text) {
+              let ProductDataobj = [...ProductListData]
+              const results = ProductDataobj.filter((user) => {
+                console.log("user=>", user)
+                return user.articleName.toLowerCase().startsWith(text.toLowerCase());
+              });
+              console.log("results=>", results)
+              setProductList(results)
+              return;
+            } else {
+              let ProductDataobj = [...ProductListData]
+              setProductList(ProductDataobj)
+              return;
+
+            }
+          }}
+        />
+        <ScrollView
+          refreshControl={
+            <RefreshControl
+              refreshing={isRefresh}
+              onRefresh={onRefresh}
+            />
+          }>
+          <View>
+            <View style={styles.header}>
+              <Ripple
+                style={styles.backarrow}
+                onPress={backButtonClick}>
+                <AntDesign name="arrowleft" size={21} color={Color.black} />
+              </Ripple>
+              <View style={styles.icontext}>
+                <Text style={styles.headertext}>My Home</Text>
+              </View>
+              <View style={styles.rows}>
+                <TouchableOpacity onPress={() => searchHeaderRef.current.show()} >
+                  <AntDesign name="search1" size={22} color={Color.black} style={{ marginRight: 10, }} />
                 </TouchableOpacity>
-
-                <Popover
-                  contentStyle={styles.content}
-                  arrowStyle={styles.arrow}
-                  placement="bottom"
-                  backgroundStyle={styles.background}
-                  visible={popoverVisible}
-                  onClose={closePopover}
-                  fromRect={popoverAnchorRect}
-                  supportedOrientations={['portrait', 'landscape']}>
-                  <TouchableOpacity style={styles.alignItems} onPress={() => { Isassending ? FilterByDateascending() : FilterByDateDecending(); closePopover(); }}>
-                    <MaterialCommunityIcons
-                      name={Isassending ? "sort-ascending" : "sort-descending"}
-                      size={20}
-                      color={Color.greybtn}
-                    />
-                    <Text style={styles.filter1}>By Date</Text>
+                <View>
+                  <TouchableOpacity
+                    style={[styles.filterbtn, { backgroundColor: selectedCategoryList?.length > 0 ? Color.darkgray : Color.white }]}
+                    ref={touchableRef}
+                    onPress={openPopover}>
+                    <AntDesign name="filter" size={18} color="red" />
+                    <Text style={styles.filter}>Filter</Text>
                   </TouchableOpacity>
-                  <TouchableOpacity style={styles.alignItems} onPress={() => { toggle(); }}>
-                    <AntDesign name="copy1" size={18} color={Color.themepink} />
-                    <Text style={styles.filter1}>Category</Text>
-                  </TouchableOpacity>
-                </Popover>
-                <BottomSheet
-                  visible={visible}
-                  onBackButtonPress={DiscardCategory}
-                  onBackdropPress={DiscardCategory}>
-                  <View style={styles.maincard}>
-                    {CategoryList.length > 0 ?
-                      <View style={styles.bottomsheet}>
-                        <Text style={styles.complaintitletext}>Select Category</Text>
 
-                        <View style={styles.selectallboxcontainer}>
-                          <Checkbox.Android
-                            status={SelectedAllCategory ? 'checked' : 'unchecked'}
-                            onPress={() => {
-                              setAllcategory()
-                            }}
-                            color={Color.pink}
-                          />
-                          <Text style={styles.labelInput}>Select All</Text>
-                        </View>
+                  <Popover
+                    contentStyle={styles.content}
+                    arrowStyle={styles.arrow}
+                    placement="bottom"
+                    backgroundStyle={styles.background}
+                    visible={popoverVisible}
+                    onClose={closePopover}
+                    fromRect={popoverAnchorRect}
+                    supportedOrientations={['portrait', 'landscape']}>
+                    <TouchableOpacity style={styles.alignItems} onPress={() => { Isassending ? FilterByDateascending() : FilterByDateDecending(); closePopover(); }}>
+                      <MaterialCommunityIcons
+                        name={Isassending ? "sort-ascending" : "sort-descending"}
+                        size={20}
+                        color={Color.greybtn}
+                      />
+                      <Text style={styles.filter1}>By Date</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity style={styles.alignItems} onPress={() => { toggle(); }}>
+                      <AntDesign name="copy1" size={18} color={Color.themepink} />
+                      <Text style={styles.filter1}>Category</Text>
+                    </TouchableOpacity>
+                  </Popover>
+                  <BottomSheet
+                    visible={visible}
+                    onBackButtonPress={DiscardCategory}
+                    onBackdropPress={DiscardCategory}>
+                    <View style={styles.maincard}>
+                      {CategoryList.length > 0 ?
+                        <View style={styles.bottomsheet}>
+                          <Text style={styles.complaintitletext}>Select Category</Text>
 
-                      </View>
-                      : <></>
-                    }
-
-                    <View style={styles.card}>
-                      <View>
-                        <FlatList
-                          keyboardDismissMode={'on-drag'}
-                          horizontal={false}
-                          showsVerticalScrollIndicator={false}
-                          showsHorizontalScrollIndicator={false}
-                          data={CategoryList}
-                          numColumns={mobileView ? 2 : 3}
-                          columnWrapperStyle={styles.categoryrow}
-                          renderItem={({ item }, index) => (
-                            <View style={styles.checkboxcontainer}>
-                              <Checkbox.Android
-                                status={item.isDeleted ? 'checked' : 'unchecked'}
-                                onPress={(e) => {
-                                  CategorycheckBoxupdate(item)
-                                }}
-                                color={Color.pink}
-                              />
-                              <Text style={styles.labelInput}>{item.name}</Text>
-                            </View>
-
-                          )}
-                          keyExtractor={({ item }, index) => index.toString()}
-                        />
-                      </View>
-                    </View>
-                    <View style={styles.btnrow}>
-                      {
-                        CategoryList.length > 0 ?
-                          <View style={styles.buttonContainer3}>
-                            <LeftIconButton
-                              showLoader={false}
-                              title={'Apply'}
-                              color={Color.white}
-                              backgroundColor={Color.themeColor}
-                              onPress={ApplyCategory}
+                          <View style={styles.selectallboxcontainer}>
+                            <Checkbox.Android
+                              status={SelectedAllCategory ? 'checked' : 'unchecked'}
+                              onPress={() => {
+                                setAllcategory()
+                              }}
+                              color={Color.pink}
                             />
+                            <Text style={styles.labelInput}>Select All</Text>
                           </View>
-                          : <></>
+
+                        </View>
+                        : <></>
                       }
-                      < View style={styles.buttonContainer3}>
-                        <LeftIconButton
-                          showLoader={false}
-                          title={'Discard'}
-                          color={Color.white}
-                          backgroundColor={Color.red}
-                          onPress={DiscardCategory}
-                        />
+
+                      <View style={styles.card}>
+                        <View>
+                          <FlatList
+                            keyboardDismissMode={'on-drag'}
+                            horizontal={false}
+                            showsVerticalScrollIndicator={false}
+                            showsHorizontalScrollIndicator={false}
+                            data={CategoryList}
+                            numColumns={mobileView ? 2 : 3}
+                            columnWrapperStyle={styles.categoryrow}
+                            renderItem={({ item }, index) => (
+                              <View style={styles.checkboxcontainer}>
+                                <Checkbox.Android
+                                  status={item.isDeleted ? 'checked' : 'unchecked'}
+                                  onPress={(e) => {
+                                    CategorycheckBoxupdate(item)
+                                  }}
+                                  color={Color.pink}
+                                />
+                                <Text style={styles.labelInput}>{item.name}</Text>
+                              </View>
+
+                            )}
+                            keyExtractor={({ item }, index) => index.toString()}
+                          />
+                        </View>
+                      </View>
+                      <View style={styles.btnrow}>
+                        {
+                          CategoryList.length > 0 ?
+                            <View style={styles.buttonContainer3}>
+                              <LeftIconButton
+                                showLoader={false}
+                                title={'Apply'}
+                                color={Color.white}
+                                backgroundColor={Color.themeColor}
+                                onPress={ApplyCategory}
+                              />
+                            </View>
+                            : <></>
+                        }
+                        < View style={styles.buttonContainer3}>
+                          <LeftIconButton
+                            showLoader={false}
+                            title={'Discard'}
+                            color={Color.white}
+                            backgroundColor={Color.red}
+                            onPress={DiscardCategory}
+                          />
+                        </View>
                       </View>
                     </View>
-                  </View>
-                </BottomSheet>
+                  </BottomSheet>
+                </View>
+              </View>
+            </View>
+
+
+            <View style={styles.SimilarData}>
+              <FlatList
+                keyboardDismissMode={'on-drag'}
+                horizontal={false}
+                showsVerticalScrollIndicator={false}
+                showsHorizontalScrollIndicator={false}
+                data={ProductList}
+                numColumns={mobileView ? 2 : 3}
+                renderItem={({ item, index }) => (
+                  <MyStuffItem
+                    paddingRight={mobileView ? index % 2 == 0 ? 5 : 0 : (index + 1) % 3 == 0 ? 0 : 10}
+                    item={item}
+                    onimagePress={OnClickMystuff_Detail}
+                    onimage1Press={() => {
+                      navigation.push('QrCode_Detail', {});
+                    }}
+                    onAlarmClick={GoAddMyReminder}
+                    onproEditClick={OnClickMyStuff_Edit}
+
+                    onqrEditClick={(ProductId) => {
+                      navigation.push('SaveQrCode', { ProductId });
+                    }}
+                    onDeleteClick={(Items) => showModalDelete(Items)}
+                  />
+                )}
+                keyExtractor={({ item }, index) => index.toString()}
+              />
+
+            </View>
+          </View>
+        </ScrollView >
+
+        <Modal
+          visible={deletevisible}
+          onDismiss={hideModalDelete}
+          contentContainerStyle={containerStyle}>
+          <View>
+            <View style={styles.modalheader}>
+              <Text style={styles.modalheadertext}>Delete {StuffDeleteItem?.articleName} ?</Text>
+            </View>
+            <View style={styles.modaltext}>
+              <Text style={styles.modaltexttext}>do you want to delete {StuffDeleteItem?.articleName} ?</Text>
+              <View style={styles.flexbutton}>
+                <Ripple style={styles.canclebtn} onPress={hideModalDelete}>
+                  <Text style={styles.textcolor}>Cancel</Text>
+                </Ripple>
+                <Ripple style={styles.okbtn} onPress={() => { DeleteMyStuff(StuffDeleteItem), hideModalDelete() }}
+                >
+                  <Text style={styles.textcolor}>OK</Text>
+                </Ripple>
               </View>
             </View>
           </View>
-
-
-          <View style={styles.SimilarData}>
-            <FlatList
-              keyboardDismissMode={'on-drag'}
-              horizontal={false}
-              showsVerticalScrollIndicator={false}
-              showsHorizontalScrollIndicator={false}
-              data={ProductList}
-              numColumns={mobileView ? 2 : 3}
-              renderItem={({ item, index }) => (
-                <MyStuffItem
-                  paddingRight={mobileView ? index % 2 == 0 ? 5 : 0 : (index + 1) % 3 == 0 ? 0 : 10}
-                  item={item}
-                  onimagePress={OnClickMystuff_Detail}
-                  onimage1Press={() => {
-                    navigation.push('QrCode_Detail', {});
-                  }}
-                  onAlarmClick={GoAddMyReminder}
-                  onproEditClick={OnClickMyStuff_Edit}
-
-                  onqrEditClick={(ProductId) => {
-                    navigation.push('SaveQrCode', { ProductId });
-                  }}
-                  onDeleteClick={(Items) => showModalDelete(Items)}
-                />
-              )}
-              keyExtractor={({ item }, index) => index.toString()}
-            />
-
-          </View>
-        </View>
-      </ScrollView >
-
-      <Modal
-        visible={deletevisible}
-        onDismiss={hideModalDelete}
-        contentContainerStyle={containerStyle}>
-        <View>
-          <View style={styles.modalheader}>
-            <Text style={styles.modalheadertext}>Delete {StuffDeleteItem?.articleName} ?</Text>
-          </View>
-          <View style={styles.modaltext}>
-            <Text style={styles.modaltexttext}>do you want to delete {StuffDeleteItem?.articleName} ?</Text>
-            <View style={styles.flexbutton}>
-              <Ripple style={styles.canclebtn} onPress={hideModalDelete}>
-                <Text style={styles.textcolor}>Cancel</Text>
-              </Ripple>
-              <Ripple style={styles.okbtn} onPress={() => { DeleteMyStuff(StuffDeleteItem), hideModalDelete() }}
-              >
-                <Text style={styles.textcolor}>OK</Text>
-              </Ripple>
-            </View>
-          </View>
-        </View>
-      </Modal>
-      <Fabbutton />
-      <Height height={50} />
-      <MainTabScreen active='home' />
-      <Snackbar
-        duration={500}
-        visible={Issnackbar}
-        onDismiss={onDismissSnackBar}
-        action={{
-          onPress: () => {
-          },
-        }}>
-        {SnackbarMessage}
-      </Snackbar>
-    </SafeAreaView >
-
+        </Modal>
+        <Fabbutton />
+        <Height height={50} />
+        <MainTabScreen active='home' />
+        <Snackbar
+          duration={500}
+          visible={Issnackbar}
+          onDismiss={onDismissSnackBar}
+          action={{
+            onPress: () => {
+            },
+          }}>
+          {SnackbarMessage}
+        </Snackbar>
+      </SafeAreaView >
+    </>
   );
 };
 const styles = StyleSheet.create({

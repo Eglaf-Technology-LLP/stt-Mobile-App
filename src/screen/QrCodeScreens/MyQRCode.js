@@ -49,9 +49,10 @@ import QRCode from 'react-native-qrcode-svg';
 import RNFetchBlob from 'rn-fetch-blob';
 import moment from 'moment';
 import RNFS from 'react-native-fs';
-// import {useClipboard} from '@react-native-community/clipboard';
-
+// import { frontURL } from '../../../config';
+import { useData } from '../../constants/dominurl';
 const MyQRCode = ({ route }) => {
+  const { frontURL} = useData();
   const navigation = useNavigation();
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const backButtonClick = () => {
@@ -459,11 +460,16 @@ const MyQRCode = ({ route }) => {
                     source={require('../../assets/Images/QRcode.png')}
                     style={styles.QRCodeImage}
                   /> */}
-                  <QRCode
-                    value={ProductDetalis?.codeString}
-                    size={160}
-                    getRef={(ref) => (svg = ref)}
-                  />
+                  {
+                    ProductDetalis?.codeString ?
+                      <QRCode
+                        // value={ProductDetalis?.codeString}
+                        value={frontURL + ProductDetalis?.codeString}
+                        size={160}
+                        getRef={(ref) => (svg = ref)}
+                      /> : <></>
+                  }
+
                 </View>
                 <View style={styles.iconbtnposition}>
                   <View style={styles.editdeletecontainer}>
@@ -491,7 +497,7 @@ const MyQRCode = ({ route }) => {
                       backgroundColor={Color.themeColor}
                       showLoader={false}
                       // onPress={(e) => { writeToClipboard(ProductDetalis?.codeString) }}
-                      onPress={(e) => { (writeToClipboard(ProductDetalis?.codeString)) }}
+                      onPress={(e) => { (writeToClipboard(frontURL+ ProductDetalis?.codeString)) }}
                     />
                   </View>
                   <View style={styles.buttonContainer3}>
@@ -501,14 +507,14 @@ const MyQRCode = ({ route }) => {
                       color={Color.white}
                       backgroundColor={Color.themepink}
                       showLoader={false}
-                      onPress={(e) => { onitemDownload(ProductDetalis?.codeString) }}
+                      onPress={(e) => { onitemDownload(frontURL+ ProductDetalis?.codeString) }}
                     />
                   </View>
                   <View style={styles.buttonContainer3}>
                     <LeftIconButton
                       title={'share'}
                       // onPress={onShare}
-                      onPress={(e) => { onShare(ProductDetalis?.codeString) }}
+                      onPress={(e) => { onShare(frontURL+ ProductDetalis?.codeString) }}
                       showLoader={false}
                       icon={sharehidePass ? 'sharealt' : 'sharealt'}
                       backgroundColor={sharehidePass ? Color.greybtn : Color.greybtn}

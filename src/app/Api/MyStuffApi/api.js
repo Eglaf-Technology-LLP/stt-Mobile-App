@@ -4,10 +4,7 @@ import { DeletemyStuff, Getallmystuff, GetMystuffByID, UpdatemyMyWishList, Updat
 
 
 export const getallmystuff = async (body, userID, Token, selectedCategoryList) => {
-    console.log("selectedCategoryList", selectedCategoryList)
-    console.log("Token 8 =", Token)
     var url = baseURL + Getallmystuff + body;
-    console.log("url", url)
     const config = {
         headers: {
             'Content-Type': 'application/json',

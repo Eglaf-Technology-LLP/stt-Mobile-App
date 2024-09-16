@@ -4,7 +4,6 @@ import { Createproductchat, Getallchatmessage, Getallproductbychat, Getroomid, D
 
 export const createchat = async (userID, body, Token) => {
     var url = baseURL + Createproductchat;
-    console.log("Url =>", url)
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -39,7 +38,6 @@ export const getallchatlist = async (userID, Token) => {
 }
 export const updateQrCodeScanhistory = async (userID, body, SID, Token) => {
     var url = baseURL + UpdateQrCodeScanHistory + SID;
-    console.log("Url =>", url)
     const config = {
         headers: {
             'Content-Type': 'application/json',

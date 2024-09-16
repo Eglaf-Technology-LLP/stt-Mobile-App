@@ -39,20 +39,17 @@ const wait = timeout => {
 };
 
 const Chatlist = ({ route }) => {
-    //   List
     const navigation = useNavigation();
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
     const [chatId, setChatId] = useState('')
-
-    const {
-        openPopover,
-        closePopover,
-        popoverVisible,
-        touchableRef,
-        popoverAnchorRect,
-    } = usePopover();
     const [Productchat, setProductchat] = useState([]);
     const [visible1, setVisible1] = React.useState(false);
+    const hideModal = () => setVisible1(false);
+    const [refreshing, setRefreshing] = React.useState(false);
+    const [viewLoading, setViewLoading] = useState(false);
+    const backButtonClick = () => {
+        navigation.goBack()
+    }
 
     const showModal = (item) => {
         setChatId(item)
@@ -64,12 +61,7 @@ const Chatlist = ({ route }) => {
         );
 
     }
-    const hideModal = () => setVisible1(false);
-    const [refreshing, setRefreshing] = React.useState(false);
-    const [viewLoading, setViewLoading] = useState(false);
-    const backButtonClick = () => {
-        navigation.goBack()
-    }
+
     useEffect(() => {
         console.log("auth0Tokeninfo =", auth0Tokeninfo?.accessToken)
         Getproductchat();
@@ -78,11 +70,12 @@ const Chatlist = ({ route }) => {
         });
         return unsubscribe;
     }, [])
+
     const onRefresh = React.useCallback(() => {
         setRefreshing(true);
         Getproductchat()
-        // wait(1500).then(() => setRefreshing(false));
     }, []);
+
     const GotoMessage = async (item) => {
         if (user !== null && user !== "" && user !== undefined) {
             setViewLoading(true);
@@ -111,6 +104,7 @@ const Chatlist = ({ route }) => {
         }
 
     };
+
     const containerStyle = {
         backgroundColor: 'white',
         marginHorizontal: 30,
@@ -118,6 +112,7 @@ const Chatlist = ({ route }) => {
         width: mobileView ? '90%' : 400,
         alignSelf: 'center',
     };
+
     const Deletechat = async (roomID) => {
         setVisible1(false)
         console.log('chatId=>', roomID)
@@ -144,6 +139,7 @@ const Chatlist = ({ route }) => {
             setRefreshing(false)
         }
     }
+
     const Getproductchat = async () => {
         if (user !== null && user !== "" && user !== undefined) {
             setViewLoading(true);
@@ -161,6 +157,7 @@ const Chatlist = ({ route }) => {
                 })
         }
     }
+
     return (
         <SafeAreaView style={MainStyle.safeAreaView}>
             <Loader visible={viewLoading} />

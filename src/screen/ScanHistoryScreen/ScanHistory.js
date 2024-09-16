@@ -140,9 +140,7 @@ const ScanHistory = ({ navigation }) => {
     let filesheritem = [];
     ShareItem.map(async (item) => {
       // let test = Buffer.from(item, 'utf-8').toString('base64')
-      // console.log("url1-> ", encodedAuth)
       // let test2 = Buffer.from(test, 'base64').toString('utf8')
-      // console.log("url2-> ", test2)
       filesheritem.push(item)
     })
     // console.log("historyitrm =", historyItem)

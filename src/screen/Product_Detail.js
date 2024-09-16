@@ -1,5 +1,4 @@
 import React, { useState, useCallback, useEffect, useRef } from 'react';
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   StyleSheet,
   RefreshControl,
@@ -12,24 +11,19 @@ import {
   Linking,
   Share,
   Clipboard,
-  AppRegistry,
-  useWindowDimensions,
   SafeAreaView,
   Platform,
   ToastAndroid,
-  Dimensions
 } from 'react-native';
 import Toast from 'react-native-root-toast';
 import { ScrollView } from 'react-native-gesture-handler';
-// icons
-import AutoHeightWebView from 'react-native-autoheight-webview';
+import { useDispatch, useSelector } from 'react-redux';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Entypo from 'react-native-vector-icons/Entypo';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-// import FontAwesome from ''
 import { Popover, usePopover } from 'react-native-modal-popover';
 import Ripple from 'react-native-material-ripple';
 import Swiper from 'react-native-swiper';
@@ -38,84 +32,56 @@ import Modal from 'react-native-modal';
 import { List, Surface, Card } from 'react-native-paper';
 import MainTabScreen from '../appnavigation/MainTabScreen';
 import { Height } from '../components/Height';
-import RenderHtml from 'react-native-render-html';
 import RNFS from 'react-native-fs';
-// Styles
 import MainStyle from '../Style/Styles';
-// Constants
 import { SIZES, Color, Shadow } from '../constants/Constants';
 import { contentUrl } from '../../config';
-// import Loader from '../../components/Loader';
-// components
 import {
   LeftIconButton,
-  TextButton,
   HorizontalButton,
-  RoundIconButton,
-  RoundButton,
 } from '../components/Button';
 import { ProductItem } from '../components/Items';
 import { VideoPlayerModal } from '../components/VideoPlayerModal';
-import { useSelector } from 'react-redux'
-import { getMystuffByID, updatemyMyWishList, getMystuffWithoutByID } from '../app/Api/MyStuffApi/api';
+import { getMystuffByID, getMystuffWithoutByID } from '../app/Api/MyStuffApi/api';
 import Loader from '../components/Loader';
 import RNFetchBlob from 'rn-fetch-blob';
 import ImageView from "react-native-image-viewing";
 import Video from 'react-native-video';
 import QRCode from 'react-native-qrcode-svg';
 import moment from 'moment';
-import { frontURL } from "../../config"
+import { useData } from '../constants/dominurl';
 import { Html } from '../components/HtmlCkeditor';
-import { onLoad } from 'deprecated-react-native-prop-types/DeprecatedImagePropType';
-
-
-
-
 
 const Product_Detail = ({ navigation, route }) => {
-  const { width } = useWindowDimensions();
-  const [copiedText, setCopiedText] = useState('')
+  const { frontURL } = useData();
   const [ProductID, setProductID] = useState(route.params?.ProductID);
-  console.log("setProductID=>", ProductID)
   const [CombinationID, setCombinationID] = useState(route.params?.combinationID);
   const [SID, setSID] = useState(route.params?.SID);
-  console.log("setCombinationID", CombinationID)
   const [isMobileApp, setisMobileApp] = useState(route.params?.isMobileApp)
-  // console.log("setisMobileApp=>", isMobileApp)
   const Url = (route.params?.url);
-  // console.log("Url====>", Url)
+  console.log("Url==>", Url);
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const [isRefresh, SetIsRefresh] = useState(false)
   const [iscertificate, setcertificate] = useState(false);
   const [certificateData, setcertificateData] = useState("");
   const [sharehidePass, setshareHidePass] = useState(true);
-  const [visible, setVisible] = React.useState(false);
   const [sizeModalVisible, setsizeModalVisible] = useState(false);
   const [qrdownloadmodal, setqrdownloadmodal] = useState(false);
   const [playing, setPlaying] = useState(true);
-  const [isbioCottonnnModal, setbioCottonnnModal] = useState(false);
-  const [istextilesModal, settextilesModal] = useState(false);
   const [isGreenWashesModal, setGreenWashesModal] = useState(false);
-  const onToggleSnackBar = () => setVisible(!visible);
   const [viewLoading, setViewLoading] = useState(false);
-  const [Wishlist, setWishlist] = useState('');
   const [ProductDetails, setProductDetails] = useState(null);
-  console.log("setProductDetails===>", ProductDetails?.shortDescription)
   const [sellPrice, setsellPrice] = useState(0);
   const [regullerPrice, setregullerPrice] = useState(0);
   const [aarticleProductSegment, setaarticleProductSegment] = useState([]);
-
-  // console.log("description", ProductDetails?.shortDescription)
   const [Combinationdetails, setCombinationdetails] = useState(null);
   const [currentImageIndex, setImageIndex] = useState(0);
   const [images, setImages] = useState([]);
   const [AttributeValue, setAttributeValue] = useState([])
   const [AttributeCombination, setAttributeCombination] = useState([])
   const [articleImage, setarticleImage] = useState([])
-  // console.log("filepath-========>", articleImage)
   const [articleImagetemp, setarticleImagetemp] = useState([])
   const [selectCombinationID, setselectCombinationID] = useState('');
-  const [isselectCombination, setisselectCombination] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [imagesSegment, setImagesSegment] = useState([]);
   const [imagesWithDoc, setImagesWithDoc] = useState([]);
@@ -123,17 +89,21 @@ const Product_Detail = ({ navigation, route }) => {
   const [ispublis, setispublis] = useState(true);
   const onRequestClose = () => setIsVisible(false);
   const onRequestCloseSegment = () => setIsVisibleSegment(false);
-  const [isColor, setIsColor] = useState(false);
-  const [Expanded, setExpanded] = useState(true);
   const [expanded, setexpanded] = useState(false);
   const [expanded0, setexpanded0] = useState(true);
   const [relatedProduct, setRelatedProduct] = useState([])
   const [isVisible1, setIsVisible1] = useState(false);
   const onRequestClose1 = () => setIsVisible1(false);
-
   let svgitem = useRef(null)
-
   const [CertificateExpanded, setCertificateExpanded] = useState(false)
+  const [expandedDocument, setexpandedDocument] = useState(false);
+  const [expandedDocument0, setexpandedDocument0] = useState(true);
+  const [expandedLink, setexpandedLink] = useState(false);
+  const [expandedLink0, setexpandedLink0] = useState(true);
+  const [VideoUrl, setVideoUrl] = useState('')
+  const videoPlay = useRef(null);
+  const [ispaused, setPaused] = useState(false);
+
   const handlePress = (index) => {
     if (index === 0) {
       setexpanded0(!expanded0),
@@ -144,8 +114,7 @@ const Product_Detail = ({ navigation, route }) => {
         setPaused(false)
     }
   };
-  const [expandedDocument, setexpandedDocument] = useState(false);
-  const [expandedDocument0, setexpandedDocument0] = useState(true);
+
   const handlePressDocument = (index) => {
     if (index === 0) {
       setexpandedDocument0(!expandedDocument0)
@@ -154,6 +123,7 @@ const Product_Detail = ({ navigation, route }) => {
       setexpandedDocument(!expandedDocument)
     }
   };
+
   const handlePressCertificate = () => {
     setTimeout(
       () => {
@@ -163,7 +133,7 @@ const Product_Detail = ({ navigation, route }) => {
     );
 
   };
-  const [toggleValue, setToggleValue] = useState(-1);
+
   const toggleHandler = (index) => {
     console.log("indexitem", index)
     let ProductDetailsnew = [...aarticleProductSegment];
@@ -188,8 +158,7 @@ const Product_Detail = ({ navigation, route }) => {
     // index === toggleValue ? setToggleValue(-1) :
     //   setToggleValue(index);
   };
-  const [expandedLink, setexpandedLink] = useState(false);
-  const [expandedLink0, setexpandedLink0] = useState(true);
+
   const handlePressLink = (index) => {
     if (index === 0) {
       setexpandedLink0(!expandedLink0)
@@ -198,30 +167,26 @@ const Product_Detail = ({ navigation, route }) => {
       setexpandedLink(!expandedLink)
     }
   };
-  const [VideoUrl, setVideoUrl] = useState('')
-  // console.log("setVideoUrl=>", VideoUrl)
-  const videoPlay = useRef(null);
+
   const opencertificate = (certificat) => {
     setcertificate(true);
     setcertificateData(certificat)
   };
+
   const Closecertificate = () => {
     setcertificate(false);
     setcertificateData(null)
   };
-  const ExploreAccordian = (list, data) => {
-    console.log('data=>', data)
-    setExpanded(!Expanded)
-  }
+
   const copyToClipboard = (item) => {
     Clipboard.setString(item)
-    // ToastAndroid.show("Link Copied", ToastAndroid.LONG);
     "ios" === Platform.OS ? Toast.show('Link Copied', Toast.LONG) : ToastAndroid.show('Link Copied', ToastAndroid.LONG);
   }
+
   const RelatedProduct = (RelatedProductID) => {
-    // setProductID('')
     navigation.push('RelatedProduct', { RelatedProductID });
   }
+
   useEffect(() => {
     GetProductDetlis(ProductID);
     GetProductByCombination(CombinationID)
@@ -231,14 +196,12 @@ const Product_Detail = ({ navigation, route }) => {
     });
     return unsubscribe;
   }, [ProductID, CombinationID]);
+
   const onCardClick = (ProductID) => {
     setRelatedProduct([])
-    // console.log("setProductID=>", ProductID)
     GetProductDetlis(ProductID)
-    // setProductID(Id);
-    // navigation.push('Mystuff_Detail', { ProductID });
   };
-  const [ispaused, setPaused] = useState(false);
+
   const {
     openPopover,
     closePopover,
@@ -246,22 +209,16 @@ const Product_Detail = ({ navigation, route }) => {
     touchableRef,
     popoverAnchorRect,
   } = usePopover();
+
   const onStateChange = useCallback(state => {
     if (state === 'ended') {
       setPlaying(false);
       Alert.alert('video has finished playing!');
     }
   }, []);
-  const togglePlaying = useCallback(() => {
-    setPlaying(prev => !prev);
-  }, []);
-  const bioCottonnn = () => {
-    setbioCottonnnModal(!isbioCottonnnModal);
-  };
-  const textilesModal = () => {
-    settextilesModal(!istextilesModal);
-  };
+
   const toggleqrdownloadmodal = () => {
+    console.log("click")
     setTimeout(
       () => {
         setqrdownloadmodal(!qrdownloadmodal);
@@ -270,6 +227,7 @@ const Product_Detail = ({ navigation, route }) => {
     );
 
   }
+
   const GreenWashesModal = () => {
     setTimeout(
       () => {
@@ -279,8 +237,7 @@ const Product_Detail = ({ navigation, route }) => {
     );
 
   };
-  const [isMuted, setIsMuted] = React.useState(false);
-  const [isPlaying, setIsPlaying] = React.useState(false);
+
   const onShare = async (Url) => {
     try {
       const result = await Share.share({
@@ -296,6 +253,7 @@ const Product_Detail = ({ navigation, route }) => {
       alert(error.message);
     }
   };
+
   const toggleModal = () => {
     setTimeout(
       () => {
@@ -305,9 +263,11 @@ const Product_Detail = ({ navigation, route }) => {
     );
 
   };
+
   const backButtonClick = () => {
     navigation.goBack()
   }
+
   const OpenFullImage = (img, index) => {
     console.log("img======>", img)
     let Images = []
@@ -322,11 +282,13 @@ const Product_Detail = ({ navigation, route }) => {
     setImages(Images);
     setIsVisible(true);
   }
+
   const OpenFullImage1 = (img) => {
     let Images = [{ uri: contentUrl + img }]
     setImages(Images);
     setIsVisible(true);
   }
+
   const OpenFullImageSegment = (img) => {
     let Images = []
     if (img !== null) {
@@ -339,6 +301,7 @@ const Product_Detail = ({ navigation, route }) => {
     setImagesSegment(Images);
     setIsVisibleSegment(true);
   }
+
   const OpenFullImagewithdock = (img) => {
     let Images = []
     if (img !== null) {
@@ -355,6 +318,7 @@ const Product_Detail = ({ navigation, route }) => {
     setImagesWithDoc(Images);
     setIsVisible1(true);
   }
+
   const renderItem = (item) => {
     return (
       <View style={styles.item}>
@@ -362,22 +326,25 @@ const Product_Detail = ({ navigation, route }) => {
       </View>
     );
   };
+
   const GotoWebsite = () => {
     toggleqrdownloadmodal();
-    // Linking.openURL('https://stt-temp.eagletechsolutions.uk/',)
   }
+
   const GotoSaveProduct = (ProductDetail) => {
     console.log("ProductDetail 306=>", ProductDetail)
     let ScanURL = Url
-    // navigation.push('AddNew', { ScanURL, ProductDetail, SID });
     navigation.push('AddNew', { ProductDetail, SID, ScanURL });
   }
+
   const Complaintheproduct = () => {
     navigation.push('ComplainProduct', { ProductDetails, Url });
   };
+
   const ComplaintheproductError = () => {
     alert("This is your product")
   }
+
   const handelurl = (item) => {
     if (item.slice(0, 4) === 'http') {
       Linking.openURL(item);
@@ -386,6 +353,7 @@ const Product_Detail = ({ navigation, route }) => {
       Linking.openURL("https://" + item)
     }
   }
+
   const GetProductDetlis = (ProductIDObj) => {
     setselectCombinationID("")
     setPaused(false)
@@ -394,7 +362,6 @@ const Product_Detail = ({ navigation, route }) => {
       if (user !== null && user !== "" && user !== undefined) {
         getMystuffByID(user?.id, ProductIDObj, auth0Tokeninfo?.accessToken)
           .then((res) => {
-            // console.log("resStuffDetalis=>", res.data)
             setViewLoading(false);
             setProductDetails(res?.data)
             if (CombinationID === null || CombinationID === "" || CombinationID === "undefined") {
@@ -449,7 +416,6 @@ const Product_Detail = ({ navigation, route }) => {
                 }
                 Combinationdata.push(MappingModel)
               })
-              // console.log("Combinationdata", Combinationdata)
               setAttributeCombination(Combinationdata)
             }
             else {
@@ -485,26 +451,14 @@ const Product_Detail = ({ navigation, route }) => {
     else { setViewLoading(false); }
 
   }
+
   const downloadHistory = (url) => {
     console.log('fgbdhgUrl', url)
     let Url = contentUrl + url.filePath
     const { config, fs } = RNFetchBlob;
-
     let PictureDir = Platform.OS == 'ios'
       ? fs.dirs.DocumentDir
       : fs.dirs.DownloadDir;
-    let date = new Date();
-    // let options = {
-    //   fileCache: true,
-    //   addAndroidDownloads: {
-    //     //Related to the Android only
-    //     useDownloadManager: true,
-    //     notification: true,
-    //     mediaScannable: true,
-    //     path: PictureDir + '/' + url.originalFileName,
-    //     description: url.originalFileName,
-    //   },
-    // };
     let configfb = {
       fileCache: true,
       useDownloadManager: true,
@@ -518,7 +472,6 @@ const Product_Detail = ({ navigation, route }) => {
         fileCache: true,
         title: configfb.title,
         path: configfb.path,
-        // appendExt: 'pdf',
       },
       android: {
         addAndroidDownloads: configfb
@@ -532,27 +485,15 @@ const Product_Detail = ({ navigation, route }) => {
         "ios" === Platform.OS ? Toast.show('Download Successfully', Toast.LONG) : ToastAndroid.show('Download Successfully', ToastAndroid.LONG);
       });
   }
+
   const downloadHistorydoc = (url) => {
     console.log('fgbdhgUrl', url)
     if (url?.documentPath?.length > 0 && url?.documentPath !== "/FilesUpload/fe66e0a5-bb21-4d7a-9b60-1d5832b1af01noimage.png") {
       let Url = contentUrl + url.documentPath
       const { config, fs } = RNFetchBlob;
-
       let PictureDir = Platform.OS == 'ios'
         ? fs.dirs.DocumentDir
         : fs.dirs.DownloadDir;
-      let date = new Date();
-      // let options = {
-      //   fileCache: true,
-      //   addAndroidDownloads: {
-      //     //Related to the Android only
-      //     useDownloadManager: true,
-      //     notification: true,
-      //     mediaScannable: true,
-      //     path: PictureDir + '/' + url.originalFileName,
-      //     description: url.originalFileName,
-      //   },
-      // };
       let configfb = {
         fileCache: true,
         useDownloadManager: true,
@@ -584,6 +525,7 @@ const Product_Detail = ({ navigation, route }) => {
       "ios" === Platform.OS ? Toast.show('Document not avilable', Toast.LONG) : ToastAndroid.show('Document not avilable', ToastAndroid.LONG);
     }
   }
+
   const Certificatedownload = (url) => {
     console.log('fgbdhgUrldocument', url)
     if (url?.documentPath?.length > 0 && url?.documentPath !== "/FilesUpload/fe66e0a5-bb21-4d7a-9b60-1d5832b1af01noimage.png") {
@@ -592,7 +534,6 @@ const Product_Detail = ({ navigation, route }) => {
       let PictureDir = Platform.OS == 'ios'
         ? fs.dirs.DocumentDir
         : fs.dirs.DownloadDir;
-      let date = new Date();
       let configfb = {
         fileCache: true,
         useDownloadManager: true,
@@ -606,7 +547,6 @@ const Product_Detail = ({ navigation, route }) => {
           fileCache: true,
           title: configfb.title,
           path: configfb.path,
-          // appendExt: 'pdf',
         },
         android: {
           addAndroidDownloads: configfb
@@ -624,29 +564,7 @@ const Product_Detail = ({ navigation, route }) => {
       "ios" === Platform.OS ? Toast.show('Document not avilable', Toast.LONG) : ToastAndroid.show('Document not avilable', ToastAndroid.LONG);
     }
   }
-  // const onQrcodeDownload = async () => {
-  //   try {
-  //     const { config, fs } = RNFetchBlob;
-  //     let PictureDir = Platform.OS == 'ios' ? fs.dirs.DocumentDir : fs.dirs.DownloadDir;
-  //     const file_path = PictureDir + `/Qrcode_${moment(new Date()).format('DD_MM_YYYY_h_mm_ss')}.jpg`
-  //     svgitem.toDataURL((data) => {
-  //       console.log("data ", data)
-  //       fs.createFile(file_path, data, 'base64')
-  //         .then((rep) => {
-  //           console.log('res -> ', JSON.stringify(rep));
-  //           "ios" === Platform.OS ? Toast.show('QRCode saved', Toast.LONG) : ToastAndroid.show('QRCode saved', ToastAndroid.LONG);
-  //           toggleqrdownloadmodal()
-  //         })
-  //         .catch((error) => {
-  //           console.log("error-303", JSON.stringify(error))
-  //         });
-  //     });
 
-  //   } catch (error) {
-  //     console.log("error=", error)
-  //   }
-
-  // }
   const onQrcodeDownload = async () => {
     try {
       const { config, fs } = RNFetchBlob;
@@ -664,37 +582,26 @@ const Product_Detail = ({ navigation, route }) => {
     }
 
   }
+
   const GetProductByCombination = (CombinationID) => {
     if (CombinationID != null && CombinationID != "" && CombinationID != "undefined") {
-      // console.log("ProductIDObj=>", CombinationID)
       setViewLoading(true);
-      // if (user !== null && user !== "" && user !== undefined) {
-      //   console.log("user=>", user?.id)
       getMystuffWithoutByID(CombinationID, auth0Tokeninfo?.accessToken)
         .then((res) => {
-          // console.log("GetProductByCombination 424=>", res.data)
-          // setViewLoading(false);
           setselectCombinationID(CombinationID)
           setCombinationdetails(res?.data)
           setregullerPrice(res?.data?.price)
           setsellPrice(0)
           setispublis(res?.data?.isPublished)
           SetIsRefresh(false)
-          // console.log('ProductDetails', ProductDetails)
         })
         .catch((err) => {
           console.log(err)
           SetIsRefresh(false)
         })
     }
-    //   else {
-    //     setViewLoading(false);
-    //     SetIsRefresh(false)
-    //   }
-    // }
-    // else { setViewLoading(false); }
-
   }
+
   const _onselecttext = () => {
     let retval = "Select Combination";
     ProductDetails?.articleAttribute.map((variantItem, i) => {
@@ -709,12 +616,14 @@ const Product_Detail = ({ navigation, route }) => {
     return retval;
 
   }
+
   const containerStyle = {
     backgroundColor: 'white',
     marginHorizontal: 10,
     alignItems: "center",
     borderRadius: 10,
   };
+
   const selectvariant = (event) => {
     console.log("EventValue===>", event)
     if (event.value !== "0") {
@@ -727,7 +636,6 @@ const Product_Detail = ({ navigation, route }) => {
         }
         console.log("variantFilePath===>", variant)
         temp.push(variant)
-        // temp.push({ filePath: 'filePath' })
         setregullerPrice(variantvaluemapping?.price ? variantvaluemapping?.price : null)
         setsellPrice(0)
         setarticleImage(temp);
@@ -740,24 +648,25 @@ const Product_Detail = ({ navigation, route }) => {
     }
 
   }
+
   const getVideoId = (item) => {
     var regex = /[?&]([^=#]+)=([^&#]*)/g,
       params = {},
       match;
     while ((match = regex.exec(item))) {
       params[match[1]] = match[2]
-      // console.log(match[1], match[2])
     }
     const { v } = params
-    // console.log("VideoId=>", v)
     return v
 
   }
+
   const VideoUrlEntry = (item) => {
     let temp = item
     console.log("temp=>", temp)
     setVideoUrl(item)
   }
+
   const onRefresh = React.useCallback(() => {
     GetProductDetlis(ProductID)
   }, []);
@@ -771,7 +680,6 @@ const Product_Detail = ({ navigation, route }) => {
             <ScrollView
               refreshControl={
                 <RefreshControl
-                  // enabled={true}
                   refreshing={isRefresh}
                   onRefresh={onRefresh}
                 />
@@ -796,7 +704,6 @@ const Product_Detail = ({ navigation, route }) => {
                             articleImage?.length !== 1 ?
                               < Swiper
                                 style={styles.wrapper}
-                                // width={'100%'}
                                 height={360}
                                 index={0}
                                 showsPagination={true}
@@ -812,7 +719,6 @@ const Product_Detail = ({ navigation, route }) => {
                                 {
                                   articleImage?.length > 0 ?
                                     articleImage?.map((itemsObj1, index) => (
-                                      // console.log("itemsObj1===>", itemsObj1),
                                       <View>
                                         {
                                           itemsObj1?.filePath ?
@@ -887,7 +793,6 @@ const Product_Detail = ({ navigation, route }) => {
                               activeDotColor="#FFC833"
                               automaticallyAdjustContentInsets={true}
                               scrollsToTop={true}
-                              // width={'100%'}
                               height={360}
                               dotStyle={{
                                 borderRadius: 15,
@@ -899,7 +804,6 @@ const Product_Detail = ({ navigation, route }) => {
                                 {
                                   (Combinationdetails?.attributeImagePath) ?
                                     <TouchableOpacity onPress={() => { OpenFullImage1(Combinationdetails.attributeImagePath) }}>
-                                      {/* {console.log('Combinationdetails.attributeImagePath', Combinationdetails.attributeImagePath)} */}
                                       <View style={styles.slide1}>
                                         <Image
                                           source={{ uri: contentUrl + Combinationdetails.attributeImagePath }}
@@ -1021,12 +925,9 @@ const Product_Detail = ({ navigation, route }) => {
                                 maxHeight={200}
                                 labelField="label"
                                 valueField="value"
-                                // placeholder={!isColor ? 'Select item' : '...'}
-                                // searchPlaceholder="Search..."
                                 value={selectCombinationID}
                                 renderItem={renderItem}
                                 onChange={(item) => {
-                                  // setCombinationID(item.value)
                                   setarticleImage([]);
                                   selectvariant(item);
                                 }}
@@ -1053,7 +954,6 @@ const Product_Detail = ({ navigation, route }) => {
                             {ProductDetails?.isSizeTabelDisplay === true ?
                               ProductDetails?.sizeTabel !== null && ProductDetails?.sizeTabel !== undefined && ProductDetails?.sizeTabel !== "" ?
                                 <Image
-                                  // source={require('../assets/Images/TshirtSize.png')}
                                   resizeMode='contain'
                                   source={{ uri: contentUrl + ProductDetails?.sizeTabel }}
                                   style={styles.tshirtsize}
@@ -1116,23 +1016,21 @@ const Product_Detail = ({ navigation, route }) => {
                     <View>
                       <Surface style={styles.surface}>
                         <List.Section style={styles.bgExpandBox}>
-                          <View>
+                          <View style={styles.mb10}>
                             {
                               ProductDetails?.isArticleDescriptionDisplay ?
                                 aarticleProductSegment.map((ListDetails, index) => (
-                                  // console.log("ListDetails=>",ListDetails),
                                   ((ListDetails.isArticleSegmentImageDisplay && ListDetails.articleSegmentImageList.length > 0) || (ListDetails.articleVideoList.length > 0 && ListDetails.isArticleSegmentVideoDisplay) || (ListDetails.articleDocumentList.length > 0 && ListDetails.isArticleSegmentDocumentDisplay) || (ListDetails.articleExternalLinkList.length && ListDetails.isArticleSegmentWebLinkDisplay) > 0 || (ListDetails.description?.length > 0 && ListDetails.isArticleSegmentDescriptionDisplay)) ?
                                     <List.Accordion
                                       eventKey={index}
                                       title={ListDetails.title}
+                                      theme={{ colors: { background: Color.tranparent } }}
                                       titleNumberOfLines={2}
                                       onPress={() => toggleHandler(ListDetails)}
-                                      // style={[styles.ExpandBox, styles.mb10, { borderColor: toggleValue === index ? '#00acac' : Color.black }, { borderWidth: toggleValue === index ? 2 : 0 }]}
-                                      // titleStyle={[styles.ExpandTitle, { color: toggleValue === index ? '#00acac' : Color.black }]}
-                                      // onPress={() => toggleHandler(index)}
-                                      style={[styles.ExpandBox, styles.mb10, { borderColor: ListDetails?.isDeleted === true ? '#00acac' : Color.black }, { borderWidth: ListDetails?.isDeleted === true ? 2 : 0 }]}
+                                      style={[styles.ExpandBox, { borderColor: ListDetails?.isDeleted === true ? '#00acac' : Color.black }, { borderWidth: ListDetails?.isDeleted === true ? 2 : 0, marginVertical: 5 }]}
                                       titleStyle={[styles.ExpandTitle, { color: ListDetails?.isDeleted === true ? '#00acac' : Color.black }]}
-                                      expanded={ListDetails?.isDeleted === true ? true : false}>
+                                      expanded={ListDetails?.isDeleted === true ? true : false}
+                                    >
                                       {ListDetails.isArticleSegmentImageDisplay === true && ListDetails.articleSegmentImageList?.length > 0 ?
                                         <View style={styles.center1}>
                                           <Swiper
@@ -1203,7 +1101,7 @@ const Product_Detail = ({ navigation, route }) => {
                                                       ListDetails.articleVideoList.map((accordionVideotlist) => (
                                                         console.log('accordionlistimageurl', accordionVideotlist),
                                                         accordionVideotlist.isYouTubeLink === false ?
-                                                          <View style={styles.width50}>
+                                                          <View style={[styles.width50]}>
                                                             <Video
                                                               id='video'
                                                               ref={videoPlay}
@@ -1223,14 +1121,14 @@ const Product_Detail = ({ navigation, route }) => {
                                                               style={styles.YoutubeModal}
                                                               onPress={() => { GreenWashesModal(), setVideoUrl(accordionVideotlist) }}>
                                                               <Ionicons
-                                                                name="ios-logo-youtube"
+                                                                name="logo-youtube"
                                                                 size={35}
                                                                 color="#FF0000"
                                                               />
                                                             </TouchableOpacity>
                                                           </View>
                                                           :
-                                                          <View style={styles.width50}>
+                                                          <View style={[styles.width50]}>
                                                             <Image source={{ uri: `https://i.ytimg.com/vi/${getVideoId(accordionVideotlist.youTubeLink)}/hqdefault.jpg` }} style={styles.KnowMoreImg}
                                                             />
                                                             <Text numberOfLines={2} style={styles.KnowMoreTitleVideo}>
@@ -1240,7 +1138,7 @@ const Product_Detail = ({ navigation, route }) => {
                                                               style={styles.YoutubeModal}
                                                               onPress={() => { GreenWashesModal(), VideoUrlEntry(accordionVideotlist) }}>
                                                               <Ionicons
-                                                                name="ios-logo-youtube"
+                                                                name="logo-youtube"
                                                                 size={35}
                                                                 color="#FF0000"
                                                               />
@@ -1257,11 +1155,9 @@ const Product_Detail = ({ navigation, route }) => {
                                           <View style={styles.mb10}>
                                             <List.Accordion
                                               title="Read further"
-                                              // style={styles.ExpandSubBox}
                                               style={[styles.ExpandSubBox, { borderColor: index === 0 ? expandedDocument0 === true ? '#888' : Color.black : expandedDocument === true ? '#888' : Color.black }, { borderWidth: index === 0 ? expandedDocument0 === true ? 2 : 0 : expandedDocument === true ? 2 : 0 }]}
                                               expanded={index === 0 ? expandedDocument0 : expandedDocument}
                                               onPress={() => handlePressDocument(index)}
-                                              // titleStyle={styles.ExpandSubTitle}>
                                               titleStyle={[styles.ExpandSubTitle, { color: index === 0 ? expandedDocument0 === true ? '#888' : Color.black : expandedDocument === true ? '#888' : Color.black }]}>
                                               <View style={styles.ExploreWraper}>
                                                 <View style={[styles.KnowMoreRow, { justifyContent: 'space-between' }]}>
@@ -1300,7 +1196,8 @@ const Product_Detail = ({ navigation, route }) => {
                                               style={[styles.ExpandSubBox, { borderColor: index === 0 ? expandedLink0 === true ? '#888' : Color.black : expandedLink === true ? '#888' : Color.black }, { borderWidth: index === 0 ? expandedLink0 === true ? 2 : 0 : expandedLink === true ? 2 : 0 }]}
                                               expanded={index === 0 ? expandedLink0 : expandedLink}
                                               onPress={() => handlePressLink(index)}
-                                              titleStyle={[styles.ExpandSubTitle, { color: index === 0 ? expandedLink0 === true ? '#888' : Color.black : expandedLink === true ? '#888' : Color.black }]}>
+                                              titleStyle={[styles.ExpandSubTitle, { color: index === 0 ? expandedLink0 === true ? '#888' : Color.black : expandedLink === true ? '#888' : Color.black }]}
+                                            >
                                               <View style={styles.AllLinksWrapper}>
                                                 {
                                                   ListDetails.articleExternalLinkList !== null ?
@@ -1347,6 +1244,7 @@ const Product_Detail = ({ navigation, route }) => {
                                     title="Certificates"
                                     style={[styles.ExpandBox, { borderColor: CertificateExpanded === true ? '#00acac' : 'white' }, { borderWidth: CertificateExpanded === true ? 2 : 0 }]}
                                     expanded={CertificateExpanded}
+                                    theme={{ colors: { background: Color.tranparent } }}
                                     onPress={() => { handlePressCertificate() }}
                                     titleStyle={[styles.ExpandTitle, { color: CertificateExpanded === true ? '#00acac' : Color.black }]}>
                                     <View style={styles.CertyWraper}>
@@ -1355,7 +1253,6 @@ const Product_Detail = ({ navigation, route }) => {
                                         {
                                           ProductDetails?.certificateDetail.length > 0 ?
                                             ProductDetails?.certificateDetail.map((certificat) => (
-                                              // console.log("certificat=.>", certificat),
                                               <View style={{ width: '45%', justifyContent: 'center', alignItems: 'center' }}>
                                                 <Ripple
                                                   rippleContainerBorderRadius={15}
@@ -1364,7 +1261,6 @@ const Product_Detail = ({ navigation, route }) => {
                                                 >
                                                   <Image
                                                     source={{ uri: contentUrl + certificat._LogoPath }}
-                                                    // source={require('../assets/Images/C1.png')}
                                                     style={styles.CertyImg}
                                                   />
                                                 </Ripple>
@@ -1388,7 +1284,6 @@ const Product_Detail = ({ navigation, route }) => {
                                         {certificateData?._LogoPath !== null && certificateData?._LogoPath !== undefined && certificateData?._LogoPath !== "" ?
                                           <View>
                                             <Image
-                                              // source={require('../assets/Images/C3.png')}
                                               source={{ uri: contentUrl + certificateData?._LogoPath }}
                                               style={styles.CertyImg}
                                             />
@@ -1432,77 +1327,6 @@ const Product_Detail = ({ navigation, route }) => {
                                 </View>
                                 : <></>
                               : <></>}
-                            {/* <View style={styles.mb10}>
-                      <List.Accordion
-                        title="Made in"
-                        style={styles.ExpandBox}
-                        titleStyle={styles.ExpandTitle}>
-                        <View style={styles.MadeInWraper}>
-                          <View style={styles.madeRow}>
-                            <View style={styles.flexStart}>
-                              <Text
-                                style={{
-                                  fontSize: 14,
-                                }}>
-                                Made in :
-                              </Text>
-                            </View>
-                            <View style={styles.flexEnd}>
-                              <View style={styles.flagRow}>
-                                <Image
-                                  source={require('../assets/Images/china.png')}
-                                  style={styles.FlagImg}
-                                />
-                                <Text
-                                  style={{
-                                    fontSize: 14,
-                                  }}>
-                                  China
-                                </Text>
-                              </View>
-                            </View>
-                          </View>
-
-                          <View style={styles.SecondBox}>
-                            <View style={styles.flexStart}>
-                              <Text
-                                style={{
-                                  fontSize: 14,
-                                }}>
-                                Distance Travell
-                              </Text>
-                            </View>
-                            <View style={styles.CenterFlags}>
-                              <Image
-                                source={require('../assets/Images/china.png')}
-                                style={styles.CenterFlagLeft}
-                              />
-                              <FontAwesome
-                                name="arrows-h"
-                                size={20}
-                                color="black"
-                                style={styles.IconFlags}
-                              />
-                              <Image
-                                source={require('../assets/Images/canada.png')}
-                                style={styles.CenterFlagRight}
-                              />
-                            </View>
-                            <View style={styles.flexEnd}>
-                              <View style={styles.flagRow}>
-                                <Text
-                                  style={{
-                                    fontSize: 14,
-                                  }}>
-                                  300 km
-                                </Text>
-                              </View>
-                            </View>
-                          </View>
-                        </View>
-                      </List.Accordion>
-                    </View> */}
-
                           </View>
                         </List.Section>
                       </Surface>
@@ -1556,7 +1380,7 @@ const Product_Detail = ({ navigation, route }) => {
                       </View>
                       : <></>}
                   </View>
-                  /*Offline Product Save Details Page*/
+
                   :
                   <View style={styles.mainContainer}>
                     {
@@ -1616,9 +1440,7 @@ const Product_Detail = ({ navigation, route }) => {
                                   {
 
                                     (Combinationdetails?.attributeImagePath) ?
-
                                       <TouchableOpacity onPress={() => { OpenFullImage1(Combinationdetails.attributeImagePath) }}>
-                                        {/* {console.log('Combinationdetails.attributeImagePath', Combinationdetails.attributeImagePath)} */}
                                         <View style={styles.slide1}>
                                           <Image
                                             source={{ uri: contentUrl + Combinationdetails.attributeImagePath }}
@@ -1637,14 +1459,6 @@ const Product_Detail = ({ navigation, route }) => {
                                         </TouchableOpacity>
                                       </>
                                   }
-                                  {/* <TouchableOpacity onPress={() => { OpenFullImage1(Combinationdetails.attributeImagePath) }}>
-                              <View style={styles.slide1}>
-                                <Image
-                                  source={{ uri: contentUrl + Combinationdetails.attributeImagePath }}
-                                  style={styles.dealImage}
-                                />
-                              </View>
-                            </TouchableOpacity> */}
                                   <ImageView
                                     images={images}
                                     imageIndex={0}
@@ -1665,7 +1479,6 @@ const Product_Detail = ({ navigation, route }) => {
                             <Text style={styles.pricevalueSell}> {ProductDetails?.currencyDetail?.otherName} {ProductDetails?.sellPrice}</Text>
                             : <></>}
                         </View>
-                        {/* <TouchableOpacity> */}
                         {ProductDetails?.productLogoPath !== null && ProductDetails?.productLogoPath !== undefined && ProductDetails?.productLogoPath !== "" ?
                           <View style={styles.logoWrapper}>
                             <Image
@@ -1675,7 +1488,6 @@ const Product_Detail = ({ navigation, route }) => {
                             />
                           </View>
                           : <></>}
-                        {/* </TouchableOpacity> */}
                       </View>
                     </View>
                     <View style={styles.RemarkContainer}>
@@ -1686,7 +1498,6 @@ const Product_Detail = ({ navigation, route }) => {
                         </View>
                         : <Text style={styles.DetailParagraph}></Text>}
                     </View>
-                    {/* <View style={styles.textboxcontainer}> */}
                     {ProductDetails?.aarticleProductSegment.length > 0 ?
                       <View style={styles.filestextbox}>
                         <Text style={styles.labelInput}>Files</Text>
@@ -1746,7 +1557,6 @@ const Product_Detail = ({ navigation, route }) => {
                         </Swiper>
                       </View>
                       : <></>}
-                    {/* </View> */}
                   </View>
                 }
               </View>
@@ -1774,10 +1584,6 @@ const Product_Detail = ({ navigation, route }) => {
 
             <Text style={styles.ModalTitle}>Qr Code</Text>
             <View style={{ alignItems: 'center', paddingVertical: 20, }}>
-              {/* <Image
-              source={require('../assets/Images/qr.png')}
-              style={styles.qrcode}
-            /> */}
               {
                 (Url) ? <QRCode
                   value={Url}
@@ -1802,25 +1608,6 @@ const Product_Detail = ({ navigation, route }) => {
                     onPress={() => { onQrcodeDownload() }}
                   />
                 </View>
-                {/* <View style={styles.modalbtn}>
-                <LeftIconButton
-                  showLoader={false}
-                  title={'Download'}
-                  icon={'download'}
-                  color={Color.white}
-                  backgroundColor={Color.themepink}
-                />
-              </View>
-              <View style={styles.modalbtn}>
-                <LeftIconButton
-                  showLoader={false}
-                  title={'Share'}
-                  icon={'sharealt'}
-                  color={Color.white}
-                  backgroundColor={Color.themeColor}
-                  onPress={onShare}
-                />
-              </View> */}
               </View>
             </View>
           </View>
@@ -1869,7 +1656,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     ...Shadow,
-    // elevation: 6,
     paddingLeft: 10,
     paddingRight: 10,
     paddingVertical: 10,
@@ -1892,12 +1678,6 @@ const styles = StyleSheet.create({
     borderRadius: 15,
     alignItems: 'center',
   },
-  // certificatemodal: {
-  //   backgroundColor: Color.white,
-  //   padding: 10,
-  //   borderRadius: 15,
-  //   alignItems: 'center',
-  // },
   tableicon: {
     height: 30,
     width: 25,
@@ -1912,11 +1692,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     ...Shadow,
-    // shadowColor: Color.black,
-    // shadowOffset: { height: 0, width: 0 },
-    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    // elevation: Platform.OS === 'android' ? 3 : 3,
   },
   arrow: {
     borderTopColor: 'transparent',
@@ -1932,11 +1707,6 @@ const styles = StyleSheet.create({
     right: 20,
     backgroundColor: 'white',
     ...Shadow,
-    // shadowColor: Color.black,
-    // shadowOffset: { height: 0, width: 0 },
-    // shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
-    // shadowRadius: Platform.OS === 'android' ? 4 : 4,
-    // elevation: Platform.OS === 'android' ? 3 : 3,
     height: 40,
     width: 40,
     alignItems: 'center',
@@ -1986,7 +1756,6 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins-Medium',
     paddingTop: 4,
     paddingBottom: 4,
-    // width: '48%',
     color: Color.black,
   },
   buttonContainer: {
@@ -2053,7 +1822,6 @@ const styles = StyleSheet.create({
   },
   aboutcontainer: {
     backgroundColor: Color.white,
-    // marginHorizontal: 15,
     paddingVertical: 10,
     borderRadius: 7,
     alignItems: 'center',
@@ -2176,8 +1944,7 @@ const styles = StyleSheet.create({
   ExpandSubBox: {
     backgroundColor: '#fdfdfd',
     borderRadius: 10,
-    marginHorizontal: 20,
-
+    // marginHorizontal: 20,
     paddingVertical: 0,
     shadowColor: Color.black,
     shadowOffset: { height: 4, width: 0 },
@@ -2192,15 +1959,11 @@ const styles = StyleSheet.create({
     zIndex: 100,
   },
   ExploreWraper: {
-    // alignItems: 'center',
-    // justifyContent: 'center',
     marginHorizontal: 15,
     marginVertical: 20,
   },
   ReadMoreimg: {
-    // height: 80,
     borderRadius: 5,
-    // width: 84,
     marginTop: 3,
     resizeMode: 'contain',
     marginRight: 5,
@@ -2221,20 +1984,15 @@ const styles = StyleSheet.create({
     marginLeft: 10,
     textDecorationLine: 'underline',
     marginTop: 5,
-    // width: 275,
   },
   KnowMoreWraper: {
-    // marginRight: 10,
     marginLeft: 20,
     marginTop: 0,
     paddingVertical: 15
   },
   width50: {
     width: '46%',
-    // alignItems: 'center',
-    // justifyContent: 'center',
     marginHorizontal: 5,
-    // backgroundColor:'blue'
   },
   KnowMoreImg: {
     height: 130,
@@ -2253,7 +2011,6 @@ const styles = StyleSheet.create({
     fontSize: SIZES.font14,
     color: Color.black,
     marginVertical: 0,
-    // fontWeight:"700"
   },
   YoutubeModal: {
     position: 'absolute',
@@ -2275,7 +2032,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     width: '100%',
-    // backgroundColor:'red'
   },
   ExpandSubTitle: {
     color: Color.black,
@@ -2287,8 +2043,6 @@ const styles = StyleSheet.create({
     marginVertical: 10
   },
   DescWrapper: {
-    // alignItems: 'center',
-    // justifyContent: 'center',
     marginHorizontal: 15,
     marginVertical: 15,
   },
@@ -2299,7 +2053,6 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     justifyContent: 'center',
     resizeMode: 'contain',
-    // borderRadius: 5,
   },
   docImage: {
     width: '98%',
@@ -2329,18 +2082,19 @@ const styles = StyleSheet.create({
   },
   mb10: {
     marginBottom: 8,
+    marginHorizontal: 20,
+    borderRadius: 10,
   },
   ExpandBox: {
     backgroundColor: Color.white,
     borderRadius: 10,
-    marginHorizontal: 15,
-    padding: 3,
-    color: Color.black,
     shadowColor: Color.black,
     shadowOffset: { height: 0, width: 0 },
     shadowOpacity: Platform.OS === 'android' ? 0.5 : 0.5,
     shadowRadius: Platform.OS === 'android' ? 4 : 4,
     elevation: Platform.OS === 'android' ? 3 : 3,
+    color: Color.black,
+
   },
   similarItemWrapper: {
     marginTop: 0,
@@ -2383,13 +2137,11 @@ const styles = StyleSheet.create({
   },
   pricevalueSell: {
     color: Color.black,
-    // fontSize: SIZES.font20,
     fontSize: 15,
     fontFamily: 'Poppins-Medium',
   },
   pricevalue: {
     color: '#BE0000',
-    // fontSize: SIZES.font20,
     fontSize: 15,
     fontFamily: 'Poppins-Medium',
     textDecorationLine: 'line-through',
@@ -2408,7 +2160,6 @@ const styles = StyleSheet.create({
   pagemargin: {
     paddingHorizontal: 15,
   },
-  // Modal
   posclose: {
     position: 'absolute',
     top: 10,
@@ -2471,7 +2222,6 @@ const styles = StyleSheet.create({
     flex: 1,
     width: "100%",
     height: "100%",
-    // resizeMode: 'contain',
   },
   ModalTitle: {
     color: Color.black,
@@ -2496,7 +2246,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
     paddingVertical: 10,
   },
-  // end Modal
   alignSpace: {
     flexDirection: 'row',
     justifyContent: 'space-between',

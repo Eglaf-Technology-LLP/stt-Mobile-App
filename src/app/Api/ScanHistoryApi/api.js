@@ -23,9 +23,7 @@ export const createQrCodeScanhistory = async (userID, body, Token) => {
 }
 export const getallQrCodeScanhistory = async (userID, Token) => {
     var url = baseURL + GetallQrCodeScanHistory;
-    console.log("Pravenn url=>", url)
-    console.log("Pravenn url=>", userID)
-    console.log("Pravenn url=>", Token)
+   
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -110,8 +108,7 @@ export const updateQrCodeScanHistoryhistoryName = async (userID, SID, historyNam
 
 export const getQrcodestring = async (targetId, Token) => {
     var url = baseURL + GetQrcodestring + targetId;
-    console.log("targetId , ", targetId)
-    console.log("Token , ", Token)
+   
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -145,8 +142,6 @@ export const getshorturldetails = async (targetId) => {
 
 export const getProductarticleCombination = async (targetId, Token) => {
     var url = baseURL + GetProductarticleCombination + targetId;
-    console.log("targetId , ", targetId)
-    console.log("Token , ", Token)
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -163,7 +158,6 @@ export const getProductarticleCombination = async (targetId, Token) => {
 }
 export const deleteQrCodeScanHistory = async (userID, PID, Token) => {
     var url = baseURL + DeleteQrCodeScanHistory + PID;
-    console.log("Token , ", url)
     const config = {
         headers: {
             'Content-Type': 'application/json',

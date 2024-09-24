@@ -22,7 +22,6 @@ export const getallmystuff = async (body, userID, Token, selectedCategoryList) =
 }
 export const deletemystuff = async (userID, PID, Token) => {
     var url = baseURL + DeletemyStuff + PID;
-    console.log("28 Token = ", Token)
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -40,7 +39,6 @@ export const deletemystuff = async (userID, PID, Token) => {
 
 export const updatemyMyWishList = async (userID, body, PID, Token) => {
     var url = baseURL + UpdatemyMyWishList + PID;
-    console.log("46 Token = ", Token)
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -59,7 +57,6 @@ export const updatemyMyWishList = async (userID, body, PID, Token) => {
 
 export const getMystuffByID = async (userID, PID, Token) => {
     var url = baseURL + GetMystuffByID + PID;
-    // console.log("65 Token = ", Token)
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -76,7 +73,6 @@ export const getMystuffByID = async (userID, PID, Token) => {
 }
 export const getMystuffWithoutByID = async (PID, Token) => {
     var url = baseURL + GetMystuffWithoutByID + PID;
-    console.log("65 Token = ", Token)
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -115,7 +111,6 @@ export const getMystuffWithoutByID = async (PID, Token) => {
 // }
 export const updateMyStuff = async (userID, body, PID, Token) => {
     var url = baseURL + UpdateMyStuffById + PID;
-    console.log("104 Token = ", url)
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -133,7 +128,6 @@ export const updateMyStuff = async (userID, body, PID, Token) => {
 }
 export const updateMyStuffNotification = async (userID, body, PID, Token) => {
     var url = baseURL + UpdateMyStuffNotification + PID;
-    console.log("104 Token = ", Token)
     const config = {
         headers: {
             'Content-Type': 'application/json',

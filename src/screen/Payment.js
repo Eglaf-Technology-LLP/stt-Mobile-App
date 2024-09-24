@@ -61,7 +61,6 @@ const Payment = (props) => {
     useEffect(() => {
         (async function () {
             setIsApplePaySupported(await isPlatformPaySupported());
-            console.log("isPlatformPaySupported==>", isApplePaySupported)
         })();
         // (async function () {
         //     if (!(await isPlatformPaySupported({ googlePay: { testEnv: true } }))) {

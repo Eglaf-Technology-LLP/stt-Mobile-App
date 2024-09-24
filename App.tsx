@@ -31,7 +31,6 @@ const app = () => {
     try {
       const token = await messaging().getToken();
       await AsyncStorage.setItem("FCMToken", token);
-      console.log("token Raani===>", token)
     } catch (error) {
       console.log(error);
     }

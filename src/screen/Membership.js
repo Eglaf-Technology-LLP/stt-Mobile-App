@@ -55,7 +55,6 @@ const Membership = () => {
   const navigation = useNavigation();
   const window = Dimensions.get('window');
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
-  // console.log("kjxkjgxlcvb=>", auth0Tokeninfo);
   const sheetRef = React.useRef(null);
   const [viewLoading, setViewLoading] = useState(false);
   const [packageListData, setpackageListData] = useState([]);
@@ -110,7 +109,6 @@ const Membership = () => {
   useEffect(() => {
     (async function () {
       setIsApplePaySupported(await isPlatformPaySupported());
-      console.log("isPlatformPaySupported==>", isApplePaySupported)
     })();
   }, [isPlatformPaySupported]);
 
@@ -695,234 +693,12 @@ const Membership = () => {
               Please visit qrcode-stt.com to manage youre subscription.
             </Text>
           </View>
-          {/* <View style={styles.btnGroup}>
-            <TouchableOpacity
-              style={[
-                styles.btn,
-                selectionismonthly === true
-                  ? { backgroundColor: '#0573be', ...Shadow.boxShadow }
-                  : null,
-              ]}
-              onPress={async () => {
-                GetPackageList(true);
-                setSelectionismonthly(!selectionismonthly);
-              }}>
-              <Text
-                style={[
-                  styles.btnText,
-                  selectionismonthly === true ? { color: 'white' } : null,
-                ]}>
-                Monthly
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={[
-                styles.btn,
-                selectionismonthly === false
-                  ? { backgroundColor: '#0573be', ...Shadow.boxShadow }
-                  : null,
-              ]}
-              onPress={async () => {
-                await GetPackageList(false);
-                setSelectionismonthly(!selectionismonthly);
-              }}>
-              <Text
-                style={[
-                  styles.btnText,
-                  selectionismonthly === false ? { color: 'white' } : null,
-                ]}>
-                Annually
-              </Text>
-            </TouchableOpacity>
-          </View>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={mobileView || { width: '100%' }}>
-            <View style={styles.planboxcontainer}>
-              {packageListData?.length > 0 ? (
-                packageListData?.map((item, i) => {
-                  return (
-                    <View
-                      style={[
-                        styles.planboxitem,
-                        { borderColor: firstboxColor },
-                        mobileView || { flex: 1 },
-                        mobileView && { width: 300, },
-                      ]}>
-                      <Height height={15} />
-                      {item?.isActive ?
-                        <Text
-                          style={[styles.ActiveText]}>
-                          <View style={{ height: 10, width: 10, borderRadius: 10, backgroundColor: Color?.green, marginHorizontal: 20 }}></View>
-                          {' ' + 'Active'}
-                        </Text>
-                        : <></>
-                      }
-                      <Text
-                        style={[styles.planboxtitle, { color: firstboxColor }]}>
-                        {item?.packageName}
-                      </Text>
-
-                      <Text
-                        style={[styles.planboxtitle, { color: firstboxColor }]}>
-                        {0}£ / Month
-                      </Text>
-                      <Height height={15} />
-                      <Text style={styles.planboxsubtext}>
-                        {0}£/ Annually (save 20%)
-                      </Text>
-                      {item?.currencyList?.length > 0 && item?.currencyList.map((subitem, index) => {
-                        return <>
-                          <View style={styles.pacageDataRow}>
-                            <Text style={styles.planboxsubtext}>{subitem?.label + " " + subitem?.otherName + " " + subitem?.priceValue}</Text>
-                          </View>
-                        </>
-
-                      })}
-                      <View style={{ paddingVertical: 10 }}></View>
-                      {item?.Speaktous ?
-                        <View style={styles.pacageDataRow} >
-                          <Pressable
-                            style={[
-                              styles.planboxbtn,
-                            ]}
-                            onPress={() => {
-                              Linking.openURL(`mailto:'`);
-                            }}
-                          >
-                            <Text style={[styles.planboxbtntext]}>{item?.Speaktous}</Text>
-                          </Pressable>
-                        </View>
-                        : <></>
-                      }
-                      <View style={styles.pacageDataRow}>
-                        <Text
-                          style={{
-                            fontFamily: 'Poppins-Bold',
-                            color: Color.black,
-                            width: '30%'
-                          }}>
-                          {item?.isAdsAllow ? 'Yes' : 'No'}
-                        </Text>
-                        <Text style={styles.planboxsubtext}>
-                          Google Ads
-                        </Text>
-                      </View>
-                      <View style={styles.pacageDataRow}>
-                        <Text
-                          style={{
-                            fontFamily: 'Poppins-Bold',
-                            color: Color.black,
-                            width: '30%'
-                          }}>
-                          {item?.articalSavingCount}
-                        </Text>
-                        <Text style={styles.planboxsubtext}>
-                          Article/QR Code saved
-                        </Text>
-                      </View>
-                      <View style={styles.pacageDataRow}>
-                        <Text
-                          style={{
-                            fontFamily: 'Poppins-Bold',
-                            color: Color.black,
-                            width: '30%'
-                          }}>
-                          {bytesToSize(item?.dataStorageCount)}
-                          {(item?.dataStorageCount) / 1000000}
-                        </Text>
-                        <Text style={styles.planboxsubtext}>
-                          MB Storage space
-                        </Text>
-                      </View>
-                      <View style={styles.pacageDataRow}>
-                        <Text
-                          style={{
-                            fontFamily: 'Poppins-Bold',
-                            color: Color.black,
-                            width: '30%'
-                          }}>
-                          {item?.dynamicQrCodeCount === -1 ? 'Unlimited' : item?.dynamicQrCodeCount}
-                        </Text>
-                        <Text style={styles.planboxsubtext}>
-                          Dynamic QR Codes
-                        </Text>
-                      </View>
-                      {item?.isDisabled ? <></> :
-                        <View style={styles.btnrow}>
-                          <TouchableOpacity
-                            onPress={async () => {
-                              await item?.currencyList.forEach((element, index) => {
-                                console.log("index==>", index)
-                                if (index === 0) {
-                                  element.selected = true;
-                                }
-                                else {
-                                  element.selected = false;
-                                }
-                              });
-                              // setSelectpcakageCurrency(item?.currencyList)
-                              // setrenderItemdata(item);
-                              console.log("item?.currencyList===>", item?.currencyList)
-                              // await sheetRef.current.snapTo(1);
-                              // setPrice(item?.monthlyPrice);
-                              navigation.navigate('Payment', { SelectpcakageCurrency: item?.currencyList, RenderItemdata: item, selectionismonthly: selectionismonthly })
-                            }}
-                            style={[
-                              styles.planboxbtn,
-                              {
-                                backgroundColor:
-                                  packageData?.systemPackageDetail?._id ===
-                                    item?._id
-                                    ? 'black'
-                                    : firstboxColor,
-                              },
-                              //   {backgroundColor: firstboxColor},
-                            ]}>
-                            <Text style={[styles.planboxbtntext]}>
-                              {item?.isActive === true
-                                ? 'continue'
-                                : 'Subscribe'}
-                            </Text>
-                          </TouchableOpacity>
-                          {item?.isActive === true ? (
-                            <TouchableOpacity
-                              onPress={() => {
-                                setCancelvisible(true);
-                              }}
-                              style={[
-                                styles.planboxbtn,
-                                {
-                                  backgroundColor: 'red',
-                                },
-                              ]}>
-                              <Text style={[styles.planboxbtntext]}>cancel</Text>
-                            </TouchableOpacity>
-                          ) : (
-                            <></>
-                          )}
-                        </View>
-                      }
-                    </View>
-                  );
-                })
-              ) : (
-                <></>
-              )}
-
-            </View>
-          </ScrollView> */}
+          
         </View>
       </ScrollView>
       <Height height={50} />
       <MainTabScreen active="home" />
-      {/* <BottomSheet
-        ref={sheetRef}
-        // snapPoints={[0, 300, 450 ]}
-        // snapPoints={['-10%', window.height * 0.7, window.height * 0.7]}
-        snapPoints={['-10%', window.height - 50, window.height - 50]}
-        // borderRadius={20}
-        initialSnap={0}
-        renderContent={renderContent}
-      /> */}
+     
       <Modal
         visible={Cancelvisible}
         onDismiss={hideModal}

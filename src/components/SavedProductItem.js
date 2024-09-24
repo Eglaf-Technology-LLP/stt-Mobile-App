@@ -121,7 +121,6 @@ export const SavedProductItem = props => {
 export const MyStuffItem = props => {
   const { item, onDeleteClick, onimage1Press, onproEditClick, onqrEditClick, onimagePress, onAlarmClick, OnHeartClickMyStuffItem } = props;
   const [HeartActive, setHeartActive] = useState(true);
-  // console.log("IyemsArticalePics=>", item)
   const {
     openPopover,
     closePopover,
@@ -130,7 +129,6 @@ export const MyStuffItem = props => {
     popoverAnchorRect,
   } = usePopover();
   let FullPath = `${contentUrl + item.articlePics}`;
-  // console.log("item.articlePics===>", item.articlePics)
   return (
     <View style={{ paddingRight: props.paddingRight, flex: mobileView ? 1 / 2 : 1 / 3, }}>
       <View style={styles.dataripple}>
@@ -225,7 +223,6 @@ export const MyReminderItem = props => {
   const mm = item?.alarmTime ? item?.alarmTime.split(':')[1] : "00";
   const todaydate = moment(new Date()).format("YYYY-MM-DD");
   const date1 = moment(todaydate).set("hour", hh).set("minute", mm);
-  console.log("date1=====>", date1)
   return (
     <View style={{ flex: 1 }}>
       <View style={styles.bgwhite}>

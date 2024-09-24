@@ -37,7 +37,6 @@ export const getProductList = async (userID, Token) => {
     }
 }
 export const getallmyReminder = async (body, userID, Token, selectedCategoryList) => {
-    console.log("selectedCategoryList", selectedCategoryList)
     var url = baseURL + GetAllReminderList + body;
     const config = {
         headers: {

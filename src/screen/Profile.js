@@ -61,31 +61,7 @@ const Profile = ({ route, navigation }) => {
     console.log('UserId')
     navigation.push('EditProfile', { UserId })
   }
-  // const GetUserDetails = () => {
-  //   setUserDetails('');
-  //   if (user !== null && user !== "" && user !== undefined) {
-  //     setViewLoading(true);
-  //     console.log("user=>", user?.id)
-  //     getUserDetail(user?.id, user?.id, "")
-  //       .then((res) => {
-  //         SetIsRefresh(false)
-  //         setViewLoading(false);
-  //         console.log("User-Details", res.data)
-  //         setUserDetails(res.data);
-  //         console.log('setUserDetails',userDetails)
-  //       })
-  //       .catch((err) => {
-  //         setViewLoading(false);
-  //         SetIsRefresh(false)
-  //         setUserDetails('');
-  //         console.log("My Stuff=>", err)
-  //       })
-  //   }
-  //   else {
-  //     GetUserDetails(false);
-  //     SetIsRefresh(false)
-  //   }
-  // }
+ 
   const onRefresh = React.useCallback(() => {
     // SetIsRefresh(true)
   }, []);

@@ -63,7 +63,6 @@ const Chatlist = ({ route }) => {
     }
 
     useEffect(() => {
-        console.log("auth0Tokeninfo =", auth0Tokeninfo?.accessToken)
         Getproductchat();
         const unsubscribe = navigation.addListener('focus', () => {
             Getproductchat();
@@ -81,7 +80,6 @@ const Chatlist = ({ route }) => {
             setViewLoading(true);
             await isReadMessege(user?.id, item?.roomID, auth0Tokeninfo?.accessToken)
                 .then((res) => {
-                    console.log("resProductchatdata", res.data)
                     setViewLoading(false)
                 })
                 .catch((err) => { })
@@ -90,10 +88,8 @@ const Chatlist = ({ route }) => {
         else {
             setViewLoading(false)
         }
-        console.log("roomitem=", item)
         let roomId = item?.roomID;
         let targetID = item?.chatMessageRoomDetail?.targetID;
-        console.log("roomId", roomId)
         if (roomId !== null) {
             setViewLoading(false)
             navigation.push('Message', { roomId: roomId, targetID: targetID });
@@ -120,7 +116,6 @@ const Chatlist = ({ route }) => {
             setViewLoading(true);
             await deleteChat(user?.id, roomID, auth0Tokeninfo?.accessToken)
                 .then((res) => {
-                    console.log("resProductchatDeletechat", res.data)
                     if (responseType === "Success") {
                         Getproductchat();
                     }
@@ -145,7 +140,6 @@ const Chatlist = ({ route }) => {
             setViewLoading(true);
             await getallchatlist(user?.id, auth0Tokeninfo?.accessToken)
                 .then((res) => {
-                    console.log("resProductchat", res.data)
                     setProductchat(res.data)
                     setViewLoading(false);
                     setRefreshing(false)
@@ -193,7 +187,6 @@ const Chatlist = ({ route }) => {
                                     }}
                                     ondeletepress={(item) => {
                                         showModal(item);
-                                        console.log("itemk;lfdjbn=>", item)
                                     }} />
                             )}
                             keyExtractor={({ item }, index) => index.toString()}

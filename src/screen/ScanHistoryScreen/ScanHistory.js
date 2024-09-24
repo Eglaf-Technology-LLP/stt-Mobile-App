@@ -79,7 +79,6 @@ const ScanHistory = ({ navigation }) => {
   const [Subitem, setSubitem] = useState(null)
   const [SelectedElement, setSelectedElement] = React.useState([]);
   const [SelectedElementurlandid, setSelectedElementurlandid] = React.useState([]);
-  console.log("setSelectedElementurlandid=>", SelectedElementurlandid.length)
 
   const containerStyle = {
     backgroundColor: 'white',
@@ -111,7 +110,6 @@ const ScanHistory = ({ navigation }) => {
 
   // Share
   const onShare = async (items) => {
-    console.log("items =", items)
     try {
       const result = await Share.open({
         url: items,
@@ -131,8 +129,6 @@ const ScanHistory = ({ navigation }) => {
   };
 
   const onPressShare = async (items) => {
-    console.log("items =", items)
-
     let historyItem = [...SelectedElementurlandid]
 
     let ShareItem = await historyItem.map((x => x.url));
@@ -143,26 +139,7 @@ const ScanHistory = ({ navigation }) => {
       // let test2 = Buffer.from(test, 'base64').toString('utf8')
       filesheritem.push(item)
     })
-    // console.log("historyitrm =", historyItem)
-    // console.log("test=>", ShareItem)
-    // let temp = []
-    // let tempstring = "";
-    // historyItem.map((item, i) => {
-    //   temp.push(item.url)
-    // })
-    // console.log("temp=>", temp)
-    //console.log("i" ,i)
 
-    // temp.push("file://"+item.url)
-    // temp.push({url: "data:<data_type>/<file_extension>;base64,<base64_data>"})
-    // temp.push(item.url)
-    // if(i === 0){
-    //   tempstring += item.url;
-    // }
-    // else{
-    //   tempstring += ","+ item.url;
-    // }
-    console.log("filesheritem=>", filesheritem)
     try {
       const result = await Share.open({
         urls: filesheritem,
@@ -182,25 +159,17 @@ const ScanHistory = ({ navigation }) => {
   //   search
   const searchHeaderRef = React.useRef(null);
   const [ProductData, setProductData] = useState([]);
-  console.log("Data1234=>", ProductData)
   const [allHistoryDataList, setAllHistoryDataList] = useState([])
 
 
   const GetallQrCodeScanhistory = () => {
     if (user !== null && user !== "" && user !== undefined) {
-      console.log("Starttime =", new Date().getMinutes() +
-        '' + new Date().getSeconds())
       setViewLoading(true);
       getallQrCodeScanhistory(user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
           setViewLoading(false);
-          console.log("response.data=>", res.data)
           if (res.data !== null) {
-            console.log("Endtime =", new Date().getMinutes() +
-              '' + new Date().getSeconds())
             let Data = res.data?.sort((a, b) => Date.parse(a?.currentDate) - Date.parse(b?.currentDate)).reverse()
-            console.log("Endtime163 =", new Date().getMinutes() +
-              '' + new Date().getSeconds())
             setProductData(Data)
 
           }
@@ -209,7 +178,6 @@ const ScanHistory = ({ navigation }) => {
     }
   }
   const OnHeartClick = (items) => {
-    console.log("items-", items)
     if (items !== null && items !== "" && items !== undefined) {
       if (user !== null && user !== "" && user !== undefined) {
         let iswislist = false;
@@ -218,22 +186,13 @@ const ScanHistory = ({ navigation }) => {
         }
         updateQrCodeScanHistoryIsWishList(user?.id, items?._id, iswislist, auth0Tokeninfo?.accessToken)
           .then((res) => {
-            console.log("updatemy res.data", res.data)
             if (res.data?.responseType === "Success") {
               GetallQrCodeScanhistory()
-
             }
-
           })
           .catch((err) => {
-            console.log("156", err)
           })
       }
-      else {
-        console.log("usernotFound")
-      }
-    } else {
-      console.log("item not found")
     }
   }
   const OnDeleteClick = () => {
@@ -243,24 +202,19 @@ const ScanHistory = ({ navigation }) => {
         deleteQrCodeScanHistory(user?.id, ScanData?._id, auth0Tokeninfo?.accessToken)
           .then((res) => {
             hideModalDelete()
-            console.log("updatemy res.data", res.data)
             if (res.data?.responseType === 'Success') {
               GetallQrCodeScanhistory()
             }
 
           })
           .catch((err) => {
-            console.log("156", err)
             hideModalDelete()
           })
       }
       else {
-        console.log("usernotFound")
         setViewLoading(false)
       }
-    } else {
-      console.log("item not found")
-    }
+    } 
   }
 
   const OnhistoryNamechanged = () => {
@@ -272,31 +226,23 @@ const ScanHistory = ({ navigation }) => {
       if (user !== null && user !== "" && user !== undefined) {
         updateQrCodeScanHistoryhistoryName(user?.id, ScanData?._id, Histroyname, auth0Tokeninfo?.accessToken)
           .then((res) => {
-            console.log("updatemy res.data", res.data)
             if (res.data?.responseType === 'Success') {
               HideModalEdit()
               seteditvisible(false)
               GetallQrCodeScanhistory()
             }
-            else {
-              console.log("207", res.data?.message)
-            }
 
           })
           .catch((err) => {
-            console.log("212", err)
+           
           })
 
       }
 
     }
-    else {
-      console.log("usernotFound")
-    }
   }
 
   const showModalDelete = (items) => {
-    console.log("items-", items?._id)
     setscandata(items)
     setTimeout(
       () => {
@@ -307,7 +253,6 @@ const ScanHistory = ({ navigation }) => {
 
   }
   const onscanClickScanDetail = (items) => {
-    console.log("items-", items)
 
     let Url = items?.url;
     let SID = items?._id;
@@ -317,7 +262,6 @@ const ScanHistory = ({ navigation }) => {
   }
 
   const showModalEdit = (items) => {
-    console.log("itemsEdit-", items?._id)
     setscandata(items)
     setHistroyname(items?.historyName)
     setTimeout(
@@ -333,7 +277,6 @@ const ScanHistory = ({ navigation }) => {
     seteditvisible(false)
   }
   const onchangedhistroyname = (e) => {
-    // console.log("e=", e.nativeEvent.text)
     setHistroynameError('')
     setHistroyname(e.nativeEvent.text)
   }
@@ -344,45 +287,21 @@ const ScanHistory = ({ navigation }) => {
     setdeletevisible(false)
   }
 
-
-  // console.log("SelectedElement", SelectedElement.length)
   const selectedElement = (item) => {
     let CategoryIds = [...SelectedElement]
     let selectedElementurlandid = [...SelectedElementurlandid]
     let test = CategoryIds.includes(item?._id);
-    console.log("test314=>", test)
     if (test === false) {
       CategoryIds.push(item?._id)
       selectedElementurlandid.push(item)
     }
     else {
-      console.log("item?._id=>", item?._id)
-      // CategoryIds.pop(item?._id)
       CategoryIds = CategoryIds.filter(x => x !== item?._id)
       selectedElementurlandid.pop(item)
     }
     setSelectedElement(CategoryIds)
     setSelectedElementurlandid(selectedElementurlandid)
-    // return Promise.resolve();
-
-    // let AllProductData = [...ProductData]
-    // if (AllProductData.length > 0) {
-    //   AllProductData.map((items, i) => {
-    //     items.qrCodeScanHistoryList.map((itemobj) => {
-    //       if (item._id === itemobj._id) {
-    //         if (itemobj.isDeleted === true) {
-    //           CategoryIds.pop(itemobj);
-    //           itemobj.isDeleted = false;
-    //         } else {
-    //           CategoryIds.push(itemobj);
-    //           itemobj.isDeleted = true;
-    //         }
-    //       }
-    //     })
-    //   })
-    //   setSelectedElement(CategoryIds)
-    //   setProductData(AllProductData)
-    // }
+ 
   }
   return (
     <SafeAreaView style={MainStyle.safeAreaView}>

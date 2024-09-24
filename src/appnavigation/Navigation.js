@@ -114,7 +114,6 @@ const Alldrawerscreen = ({ navigation, route }) => {
     state => state.userReducer,
   );
   const NotificationFire = route.params?.NotificationFire
-  // console.log("openFirstPage=>hellloooooo", openFirstPage)
   React.useEffect(() => {
     CheckToken();
     navigation.addListener('beforeRemove', e => {

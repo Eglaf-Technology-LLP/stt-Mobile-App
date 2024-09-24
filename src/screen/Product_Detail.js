@@ -59,7 +59,6 @@ const Product_Detail = ({ navigation, route }) => {
   const [SID, setSID] = useState(route.params?.SID);
   const [isMobileApp, setisMobileApp] = useState(route.params?.isMobileApp)
   const Url = (route.params?.url);
-  console.log("Url==>", Url);
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const [isRefresh, SetIsRefresh] = useState(false)
   const [iscertificate, setcertificate] = useState(false);
@@ -135,20 +134,14 @@ const Product_Detail = ({ navigation, route }) => {
   };
 
   const toggleHandler = (index) => {
-    console.log("indexitem", index)
     let ProductDetailsnew = [...aarticleProductSegment];
     if (ProductDetailsnew !== null) {
       ProductDetailsnew.map((item) => {
-        console.log("148", item?._id);
-        console.log("149", index._id);
         if (item._id === index._id) {
-          console.log("151", item.isDeleted);
           if (item.isDeleted === false) {
             item.isDeleted = true;
-            console.log("153");
           }
           else {
-            console.log("156");
             item.isDeleted = false;
           }
         }
@@ -218,7 +211,6 @@ const Product_Detail = ({ navigation, route }) => {
   }, []);
 
   const toggleqrdownloadmodal = () => {
-    console.log("click")
     setTimeout(
       () => {
         setqrdownloadmodal(!qrdownloadmodal);
@@ -269,7 +261,6 @@ const Product_Detail = ({ navigation, route }) => {
   }
 
   const OpenFullImage = (img, index) => {
-    console.log("img======>", img)
     let Images = []
     if (img !== null) {
       for (let index = 0; index < img.length; index++) {
@@ -332,7 +323,6 @@ const Product_Detail = ({ navigation, route }) => {
   }
 
   const GotoSaveProduct = (ProductDetail) => {
-    console.log("ProductDetail 306=>", ProductDetail)
     let ScanURL = Url
     navigation.push('AddNew', { ProductDetail, SID, ScanURL });
   }
@@ -431,14 +421,11 @@ const Product_Detail = ({ navigation, route }) => {
             }
             if (res.data.relatedproduct.length > 0) {
               let relatedProduct = res.data.relatedproduct
-              console.log("RelatedProductobj", relatedProduct)
-              console.log("Pravejsfdshgbfjgh=>", ProductIDObj)
               let final = relatedProduct.filter(x => x.relatedproductID !== ProductIDObj)
               setRelatedProduct(final)
             }
           })
           .catch((err) => {
-            console.log("error=>500", err)
             setViewLoading(false);
             SetIsRefresh(false)
           })
@@ -578,7 +565,6 @@ const Product_Detail = ({ navigation, route }) => {
       });
 
     } catch (error) {
-      console.log("error=", error)
     }
 
   }
@@ -625,7 +611,6 @@ const Product_Detail = ({ navigation, route }) => {
   };
 
   const selectvariant = (event) => {
-    console.log("EventValue===>", event)
     if (event.value !== "0") {
       setselectCombinationID(event.value)
       let variantvaluemapping = ProductDetails?.attributeValueMappingList.filter(x => x._id === event.value)[0];
@@ -634,7 +619,6 @@ const Product_Detail = ({ navigation, route }) => {
         let variant = {
           "filePath": variantvaluemapping?.attributeImagePath ? variantvaluemapping?.attributeImagePath : null
         }
-        console.log("variantFilePath===>", variant)
         temp.push(variant)
         setregullerPrice(variantvaluemapping?.price ? variantvaluemapping?.price : null)
         setsellPrice(0)
@@ -663,7 +647,6 @@ const Product_Detail = ({ navigation, route }) => {
 
   const VideoUrlEntry = (item) => {
     let temp = item
-    console.log("temp=>", temp)
     setVideoUrl(item)
   }
 

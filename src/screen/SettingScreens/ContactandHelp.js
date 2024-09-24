@@ -40,7 +40,6 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view
 
 const ContactandHelp = ({ navigation }) => {
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
-  // console.log("kjxkjgxlcvb=>", auth0Tokeninfo)
   const [viewLoading, setViewLoading] = useState(false);
   const [visible, setVisible] = useState(false);
   const [isRefresh, SetIsRefresh] = useState(false)
@@ -161,22 +160,6 @@ const ContactandHelp = ({ navigation }) => {
   }
   const CreateContactAndHelp = () => {
     if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
-      // setViewLoading(true)
-      // console.log("user?.id=>", user?.id)
-      // let temp = []
-      // if (HelpImage.length > 0) {
-      // HelpImage?.forEach((item, i) => {
-      //   if (item.data !== null && item.data !== undefined && item.data !== "") {
-      //     let tep = {
-      //       'path': item.path,
-      //       'sourceURL': item.path,
-      //       'data': item.data,
-      //       'size ': item?.size
-      //     }
-      //     temp.push(tep)
-      //   }
-      // })
-      // setViewLoading(true)
       let Retable = true;
       if (email?.trim()?.length > 0) {
         if (!(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(email))) {
@@ -199,18 +182,12 @@ const ContactandHelp = ({ navigation }) => {
           "email": email,
           "subject": subject,
           "body": comment,
-          // 'TargetID': user?.id,
-          // 'TargerType': 'articleimage',
-          // 'attachFileList': temp,
-          // 'FilePathList': temp1
+        
         }
-        console.log("ContactHelpModel===>", ContactHelpModel)
+      
         contactAndHelp(user?.id, ContactHelpModel, auth0Tokeninfo?.accessToken)
           .then((res) => {
-            console.log("res?.data=>45", res?.data)
             if (res?.data?.responseType === "Success") {
-              // backButtonClick()
-              // ToastAndroid.show("Send by email successfully", ToastAndroid.LONG);
               "ios" === Platform.OS ? Toast.show('Send by email successfully', Toast.LONG) : ToastAndroid.show('Send by email successfully', ToastAndroid.LONG);
               setSendMessageSuccess(true)
             }
@@ -219,7 +196,6 @@ const ContactandHelp = ({ navigation }) => {
             }
           })
           .catch((err) => {
-            console.log("Error=>", err)
             setViewLoading(false)
           })
       }
@@ -321,7 +297,6 @@ const ContactandHelp = ({ navigation }) => {
                       }}>
                       {
                         HelpImage.map((item, i) => (
-                          // console.log("item=>34", item),
                           <View style={styles.docslide1} key={i}>
                             <Ripple rippleContainerBorderRadius={100} onPress={() => { RemoveHelpImage(i) }} style={styles.docslide1deletebtn}>
                               <FontAwesome name="trash" size={20} color={Color.red} />

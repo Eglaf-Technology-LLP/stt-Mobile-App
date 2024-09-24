@@ -375,7 +375,6 @@ const AddNew = ({ route }) => {
             const result = [];
             setDataPress('image', images);
         }).catch(error => {
-            console.log("error:-", error)
         });
     };
 
@@ -480,7 +479,6 @@ const AddNew = ({ route }) => {
     }
 
     const OnchangStuffPrice = (e) => {
-        console.log("e=395", e)
         if (e) {
             setStuffPrice(e);
         }
@@ -520,7 +518,6 @@ const AddNew = ({ route }) => {
             let temp = []
             let temp1 = []
             StuffFileUploadImage?.forEach((item, i) => {
-                console.log("")
                 if (item.data !== null && item?.data !== undefined && item.data !== "") {
                     let tep = {
                         'path': item.path,
@@ -600,7 +597,6 @@ const AddNew = ({ route }) => {
                     setViewLoading(false)
                 })
                 .catch((err) => {
-                    console.log("fileUploadError===>", err)
                     setViewLoading(false)
                     backButtonClick()
                 })
@@ -692,14 +688,12 @@ const AddNew = ({ route }) => {
                     .then((res) => {
                     })
                     .catch((err) => {
-                        console.log("ScanHistory errro=>", err)
                     })
             }
         }
     }
 
     const Submit = () => {
-        console.log("Url====>fds", Url)
         let retval = true;
         if (StuffName === null || StuffName === undefined || StuffName === "") {
             setStuffNameError('Please Enter Your Name')
@@ -722,7 +716,6 @@ const AddNew = ({ route }) => {
                 setViewLoading(true)
                 checkArticleProductSavingCount(user?.id, auth0Tokeninfo?.accessToken)
                     .then((PackageResponce) => {
-                        console.log("PackageResponce", PackageResponce?.data)
                         if (PackageResponce?.data === true) {
                             var Articlemodel = {
                                 "UserCompanyID": user?.id,
@@ -750,7 +743,6 @@ const AddNew = ({ route }) => {
                                 "ArticleServerDateTime": new Date(ServerTime),
                                 "IsNotificationFire": toggleCheckBox
                             }
-                            console.log("Articlemodel=>", Articlemodel)
                             articleProductcreate(Articlemodel, user?.id, auth0Tokeninfo?.accessToken)
                                 .then((res) => {
                                     if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
@@ -766,7 +758,6 @@ const AddNew = ({ route }) => {
                                 })
                                 .catch((err) => {
                                     setViewLoading(false);
-                                    console.log("PraveenError=>", err)
                                 })
                         }
                         else {
@@ -776,7 +767,6 @@ const AddNew = ({ route }) => {
                     })
                     .catch((err) => {
                         setViewLoading(false);
-                        console.log("My Stuff=>", err)
                     })
             }
         }
@@ -1152,7 +1142,6 @@ const AddNew = ({ route }) => {
                                                             onFocus={() => setIsFocus(true)}
                                                             onBlur={() => setIsFocus(false)}
                                                             onChange={item => {
-                                                                console.log("valueitem=>", item)
                                                                 setStuffCurrencyIDError('')
                                                                 setStuffCurrencyID(item.value);
                                                                 setIsFocus(false);
@@ -1274,7 +1263,6 @@ const AddNew = ({ route }) => {
                                                 onFocus={() => setIsFocus(true)}
                                                 onBlur={() => setIsFocus(false)}
                                                 onChange={item => {
-                                                    console.log("valueitem=>", item)
                                                     setWarentyExpairyID(item.value);
                                                     setIsFocus(false);
                                                     setWarentyExpairyIDError('')

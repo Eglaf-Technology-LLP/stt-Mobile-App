@@ -124,7 +124,6 @@ const InAppRegistration = ({ route }) => {
             return;
         }
         if (isvalid) {
-            console.log("isvalid")
             CreateRegistration()
         }
 
@@ -144,14 +143,8 @@ const InAppRegistration = ({ route }) => {
             "dob": DOBFinal
 
         };
-        console.log("registrationModel ->", JSON.stringify(registrationModel))
         registrationapp(JSON.stringify(registrationModel))
             .then((res) => {
-                console.log("registrationRes=>", res.data)
-                // if (res?.data?.id !== null && res?.data?.id !== undefined && res?.data?.id !== "") {
-                //     mapDispatchToProps({ user: res.data })
-                //     GotoHome()
-                // }
                 if (res.data?.responseType === "Error") {
                     Alert.alert(res.data?.message)
                 }
@@ -162,10 +155,6 @@ const InAppRegistration = ({ route }) => {
 
             })
             .catch((err) => {
-                // if (err?.data?.status === 404) {
-                //     Alert.alert('Your Email And Password Incorrect');
-                // }
-                console.log("171=>", err)
                 Alert.alert('Error' + "please contact administrator");
             })
 

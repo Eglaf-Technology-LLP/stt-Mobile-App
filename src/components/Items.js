@@ -251,7 +251,6 @@ export const MyWalletitem = props => {
 export const Subcategory = props => {
   const { item, SubCategoryOnPress, SubCategoryOnPress1 } = props;
   const [hidePass, setHidePass] = useState(item.isDeleted);
-  console.log("PandiItem=>", item)
 
   return (
     <View>

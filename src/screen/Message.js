@@ -95,21 +95,12 @@ const Message = ({ route }) => {
     } = usePopover();
     useEffect(() => {
         Getchatlistbyroomid();
-        console.log("roomId", roomId)
-        console.log("targetID", targetID)
+      
         const unsubscribe = navigation.addListener('focus', () => {
             Getchatlistbyroomid();
-            // setintervalobj(interval)
-            // const interval1 = setInterval(() => {
-            //     Getchatlistbyroomid();
-            //     isReadMessege(user?.id, roomId, auth0Tokeninfo?.accessToken)
-            //         .then((res) => {
-            //         })
-            //         .catch((err) => { })
-            // }, 1000);
-            // setintervalobj(interval1)
+        
         });
-        // return () => clearInterval(interval);
+       
         return unsubscribe();
     }, [])
     const toggleModal = () => {
@@ -122,14 +113,11 @@ const Message = ({ route }) => {
 
     };
     const GetProductDetlis = (ProductIDObj) => {
-        console.log("ProductIDObj", ProductIDObj)
         if (ProductIDObj != null && ProductIDObj != "" && ProductIDObj != "undefined") {
             setViewLoading(true);
             if (user !== null && user !== "" && user !== undefined) {
-                console.log("user=>", user?.id)
                 getMystuffByID(user?.id, ProductIDObj, auth0Tokeninfo?.accessToken)
                     .then((res) => {
-                        console.log("resStuffDetalis=>", res.data)
                         setProductDetails(res.data)
                         closePopover();
                         toggleModal()
@@ -200,17 +188,14 @@ const Message = ({ route }) => {
                 "isDeleted": false,
                 "roomID": roomId,
             }
-            console.log("chatmodel ->", JSON.stringify(chatmodel))
             createchat(user?.id, JSON.stringify(chatmodel), auth0Tokeninfo?.accessToken)
                 .then((res) => {
                     setdescription('');
                     setViewLoading(false)
-                    console.log("chates=>", res.data)
                     Getchatlistbyroomid();
 
                 })
                 .catch((err) => {
-                    console.log("100=>", err)
                     setViewLoading(false)
                     // Alert.alert('Error' + "please contact administrator");
                 })
@@ -225,7 +210,6 @@ const Message = ({ route }) => {
             // setViewLoading(true);
             await clearChat(user?.id, roomID, auth0Tokeninfo?.accessToken)
                 .then((res) => {
-                    console.log("resProductchatDelete", res.data)
                     if (responseType === "Success") {
                         Getchatlistbyroomid();
                     }

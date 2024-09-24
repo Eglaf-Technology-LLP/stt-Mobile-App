@@ -20,8 +20,6 @@ export const createchat = async (userID, body, Token) => {
 }
 export const getallchatlist = async (userID, Token) => {
     var url = baseURL + Getallproductbychat;
-    console.log("chatToken = ", Token)
-    console.log("userid =>", userID)
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -55,7 +53,6 @@ export const updateQrCodeScanhistory = async (userID, body, SID, Token) => {
 
 export const getroomid = async (FuserID, TuserID, targetId, targetType, roomId, Token, mapId) => {
     var url = baseURL + Getroomid + FuserID + "&toUserCompanyId=" + TuserID + "&targetId=" + targetId + "&targetType=" + targetType + "&roomId=" + roomId + "&qrCodeId=" + mapId;
-    console.log("userid =>", url)
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -73,8 +70,7 @@ export const getroomid = async (FuserID, TuserID, targetId, targetType, roomId, 
 
 export const getallchatmessage = async (userID, roomid, Token) => {
     var url = baseURL + Getallchatmessage + roomid;
-    // console.log("chatToken = ", Token)
-    // console.log("userid =>", userID)
+  
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -123,8 +119,6 @@ export const clearChat = async (userID, roomID, Token) => {
 }
 export const isReadMessege = async (userID, roomid, Token) => {
     var url = baseURL + IsReadMessege + roomid;
-    // console.log("chatTokenUrl = ", url)
-    // console.log("chatTokenRoomid = ", roomid)
     const config = {
         headers: {
             'Content-Type': 'application/json',
@@ -141,7 +135,6 @@ export const isReadMessege = async (userID, roomid, Token) => {
 }
 export const isReadMessegeCount = async (userID, Token) => {
     var url = baseURL + IsReadMessegeCount;
-    // console.log("chatTokenUrl = ", url)
     const config = {
         headers: {
             'Content-Type': 'application/json',

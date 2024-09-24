@@ -50,7 +50,6 @@ const PersonalScan_Details = ({ route }) => {
     const navigation = useNavigation();
     const PersonalDetails = route.params.PersonalScanData;
     const [contacts, setContacts] = useState([]);
-    console.log("PersonalDetails=>", PersonalDetails)
     const backButtonClick = () => {
         navigation.goBack();
     };

@@ -63,7 +63,7 @@ export const VideoPlayerModal = props => {
   const onEnd = () => { setPlayerState(PLAYER_STATES.ENDED); setPaused(!paused) };
   const onSeeking = (currentVideoTime) => setCurrentTime(currentVideoTime);
   //Video Player Section End"
-  // console.log("isYoutubleLink", isYoutubleLink)
+  
   const onFullScreen = () => {
     if (!isFullScreen) {
       Orientation.lockToLandscape();

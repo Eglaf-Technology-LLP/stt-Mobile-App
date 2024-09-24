@@ -28,7 +28,6 @@ import { Height } from '../components/Height';
 
 const DataSecurity = ({ route, navigation }) => {
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
-  console.log("kjxkjgxlcvb=>", auth0Tokeninfo)
   const [viewLoading, setViewLoading] = useState(false);
   const [isRefresh, SetIsRefresh] = useState(false)
   const [DataSequrityDetail, setDataSequrityDetail] = useState('');
@@ -52,7 +51,6 @@ const DataSecurity = ({ route, navigation }) => {
       setViewLoading(true);
       getDataSequrity(user?.id, 'DataSecurity', auth0Tokeninfo?.accessToken)
         .then((res) => {
-          console.log("Aboutus=>", res?.data)
           setDataSequrityDetail(res?.data);
           SetIsRefresh(false)
           setViewLoading(false);
@@ -61,7 +59,6 @@ const DataSecurity = ({ route, navigation }) => {
           setViewLoading(false);
           SetIsRefresh(false)
           setDataSequrityDetail('');
-          console.log("Aboutus=>", err.data)
         })
     }
 

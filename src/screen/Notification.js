@@ -7,7 +7,6 @@ import { useNavigation } from '@react-navigation/native';
 import { PermissionsAndroid } from "react-native";
 
 const Notification = () => {
-    console.log("PraveenUpajhdsjdfn")
     const [token, setToken] = useState("");
     const navigation = useNavigation();
     const setupCloudMessaging = async () => {
@@ -23,17 +22,14 @@ const Notification = () => {
             .getInitialNotification()
             .then((remoteMessage) => {
                 if (remoteMessage) {
-                    console.log("remoteNotification1gfdg123", remoteMessage);
                     navigation.push('SideDrower', { ProductID: remoteMessage?.data?.productId, NotificationFire: 'NotificationFire' });
                 }
                 else {
-                    console.log("remoteNotification1gfdg", remoteMessage);
                     navigation.push('SplashScreen');
                 }
             });
 
         if (token !== (await messaging().getToken())) {
-            console.log("token ===>", await messaging().getToken());
             setToken(await messaging().getToken());
             await AsyncStorage.setItem("FCMToken", await messaging().getToken());
             NotificationManager().configure();
@@ -70,12 +66,7 @@ const Notification = () => {
         );
         return unsubscribe;
     }, []);
-    // PushNotification.checkPermissions((item) => {
-    //     console.log("dfjgsdjgfndfgd", item)
-    //     if (item?.alert == false) {
-    //         PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS
-    //     }
-    // })
+   
 };
 
 export default Notification;

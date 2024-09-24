@@ -1,151 +1,26 @@
 {
   "project_info": {
-    "project_number": "31942431470",
-    "project_id": "stt-mobile-app-68b13",
-    "storage_bucket": "stt-mobile-app-68b13.appspot.com"
+    "project_number": "692432118005",
+    "project_id": "scan-to-tell-dp",
+    "storage_bucket": "scan-to-tell-dp.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:31942431470:android:df2bfda4e2c82ae108d9ff",
-        "android_client_info": {
-          "package_name": "com.scantotell.stt"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "31942431470-h712ib6dkuegem052d6aeme7sp9c6b6f.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyBl0bHYziNgVpn2O6vRMWXVTI-Io9oDDSc"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "31942431470-h712ib6dkuegem052d6aeme7sp9c6b6f.apps.googleusercontent.com",
-              "client_type": 3
-            },
-            {
-              "client_id": "31942431470-2objl1vdphbf3bckp2tmg7l952m2jqg8.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "org.stt.scantotell"
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:31942431470:android:c62bc50d096d5ba508d9ff",
-        "android_client_info": {
-          "package_name": "com.scantotell.sttv1"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "31942431470-h712ib6dkuegem052d6aeme7sp9c6b6f.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyBl0bHYziNgVpn2O6vRMWXVTI-Io9oDDSc"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "31942431470-h712ib6dkuegem052d6aeme7sp9c6b6f.apps.googleusercontent.com",
-              "client_type": 3
-            },
-            {
-              "client_id": "31942431470-2objl1vdphbf3bckp2tmg7l952m2jqg8.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "org.stt.scantotell"
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:31942431470:android:327d774575feece108d9ff",
+        "mobilesdk_app_id": "1:692432118005:android:deb7742fb37056164925bc",
         "android_client_info": {
           "package_name": "com.scantotellv1.stt"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "31942431470-h712ib6dkuegem052d6aeme7sp9c6b6f.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyBl0bHYziNgVpn2O6vRMWXVTI-Io9oDDSc"
+          "current_key": "AIzaSyBVKL9m4ZIlEqb--WdjGVfDjCBZ0H3Fqpk"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "31942431470-h712ib6dkuegem052d6aeme7sp9c6b6f.apps.googleusercontent.com",
-              "client_type": 3
-            },
-            {
-              "client_id": "31942431470-2objl1vdphbf3bckp2tmg7l952m2jqg8.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "org.stt.scantotell"
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:31942431470:android:0fdceb6fc761555908d9ff",
-        "android_client_info": {
-          "package_name": "com.stt"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "31942431470-h712ib6dkuegem052d6aeme7sp9c6b6f.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyBl0bHYziNgVpn2O6vRMWXVTI-Io9oDDSc"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "31942431470-h712ib6dkuegem052d6aeme7sp9c6b6f.apps.googleusercontent.com",
-              "client_type": 3
-            },
-            {
-              "client_id": "31942431470-2objl1vdphbf3bckp2tmg7l952m2jqg8.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "org.stt.scantotell"
-              }
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       }
     }

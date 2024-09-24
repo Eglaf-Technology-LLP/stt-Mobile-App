@@ -30,6 +30,7 @@ const app = () => {
   const getFCMToken = async () => {
     try {
       const token = await messaging().getToken();
+      console.log('token===>', token)
       await AsyncStorage.setItem("FCMToken", token);
     } catch (error) {
       console.log(error);
@@ -39,6 +40,7 @@ const app = () => {
   useEffect(() => {
     const GetFcm = async () => {
       let FCMToken = await AsyncStorage.getItem("FCMToken");
+      console.log('FCMToken===>', FCMToken)
       if (FCMToken === null || FCMToken === "" || FCMToken === undefined) {
         getFCMToken();
       }
@@ -63,7 +65,7 @@ const app = () => {
         console.warn('An error occurred', err);
       });
   }, [])
-  const handleUrl = (url:any) => {
+  const handleUrl = (url: any) => {
     // do something, navigate in your router 
   }
   return (
@@ -76,7 +78,7 @@ const app = () => {
       <Provider store={store}>
         <PersistGate persistor={persistor}>
           <DataProvider>
-            <Navigation/>
+            <Navigation />
           </DataProvider>
         </PersistGate>
       </Provider>

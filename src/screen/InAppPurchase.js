@@ -251,7 +251,6 @@ const InAppPurchase = () => {
                     }
                 }
             } catch (error) {
-                console.log("error", error);
             }
         }
     };
@@ -275,123 +274,13 @@ const InAppPurchase = () => {
         //   return 'N/A';
         // }
     };
-    // console.log("purchaseHistory===>", purchaseHistory);
+   
     return (
         <SafeAreaView>
             <Loader
                 visible={viewLoading || PackageDetailViewLoading || CencelViewLoading}
             />
             <ScrollView>
-                {/* <View style={{ padding: 10 }}>
-                    <Text
-                        style={{
-                            fontSize: 28,
-                            textAlign: "center",
-                            paddingBottom: 15,
-                            color: "black",
-                            fontWeight: "bold",
-                        }}
-                    >
-                        Subscribe
-                    </Text>
-                    <Text style={styles.listItem}>
-                        Subscribe to some cool stuff today.
-                    </Text>
-                    <Text
-                        style={
-                            (styles.listItem,
-                            {
-                                fontWeight: "500",
-                                textAlign: "center",
-                                marginTop: 10,
-                                fontSize: 18,
-                            })
-                        }
-                    >
-                        Choose your membership plan.
-                    </Text>
-                    <View style={{ marginTop: 10 }}>
-                        {subscriptions.map((subscription, index) => {
-                            const owned = purchaseHistory.find(
-                                (s) => s?.productId === subscription.productId,
-                            );
-                            console.log("subscriptions", subscription?.productId);
-                            return (
-                                <View style={styles.box} key={index}>
-                                    {subscription?.introductoryPriceSubscriptionPeriodIOS && (
-                                        <>
-                                            <Text style={styles.specialTag}>SPECIAL OFFER</Text>
-                                        </>
-                                    )}
-                                    <View
-                                        style={{
-                                            flex: 1,
-                                            flexDirection: "row",
-                                            justifyContent: "space-between",
-                                            marginTop: 10,
-                                        }}
-                                    >
-                                        <Text
-                                            style={{
-                                                paddingBottom: 10,
-                                                fontWeight: "bold",
-                                                fontSize: 18,
-                                                textTransform: "uppercase",
-                                            }}
-                                        >
-                                            {subscription?.title}
-                                        </Text>
-                                        <Text
-                                            style={{
-                                                paddingBottom: 20,
-                                                fontWeight: "bold",
-                                                fontSize: 18,
-                                            }}
-                                        >
-                                            {subscription?.localizedPrice}
-                                        </Text>
-                                    </View>
-                                    {subscription?.introductoryPriceSubscriptionPeriodIOS && (
-                                        <Text>
-                                            Free for {subscription?.introductoryPriceNumberOfPeriodsIOS}{" "}
-                                            {subscription?.introductoryPriceSubscriptionPeriodIOS}
-                                        </Text>
-                                    )}
-                                    <Text style={{ paddingBottom: 20 }}>
-                                        {subscription?.description}
-                                    </Text>
-                                    {owned && (
-                                        <Text style={{ textAlign: "center", marginBottom: 10 }}>
-                                            You are Subscribed to this plan!
-                                        </Text>
-                                    )}
-                                    {owned && (
-                                        <TouchableOpacity
-                                            style={[styles.button, { backgroundColor: "#0071bc" }]}
-                                            onPress={() => {
-                                                navigation.navigate("Home");
-                                            }}
-                                        >
-                                            <Text style={styles.buttonText}>Continue to App</Text>
-                                        </TouchableOpacity>
-                                    )}
-                                    {viewLoading && <ActivityIndicator size="large" />}
-                                    {!viewLoading && !owned && isIos && (
-                                        <TouchableOpacity
-                                            style={styles.button}
-                                            onPress={() => {
-                                                setViewLoading(true);
-                                                handleBuySubscription(subscription.productId);
-                                            }}
-                                        >
-                                            <Text style={styles.buttonText}>Subscribe</Text>
-                                        </TouchableOpacity>
-                                    )}
-                                </View>
-                            );
-                        })}
-                    </View>
-                </View> */}
                 <View style={styles.contantcontainer}>
                     <View style={styles.mainoplancontainer}>
                         <View style={styles.planeleftcontainet}>

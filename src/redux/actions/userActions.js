@@ -1,7 +1,6 @@
 //data return
 export const mapStateToProps = (state) => {
     let store = state.userReducer;
-    console.log("RP==>",store)
     return {
         user: store.user,
         isSurvey: store.isSurvey,
@@ -14,7 +13,6 @@ export const mapStateToProps = (state) => {
 };
 //data set
 export const mapDispatchToProps = (dispatch) => {
-    console.log("dispatch==>",dispatch)
     return {
         updateRedux: (obj) => {
             dispatch({ type: 'update_redux', payload: obj })

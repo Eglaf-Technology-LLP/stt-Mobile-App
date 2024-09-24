@@ -42,7 +42,6 @@ export const ScanHistoryItem = props => {
 
     const navigation = useNavigation();
     const { item, onPressdelete, onscanClick, onPressedit, onPressShare, selectedelement, SelectedElement } = props;
-    console.log("SELECTED eLEMEN=>", SelectedElement)
 
     const {
         openPopover,
@@ -233,7 +232,6 @@ export const sendEmail = async (to, subject, body, options = {}) => {
     if (query.length) {
         url += `?${query}`;
     }
-    console.log("`?${query}`=>", url)
     // check if we can use this link
     // const canOpen = await Linking.canOpenURL(url);
 

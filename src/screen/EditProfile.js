@@ -52,7 +52,6 @@ const EditProfile = ({ route, navigation }) => {
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const dispatch = useDispatch();
   const [visible, setVisible] = useState(false);
-  console.log("user?.profilePicture", user?.profilePicture)
   const [ProfileImage, setProfileImage] = useState(user?.profilePicture);
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
   const [value, setValue] = useState(user?.gender);
@@ -130,7 +129,6 @@ const EditProfile = ({ route, navigation }) => {
     console.log('final', Datefinal)
   };
   const EditUserProfile = () => {
-    console.log("364")
     let retval = true;
     if (ProfilefName === null || ProfilefName === undefined || ProfilefName === "") {
       setProfilefNameError('Please Enter Your First Name')
@@ -158,11 +156,9 @@ const EditProfile = ({ route, navigation }) => {
           'UUID': '123',
           "isPublishedLogo": true,
         }
-        console.log("407=>", EditProfileModel)
       }
       updateUserDetails(user?.id, EditProfileModel, user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
-          console.log("updatemy res.data", res.data)
           if (res.data?._id !== null && res.data?._id !== undefined && res.data?._id !== '') {
             setViewLoading(false)
             fileUploadLablePost(res.data?._id)
@@ -192,7 +188,6 @@ const EditProfile = ({ route, navigation }) => {
       // this.bs.current.snapTo(1);
     }).catch(error => {
       setVisible(false)
-      console.log("error:-", error)
     });
   };
   const choosePhotoFromLibrary = () => {
@@ -207,7 +202,6 @@ const EditProfile = ({ route, navigation }) => {
       setVisible(false)
     }).catch(error => {
       setVisible(false)
-      console.log("error:-", error)
     });
   };
   const fileUploadLablePost = (LabelIDObj) => {
@@ -248,7 +242,6 @@ const EditProfile = ({ route, navigation }) => {
     setUserDetails('');
     if (user !== null && user !== "" && user !== undefined) {
       setViewLoading(true);
-      console.log("user=>", user?.id)
       getUserDetail(user?.id, user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
           SetIsRefresh(false)
@@ -262,7 +255,6 @@ const EditProfile = ({ route, navigation }) => {
           setViewLoading(false);
           SetIsRefresh(false)
           setUserDetails('');
-          console.log("My Stuff=>", err)
         })
     }
   }

@@ -67,7 +67,6 @@ export const updatePushNotification = async (userID,isPushNotification, Token) =
 }
 export const updateIsScanURL = async (userID, isScanUrl, Token) => {
     var url = baseURL + UpdateIsScanURL + userID + '&isScanUrl=' + isScanUrl;
-    console.log("updateIsScanURL=>",Token)
     const config = {
         headers: {
             'Content-Type': 'application/json',

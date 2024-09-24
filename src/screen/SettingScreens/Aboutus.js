@@ -26,11 +26,9 @@ import { Height } from '../../components/Height';
 
 const Aboutus = ({ navigation }) => {
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
-  console.log("kjxkjgxlcvb=>", auth0Tokeninfo)
   const [viewLoading, setViewLoading] = useState(false);
   const [isRefresh, SetIsRefresh] = useState(false)
   const [AbouUsData, setAbouUsData] = useState('');
-  // console.log("kjxkjgxlcvb=>",AbouUsData?.fullDescription)
   const backButtonClick = () => {
     navigation.goBack()
   }
@@ -59,7 +57,6 @@ const Aboutus = ({ navigation }) => {
           setViewLoading(false);
           SetIsRefresh(false)
           setAbouUsData('');
-          console.log("Aboutus=>", err.data)
         })
     }
 

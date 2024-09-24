@@ -124,7 +124,6 @@ const MyWishList = ({ }) => {
         if (user !== null && user !== "" && user !== undefined) {
             setViewLoading(true);
             let searchString = "";
-            console.log("user=>", user?.id)
             getallwishlist(user?.id, '', auth0Tokeninfo?.accessToken,)
                 .then((res) => {
                     SetIsRefresh(false)
@@ -149,23 +148,19 @@ const MyWishList = ({ }) => {
 
     const MyWishlistRemoved = (ItemObj) => {
         try {
-            console.log("ItemObj =", ItemObj)
             if (ItemObj != null) {
                 if (user !== null && user !== "" && user !== undefined) {
-                    console.log("user=>", user?.id)
                     let wishlistmodel = {
                         "_id": ItemObj._id,
                         "UserCompanyID": user?.id,
                         "IsMyWishList": ItemObj?.isMyWishList === false ? true : false
                     }
-                    console.log("wishlistmodel =", wishlistmodel)
                     Alert.alert(
                         "Remove " + ' ' + ItemObj?.articleName + 'To Wishlist',
                         "Are You Sure remove " + ' ' + ItemObj?.articleName + 'To Wishlist',
                         [
                             {
                                 text: "Cancel",
-                                onPress: () => console.log("Cancel Pressed"),
                                 style: "cancel"
                             },
                             {
@@ -173,7 +168,6 @@ const MyWishList = ({ }) => {
                                     setViewLoading(true),
                                         myWishlistRemoved(user?.id, wishlistmodel, ItemObj._id, auth0Tokeninfo?.accessToken)
                                             .then((res) => {
-                                                console.log("updatemy res.data", res.data)
                                                 if (res.data?.responseType === "Success") {
                                                     GetProductList();
                                                     setSnackbarMessage("update wishlist");
@@ -244,13 +238,11 @@ const MyWishList = ({ }) => {
                         //     }
                         let ProductDataobj = [...ProductListTemp]
                         const results = ProductDataobj.filter((user) => {
-                            console.log("user=>", user)
                             return user.articleName.toLowerCase().startsWith(text.toLowerCase());
                         });
                         setProductList(results)
                         return;
                     } else {
-                        console.log("text", text)
                         let ProductDataobj = [...ProductListTemp]
                         setProductList(ProductDataobj)
                         return;

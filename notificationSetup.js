@@ -22,7 +22,6 @@ const NotificationSetup = () => {
       .getInitialNotification()
       .then((remoteMessage) => {
         if (remoteMessage) {
-          console.log("remoteNotification1", remoteMessage);
           // navigation.push('Mystuff_Detail', { ProductID: remoteMessage?.data?.productId });
 
           // NotificationManager().showNotification(
@@ -36,7 +35,6 @@ const NotificationSetup = () => {
       });
 
     if (token !== (await messaging().getToken())) {
-      console.log("token ===>", await messaging().getToken());
       setToken(await messaging().getToken());
       await AsyncStorage.setItem("FCMToken", await messaging().getToken());
       NotificationManager().configure();

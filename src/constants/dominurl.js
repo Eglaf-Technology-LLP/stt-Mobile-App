@@ -12,7 +12,6 @@ export const DataProvider = ({ children }) => {
         const loadData = async () => {
             try {
                 const result = await getDominUrl();
-                console.log("result==>", result.data)
                 if (result?.data?.domainName) {
                     setData(result.data.domainName);
                 }

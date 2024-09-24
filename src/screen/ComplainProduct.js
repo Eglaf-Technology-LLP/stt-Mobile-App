@@ -29,7 +29,6 @@ import { Platform } from 'react-native';
 const ComplainProduct = ({ route, navigation }) => {
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const { ProductDetails, Url } = route?.params
-  console.log("UrlComplaint text=>", Url)
   const [viewLoading, setViewLoading] = useState(false);
   const [description, setdescription] = useState('')
   const [descriptionError, setdescriptionError] = useState('')
@@ -93,7 +92,6 @@ const ComplainProduct = ({ route, navigation }) => {
           }
         })
         .catch((err) => {
-          console.log("res", err)
           setViewLoading(false);
           setroominfo(null)
         })
@@ -127,16 +125,13 @@ const ComplainProduct = ({ route, navigation }) => {
         "isDeleted": false,
         "roomID": roominfo,
       }
-      console.log("complainmodel ->", JSON.stringify(complainmodel))
       createchat(user?.id, JSON.stringify(complainmodel), auth0Tokeninfo?.accessToken)
         .then((res) => {
           setViewLoading(false)
-          console.log("chates=>", res.data)
           Alert.alert("Your messsge has been send")
           navigation.goBack()
         })
         .catch((err) => {
-          console.log("100=>", err)
           setViewLoading(false)
           Alert.alert('Error' + "please contact administrator");
         })

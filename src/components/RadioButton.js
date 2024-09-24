@@ -1,9 +1,6 @@
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 const RadioButton = ({ onPress, selected, children, value, Index }) => {
-    console.log("selected==>", selected)
-    console.log("value==>", value)
-    console.log("children==>", children)
     return (
         <View style={styles.radioButtonContainer}>
             <TouchableOpacity onPress={() => { onPress(value, Index) }} style={styles.radioButton}>

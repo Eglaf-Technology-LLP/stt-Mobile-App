@@ -64,7 +64,6 @@ const ChangePassword = ({ navigation }) => {
     setConfrmPasswordError('')
   }
   const ChangePassword = () => {
-    console.log("364")
     let retval = true;
     // if ((OldPassword === null || OldPassword === undefined || OldPassword === "") || (OldPassword !== user?.password)) {
     //   setOldPasswordError('Please Enter Correct Password')
@@ -96,11 +95,9 @@ const ChangePassword = ({ navigation }) => {
           "Password": NewPassword,
           'Auth0ID': auth0User?.sub
         }
-        console.log("407=>", ChangePasswordModel)
       }
       changePassword(user?.id, ChangePasswordModel, user?.id, auth0Tokeninfo?.accessToken)
         .then((res) => {
-          console.log("updatemy res.data", res.data)
           if (res.data) {
             if (res.data?._id !== null && res.data?._id !== "" && res.data?._id !== undefined) {
               // ToastAndroid.show("Your passwpord is updated", ToastAndroid.LONG);
@@ -124,7 +121,6 @@ const ChangePassword = ({ navigation }) => {
 
         })
         .catch((err) => {
-          console.log("err=>", err)
         })
     }
   }

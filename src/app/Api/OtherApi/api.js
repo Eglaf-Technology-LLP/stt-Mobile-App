@@ -117,7 +117,6 @@ export const articleProductcreate = async (body, userID, Token) => {
     }
 }
 export const uploadFiles = async (body, userID, Token) => {
-    // console.log("FileUploadBody===>",body)
     var url = baseURL + UploadFiles;
     const config = {
         headers: {

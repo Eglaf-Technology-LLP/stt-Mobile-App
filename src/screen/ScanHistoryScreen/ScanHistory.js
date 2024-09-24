@@ -419,7 +419,9 @@ const ScanHistory = ({ navigation }) => {
         </View>
       </ScrollView>
 
-      <Fabbutton />
+       <View>
+        <Fabbutton />
+        </View>
       {/* modal */}
       <Modal
         visible={deletevisible}

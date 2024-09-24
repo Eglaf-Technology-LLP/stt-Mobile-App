@@ -192,7 +192,9 @@ const RelatedProduct = ({ route }) => {
                     </View>
                 </View>
             </ScrollView >
-            <Fabbutton />
+             <View>
+        <Fabbutton />
+        </View>
             <Snackbar
                 duration={500}
                 visible={Issnackbar}

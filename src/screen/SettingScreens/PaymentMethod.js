@@ -102,7 +102,9 @@ const PaymentMethod = ({ navigation }) => {
         </View>
 
       </ScrollView>
-      <Fabbutton />
+       <View>
+        <Fabbutton />
+        </View>
 
       <Height height={50} />
       <MainTabScreen active='home' />

@@ -16,6 +16,7 @@ import Registration from '../screen/Registration';
 import Registration2 from '../screen/Registration2';
 import Alldrawerscreen from './Navigation';
 import notification from '../screen/Notification';
+import { Dimensions } from 'react-native';
 // navigation
 const Stack = createStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -29,24 +30,28 @@ const SideDrower = ({ route }) => {
   ];
   return (
     <Drawer.Navigator
-      backBehavior="history"
-      screenOptions={{
-        headerShown: false,
-      }}
-      drawerContent={props => <DrawerContent {...props} />}
-    >
-      {drawerscreens.map((screen, index) => {
-        return (
-          <Drawer.Screen
-            key={index}
-            name={`${screen.name}`}
-            component={screen.comp}
-            options={{ headerShown: false }}
-            initialParams={screen?.params} >
-          </Drawer.Screen>
-        );
-      })}
-    </Drawer.Navigator>
+  backBehavior="history"
+  drawerType="front"
+  screenOptions={{
+    headerShown: false,
+    drawerStyle: {
+      width: Dimensions.get('window').width / 1.55,
+      // Remove zIndex or set to default, e.g., 0
+    },
+  }}
+  drawerContent={props => <DrawerContent {...props} />}
+>
+  {drawerscreens.map((screen, index) => (
+    <Drawer.Screen
+      key={index}
+      name={`${screen.name}`}
+      component={screen.comp}
+      options={{ headerShown: false }}
+      initialParams={screen?.params}
+    />
+  ))}
+</Drawer.Navigator>
+
   )
 }
 

@@ -218,7 +218,9 @@ const SubCategory = ({ navigation }) => {
           </View>
         </View>
       </ScrollView>
-      <Fabbutton />
+       <View>
+        <Fabbutton />
+        </View>
       <Snackbar
         visible={snackbar}
         onDismiss={onDismissSnackBar}

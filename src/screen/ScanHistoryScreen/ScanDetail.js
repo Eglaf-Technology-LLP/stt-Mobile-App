@@ -1033,7 +1033,9 @@ const ScanDetail = ({ route }) => {
             </Modal>
             <Height height={50} />
             <MainTabScreen active='home' />
-            {/* <Fabbutton /> */}
+            {/*  <View>
+        <Fabbutton />
+        </View> */}
         </SafeAreaView>
     );
 };

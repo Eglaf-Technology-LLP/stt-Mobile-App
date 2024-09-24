@@ -533,7 +533,10 @@ const MyStuff = ({ route }) => {
             </View>
           </View>
         </Modal>
-        <Fabbutton />
+        <View>
+          <Fabbutton />
+        </View>
+
         <Height height={50} />
         <MainTabScreen active='home' />
         <Snackbar

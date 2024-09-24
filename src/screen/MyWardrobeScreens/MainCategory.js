@@ -417,7 +417,9 @@ const MainCategory = ({ route }) => {
           </View>
         </View>
       </ScrollView>
-      <Fabbutton />
+       <View>
+        <Fabbutton />
+        </View>
       <Modal
         visible={deletevisible}
         onDismiss={hideModalDelete}

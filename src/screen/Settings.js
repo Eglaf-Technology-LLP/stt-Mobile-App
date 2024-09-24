@@ -731,7 +731,7 @@ const Settings = ({ route, navigation }) => {
             <View style={styles.spacebetween}>
               <View style={styles.row}>
                 <SimpleLineIcons name="call-out" size={24} color="#5F7A61" />
-                <Text style={styles.BtnText}>Content and Help</Text>
+                <Text style={styles.BtnText}>Contact and Help</Text>
               </View>
               <View>
                 <Feather name="chevron-right" size={24} color="black" />

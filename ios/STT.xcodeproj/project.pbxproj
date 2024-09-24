@@ -17,7 +17,7 @@
 		5979C5692C887AE90006C9AA /* Poppins-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5979C5642C887AE90006C9AA /* Poppins-SemiBold.ttf */; };
 		5979C56A2C887AE90006C9AA /* Poppins-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5979C5652C887AE90006C9AA /* Poppins-Bold.ttf */; };
 		5979C56B2C887AE90006C9AA /* Poppins-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5979C5662C887AE90006C9AA /* Poppins-Regular.ttf */; };
-		5979C56E2C8882970006C9AA /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 5979C56D2C8882970006C9AA /* GoogleService-Info.plist */; };
+		59F64C012CA2DD23006A5821 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 59F64C002CA2DD23006A5821 /* GoogleService-Info.plist */; };
 		7699B88040F8A987B510C191 /* libPods-STT-STTTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 19F6CBCC0A4E27FBF8BF4A61 /* libPods-STT-STTTests.a */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		E1B3CDE574B7BE29A1FD8BCD /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 104C40531CFEC3BD3ABF66D1 /* PrivacyInfo.xcprivacy */; };
@@ -55,6 +55,7 @@
 		5979C5662C887AE90006C9AA /* Poppins-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Poppins-Regular.ttf"; path = "../android/app/src/main/assets/fonts/Poppins-Regular.ttf"; sourceTree = "<group>"; };
 		5979C56C2C887BDB0006C9AA /* STT.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = STT.entitlements; path = STT/STT.entitlements; sourceTree = "<group>"; };
 		5979C56D2C8882970006C9AA /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "STT/GoogleService-Info.plist"; sourceTree = "<group>"; };
+		59F64C002CA2DD23006A5821 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "STT/GoogleService-Info.plist"; sourceTree = "<group>"; };
 		5B7EB9410499542E8C5724F5 /* Pods-STT-STTTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-STT-STTTests.debug.xcconfig"; path = "Target Support Files/Pods-STT-STTTests/Pods-STT-STTTests.debug.xcconfig"; sourceTree = "<group>"; };
 		5DCACB8F33CDC322A6C60F78 /* libPods-STT.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-STT.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = STT/LaunchScreen.storyboard; sourceTree = "<group>"; };
@@ -136,6 +137,7 @@
 			isa = PBXGroup;
 			children = (
 				5979C56D2C8882970006C9AA /* GoogleService-Info.plist */,
+				59F64C002CA2DD23006A5821 /* GoogleService-Info.plist */,
 				5979C5652C887AE90006C9AA /* Poppins-Bold.ttf */,
 				5979C5632C887AE90006C9AA /* Poppins-Light.ttf */,
 				5979C5622C887AE90006C9AA /* Poppins-Medium.ttf */,
@@ -271,11 +273,11 @@
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				5979C5672C887AE90006C9AA /* Poppins-Medium.ttf in Resources */,
+				59F64C012CA2DD23006A5821 /* GoogleService-Info.plist in Resources */,
 				5979C5682C887AE90006C9AA /* Poppins-Light.ttf in Resources */,
 				5979C5692C887AE90006C9AA /* Poppins-SemiBold.ttf in Resources */,
 				5979C56A2C887AE90006C9AA /* Poppins-Bold.ttf in Resources */,
 				5979C56B2C887AE90006C9AA /* Poppins-Regular.ttf in Resources */,
-				5979C56E2C8882970006C9AA /* GoogleService-Info.plist in Resources */,
 				E1B3CDE574B7BE29A1FD8BCD /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

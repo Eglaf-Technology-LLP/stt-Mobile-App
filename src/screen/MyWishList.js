@@ -363,7 +363,11 @@ const MyWishList = ({ }) => {
             >
                 {SnackbarMessage}
             </Snackbar>
-            <Fabbutton />
+            <View>
+         <View>
+        <Fabbutton />
+        </View>
+        </View>
         </SafeAreaView >
     );
 };

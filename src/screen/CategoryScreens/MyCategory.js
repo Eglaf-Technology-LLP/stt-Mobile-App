@@ -43,6 +43,7 @@ const MyCategory = ({ route }) => {
   // console.log("auth0Tokeninfo",auth0Tokeninfo)
   const [isRefresh, SetIsRefresh] = useState(false)
   const [visible1, setVisible1] = React.useState(false);
+  const [visible, setVisible] = React.useState(false);
   const [CategoryList, setCategoryList] = useState([]);
   const [CategoryListtempSearch, setCategoryListtempSearch] = useState([]);
   const [viewLoading, setViewLoading] = useState(false);
@@ -84,6 +85,7 @@ const MyCategory = ({ route }) => {
     width: mobileView ? '90%' : 400,
     alignSelf: 'center',
   };
+
 
   useEffect(() => {
     GetCategoryList();
@@ -170,8 +172,18 @@ const MyCategory = ({ route }) => {
       setViewLoading(false);
     }
   }
+
+  const showModalPop = () => {
+    setTimeout(
+      () => {
+        setVisible(!visible)
+      },
+      Platform.OS === 'ios' ? 300 : 0,
+    );
+  };
+  const hideModalpop = () => setVisible(false);
   return (
-    <SafeAreaView style={MainStyle.safeAreaView}>
+    <SafeAreaView style={MainStyle.safeAreaView} >
       <Loader visible={viewLoading} />
       <SearchHeader
         ref={searchHeaderRef}
@@ -212,8 +224,8 @@ const MyCategory = ({ route }) => {
           }
         }}
       />
-      <Provider>
-        <ScrollView>
+      <Provider >
+        <ScrollView onTouchEnd={hideModalpop}>
           <View>
             <View style={styles.header}>
               <Ripple
@@ -251,7 +263,7 @@ const MyCategory = ({ route }) => {
                   <TouchableOpacity
                     style={styles.filterbtn}
                     ref={touchableRef}
-                    onPress={openPopover}>
+                    onPress={showModalPop}>
                     <Entypo
                       name="dots-three-vertical"
                       size={20}
@@ -259,7 +271,7 @@ const MyCategory = ({ route }) => {
                     />
                   </TouchableOpacity>
 
-                  <Popover
+                  {/* <Popover
                     contentStyle={styles.content}
                     arrowStyle={styles.arrow}
                     placement="bottom"
@@ -267,7 +279,8 @@ const MyCategory = ({ route }) => {
                     visible={popoverVisible}
                     onClose={closePopover}
                     fromRect={popoverAnchorRect}
-                    supportedOrientations={['portrait', 'landscape']}>
+                    supportedOrientations={['portrait', 'landscape']}
+                  >
                     <TouchableOpacity
                       style={styles.filter1}
                       onPress={() => {
@@ -280,8 +293,8 @@ const MyCategory = ({ route }) => {
                       <List.Accordion
                         title="Edit"
                         style={styles.sidebarItem}>
-                        <View style={{ flex: 1 }}>
-                          <ScrollView style={{ flex: 1, flexGrow: 1, height: 300, zIndex: 1 }} >
+                        <View style={{ flex: 1, maxHeight: 300, zIndex: 1 }}>
+                          <ScrollView contentContainerStyle={{ flexGrow: 1 }} >
                             {
                               CategoryList.length > 0 ?
                                 CategoryList.map((item, i) => (
@@ -300,8 +313,8 @@ const MyCategory = ({ route }) => {
                         </View>
                       </List.Accordion>
                     </List.Section>
-                  </Popover>
 
+                  </Popover> */}
                 </View>
               </View>
             </View>
@@ -361,6 +374,44 @@ const MyCategory = ({ route }) => {
           </View>
         </Modal>
       </Provider>
+      {visible ?
+        <View style={{ top: 50, right: 10, position: 'absolute', zIndex: 999, }}  >
+          <View style={{ top: -12, right: 5, position: 'absolute', zIndex: 999 }}><Text style={{ ...Shadow, }}><AntDesign name="caretup" size={21} color={Color.white} /></Text></View>
+          <View style={[styles.content, { ...Shadow, }]}>
+            <TouchableOpacity
+              style={styles.filter1}
+              onPress={() => {
+                hideModalpop();
+                showModal();
+              }}>
+              <Text style={styles.MainTitle}>Delete All</Text>
+            </TouchableOpacity>
+            <List.Section >
+              <List.Accordion
+                title="Edit"
+                style={styles.sidebarItem}>
+                <ScrollView style={{ maxHeight: 300 }} contentContainerStyle={{ flexGrow: 1 }} >
+                  {
+                    CategoryList.length > 0 ?
+                      CategoryList.map((item, i) => (
+                        <List.Item
+                          key={i}
+                          title={item.name}
+                          onPress={() => {
+                            hideModalpop();
+                            handlePressEditCategory(item);
+                          }}
+                        />
+                      ))
+                      : <></>
+                  }
+                </ScrollView >
+              </List.Accordion>
+            </List.Section>
+          </View>
+
+        </View>
+        : <></>}
       <Snackbar
         visible={Issnackbar}
         onDismiss={onDismissSnackBar}
@@ -487,7 +538,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     borderRadius: 8,
     width: 150,
-    // maxHeight: 300,
+    maxHeight: 400,
   },
   arrow: {
     borderTopColor: 'white',

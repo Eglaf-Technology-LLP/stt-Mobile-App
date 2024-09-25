@@ -30,27 +30,23 @@ const SideDrower = ({ route }) => {
   ];
   return (
     <Drawer.Navigator
-  backBehavior="history"
-  drawerType="front"
-  screenOptions={{
-    headerShown: false,
-    drawerStyle: {
-      width: Dimensions.get('window').width / 1.55,
-      // Remove zIndex or set to default, e.g., 0
-    },
-  }}
-  drawerContent={props => <DrawerContent {...props} />}
->
-  {drawerscreens.map((screen, index) => (
-    <Drawer.Screen
-      key={index}
-      name={`${screen.name}`}
-      component={screen.comp}
-      options={{ headerShown: false }}
-      initialParams={screen?.params}
-    />
-  ))}
-</Drawer.Navigator>
+      backBehavior="history"
+      screenOptions={{
+        headerShown: false,
+        drawerType: "front",
+      }}
+      drawerContent={props => <DrawerContent {...props} />}
+    >
+      {drawerscreens.map((screen, index) => (
+        <Drawer.Screen
+          key={index}
+          name={`${screen.name}`}
+          component={screen.comp}
+          options={{ headerShown: false }}
+          initialParams={screen?.params}
+        />
+      ))}
+    </Drawer.Navigator>
 
   )
 }

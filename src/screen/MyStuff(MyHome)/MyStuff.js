@@ -533,9 +533,9 @@ const MyStuff = ({ route }) => {
             </View>
           </View>
         </Modal>
-        <View>
+        {/* <View style={{}}> */}
           <Fabbutton />
-        </View>
+        {/* </View> */}
 
         <Height height={50} />
         <MainTabScreen active='home' />

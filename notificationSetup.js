@@ -5,10 +5,32 @@ import App from "./App";
 import NotificationManager from "./src/constants/NotificationService";
 import PushNotification from "react-native-push-notification";
 import { useNavigation } from '@react-navigation/native';
+import notifee from "@notifee/react-native"
 
 const NotificationSetup = () => {
   const [token, setToken] = useState("");
-  // const navigation = useNavigation();
+  const navigation = useNavigation();
+
+
+  const showNotification = async (id, title, message, data, option = {}) => {
+    await notifee.displayNotification({
+      title: title || "",
+      body: message || "",
+      android: {
+        channelId: 'sound-channel-id',
+        badgeCount: 5
+      },
+      ios: title ? {
+        sound: 'default'
+      } : '',
+      data: {
+        data
+      }
+    })
+
+
+  }
+
   const setupCloudMessaging = async () => {
     const authStatus = await messaging().requestPermission();
     messaging().setBackgroundMessageHandler(async remoteMessage => {
@@ -16,21 +38,11 @@ const NotificationSetup = () => {
     });
     messaging().onNotificationOpenedApp(async remoteMessage => {
       console.log('HEADLESS zopend App: ', JSON.stringify(remoteMessage));
-      // navigation.push('Mystuff_Detail', { ProductID: remoteMessage?.data?.productId });
     });
     messaging()
       .getInitialNotification()
       .then((remoteMessage) => {
         if (remoteMessage) {
-          // navigation.push('Mystuff_Detail', { ProductID: remoteMessage?.data?.productId });
-
-          // NotificationManager().showNotification(
-          //   remoteMessage.messageId,
-          //   remoteMessage.notification.title,
-          //   remoteMessage.notification.body,
-          //   {},
-          //   {}
-          // );
         }
       });
 
@@ -55,13 +67,20 @@ const NotificationSetup = () => {
     setupCloudMessaging();
     const unsubscribe = messaging().onMessage(async remoteMessage => {
       console.log('remoteNotification2', remoteMessage);
-      NotificationManager().showNotification(
+      showNotification(
         remoteMessage.messageId,
         remoteMessage.notification.title,
         remoteMessage.notification.body,
-        {},
-        {},
-      );
+        remoteMessage.data,
+        {}
+      )
+      // NotificationManager().showNotification(
+      //   remoteMessage.messageId,
+      //   remoteMessage.notification.title,
+      //   remoteMessage.notification.body,
+      //   {},
+      //   {},
+      // );
     });
     PushNotification.createChannel(
       {

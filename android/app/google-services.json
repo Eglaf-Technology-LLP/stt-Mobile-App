@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "692432118005",
-    "project_id": "scan-to-tell-dp",
-    "storage_bucket": "scan-to-tell-dp.appspot.com"
+    "project_number": "337899043392",
+    "project_id": "scan-to-tell-live-mm",
+    "storage_bucket": "scan-to-tell-live-mm.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:692432118005:android:deb7742fb37056164925bc",
+        "mobilesdk_app_id": "1:337899043392:android:a9f2dc76152d0415273da5",
         "android_client_info": {
           "package_name": "com.scantotellv1.stt"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyBVKL9m4ZIlEqb--WdjGVfDjCBZ0H3Fqpk"
+          "current_key": "AIzaSyA5jj1AZTCbW7adaVToVdeOmKk-7aeosoc"
         }
       ],
       "services": {

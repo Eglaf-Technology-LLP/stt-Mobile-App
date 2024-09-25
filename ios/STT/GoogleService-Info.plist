@@ -3,17 +3,17 @@
 <plist version="1.0">
 <dict>
 	<key>API_KEY</key>
-	<string>AIzaSyAtIx7lRmhBi6WtZAWmCuAbu8LyvVhv-us</string>
+	<string>AIzaSyC8PWu00VKKDj_MuHl_ldreC4HMzYdqbdU</string>
 	<key>GCM_SENDER_ID</key>
-	<string>692432118005</string>
+	<string>337899043392</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
 	<string>org.stt.scantotell</string>
 	<key>PROJECT_ID</key>
-	<string>scan-to-tell-dp</string>
+	<string>scan-to-tell-live-mm</string>
 	<key>STORAGE_BUCKET</key>
-	<string>scan-to-tell-dp.appspot.com</string>
+	<string>scan-to-tell-live-mm.appspot.com</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:692432118005:ios:515b9fdd3f2fabae4925bc</string>
+	<string>1:337899043392:ios:5f0b2cab7602d97c273da5</string>
 </dict>
 </plist>

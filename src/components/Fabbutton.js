@@ -13,6 +13,7 @@ import {
   TextInput,
   SafeAreaView,
   Picker,
+  Platform,
 } from 'react-native';
 const Fabbutton = ({ }) => {
   const navigation = useNavigation();
@@ -27,7 +28,7 @@ const Fabbutton = ({ }) => {
   const [CItem, setCItem] = useState(null)
   const [Subitem, setSubitem] = useState(null)
   return (
-    <View style={{ position: 'absolute', bottom: open ? 50 : 74, top: open ? 0 : undefined, left: 0, right: 0, backgroundColor: Color.tranparent, height: !open ? 50 : undefined }}>
+    <View style={{ position: 'absolute', bottom: open ? 50 : Platform.OS == 'ios' ? 120 : 74, top: open ? 0 : undefined, left: 0, right: 0, backgroundColor: Color.tranparent, height: !open ? 50 : undefined }}>
       <Provider>
         <Portal>
           <FAB.Group

@@ -376,7 +376,7 @@ const MyCategory = ({ route }) => {
       </Provider>
       {visible ?
         <View style={{ top: 50, right: 10, position: 'absolute', zIndex: 999, }}  >
-          <View style={{ top: -12, right: 5, position: 'absolute', zIndex: 999 }}><Text style={{ ...Shadow, }}><AntDesign name="caretup" size={21} color={Color.white} /></Text></View>
+          <View style={{ top: -13, right: 5, position: 'absolute', zIndex: 999 }}><AntDesign name="caretup" size={21} color={Color.white} /></View>
           <View style={[styles.content, { ...Shadow, }]}>
             <TouchableOpacity
               style={styles.filter1}

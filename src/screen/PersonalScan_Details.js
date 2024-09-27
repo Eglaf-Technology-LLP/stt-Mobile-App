@@ -418,9 +418,7 @@ const PersonalScan_Details = ({ route }) => {
                         </ScrollView>
                     </View>
 
-                    {/*  <View>
-        <Fabbutton />
-        </View> */}
+                    {/* <Fabbutton /> */}
                     {PersonalDetails?.qrCodeType === "Calendar" ?
                         <TouchableOpacity style={styles.CalendarButton} onPress={() => OpenCalender()}>
                             <AntDesign name="calendar" size={25} color={Color.white} />

@@ -6,13 +6,22 @@ import NotificationManager from "./src/constants/NotificationService";
 import PushNotification from "react-native-push-notification";
 import { useNavigation } from '@react-navigation/native';
 import notifee from "@notifee/react-native"
+import { AppState } from 'react-native';
+
+AppState.addEventListener('change', async (nextAppState) => {
+  if (nextAppState === 'active') {
+    // Handle notification display for foreground
+    await showNotification(1, 'Title', 'Message', { key: 'value' });
+  }
+});
 
 const NotificationSetup = () => {
   const [token, setToken] = useState("");
   const navigation = useNavigation();
 
 
-  const showNotification = async (id, title, message, data, option = {}) => {
+  const showNotification = async (title, message, data) => {
+    console.log('title===>',title);
     await notifee.displayNotification({
       title: title || "",
       body: message || "",
@@ -20,13 +29,18 @@ const NotificationSetup = () => {
         channelId: 'sound-channel-id',
         badgeCount: 5
       },
-      ios: title ? {
+      ios:{
         sound: 'default'
-      } : '',
+      },
       data: {
         data
       }
     })
+    notifee.onForegroundEvent(({ type, detail }) => {
+      console.log('forground')
+     
+
+    });
 
 
   }
@@ -66,14 +80,12 @@ const NotificationSetup = () => {
     }
     setupCloudMessaging();
     const unsubscribe = messaging().onMessage(async remoteMessage => {
-      console.log('remoteNotification2', remoteMessage);
-      showNotification(
-        remoteMessage.messageId,
+      console.log('remoteNotification2dfd', remoteMessage);
+     await showNotification(
         remoteMessage.notification.title,
         remoteMessage.notification.body,
         remoteMessage.data,
-        {}
-      )
+     )
       // NotificationManager().showNotification(
       //   remoteMessage.messageId,
       //   remoteMessage.notification.title,

@@ -5,6 +5,7 @@ import NotificationManager from "../constants/NotificationService";
 import PushNotification from "react-native-push-notification";
 import { useNavigation } from '@react-navigation/native';
 import { PermissionsAndroid } from "react-native";
+import notifee from "@notifee/react-native"
 
 const Notification = () => {
     const [token, setToken] = useState("");
@@ -41,6 +42,32 @@ const Notification = () => {
         }
     };
 
+    const showNotification = async (title, message, data) => {
+        console.log('title===>',title);
+        await notifee.displayNotification({
+          title: title || "",
+          body: message || "",
+          android: {
+            channelId: 'sound-channel-id',
+            badgeCount: 5
+          },
+          ios:{
+            sound: 'default'
+          },
+          data: {
+            data
+          }
+        })
+        notifee.onForegroundEvent(({ type, detail }) => {
+          console.log('forground')
+         
+    
+        });
+    
+    
+      }
+    
+
     useEffect(() => {
         if (token != '') {
             AsyncStorage.setItem('FCMToken', token);
@@ -48,14 +75,19 @@ const Notification = () => {
         }
         setupCloudMessaging();
         const unsubscribe = messaging().onMessage(async remoteMessage => {
-            console.log('remoteNotification2', remoteMessage);
-            NotificationManager().showNotification(
-                remoteMessage.messageId,
+            console.log('remoteNotification2dgsifg', remoteMessage);
+            // NotificationManager().showNotification(
+            //     remoteMessage.messageId,
+            //     remoteMessage.notification.title,
+            //     remoteMessage.notification.body,
+            //     {},
+            //     {},
+            // );
+            await showNotification(
                 remoteMessage.notification.title,
                 remoteMessage.notification.body,
-                {},
-                {},
-            );
+                remoteMessage.data,
+             )
         });
         PushNotification.createChannel(
             {

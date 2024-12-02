@@ -685,20 +685,20 @@ const Membership = () => {
             <></>
           )} */}
 
-          <View style={styles.planetitlebtn}>
+          <Pressable style={styles.planetitlebtn} onPress={() => navigation.navigate('InAppPurchase')}>
             <Text style={styles.planetitlebtntext}>Choose your plan</Text>
-          </View>
+          </Pressable>
           <View style={styles.benefitsrightcontainer}>
             <Text style={[styles.benefitstitle1]}>
               Please visit qrcode-stt.com to manage youre subscription.
             </Text>
           </View>
-          
+
         </View>
       </ScrollView>
       <Height height={50} />
       <MainTabScreen active="home" />
-     
+
       <Modal
         visible={Cancelvisible}
         onDismiss={hideModal}

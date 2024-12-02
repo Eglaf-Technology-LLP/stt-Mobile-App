@@ -108,13 +108,13 @@ const InAppPurchase = () => {
     }, [connected]);
 
     const handleGetSubscriptions = async () => {
-        setViewLoading(true)
+        // setViewLoading(true)
         try {
             const subscribe = await getSubscriptions({ skus: subscriptionSkus });
 
         } catch (error) {
             errorLog({ message: "handleGetSubscriptions", error });
-            setViewLoading(false)
+            // setViewLoading(false)
         }
     };
 
@@ -123,7 +123,9 @@ const InAppPurchase = () => {
             GetPackageList(selectionismonthly);
         }
     }, [subscriptions]);
+
     console.log('itemobj==fdembfd=>', subscriptions)
+
     const GetPackageList = async (ismonthly) => {
         console.log('ismonthly===', ismonthly);
         setpackageListData([])
@@ -181,14 +183,14 @@ const InAppPurchase = () => {
                         })
                         let finalData1 = finalData?.sort((a, b) => a?.updatedDate.localeCompare(b?.updatedDate))
                         setpackageListData(finalData1);
-                        setViewLoading(false);
+                        // setViewLoading(false);
                     } else {
                         setpackageListData([])
-                        setViewLoading(false);
+                        // setViewLoading(false);
                     }
                 })
                 .catch(err => {
-                    setViewLoading(false);
+                    // setViewLoading(false);
                     console.log('PackageListError', err);
                 });
         }
@@ -214,9 +216,9 @@ const InAppPurchase = () => {
                 sku: productId,
                 appAccountToken: user?._id,
             });
-            setViewLoading(false);
+            // setViewLoading(false);
         } catch (error) {
-            setViewLoading(false);
+            // setViewLoading(false);
             if (error instanceof PurchaseError) {
                 errorLog({ message: `[${error.code}]: ${error.message}`, error });
             } else {
@@ -224,7 +226,9 @@ const InAppPurchase = () => {
             }
         }
     };
+
     console.log('finishTransaction====>', currentPurchase)
+
     const checkCurrentPurchase = async (purchase) => {
         if (purchase) {
             try {
@@ -254,10 +258,12 @@ const InAppPurchase = () => {
             }
         }
     };
+
     useEffect(() => {
 
         checkCurrentPurchase(currentPurchase);
     }, [currentPurchase, finishTransaction]);
+
     const bytesToSize = bytes => {
         if (bytes !== null && bytes !== '' && bytes !== undefined) {
             var sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
@@ -274,7 +280,7 @@ const InAppPurchase = () => {
         //   return 'N/A';
         // }
     };
-   
+
     return (
         <SafeAreaView>
             <Loader
@@ -490,7 +496,7 @@ const InAppPurchase = () => {
 
                                                         }
                                                         else {
-                                                            setViewLoading(true);
+                                                            // setViewLoading(true);
                                                             handleBuySubscription(item.productId);
                                                         }
 

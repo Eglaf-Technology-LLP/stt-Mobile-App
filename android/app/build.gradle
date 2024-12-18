@@ -80,8 +80,8 @@ android {
         applicationId "com.scantotellv1.stt"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 23
-        versionName "3.5"
+        versionCode 24
+        versionName "3.6"
         missingDimensionStrategy 'react-native-camera', 'general'
         missingDimensionStrategy 'store', 'play'
           //Local
@@ -98,6 +98,12 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+        // release {
+        //     storeFile file('release.keystore')
+        //     storePassword 'Eglaf@123'
+        //     keyAlias 'sttmobileappeglaf'
+        //     keyPassword 'Eglaf@123'
+        // }
     }
     buildTypes {
         debug {
@@ -117,6 +123,7 @@ dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
     implementation 'com.auth0.android:auth0:2.+'
+    implementation 'com.android.billingclient:billing:5.0.0'
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")
     } else {

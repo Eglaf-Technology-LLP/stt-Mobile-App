@@ -48,7 +48,7 @@ const SplashScreen = () => {
   // }, []);
   useEffect(() => {
     getdata();
-   }, [])
+  }, [])
   const getdata = async () => {
     let Splash = await AsyncStorage.getItem("SplashScreenShow");
     if (user?.id !== null && user?.id !== undefined && user?.id !== "") {
@@ -59,7 +59,6 @@ const SplashScreen = () => {
     }
     else {
       setTimeout(() => {
-        console.log("user=", user)
         navigation.push('Welcome')
       }, 5000);
     }

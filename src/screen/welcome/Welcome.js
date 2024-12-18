@@ -158,7 +158,7 @@ const SplashScreen = () => {
                             }}
                         />
                         <TouchableOpacity
-                            onPress={() => { navigation.navigate('Login') }}
+                            onPress={() => { navigation.push('LogOut'); }}
                             style={{
                                 backgroundColor: Color.white,
                                 alignSelf: 'center',
@@ -225,7 +225,7 @@ const SplashScreen = () => {
                         {
                             activeIndex + 1 === DATA.length ?
                                 <TouchableOpacity
-                                    onPress={() => { navigation.navigate('Login') }}
+                                    onPress={() => { navigation.push('LogOut'); }}
                                     style={{
                                     }}>
                                     <Text style={{

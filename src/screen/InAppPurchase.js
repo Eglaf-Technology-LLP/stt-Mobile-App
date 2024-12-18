@@ -5,73 +5,33 @@ import {
     StyleSheet,
     Text,
     View,
-    Platform,
     TouchableOpacity,
     SafeAreaView,
     Image,
-    Dimensions,
-    Pressable,
     Linking,
 
 } from "react-native";
-
-import {
-    PurchaseError,
-    requestSubscription,
-    useIAP,
-    validateReceiptIos,
-    getAvailablePurchases,
-
-} from "react-native-iap";
+import * as RNIap from 'react-native-iap';
 import { Color, mobileView, Shadow, SIZES } from '../constants/Constants';
 import {
     getAllPackageListWithActivePackage,
 } from '../app/Api/PackagesApi/api';
 import Loader from '../components/Loader';
 import { useSelector } from 'react-redux';
-import MainTabScreen from '../appnavigation/MainTabScreen';
 import { Height } from '../components/Height';
-import BottomSheet from 'reanimated-bottom-sheet';
-import { LeftIconButton, TextButton } from '../components/Button';
-import Ripple from 'react-native-material-ripple';
-import { ActivityIndicator, Modal } from 'react-native-paper';
-import AntDesign from 'react-native-vector-icons/AntDesign';
-import { ITUNES_SHARED_SECRET } from "../../config";
-// import { ITUNES_SHARED_SECRET } from "@env";
 
-const errorLog = ({ message, error }) => {
-    console.error("An error happened", message, error);
-};
-
-const isIos = Platform.OS === "ios";
-
-//product id from appstoreconnect app->subscriptions
-const subscriptionSkus = Platform.select({
-    ios: ['StarterMobileMonthly', "PremiumMobileMonthly", 'StarterMobileYearly', "PremiumMobileYearly"],
-    android: ["sttMobileAppMonthly"]
-});
 
 const InAppPurchase = () => {
-    const {
-        connected,
-        subscriptions,
-        getSubscriptions,
-        currentPurchase,
-        finishTransaction,
-        purchaseHistory,
-        getPurchaseHistory,
-
-    } = useIAP();
     const firstboxColor = '#0573be';
     const navigation = useNavigation();
     const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
-    // console.log('user===fhdsj=>',user)
     const [viewLoading, setViewLoading] = useState(false);
     const [packageListData, setpackageListData] = useState([]);
     const [selectionismonthly, setSelectionismonthly] = useState(true);
-    const [PackageDetailViewLoading, setPackageDetailViewLoading] =
-        useState(false);
+    const [PackageDetailViewLoading, setPackageDetailViewLoading] = useState(false);
     const [CencelViewLoading, setCencelViewLoading] = useState(false);
+    const [packages, setpackages] = useState([]);
+    const [Connections, setConnections] = useState(false);
 
     const [CoustoPacasge, setCoustoPacasge] = useState([
         {
@@ -95,39 +55,7 @@ const InAppPurchase = () => {
         }
     ])
 
-    const handleGetPurchaseHistory = async () => {
-        try {
-            await getPurchaseHistory();
-        } catch (error) {
-            errorLog({ message: "handleGetPurchaseHistory", error });
-        }
-    };
-
-    useEffect(() => {
-        handleGetPurchaseHistory();
-    }, [connected]);
-
-    const handleGetSubscriptions = async () => {
-        // setViewLoading(true)
-        try {
-            const subscribe = await getSubscriptions({ skus: subscriptionSkus });
-
-        } catch (error) {
-            errorLog({ message: "handleGetSubscriptions", error });
-            // setViewLoading(false)
-        }
-    };
-
-    useEffect(() => {
-        if (subscriptions?.length > 0) {
-            GetPackageList(selectionismonthly);
-        }
-    }, [subscriptions]);
-
-    console.log('itemobj==fdembfd=>', subscriptions)
-
     const GetPackageList = async (ismonthly) => {
-        console.log('ismonthly===', ismonthly);
         setpackageListData([])
         if (user?.id !== null && user?.id !== undefined && user?.id !== '') {
             getAllPackageListWithActivePackage(user?.id, auth0Tokeninfo?.accessToken, ismonthly)
@@ -141,10 +69,10 @@ const InAppPurchase = () => {
                         // let CoustoPacasgeFinal = [...CoustoPacasge]
                         // CoustoPacasgeFinal = CoustoPacasgeFinal.concat(responce?.data);
                         // let finalData = CoustoPacasgeFinal?.sort((a, b) => a?.updatedDate.localeCompare(b?.updatedDate))
-                        // setpackageListData(finalData);
+                        // setpackageListData(responce?.data);
                         let finalData = []
                         let finalSubcription = []
-                        // console.log('responce?.data===>',responce?.data)
+                        console.log('responce?.data===>', responce?.data)
                         // console.log('subscriptions?.data=dfd==>',subscriptions)
                         if (subscriptions?.length > 0) {
 
@@ -156,8 +84,6 @@ const InAppPurchase = () => {
                             }
 
                         }
-                        // console.log('subscriptions?.data===>',finalSubcription)
-
                         responce?.data?.map((item, i) => {
                             if (finalSubcription?.length > 0) {
                                 finalSubcription?.map((itemobj, index) => {
@@ -197,88 +123,58 @@ const InAppPurchase = () => {
     };
 
     useEffect(() => {
-        handleGetSubscriptions();
-    }, [connected]);
-
-    // useEffect(() => {
-    //     if (
-    //         purchaseHistory.find(
-    //             (x) => x.productId === (subscriptionSkus[0] || subscriptionSkus[1] || subscriptionSkus[2] || subscriptionSkus[3]),
-    //         )
-    //     ) {
-    //         navigation.goBack;
-    //     }
-    // }, [connected, purchaseHistory, subscriptions]);
-
-    const handleBuySubscription = async (productId) => {
-        try {
-            await requestSubscription({
-                sku: productId,
-                appAccountToken: user?._id,
-            });
-            // setViewLoading(false);
-        } catch (error) {
-            // setViewLoading(false);
-            if (error instanceof PurchaseError) {
-                errorLog({ message: `[${error.code}]: ${error.message}`, error });
-            } else {
-                errorLog({ message: "handleBuySubscription", error });
-            }
-        }
-    };
-
-    console.log('finishTransaction====>', currentPurchase)
-
-    const checkCurrentPurchase = async (purchase) => {
-        if (purchase) {
+        const initializeIAP = async () => {
             try {
-                const receipt = purchase.transactionReceipt;
-                if (receipt) {
-                    if (Platform.OS === "ios") {
-                        const isTestEnvironment = __DEV__;
-                        const appleReceiptResponse = await validateReceiptIos(
-                            {
-                                "receipt-data": receipt,
-                                password: ITUNES_SHARED_SECRET,
-                            },
-                            isTestEnvironment,
-                        );
-                        console.log('appleReceiptResponse===>', appleReceiptResponse)
-                        if (appleReceiptResponse) {
-                            const { status } = appleReceiptResponse;
-                            if (status) {
-                                // navigation.navigate("Home");
-                            }
-                        }
-
-                        return;
-                    }
-                }
-            } catch (error) {
+                const connection = await RNIap.initConnection();
+                console.log("IAP Connection Initialized:", connection);
+                setConnections(connection);
+            } catch (err) {
+                console.error("Error initializing IAP connection:", err.message);
             }
-        }
-    };
+        };
+
+        initializeIAP();
+        return () => {
+            RNIap.endConnection();
+        };
+    }, []);
 
     useEffect(() => {
-
-        checkCurrentPurchase(currentPurchase);
-    }, [currentPurchase, finishTransaction]);
-
-    const bytesToSize = bytes => {
-        if (bytes !== null && bytes !== '' && bytes !== undefined) {
-            var sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
-            if (bytes == 0) return 0;
-            var i = parseInt(Math.floor(Math.log(bytes) / Math.log(1000)));
-            if (i == 0) return bytes;
-            return (bytes / Math.pow(1024, i)).toFixed(0);
-        } else {
-            return 'N/A';
+        if (Connections) {
+            fetchSubscriptions();
         }
-        //   if (i == 0) return bytes + ' ' + sizes[i];
-        //   return (bytes / Math.pow(1024, i)).toFixed(0) + ' ' + sizes[i];
-        // } else {
-        //   return 'N/A';
-        // }
+    }, [Connections])
+
+    const fetchSubscriptions = async () => {
+        try {
+            const subscriptions = await RNIap.getSubscriptions({ skus: ["premium_monthly"] });
+            console.log('subscriptions====>', subscriptions)
+            setpackages(subscriptions)
+        } catch (err) {
+            console.error("Error fetching subscriptions:", err.message);
+        }
+    };
+
+    console.log('setpackages===dfgsdg=>', packages);
+
+    const handleBuySubscription = async (productId, offerToken) => {
+        console.log('productIdldjfd===>', productId)
+        console.log('offerToken===>', offerToken)
+        try {
+            const purchase = await RNIap.requestSubscription({
+                sku: productId,
+                appAccountToken: user?.id,
+                subscriptionOffers: [
+                    {
+                        sku: productId,
+                        offerToken: offerToken,
+                    },
+                ],
+            });
+            console.log('Subscription purchased:', purchase);
+        } catch (err) {
+            console.warn('Error purchasing subscription:', err.message);
+        }
     };
 
     return (
@@ -355,7 +251,7 @@ const InAppPurchase = () => {
                                     : null,
                             ]}
                             onPress={async () => {
-                                GetPackageList(true);
+                                // GetPackageList(true);
                                 setSelectionismonthly(!selectionismonthly);
                             }}>
                             <Text
@@ -374,7 +270,7 @@ const InAppPurchase = () => {
                                     : null,
                             ]}
                             onPress={async () => {
-                                await GetPackageList(false);
+                                // await GetPackageList(false);
                                 setSelectionismonthly(!selectionismonthly);
                             }}>
                             <Text
@@ -386,15 +282,15 @@ const InAppPurchase = () => {
                             </Text>
                         </TouchableOpacity>
                     </View>
-                    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={mobileView || { width: '100%' }}>
+                    {/* <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={mobileView || { width: '100%' }}>
                         <View style={styles.planboxcontainer}>
                             {packageListData?.length > 0 ? (
                                 packageListData.map((item, index) => {
+                                    console.log('item====>', item)
                                     const owned = purchaseHistory.find(
                                         (s) => s?.productId === item.productId,
                                     );
-                                    // const owned = currentPurchase?.productId == item.productId
-                                    return (
+                                   return (
                                         <View
                                             style={[
                                                 styles.planboxitem,
@@ -427,12 +323,6 @@ const InAppPurchase = () => {
                                                 </Text>
                                             }
                                             <Height height={15} />
-                                            {/* <Text style={styles.planboxsubtext}>
-                                                {0}£/ Annually (save 20%)
-                                            </Text> */}
-                                            {/* <View style={styles.pacageDataRow}>
-                                                <Text style={styles.planboxsubtext}>{item?.currency + " " + item?.localizedPrice}</Text>
-                                            </View> */}
                                             <View style={{ paddingVertical: 10 }}></View>
 
 
@@ -469,7 +359,6 @@ const InAppPurchase = () => {
                                                         color: Color.black,
                                                         width: '35%'
                                                     }}>
-                                                    {/* {bytesToSize(item?.dataStorageCount)} */}
                                                     {(item?.dataStorageCount) / 1000000}
                                                 </Text>
                                                 <Text style={styles.planboxsubtext}>
@@ -496,8 +385,7 @@ const InAppPurchase = () => {
 
                                                         }
                                                         else {
-                                                            // setViewLoading(true);
-                                                            handleBuySubscription(item.productId);
+                                                            handleBuySubscription('premium_monthly', user?.id);
                                                         }
 
                                                     }}
@@ -519,7 +407,155 @@ const InAppPurchase = () => {
                                                 {owned ? (
                                                     <TouchableOpacity
                                                         onPress={() => {
-                                                            // setCancelvisible(true);
+                                                            Linking.openURL('https://buy.itunes.apple.com/WebObjects/MZFinance.woa/wa/manageSubscriptions')
+
+                                                        }}
+                                                        style={[
+                                                            styles.planboxbtn,
+                                                            {
+                                                                backgroundColor: 'red',
+                                                            },
+                                                        ]}>
+                                                        <Text style={[styles.planboxbtntext]}>cancel</Text>
+                                                    </TouchableOpacity>
+                                                ) : (
+                                                    <></>
+                                                )}
+                                            </View>
+                                        </View>
+                                    );
+                                })
+                            ) : (
+                                <></>
+                            )}
+
+                        </View>
+                    </ScrollView> */}
+
+                    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={mobileView || { width: '100%' }}>
+                        <View style={styles.planboxcontainer}>
+                            {packages?.length > 0 ? (
+                                packages.map((item, index) => {
+                                    console.log('item====>', item?.subscriptionOfferDetails[0])
+                                    const owned = false;
+                                    return (
+                                        <View
+                                            key={index}
+                                            style={[
+                                                styles.planboxitem,
+                                                { borderColor: firstboxColor },
+                                                mobileView || { flex: 1 },
+                                                mobileView && { width: 300, },
+                                            ]}>
+                                            <Height height={15} />
+                                            {owned ?
+                                                <Text
+                                                    style={[styles.ActiveText]}>
+                                                    <View style={{ height: 10, width: 10, borderRadius: 10, backgroundColor: Color?.green, marginHorizontal: 20 }}></View>
+                                                    {' ' + 'Active'}
+                                                </Text>
+                                                : <></>
+                                            }
+                                            <Text
+                                                style={[styles.planboxtitle, { color: firstboxColor }]}>
+                                                {item?.name}
+                                            </Text>
+                                            {selectionismonthly ?
+                                                <Text
+                                                    style={[styles.planboxtitle, { color: firstboxColor }]}>
+                                                    {item?.subscriptionOfferDetails[0]?.pricingPhases?.pricingPhaseList[0]?.formattedPrice} / Month
+                                                </Text>
+                                                :
+                                                <Text
+                                                    style={[styles.planboxtitle, { color: firstboxColor }]}>
+                                                    {item?.localizedPrice} / Year
+                                                </Text>
+                                            }
+                                            <Height height={15} />
+                                            <View style={{ paddingVertical: 10 }}></View>
+
+
+                                            <View style={styles.pacageDataRow}>
+                                                <Text
+                                                    style={{
+                                                        fontFamily: 'Poppins-Bold',
+                                                        color: Color.black,
+                                                        width: '35%'
+                                                    }}>
+                                                    {item?.isAdsAllow ? 'Yes' : 'No'}
+                                                </Text>
+                                                <Text style={styles.planboxsubtext}>
+                                                    Google Ads
+                                                </Text>
+                                            </View>
+                                            <View style={styles.pacageDataRow}>
+                                                <Text
+                                                    style={{
+                                                        fontFamily: 'Poppins-Bold',
+                                                        color: Color.black,
+                                                        width: '35%'
+                                                    }}>
+                                                    {item?.articalSavingCount}
+                                                </Text>
+                                                <Text style={styles.planboxsubtext}>
+                                                    Article/QR Code saved
+                                                </Text>
+                                            </View>
+                                            <View style={styles.pacageDataRow}>
+                                                <Text
+                                                    style={{
+                                                        fontFamily: 'Poppins-Bold',
+                                                        color: Color.black,
+                                                        width: '35%'
+                                                    }}>
+                                                    {(item?.dataStorageCount) / 1000000}
+                                                </Text>
+                                                <Text style={styles.planboxsubtext}>
+                                                    MB Storage space
+                                                </Text>
+                                            </View>
+                                            <View style={styles.pacageDataRow}>
+                                                <Text
+                                                    style={{
+                                                        fontFamily: 'Poppins-Bold',
+                                                        color: Color.black,
+                                                        width: '35%'
+                                                    }}>
+                                                    {item?.dynamicQrCodeCount === -1 ? 'Unlimited' : item?.dynamicQrCodeCount}
+                                                </Text>
+                                                <Text style={styles.planboxsubtext}>
+                                                    Dynamic QR Codes
+                                                </Text>
+                                            </View>
+                                            <View style={styles.btnrow}>
+                                                <TouchableOpacity
+                                                    onPress={async () => {
+                                                        if (owned) {
+
+                                                        }
+                                                        else {
+                                                            handleBuySubscription(item?.productId, item?.subscriptionOfferDetails[0]?.offerToken);
+                                                        }
+
+                                                    }}
+                                                    style={[
+                                                        styles.planboxbtn,
+                                                        {
+                                                            backgroundColor:
+                                                                owned
+                                                                    ? 'black'
+                                                                    : firstboxColor,
+                                                        },
+                                                    ]}>
+                                                    <Text style={[styles.planboxbtntext]}>
+                                                        {owned
+                                                            ? 'continue'
+                                                            : 'Subscribe'}
+                                                    </Text>
+                                                </TouchableOpacity>
+                                                {owned ? (
+                                                    <TouchableOpacity
+                                                        onPress={() => {
                                                             Linking.openURL('https://buy.itunes.apple.com/WebObjects/MZFinance.woa/wa/manageSubscriptions')
 
                                                         }}
@@ -545,56 +581,11 @@ const InAppPurchase = () => {
                         </View>
                     </ScrollView>
                 </View>
-            </ScrollView>
-        </SafeAreaView>
+            </ScrollView >
+        </SafeAreaView >
     );
 };
 
-// const styles = StyleSheet.create({
-//     container: {
-//         marginBottom: 20,
-//     },
-//     listItem: {
-//         fontSize: 16,
-//         paddingLeft: 8,
-//         paddingBottom: 3,
-//         textAlign: "center",
-//         color: "black",
-//     },
-//     box: {
-//         margin: 10,
-//         marginBottom: 5,
-//         padding: 10,
-//         backgroundColor: "white",
-//         borderRadius: 7,
-//         shadowColor: "rgba(0, 0, 0, 0.45)",
-//         shadowOffset: { height: 16, width: 0 },
-//         shadowOpacity: 0.1,
-//         shadowRadius: 12,
-//     },
-//     button: {
-//         alignItems: "center",
-//         backgroundColor: "mediumseagreen",
-//         borderRadius: 8,
-//         padding: 10,
-//     },
-//     buttonText: {
-//         fontSize: 16,
-//         fontWeight: "bold",
-//         color: "white",
-//         textTransform: "uppercase",
-//     },
-//     specialTag: {
-//         color: "white",
-//         backgroundColor: "crimson",
-//         width: 125,
-//         padding: 4,
-//         fontWeight: "bold",
-//         fontSize: 12,
-//         borderRadius: 7,
-//         marginBottom: 2,
-//     },
-// });
 const styles = StyleSheet.create({
     checkbox: {
         alignSelf: 'center',

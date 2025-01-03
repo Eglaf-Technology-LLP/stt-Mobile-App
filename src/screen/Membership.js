@@ -9,80 +9,31 @@ import {
   Dimensions,
   SafeAreaView,
   ScrollView,
-  ToastAndroid,
   Pressable,
   Linking,
   Alert,
-  Platform,
 } from 'react-native';
-import { Checkbox } from 'react-native-paper';
-import Toast from 'react-native-root-toast';
-// styles
-// Constants
 import { Color, mobileView, Shadow, SIZES } from '../constants/Constants';
-// iconsList
 import Loader from '../components/Loader';
 import { useSelector } from 'react-redux';
 import MainTabScreen from '../appnavigation/MainTabScreen';
 import { Height } from '../components/Height';
-// import BottomSheet from 'reanimated-bottom-sheet';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import { LeftIconButton, TextButton } from '../components/Button';
-import Ripple from 'react-native-material-ripple';
-import { Modal } from 'react-native-paper';
-import AntDesign from 'react-native-vector-icons/AntDesign';
+import RazorpayCheckout from 'react-native-razorpay';
 import {
-  getAllPackages,
-  addPackages,
   getUserPackages,
-  userPackagescancel,
   getAllPackageListWithActivePackage,
-  GetWebViewurl
 } from '../app/Api/PackagesApi/api';
-import { Switch } from 'react-native-paper';
-import UserWebView from '../components/webview';
-import {
-  PlatformPayButton,
-  isPlatformPaySupported,
-  PlatformPay,
-  confirmPlatformPayPayment,
-  createPlatformPayPaymentMethod,
-  usePlatformPay
-} from '@stripe/stripe-react-native';
-
 
 const Membership = () => {
   const navigation = useNavigation();
-  const window = Dimensions.get('window');
   const { user, auth0Tokeninfo } = useSelector(state => state.userReducer);
   const sheetRef = React.useRef(null);
   const [viewLoading, setViewLoading] = useState(false);
   const [packageListData, setpackageListData] = useState([]);
   const [packageData, setpackageData] = useState(null);
-  const [renderItemdata, setrenderItemdata] = useState({});
-
-  const [selection, setselection] = useState(1);
-  const [Price, setPrice] = useState(0);
-  const [endDate, setendDate] = useState(
-    new Date().setMonth(new Date().getMonth() + 1),
-  );
-  const [MonthCount, setMonthCount] = useState(1);
-  //box Color
   const firstboxColor = '#0573be';
-  const secondboxColor = '#15ae57';
-  const thirdboxColor = '#000000';
   const [selectionismonthly, setSelectionismonthly] = useState(true);
-  const [selectionisYearly, setSelectionisYearly] = useState(false);
-
-  const [Cancelvisible, setCancelvisible] = useState(false);
-  const [PackageDetailViewLoading, setPackageDetailViewLoading] =
-    useState(false);
-  const [CencelViewLoading, setCencelViewLoading] = useState(false);
-
-  const useRefSelectpackage = useRef(null);
-  const [SelectpackageCurrency, setSelectpcakageCurrency] = useState([]);
-  const [autorenewal, setautorenewal] = useState(true);
-  const [supportedURL, setsupportedURL] = React.useState('');
+  const [PackageDetailViewLoading, setPackageDetailViewLoading] = useState(false);
   const [CoustoPacasge, setCoustoPacasge] = useState([
     {
       packageName: 'Customised Mobile',
@@ -104,298 +55,17 @@ const Membership = () => {
       updatedDate: "1900-07-03T09:45:27.649Z"
     }
   ])
-  const [isApplePaySupported, setIsApplePaySupported] = useState(false);
 
   useEffect(() => {
-    (async function () {
-      setIsApplePaySupported(await isPlatformPaySupported());
-    })();
-  }, [isPlatformPaySupported]);
+    GetPackageList(selectionismonthly);
+    getUsrLoginPackageDetail();
+    const unsubscribe = navigation.addListener('focus', () => {
+      GetPackageList(selectionismonthly);
+      getUsrLoginPackageDetail();
+    });
+    return unsubscribe;
+  }, []);
 
-  const pay = async (clientSecret) => {
-    // const clientSecret = await fetchPaymentIntentClientSecret()
-    console.log('clientSecret===>', clientSecret)
-    if (clientSecret) {
-      const { error } = await confirmPlatformPayPayment(
-        clientSecret,
-        Platform.OS === 'ios' ?
-          {
-            applePay: {
-              cartItems: [
-                {
-                  label: 'Total',
-                  amount: '1000',
-                  paymentType: PlatformPay.PaymentType.Immediate,
-                },
-              ],
-              merchantCountryCode: 'UK',
-              currencyCode: 'GBP',
-              requiredShippingAddressFields: [
-                PlatformPay.ContactField.PostalAddress,
-              ],
-              requiredBillingContactFields: [PlatformPay.ContactField.PhoneNumber],
-              // request: {
-              //   type: PlatformPay.PaymentRequestType.Recurring,
-              //   description: 'String describing my payment',
-              //   managementUrl:
-              //     'https://3858-2402-a00-404-2f26-5c7b-e00e-55bc-9f80.ngrok-free.app/api/create-checkout-session/success',
-              //   billing: {
-              //     paymentType: PlatformPay.PaymentType.Recurring,
-              //     intervalUnit: PlatformPay.IntervalUnit.Month,
-              //     intervalCount: 3,
-              //     label: 'My label',
-              //     amount: '39.00',
-              //   },
-              // },
-            },
-          }
-          :
-          {
-            googlePay: {
-              testEnv: true,
-              merchantName: 'Scan To Tell',
-              merchantCountryCode: 'UK',
-              currencyCode: 'GBP',
-              billingAddressConfig: {
-                format: PlatformPay.BillingAddressFormat.Full,
-                isPhoneNumberRequired: true,
-                isRequired: true,
-              },
-            },
-          }
-      );
-      if (error) {
-        console.log('error===>', error)
-        Alert.alert(error.code, error.message);
-        return;
-      } else {
-        Alert.alert('Success', 'Check the logs for payment intent details.');
-        console.log(JSON.stringify(paymentIntent, null, 2));
-      }
-    }
-  };
-  const fetchPaymentIntentClientSecret = async () => {
-    let packageid = ''
-    let ismonthly = true
-    let selectcurrencyitem = ''
-    let autorenewal = ''
-    console.log('flkjdskjghdifjsodhs')
-    return fetch(`https://3858-2402-a00-404-2f26-5c7b-e00e-55bc-9f80.ngrok-free.app/api/create-checkout-session/StripeIntentCreate?UserID=${user?._id}&PackageID=${packageid}$PackagePriceID=${selectcurrencyitem?.value}$Isautorenewal=${autorenewal}`,
-      {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-        },
-      }
-    )
-      .then((response) => {
-        if (response.ok) {
-          return response.json();
-        }
-        throw new Error("Something went wrong");
-      })
-      .then((resp1) => {
-        console.log('resp1===>', resp1)
-        // clientSecret = resp1?.message
-        pay(resp1?.message)
-      });
-
-  };
-  const onchangeCurrency = (eitem) => {
-    let SelectpackageCurrencyTemp = [...SelectpackageCurrency];
-    SelectpackageCurrencyTemp.map((item) => {
-      if (item?.value === eitem.value) {
-        item.selected = true;
-      }
-      else {
-        item.selected = false;
-      }
-
-    })
-    setSelectpcakageCurrency(SelectpackageCurrencyTemp)
-  }
-  const renderContent = () => (
-    <View
-      style={{
-        backgroundColor: '#fafafa',
-        height: '100%',
-        ...Shadow,
-      }}>
-      {/* <View style={styles.header}>
-        <Text style={styles.headertext}>Google Play</Text>
-      </View> */}
-      <View style={{ padding: 15, }}>
-        <View style={styles.benefitscontainer}>
-          <View style={styles.benefitsleftcontainer}>
-            <Image
-              source={require('../assets/Images/Sttlogo.png')}
-              style={styles.benefitsimgs}
-              resizeMode="contain"
-            />
-          </View>
-          <View style={styles.benefitsrightcontainer}>
-            <Text style={styles.benefitstitle}>Scan to Tell</Text>
-            <Text style={[styles.simpletext]}>
-              Qr Code scanning and and personal stuff management
-            </Text>
-          </View>
-        </View>
-        <Text style={[styles.pricetext, { fontSize: 18, textAlign: 'center', marginVertical: 5 }]}>{renderItemdata?.packageName}</Text>
-        <View style={styles.pricecontainer}>
-          {/* <Text style={[styles.pricetext, { fontSize: 15 }]}>Starting today</Text> */}
-          <View style={{ flexDirection: 'row' }}>
-            <View style={styles.priceitemcontainer}>
-              <Text style={styles.pricetext}>
-                {/* {
-                  renderItemdata?.packageName ? renderItemdata?.packageName : "N/A"
-                } {" "} */}
-                {selectionismonthly === true ? "Monthly :- " : "Yearly :- "}
-              </Text>
-            </View>
-
-            <View style={styles.rediobtnrow}>
-              {SelectpackageCurrency?.map((item, index) => {
-                return <View style={styles.radioButtonContainer} key={index}>
-                  <TouchableOpacity onPress={async () => {
-                    onchangeCurrency(item);
-                  }} style={[styles.radioButton, { borderColor: item?.selected ? '#98CFB6' : "#E6E6E6" }]}>
-                    {item?.selected ? <View style={styles.radioButtonIcon} /> : null}
-                  </TouchableOpacity>
-                  <TouchableOpacity onPress={async () => {
-                    onchangeCurrency(item);
-                  }} >
-                    <Text style={styles.pricetext}>{item?.label + " " + item?.otherName + " " + item?.priceValue}</Text>
-                  </TouchableOpacity>
-                </View>
-              })}
-            </View>
-          </View>
-        </View>
-        <View style={styles.checkboxContainer}>
-          <Checkbox
-            status={autorenewal ? 'checked' : 'unchecked'}
-            onPress={() => { setautorenewal(!autorenewal) }}
-            style={styles.checkbox}
-          />
-          <Text style={styles.label}> Your subscribed package auto renewal</Text>
-        </View>
-        {/* <Text style={styles.simpledetail}>
-          Cancel at any time in Subscriptions on Google play
-        </Text> */}
-        {/* <TouchableOpacity style={styles.cardcontainer}>
-          <Image
-            source={require('../assets/Images/mastercard.png')}
-            style={{ height: 20, width: 30, marginRight: 10 }}
-            resizeMode="contain"
-          />
-          <View>
-            <Text style={[styles.pricetext, { fontSize: 15 }]}>
-              Mastercard-1904
-            </Text>
-            <Text style={[styles.simpletext, { color: Color.red }]}>
-              Verify at pay.google.com
-            </Text>
-          </View>
-          <View
-            style={{
-              flex: 1,
-              backgroundColor: 'red',
-              alignItems: 'flex-end',
-            }}></View>
-          <MaterialCommunityIcons
-            name="chevron-right"
-            color={Color.black}
-            size={20}
-          />
-        </TouchableOpacity> */}
-        {/* <TouchableOpacity
-          style={[styles.pricecontainer, { justifyContent: 'flex-start' }]}>
-          <MaterialCommunityIcons
-            name="information"
-            color={Color.black}
-            size={20}
-            style={{ marginRight: 10 }}
-          />
-          <Text style={styles.simpledetail}>Contact Google Play</Text>
-        </TouchableOpacity> */}
-        <View style={[styles.buttonContainer]}>
-          {/* <LeftIconButton
-            title={'Continue'}
-            color={Color.white}
-            backgroundColor={Color.themeColor}
-            showLoader={false}
-            onPress={() => {
-              let selectcurrencyitem = SelectpackageCurrency.find(x => x.selected === true);
-              if (selectcurrencyitem !== null && selectcurrencyitem !== undefined && selectcurrencyitem !== "") {
-                let packageid = renderItemdata?._id;
-                let ismonthly = selectionismonthly;
-                navigation.push('Card', {
-                  // totalPrice: 0,
-                  packageID: packageid,
-                  Ismonthly: ismonthly,
-                  selectedcurrencyitem: selectcurrencyitem,
-                  autorenewal: autorenewal
-
-                });
-              }
-              //AddPackage(renderItemdata);
-            }}
-          /> */}
-          <View>
-            {isApplePaySupported && (
-              <PlatformPayButton
-                // onPress={() => {
-                //   let selectcurrencyitem = SelectpackageCurrency.find(x => x.selected === true);
-                //   console.log('selectcurrencyitem===>', selectcurrencyitem)
-                //   if (selectcurrencyitem !== null && selectcurrencyitem !== undefined && selectcurrencyitem !== "") {
-                //     let packageid = renderItemdata?._id;
-                //     let ismonthly = selectionismonthly;
-                //     fetchPaymentIntentClientSecret(
-                //       packageid,
-                //       ismonthly,
-                //       selectcurrencyitem,
-                //       autorenewal
-                //     )
-                //   }
-                // }}
-                onPress={() => { console.log('PraveenUpadhyay') }}
-                type={PlatformPay.ButtonType.Pay}
-                appearance={PlatformPay.ButtonStyle.Black}
-                borderRadius={4}
-                style={{
-                  width: '100%',
-                  height: 50,
-                  // backgroundColor: 'red'
-                }}
-              />
-            )}
-          </View>
-          <LeftIconButton
-            title={'Chancel'}
-            color={Color.white}
-            backgroundColor={Color.red}
-            showLoader={false}
-            onPress={() => {
-              sheetRef.current.snapTo(0)
-            }}
-          />
-        </View>
-      </View>
-    </View>
-  );
-  // useEffect(() => {
-  //   // sheetRef.current.snapTo(0);
-  //   // setrenderItemdata({});
-  //   GetPackageList(selectionismonthly);
-  //   // getUsrLoginPackageDetail();
-  //   const unsubscribe = navigation.addListener('focus', () => {
-  //     GetPackageList(selectionismonthly);
-  //     // getUsrLoginPackageDetail();
-  //     // sheetRef.current.snapTo(0);
-  //     // setrenderItemdata({});
-  //   });
-  //   return unsubscribe;
-  // }, []);
   const GetPackageList = async (ismonthly) => {
     console.log('ismonthly===', ismonthly);
     setpackageListData([])
@@ -403,26 +73,16 @@ const Membership = () => {
       setViewLoading(true);
       getAllPackageListWithActivePackage(user?.id, auth0Tokeninfo?.accessToken, ismonthly)
         .then(responce => {
-          // console.log('PackageListResponce===269', responce?.data);
           if (
             responce?.data !== null &&
             responce?.data !== undefined &&
             responce?.data !== ''
           ) {
-            //let packageDate = responce?.data;
-            // let packageData = packageDate.filter(x => x.packageName !== 'Free');
-            // packageDate?.forEach(element => {
-            //   element?.currencyList.forEach(subelement => {
-            //     subelement.selected = false;
-            //   })
-
-            // });
             let CoustoPacasgeFinal = [...CoustoPacasge]
             CoustoPacasgeFinal = CoustoPacasgeFinal.concat(responce?.data);
             let finalData = CoustoPacasgeFinal?.sort((a, b) => a?.updatedDate.localeCompare(b?.updatedDate))
             setpackageListData(finalData);
             setViewLoading(false);
-            console.log('PackageListResponce===', responce?.data);
           } else {
             setpackageListData([])
             setViewLoading(false);
@@ -434,17 +94,16 @@ const Membership = () => {
         });
     }
   };
+
   const getUsrLoginPackageDetail = async () => {
     setPackageDetailViewLoading(true);
     getUserPackages(user?.id, auth0Tokeninfo?.accessToken)
       .then(responce => {
-        console.log('', responce?.data);
         if (
           responce?.data !== null &&
           responce?.data !== undefined &&
           responce?.data !== ''
         ) {
-          console.log('getUserPackages====>', responce?.data);
           setpackageData(responce?.data);
           setPackageDetailViewLoading(false);
         } else {
@@ -458,44 +117,6 @@ const Membership = () => {
         console.log('PackageListError', err);
       });
   };
-  // const AddPackage = data => {
-  //   if (data !== null && data !== undefined && data !== '') {
-  //     setViewLoading(true);
-  //     let PackageData = {
-  //       systemPackageId: data?._id,
-  //       userCompanyID: user?.id,
-  //       startDate: new Date(),
-  //       endDate: new Date(endDate),
-  //       stripeSubscriptionId: 'sttapp',
-  //       price: Price,
-  //       monthCount: MonthCount,
-  //       paymentStatus: 'paid',
-  //       IsMonthly: selectionismonthly,
-  //     };
-  //     console.log('AddPackageModal==>,', PackageData);
-  //     addPackages(PackageData, user?.id, auth0Tokeninfo?.accessToken)
-  //       .then(responce => {
-  //         console.log('PackageAddd====>', responce?.data);
-  //         if (responce?.data?.responseType == 'Success') {
-  //           setViewLoading(false);
-  //           sheetRef.current.snapTo(0);
-  //           // ToastAndroid.show("Package upgrate successfull ", ToastAndroid.LONG);
-  //           'ios' === Platform.OS
-  //             ? Toast.show('Package upgrate successfull', Toast.LONG)
-  //             : ToastAndroid.show(
-  //               'Package upgrate successfull',
-  //               ToastAndroid.LONG,
-  //             );
-  //         } else {
-  //           setViewLoading(false);
-  //         }
-  //       })
-  //       .catch(err => {
-  //         setViewLoading(false);
-  //         console.log('PackageListError', err);
-  //       });
-  //   }
-  // };
 
   const bytesToSize = bytes => {
     if (bytes !== null && bytes !== '' && bytes !== undefined) {
@@ -507,61 +128,126 @@ const Membership = () => {
     } else {
       return 'N/A';
     }
-    //   if (i == 0) return bytes + ' ' + sizes[i];
-    //   return (bytes / Math.pow(1024, i)).toFixed(0) + ' ' + sizes[i];
-    // } else {
-    //   return 'N/A';
-    // }
-  };
-  // const createTwoButtonAlert = () =>
-  //   Alert.alert('Alert Title', 'Are you sure you want to cancel the plan?', [
-  //     {
-  //       text: 'Cancel',
-  //       onPress: () => console.log('Cancel Pressed'),
-  //       style: 'cancel',
-  //     },
-  //     {text: 'OK', onPress: () => console.log('OK Pressed')},
-  //   ]);
 
-  const UserPackagescancel = () => {
-    setCencelViewLoading(true);
-    userPackagescancel(user?.id, auth0Tokeninfo?.accessToken)
-      .then(responce => {
-        console.log('cancel package===', responce?.data);
-        if (responce?.data) {
-          GetPackageList(selectionismonthly);
-          hideModal();
-          // getUsrLoginPackageDetail();
-          setCencelViewLoading(false);
-          'ios' === Platform.OS
-            ? Toast.show('Package cancel successfull', Toast.LONG)
-            : ToastAndroid.show(
-              'Package cancel successfull',
-              ToastAndroid.LONG,
-            );
+  };
+
+  const handlePayment = async (item) => {
+    console.log('item======>', item)
+    try {
+      const orderResponse = await fetch('http://192.168.1.14:5000/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount: item?.priceValue, Currency: 'INR' }),
+      });
+      const order = await orderResponse.json();
+      console.log('order=====>', order)
+      const options = {
+        description: 'Test Transaction',
+        image: 'https://yourcompany.com/logo.png',
+        currency: order.currency,
+        key: 'rzp_test_5s2IyVBTJWRUNS',
+        amount: order.amount,
+        name: 'Your Company Name',
+        order_id: order.id,
+        prefill: {
+          email: 'pupadhyay@eagletechsolutions.uk',
+          contact: '8423917414',
+          name: 'Praveen Upadhyay',
+        },
+        theme: { color: '#F37254' },
+      };
+
+      RazorpayCheckout.open(options)
+        .then((response) => {
+          fetch('http://192.168.1.14:5000/verify-payment', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_signature: response.razorpay_signature,
+            }),
+          })
+            .then((res) => res.json())
+            .then((data) => {
+              if (data.success) {
+                Alert.alert('Payment Successful', 'Your payment was verified.');
+              } else {
+                Alert.alert('Verification Failed', 'Payment verification failed.');
+              }
+            })
+            .catch((error) => {
+              console.error('Verification Error:', error);
+              Alert.alert('Error', 'An error occurred during verification.');
+            });
+        })
+        .catch((error) => {
+          console.error('Payment Error:', error);
+          Alert.alert('Payment Cancelled', 'The payment was cancelled.');
+        });
+    } catch (error) {
+      console.log('PravvenbnCreate', error)
+    }
+
+  };
+
+  const handlePaymentSuccess = (response) => {
+    console.log("Payment response:", response);
+    const razorpay_payment_id = response.razorpay_payment_id;
+    const razorpay_order_id = response.razorpay_order_id;
+    const razorpay_signature = response.razorpay_signature;
+
+    // Send these details to your backend for verification
+    fetch("http://192.168.1.14:5000/verify-payment", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        razorpay_payment_id,
+        razorpay_order_id,
+        razorpay_signature,
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        console.log('data=====>', data)
+        if (data.success) {
+          alert("Payment Verified!");
         } else {
-          setCencelViewLoading(false);
+          alert("Payment Verification Failed.");
         }
       })
-      .catch(err => {
-        setCencelViewLoading(false);
-        setpackageData(null);
-        console.log('PackageListErrorfeg', err);
+      .catch((error) => console.error("Error:", error));
+  };
+
+  const Cancelsubscription = async () => {
+    const paymentId = 'pay_Pe7uydmnGJCdcg';
+
+    try {
+      const response = await fetch('http://192.168.1.14:5000/razorpay-refund', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ paymentId }),
       });
+
+      const data = await response.json();
+      if (response.ok) {
+        console.log('Refund successful:', data);
+      } else {
+        console.error('Refund failed:', data.error);
+      }
+    } catch (error) {
+      console.error('Error during refund:', error);
+    }
   };
-  const hideModal = () => setCancelvisible(false);
-  const containerStyle = {
-    backgroundColor: 'white',
-    marginHorizontal: 10,
-    alignItems: 'center',
-    borderRadius: 10,
-    width: mobileView ? '90%' : 400,
-    alignSelf: 'center',
-  };
+
   return (
     <SafeAreaView style={styles.safeAreaView}>
       <Loader
-        visible={viewLoading || PackageDetailViewLoading || CencelViewLoading}
+        visible={viewLoading || PackageDetailViewLoading}
       />
       <ScrollView style={{ flex: 1 }}>
         <View style={styles.contantcontainer}>
@@ -580,49 +266,6 @@ const Membership = () => {
               />
             </View>
           </View>
-          {/* <View>
-                  {isApplePaySupported && (
-                    <PlatformPayButton
-                      onPress={fetchPaymentIntentClientSecret}
-                      type={PlatformPay.ButtonType.Order}
-                      appearance={PlatformPay.ButtonStyle.Black}
-                      borderRadius={4}
-                      style={{
-                        width: '100%',
-                        height: 50,
-                      }}
-                    />
-                  )}
-                </View> */}
-          {/* <View>
-                  {isApplePaySupported && (
-                    <PlatformPayButton
-                      // onPress={() => {
-                      //   let selectcurrencyitem = SelectpackageCurrency.find(x => x.selected === true);
-                      //   console.log('selectcurrencyitem===>', selectcurrencyitem)
-                      //   if (selectcurrencyitem !== null && selectcurrencyitem !== undefined && selectcurrencyitem !== "") {
-                      //     let packageid = renderItemdata?._id;
-                      //     let ismonthly = selectionismonthly;
-                      //     fetchPaymentIntentClientSecret(
-                      //       packageid,
-                      //       ismonthly,
-                      //       selectcurrencyitem,
-                      //       autorenewal
-                      //     )
-                      //   }
-                      // }}
-                      onPress={() => { console.log('PraveenUpadhyay') }}
-                      type={PlatformPay.ButtonType.Pay}
-                      appearance={PlatformPay.ButtonStyle.Black}
-                      borderRadius={4}
-                      style={{
-                        width: '100%',
-                        height: 50,
-                        // backgroundColor: 'red'
-                      }}
-                    />
-                  )}
-                </View> */}
           <View style={styles.benefitscontainer}>
             <View style={styles.benefitsleftcontainer}>
               <Image
@@ -647,8 +290,6 @@ const Membership = () => {
             <View style={styles.benefitsrightcontainer}>
               <Text style={styles.benefitstitle}>Personalized Storage</Text>
               <Text style={[styles.simpletext]}>
-                {/* Give your personal space in cloud storage and save your stuff
-                digitally */}
                 Quick and secure backup / restore of all your saved staff
               </Text>
             </View>
@@ -668,86 +309,202 @@ const Membership = () => {
               </Text>
             </View>
           </View>
-          {/* {packageData?.userPackageDetail &&
-            packageData?.userPackageDetail?._id !== null &&
-            packageData?.userPackageDetail?._id !== '' &&
-            packageData?.userPackageDetail?._id !== undefined ? (
-            <TouchableOpacity
-              onPress={() => {
-                // createTwoButtonAlert();
-                setCancelvisible(true);
-              }}>
-              <View style={styles.Cancelplanetitlebtn}>
-                <Text style={styles.planetitlebtntext}>Cancel your plan</Text>
-              </View>
-            </TouchableOpacity>
-          ) : (
-            <></>
-          )} */}
 
-          <View style={styles.planetitlebtn}>
-            <Text style={styles.planetitlebtntext}>Choose your plan</Text>
+          <View style={styles.btnGroup}>
+            <TouchableOpacity
+              style={[
+                styles.btn,
+                selectionismonthly === true
+                  ? { backgroundColor: '#0573be', ...Shadow.boxShadow }
+                  : null,
+              ]}
+              onPress={async () => {
+                GetPackageList(true);
+                setSelectionismonthly(!selectionismonthly);
+              }}>
+              <Text
+                style={[
+                  styles.btnText,
+                  selectionismonthly === true ? { color: 'white' } : null,
+                ]}>
+                Monthly
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[
+                styles.btn,
+                selectionismonthly === false
+                  ? { backgroundColor: '#0573be', ...Shadow.boxShadow }
+                  : null,
+              ]}
+              onPress={async () => {
+                await GetPackageList(false);
+                setSelectionismonthly(!selectionismonthly);
+              }}>
+              <Text
+                style={[
+                  styles.btnText,
+                  selectionismonthly === false ? { color: 'white' } : null,
+                ]}>
+                Annually
+              </Text>
+            </TouchableOpacity>
           </View>
-          <View style={styles.benefitsrightcontainer}>
-            <Text style={[styles.benefitstitle1]}>
-              Please visit qrcode-stt.com to manage youre subscription.
-            </Text>
-          </View>
-          
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={mobileView || { width: '100%' }}>
+            <View style={styles.planboxcontainer}>
+              {packageListData?.length > 0 ? (
+                packageListData?.map((item, i) => {
+                  return (
+                    <View
+                      style={[
+                        styles.planboxitem,
+                        { borderColor: firstboxColor },
+                        mobileView || { flex: 1 },
+                        mobileView && { width: 300, },
+                      ]}>
+                      <Height height={15} />
+                      {item?.isActive ?
+                        <Text
+                          style={[styles.ActiveText]}>
+                          <View style={{ height: 10, width: 10, borderRadius: 10, backgroundColor: Color?.green, marginHorizontal: 20 }}></View>
+                          {' ' + 'Active'}
+                        </Text>
+                        : <></>
+                      }
+                      <Text
+                        style={[styles.planboxtitle, { color: firstboxColor }]}>
+                        {item?.packageName}
+                      </Text>
+                      {item?.currencyList?.length > 0 && item?.currencyList.map((subitem, index) => {
+                        return <>
+                          <View style={styles.pacageDataRow}>
+                            <Text style={styles.planboxsubtext}>{subitem?.label + " " + subitem?.otherName + " " + subitem?.priceValue}</Text>
+                          </View>
+                        </>
+
+                      })}
+                      <View style={{ paddingVertical: 10 }}></View>
+                      {item?.Speaktous ?
+                        <View style={styles.pacageDataRow} >
+                          <Pressable
+                            style={[
+                              styles.planboxbtn,
+                            ]}
+                            onPress={() => {
+                              Linking.openURL(`mailto:'`);
+                            }}
+                          >
+                            <Text style={[styles.planboxbtntext]}>{item?.Speaktous}</Text>
+                          </Pressable>
+                        </View>
+                        : <></>
+                      }
+                      <View style={styles.pacageDataRow}>
+                        <Text
+                          style={{
+                            fontFamily: 'Poppins-Bold',
+                            color: Color.black,
+                            width: '30%'
+                          }}>
+                          {item?.isAdsAllow ? 'Yes' : 'No'}
+                        </Text>
+                        <Text style={styles.planboxsubtext}>
+                          Google Ads
+                        </Text>
+                      </View>
+                      <View style={styles.pacageDataRow}>
+                        <Text
+                          style={{
+                            fontFamily: 'Poppins-Bold',
+                            color: Color.black,
+                            width: '30%'
+                          }}>
+                          {item?.articalSavingCount}
+                        </Text>
+                        <Text style={styles.planboxsubtext}>
+                          Article/QR Code saved
+                        </Text>
+                      </View>
+                      <View style={styles.pacageDataRow}>
+                        <Text
+                          style={{
+                            fontFamily: 'Poppins-Bold',
+                            color: Color.black,
+                            width: '30%'
+                          }}>
+                          {bytesToSize(item?.dataStorageCount)}
+                          {(item?.dataStorageCount) / 1000000}
+                        </Text>
+                        <Text style={styles.planboxsubtext}>
+                          MB Storage space
+                        </Text>
+                      </View>
+                      <View style={styles.pacageDataRow}>
+                        <Text
+                          style={{
+                            fontFamily: 'Poppins-Bold',
+                            color: Color.black,
+                            width: '30%'
+                          }}>
+                          {item?.dynamicQrCodeCount === -1 ? 'Unlimited' : item?.dynamicQrCodeCount}
+                        </Text>
+                        <Text style={styles.planboxsubtext}>
+                          Dynamic QR Codes
+                        </Text>
+                      </View>
+                      {item?.isDisabled ? <></> :
+                        <View style={styles.btnrow}>
+                          <TouchableOpacity
+                            onPress={async () => {
+                              handlePayment(item?.currencyList[2])
+                            }}
+                            style={[
+                              styles.planboxbtn,
+                              {
+                                backgroundColor:
+                                  packageData?.systemPackageDetail?._id ===
+                                    item?._id
+                                    ? 'black'
+                                    : firstboxColor,
+                              },
+                            ]}>
+                            <Text style={[styles.planboxbtntext]}>
+                              {item?.isActive === true
+                                ? 'continue'
+                                : 'Subscribe'}
+                            </Text>
+                          </TouchableOpacity>
+                          {item?.isActive === true ? (
+                            <TouchableOpacity
+                              onPress={() => {
+                              }}
+                              style={[
+                                styles.planboxbtn,
+                                {
+                                  backgroundColor: 'red',
+                                },
+                              ]}>
+                              <Text style={[styles.planboxbtntext]}>cancel</Text>
+                            </TouchableOpacity>
+                          ) : (
+                            <></>
+                          )}
+                        </View>
+                      }
+                    </View>
+                  );
+                })
+              ) : (
+                <></>
+              )}
+
+            </View>
+          </ScrollView>
+
         </View>
       </ScrollView>
       <Height height={50} />
       <MainTabScreen active="home" />
-     
-      <Modal
-        visible={Cancelvisible}
-        onDismiss={hideModal}
-        contentContainerStyle={containerStyle}>
-        <Ripple
-          rippleColor={Color.gray}
-          rippleSize={200}
-          rippleContainerBorderRadius={50}
-          onPress={hideModal}
-          style={styles.closebtn}>
-          <AntDesign name="close" size={19} color={Color.white} />
-        </Ripple>
-        <View style={{ alignItems: 'center', paddingVertical: 15 }}>
-          <Text
-            style={{
-              textAlign: 'center',
-              fontSize: 20,
-              fontFamily: 'Poppins-Medium',
-            }}>
-            {' '}
-            Are you sure you want to cancel the this plan?
-          </Text>
-
-          <View style={styles.btnrow}>
-            <View style={styles.modalbtn}>
-              <LeftIconButton
-                showLoader={false}
-                title={'Cancel'}
-                color={Color.white}
-                backgroundColor={Color.themepink}
-                onPress={() => {
-                  setCancelvisible(false);
-                }}
-              />
-            </View>
-            <View style={styles.modalbtn}>
-              <LeftIconButton
-                showLoader={false}
-                title={'Ok'}
-                color={Color.white}
-                backgroundColor={Color.themeColor}
-                onPress={() => {
-                  UserPackagescancel();
-                }}
-              />
-            </View>
-          </View>
-        </View>
-      </Modal>
     </SafeAreaView>
   );
 };
